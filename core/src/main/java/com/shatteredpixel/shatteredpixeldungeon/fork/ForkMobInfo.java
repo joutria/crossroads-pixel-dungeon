@@ -26,6 +26,7 @@ package com.shatteredpixel.shatteredpixeldungeon.fork;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ai.MobTraits;
+import com.shatteredpixel.shatteredpixeldungeon.fork.elements.ElementWeakness;
 
 /**
  * Collects the fork's extra lines for an enemy's description.
@@ -36,6 +37,9 @@ public class ForkMobInfo {
 		StringBuilder sb = new StringBuilder();
 		if (ForkSettings.on(ForkSettings.Feature.HAZARD_AI) || ForkSettings.on(ForkSettings.Feature.SMART_FLEEING)) {
 			append(sb, MobTraits.descriptionNote(mob));
+		}
+		for (String note : ElementWeakness.notes(mob)){
+			append(sb, note);
 		}
 		return sb.toString();
 	}

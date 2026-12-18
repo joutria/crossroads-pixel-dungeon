@@ -38,7 +38,9 @@ public class ForkSettings extends GameSettings {
 		//enemies that avoid harmful fire and gas when pathing
 		HAZARD_AI       ( "hazard_ai",      true ),
 		//burning enemies run for water, gassed enemies run for clean air
-		SMART_FLEEING   ( "smart_fleeing",  true );
+		SMART_FLEEING   ( "smart_fleeing",  true ),
+		//Blink, Flock, Teleportation and Avalanche wands can drop
+		RESTORED_WANDS  ( "restored_wands", true );
 
 		public final String key;
 		public final boolean defaultOn;

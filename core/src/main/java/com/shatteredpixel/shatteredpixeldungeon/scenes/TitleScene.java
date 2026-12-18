@@ -30,6 +30,7 @@ import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.effects.BannerSprites;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Fireball;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkTitleButton;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Languages;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.services.news.News;
@@ -294,6 +295,11 @@ public class TitleScene extends PixelScene {
 			btnExit.setPos( w - btnExit.width(), 0 );
 			add( btnExit );
 		}
+
+		//fork: button for the fork's feature switches
+		ForkTitleButton btnFork = new ForkTitleButton();
+		btnFork.setPos( insets.left, insets.top );
+		add( btnFork );
 
 		Badges.loadGlobal();
 		if (Badges.isUnlocked(Badges.Badge.VICTORY) && !SPDSettings.victoryNagged()) {

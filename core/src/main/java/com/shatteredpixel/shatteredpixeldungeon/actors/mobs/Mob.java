@@ -64,6 +64,8 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Surprise;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Wound;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkMobInfo;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ai.HazardAI;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.MasterThievesArmband;
@@ -295,6 +297,16 @@ public abstract class Mob extends Char {
 			enemySeen = enemyInFOV;
 			spend( TICK );
 			return true;
+		}
+
+		//fork: special enemies step out of hazards or run for water when burning
+		int hazardStep = HazardAI.escapeStep(this);
+		if (hazardStep != -1){
+			enemySeen = enemyInFOV;
+			int oldPos = pos;
+			move( hazardStep );
+			spend( 1 / speed() );
+			return moveSprite( oldPos, pos );
 		}
 
 		AiState curState = state;
@@ -1189,7 +1201,7 @@ public abstract class Mob extends Char {
 	}
 
 	public String info(){
-		String desc = description();
+		String desc = description() + ForkMobInfo.notes(this); //fork: extra notes (cunning, weaknesses)
 
 		for (Buff b : buffs(ChampionEnemy.class)){
 			desc += "\n\n_" + Messages.titleCase(b.name()) + "_\n" + b.desc();

@@ -40,7 +40,9 @@ public class ForkSettings extends GameSettings {
 		//burning enemies run for water, gassed enemies run for clean air
 		SMART_FLEEING   ( "smart_fleeing",  true ),
 		//Blink, Flock, Teleportation and Avalanche wands can drop
-		RESTORED_WANDS  ( "restored_wands", true );
+		RESTORED_WANDS  ( "restored_wands", true ),
+		//Lloyd's Beacon (same floor only) and Cape of Thorns join the artifact pool
+		RESTORED_ARTIFACTS ( "restored_artifacts", true );
 
 		public final String key;
 		public final boolean defaultOn;

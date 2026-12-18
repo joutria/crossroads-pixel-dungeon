@@ -24,12 +24,14 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.FloorBeacon;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.WandOfAvalanche;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.WandOfBlink;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.WandOfFlock;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.WandOfTeleportation;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.AntiMagic;
+import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CapeOfThorns;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -60,6 +62,9 @@ public class ForkLoot {
 		add(Generator.Category.WAND, WandOfFlock.class,         3, ForkSettings.Feature.RESTORED_WANDS);
 		add(Generator.Category.WAND, WandOfTeleportation.class, 3, ForkSettings.Feature.RESTORED_WANDS);
 		add(Generator.Category.WAND, WandOfAvalanche.class,     3, ForkSettings.Feature.RESTORED_WANDS);
+
+		add(Generator.Category.ARTIFACT, FloorBeacon.class,     1, ForkSettings.Feature.RESTORED_ARTIFACTS);
+		add(Generator.Category.ARTIFACT, CapeOfThorns.class,    1, ForkSettings.Feature.RESTORED_ARTIFACTS);
 	}
 
 	private static void add( Generator.Category cat, Class<?> cls, float prob, ForkSettings.Feature feature ){

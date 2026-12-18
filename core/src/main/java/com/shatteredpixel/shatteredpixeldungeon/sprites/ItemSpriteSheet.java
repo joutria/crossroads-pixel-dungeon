@@ -869,6 +869,17 @@ public class ItemSpriteSheet {
 	 * }
 	 ***********************/
 
+	//fork: restored wands, row 1 of custom/items_custom.png
+	private static final int FORK_WANDS         = CUSTOM_THRESHOLD;
+	public static final int WAND_BLINK          = FORK_WANDS+0;
+	public static final int WAND_FLOCK          = FORK_WANDS+1;
+	public static final int WAND_TELEPORTATION  = FORK_WANDS+2;
+	public static final int WAND_AVALANCHE      = FORK_WANDS+3;
+	static {
+		for (int i = FORK_WANDS; i < FORK_WANDS+4; i++)
+			assignItemRect(i, 14, 14);
+	}
+
 	//for smaller 8x8 icons that often accompany an item sprite
 	public static class Icons {
 

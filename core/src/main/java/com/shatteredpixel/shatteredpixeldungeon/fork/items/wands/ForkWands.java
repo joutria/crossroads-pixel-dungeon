@@ -1,0 +1,76 @@
+/*
+ * Pixel Dungeon
+ * Copyright (C) 2012-2015 Oleg Dolya
+ *
+ * Shattered Pixel Dungeon
+ * Copyright (C) 2014-2026 Evan Debenham
+ *
+ * Pixel dungeon fork additions
+ * Copyright (C) 2026 fork contributors
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>
+ */
+
+package com.shatteredpixel.shatteredpixeldungeon.fork.items.wands;
+
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
+import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
+import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
+import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
+import com.watabou.utils.Random;
+
+import java.util.HashMap;
+
+/**
+ * Glue between the restored wands and SPD systems that keep per-wand tables.
+ */
+public class ForkWands {
+
+	/**
+	 * Hook from ElementalBlast's static setup: cone visuals and damage for the restored wands.
+	 */
+	public static void registerElementalBlast( HashMap<Class<? extends Wand>, Integer> effectTypes,
+	                                           HashMap<Class<? extends Wand>, Float> damageFactors ){
+		effectTypes.put(WandOfBlink.class,          MagicMissile.PURPLE_CONE);
+		effectTypes.put(WandOfFlock.class,          MagicMissile.MAGIC_MISS_CONE);
+		effectTypes.put(WandOfTeleportation.class,  MagicMissile.WARD_CONE);
+		effectTypes.put(WandOfAvalanche.class,      MagicMissile.EARTH_CONE);
+
+		damageFactors.put(WandOfBlink.class,         0.5f);
+		damageFactors.put(WandOfFlock.class,         0f);
+		damageFactors.put(WandOfTeleportation.class, 0f);
+		damageFactors.put(WandOfAvalanche.class,     0.67f);
+	}
+
+	/**
+	 * Hook from ElementalBlast: extra effect on each char in the blast, for the restored wands.
+	 */
+	public static void elementalBlastOnChar( Class<? extends Wand> wandCls, Char ch, float effectMulti ){
+		if (ch == null || ch == Dungeon.hero || !ch.isAlive() || ch.alignment == Char.Alignment.ALLY) return;
+
+		if (wandCls == WandOfTeleportation.class){
+			WandOfTeleportation.sendAway(ch, Math.round(2*effectMulti));
+		} else if (wandCls == WandOfAvalanche.class){
+			CellEmitter.get( ch.pos ).start( Speck.factory( Speck.ROCK ), 0.07f, 3 );
+			Paralysis.prolong(ch, Paralysis.class, 2f*effectMulti);
+		} else if (wandCls == WandOfFlock.class){
+			if (Random.Float() < 0.5f*effectMulti){
+				WandOfFlock.spawnSheep(ch.pos, 2, 6);
+			}
+		}
+	}
+}

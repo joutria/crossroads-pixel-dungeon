@@ -1,0 +1,165 @@
+/*
+ * Pixel Dungeon
+ * Copyright (C) 2012-2015 Oleg Dolya
+ *
+ * Shattered Pixel Dungeon
+ * Copyright (C) 2014-2026 Evan Debenham
+ *
+ * Pixel dungeon fork additions
+ * Copyright (C) 2026 fork contributors
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>
+ */
+
+
+package com.shatteredpixel.shatteredpixeldungeon.fork.dev;
+
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.items.Ankh;
+import com.shatteredpixel.shatteredpixeldungeon.items.ArcaneResin;
+import com.shatteredpixel.shatteredpixeldungeon.items.EnergyCrystal;
+import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
+import com.shatteredpixel.shatteredpixeldungeon.items.Honeypot;
+import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.items.KingsCrown;
+import com.shatteredpixel.shatteredpixeldungeon.items.LiquidMetal;
+import com.shatteredpixel.shatteredpixeldungeon.items.Stylus;
+import com.shatteredpixel.shatteredpixeldungeon.items.TengusMask;
+import com.shatteredpixel.shatteredpixeldungeon.items.Torch;
+import com.shatteredpixel.shatteredpixeldungeon.items.bombs.ArcaneBomb;
+import com.shatteredpixel.shatteredpixeldungeon.items.bombs.Bomb;
+import com.shatteredpixel.shatteredpixeldungeon.items.bombs.Firebomb;
+import com.shatteredpixel.shatteredpixeldungeon.items.bombs.FlashBangBomb;
+import com.shatteredpixel.shatteredpixeldungeon.items.bombs.FrostBomb;
+import com.shatteredpixel.shatteredpixeldungeon.items.bombs.HolyBomb;
+import com.shatteredpixel.shatteredpixeldungeon.items.bombs.Noisemaker;
+import com.shatteredpixel.shatteredpixeldungeon.items.bombs.RegrowthBomb;
+import com.shatteredpixel.shatteredpixeldungeon.items.bombs.ShrapnelBomb;
+import com.shatteredpixel.shatteredpixeldungeon.items.bombs.SmokeBomb;
+import com.shatteredpixel.shatteredpixeldungeon.items.bombs.WoollyBomb;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.exotic.ExoticPotion;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ExoticScroll;
+import com.shatteredpixel.shatteredpixeldungeon.items.spells.Alchemize;
+import com.shatteredpixel.shatteredpixeldungeon.items.spells.BeaconOfReturning;
+import com.shatteredpixel.shatteredpixeldungeon.items.spells.CurseInfusion;
+import com.shatteredpixel.shatteredpixeldungeon.items.spells.MagicalInfusion;
+import com.shatteredpixel.shatteredpixeldungeon.items.spells.PhaseShift;
+import com.shatteredpixel.shatteredpixeldungeon.items.spells.ReclaimTrap;
+import com.shatteredpixel.shatteredpixeldungeon.items.spells.Recycle;
+import com.shatteredpixel.shatteredpixeldungeon.items.spells.SummonElemental;
+import com.shatteredpixel.shatteredpixeldungeon.items.spells.TelekineticGrab;
+import com.shatteredpixel.shatteredpixeldungeon.items.spells.UnstableSpell;
+import com.shatteredpixel.shatteredpixeldungeon.items.spells.WildEnergy;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
+import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollingGridPane;
+import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
+import com.watabou.noosa.audio.Sample;
+import com.watabou.utils.Reflection;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+
+/**
+ * Dev menu: every item in the game, grouped by type. Tap an item to get it, identified.
+ * Reads SPD's own loot tables, so new items from SPD updates and the fork's
+ * restored items show up here on their own.
+ */
+public class WndDevItems extends Window {
+
+	private static final int WIDTH = 125; //7 columns of 17px items
+
+	public WndDevItems(){
+		super();
+
+		int height = (int)Math.min(200, PixelScene.uiCamera.height * 0.8f);
+		resize(WIDTH, height);
+
+		ScrollingGridPane grid = new ScrollingGridPane();
+		add(grid);
+
+		grid.addHeader("_" + Messages.get(DevMenu.class, "items_title") + "_", 9, true);
+		grid.addHeader(Messages.get(DevMenu.class, "items_hint"), 6, true);
+
+		addGroup(grid, "cat_weapons", join(Generator.Category.WEP_T1, Generator.Category.WEP_T2,
+				Generator.Category.WEP_T3, Generator.Category.WEP_T4, Generator.Category.WEP_T5));
+		addGroup(grid, "cat_armor", join(Generator.Category.ARMOR));
+		addGroup(grid, "cat_missiles", join(Generator.Category.MIS_T1, Generator.Category.MIS_T2,
+				Generator.Category.MIS_T3, Generator.Category.MIS_T4, Generator.Category.MIS_T5));
+		addGroup(grid, "cat_wands", join(Generator.Category.WAND));
+		addGroup(grid, "cat_rings", join(Generator.Category.RING));
+		addGroup(grid, "cat_artifacts", join(Generator.Category.ARTIFACT));
+		addGroup(grid, "cat_trinkets", join(Generator.Category.TRINKET));
+
+		ArrayList<Class<?>> potions = join(Generator.Category.POTION);
+		potions.addAll(ExoticPotion.regToExo.values());
+		addGroup(grid, "cat_potions", potions);
+
+		ArrayList<Class<?>> scrolls = join(Generator.Category.SCROLL);
+		scrolls.addAll(ExoticScroll.regToExo.values());
+		addGroup(grid, "cat_scrolls", scrolls);
+
+		addGroup(grid, "cat_stones", join(Generator.Category.STONE));
+		addGroup(grid, "cat_seeds", join(Generator.Category.SEED));
+		addGroup(grid, "cat_food", join(Generator.Category.FOOD));
+
+		addGroup(grid, "cat_bombs", new ArrayList<Class<?>>(Arrays.asList(
+				Bomb.class, Firebomb.class, FrostBomb.class, FlashBangBomb.class, HolyBomb.class,
+				Noisemaker.class, RegrowthBomb.class, ShrapnelBomb.class, SmokeBomb.class,
+				WoollyBomb.class, ArcaneBomb.class)));
+
+		addGroup(grid, "cat_spells", new ArrayList<Class<?>>(Arrays.asList(
+				PhaseShift.class, TelekineticGrab.class, WildEnergy.class, BeaconOfReturning.class,
+				SummonElemental.class, MagicalInfusion.class, CurseInfusion.class, Alchemize.class,
+				Recycle.class, ReclaimTrap.class, UnstableSpell.class)));
+
+		addGroup(grid, "cat_misc", new ArrayList<Class<?>>(Arrays.asList(
+				Ankh.class, Honeypot.class, TengusMask.class, KingsCrown.class, Torch.class,
+				Stylus.class, ArcaneResin.class, LiquidMetal.class, EnergyCrystal.class)));
+
+		grid.setRect(0, 0, width, height);
+	}
+
+	private static ArrayList<Class<?>> join( Generator.Category... cats ){
+		ArrayList<Class<?>> out = new ArrayList<>();
+		for (Generator.Category c : cats){
+			for (Class<?> cls : c.classes){
+				if (!out.contains(cls)) out.add(cls);
+			}
+		}
+		return out;
+	}
+
+	@SuppressWarnings("unchecked")
+	private void addGroup( ScrollingGridPane grid, String key, ArrayList<Class<?>> classes ){
+		grid.addHeader("_" + Messages.get(DevMenu.class, key) + ":_");
+		for (final Class<?> cls : classes){
+			if (!Item.class.isAssignableFrom(cls)) continue;
+			Item sample = (Item) Reflection.newInstance(cls);
+			if (sample == null) continue;
+			grid.addItem(new ScrollingGridPane.GridItem(new ItemSprite(sample)){
+				@Override
+				public boolean onClick( float x, float y ) {
+					if (inside(x, y)) {
+						Sample.INSTANCE.play(Assets.Sounds.ITEM);
+						DevMenu.giveItem((Class<? extends Item>) cls);
+						return true;
+					}
+					return false;
+				}
+			});
+		}
+	}
+}

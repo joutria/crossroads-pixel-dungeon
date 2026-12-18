@@ -1,0 +1,169 @@
+/*
+ * Pixel Dungeon
+ * Copyright (C) 2012-2015 Oleg Dolya
+ *
+ * Shattered Pixel Dungeon
+ * Copyright (C) 2014-2026 Evan Debenham
+ *
+ * Pixel dungeon fork additions
+ * Copyright (C) 2026 fork contributors
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>
+ */
+
+
+package com.shatteredpixel.shatteredpixeldungeon.fork.dev;
+
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Acidic;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Albino;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ArmoredBrute;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Bandit;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Bat;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Brute;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CausticSlime;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Crab;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DM100;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DM200;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DM201;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Elemental;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Eye;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Ghoul;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Gnoll;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.GnollExile;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Golem;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Guard;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.HermitCrab;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Monk;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Necromancer;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Piranha;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RipperDemon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Scorpio;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Senior;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Shaman;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Skeleton;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Slime;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Snake;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.SpectralNecromancer;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Spinner;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Succubus;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Swarm;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Thief;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Warlock;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Wraith;
+import com.shatteredpixel.shatteredpixeldungeon.fork.elements.ExplosiveBarrel;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
+import com.shatteredpixel.shatteredpixeldungeon.ui.CheckBox;
+import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollingListPane;
+import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
+import com.watabou.utils.Reflection;
+
+/**
+ * Dev menu: pick an enemy, then tap a tile to spawn it there, awake and heading for you.
+ * "Force cunning" makes it avoid hazards and flee smartly, like the fork's cunning enemies.
+ */
+public class WndDevMobs extends Window {
+
+	private static final int WIDTH = 120;
+
+	//remembered while the game runs, so repeated spawns keep the same choice
+	private static boolean forceCunning = false;
+
+	@SuppressWarnings("unchecked")
+	private static final Class<? extends Mob>[][] GROUPS = new Class[][]{
+			//sewers
+			{ Rat.class, Albino.class, Snake.class, Gnoll.class, GnollExile.class, Swarm.class,
+					Crab.class, HermitCrab.class, Slime.class, CausticSlime.class },
+			//prison
+			{ Skeleton.class, Thief.class, Bandit.class, DM100.class, Guard.class,
+					Necromancer.class, SpectralNecromancer.class },
+			//caves
+			{ Bat.class, Brute.class, ArmoredBrute.class, Shaman.RedShaman.class, Shaman.BlueShaman.class,
+					Shaman.PurpleShaman.class, Spinner.class, DM200.class, DM201.class },
+			//city
+			{ Ghoul.class, Elemental.FireElemental.class, Elemental.FrostElemental.class,
+					Elemental.ShockElemental.class, Elemental.ChaosElemental.class, Warlock.class,
+					Monk.class, Senior.class, Golem.class },
+			//halls
+			{ Succubus.class, Eye.class, Scorpio.class, Acidic.class, RipperDemon.class },
+			//other
+			{ Piranha.class, Wraith.class, ExplosiveBarrel.class }
+	};
+
+	private static final String[] GROUP_KEYS = new String[]{
+			"mobs_sewers", "mobs_prison", "mobs_caves", "mobs_city", "mobs_halls", "mobs_other"
+	};
+
+	public WndDevMobs(){
+		super();
+
+		int height = (int)Math.min(200, PixelScene.uiCamera.height * 0.8f);
+
+		CheckBox cunning = new CheckBox( Messages.get(DevMenu.class, "force_cunning") ){
+			@Override
+			protected void onClick() {
+				super.onClick();
+				forceCunning = checked();
+			}
+		};
+		cunning.checked(forceCunning);
+		cunning.setRect(0, 0, WIDTH, 16);
+		add(cunning);
+
+		ScrollingListPane list = new ScrollingListPane();
+		add(list);
+
+		list.addTitle(Messages.get(DevMenu.class, "mobs_hint"));
+
+		for (int g = 0; g < GROUPS.length; g++){
+			list.addTitle(Messages.get(DevMenu.class, GROUP_KEYS[g]));
+			for (final Class<? extends Mob> cls : GROUPS[g]){
+				Mob sample = Reflection.newInstance(cls);
+				if (sample == null) continue;
+				list.addItem(new ScrollingListPane.ListItem(sample.sprite(), null,
+						Messages.titleCase(sample.name())){
+					@Override
+					public boolean onClick( float x, float y ) {
+						if (inside(x, y)) {
+							hide();
+							pickCell(cls);
+							return true;
+						}
+						return false;
+					}
+				});
+			}
+		}
+
+		resize(WIDTH, height);
+		list.setRect(0, cunning.bottom() + 2, WIDTH, height - cunning.bottom() - 2);
+	}
+
+	private static void pickCell( final Class<? extends Mob> cls ){
+		GameScene.selectCell(new CellSelector.Listener() {
+			@Override
+			public void onSelect( Integer cell ) {
+				if (cell != null) DevMenu.spawnMob(cls, cell, forceCunning);
+			}
+			@Override
+			public String prompt() {
+				return Messages.get(DevMenu.class, "spawn_prompt");
+			}
+		});
+	}
+}

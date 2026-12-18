@@ -88,6 +88,31 @@ public class WndForkSettings extends Window {
 			pos = cb.bottom() + GAP;
 		}
 
+		//not a gameplay feature: shows the dev menu button in the in-game menu
+		CheckBox dev = new CheckBox( Messages.titleCase(Messages.get(ForkSettings.class, "dev_menu")) ){
+			@Override
+			protected void onClick() {
+				super.onClick();
+				ForkSettings.devMenu(checked());
+			}
+		};
+		dev.checked( ForkSettings.devMenu() );
+		dev.setRect( 0, pos + 2*GAP, WIDTH-16, BTN_HEIGHT );
+		add( dev );
+
+		IconButton devInfo = new IconButton(Icons.get(Icons.INFO)){
+			@Override
+			protected void onClick() {
+				super.onClick();
+				ShatteredPixelDungeon.scene().add(
+						new WndMessage(Messages.get(ForkSettings.class, "dev_menu_desc"))
+				);
+			}
+		};
+		devInfo.setRect(dev.right(), dev.top(), 16, BTN_HEIGHT);
+		add(devInfo);
+		pos = dev.bottom() + GAP;
+
 		resize( WIDTH, (int)pos );
 	}
 }

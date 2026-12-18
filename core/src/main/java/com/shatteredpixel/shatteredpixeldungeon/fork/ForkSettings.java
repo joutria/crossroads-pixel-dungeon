@@ -44,7 +44,9 @@ public class ForkSettings extends GameSettings {
 		//Lloyd's Beacon (same floor only) and Cape of Thorns join the artifact pool
 		RESTORED_ARTIFACTS ( "restored_artifacts", true ),
 		//ice, gas explosions, oil, steam and explosive barrels
-		ELEMENT_COMBOS  ( "element_combos", true );
+		ELEMENT_COMBOS  ( "element_combos", true ),
+		//per-enemy elemental weaknesses, and extra shock damage in water
+		ELEMENT_WEAKNESS ( "element_weakness", true );
 
 		public final String key;
 		public final boolean defaultOn;

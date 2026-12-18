@@ -1,0 +1,78 @@
+# Keeping this fork up to date with Shattered Pixel Dungeon
+
+This repository is a personal fork of
+[Shattered Pixel Dungeon](https://github.com/00-Evan/shattered-pixel-dungeon) (SPD).
+Our own changes live on `master`, and each official SPD release is merged in on top.
+
+## Getting an APK
+
+Every push builds a debug APK on GitHub Actions.
+
+1. Open the **Actions** tab, pick the latest **Build Android APK** run.
+2. Download the `debug-apk-...` artifact (a zip), unzip it, and copy the `.apk` to the phone.
+3. On the phone, allow "Install unknown apps" for your file manager, then tap the APK.
+
+The debug build uses the package `com.shatteredpixel.shatteredpixeldungeon.indev`, so it
+installs **next to** the official game and keeps its own saves.
+You can also start a build by hand: Actions > Build Android APK > Run workflow.
+
+## Pulling in a new SPD release
+
+SPD tags each release (`v4.0.4`, `v4.1.0`, ...). We merge tags, not upstream `master`,
+because `master` often holds unfinished beta work.
+
+One-time setup on a computer:
+
+```
+git clone https://github.com/joutria/shattered-pixel-dungeon.git
+cd shattered-pixel-dungeon
+git remote add upstream https://github.com/00-Evan/shattered-pixel-dungeon.git
+```
+
+Each new release:
+
+```
+git checkout master
+git pull
+tools/sync-upstream.sh          # newest release tag, or: tools/sync-upstream.sh v4.1.0
+git push
+```
+
+If the script reports conflicts, fix the listed files (keep both SPD's change and ours),
+then `git add` them, `git commit`, and `git push`. `git merge --abort` cancels.
+After pushing, check that the Actions build is green and play a quick run.
+
+To see what a release changed before merging: `git log --oneline master..v4.1.0`.
+
+## Keeping our changes easy to merge
+
+Conflicts only happen where we and SPD edit the same lines. To keep them rare:
+
+- **Add, don't rewrite.** Put new items, mobs, and mechanics in new files where possible.
+  Prefer a new `Foo.java` over reworking SPD's existing classes.
+- **Keep edits to SPD files small.** When we must touch an SPD file, change as few lines
+  as possible and mark them with a `// FORK:` comment so they are easy to find
+  (`git grep "FORK:"`).
+- **New text goes in new message files** or at the end of existing `.properties` files.
+- **Restored/removed SPD content:** copy the old class back in from an older tag
+  (for example `git show v0.9.4:core/src/.../Foo.java`) into a new file, rather than
+  reverting SPD commits.
+- **One feature per branch/PR**, merged into `master` when it works. Smaller changes,
+  easier conflicts.
+- **Merge each SPD release soon after it ships.** Small, frequent merges are much easier
+  than catching up on several releases at once.
+- Keep a short list of what we changed in `docs/fork/CHANGES.md`.
+
+## Before sharing builds with friends (later)
+
+Covered by SPD's own guide, [docs/recommended-changes.md](../recommended-changes.md). In short:
+
+- Change `appName` and `appPackageName` in the root `build.gradle`, so the game has its
+  own name and installs next to official SPD (e.g. `com.joutria.<gamename>`).
+- Change `appDevEmail`, the icons in `android/src/main/res`, and the title banner.
+- Point or disable the update checker (`services/updates/githubUpdates`) and the news feed.
+- Keep `appVersionCode` at SPD's value or higher; never lower it.
+- Release APKs must be signed with your own key; keep that key safe and out of git,
+  or friends will have to uninstall to update.
+- SPD is GPLv3: anyone you give the APK to is entitled to the source, which this
+  repository already covers.

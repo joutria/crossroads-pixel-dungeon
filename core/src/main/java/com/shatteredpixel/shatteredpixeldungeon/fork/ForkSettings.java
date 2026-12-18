@@ -42,7 +42,9 @@ public class ForkSettings extends GameSettings {
 		//Blink, Flock, Teleportation and Avalanche wands can drop
 		RESTORED_WANDS  ( "restored_wands", true ),
 		//Lloyd's Beacon (same floor only) and Cape of Thorns join the artifact pool
-		RESTORED_ARTIFACTS ( "restored_artifacts", true );
+		RESTORED_ARTIFACTS ( "restored_artifacts", true ),
+		//ice, gas explosions, oil, steam and explosive barrels
+		ELEMENT_COMBOS  ( "element_combos", true );
 
 		public final String key;
 		public final boolean defaultOn;

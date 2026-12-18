@@ -24,6 +24,7 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.blobs;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.effects.BlobEmitter;
+import com.shatteredpixel.shatteredpixeldungeon.fork.elements.ElementReactions;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Notes;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.watabou.utils.Bundle;
@@ -129,6 +130,8 @@ public class Blob extends Actor {
 				Dungeon.level.updateCellFlags(i);
 			}
 			cellsToFlagUpdate.clear();
+
+			ElementReactions.afterTick(this); //fork: element combos (gas explosions, oil, steam, ice)
 			
 		} else {
 			if (!area.isEmpty()) {

@@ -43,6 +43,8 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ghost;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Imp;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Wandmaker;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ai.HazardAI;
+import com.shatteredpixel.shatteredpixeldungeon.fork.elements.ForkLevelFeatures;
 import com.shatteredpixel.shatteredpixeldungeon.items.Amulet;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
@@ -396,6 +398,7 @@ public class Dungeon {
 		Statistics.qualifiedForBossRemainsBadge = false;
 		
 		level.create();
+		ForkLevelFeatures.decorate(level); //fork: explosive barrels and oil
 		
 		if (branch == 0) Statistics.qualifiedForNoKilling = !bossLevel();
 		Statistics.qualifiedForBossChallengeBadge = false;
@@ -1048,6 +1051,7 @@ public class Dungeon {
 		}
 
 		ch.modifyPassable(passable);
+		HazardAI.modifyPassable(ch, passable); //fork: enemies avoid harmful blobs
 
 		if (chars) {
 			for (Char c : Actor.chars()) {

@@ -22,6 +22,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.WaterOfAwareness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.WaterOfHealth;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.WellWater;
@@ -52,6 +53,7 @@ public class MagicWellRoom extends SpecialRoom {
 			overrideWater != null ?
 			overrideWater :
 			(Class<? extends WellWater>)Random.element( WATERS );
+		waterClass = ForkHooks.wellWater(waterClass, overrideWater != null); //fork: Well of Transmutation
 			
 		
 		WellWater.seed(c.x + level.width() * c.y, 1, waterClass, level);

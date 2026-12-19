@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.potions;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.elements.WaterPotions;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
@@ -47,10 +48,11 @@ public class PotionOfLiquidFlame extends Potion {
 			Sample.INSTANCE.play( Assets.Sounds.BURNING );
 		}
 
+		int amount = WaterPotions.liquidFlameAmount( cell, 2 ); //fork: weaker near water, fizzles on it
 		for (int offset : PathFinder.NEIGHBOURS9){
-			if (!Dungeon.level.solid[cell+offset]) {
+			if (!Dungeon.level.solid[cell+offset] && amount > 0) {
 
-				GameScene.add(Blob.seed(cell + offset, 2, Fire.class));
+				GameScene.add(Blob.seed(cell + offset, amount, Fire.class));
 
 			}
 		}

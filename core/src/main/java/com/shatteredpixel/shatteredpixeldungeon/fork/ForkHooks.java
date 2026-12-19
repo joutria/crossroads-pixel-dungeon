@@ -24,8 +24,28 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork;
 
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.WellWater;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hunger;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Light;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.fork.hero.DayNight;
+import com.shatteredpixel.shatteredpixeldungeon.fork.hero.Lantern;
+import com.shatteredpixel.shatteredpixeldungeon.fork.hero.Pressure;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.GoldPlatedStatue;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.Relic;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.restored.Blinding;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.restored.Stunning;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.restored.WaterOfTransmutation;
+import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
+import com.watabou.utils.Bundle;
+import com.watabou.utils.Random;
+
+import java.util.List;
 
 /**
  * Entry points for the one-line hooks the fork places in SPD's own files.
@@ -36,5 +56,87 @@ public class ForkHooks {
 	//Gold.doPickUp: returns the amount of gold actually gained
 	public static int goldPickedUp( Hero hero, int quantity ){
 		return quantity + GoldPlatedStatue.bonusFor(hero, quantity);
+	}
+
+	//Weapon.Enchantment.randomUncommon: adds the restored enchantments to the uncommon pool
+	public static void addUncommonEnchants( List<Class<?>> enchants ){
+		if (ForkSettings.on(ForkSettings.Feature.OLD_ENCHANTMENTS)){
+			enchants.add(Stunning.class);
+			enchants.add(Blinding.class);
+		}
+	}
+
+	//MagicWellRoom.paint: sometimes swaps the well for a Well of Transmutation
+	public static Class<? extends WellWater> wellWater( Class<? extends WellWater> water, boolean forced ){
+		if (!forced && ForkSettings.on(ForkSettings.Feature.TRANSMUTATION_WELL) && Random.Int(3) == 0){
+			return WaterOfTransmutation.class;
+		}
+		return water;
+	}
+
+	//Dungeon.switchLevel (also runs when a saved game is loaded): makes sure the hero has the fork's trackers
+	public static void levelSwitched( Hero hero ){
+		if (hero.buff(Pressure.class) == null) Buff.affect(hero, Pressure.class);
+		if (hero.buff(DayNight.class) == null) Buff.affect(hero, DayNight.class);
+		hero.viewDistance = DayNight.heroSight(hero);
+	}
+
+	//GameScene, first visit to a floor: announce the fork's floor feelings
+	public static void floorEntered(){
+		ForkFeelings.announce();
+	}
+
+	//Hero.damage, after damage is applied
+	public static void heroDamaged( Hero hero, int damage, Object src ){
+		if (damage <= 0) return;
+		Pressure p = hero.buff(Pressure.class);
+		if (p == null || src instanceof Pressure || src instanceof Hunger) return;
+		float amount = src instanceof Char ? 1f : 0.5f;
+		if (damage >= hero.HT * 0.15f) amount += 4f;
+		//hit by something you couldn't see coming
+		if (src instanceof Char && ((Char) src).sprite != null && !((Char) src).sprite.visible) amount += 5f;
+		p.add(amount);
+	}
+
+	//Hero.attackSkill and Hero.defenseSkill: nervous heroes fight a little worse
+	public static float heroCombatMulti( Hero hero ){
+		Pressure p = hero.buff(Pressure.class);
+		return p == null ? 1f : p.combatMulti();
+	}
+
+	//Hunger.satisfy: eating calms you down
+	public static void ateFood( Char ch, float energy ){
+		Pressure p = ch.buff(Pressure.class);
+		if (p != null && energy > 0) p.add(-Math.min(20f, energy / 15f));
+	}
+
+	//Mob.die, before anything else
+	public static void mobDied( Mob mob, Object cause ){
+		Relic.onMobDeath(mob, cause);
+		if (mob.alignment == Char.Alignment.ENEMY && Dungeon.hero != null){
+			Pressure p = Dungeon.hero.buff(Pressure.class);
+			if (p != null && Dungeon.level.distance(mob.pos, Dungeon.hero.pos) <= 8) p.add(-2f);
+		}
+	}
+
+	//Char.stealth: terrain, darkness and lanterns change how easily the hero is noticed
+	public static float stealth( Char ch, float stealth ){
+		if (!(ch instanceof Hero) || !ForkSettings.on(ForkSettings.Feature.STEALTH_LANTERN)) return stealth;
+		if (Dungeon.level == null || ch.pos < 0) return stealth;
+		int t = Dungeon.level.map[ch.pos];
+		if (t == Terrain.HIGH_GRASS || t == Terrain.FURROWED_GRASS) stealth += 2;
+		boolean lit = Lantern.lit(ch) || ch.buff(Light.class) != null;
+		if (Lantern.lit(ch)) stealth -= 3;
+		else if (!lit && DayNight.isNight()) stealth += 1;
+		return stealth;
+	}
+
+	//Item.storeInBundle / restoreFromBundle: fork data that rides along with an item
+	public static void storeItem( Item item, Bundle bundle ){
+		Relic.store(item, bundle);
+	}
+
+	public static void restoreItem( Item item, Bundle bundle ){
+		Relic.restore(item, bundle);
 	}
 }

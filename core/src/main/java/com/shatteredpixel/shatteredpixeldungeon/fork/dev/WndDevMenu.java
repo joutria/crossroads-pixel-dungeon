@@ -139,6 +139,21 @@ public class WndDevMenu extends Window {
 		}});
 		flush();
 
+		header("sec_fork");
+		button("time_night", new Runnable() { public void run() {
+			DevMenu.skipTo(true);
+		}});
+		button("time_day", new Runnable() { public void run() {
+			DevMenu.skipTo(false);
+		}});
+		button("pressure_up", new Runnable() { public void run() {
+			DevMenu.addPressure(30);
+		}});
+		button("pressure_reset", new Runnable() { public void run() {
+			DevMenu.addPressure(-100);
+		}});
+		flush();
+
 		resize( WIDTH, (int)pos );
 	}
 

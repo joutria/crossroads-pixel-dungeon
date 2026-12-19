@@ -64,6 +64,9 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Thief;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Warlock;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Wraith;
 import com.shatteredpixel.shatteredpixeldungeon.fork.elements.ExplosiveBarrel;
+import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.AbyssWarrior;
+import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.GlowWorm;
+import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.WandGuard;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -102,11 +105,13 @@ public class WndDevMobs extends Window {
 			//halls
 			{ Succubus.class, Eye.class, Scorpio.class, Acidic.class, RipperDemon.class },
 			//other
-			{ Piranha.class, Wraith.class, ExplosiveBarrel.class }
+			{ Piranha.class, Wraith.class, ExplosiveBarrel.class },
+			//fork enemies and allies
+			{ WandGuard.class, GlowWorm.class, AbyssWarrior.class, AbyssWarrior.Hostile.class }
 	};
 
 	private static final String[] GROUP_KEYS = new String[]{
-			"mobs_sewers", "mobs_prison", "mobs_caves", "mobs_city", "mobs_halls", "mobs_other"
+			"mobs_sewers", "mobs_prison", "mobs_caves", "mobs_city", "mobs_halls", "mobs_other", "mobs_fork"
 	};
 
 	public WndDevMobs(){

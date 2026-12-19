@@ -26,6 +26,12 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.dev;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.fork.hero.CeremonialDagger;
+import com.shatteredpixel.shatteredpixeldungeon.fork.hero.Lantern;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.EyesOfElder;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.Relic;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.restored.PotionOfMight;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.restored.ScrollOfMagicalInfusion;
 import com.shatteredpixel.shatteredpixeldungeon.items.Ankh;
 import com.shatteredpixel.shatteredpixeldungeon.items.ArcaneResin;
 import com.shatteredpixel.shatteredpixeldungeon.items.EnergyCrystal;
@@ -128,6 +134,10 @@ public class WndDevItems extends Window {
 		addGroup(grid, "cat_misc", new ArrayList<Class<?>>(Arrays.asList(
 				Ankh.class, Honeypot.class, TengusMask.class, KingsCrown.class, Torch.class,
 				Stylus.class, ArcaneResin.class, LiquidMetal.class, EnergyCrystal.class)));
+
+		addGroup(grid, "cat_fork", new ArrayList<Class<?>>(Arrays.asList(
+				EyesOfElder.class, PotionOfMight.class, ScrollOfMagicalInfusion.class, Relic.class,
+				Lantern.class, CeremonialDagger.class)));
 
 		grid.setRect(0, 0, width, height);
 	}

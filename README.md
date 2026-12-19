@@ -1,48 +1,80 @@
-# Shattered Pixel Dungeon
+# Shattered Pixel Dungeon (fork de joutria)
 
-[Shattered Pixel Dungeon](https://shatteredpixel.com/shatteredpd/) is an open-source traditional roguelike dungeon crawler with randomized levels and enemies, and hundreds of items to collect and use. It's based on the [source code of Pixel Dungeon](https://github.com/00-Evan/pixel-dungeon-gradle), by [Watabou](https://watabou.itch.io/).
+Versión personal de [Shattered Pixel Dungeon](https://shatteredpixel.com/shatteredpd/) (SPD) para jugar en
+Android con amigos. Parte del SPD oficial y le añade objetos que SPD quitó, ideas sacadas de otros forks de
+Pixel Dungeon y mecánicas nuevas de elementos y de inteligencia de enemigos.
 
-Shattered Pixel Dungeon currently compiles for Android, iOS, and Desktop platforms. You can find official releases of the game on:
+- **Base actual:** SPD v4.0.4
+- **Plataforma:** Android (APK)
+- **Todo lo nuevo se puede apagar** desde el botón de la esquina superior izquierda de la pantalla de título.
 
-[![Get it on Google Play](https://shatteredpixel.com/assets/images/badges/gplay.png)](https://play.google.com/store/apps/details?id=com.shatteredpixel.shatteredpixeldungeon)
-[![Download on the App Store](https://shatteredpixel.com/assets/images/badges/appstore.png)](https://apps.apple.com/app/shattered-pixel-dungeon/id1563121109)
-[![Steam](https://shatteredpixel.com/assets/images/badges/steam.png)](https://store.steampowered.com/app/1769170/Shattered_Pixel_Dungeon/)<br>
-[![GOG.com](https://shatteredpixel.com/assets/images/badges/gog.png)](https://www.gog.com/game/shattered_pixel_dungeon)
-[![Itch.io](https://shatteredpixel.com/assets/images/badges/itch.png)](https://shattered-pixel.itch.io/shattered-pixel-dungeon)
-[![Github Releases](https://shatteredpixel.com/assets/images/badges/github.png)](https://github.com/00-Evan/shattered-pixel-dungeon/releases)
+> Este es un proyecto **no oficial**. No tiene relación con Shattered Pixel o su autor (Evan Debenham), ni
+> cuenta con su apoyo. Parte del código de este fork se ha escrito con ayuda de IA, algo que el autor de SPD
+> rechaza expresamente, así que **no le escribas para pedir ayuda sobre este fork** ni le reportes fallos de
+> aquí. Los problemas de este fork van en los
+> [issues de este repositorio](https://github.com/joutria/shattered-pixel-dungeon/issues).
 
-- If you like this game, please consider [supporting me on Patreon](https://www.patreon.com/ShatteredPixel)!
-- There is an official blog for this project at [ShatteredPixel.com](https://www.shatteredpixel.com/blog/).
-- The game also has a translation project hosted on [Transifex](https://explore.transifex.com/shattered-pixel/shattered-pixel-dungeon/).
+## Qué cambia respecto a SPD
 
-## Notes for Developers:
+### Enemigos más listos
+- **Evitan peligros:** los enemigos "listos" (lanzadores de hechizos, ladrones, gólems, DM, elementales,
+  jefes, campeones y aliados) y alrededor de 1 de cada 5 enemigos normales "astutos" no atraviesan fuego,
+  gas, escarcha ni electricidad dañina.
+- **Huyen con cabeza:** si arden corren hacia el agua, y salen del gas dañino.
 
-(Last Updated December 2026)
+### Objetos recuperados
+- **Varitas:** Parpadeo (Blink), Rebaño (Flock), Teletransporte y Avalancha, eliminadas en SPD 0.3.0.
+- **Artefactos:** Baliza de Lloyd (solo dentro del mismo piso y nunca en la sala de un jefe) y Capa de Espinas.
 
-### Contributing
+### Elementos
+- **Combinaciones:** el gas tóxico explota con fuego, las manchas de aceite arden, el fuego junto al agua
+  genera vapor, el agua congelada se vuelve hielo resbaladizo y aparecen barriles explosivos desde el piso 2.
+- **Debilidades:** algunos enemigos reciben +50% de daño de fuego, hielo o electricidad, y cualquier cosa
+  dentro del agua recibe +50% de daño eléctrico.
 
-Thank you for the interest, but **this repository does not accept pull requests!** The code here is provided in hopes that others may find it useful for their own projects, not to allow community contribution. 
+### Menú de desarrollo
+Un botón "Dev menu" en el menú de partida para probar cosas: crear objetos y enemigos, colocar gases y
+elementos, modo dios, curar, subir de nivel, revelar el mapa, teletransportarse y saltar a cualquier piso.
+Viene activado en las versiones de prueba (debug) y desactivado en las versiones finales (release).
 
-Issue reports of all kinds (bug reports, feature requests, etc.) are welcome.
+La lista completa y técnica de cambios está en [docs/fork/CHANGES.md](docs/fork/CHANGES.md).
 
-### Use of Generative AI
+## Instalar en Android
 
-Shattered Pixel Dungeon is made by humans (me, I'm the human), for humans. Generative AI in its current form is privately owned technology built on mass-theft, which is actively attempting to replace the very people it has stolen from. **This project does not use genAI/LLMs in ANY way.**
+1. Entra en la pestaña **Actions** de este repositorio y abre la ejecución más reciente de
+   **Build Android APK** que esté en verde.
+2. Descarga el artefacto `debug-apk-...` (un zip) y descomprímelo.
+3. Pasa el `.apk` al móvil, permite "Instalar apps desconocidas" para tu gestor de archivos y ábrelo.
 
-If you are considering using genAI when making your own Pixel Dungeon version, **DON'T**. If you do use AI, do not message me asking for help, advice, permission, etc. I don't want anything to do with you.
+Se instala **al lado** del SPD oficial (paquete `com.shatteredpixel.shatteredpixeldungeon.indev`), con
+partidas guardadas separadas, así que no pierdes nada del juego original.
 
-### Documentation
+## Para desarrolladores
 
-If you'd like to work with the code, you can find the following guides in `/docs`:
-- [Quick Setup (desktop only)](docs/quick-setup.md)
-- [Getting Started](docs/getting-started.md)
-  - [Compiling for Desktop Platforms](docs/compiling-for-desktop.md)
-  - [Compiling for Android](docs/compiling-for-android.md)
-  - [Compiling for iOS](docs/compiling-for-ios.md)
-- [Recommended changes for making your own version](docs/recommended-changes.md)
-  - **This section has important details If you plan to distribute your PD version on storefronts like Google Play!**
-- There are also some doc pages to help make working with the code easier:
-  - [Working with Messages](docs/working-with-messages.md)
-  - [Working with Sprites](docs/working-with-sprites.md)
+- **Organización del código:** todo lo del fork vive en
+  `core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/fork/`. Los archivos de SPD solo llevan
+  enganches de una línea marcados con `//fork:`, para que las actualizaciones de SPD den pocos conflictos.
+  Los interruptores de cada función están en `fork/ForkSettings.java`, los textos en
+  `core/src/main/assets/messages/custom/` y los sprites en `core/src/main/assets/custom/`.
+- **Actualizar a una nueva versión de SPD:** se fusionan las etiquetas de versión oficiales (`v4.1.0`, ...)
+  con `tools/sync-upstream.sh`. Pasos en [docs/fork/UPDATING.md](docs/fork/UPDATING.md).
+- **Compilar:** cada push genera un APK con GitHub Actions (`.github/workflows/build-apk.yml`). Para
+  compilar en tu ordenador sirven las guías originales de SPD:
+  [Primeros pasos](docs/getting-started.md),
+  [Android](docs/compiling-for-android.md),
+  [Escritorio](docs/compiling-for-desktop.md).
+- Más guías de SPD en `docs/`: [mensajes](docs/working-with-messages.md),
+  [sprites](docs/working-with-sprites.md) y
+  [cambios recomendados para versiones propias](docs/recommended-changes.md).
 
-Please also feel free to message me if you'd like any help/advice working with the code, or have suggestions for other things you'd like to see explained here! I am actively trying to make Shattered's codebase easier for humans (not AI) to work with, and so I hope to continue expanding these docs where it makes sense to do so.
+## Créditos y licencia
+
+- [Shattered Pixel Dungeon](https://github.com/00-Evan/shattered-pixel-dungeon), de Evan Debenham
+  (Shattered Pixel). Si te gusta el juego, compra o apoya la
+  [versión oficial](https://shatteredpixel.com/shatteredpd/).
+- Basado a su vez en [Pixel Dungeon](https://github.com/00-Evan/pixel-dungeon-gradle), de
+  [Watabou](https://watabou.itch.io/).
+- Ideas tomadas de otros forks de Pixel Dungeon (Darkest Pixel Dungeon, YAPD, Experienced Pixel Dungeon,
+  Skillful Pixel Dungeon, Remixed Dungeon), reescritas para la base actual de SPD.
+
+Licencia GPL-3.0, igual que SPD. Ver [LICENSE.txt](LICENSE.txt).

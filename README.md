@@ -5,7 +5,7 @@ Android con amigos. Parte del SPD oficial y le añade objetos que SPD quitó, id
 Pixel Dungeon y mecánicas nuevas de elementos y de inteligencia de enemigos.
 
 - **Base actual:** SPD v4.0.4
-- **Plataforma:** Android (APK)
+- **Plataformas:** Android (APK) y PC de prueba (Windows y Linux)
 - **Todo lo nuevo se puede apagar** desde el botón de la esquina superior izquierda de la pantalla de título.
 
 > Este es un proyecto **no oficial**. No tiene relación con Shattered Pixel o su autor (Evan Debenham), ni
@@ -49,6 +49,18 @@ La lista completa y técnica de cambios está en [docs/fork/CHANGES.md](docs/for
 Se instala **al lado** del SPD oficial (paquete `com.shatteredpixel.shatteredpixeldungeon.indev`), con
 partidas guardadas separadas, así que no pierdes nada del juego original.
 
+## Jugar en PC (versión de prueba)
+
+1. Entra en la pestaña **Actions** y abre la ejecución más reciente de **Build PC version** que esté en verde.
+2. Descarga el artefacto de tu sistema:
+   - **Windows:** `spd-fork-windows-x64-...`. Descomprímelo y abre `Shattered Pixel Dungeon.exe`.
+   - **Linux:** `spd-fork-linux-x64-...`. Descomprime el zip y luego el `.tar.gz`
+     (`tar -xzf spd-fork-linux-x64.tar.gz`) y ejecuta `"Shattered Pixel Dungeon/bin/Shattered Pixel Dungeon"`.
+3. No hace falta instalar Java: cada versión lleva el suyo.
+
+Es una versión de prueba como el APK: trae el menú de desarrollo activado y todos los héroes desbloqueados.
+Guarda las partidas en una carpeta propia ("Shattered Pixel Dungeon INDEV"), separada del SPD oficial.
+
 ## Para desarrolladores
 
 - **Organización del código:** todo lo del fork vive en
@@ -58,7 +70,8 @@ partidas guardadas separadas, así que no pierdes nada del juego original.
   `core/src/main/assets/messages/custom/` y los sprites en `core/src/main/assets/custom/`.
 - **Actualizar a una nueva versión de SPD:** se fusionan las etiquetas de versión oficiales (`v4.1.0`, ...)
   con `tools/sync-upstream.sh`. Pasos en [docs/fork/UPDATING.md](docs/fork/UPDATING.md).
-- **Compilar:** cada push genera un APK con GitHub Actions (`.github/workflows/build-apk.yml`). Para
+- **Compilar:** cada push genera un APK y la versión de PC con GitHub Actions (`.github/workflows/build-apk.yml`
+  y `build-desktop.yml`). En local, `./gradlew -Pindev desktop:jpackageImage` crea la versión de PC de prueba. Para
   compilar en tu ordenador sirven las guías originales de SPD:
   [Primeros pasos](docs/getting-started.md),
   [Android](docs/compiling-for-android.md),

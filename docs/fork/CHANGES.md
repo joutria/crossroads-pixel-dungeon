@@ -4,6 +4,9 @@ Base: SPD v4.0.4
 
 ## Infrastructure
 - GitHub Actions workflow that builds a debug APK on every push (`.github/workflows/build-apk.yml`).
+- PC test build (`.github/workflows/build-desktop.yml`): self-contained Windows and Linux apps on every push.
+  `-Pindev` in `desktop/build.gradle` makes an INDEV desktop build like the debug APK (title
+  "Shattered Pixel Dungeon INDEV", so a separate save folder; debug update/news services).
 - `tools/sync-upstream.sh` and `docs/fork/UPDATING.md` for merging new SPD releases.
 
 ## Gameplay

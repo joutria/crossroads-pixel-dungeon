@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
@@ -66,6 +67,7 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.Wound;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkMobInfo;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ai.HazardAI;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ai.TerrainTactics;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.MasterThievesArmband;
@@ -307,6 +309,11 @@ public abstract class Mob extends Char {
 			move( hazardStep );
 			spend( 1 / speed() );
 			return moveSprite( oldPos, pos );
+		}
+		//fork: clever enemies use the terrain against the hero
+		if (TerrainTactics.tryAct(this)){
+			spend( TICK );
+			return true;
 		}
 
 		AiState curState = state;
@@ -1033,6 +1040,7 @@ public abstract class Mob extends Char {
 	
 	@Override
 	public void die( Object cause ) {
+		ForkHooks.mobDied(this, cause); //fork: relic drops, pressure
 
 		if (cause == Chasm.class){
 			//50% chance to round up, 50% to round down

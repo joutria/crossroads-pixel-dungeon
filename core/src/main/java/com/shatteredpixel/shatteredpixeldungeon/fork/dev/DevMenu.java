@@ -333,4 +333,22 @@ public class DevMenu {
 		InterlevelScene.returnPos = -1;
 		Game.switchScene(InterlevelScene.class);
 	}
+
+	//jumps the clock to the next night (or day), for testing the day and night cycle
+	public static void skipTo( boolean night ){
+		float t = com.shatteredpixel.shatteredpixeldungeon.Statistics.duration;
+		int len = com.shatteredpixel.shatteredpixeldungeon.fork.hero.DayNight.DAY_LENGTH;
+		float dayStart = (float)Math.floor(t / len) * len;
+		float target = dayStart + (night ? 900 : 0);
+		if (target <= t) target += len;
+		com.shatteredpixel.shatteredpixeldungeon.Statistics.duration = target;
+		com.shatteredpixel.shatteredpixeldungeon.utils.GLog.i(Messages.get(DevMenu.class, night ? "now_night" : "now_day"));
+	}
+
+	public static void addPressure( float amount ){
+		com.shatteredpixel.shatteredpixeldungeon.fork.hero.Pressure p =
+				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect(Dungeon.hero,
+						com.shatteredpixel.shatteredpixeldungeon.fork.hero.Pressure.class);
+		p.set(p.value() + amount);
+	}
 }

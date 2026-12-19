@@ -35,26 +35,66 @@ import com.watabou.utils.GameSettings;
  */
 public class ForkSettings extends GameSettings {
 
+	//features are grouped so the settings window stays short enough for phones
+	public enum Group {
+		AI_ELEMENTS ( "group_ai" ),
+		ITEMS       ( "group_items" ),
+		DARKEST     ( "group_darkest" ),
+		WORLD       ( "group_world" );
+
+		public final String key;
+		Group( String key ){ this.key = key; }
+	}
+
 	public enum Feature {
 		//enemies that avoid harmful fire and gas when pathing
-		HAZARD_AI       ( "hazard_ai",      true ),
+		HAZARD_AI       ( "hazard_ai",      true, Group.AI_ELEMENTS ),
 		//burning enemies run for water, gassed enemies run for clean air
-		SMART_FLEEING   ( "smart_fleeing",  true ),
-		//Blink, Flock, Teleportation and Avalanche wands can drop
-		RESTORED_WANDS  ( "restored_wands", true ),
-		//Lloyd's Beacon (same floor only) and Cape of Thorns join the artifact pool
-		RESTORED_ARTIFACTS ( "restored_artifacts", true ),
+		SMART_FLEEING   ( "smart_fleeing",  true, Group.AI_ELEMENTS ),
 		//ice, gas explosions, oil, steam and explosive barrels
-		ELEMENT_COMBOS  ( "element_combos", true ),
+		ELEMENT_COMBOS  ( "element_combos", true, Group.AI_ELEMENTS ),
 		//per-enemy elemental weaknesses, and extra shock damage in water
-		ELEMENT_WEAKNESS ( "element_weakness", true );
+		ELEMENT_WEAKNESS ( "element_weakness", true, Group.AI_ELEMENTS ),
+		//clever enemies use terrain against the hero: shock water, light grass and oil, kick barrels
+		TERRAIN_TACTICS ( "terrain_tactics", true, Group.AI_ELEMENTS ),
+		//liquid flame is weaker near water, storms stronger on it, and water douses fire
+		WATER_POTIONS   ( "water_potions",  true, Group.AI_ELEMENTS ),
+
+		//Blink, Flock, Teleportation and Avalanche wands can drop
+		RESTORED_WANDS  ( "restored_wands", true, Group.ITEMS ),
+		//Lloyd's Beacon (same floor only) and Cape of Thorns join the artifact pool
+		RESTORED_ARTIFACTS ( "restored_artifacts", true, Group.ITEMS ),
+		//Potion of Might and Scroll of Magical Infusion, in the fork's own list
+		RESTORED_CONSUMABLES ( "restored_consumables", true, Group.ITEMS ),
+		//Vorpal, Venomous, Dazzling, Eldritch and Stunning weapon enchantments
+		OLD_ENCHANTMENTS ( "old_enchantments", true, Group.ITEMS ),
+		//rare relic drops from enemies, used to bless weapons and armor up to 3 times
+		RELICS_BLESSING ( "relics_blessing", true, Group.ITEMS ),
+
+		//artifacts ported from Darkest Pixel Dungeon
+		DARKEST_ARTIFACTS ( "darkest_artifacts", true, Group.DARKEST ),
+		//a mild stress meter
+		PRESSURE        ( "pressure",       true, Group.DARKEST ),
+		//day, night and midnight change how far you see
+		DAY_NIGHT       ( "day_night",      true, Group.DARKEST ),
+		//Wand Guards and night-only Glow Worms
+		DARKEST_MOBS    ( "darkest_mobs",   true, Group.DARKEST ),
+
+		//flooded, haunted and overgrown floors
+		LEVEL_FEELINGS  ( "level_feelings", true, Group.WORLD ),
+		//terrain changes stealth; a lantern lights the way but gives you away
+		STEALTH_LANTERN ( "stealth_lantern", true, Group.WORLD ),
+		//the old Well of Transmutation room
+		TRANSMUTATION_WELL ( "transmutation_well", true, Group.WORLD );
 
 		public final String key;
 		public final boolean defaultOn;
+		public final Group group;
 
-		Feature( String key, boolean defaultOn ){
+		Feature( String key, boolean defaultOn, Group group ){
 			this.key = key;
 			this.defaultOn = defaultOn;
+			this.group = group;
 		}
 	}
 

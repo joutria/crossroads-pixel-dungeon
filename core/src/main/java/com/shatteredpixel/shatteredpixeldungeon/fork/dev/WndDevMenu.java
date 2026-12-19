@@ -43,12 +43,14 @@ import com.shatteredpixel.shatteredpixeldungeon.windows.WndBag;
  */
 public class WndDevMenu extends Window {
 
-	private static final int WIDTH      = 120;
-	private static final int BTN_HEIGHT = 18;
+	//three columns in landscape so the whole menu fits on short screens
+	private final int COLS       = PixelScene.landscape() ? 3 : 2;
+	private final int WIDTH      = COLS == 3 ? 180 : 120;
+	private static final int BTN_HEIGHT = 16;
 	private static final int GAP        = 2;
 
 	private float pos;
-	private RedButton pendingLeft;
+	private int col;
 
 	public WndDevMenu(){
 		super();
@@ -139,6 +141,21 @@ public class WndDevMenu extends Window {
 		}});
 		flush();
 
+		header("sec_fork");
+		button("time_night", new Runnable() { public void run() {
+			DevMenu.skipTo(true);
+		}});
+		button("time_day", new Runnable() { public void run() {
+			DevMenu.skipTo(false);
+		}});
+		button("pressure_up", new Runnable() { public void run() {
+			DevMenu.addPressure(30);
+		}});
+		button("pressure_reset", new Runnable() { public void run() {
+			DevMenu.addPressure(-100);
+		}});
+		flush();
+
 		resize( WIDTH, (int)pos );
 	}
 
@@ -152,7 +169,7 @@ public class WndDevMenu extends Window {
 		pos = txt.bottom() + GAP;
 	}
 
-	//buttons are laid out two per row; each one closes this window and runs its action
+	//buttons are laid out COLS per row; each one closes this window and runs its action
 	private void button( String key, final Runnable action ){
 		RedButton btn = new RedButton( Messages.get(DevMenu.class, key), 7 ){
 			@Override
@@ -162,19 +179,18 @@ public class WndDevMenu extends Window {
 			}
 		};
 		add( btn );
-		if (pendingLeft == null){
-			btn.setRect( 0, pos, (WIDTH - GAP) / 2f, BTN_HEIGHT );
-			pendingLeft = btn;
-		} else {
-			btn.setRect( pendingLeft.right() + GAP, pos, WIDTH - pendingLeft.right() - GAP, BTN_HEIGHT );
-			pendingLeft = null;
+		float w = (WIDTH - GAP * (COLS - 1)) / (float)COLS;
+		btn.setRect( col * (w + GAP), pos, w, BTN_HEIGHT );
+		col++;
+		if (col >= COLS){
+			col = 0;
 			pos += BTN_HEIGHT + GAP;
 		}
 	}
 
 	private void flush(){
-		if (pendingLeft != null){
-			pendingLeft = null;
+		if (col > 0){
+			col = 0;
 			pos += BTN_HEIGHT + GAP;
 		}
 	}

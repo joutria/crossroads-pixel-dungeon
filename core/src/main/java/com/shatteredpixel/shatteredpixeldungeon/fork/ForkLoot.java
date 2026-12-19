@@ -25,6 +25,16 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork;
 
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.FloorBeacon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.CloakOfSheep;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.CrackedCoin;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.EyeOfElderLeft;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.EyeOfElderRight;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.GoldPlatedStatue;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.HandOfElder;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.HandleOfAbyss;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.HeartOfSatan;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.ManifoldShield;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.HandOfMidas;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.WandOfAvalanche;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.WandOfBlink;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.WandOfFlock;
@@ -65,6 +75,13 @@ public class ForkLoot {
 
 		add(Generator.Category.ARTIFACT, FloorBeacon.class,     1, ForkSettings.Feature.RESTORED_ARTIFACTS);
 		add(Generator.Category.ARTIFACT, CapeOfThorns.class,    1, ForkSettings.Feature.RESTORED_ARTIFACTS);
+
+		//Darkest PD artifacts; the merged Eyes of the Elder only come from merging the two halves
+		for (Class<?> cls : new Class<?>[]{ CloakOfSheep.class, CrackedCoin.class, EyeOfElderLeft.class,
+				EyeOfElderRight.class, GoldPlatedStatue.class, HandOfElder.class, HandleOfAbyss.class,
+				HeartOfSatan.class, ManifoldShield.class, HandOfMidas.class }){
+			add(Generator.Category.ARTIFACT, cls, 0.5f, ForkSettings.Feature.DARKEST_ARTIFACTS);
+		}
 	}
 
 	private static void add( Generator.Category cat, Class<?> cls, float prob, ForkSettings.Feature feature ){

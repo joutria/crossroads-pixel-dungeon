@@ -1,0 +1,77 @@
+/*
+ * Pixel Dungeon
+ * Copyright (C) 2012-2015 Oleg Dolya
+ *
+ * Shattered Pixel Dungeon
+ * Copyright (C) 2014-2026 Evan Debenham
+ *
+ * Pixel dungeon fork additions
+ * Copyright (C) 2026 fork contributors
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>
+ */
+
+package com.shatteredpixel.shatteredpixeldungeon.fork;
+
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.elements.ForkLevelFeatures;
+import com.shatteredpixel.shatteredpixeldungeon.fork.hero.CeremonialDagger;
+import com.shatteredpixel.shatteredpixeldungeon.fork.hero.Lantern;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.restored.PotionOfMight;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.restored.ScrollOfMagicalInfusion;
+import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
+import com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel;
+import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
+import com.watabou.utils.Random;
+
+/**
+ * Everything the fork adds to a freshly generated floor, in one place.
+ * Hook from Dungeon.newLevel, right after level.create().
+ */
+public class ForkFloor {
+
+	public static void decorate( Level level ){
+		ForkLevelFeatures.decorate(level);
+
+		if (!(level instanceof RegularLevel) || Dungeon.branch != 0) return;
+
+		ForkFeelings.apply(level);
+		ForkMobsSpawner.populate(level);
+
+		//one lantern per run, on floor 2; one ceremonial dagger, on floor 4
+		if (Dungeon.depth == 2 && ForkSettings.on(ForkSettings.Feature.STEALTH_LANTERN)){
+			dropSomewhere(level, new Lantern());
+		}
+		if (Dungeon.depth == 4 && ForkSettings.on(ForkSettings.Feature.PRESSURE)){
+			dropSomewhere(level, new CeremonialDagger());
+		}
+
+		if (ForkSettings.on(ForkSettings.Feature.RESTORED_CONSUMABLES)){
+			//about one Potion of Might and two Scrolls of Magical Infusion per run, from the fork's own list
+			if (Random.Float() < 0.05f) dropSomewhere(level, new PotionOfMight());
+			if (Random.Float() < 0.08f) dropSomewhere(level, new ScrollOfMagicalInfusion());
+		}
+	}
+
+	public static void dropSomewhere( Level level, Item item ){
+		for (int tries = 0; tries < 30; tries++){
+			int cell = level.randomRespawnCell(null);
+			if (cell == -1) continue;
+			if (level.heaps.get(cell) != null || level.map[cell] == Terrain.ENTRANCE || level.map[cell] == Terrain.EXIT) continue;
+			level.drop(item, cell);
+			return;
+		}
+	}
+}

@@ -30,12 +30,15 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.CheckBox;
 import com.shatteredpixel.shatteredpixeldungeon.ui.IconButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
+import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
-import com.shatteredpixel.shatteredpixeldungeon.windows.WndMessage;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndMessage;
 
 /**
- * Lists every fork feature with a checkbox and an info button.
+ * The fork's feature switches. The main window lists the feature groups and the dev menu
+ * switch; each group opens its own window with a checkbox and an info button per feature,
+ * which keeps every window short enough for a phone screen.
  */
 public class WndForkSettings extends Window {
 
@@ -45,74 +48,90 @@ public class WndForkSettings extends Window {
 	private static final int GAP        = 1;
 
 	public WndForkSettings() {
+		this(null);
+	}
+
+	public WndForkSettings( final ForkSettings.Group group ) {
 		super();
 
-		RenderedTextBlock title = PixelScene.renderTextBlock( Messages.get(this, "title"), 12 );
+		String ttl = group == null ? Messages.get(this, "title") : Messages.get(ForkSettings.class, group.key);
+		RenderedTextBlock title = PixelScene.renderTextBlock( ttl, group == null ? 12 : 9 );
 		title.hardlight( TITLE_COLOR );
 		title.setPos( (WIDTH - title.width()) / 2, (TTL_HEIGHT - title.height()) / 2 );
 		PixelScene.align(title);
 		add( title );
 
-		RenderedTextBlock note = PixelScene.renderTextBlock( Messages.get(this, "note"), 6 );
-		note.maxWidth(WIDTH);
-		note.setPos(0, TTL_HEIGHT);
-		PixelScene.align(note);
-		add( note );
+		float pos = TTL_HEIGHT;
 
-		float pos = note.bottom() + 2*GAP;
-		for (final ForkSettings.Feature f : ForkSettings.Feature.values()) {
+		if (group == null) {
+			RenderedTextBlock note = PixelScene.renderTextBlock( Messages.get(this, "note"), 6 );
+			note.maxWidth(WIDTH);
+			note.setPos(0, pos);
+			PixelScene.align(note);
+			add( note );
+			pos = note.bottom() + 2*GAP;
 
-			CheckBox cb = new CheckBox( Messages.titleCase(Messages.get(ForkSettings.class, f.key)) ){
+			for (final ForkSettings.Group g : ForkSettings.Group.values()) {
+				RedButton btn = new RedButton( Messages.get(ForkSettings.class, g.key) ){
+					@Override
+					protected void onClick() {
+						super.onClick();
+						ShatteredPixelDungeon.scene().addToFront(new WndForkSettings(g));
+					}
+				};
+				btn.setRect(0, pos, WIDTH, BTN_HEIGHT);
+				add(btn);
+				pos = btn.bottom() + GAP;
+			}
+
+			//not a gameplay feature: shows the dev menu button in the in-game menu
+			CheckBox dev = new CheckBox( Messages.titleCase(Messages.get(ForkSettings.class, "dev_menu")) ){
 				@Override
 				protected void onClick() {
 					super.onClick();
-					ForkSettings.set(f, checked());
+					ForkSettings.devMenu(checked());
 				}
 			};
-			cb.checked( ForkSettings.on(f) );
-			cb.setRect( 0, pos, WIDTH-16, BTN_HEIGHT );
-			add( cb );
+			dev.checked( ForkSettings.devMenu() );
+			dev.setRect( 0, pos + 2*GAP, WIDTH-16, BTN_HEIGHT );
+			add( dev );
+			addInfo(dev, "dev_menu_desc");
+			pos = dev.bottom() + GAP;
 
-			IconButton info = new IconButton(Icons.get(Icons.INFO)){
-				@Override
-				protected void onClick() {
-					super.onClick();
-					ShatteredPixelDungeon.scene().add(
-							new WndMessage(Messages.get(ForkSettings.class, f.key + "_desc"))
-					);
-				}
-			};
-			info.setRect(cb.right(), pos, 16, BTN_HEIGHT);
-			add(info);
+		} else {
+			for (final ForkSettings.Feature f : ForkSettings.Feature.values()) {
+				if (f.group != group) continue;
 
-			pos = cb.bottom() + GAP;
+				CheckBox cb = new CheckBox( Messages.titleCase(Messages.get(ForkSettings.class, f.key)) ){
+					@Override
+					protected void onClick() {
+						super.onClick();
+						ForkSettings.set(f, checked());
+					}
+				};
+				cb.checked( ForkSettings.on(f) );
+				cb.setRect( 0, pos, WIDTH-16, BTN_HEIGHT );
+				add( cb );
+				addInfo(cb, f.key + "_desc");
+
+				pos = cb.bottom() + GAP;
+			}
 		}
 
-		//not a gameplay feature: shows the dev menu button in the in-game menu
-		CheckBox dev = new CheckBox( Messages.titleCase(Messages.get(ForkSettings.class, "dev_menu")) ){
-			@Override
-			protected void onClick() {
-				super.onClick();
-				ForkSettings.devMenu(checked());
-			}
-		};
-		dev.checked( ForkSettings.devMenu() );
-		dev.setRect( 0, pos + 2*GAP, WIDTH-16, BTN_HEIGHT );
-		add( dev );
+		resize( WIDTH, (int)pos );
+	}
 
-		IconButton devInfo = new IconButton(Icons.get(Icons.INFO)){
+	private void addInfo( CheckBox cb, final String descKey ){
+		IconButton info = new IconButton(Icons.get(Icons.INFO)){
 			@Override
 			protected void onClick() {
 				super.onClick();
 				ShatteredPixelDungeon.scene().add(
-						new WndMessage(Messages.get(ForkSettings.class, "dev_menu_desc"))
+						new WndMessage(Messages.get(ForkSettings.class, descKey))
 				);
 			}
 		};
-		devInfo.setRect(dev.right(), dev.top(), 16, BTN_HEIGHT);
-		add(devInfo);
-		pos = dev.bottom() + GAP;
-
-		resize( WIDTH, (int)pos );
+		info.setRect(cb.right(), cb.top(), 16, BTN_HEIGHT);
+		add(info);
 	}
 }

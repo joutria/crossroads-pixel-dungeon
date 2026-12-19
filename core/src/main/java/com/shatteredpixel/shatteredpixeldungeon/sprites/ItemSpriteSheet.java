@@ -880,6 +880,37 @@ public class ItemSpriteSheet {
 			assignItemRect(i, 14, 14);
 	}
 
+	//fork: Darkest PD artifacts, row 2 of custom/items_custom.png
+	private static final int FORK_DARKEST         = CUSTOM_THRESHOLD+16;
+	public static final int DARKEST_CLOAK_SHEEP     = FORK_DARKEST+0;
+	public static final int DARKEST_CRACKED_COIN    = FORK_DARKEST+1;
+	public static final int DARKEST_EYE_LEFT        = FORK_DARKEST+2;
+	public static final int DARKEST_EYE_RIGHT       = FORK_DARKEST+3;
+	public static final int DARKEST_EYES_ELDER      = FORK_DARKEST+4;
+	public static final int DARKEST_GOLD_STATUE     = FORK_DARKEST+5;
+	public static final int DARKEST_HAND_ELDER      = FORK_DARKEST+6;
+	public static final int DARKEST_HANDLE_ABYSS    = FORK_DARKEST+7;
+	public static final int DARKEST_HEART_SATAN     = FORK_DARKEST+8;
+	public static final int DARKEST_MANIFOLD_SHIELD = FORK_DARKEST+9;
+	public static final int DARKEST_HAND_MIDAS      = FORK_DARKEST+10;
+	public static final int DARKEST_DAGGER          = FORK_DARKEST+11;
+	public static final int DARKEST_LANTERN         = FORK_DARKEST+12;
+	static {
+		for (int i = FORK_DARKEST; i < FORK_DARKEST+16; i++)
+			assignItemRect(i, 16, 16);
+	}
+
+	//fork: restored consumables and relics, row 3 of custom/items_custom.png
+	private static final int FORK_MISC            = CUSTOM_THRESHOLD+32;
+	public static final int FORK_POTION_MIGHT       = FORK_MISC+0;
+	public static final int FORK_SCROLL_INFUSION    = FORK_MISC+1;
+	public static final int FORK_RELIC              = FORK_MISC+2;
+	public static final int FORK_BLESSING_OIL       = FORK_MISC+3;
+	static {
+		for (int i = FORK_MISC; i < FORK_MISC+16; i++)
+			assignItemRect(i, 16, 16);
+	}
+
 	//for smaller 8x8 icons that often accompany an item sprite
 	public static class Icons {
 

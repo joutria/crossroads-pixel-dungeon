@@ -19,3 +19,12 @@ one-line hooks marked `//fork:`.
 - **Element combos**: toxic gas explodes in fire, oil slicks burn, fire by water makes steam,
   frozen water becomes slippery ice, explosive barrels on floors 2+.
 - **Element weaknesses**: some enemies take +50% from fire, frost or shock; anything in water takes +50% shock.
+
+## Testing tools
+- **Dev menu** (`fork/dev/`): a "Dev menu" button in the in-game menu. Spawn any item (read from SPD's own
+  loot tables, so new SPD items appear automatically) or enemy (optionally forced cunning), place gases,
+  elements, water, grass and explosive barrels, kill all enemies, god mode, heal, levels, strength, gold,
+  upgrade/identify items, reveal the map, teleport and jump to any floor. On by default in debug builds and
+  off in release builds; the "Dev menu" checkbox in the title-screen fork window overrides that.
+  Hooks: `windows/WndGame.java` (button) and `actors/hero/Hero.java` (god mode). Spanish texts in
+  `messages/custom/custom_es.properties`.

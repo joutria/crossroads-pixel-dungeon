@@ -25,6 +25,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.dev.DevMenu;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene;
@@ -96,6 +97,8 @@ public class WndGame extends Window {
 			} );
 			curBtn.icon(Icons.get(Icons.RANKINGS));
 		}
+
+		if (DevMenu.enabled()) addButton( DevMenu.button(this) ); //fork: dev menu
 
 		// Main menu
 		addButton(curBtn = new RedButton(Messages.get(this, "menu")) {

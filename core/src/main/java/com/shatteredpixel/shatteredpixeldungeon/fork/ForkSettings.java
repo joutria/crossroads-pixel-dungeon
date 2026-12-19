@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork;
 
+import com.watabou.utils.DeviceCompat;
 import com.watabou.utils.GameSettings;
 
 /**
@@ -65,6 +66,17 @@ public class ForkSettings extends GameSettings {
 
 	public static void set( Feature f, boolean value ){
 		put( PREFIX + f.key, value );
+	}
+
+	//the in-game dev menu: on by default in debug (INDEV) builds, off in release builds
+	private static final String DEV_MENU = PREFIX + "dev_menu";
+
+	public static boolean devMenu(){
+		return getBoolean( DEV_MENU, DeviceCompat.isDebug() );
+	}
+
+	public static void devMenu( boolean value ){
+		put( DEV_MENU, value );
 	}
 
 }

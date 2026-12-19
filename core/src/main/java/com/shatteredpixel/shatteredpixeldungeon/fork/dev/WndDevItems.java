@@ -160,12 +160,32 @@ public class WndDevItems extends Window {
 			if (!Item.class.isAssignableFrom(cls)) continue;
 			Item sample = (Item) Reflection.newInstance(cls);
 			if (sample == null) continue;
+			final Item shown = sample;
+			//unknown potions, scrolls and rings show their real name here without being identified
+			final String name = shown.isIdentified() ? shown.name() : Messages.get(cls, "name");
+			final String info = shown.isIdentified() ? shown.info() : Messages.get(cls, "desc");
 			grid.addItem(new ScrollingGridPane.GridItem(new ItemSprite(sample)){
+				private final DevHover hover = new DevHover(Messages.titleCase(name));
+				{ add(hover); }
+
+				@Override
+				protected void layout() {
+					super.layout();
+					hover.setRect(x, y, width, height);
+				}
+
 				@Override
 				public boolean onClick( float x, float y ) {
 					if (inside(x, y)) {
-						Sample.INSTANCE.play(Assets.Sounds.ITEM);
-						DevMenu.giveItem((Class<? extends Item>) cls);
+						//say what it is first; taking it is a separate tap
+						WndDevPick.show(new ItemSprite(shown), name, info,
+								Messages.get(DevMenu.class, "take"), new Runnable() {
+									@Override
+									public void run() {
+										Sample.INSTANCE.play(Assets.Sounds.ITEM);
+										DevMenu.giveItem((Class<? extends Item>) cls);
+									}
+								}, null);
 						return true;
 					}
 					return false;

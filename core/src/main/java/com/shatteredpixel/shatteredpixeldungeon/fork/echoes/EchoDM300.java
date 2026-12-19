@@ -14,7 +14,6 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.DM300Sprite;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
@@ -27,7 +26,7 @@ import com.watabou.utils.Random;
 public class EchoDM300 extends EchoBoss {
 
 	{
-		spriteClass = DM300Sprite.class;
+		spriteClass = OldBossSprites.DM300.class;
 		HP = HT = 240;
 		defenseSkill = 18;
 		EXP = 30;

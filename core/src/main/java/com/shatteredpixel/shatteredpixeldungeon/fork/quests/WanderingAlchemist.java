@@ -9,7 +9,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.ShamanSprite;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 
 import java.util.ArrayList;
@@ -22,7 +21,7 @@ import java.util.ArrayList;
 public class WanderingAlchemist extends QuestNPC {
 
 	{
-		spriteClass = ShamanSprite.Purple.class;
+		spriteClass = NpcSprites.Alchemist.class;
 	}
 
 	public static final int RELICS_WANTED = 3;

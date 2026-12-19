@@ -1,57 +1,83 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.quests;
 
-import com.shatteredpixel.shatteredpixeldungeon.sprites.BruteSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.GhostSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.NecromancerSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.SeniorSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.StatueSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.ThiefSprite;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.MobSprite;
+import com.watabou.noosa.TextureFilm;
 
 /**
- * Recoloured SPD sprites for the fork's NPCs, until they get drawn properly.
- * Each one re-applies its tint whenever SPD resets the sprite's colour.
+ * Sprites for the fork's quest NPCs. Most come from Darkest Pixel Dungeon (GPL-3.0, by egoal),
+ * with the same frames its own sprite classes use. Textures are in assets/custom/dpd_*.png.
  */
 public class NpcSprites {
 
-	//Sister Ash: a pale robed priestess
-	public static class Ash extends NecromancerSprite {
-		public Ash(){ super(); paint(); }
-		@Override public void resetColor(){ super.resetColor(); paint(); }
-		private void paint(){ tint(0.95f, 0.9f, 0.85f, 0.55f); }
+	//an NPC sheet whose frames are w x h: the idle frames given, run and die reuse frame 0
+	public static abstract class Npc extends MobSprite {
+		protected void setup( String tex, int w, int h, int fps, Object... idleFrames ){
+			texture(tex);
+			TextureFilm frames = new TextureFilm(texture, w, h);
+			idle = new Animation(fps, true);
+			idle.frames(frames, idleFrames);
+			run = new Animation(20, true);
+			run.frames(frames, 0);
+			attack = run.clone();
+			die = new Animation(20, false);
+			die.frames(frames, 0);
+			play(idle);
+		}
 	}
 
-	//the Chronicler: an old monk in blue
-	public static class Chronicler extends SeniorSprite {
-		public Chronicler(){ super(); paint(); }
-		@Override public void resetColor(){ super.resetColor(); paint(); }
-		private void paint(){ tint(0.3f, 0.45f, 1f, 0.45f); }
+	//Sister Ash: DPD's scholar, a robed woman
+	public static class Ash extends Npc {
+		public Ash(){ super(); setup("custom/dpd_scholar.png", 12, 15, 2, 0, 1, 2, 3); }
 	}
 
-	//chained prisoner and the freed captive
-	public static class Prisoner extends BruteSprite {
-		public Prisoner(){ super(); paint(); }
-		@Override public void resetColor(){ super.resetColor(); paint(); }
-		private void paint(){ tint(0.5f, 0.45f, 0.4f, 0.4f); }
+	//the Chronicler: DPD's old alchemist in purple robes
+	public static class Chronicler extends Npc {
+		public Chronicler(){
+			super();
+			setup("custom/dpd_alchemist.png", 12, 14, 5,
+					0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 1, 2, 3, 4, 4, 4);
+		}
 	}
 
-	//lost adventurer
-	public static class Adventurer extends ThiefSprite {
-		public Adventurer(){ super(); paint(); }
-		@Override public void resetColor(){ super.resetColor(); paint(); }
-		private void paint(){ tint(0.2f, 0.6f, 0.3f, 0.45f); }
+	//the wandering alchemist: DPD's potion seller
+	public static class Alchemist extends Npc {
+		public Alchemist(){ super(); setup("custom/dpd_potion_seller.png", 12, 16, 1, 0, 1); }
 	}
 
-	//echo of the fallen hero
+	//lost adventurer: DPD's passerby
+	public static class Adventurer extends Npc {
+		public Adventurer(){ super(); setup("custom/dpd_passerby.png", 16, 16, 3, 0, 1, 2, 3); }
+	}
+
+	//chained prisoner and the freed captive: DPD's madman, with its full set of animations
+	public static class Prisoner extends MobSprite {
+		public Prisoner(){
+			super();
+			texture("custom/dpd_madman.png");
+			TextureFilm frames = new TextureFilm(texture, 12, 14);
+			idle = new Animation(8, true);
+			idle.frames(frames, 0, 0, 0, 0, 0, 0, 1, 1, 2);
+			run = new Animation(8, true);
+			run.frames(frames, 3, 4, 5, 6);
+			attack = new Animation(8, false);
+			attack.frames(frames, 10, 11, 12);
+			zap = attack.clone();
+			die = new Animation(8, false);
+			die.frames(frames, 7, 8, 9);
+			play(idle);
+		}
+	}
+
+	//oath altar: DPD's angel statue
+	public static class Altar extends Npc {
+		public Altar(){ super(); setup("custom/dpd_statuary.png", 14, 16, 10, 0); }
+	}
+
+	//echo of the fallen hero: SPD's ghost in gold
 	public static class Echo extends GhostSprite {
 		public Echo(){ super(); paint(); }
 		@Override public void resetColor(){ super.resetColor(); paint(); }
 		private void paint(){ tint(1f, 0.8f, 0.3f, 0.5f); }
-	}
-
-	//oath altar: a golden statue
-	public static class Altar extends StatueSprite {
-		public Altar(){ super(); paint(); }
-		@Override public void resetColor(){ super.resetColor(); paint(); }
-		private void paint(){ tint(1f, 0.8f, 0.2f, 0.5f); }
 	}
 }

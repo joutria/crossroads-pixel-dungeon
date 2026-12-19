@@ -12,7 +12,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Ooze;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.FistSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.LarvaSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.YogSprite;
 import com.watabou.utils.Bundle;
@@ -141,7 +140,7 @@ public class EchoYog extends EchoBoss {
 	//sets things on fire and leaves a trail of flames
 	public static class BurningFist extends Fist {
 		{
-			spriteClass = FistSprite.Burning.class;
+			spriteClass = OldBossSprites.BurningFist.class;
 			immunities.add(Fire.class);
 			immunities.add(Burning.class);
 		}
@@ -163,7 +162,7 @@ public class EchoYog extends EchoBoss {
 	//regenerates and spreads ooze and toxic gas
 	public static class RottingFist extends Fist {
 		{
-			spriteClass = FistSprite.Rotting.class;
+			spriteClass = OldBossSprites.RottingFist.class;
 			immunities.add(ToxicGas.class);
 		}
 

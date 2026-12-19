@@ -133,8 +133,11 @@ public class MagmaColossus extends Mob {
 	}
 
 	public static class Sprite extends GolemSprite {
-		public Sprite(){ super(); paint(); }
-		@Override public void resetColor(){ super.resetColor(); paint(); }
-		private void paint(){ tint(1f, 0.3f, 0f, 0.55f); }
+		//SPD's own sprite, recoloured: custom/fork_magma_colossus.png
+		public Sprite(){
+			super();
+			texture("custom/fork_magma_colossus.png");
+			play(idle, true);
+		}
 	}
 }

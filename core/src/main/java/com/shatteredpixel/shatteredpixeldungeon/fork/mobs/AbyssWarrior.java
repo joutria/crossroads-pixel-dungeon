@@ -27,7 +27,6 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.mobs;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.DirectableAlly;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.SkeletonSprite;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
 
@@ -98,16 +97,21 @@ public class AbyssWarrior extends DirectableAlly {
 		lifespan = bundle.getFloat(LIFESPAN);
 	}
 
-	public static class Sprite extends SkeletonSprite {
+	//Darkest Pixel Dungeon's original abyss hero sprite (GPL-3.0), custom/dpd_abyss_hero.png
+	public static class Sprite extends com.shatteredpixel.shatteredpixeldungeon.sprites.MobSprite {
 		public Sprite(){
 			super();
-			tint(0.35f, 0.1f, 0.55f, 0.55f);
-		}
-
-		@Override
-		public void resetColor() {
-			super.resetColor();
-			tint(0.35f, 0.1f, 0.55f, 0.55f);
+			texture("custom/dpd_abyss_hero.png");
+			com.watabou.noosa.TextureFilm frames = new com.watabou.noosa.TextureFilm(texture, 16, 16);
+			idle = new Animation(2, true);
+			idle.frames(frames, 0, 0, 1, 0);
+			run = new Animation(2, true);
+			run.frames(frames, 0, 2);
+			attack = new Animation(10, false);
+			attack.frames(frames, 0, 2, 3, 4, 4);
+			die = new Animation(8, false);
+			die.frames(frames, 0, 2);
+			play(idle);
 		}
 	}
 

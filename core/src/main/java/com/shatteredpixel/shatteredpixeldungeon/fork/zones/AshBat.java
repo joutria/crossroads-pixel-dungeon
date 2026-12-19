@@ -72,8 +72,11 @@ public class AshBat extends Mob {
 	}
 
 	public static class Sprite extends BatSprite {
-		public Sprite(){ super(); paint(); }
-		@Override public void resetColor(){ super.resetColor(); paint(); }
-		private void paint(){ tint(0.35f, 0.3f, 0.3f, 0.6f); }
+		//SPD's own sprite, recoloured: custom/fork_ashbat.png
+		public Sprite(){
+			super();
+			texture("custom/fork_ashbat.png");
+			play(idle, true);
+		}
 	}
 }

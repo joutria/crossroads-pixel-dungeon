@@ -107,11 +107,29 @@ public class WndDevMobs extends Window {
 			//other
 			{ Piranha.class, Wraith.class, ExplosiveBarrel.class },
 			//fork enemies and allies
-			{ WandGuard.class, GlowWorm.class, AbyssWarrior.class, AbyssWarrior.Hostile.class }
+			{ WandGuard.class, GlowWorm.class, AbyssWarrior.class, AbyssWarrior.Hostile.class },
+			//volcanic rifts and the old bosses of the echoes
+			{ com.shatteredpixel.shatteredpixeldungeon.fork.zones.Salamander.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.zones.AshBat.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.zones.MagmaColossus.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoGoo.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoTengu.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoDM300.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoKing.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoYog.class },
+			//quest NPCs
+			{ com.shatteredpixel.shatteredpixeldungeon.fork.quests.SisterAsh.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.quests.Hunter.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.quests.Prisoner.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.quests.LostAdventurer.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.quests.WanderingAlchemist.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.quests.FallenEcho.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.echoes.Chronicler.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.oaths.OathAltar.class }
 	};
 
 	private static final String[] GROUP_KEYS = new String[]{
-			"mobs_sewers", "mobs_prison", "mobs_caves", "mobs_city", "mobs_halls", "mobs_other", "mobs_fork"
+			"mobs_sewers", "mobs_prison", "mobs_caves", "mobs_city", "mobs_halls", "mobs_other", "mobs_fork", "mobs_zones", "mobs_npcs"
 	};
 
 	public WndDevMobs(){

@@ -24,6 +24,10 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.oaths.Oaths;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestMark;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfHealing;
+
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.WellWater;
@@ -55,7 +59,8 @@ public class ForkHooks {
 
 	//Gold.doPickUp: returns the amount of gold actually gained
 	public static int goldPickedUp( Hero hero, int quantity ){
-		return quantity + GoldPlatedStatue.bonusFor(hero, quantity);
+		return com.shatteredpixel.shatteredpixeldungeon.fork.oaths.Oaths.goldMulti(quantity)
+				+ GoldPlatedStatue.bonusFor(hero, quantity);
 	}
 
 	//Weapon.Enchantment.randomUncommon: adds the restored enchantments to the uncommon pool
@@ -89,6 +94,8 @@ public class ForkHooks {
 	//Hero.damage, after damage is applied
 	public static void heroDamaged( Hero hero, int damage, Object src ){
 		if (damage <= 0) return;
+		Oaths.heroDamaged(damage);
+		Oaths.afterDamage(hero);
 		Pressure p = hero.buff(Pressure.class);
 		if (p == null || src instanceof Pressure || src instanceof Hunger) return;
 		float amount = src instanceof Char ? 1f : 0.5f;
@@ -108,11 +115,18 @@ public class ForkHooks {
 	public static void ateFood( Char ch, float energy ){
 		Pressure p = ch.buff(Pressure.class);
 		if (p != null && energy > 0) p.add(-Math.min(20f, energy / 15f));
+		if (ch instanceof Hero && energy > 0) Oaths.ate();
 	}
 
 	//Mob.die, before anything else
 	public static void mobDied( Mob mob, Object cause ){
 		Relic.onMobDeath(mob, cause);
+		QuestMark mark = mob.buff(QuestMark.class);
+		if (mark != null) mark.onDeath();
+		Oaths.bossKilled(mob);
+		if (mob.alignment == Char.Alignment.ENEMY && Oaths.bestiaryBonus() > 0){
+			com.shatteredpixel.shatteredpixeldungeon.journal.Bestiary.countEncounter(mob.getClass());
+		}
 		if (mob.alignment == Char.Alignment.ENEMY && Dungeon.hero != null){
 			Pressure p = Dungeon.hero.buff(Pressure.class);
 			if (p != null && Dungeon.level.distance(mob.pos, Dungeon.hero.pos) <= 8) p.add(-2f);
@@ -128,7 +142,36 @@ public class ForkHooks {
 		boolean lit = Lantern.lit(ch) || ch.buff(Light.class) != null;
 		if (Lantern.lit(ch)) stealth -= 3;
 		else if (!lit && DayNight.isNight()) stealth += 1;
+		stealth += Oaths.stealth(lit);
 		return stealth;
+	}
+
+	//Hero.attackProc: the third blessing makes weapons holy
+	public static int heroAttackProc( Hero hero, Char enemy, int damage ){
+		return Relic.holyBonus(hero, enemy, damage);
+	}
+
+	//Hero.damage, before anything is applied: perks that soften damage
+	public static int heroIncomingDamage( Hero hero, int dmg, Object src ){
+		return Oaths.incomingDamage(hero, dmg, src);
+	}
+
+	//Hero.rest
+	public static void heroRested( Hero hero ){
+		Oaths.rested(hero);
+	}
+
+	//Potion.drink, Scroll.execute (read) and Wand.wandUsed: oaths that forbid them
+	public static void potionDrunk( Item potion ){
+		if (potion instanceof PotionOfHealing) Oaths.drankHealing();
+	}
+
+	public static void scrollRead( Item scroll ){
+		Oaths.readScroll();
+	}
+
+	public static void wandZapped( Item wand ){
+		Oaths.zappedWand();
 	}
 
 	//Item.storeInBundle / restoreFromBundle: fork data that rides along with an item

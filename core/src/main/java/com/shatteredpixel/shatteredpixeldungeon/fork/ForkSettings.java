@@ -40,7 +40,9 @@ public class ForkSettings extends GameSettings {
 		AI_ELEMENTS ( "group_ai" ),
 		ITEMS       ( "group_items" ),
 		DARKEST     ( "group_darkest" ),
-		WORLD       ( "group_world" );
+		WORLD       ( "group_world" ),
+		NPCS        ( "group_npcs" ),
+		ZONES       ( "group_zones" );
 
 		public final String key;
 		Group( String key ){ this.key = key; }
@@ -85,7 +87,33 @@ public class ForkSettings extends GameSettings {
 		//terrain changes stealth; a lantern lights the way but gives you away
 		STEALTH_LANTERN ( "stealth_lantern", true, Group.WORLD ),
 		//the old Well of Transmutation room
-		TRANSMUTATION_WELL ( "transmutation_well", true, Group.WORLD );
+		TRANSMUTATION_WELL ( "transmutation_well", true, Group.WORLD ),
+
+		//the shared quest system: quest list in the journal, random NPC picks per run
+		QUESTS          ( "quests",         true, Group.NPCS ),
+		//Sister Ash blesses weapons and armor for relics
+		NPC_ASH         ( "npc_ash",        true, Group.NPCS ),
+		//the gnoll Hunter and his bounty contracts
+		NPC_HUNTER      ( "npc_hunter",     true, Group.NPCS ),
+		//a chained captive who fights for you once freed
+		NPC_PRISONER    ( "npc_prisoner",   true, Group.NPCS ),
+		//a lost adventurer to escort to the stairs
+		NPC_ADVENTURER  ( "npc_adventurer", true, Group.NPCS ),
+		//the wandering alchemist who sells the fork's restored consumables
+		NPC_ALCHEMIST   ( "npc_alchemist",  true, Group.NPCS ),
+		//the echo of your last dead hero asks to be avenged
+		NPC_FALLEN_ECHO ( "npc_fallen_echo", true, Group.NPCS ),
+		//the Chronicler and the Echoes of the past, with the old bosses
+		NPC_CHRONICLER  ( "npc_chronicler", true, Group.NPCS ),
+		//bestiary knowledge levels from kills
+		BESTIARY_KNOWLEDGE ( "bestiary_knowledge", true, Group.NPCS ),
+		//oath altars: keep an oath until the region boss for a perk
+		OATHS           ( "oaths",          true, Group.NPCS ),
+
+		//the Volcanic Rifts, an optional 2-floor zone off the caves
+		ZONE_VOLCANIC   ( "zone_volcanic",  true, Group.ZONES ),
+		//salamanders on the normal path through the caves
+		ZONE_ENEMIES    ( "zone_enemies",   true, Group.ZONES );
 
 		public final String key;
 		public final boolean defaultOn;

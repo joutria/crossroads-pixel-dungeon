@@ -115,6 +115,7 @@ public class CavesLevel extends RegularLevel {
 	
 	@Override
 	public boolean activateTransition(Hero hero, LevelTransition transition) {
+		if (!locked && com.shatteredpixel.shatteredpixeldungeon.fork.ForkWorld.activate(hero, transition)) return true; //fork: side areas
 		if (transition.type == LevelTransition.Type.BRANCH_EXIT
 				&& (!Blacksmith.Quest.given() || Blacksmith.Quest.completed() || !Blacksmith.Quest.started())) {
 

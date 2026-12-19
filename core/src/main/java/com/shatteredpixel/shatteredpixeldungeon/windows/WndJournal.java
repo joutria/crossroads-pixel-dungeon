@@ -496,6 +496,8 @@ public class WndJournal extends WndTabbed {
 
 			grid.addHeader(Messages.get(this, "desc"), 6, true);
 
+			com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.addToJournal(grid); //fork: quest list
+
 			ArrayList<Notes.CustomRecord> customRecs = Notes.getRecords(Notes.CustomRecord.class);
 
 			if (!customRecs.isEmpty()){
@@ -915,6 +917,7 @@ public class WndJournal extends WndTabbed {
 					if (Bestiary.encounterCount(entityCls) > 1){
 						desc += "\n\n" + Messages.get(CatalogTab.class, "enemy_count", Bestiary.encounterCount(entityCls));
 					}
+					desc += com.shatteredpixel.shatteredpixeldungeon.fork.ForkBestiary.knowledge(mob, Bestiary.encounterCount(entityCls)); //fork: bestiary knowledge
 				} else {
 					icon.lightness(0f);
 					title = "???";

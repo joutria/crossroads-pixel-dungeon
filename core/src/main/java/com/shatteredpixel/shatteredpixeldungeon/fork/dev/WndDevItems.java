@@ -137,7 +137,8 @@ public class WndDevItems extends Window {
 
 		addGroup(grid, "cat_fork", new ArrayList<Class<?>>(Arrays.asList(
 				EyesOfElder.class, PotionOfMight.class, ScrollOfMagicalInfusion.class, Relic.class,
-				Lantern.class, CeremonialDagger.class)));
+				Lantern.class, CeremonialDagger.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoShard.class)));
 
 		grid.setRect(0, 0, width, height);
 	}

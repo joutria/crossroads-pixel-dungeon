@@ -456,6 +456,7 @@ public abstract class Wand extends Item {
 	}
 
 	public void wandUsed() {
+		com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.wandZapped(this); //fork: oaths
 		if (!isIdentified()) {
 			float uses = Math.min( availableUsesToID, Talent.itemIDSpeedFactor(Dungeon.hero, this) );
 			availableUsesToID -= uses;

@@ -598,6 +598,7 @@ public abstract class Level implements Bundlable {
 		if (locked){
 			return false;
 		}
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.ForkWorld.activate(hero, transition)) return true; //fork: side areas
 
 		beforeTransition();
 		InterlevelScene.curTransition = transition;

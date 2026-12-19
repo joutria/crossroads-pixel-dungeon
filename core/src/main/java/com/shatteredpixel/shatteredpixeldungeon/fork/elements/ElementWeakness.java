@@ -140,6 +140,9 @@ public class ElementWeakness {
 		WEAKNESSES.put(Snake.class,                     Element.FROST);
 		WEAKNESSES.put(Scorpio.class,                   Element.FROST); //also Acidic Scorpio
 		WEAKNESSES.put(Elemental.FireElemental.class,   Element.FROST);
+		WEAKNESSES.put(com.shatteredpixel.shatteredpixeldungeon.fork.zones.Salamander.class,    Element.FROST);
+		WEAKNESSES.put(com.shatteredpixel.shatteredpixeldungeon.fork.zones.AshBat.class,        Element.FROST);
+		WEAKNESSES.put(com.shatteredpixel.shatteredpixeldungeon.fork.zones.MagmaColossus.class, Element.FROST);
 	}
 
 	private static boolean on(){
@@ -169,7 +172,12 @@ public class ElementWeakness {
 
 		float multi = 1f;
 		boolean weak = weaknessOf(ch) == e;
-		if (weak) multi += WEAK_BONUS;
+		if (weak){
+			multi += WEAK_BONUS;
+			if (!(src instanceof Buff) && ch.alignment == Char.Alignment.ENEMY){
+				com.shatteredpixel.shatteredpixeldungeon.fork.oaths.Oaths.weakHit();
+			}
+		}
 		if (e == Element.SHOCK && wet(ch)) multi += WET_SHOCK_BONUS;
 
 		//visible feedback for direct hits (not every tick of burning)

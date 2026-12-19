@@ -23,6 +23,26 @@ one-line hooks marked `//fork:`.
   frozen water becomes slippery ice, explosive barrels on floors 2+.
 - **Element weaknesses**: some enemies take +50% from fire, frost or shock; anything in water takes +50% shock.
 
+- **Darkest Pixel Dungeon artifacts** in the loot pool (Cloak of Sheep, Cracked Coin, Eyes of the Elder,
+  Gold-plated Statue, Hand of the Elder, Handle of the Abyss, Heart of Satan, Riemann's Manifold Shield,
+  Hand of Midas), plus the Potion of Might, Scroll of Magical Infusion, Stunning and Blinding enchantments,
+  Well of Transmutation, pressure, day/night, Wand Guard, Glow Worm, YAPD floor feelings, water-aware
+  potions, stealth by light plus the Lantern, enemies that use terrain, and relics to bless gear (max 3).
+- **Quests and NPCs** (`fork/quests/`): Sister Ash (blessings paid with relics, free one per quest),
+  the Hunter (bounties on marked champions), a chained Prisoner who becomes an ally, a Lost Adventurer to
+  escort, a Wandering Alchemist, the Echo of your last fallen hero, and the Chronicler. Quests are listed in
+  the journal's notes tab. Each NPC has its own switch.
+- **Bestiary knowledge** (`fork/ForkBestiary.java`): stats at 5 kills, weaknesses and immunities at 15,
+  relic drop chance at 30.
+- **Oaths** (`fork/oaths/`): an altar at the start of each region offers 3 oaths; keep one until the
+  region boss dies to pick a perk (max 5 per run).
+- **Volcanic Rifts** (`fork/zones/`): an optional 2-floor side area from a crack on floor 11-13, with lava,
+  fire vents, Salamanders, Ash Bats and the Magma Colossus mini boss. Uses branch 2.
+- **Echoes of the past** (`fork/echoes/`): the Chronicler opens portals to one-room arenas with
+  remakes of the old Goo, Tengu, DM-300, Dwarf King and Yog-Dzewa (branch 3). Each drops an echo shard;
+  five shards call a final reward. Travel in and out of branches 2 and 3 goes through `fork/ForkWorld.java`
+  (hooks in `levels/Level.java`, `levels/CavesLevel.java` and `levels/CityLevel.java`).
+
 ## Testing tools
 - **Dev menu** (`fork/dev/`): a "Dev menu" button in the in-game menu. Spawn any item (read from SPD's own
   loot tables, so new SPD items appear automatically) or enemy (optionally forced cunning), place gases,

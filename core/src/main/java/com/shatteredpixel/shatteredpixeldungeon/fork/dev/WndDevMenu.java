@@ -154,6 +154,15 @@ public class WndDevMenu extends Window {
 		button("pressure_reset", new Runnable() { public void run() {
 			DevMenu.addPressure(-100);
 		}});
+		button("go_rifts", new Runnable() { public void run() {
+			DevMenu.goToRifts();
+		}});
+		button("echo_here", new Runnable() { public void run() {
+			DevMenu.openEchoHere();
+		}});
+		button("perk", new Runnable() { public void run() {
+			DevMenu.offerPerk();
+		}});
 		flush();
 
 		resize( WIDTH, (int)pos );

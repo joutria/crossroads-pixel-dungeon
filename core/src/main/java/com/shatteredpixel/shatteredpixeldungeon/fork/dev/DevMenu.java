@@ -345,6 +345,35 @@ public class DevMenu {
 		com.shatteredpixel.shatteredpixeldungeon.utils.GLog.i(Messages.get(DevMenu.class, night ? "now_night" : "now_day"));
 	}
 
+	//enters the Volcanic Rifts from wherever you are; you come back here when you leave
+	public static void goToRifts(){
+		if (Dungeon.branch != 0){
+			com.shatteredpixel.shatteredpixeldungeon.utils.GLog.w(Messages.get(DevMenu.class, "main_path_only"));
+			return;
+		}
+		com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.set("volcanic_depth", Dungeon.depth);
+		com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.returnDepth = Dungeon.depth;
+		com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.returnBranch = 0;
+		com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.returnPos = Dungeon.hero.pos;
+		com.shatteredpixel.shatteredpixeldungeon.fork.ForkWorld.enter(Dungeon.depth,
+				com.shatteredpixel.shatteredpixeldungeon.fork.zones.VolcanicLevel.BRANCH);
+	}
+
+	//opens a portal to this region's echo next to the hero
+	public static void openEchoHere(){
+		if (Dungeon.branch != 0){
+			com.shatteredpixel.shatteredpixeldungeon.utils.GLog.w(Messages.get(DevMenu.class, "main_path_only"));
+			return;
+		}
+		int bossDepth = Math.min(25, ((Dungeon.depth - 1) / 5 + 1) * 5);
+		int cell = com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestNPC.freeNeighbour(Dungeon.level, Dungeon.hero.pos);
+		com.shatteredpixel.shatteredpixeldungeon.fork.ForkWorld.openEchoPortal(Dungeon.level, cell, bossDepth, true);
+	}
+
+	public static void offerPerk(){
+		com.shatteredpixel.shatteredpixeldungeon.fork.oaths.Oaths.offerPerks();
+	}
+
 	public static void addPressure( float amount ){
 		com.shatteredpixel.shatteredpixeldungeon.fork.hero.Pressure p =
 				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect(Dungeon.hero,

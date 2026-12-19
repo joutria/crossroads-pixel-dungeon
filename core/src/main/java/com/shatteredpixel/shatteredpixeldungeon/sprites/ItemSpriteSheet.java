@@ -906,6 +906,7 @@ public class ItemSpriteSheet {
 	public static final int FORK_SCROLL_INFUSION    = FORK_MISC+1;
 	public static final int FORK_RELIC              = FORK_MISC+2;
 	public static final int FORK_BLESSING_OIL       = FORK_MISC+3;
+	public static final int FORK_ECHO_SHARD         = FORK_MISC+4;
 	static {
 		for (int i = FORK_MISC; i < FORK_MISC+16; i++)
 			assignItemRect(i, 16, 16);

@@ -46,6 +46,8 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Imp;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Wandmaker;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ai.HazardAI;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkFloor;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkWorld;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
 import com.shatteredpixel.shatteredpixeldungeon.items.Amulet;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
@@ -280,6 +282,7 @@ public class Dungeon {
 		Wandmaker.Quest.reset();
 		Blacksmith.Quest.reset();
 		Imp.Quest.reset();
+		ForkQuests.reset(); //fork: fork quests
 
 		hero = new Hero();
 		hero.live();
@@ -374,7 +377,7 @@ public class Dungeon {
 					level = new DeadEndLevel();
 			}
 		} else {
-			level = new DeadEndLevel();
+			level = ForkWorld.branchLevel(depth, branch); //fork: volcanic rifts and echoes
 		}
 
 		//dead end levels get cleared, don't count as generated
@@ -668,6 +671,7 @@ public class Dungeon {
 			Wandmaker	.Quest.storeInBundle( quests );
 			Blacksmith	.Quest.storeInBundle( quests );
 			Imp			.Quest.storeInBundle( quests );
+			ForkQuests.store( quests ); //fork: fork quests
 			bundle.put( QUESTS, quests );
 			
 			SpecialRoom.storeRoomsInBundle( bundle );
@@ -774,11 +778,13 @@ public class Dungeon {
 				Wandmaker.Quest.restoreFromBundle( quests );
 				Blacksmith.Quest.restoreFromBundle( quests );
 				Imp.Quest.restoreFromBundle( quests );
+				ForkQuests.restore( quests ); //fork: fork quests
 			} else {
 				Ghost.Quest.reset();
 				Wandmaker.Quest.reset();
 				Blacksmith.Quest.reset();
 				Imp.Quest.reset();
+				ForkQuests.reset(); //fork: fork quests
 			}
 			
 			SpecialRoom.restoreRoomsFromBundle(bundle);

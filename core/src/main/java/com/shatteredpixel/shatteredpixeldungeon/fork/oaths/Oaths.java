@@ -1,0 +1,245 @@
+package com.shatteredpixel.shatteredpixeldungeon.fork.oaths;
+
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DM300;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DwarfKing;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Goo;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Tengu;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogDzewa;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
+import com.watabou.noosa.Game;
+import com.watabou.utils.Callback;
+import com.watabou.utils.Random;
+
+import java.util.ArrayList;
+
+/**
+ * Oaths and perks. An oath altar at the start of each region offers 3 oaths; keep the one
+ * you take until that region's boss dies and you pick 1 of 3 perks. Breaking an oath only
+ * loses the reward. At most 5 perks per run, one per region.
+ * State lives in ForkQuests so it saves with the run.
+ */
+public class Oaths {
+
+	public enum Oath {
+		FAST,         //no eating in the region
+		NO_HEALING,   //no healing potions
+		SILENCE,      //no reading scrolls
+		NO_WANDS,     //no zapping wands
+		ELEMENTAL,    //hit enemies' elemental weakness 15 times
+		UNTOUCHABLE   //take less than half your max health in damage during the boss fight
+	}
+
+	public enum Perk {
+		TOUGH_SKIN,   //20% less damage from fire, gas, cold and lightning
+		HUNTER_EYE,   //kills count double for the bestiary
+		SCAVENGER,    //relics drop twice as often
+		SECOND_WIND,  //once per floor, a shield when you drop under 25% health
+		SHADOW,       //+2 stealth when you are not lit
+		PATIENCE,     //resting recharges artifacts a little
+		STURDY,       //+15 max health
+		LUCKY         //+10% gold
+	}
+
+	public static final int ELEMENTAL_HITS = 15;
+	public static final int MAX_PERKS = 5;
+
+	public static boolean on(){
+		return ForkSettings.on(ForkSettings.Feature.QUESTS) && ForkSettings.on(ForkSettings.Feature.OATHS);
+	}
+
+	public static int region(){
+		return Math.max(0, Math.min(4, (Dungeon.depth - 1) / 5));
+	}
+
+	//the oath taken in this region, or null
+	public static Oath active(){
+		int v = ForkQuests.get("oath_" + region());
+		return v <= 0 ? null : Oath.values()[v - 1];
+	}
+
+	public static boolean broken(){
+		return ForkQuests.get("oath_broken_" + region()) > 0;
+	}
+
+	public static void take( Oath oath ){
+		ForkQuests.set("oath_" + region(), oath.ordinal() + 1);
+		ForkQuests.log("oath" + region(), Dungeon.depth);
+		GLog.p(Messages.get(Oaths.class, "taken", name(oath)));
+	}
+
+	public static String name( Oath o ){
+		return Messages.get(Oaths.class, "oath_" + o.name().toLowerCase());
+	}
+
+	public static String desc( Oath o ){
+		return Messages.get(Oaths.class, "oath_" + o.name().toLowerCase() + "_desc", ELEMENTAL_HITS);
+	}
+
+	public static String name( Perk p ){
+		return Messages.get(Oaths.class, "perk_" + p.name().toLowerCase());
+	}
+
+	public static String desc( Perk p ){
+		return Messages.get(Oaths.class, "perk_" + p.name().toLowerCase() + "_desc");
+	}
+
+	//three oaths for this region's altar, the same every time you look
+	public static Oath[] offered(){
+		Random.pushGenerator(Dungeon.seed + 101L*region());
+		ArrayList<Oath> list = new ArrayList<>(java.util.Arrays.asList(Oath.values()));
+		Random.shuffle(list);
+		Random.popGenerator();
+		return new Oath[]{ list.get(0), list.get(1), list.get(2) };
+	}
+
+	private static void breakIf( Oath o ){
+		if (!on() || active() != o || broken()) return;
+		ForkQuests.set("oath_broken_" + region(), 1);
+		GLog.n(Messages.get(Oaths.class, "broken", name(o)));
+	}
+
+	public static void ate(){ breakIf(Oath.FAST); }
+	public static void drankHealing(){ breakIf(Oath.NO_HEALING); }
+	public static void readScroll(){ breakIf(Oath.SILENCE); }
+	public static void zappedWand(){ breakIf(Oath.NO_WANDS); }
+
+	public static void weakHit(){
+		if (on() && active() == Oath.ELEMENTAL) ForkQuests.add("oath_hits_" + region(), 1);
+	}
+
+	public static void heroDamaged( int dmg ){
+		if (on() && active() == Oath.UNTOUCHABLE && Dungeon.bossLevel()){
+			ForkQuests.add("oath_bossdmg_" + region(), dmg);
+		}
+	}
+
+	public static boolean isRegionBoss( Mob mob ){
+		return mob instanceof Goo || mob instanceof Tengu || mob instanceof DM300
+				|| mob instanceof DwarfKing || mob instanceof YogDzewa;
+	}
+
+	//region boss died: if the oath held, pick a perk
+	public static void bossKilled( Mob mob ){
+		if (!on() || !isRegionBoss(mob) || Dungeon.branch != 0) return;
+		Oath o = active();
+		if (o == null || broken() || ForkQuests.get("oath_done_" + region()) > 0) return;
+		if (o == Oath.ELEMENTAL && ForkQuests.get("oath_hits_" + region()) < ELEMENTAL_HITS){
+			GLog.w(Messages.get(Oaths.class, "not_met", name(o)));
+			return;
+		}
+		if (o == Oath.UNTOUCHABLE && ForkQuests.get("oath_bossdmg_" + region())*2 >= Dungeon.hero.HT){
+			GLog.w(Messages.get(Oaths.class, "not_met", name(o)));
+			return;
+		}
+		ForkQuests.set("oath_done_" + region(), 1);
+		ForkQuests.finish("oath" + region());
+		Game.runOnRenderThread(new Callback() {
+			@Override
+			public void call() {
+				offerPerks();
+			}
+		});
+	}
+
+	public static int perkCount(){
+		int n = 0;
+		for (Perk p : Perk.values()) if (has(p)) n++;
+		return n;
+	}
+
+	public static boolean has( Perk p ){
+		return on() && ForkQuests.get("perk_" + p.name()) > 0;
+	}
+
+	public static void offerPerks(){
+		if (perkCount() >= MAX_PERKS) return;
+		ArrayList<Perk> left = new ArrayList<>();
+		for (Perk p : Perk.values()) if (!has(p)) left.add(p);
+		Random.shuffle(left);
+		final Perk[] choice = left.subList(0, Math.min(3, left.size())).toArray(new Perk[0]);
+		String[] opts = new String[choice.length];
+		StringBuilder text = new StringBuilder(Messages.get(Oaths.class, "perk_prompt"));
+		for (int i = 0; i < choice.length; i++){
+			opts[i] = name(choice[i]);
+			text.append("\n\n_").append(name(choice[i])).append(":_ ").append(desc(choice[i]));
+		}
+		GameScene.show(new WndOptions(Messages.get(Oaths.class, "perk_title"), text.toString(), opts){
+			@Override
+			protected void onSelect( int index ) {
+				grant(choice[index]);
+			}
+
+			@Override
+			public void onBackPressed() {
+				//a perk must be chosen
+			}
+		});
+	}
+
+	public static void grant( Perk p ){
+		ForkQuests.set("perk_" + p.name(), 1);
+		if (p == Perk.STURDY){
+			Dungeon.hero.HTBoost += 15;
+			Dungeon.hero.updateHT(true);
+		}
+		GLog.p(Messages.get(Oaths.class, "perk_gained", name(p)));
+	}
+
+	//---- perk effects, called from ForkHooks ----
+
+	public static int incomingDamage( Hero hero, int dmg, Object src ){
+		if (has(Perk.TOUGH_SKIN) && src != null && !(src instanceof Char)){
+			String n = src.getClass().getSimpleName();
+			if (n.contains("Fire") || n.contains("Burning") || n.contains("Gas") || n.contains("Frost")
+					|| n.contains("Freezing") || n.contains("Electricity") || n.contains("Lightning")
+					|| n.contains("Corrosion") || n.contains("Poison") || n.contains("Lava") || n.contains("Steam")){
+				dmg = Math.round(dmg * 0.8f);
+			}
+		}
+		return dmg;
+	}
+
+	public static void afterDamage( Hero hero ){
+		if (has(Perk.SECOND_WIND) && hero.isAlive() && hero.HP*4 < hero.HT){
+			String key = "second_wind_" + Dungeon.depth + "_" + Dungeon.branch;
+			if (ForkQuests.get(key) == 0){
+				ForkQuests.set(key, 1);
+				Buff.affect(hero, Barrier.class).setShield(Math.round(hero.HT * 0.3f));
+				GLog.p(Messages.get(Oaths.class, "second_wind"));
+			}
+		}
+	}
+
+	public static float relicMulti(){
+		return has(Perk.SCAVENGER) ? 2f : 1f;
+	}
+
+	public static int goldMulti( int gold ){
+		return has(Perk.LUCKY) ? Math.round(gold * 1.1f) : gold;
+	}
+
+	public static float stealth( boolean lit ){
+		return has(Perk.SHADOW) && !lit ? 2f : 0f;
+	}
+
+	public static void rested( Hero hero ){
+		if (has(Perk.PATIENCE)){
+			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArtifactRecharge.chargeArtifacts(hero, 0.5f);
+		}
+	}
+
+	public static int bestiaryBonus(){
+		return has(Perk.HUNTER_EYE) ? 1 : 0;
+	}
+}

@@ -49,6 +49,7 @@ public class ForkFloor {
 
 		ForkFeelings.apply(level);
 		ForkMobsSpawner.populate(level);
+		ForkWorld.decorate(level);
 
 		//one lantern per run, on floor 2; one ceremonial dagger, on floor 4
 		if (Dungeon.depth == 2 && ForkSettings.on(ForkSettings.Feature.STEALTH_LANTERN)){

@@ -1,0 +1,154 @@
+package com.shatteredpixel.shatteredpixeldungeon.fork.quests;
+
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.NPC;
+import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndQuest;
+import com.watabou.noosa.Game;
+import com.watabou.utils.Callback;
+
+/**
+ * Base for the fork's quest givers: they stand still, can't be hurt, and talk through
+ * SPD's quest and option windows. Texts live under the subclass in custom.properties.
+ */
+public abstract class QuestNPC extends NPC {
+
+	{
+		properties.add(Property.IMMOVABLE);
+		state = PASSIVE;
+	}
+
+	@Override
+	public int defenseSkill( Char enemy ) {
+		return INFINITE_EVASION;
+	}
+
+	@Override
+	protected Char chooseEnemy() {
+		return null;
+	}
+
+	@Override
+	public void damage( int dmg, Object src ) {
+	}
+
+	@Override
+	public boolean add( Buff buff ) {
+		return false;
+	}
+
+	@Override
+	public boolean reset() {
+		return true;
+	}
+
+	@Override
+	protected boolean act() {
+		if (Dungeon.level.heroFOV[pos] && Dungeon.hero != null){
+			sprite.turnTo(pos, Dungeon.hero.pos);
+		}
+		throwItems();
+		return super.act();
+	}
+
+	@Override
+	public boolean interact( Char c ) {
+		sprite.turnTo(pos, c.pos);
+		if (c != Dungeon.hero) return true;
+		Game.runOnRenderThread(new Callback() {
+			@Override
+			public void call() {
+				talk();
+			}
+		});
+		return true;
+	}
+
+	//what happens when the hero talks to this NPC, on the render thread
+	protected abstract void talk();
+
+	protected String txt( String key, Object... args ){
+		return Messages.get(this, key, args);
+	}
+
+	protected void say( String key, Object... args ){
+		GameScene.show(new WndQuest(this, txt(key, args)));
+	}
+
+	//shows a window with choices; index of the picked option goes to onPick
+	protected void ask( String text, final OptionHandler handler, String... options ){
+		GameScene.show(new WndOptions(sprite(), Messages.titleCase(name()), text, options){
+			@Override
+			protected void onSelect( int index ) {
+				handler.onPick(index);
+			}
+		});
+	}
+
+	public interface OptionHandler {
+		void onPick( int index );
+	}
+
+	//hands an item to the hero, or drops it at the NPC's feet if the pack is full
+	public void give( Item item ){
+		if (item.doPickUp(Dungeon.hero)){
+			GLog.i( Messages.capitalize(Messages.get(Dungeon.hero, "you_now_have", item.name())) );
+		} else {
+			Dungeon.level.drop(item, Dungeon.hero.pos).sprite.drop();
+		}
+	}
+
+	//leaves the level with a puff, like the Ghost does
+	public void leave(){
+		destroy();
+		if (sprite != null) sprite.die();
+	}
+
+	//finds a free cell for an NPC: passable, empty and away from the stairs
+	public static int freeCell( Level level, int awayFrom, int minDist ){
+		for (int tries = 0; tries < 500; tries++){
+			int cell = com.watabou.utils.Random.Int(level.length());
+			if (!level.passable[cell] || level.solid[cell] || level.pit[cell] || level.avoid[cell]) continue;
+			if (level.findMob(cell) != null || level.heaps.get(cell) != null) continue;
+			if (onTransition(level, cell)) continue;
+			if (level.map[cell] == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.DOOR
+					|| level.map[cell] == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.OPEN_DOOR) continue;
+			if (awayFrom >= 0 && level.distance(cell, awayFrom) < minDist) continue;
+			if (level.plants.get(cell) != null || level.traps.get(cell) != null) continue;
+			return cell;
+		}
+		return -1;
+	}
+
+	//like level.getTransition(cell) != null, but safe while the level is still being built
+	//(LevelTransition.inside(int) reads Dungeon.level, which is the previous floor then)
+	public static boolean onTransition( Level level, int cell ){
+		com.watabou.utils.Point p = level.cellToPoint(cell);
+		for (com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition t : level.transitions){
+			if (t.inside(p)) return true;
+		}
+		return false;
+	}
+
+	//a free cell next to another cell, or -1
+	public static int freeNeighbour( Level level, int cell ){
+		java.util.ArrayList<Integer> cells = new java.util.ArrayList<>();
+		for (int i : com.watabou.utils.PathFinder.NEIGHBOURS8){
+			int c = cell + i;
+			if (c < 0 || c >= level.length()) continue;
+			if (level.passable[c] && !level.avoid[c] && level.findMob(c) == null && Actor.findChar(c) == null
+					&& !onTransition(level, c)){
+				cells.add(c);
+			}
+		}
+		return cells.isEmpty() ? -1 : com.watabou.utils.Random.element(cells);
+	}
+}

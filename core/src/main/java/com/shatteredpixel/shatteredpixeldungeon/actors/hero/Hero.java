@@ -1520,6 +1520,7 @@ public class Hero extends Char {
 	
 	public void rest( boolean fullRest ) {
 		spendAndNextConstant( TIME_TO_REST );
+		ForkHooks.heroRested(this); //fork: patience perk
 		if (hasTalent(Talent.HOLD_FAST)){
 			if (heroClass != HeroClass.WARRIOR || buff(BrokenSeal.WarriorShield.class) != null) {
 				Buff.affect(this, HoldFast.class).pos = pos;
@@ -1539,6 +1540,7 @@ public class Hero extends Char {
 	@Override
 	public int attackProc( final Char enemy, int damage ) {
 		damage = super.attackProc( enemy, damage );
+		damage = ForkHooks.heroAttackProc(this, enemy, damage); //fork: holy blessed weapons
 
 		KindOfWeapon wep;
 		if (RingOfForce.fightingUnarmed(this) && !RingOfForce.unarmedGetsWeaponEnchantment(this)){
@@ -1647,6 +1649,7 @@ public class Hero extends Char {
 			return;
 		}
 		if (DevMenu.godMode(this)) return; //fork: dev menu god mode
+		dmg = ForkHooks.heroIncomingDamage(this, dmg, src); //fork: perks
 
 		//regular damage interrupt, triggers on any damage except specific mild DOT effects
 		// unless the player recently hit 'continue moving', in which case this is ignored

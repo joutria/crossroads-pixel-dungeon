@@ -61,13 +61,14 @@ public class Relic extends Item {
 	{
 		image = ItemSpriteSheet.FORK_RELIC;
 		stackable = true;
-		defaultAction = AC_BLESS;
+		defaultAction = AC_THROW;
 	}
 
 	@Override
 	public ArrayList<String> actions( Hero hero ) {
 		ArrayList<String> actions = super.actions(hero);
-		actions.add(AC_BLESS);
+		//with Sister Ash around, blessings happen at her shrine instead
+		if (!ashBlesses()) actions.add(AC_BLESS);
 		return actions;
 	}
 
@@ -106,17 +107,57 @@ public class Relic extends Item {
 			}
 			if (cost >= quantity()) detachAll(hero.belongings.backpack);
 			else quantity(quantity() - cost);
-
-			item.upgrade();
-			BLESSED.put(item, blessings(item) + 1);
-			hero.sprite.emitter().start(Speck.factory(Speck.LIGHT), 0.1f, 6);
-			Sample.INSTANCE.play(Assets.Sounds.READ);
-			GLog.p( Messages.get(Relic.class, "blessed", item.name(), blessings(item), MAX_BLESSINGS) );
+			bless(item);
 			hero.sprite.operate(hero.pos);
 			hero.spendAndNext(1f);
-			updateQuickslot();
 		}
 	};
+
+	public static boolean ashBlesses(){
+		return ForkSettings.on(ForkSettings.Feature.QUESTS) && ForkSettings.on(ForkSettings.Feature.NPC_ASH);
+	}
+
+	//+1 level and one more blessing on the item
+	public static void bless( Item item ){
+		Hero hero = Dungeon.hero;
+		item.upgrade();
+		BLESSED.put(item, blessings(item) + 1);
+		hero.sprite.emitter().start(Speck.factory(Speck.LIGHT), 0.1f, 6);
+		Sample.INSTANCE.play(Assets.Sounds.READ);
+		GLog.p( Messages.get(Relic.class, "blessed", item.name(), blessings(item), MAX_BLESSINGS) );
+		if (blessings(item) >= MAX_BLESSINGS && item instanceof Weapon){
+			GLog.p( Messages.get(Relic.class, "holy") );
+		}
+		Item.updateQuickslot();
+	}
+
+	//relics the hero carries
+	public static int carried( Hero hero ){
+		Relic r = hero.belongings.getItem(Relic.class);
+		return r == null ? 0 : r.quantity();
+	}
+
+	//removes relics from the hero's pack; false if there are not enough
+	public static boolean spend( Hero hero, int amount ){
+		Relic r = hero.belongings.getItem(Relic.class);
+		if (amount <= 0) return true;
+		if (r == null || r.quantity() < amount) return false;
+		if (r.quantity() == amount) r.detachAll(hero.belongings.backpack);
+		else r.quantity(r.quantity() - amount);
+		Item.updateQuickslot();
+		return true;
+	}
+
+	//third blessing: weapons hit undead and demons harder
+	public static int holyBonus( Hero hero, Char enemy, int damage ){
+		Item w = hero.belongings.weapon();
+		if (w != null && blessings(w) >= MAX_BLESSINGS
+				&& (Char.hasProp(enemy, Char.Property.UNDEAD) || Char.hasProp(enemy, Char.Property.DEMONIC))){
+			enemy.sprite.emitter().burst(com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShaftParticle.FACTORY, 3);
+			return Math.round(damage * 1.25f);
+		}
+		return damage;
+	}
 
 	//blessing counts, kept per item and saved with it through ForkHooks
 	private static final WeakHashMap<Item, Integer> BLESSED = new WeakHashMap<>();
@@ -143,7 +184,7 @@ public class Relic extends Item {
 				|| Char.hasProp(mob, Char.Property.OBJECT)) return;
 		if (Dungeon.level == null || cause == com.shatteredpixel.shatteredpixeldungeon.levels.features.Chasm.class) return;
 		if (mob.EXP <= 0 || Dungeon.hero.lvl > mob.maxLvl + 2) return;
-		float chance = DROP_CHANCE;
+		float chance = DROP_CHANCE * com.shatteredpixel.shatteredpixeldungeon.fork.oaths.Oaths.relicMulti();
 		if (Char.hasProp(mob, Char.Property.MINIBOSS)) chance = 0.25f;
 		if (Char.hasProp(mob, Char.Property.BOSS)) chance = 1f;
 		if (Random.Float() < chance){

@@ -295,6 +295,7 @@ public class Potion extends Item {
 		
 		hero.spend( TIME_TO_DRINK );
 		hero.busy();
+		com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.potionDrunk(this); //fork: oaths
 		apply( hero );
 		
 		Sample.INSTANCE.play( Assets.Sounds.DRINK );

@@ -1,0 +1,214 @@
+package com.shatteredpixel.shatteredpixeldungeon.fork.quests;
+
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings.Feature;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollingGridPane;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndJournalItem;
+import com.watabou.noosa.Image;
+import com.watabou.utils.Bundle;
+import com.watabou.utils.Random;
+
+import java.util.LinkedHashMap;
+
+/**
+ * Run-wide state for the fork's quests: which NPCs show up this run and on which floors,
+ * the progress of each quest, and the list shown in the journal.
+ * Saved inside SPD's own "quests" bundle through one hook in Dungeon.
+ */
+public class ForkQuests {
+
+	//the NPCs that can be picked at random; Sister Ash and the Chronicler always come
+	public enum Npc {
+		ASH, HUNTER, PRISONER, ADVENTURER, ALCHEMIST, ECHO, CHRONICLER
+	}
+
+	//quest progress, by quest id: 0 = not started, then each quest counts its own steps
+	private static final LinkedHashMap<String, Integer> progress = new LinkedHashMap<>();
+	//floors already used for an NPC this run, so two NPCs never fight over a floor
+	private static boolean picked;
+	private static boolean[] present = new boolean[Npc.values().length];
+
+	public static int ashFreeBlessings;
+	//where to go back to after leaving a fork branch (zone or echo)
+	public static int returnDepth = -1, returnBranch = 0, returnPos = -1;
+
+	public static void reset(){
+		progress.clear();
+		picked = false;
+		present = new boolean[Npc.values().length];
+		ashFreeBlessings = 0;
+		returnDepth = -1;
+		returnBranch = 0;
+		returnPos = -1;
+	}
+
+	//every run gets Sister Ash, the Chronicler and the Fallen Echo, plus 2-3 of the other four
+	private static void pick(){
+		if (picked) return;
+		picked = true;
+		Random.pushGenerator(Dungeon.seed + 7717);
+		present[Npc.ASH.ordinal()] = true;
+		present[Npc.CHRONICLER.ordinal()] = true;
+		present[Npc.ECHO.ordinal()] = true;
+		Npc[] pool = {Npc.HUNTER, Npc.PRISONER, Npc.ADVENTURER, Npc.ALCHEMIST};
+		int count = 2 + Random.Int(2);
+		java.util.ArrayList<Npc> list = new java.util.ArrayList<>(java.util.Arrays.asList(pool));
+		Random.shuffle(list);
+		for (int i = 0; i < count; i++) present[list.get(i).ordinal()] = true;
+		//the floor of each NPC is picked once from the seed too
+		set("floor_ash_1", Random.IntRange(6, 9));
+		set("floor_ash_2", Random.IntRange(11, 14));
+		set("floor_ash_3", Random.IntRange(16, 19));
+		set("floor_hunter_1", Random.IntRange(3, 4));
+		set("floor_hunter_2", Random.IntRange(7, 8));
+		set("floor_hunter_3", Random.IntRange(12, 13));
+		set("floor_hunter_4", Random.IntRange(17, 18));
+		set("floor_hunter_5", Random.IntRange(22, 23));
+		int p;
+		do { p = Random.IntRange(3, 19); } while (p % 5 == 0);
+		set("floor_prisoner", p);
+		do { p = Random.IntRange(11, 19); } while (p % 5 == 0);
+		set("floor_adventurer", p);
+		do { p = Random.IntRange(7, 18); } while (p % 5 == 0);
+		set("floor_alchemist", p);
+		set("floor_chronicler", Random.IntRange(6, 8));
+		set("floor_volcanic", Random.IntRange(11, 13));
+		Random.popGenerator();
+	}
+
+	public static boolean present( Npc npc ){
+		if (!ForkSettings.on(Feature.QUESTS)) return false;
+		pick();
+		return present[npc.ordinal()] && ForkSettings.on(feature(npc));
+	}
+
+	public static Feature feature( Npc npc ){
+		switch (npc){
+			case ASH: default:  return Feature.NPC_ASH;
+			case HUNTER:        return Feature.NPC_HUNTER;
+			case PRISONER:      return Feature.NPC_PRISONER;
+			case ADVENTURER:    return Feature.NPC_ADVENTURER;
+			case ALCHEMIST:     return Feature.NPC_ALCHEMIST;
+			case ECHO:          return Feature.NPC_FALLEN_ECHO;
+			case CHRONICLER:    return Feature.NPC_CHRONICLER;
+		}
+	}
+
+	public static int get( String key ){
+		pick();
+		Integer v = progress.get(key);
+		return v == null ? 0 : v;
+	}
+
+	public static void set( String key, int value ){
+		progress.put(key, value);
+	}
+
+	public static void add( String key, int amount ){
+		set(key, get(key) + amount);
+	}
+
+	private static final String NODE = "fork_quests";
+
+	public static void store( Bundle quests ){
+		Bundle b = new Bundle();
+		String[] keys = progress.keySet().toArray(new String[0]);
+		int[] vals = new int[keys.length];
+		for (int i = 0; i < keys.length; i++) vals[i] = progress.get(keys[i]);
+		b.put("keys", keys);
+		b.put("vals", vals);
+		b.put("picked", picked);
+		b.put("present", present);
+		b.put("ash_free", ashFreeBlessings);
+		b.put("ret_depth", returnDepth);
+		b.put("ret_branch", returnBranch);
+		b.put("ret_pos", returnPos);
+		quests.put(NODE, b);
+	}
+
+	public static void restore( Bundle quests ){
+		reset();
+		if (quests == null || !quests.contains(NODE)) return;
+		Bundle b = quests.getBundle(NODE);
+		String[] keys = b.getStringArray("keys");
+		int[] vals = b.getIntArray("vals");
+		if (keys != null && vals != null){
+			for (int i = 0; i < keys.length && i < vals.length; i++) progress.put(keys[i], vals[i]);
+		}
+		picked = b.getBoolean("picked");
+		boolean[] p = b.getBooleanArray("present");
+		if (p != null && p.length == present.length) present = p;
+		ashFreeBlessings = b.getInt("ash_free");
+		returnDepth = b.getInt("ret_depth");
+		returnBranch = b.getInt("ret_branch");
+		returnPos = b.getInt("ret_pos");
+	}
+
+	//journal: one entry per quest that has started; state 1 = active, 2+ = done
+	public static class Entry {
+		public final String key;
+		public final Image icon;
+		public final boolean done;
+		public final int floor;
+
+		public Entry( String key, Image icon, boolean done, int floor ){
+			this.key = key; this.icon = icon; this.done = done; this.floor = floor;
+		}
+	}
+
+	//quests call this when they start, so the journal knows about them
+	public static void log( String questKey, int floor ){
+		if (get("log_" + questKey) == 0){
+			set("log_" + questKey, floor);
+		}
+	}
+
+	public static void finish( String questKey ){
+		set("done_" + questKey, 1);
+	}
+
+	public static boolean finished( String questKey ){
+		return get("done_" + questKey) > 0;
+	}
+
+	//WndJournal notes tab: a "Quests" section listing every quest the hero has started
+	public static void addToJournal( ScrollingGridPane grid ){
+		if (!ForkSettings.on(Feature.QUESTS)) return;
+		java.util.ArrayList<String> active = new java.util.ArrayList<>();
+		java.util.ArrayList<String> done = new java.util.ArrayList<>();
+		for (String k : progress.keySet()){
+			if (k.startsWith("log_")){
+				String q = k.substring(4);
+				if (finished(q)) done.add(q); else active.add(q);
+			}
+		}
+		if (active.isEmpty() && done.isEmpty()) return;
+		grid.addHeader("_" + Messages.get(ForkQuests.class, "journal_title") + "_");
+		for (String q : active) addEntry(grid, q, false);
+		for (String q : done) addEntry(grid, q, true);
+	}
+
+	private static void addEntry( ScrollingGridPane grid, final String q, final boolean done ){
+		final Image icon = QuestIcons.icon(q);
+		if (done) icon.alpha(0.5f);
+		final String base = q.replaceAll("\\d+$", "");
+		final String title = Messages.titleCase(Messages.get(ForkQuests.class, "q_" + base));
+		final String desc = Messages.get(ForkQuests.class, "q_" + base + "_desc")
+				+ "\n\n" + Messages.get(ForkQuests.class, "floor", get("log_" + q))
+				+ (done ? "\n" + Messages.get(ForkQuests.class, "done") : "");
+		ScrollingGridPane.GridItem item = new ScrollingGridPane.GridItem(icon){
+			@Override
+			public boolean onClick( float x, float y ) {
+				if (inside(x, y)){
+					GameScene.show(new WndJournalItem(QuestIcons.icon(q), title, desc));
+					return true;
+				}
+				return false;
+			}
+		};
+		grid.addItem(item);
+	}
+}

@@ -158,13 +158,30 @@ public class WndDevMobs extends Window {
 			for (final Class<? extends Mob> cls : GROUPS[g]){
 				Mob sample = Reflection.newInstance(cls);
 				if (sample == null) continue;
+				final Mob shown = sample;
 				list.addItem(new ScrollingListPane.ListItem(sample.sprite(), null,
 						Messages.titleCase(sample.name())){
+					private final DevHover hover = new DevHover(firstSentence(shown.description()));
+					{ add(hover); }
+
+					@Override
+					protected void layout() {
+						super.layout();
+						hover.setRect(x, y, width, height);
+					}
+
 					@Override
 					public boolean onClick( float x, float y ) {
 						if (inside(x, y)) {
-							hide();
-							pickCell(cls);
+							//describe it first; placing it (and picking the tile) can still be cancelled
+							WndDevPick.show(shown.sprite(), shown.name(), shown.description(),
+									Messages.get(DevMenu.class, "place"), new Runnable() {
+										@Override
+										public void run() {
+											hide();
+											pickCell(cls);
+										}
+									}, null);
 							return true;
 						}
 						return false;
@@ -175,6 +192,11 @@ public class WndDevMobs extends Window {
 
 		resize(WIDTH, height);
 		list.setRect(0, cunning.bottom() + 2, WIDTH, height - cunning.bottom() - 2);
+	}
+
+	private static String firstSentence( String s ){
+		int dot = s.indexOf(". ");
+		return dot > 0 && dot < 140 ? s.substring(0, dot + 1) : (s.length() > 140 ? s.substring(0, 140) + "..." : s);
 	}
 
 	private static void pickCell( final Class<? extends Mob> cls ){

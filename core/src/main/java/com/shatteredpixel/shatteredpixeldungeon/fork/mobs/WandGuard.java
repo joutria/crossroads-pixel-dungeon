@@ -40,7 +40,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfLightning;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfMagicMissile;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.WarlockSprite;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
@@ -161,16 +160,49 @@ public class WandGuard extends Warlock {
 		wandType = bundle.getInt(TYPE);
 	}
 
-	public static class Sprite extends WarlockSprite {
+	//Darkest Pixel Dungeon's original wand guard sprite (GPL-3.0), custom/dpd_wand_guard.png
+	public static class Sprite extends com.shatteredpixel.shatteredpixeldungeon.sprites.MobSprite {
 		public Sprite(){
 			super();
-			tint(0.2f, 0.5f, 1f, 0.45f);
+			texture("custom/dpd_wand_guard.png");
+			com.watabou.noosa.TextureFilm frames = new com.watabou.noosa.TextureFilm(texture, 16, 16);
+			idle = new Animation(10, true);
+			idle.frames(frames, 0);
+			run = idle.clone();
+			attack = new Animation(15, false);
+			attack.frames(frames, 0, 0, 0);
+			zap = attack.clone();
+			die = new Animation(10, false);
+			die.frames(frames, 0);
+			play(idle);
 		}
 
 		@Override
-		public void resetColor() {
-			super.resetColor();
-			tint(0.2f, 0.5f, 1f, 0.45f);
+		public void zap( int cell ) {
+			super.zap(cell);
+			int bolt = com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.MAGIC_MISSILE;
+			if (ch instanceof WandGuard){
+				switch (((WandGuard) ch).wandType){
+					case FIRE: bolt = com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.FIRE; break;
+					case FROST: bolt = com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.FROST; break;
+					case LIGHTNING: bolt = com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.SHAMAN_BLUE; break;
+				}
+			}
+			com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.boltFromChar(parent, bolt, this, cell,
+					new com.watabou.utils.Callback() {
+						@Override
+						public void call() {
+							((Warlock) ch).onZapComplete();
+						}
+					});
+			Sample.INSTANCE.play(Assets.Sounds.ZAP);
+		}
+
+		@Override
+		public void onComplete( Animation anim ) {
+			if (anim == zap) idle();
+			if (anim == die) emitter().burst(com.shatteredpixel.shatteredpixeldungeon.effects.particles.ElmoParticle.FACTORY, 4);
+			super.onComplete(anim);
 		}
 	}
 }

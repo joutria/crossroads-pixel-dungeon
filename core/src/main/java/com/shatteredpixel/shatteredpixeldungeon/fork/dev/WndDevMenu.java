@@ -72,7 +72,7 @@ public class WndDevMenu extends Window {
 		button("elements", new Runnable() { public void run() {
 			GameScene.show(new WndDevElements());
 		}});
-		button("kill_all", new Runnable() { public void run() {
+		confirmButton("kill_all", new Runnable() { public void run() {
 			DevMenu.killAllEnemies();
 		}});
 
@@ -80,19 +80,19 @@ public class WndDevMenu extends Window {
 		button(DevMenu.godMode(Dungeon.hero) ? "god_mode_on" : "god_mode_off", new Runnable() { public void run() {
 			DevMenu.toggleGodMode();
 		}});
-		button("heal", new Runnable() { public void run() {
+		confirmButton("heal", new Runnable() { public void run() {
 			DevMenu.heal();
 		}});
-		button("level_up", new Runnable() { public void run() {
+		confirmButton("level_up", new Runnable() { public void run() {
 			DevMenu.levelUp(1);
 		}});
-		button("level_up_5", new Runnable() { public void run() {
+		confirmButton("level_up_5", new Runnable() { public void run() {
 			DevMenu.levelUp(5);
 		}});
-		button("strength", new Runnable() { public void run() {
+		confirmButton("strength", new Runnable() { public void run() {
 			DevMenu.addStrength();
 		}});
-		button("gold", new Runnable() { public void run() {
+		confirmButton("gold", new Runnable() { public void run() {
 			DevMenu.giveItem(Gold.class);
 		}});
 		button("upgrade", new Runnable() { public void run() {
@@ -116,12 +116,12 @@ public class WndDevMenu extends Window {
 				}
 			});
 		}});
-		button("identify", new Runnable() { public void run() {
+		confirmButton("identify", new Runnable() { public void run() {
 			DevMenu.identifyAll();
 		}});
 
 		header("sec_map");
-		button("reveal", new Runnable() { public void run() {
+		confirmButton("reveal", new Runnable() { public void run() {
 			DevMenu.revealMap();
 		}});
 		button("teleport", new Runnable() { public void run() {
@@ -142,25 +142,25 @@ public class WndDevMenu extends Window {
 		flush();
 
 		header("sec_fork");
-		button("time_night", new Runnable() { public void run() {
+		confirmButton("time_night", new Runnable() { public void run() {
 			DevMenu.skipTo(true);
 		}});
-		button("time_day", new Runnable() { public void run() {
+		confirmButton("time_day", new Runnable() { public void run() {
 			DevMenu.skipTo(false);
 		}});
-		button("pressure_up", new Runnable() { public void run() {
+		confirmButton("pressure_up", new Runnable() { public void run() {
 			DevMenu.addPressure(30);
 		}});
-		button("pressure_reset", new Runnable() { public void run() {
+		confirmButton("pressure_reset", new Runnable() { public void run() {
 			DevMenu.addPressure(-100);
 		}});
-		button("go_rifts", new Runnable() { public void run() {
+		confirmButton("go_rifts", new Runnable() { public void run() {
 			DevMenu.goToRifts();
 		}});
-		button("echo_here", new Runnable() { public void run() {
+		confirmButton("echo_here", new Runnable() { public void run() {
 			DevMenu.openEchoHere();
 		}});
-		button("perk", new Runnable() { public void run() {
+		confirmButton("perk", new Runnable() { public void run() {
 			DevMenu.offerPerk();
 		}});
 		flush();
@@ -178,13 +178,20 @@ public class WndDevMenu extends Window {
 		pos = txt.bottom() + GAP;
 	}
 
-	//buttons are laid out COLS per row; each one closes this window and runs its action
-	private void button( String key, final Runnable action ){
-		RedButton btn = new RedButton( Messages.get(DevMenu.class, key), 7 ){
+	//buttons are laid out COLS per row; each one closes this window and runs its action.
+	//On desktop, resting the mouse on a button says what it does.
+	private void button( final String key, final Runnable action ){
+		final String label = Messages.get(DevMenu.class, key);
+		final String desc = Messages.get(DevMenu.class, descKey(key));
+		RedButton btn = new RedButton( label, 7 ){
 			@Override
 			protected void onClick() {
 				hide();
 				action.run();
+			}
+			@Override
+			protected String hoverText() {
+				return desc;
 			}
 		};
 		add( btn );
@@ -195,6 +202,25 @@ public class WndDevMenu extends Window {
 			col = 0;
 			pos += BTN_HEIGHT + GAP;
 		}
+	}
+
+	//actions that change the game right away ask first, and "Back" returns to this menu
+	private void confirmButton( final String key, final Runnable action ){
+		button(key, new Runnable() { public void run() {
+			WndDevPick.show(null, Messages.get(DevMenu.class, key), Messages.get(DevMenu.class, descKey(key)),
+					Messages.get(DevMenu.class, "do_it"), action, new Runnable() {
+						@Override
+						public void run() {
+							GameScene.show(new WndDevMenu());
+						}
+					});
+		}});
+	}
+
+	//god mode's two labels share one description
+	private static String descKey( String key ){
+		if (key.startsWith("god_mode")) return "god_mode_desc";
+		return key + "_desc";
 	}
 
 	private void flush(){

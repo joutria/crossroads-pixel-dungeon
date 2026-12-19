@@ -43,11 +43,25 @@ one-line hooks marked `//fork:`.
   five shards call a final reward. Travel in and out of branches 2 and 3 goes through `fork/ForkWorld.java`
   (hooks in `levels/Level.java`, `levels/CavesLevel.java` and `levels/CityLevel.java`).
 
+## Art
+- Darkest Pixel Dungeon artifacts, the Wand Guard, Glow Worm, Abyss Warrior and the quest NPCs (Sister Ash,
+  the Chronicler, the Wandering Alchemist, the Lost Adventurer, the Prisoner and the oath altar) use
+  Darkest Pixel Dungeon's original sprites (github.com/egoal/darkest-pixel-dungeon, GPL-3.0), in
+  `assets/custom/dpd_*.png` and rows 2-3 of `items_custom.png`.
+- The echoes of DM-300 and Yog-Dzewa's fists use SPD v0.7.5's original sprites (`assets/custom/old_*.png`);
+  the other old bosses never changed sprite.
+- Potion of Might and Scroll of Magical Infusion reuse SPD's Elixir of Might and exotic scroll sprites;
+  relics and echo shards are recolours of SPD's dwarf token and shard; Salamander, Ash Bat and Magma Colossus
+  are recolours of SPD's snake, bat and golem (`assets/custom/fork_*.png`). The Lantern is the only sprite drawn
+  for the fork.
+
 ## Testing tools
 - **Dev menu** (`fork/dev/`): a "Dev menu" button in the in-game menu. Spawn any item (read from SPD's own
   loot tables, so new SPD items appear automatically) or enemy (optionally forced cunning), place gases,
   elements, water, grass and explosive barrels, kill all enemies, god mode, heal, levels, strength, gold,
-  upgrade/identify items, reveal the map, teleport and jump to any floor. On by default in debug builds and
+  upgrade/identify items, reveal the map, teleport and jump to any floor. Items and enemies show what they
+  are before you take or place them, actions that change the game ask first, and on desktop every button,
+  item and enemy has a tooltip. On by default in debug builds and
   off in release builds; the "Dev menu" checkbox in the title-screen fork window overrides that.
   Hooks: `windows/WndGame.java` (button) and `actors/hero/Hero.java` (god mode). Spanish texts in
   `messages/custom/custom_es.properties`.

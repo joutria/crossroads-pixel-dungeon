@@ -70,8 +70,11 @@ public class Salamander extends Mob {
 	}
 
 	public static class Sprite extends SnakeSprite {
-		public Sprite(){ super(); paint(); }
-		@Override public void resetColor(){ super.resetColor(); paint(); }
-		private void paint(){ tint(1f, 0.35f, 0.05f, 0.6f); }
+		//SPD's own sprite, recoloured: custom/fork_salamander.png
+		public Sprite(){
+			super();
+			texture("custom/fork_salamander.png");
+			play(idle, true);
+		}
 	}
 }

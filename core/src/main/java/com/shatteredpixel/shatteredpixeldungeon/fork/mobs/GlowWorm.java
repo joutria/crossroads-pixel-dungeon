@@ -34,7 +34,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Poison;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.DayNight;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.LarvaSprite;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
@@ -105,16 +104,25 @@ public class GlowWorm extends Mob {
 		}
 	}
 
-	public static class Sprite extends LarvaSprite {
+	//Darkest Pixel Dungeon's original glowworm sprite (GPL-3.0), custom/dpd_glowworm.png
+	public static class Sprite extends com.shatteredpixel.shatteredpixeldungeon.sprites.MobSprite {
 		public Sprite(){
 			super();
-			tint(0.6f, 1f, 0.2f, 0.5f);
+			texture("custom/dpd_glowworm.png");
+			com.watabou.noosa.TextureFilm frames = new com.watabou.noosa.TextureFilm(texture, 16, 16);
+			idle = new Animation(5, true);
+			idle.frames(frames, 0, 1);
+			run = idle.clone();
+			attack = new Animation(15, false);
+			attack.frames(frames, 2, 3, 4);
+			die = new Animation(9, false);
+			die.frames(frames, 5, 6, 7);
+			play(idle);
 		}
 
 		@Override
-		public void resetColor() {
-			super.resetColor();
-			tint(0.6f, 1f, 0.2f, 0.5f);
+		public int blood() {
+			return 0xFF8BA077;
 		}
 	}
 }

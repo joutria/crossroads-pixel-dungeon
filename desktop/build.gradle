@@ -14,6 +14,14 @@ processResources {
 
 def osName = System.getProperty('os.name').toLowerCase(Locale.ROOT)
 
+//fork: test builds for PC. Pass -Pindev to the release/jpackage tasks to get the same kind of
+// build as the Android debug APK: INDEV version (dev menu on, all heroes unlocked), its own
+// save folder so it never touches an official SPD install (the save folder comes from the title),
+// and no update/news checks against the official SPD servers.
+def indevBuild = project.hasProperty('indev')
+def buildVersionName = appVersionName + (indevBuild ? '-INDEV' : '')
+def buildTitle = appName + (indevBuild ? ' INDEV' : '')
+
 tasks.register('debug', JavaExec) {
     classpath = sourceSets.main.runtimeClasspath
     ignoreExitValue = true
@@ -39,9 +47,9 @@ tasks.register('release', Jar) {
 
     manifest {
         attributes 'Main-Class': appMainClass
-        attributes 'Specification-Title': appName
+        attributes 'Specification-Title': buildTitle
         attributes 'Implementation-Title': appPackageName
-        attributes 'Specification-Version': appVersionName
+        attributes 'Specification-Version': buildVersionName
         attributes 'Implementation-Version': appVersionCode
         attributes 'Developer-Email': appDevEmail
     }
@@ -126,6 +134,11 @@ dependencies {
     implementation "org.lwjgl:lwjgl-tinyfd:3.3.3:natives-linux"
     implementation "org.lwjgl:lwjgl-tinyfd:3.3.3:natives-linux-arm64"
 
-    implementation project(':services:updates:githubUpdates')
-    implementation project(':services:news:shatteredNews')
+    if (indevBuild) {
+        implementation project(':services:updates:debugUpdates')
+        implementation project(':services:news:debugNews')
+    } else {
+        implementation project(':services:updates:githubUpdates')
+        implementation project(':services:news:shatteredNews')
+    }
 }

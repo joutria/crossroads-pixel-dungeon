@@ -1,0 +1,56 @@
+# Builds the PC test version (Windows and Linux) on every push and pull request, and on demand.
+# It is an INDEV build like the debug APK: dev menu on, all heroes unlocked, and its own
+# save folder, so it never mixes with an official Shattered Pixel Dungeon install.
+# Download it from the run's "Artifacts" section in the Actions tab. No Java install needed:
+# each zip carries its own Java runtime.
+name: Build PC version
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            name: linux-x64
+          - os: windows-latest
+            name: windows-x64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Build self-contained app
+        run: ./gradlew --no-daemon -Pindev desktop:jpackageImage
+
+      # Linux: tar keeps the launcher's executable bit, which a zip from upload-artifact would lose.
+      - name: Pack (Linux)
+        if: runner.os == 'Linux'
+        working-directory: desktop/build/jpackage
+        run: tar -czf spd-fork-${{ matrix.name }}.tar.gz "Shattered Pixel Dungeon"
+
+      - uses: actions/upload-artifact@v7
+        if: runner.os == 'Linux'
+        with:
+          name: spd-fork-${{ matrix.name }}-${{ github.sha }}
+          path: desktop/build/jpackage/spd-fork-${{ matrix.name }}.tar.gz
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v7
+        if: runner.os == 'Windows'
+        with:
+          name: spd-fork-${{ matrix.name }}-${{ github.sha }}
+          path: desktop/build/jpackage/
+          if-no-files-found: error

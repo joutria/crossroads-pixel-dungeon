@@ -113,7 +113,9 @@ public class ForkSettings extends GameSettings {
 		//the Volcanic Rifts, an optional 2-floor zone off the caves
 		ZONE_VOLCANIC   ( "zone_volcanic",  true, Group.ZONES ),
 		//salamanders on the normal path through the caves
-		ZONE_ENEMIES    ( "zone_enemies",   true, Group.ZONES );
+		ZONE_ENEMIES    ( "zone_enemies",   true, Group.ZONES ),
+		//archer skeletons, slinger gnolls and other small variants with a ranged shot
+		ENEMY_VARIANTS  ( "enemy_variants", true, Group.ZONES );
 
 		public final String key;
 		public final boolean defaultOn;

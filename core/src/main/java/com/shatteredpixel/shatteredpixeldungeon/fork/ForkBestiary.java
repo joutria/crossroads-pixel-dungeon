@@ -20,6 +20,10 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.echoes.Chronicler;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.AshBat;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.MagmaColossus;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.Salamander;
+import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.variants.BruteThrower;
+import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.variants.GnollSlinger;
+import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.variants.MonkShuriken;
+import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.variants.SkeletonArcher;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.watabou.utils.Random;
 
@@ -33,7 +37,8 @@ public class ForkBestiary {
 	public static final int STUDIED = 5, KNOWN = 15, MASTERED = 30;
 
 	public static Class<?>[] regional(){
-		return new Class<?>[]{ Salamander.class };
+		return new Class<?>[]{ Salamander.class,
+				GnollSlinger.class, SkeletonArcher.class, BruteThrower.class, MonkShuriken.class };
 	}
 
 	public static Class<?>[] rare(){

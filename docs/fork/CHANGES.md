@@ -42,6 +42,10 @@ one-line hooks marked `//fork:`.
   remakes of the old Goo, Tengu, DM-300, Dwarf King and Yog-Dzewa (branch 3). Each drops an echo shard;
   five shards call a final reward. Travel in and out of branches 2 and 3 goes through `fork/ForkWorld.java`
   (hooks in `levels/Level.java`, `levels/CavesLevel.java` and `levels/CityLevel.java`).
+- **Enemy variants** (`fork/mobs/variants/`): about 1 in 6 gnolls, skeletons, brutes and monks is a variant
+  with a ranged shot every few turns (`Volley.java`): gnoll slinger (stone, 3 turns), skeleton archer (arrow,
+  4 turns), bolas brute (half damage + 3-turn cripple, 6 turns) and shuriken monk (60% damage, 4 turns).
+  Slingers and archers wait in place while they reload. Hook: `actors/mobs/MobSpawner.java`.
 
 ## Art
 - Darkest Pixel Dungeon artifacts, the Wand Guard, Glow Worm, Abyss Warrior and the quest NPCs (Sister Ash,
@@ -52,7 +56,8 @@ one-line hooks marked `//fork:`.
   the other old bosses never changed sprite.
 - Potion of Might and Scroll of Magical Infusion reuse SPD's Elixir of Might and exotic scroll sprites;
   relics and echo shards are recolours of SPD's dwarf token and shard; Salamander, Ash Bat and Magma Colossus
-  are recolours of SPD's snake, bat and golem (`assets/custom/fork_*.png`). The Lantern is the only sprite drawn
+  are recolours of SPD's snake, bat and golem, and the enemy variants are recolours of their base enemy
+  (`assets/custom/fork_*.png`). Sprite style notes for new art: `docs/fork/SPRITES.md`. The Lantern is the only sprite drawn
   for the fork.
 
 ## Testing tools

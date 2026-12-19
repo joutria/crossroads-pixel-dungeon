@@ -108,6 +108,11 @@ public class WndDevMobs extends Window {
 			{ Piranha.class, Wraith.class, ExplosiveBarrel.class },
 			//fork enemies and allies
 			{ WandGuard.class, GlowWorm.class, AbyssWarrior.class, AbyssWarrior.Hostile.class },
+			//small variants with a ranged shot
+			{ com.shatteredpixel.shatteredpixeldungeon.fork.mobs.variants.GnollSlinger.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.mobs.variants.SkeletonArcher.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.mobs.variants.BruteThrower.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.mobs.variants.MonkShuriken.class },
 			//volcanic rifts and the old bosses of the echoes
 			{ com.shatteredpixel.shatteredpixeldungeon.fork.zones.Salamander.class,
 					com.shatteredpixel.shatteredpixeldungeon.fork.zones.AshBat.class,
@@ -129,7 +134,7 @@ public class WndDevMobs extends Window {
 	};
 
 	private static final String[] GROUP_KEYS = new String[]{
-			"mobs_sewers", "mobs_prison", "mobs_caves", "mobs_city", "mobs_halls", "mobs_other", "mobs_fork", "mobs_zones", "mobs_npcs"
+			"mobs_sewers", "mobs_prison", "mobs_caves", "mobs_city", "mobs_halls", "mobs_other", "mobs_fork", "mobs_variants", "mobs_zones", "mobs_npcs"
 	};
 
 	public WndDevMobs(){

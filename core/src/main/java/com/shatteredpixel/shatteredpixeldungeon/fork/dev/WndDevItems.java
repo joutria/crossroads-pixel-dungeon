@@ -154,6 +154,9 @@ public class WndDevItems extends Window {
 				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fish.Cave.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fish.Golden.class)));
 
+		addGroup(grid, "cat_uniques", new ArrayList<Class<?>>(Arrays.asList(
+				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Uniques.ALL)));
+
 		grid.setRect(0, 0, width, height);
 	}
 

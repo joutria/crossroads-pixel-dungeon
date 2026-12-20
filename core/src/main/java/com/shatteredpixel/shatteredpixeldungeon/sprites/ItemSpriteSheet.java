@@ -931,6 +931,35 @@ public class ItemSpriteSheet {
 			assignItemRect(i, 16, 16);
 	}
 
+	//fork: unique items (idea from FATE), row 5 of custom/items_custom.png, same sizes as their base sprites
+	private static final int FORK_UNIQUES         = CUSTOM_THRESHOLD+64;
+	public static final int FORK_UNIQUE_RAT_FANG      = FORK_UNIQUES+0;
+	public static final int FORK_UNIQUE_WINTER_SPEAR  = FORK_UNIQUES+1;
+	public static final int FORK_UNIQUE_DAWN_BLADE    = FORK_UNIQUES+2;
+	public static final int FORK_UNIQUE_BONEBREAKER   = FORK_UNIQUES+3;
+	public static final int FORK_UNIQUE_WHISPER       = FORK_UNIQUES+4;
+	public static final int FORK_UNIQUE_REAPER        = FORK_UNIQUES+5;
+	public static final int FORK_UNIQUE_KINGS_HAMMER  = FORK_UNIQUES+6;
+	public static final int FORK_UNIQUE_YOGS_EDGE     = FORK_UNIQUES+7;
+	public static final int FORK_UNIQUE_THIEF_CLOAK   = FORK_UNIQUES+8;
+	public static final int FORK_UNIQUE_THORN_MAIL    = FORK_UNIQUES+9;
+	public static final int FORK_UNIQUE_DRAGON_SCALES = FORK_UNIQUES+10;
+	public static final int FORK_UNIQUE_DWARVEN_WALL  = FORK_UNIQUES+11;
+	static {
+		assignItemRect(FORK_UNIQUE_RAT_FANG, 12, 13);
+		assignItemRect(FORK_UNIQUE_WINTER_SPEAR, 16, 16);
+		assignItemRect(FORK_UNIQUE_DAWN_BLADE, 14, 14);
+		assignItemRect(FORK_UNIQUE_BONEBREAKER, 15, 15);
+		assignItemRect(FORK_UNIQUE_WHISPER, 14, 15);
+		assignItemRect(FORK_UNIQUE_REAPER, 14, 15);
+		assignItemRect(FORK_UNIQUE_KINGS_HAMMER, 16, 16);
+		assignItemRect(FORK_UNIQUE_YOGS_EDGE, 16, 16);
+		assignItemRect(FORK_UNIQUE_THIEF_CLOAK, 14, 13);
+		assignItemRect(FORK_UNIQUE_THORN_MAIL, 14, 12);
+		assignItemRect(FORK_UNIQUE_DRAGON_SCALES, 14, 11);
+		assignItemRect(FORK_UNIQUE_DWARVEN_WALL, 12, 12);
+	}
+
 	//for smaller 8x8 icons that often accompany an item sprite
 	public static class Icons {
 

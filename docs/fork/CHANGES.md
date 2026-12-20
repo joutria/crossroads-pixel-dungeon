@@ -65,6 +65,10 @@ one-line hooks marked `//fork:`.
   water, socketable gems (one per weapon/armor: on-hit effect or damage resistance; hooks in
   `items/weapon/melee/MeleeWeapon.java` and `items/armor/Armor.java` info) and heirlooms (your last dead
   hero's best item waits on floor 1, capped at +1; hook in `actors/hero/Hero.java`).
+- **Unique items** (`fork/fate/Uniques.java`, switch in "FATE ideas"): 8 weapons and 4 armors with their own
+  name, fixed level (+2/+3) and enchantment or glyph, and a special power (lifesteal, execute, berserk, slayer,
+  reflect, bulwark, dampen). Each appears at most once per run: 30% from bosses and mini bosses, 0.3% from other
+  enemies, picked near the depth's tier. Sprites are recolours of their base item (row 5 of `items_custom.png`).
 
 ## Art
 - Darkest Pixel Dungeon artifacts, the Wand Guard, Glow Worm, Abyss Warrior and the quest NPCs (Sister Ash,

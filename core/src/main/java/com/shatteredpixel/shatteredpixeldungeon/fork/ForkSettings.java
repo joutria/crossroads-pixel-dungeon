@@ -143,7 +143,8 @@ public class ForkSettings extends GameSettings {
 		//gems you set into weapons and armor
 		GEMS            ( "gems",           true, Group.FATE ),
 		//when a hero dies, the next one finds an heirloom from them
-		HEIRLOOM        ( "heirloom",       true, Group.FATE );
+		HEIRLOOM        ( "heirloom",       true, Group.FATE ),
+		UNIQUES         ( "uniques",        true, Group.FATE );
 
 		public final String key;
 		public final boolean defaultOn;

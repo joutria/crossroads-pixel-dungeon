@@ -975,6 +975,10 @@ public class ItemSpriteSheet {
 	public static final int FORK_ARMOR_ELF        = FORK_CLASSES+10;
 	public static final int FORK_GRIMOIRE         = FORK_CLASSES+11;
 	public static final int FORK_ARMOR_NECROMANCER= FORK_CLASSES+12;
+	public static final int FORK_REMAINS_FLASK    = FORK_CLASSES+13;
+	public static final int FORK_REMAINS_GOURD    = FORK_CLASSES+14;
+	public static final int FORK_REMAINS_PAGE     = FORK_CLASSES+15;
+	public static final int FORK_REMAINS_BOW      = FORK_CLASSES+16;
 	static {
 		assignItemRect(FORK_SORCERESS_STAFF, 15, 16);
 		assignItemRect(FORK_SALT, 13, 7);
@@ -989,6 +993,10 @@ public class ItemSpriteSheet {
 		assignItemRect(FORK_ARMOR_ELF, 12, 15);
 		assignItemRect(FORK_GRIMOIRE, 13, 16);
 		assignItemRect(FORK_ARMOR_NECROMANCER, 12, 13);
+		assignItemRect(FORK_REMAINS_FLASK, 9, 16);
+		assignItemRect(FORK_REMAINS_GOURD, 15, 15);
+		assignItemRect(FORK_REMAINS_PAGE, 11, 13);
+		assignItemRect(FORK_REMAINS_BOW, 12, 9);
 	}
 
 	//for smaller 8x8 icons that often accompany an item sprite

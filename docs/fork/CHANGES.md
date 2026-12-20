@@ -102,6 +102,13 @@ one-line hooks marked `//fork:`.
   spectral, colossus and eternal variants. Ability icons are Remixed PD's original spell icons
   (`hero_icons_custom.png`, indices 8-19). Smoke-tested in the desktop build: all 12 abilities in their plain
   and both subclass forms, plus save and reload.
+- **Remains and other class systems for the borrowed classes**: a fallen hero of a borrowed class now leaves
+  its own remains in the next run instead of the Warrior's seal shards (`fork/classes/`, hook in
+  `items/remains/RemainsItem.get`): cracked flask (Sorceress, purges harmful effects), cracked gourd (Exile,
+  bless), grimoire page (Necromancer, raises a skeleton) and elven bow shard (Elf, senses nearby creatures).
+  The victory screen shows the borrowed classes' own avatars (`custom/avatars_fork.png`, hook in
+  `scenes/SurfaceScene.java`), and the Scroll of Metamorphosis only offers their talents while the switch is
+  on and never offers talents that need another class's item (hook in `ScrollOfMetamorphosis.java`).
 
 ## Art
 - Darkest Pixel Dungeon artifacts, the Wand Guard, Glow Worm, Abyss Warrior and the quest NPCs (Sister Ash,
@@ -111,6 +118,8 @@ one-line hooks marked `//fork:`.
   alchemist, soul eater, Plague Doctor, Shadow Lord, the pet rat and the Gambler, Cartographer, Tamer, Bard and
   Relic Trader. Gems are Darkest PD's seed gems and the rod its hook (row 4 of `items_custom.png`); fish are
   recolours of SPD's piranha.
+- The remains of the borrowed classes are cracked versions of their own items (flask, gourd) and recolours of
+  SPD's torn page and bow fragment; their victory avatars are Darkest PD's and Remixed PD's original avatars.
 - The borrowed classes use their forks' original art: Sorceress and Exile hero sheets and their items
   (staff, salt, extraction flask, short spear, flycutter, gourd, class armors) from Darkest Pixel Dungeon;
   Necromancer and Elf from Remixed Pixel Dungeon (github.com/NYRDS/remixed-dungeon, GPL-3.0), whose layered

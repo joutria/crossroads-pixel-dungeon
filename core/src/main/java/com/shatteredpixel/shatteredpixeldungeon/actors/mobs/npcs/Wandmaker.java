@@ -175,6 +175,9 @@ public class Wandmaker extends NPC {
 				case CLERIC:
 					msg1 += Messages.get(this, "intro_cleric");
 					break;
+				default: //fork classes
+					msg1 += Messages.get(this, "intro_" + Dungeon.hero.heroClass.name().toLowerCase());
+					break;
 			}
 
 			msg1 += Messages.get(this, "intro_1");

@@ -43,7 +43,8 @@ public class ForkSettings extends GameSettings {
 		WORLD       ( "group_world" ),
 		NPCS        ( "group_npcs" ),
 		ZONES       ( "group_zones" ),
-		FATE        ( "group_fate" );
+		FATE        ( "group_fate" ),
+		CLASSES     ( "group_classes" );
 
 		public final String key;
 		Group( String key ){ this.key = key; }
@@ -144,7 +145,9 @@ public class ForkSettings extends GameSettings {
 		GEMS            ( "gems",           true, Group.FATE ),
 		//when a hero dies, the next one finds an heirloom from them
 		HEIRLOOM        ( "heirloom",       true, Group.FATE ),
-		UNIQUES         ( "uniques",        true, Group.FATE );
+		UNIQUES         ( "uniques",        true, Group.FATE ),
+		//playable classes from other forks: Sorceress and Exile (Darkest PD), Necromancer and Elf (Remixed PD)
+		FORK_CLASSES    ( "fork_classes",   true, Group.CLASSES );
 
 		public final String key;
 		public final boolean defaultOn;

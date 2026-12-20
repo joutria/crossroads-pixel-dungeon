@@ -94,6 +94,9 @@ public class VaultMirror extends NPC {
 					reward = new HolyTome().upgrade(8).identify(false);
 					((HolyTome) reward).directCharge(8);
 					break;
+				default: //fork classes
+					reward = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.mirrorReward(cls);
+					break;
 			}
 		Random.popGenerator();
 	}
@@ -125,6 +128,9 @@ public class VaultMirror extends NPC {
 								break;
 							case CLERIC:
 								sceneText += Messages.get(VaultMirror.class, "scene_cleric");
+								break;
+							default: //fork classes
+								sceneText += Messages.get(VaultMirror.class, "scene_fork");
 								break;
 						}
 						sceneText += "\n\n" + Messages.get(VaultMirror.class, "scene_final");

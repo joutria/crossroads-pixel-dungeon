@@ -960,6 +960,37 @@ public class ItemSpriteSheet {
 		assignItemRect(FORK_UNIQUE_DWARVEN_WALL, 12, 12);
 	}
 
+	//fork: items of the borrowed classes (Darkest PD and Remixed PD art), row 6 of custom/items_custom.png
+	private static final int FORK_CLASSES         = CUSTOM_THRESHOLD+80;
+	public static final int FORK_SORCERESS_STAFF  = FORK_CLASSES+0;
+	public static final int FORK_SALT             = FORK_CLASSES+1;
+	public static final int FORK_FLASK            = FORK_CLASSES+2;
+	public static final int FORK_ARMOR_SORCERESS  = FORK_CLASSES+3;
+	public static final int FORK_SHORT_SPEAR      = FORK_CLASSES+4;
+	public static final int FORK_FLY_CUTTER       = FORK_CLASSES+5;
+	public static final int FORK_GOURD            = FORK_CLASSES+6;
+	public static final int FORK_ARMOR_EXILE      = FORK_CLASSES+7;
+	public static final int FORK_ELVEN_BOW        = FORK_CLASSES+8;
+	public static final int FORK_ELVEN_DAGGER     = FORK_CLASSES+9;
+	public static final int FORK_ARMOR_ELF        = FORK_CLASSES+10;
+	public static final int FORK_GRIMOIRE         = FORK_CLASSES+11;
+	public static final int FORK_ARMOR_NECROMANCER= FORK_CLASSES+12;
+	static {
+		assignItemRect(FORK_SORCERESS_STAFF, 15, 16);
+		assignItemRect(FORK_SALT, 13, 7);
+		assignItemRect(FORK_FLASK, 9, 16);
+		assignItemRect(FORK_ARMOR_SORCERESS, 14, 14);
+		assignItemRect(FORK_SHORT_SPEAR, 14, 14);
+		assignItemRect(FORK_FLY_CUTTER, 11, 16);
+		assignItemRect(FORK_GOURD, 15, 15);
+		assignItemRect(FORK_ARMOR_EXILE, 15, 15);
+		assignItemRect(FORK_ELVEN_BOW, 15, 15);
+		assignItemRect(FORK_ELVEN_DAGGER, 13, 13);
+		assignItemRect(FORK_ARMOR_ELF, 12, 15);
+		assignItemRect(FORK_GRIMOIRE, 13, 16);
+		assignItemRect(FORK_ARMOR_NECROMANCER, 12, 13);
+	}
+
 	//for smaller 8x8 icons that often accompany an item sprite
 	public static class Icons {
 

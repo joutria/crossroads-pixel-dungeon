@@ -69,6 +69,22 @@ one-line hooks marked `//fork:`.
   name, fixed level (+2/+3) and enchantment or glyph, and a special power (lifesteal, execute, berserk, slayer,
   reflect, bulwark, dampen). Each appears at most once per run: 30% from bosses and mini bosses, 0.3% from other
   enemies, picked near the depth's tier. Sprites are recolours of their base item (row 5 of `items_custom.png`).
+- **Borrowed classes** (`fork/classes/`, switch "Borrowed classes" in group "Classes"): four playable classes
+  from other forks, rewritten for SPD's talent system. Sorceress (Darkest PD): extraction flask that distills
+  one seed into its potion, staff that poisons, salt, resists poison and caustic gases; subclasses Astrologer
+  (random blessing when distilling) and Witch (exotic potions, faster flask). Exile (Darkest PD): gourd that
+  heals and makes him drunk (+20% melee damage, worse aim), short spear with reach 2, +15% damage with reach
+  weapons, flycutters, +15% magic damage taken; subclasses Lancer (pierces to the enemy behind) and Drunkard.
+  Necromancer (Remixed PD): grimoire that raises skeleton allies (they decay, kills recharge it); subclasses
+  Lich (life drain, poison immunity) and Bone Lord (two skeletons). Elf (Remixed PD): elven bow (a spirit bow),
+  elven dagger, walks through grass like the Huntress; subclasses Scout (shot after moving) and Shaman
+  (lightning arrows). Each class has 7 new talents plus SPD talents that work for any hero (shown with
+  their "other hero" text), and borrows three existing armor abilities. Hooks: `actors/hero/HeroClass.java`,
+  `HeroSubClass.java`, `Talent.java`, `Hero.java` (accuracy, evasion, speed, grass), `scenes/HeroSelectScene.java`
+  (hidden when off, two rows of hero buttons), `items/armor/ClassArmor.java`, `windows/WndHeroInfo.java`,
+  `ui/Icons.java`, `Badges.java` (no mastery badge), the Blacksmith, Wandmaker and Vault Mirror, and
+  `levels/features/HighGrass.java`. Smoke-tested in the desktop build: every class starts, uses its item,
+  fights with all talents maxed, upgrades its armor and survives save and reload.
 
 ## Art
 - Darkest Pixel Dungeon artifacts, the Wand Guard, Glow Worm, Abyss Warrior and the quest NPCs (Sister Ash,
@@ -78,6 +94,14 @@ one-line hooks marked `//fork:`.
   alchemist, soul eater, Plague Doctor, Shadow Lord, the pet rat and the Gambler, Cartographer, Tamer, Bard and
   Relic Trader. Gems are Darkest PD's seed gems and the rod its hook (row 4 of `items_custom.png`); fish are
   recolours of SPD's piranha.
+- The borrowed classes use their forks' original art: Sorceress and Exile hero sheets and their items
+  (staff, salt, extraction flask, short spear, flycutter, gourd, class armors) from Darkest Pixel Dungeon;
+  Necromancer and Elf from Remixed Pixel Dungeon (github.com/NYRDS/remixed-dungeon, GPL-3.0), whose layered
+  body, head and armor sprites are composited into SPD's 12x15 hero sheet format
+  (`assets/custom/rmx_*.png`), plus its elven bow, elven dagger, spell book and class armors (row 6 of
+  `items_custom.png`). Subclass icons (`hero_icons_custom.png`) are coloured silhouettes of those items, and
+  the hero select backgrounds (`splashes/fork_*.jpg`) are darkened SPD region splashes with the hero sprite
+  scaled up. New talents reuse SPD talent icons.
 - The echoes of DM-300 and Yog-Dzewa's fists use SPD v0.7.5's original sprites (`assets/custom/old_*.png`);
   the other old bosses never changed sprite.
 - Potion of Might and Scroll of Magical Infusion reuse SPD's Elixir of Might and exotic scroll sprites;

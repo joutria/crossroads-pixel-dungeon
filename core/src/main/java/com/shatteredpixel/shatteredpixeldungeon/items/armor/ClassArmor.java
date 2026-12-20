@@ -118,6 +118,9 @@ abstract public class ClassArmor extends Armor {
 			case CLERIC:
 				classArmor = new ClericArmor();
 				break;
+			default: //fork classes
+				classArmor = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.classArmor(owner.heroClass);
+				break;
 		}
 		
 		classArmor.level(armor.trueLevel());

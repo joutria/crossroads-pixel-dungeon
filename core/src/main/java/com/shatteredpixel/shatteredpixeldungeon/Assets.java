@@ -250,6 +250,10 @@ public class Assets {
 		public static final String HUNTRESS = "splashes/huntress.jpg";
 		public static final String DUELIST  = "splashes/duelist.jpg";
 		public static final String CLERIC   = "splashes/cleric.jpg";
+		public static final String FORK_SORCERESS   = "splashes/fork_sorceress.jpg";
+		public static final String FORK_EXILE       = "splashes/fork_exile.jpg";
+		public static final String FORK_NECROMANCER = "splashes/fork_necromancer.jpg";
+		public static final String FORK_ELF         = "splashes/fork_elf.jpg";
 
 		public static final String SEWERS   = "splashes/sewers.jpg";
 		public static final String PRISON   = "splashes/prison.jpg";
@@ -275,6 +279,11 @@ public class Assets {
 		public static final String HUNTRESS = "sprites/huntress.png";
 		public static final String DUELIST  = "sprites/duelist.png";
 		public static final String CLERIC   = "sprites/cleric.png";
+		//fork: borrowed classes (Darkest PD and Remixed PD art)
+		public static final String FORK_SORCERESS   = "custom/dpd_sorceress.png";
+		public static final String FORK_EXILE       = "custom/dpd_exile.png";
+		public static final String FORK_NECROMANCER = "custom/rmx_necromancer.png";
+		public static final String FORK_ELF         = "custom/rmx_elf.png";
 		public static final String AVATARS  = "sprites/avatars.png";
 		public static final String PET      = "sprites/pet.png";
 		public static final String AMULET   = "sprites/amulet.png";

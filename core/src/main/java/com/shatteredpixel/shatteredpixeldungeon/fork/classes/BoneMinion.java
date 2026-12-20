@@ -58,6 +58,45 @@ public class BoneMinion extends DirectableAlly {
 	private int power = 1;
 	private int decay = 0;
 
+	//armor ability variants
+	public static final int NORMAL   = 0;
+	public static final int SPECTRAL = 1; //lich: bursts into necrotic energy when destroyed
+	public static final int COLOSSUS = 2; //bone lord: one huge skeleton
+	public static final int ETERNAL  = 3; //bone lord: raised by death touch, never crumbles
+	private int kind = NORMAL;
+	private float dmgMulti = 1f;
+
+	//used by the necromancer's armor abilities
+	public void setupAbility( Hero hero, int kind, float hpMulti, float dmgMulti ){
+		setup(hero, 0);
+		this.kind = kind;
+		this.dmgMulti = dmgMulti;
+		if (kind == COLOSSUS){
+			HT *= 3;
+			this.dmgMulti *= 2f;
+		}
+		HT = Math.round(HT * hpMulti);
+		HP = HT;
+	}
+
+	public int kind(){
+		return kind;
+	}
+
+	@Override
+	public com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite sprite() {
+		com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite s = super.sprite();
+		if (kind == COLOSSUS){
+			s.scale.set(1.4f);
+		} else if (kind == SPECTRAL){
+			s.alpha(0.7f);
+			s.tint(0.4f, 1f, 0.6f, 0.4f);
+		} else if (kind == ETERNAL){
+			s.tint(0.6f, 0.2f, 0.8f, 0.35f);
+		}
+		return s;
+	}
+
 	public void setup( Hero hero, int grimoireLevel ){
 		power = hero.lvl + 2*grimoireLevel;
 		HT = 8 + 2*hero.lvl + 2*grimoireLevel;
@@ -73,7 +112,7 @@ public class BoneMinion extends DirectableAlly {
 
 	@Override
 	public int damageRoll() {
-		int dmg = Random.NormalIntRange(1 + power/4, 4 + power/2);
+		int dmg = Math.round(Random.NormalIntRange(1 + power/4, 4 + power/2) * dmgMulti);
 		if (Dungeon.hero != null){
 			dmg = Math.round(dmg * (1f + 0.15f*Dungeon.hero.pointsInTalent(Talent.BONELORD_LEGION)));
 		}
@@ -87,7 +126,7 @@ public class BoneMinion extends DirectableAlly {
 
 	@Override
 	protected boolean act() {
-		if (++decay >= 6){
+		if (kind != ETERNAL && ++decay >= (kind == COLOSSUS ? 12 : 6)){
 			decay = 0;
 			HP--;
 			if (HP <= 0){
@@ -101,6 +140,18 @@ public class BoneMinion extends DirectableAlly {
 	@Override
 	public void die( Object cause ) {
 		Hero hero = Dungeon.hero;
+		if (kind == SPECTRAL && Dungeon.level != null){
+			for (int n : PathFinder.NEIGHBOURS8){
+				Char ch = Actor.findChar(pos + n);
+				if (ch != null && ch.alignment == Alignment.ENEMY){
+					ch.damage(Random.NormalIntRange(power/3, power/2 + 3), this);
+					com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.prolong(ch,
+							com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness.class, 4f);
+				}
+			}
+			if (sprite != null && sprite.visible) sprite.emitter().burst(
+					com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle.UP, 12);
+		}
 		if (hero != null && hero.hasTalent(Talent.BONELORD_BONE_BURST) && Dungeon.level != null){
 			int pts = hero.pointsInTalent(Talent.BONELORD_BONE_BURST);
 			for (int n : PathFinder.NEIGHBOURS8){
@@ -122,6 +173,8 @@ public class BoneMinion extends DirectableAlly {
 		super.storeInBundle(bundle);
 		bundle.put(POWER, power);
 		bundle.put(DECAY, decay);
+		bundle.put("kind", kind);
+		bundle.put("dmg_multi", dmgMulti);
 	}
 
 	@Override
@@ -129,5 +182,7 @@ public class BoneMinion extends DirectableAlly {
 		super.restoreFromBundle(bundle);
 		power = bundle.getInt(POWER);
 		decay = bundle.getInt(DECAY);
+		kind = bundle.getInt("kind");
+		dmgMulti = bundle.contains("dmg_multi") ? bundle.getFloat("dmg_multi") : 1f;
 	}
 }

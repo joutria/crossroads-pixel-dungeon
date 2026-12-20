@@ -81,7 +81,8 @@ public class ExtractionFlask extends ClassArtifact {
 
 	@Override
 	protected float rechargeBonus( Hero hero ) {
-		return hero.subClass == HeroSubClass.WITCH ? 1.25f : 1f;
+		float bonus = hero.subClass == HeroSubClass.WITCH ? 1.25f : 1f;
+		return bonus * (1f + 0.15f*hero.pointsInTalent(Talent.SORC_QUICK_BREW));
 	}
 
 	@Override
@@ -129,6 +130,15 @@ public class ExtractionFlask extends ClassArtifact {
 
 		if (hero.subClass == HeroSubClass.ASTROLOGER){
 			starBlessing(hero);
+			if (Random.Float() < 0.2f*hero.pointsInTalent(Talent.ASTRO_CONSTELLATION)){
+				starBlessing(hero);
+			}
+		}
+		if (hero.hasTalent(Talent.SORC_FUME_BURST)){
+			//the sorceress resists her own fumes
+			com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.add(com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob.seed(
+					hero.pos, 60*hero.pointsInTalent(Talent.SORC_FUME_BURST),
+					com.shatteredpixel.shatteredpixeldungeon.actors.blobs.ToxicGas.class));
 		}
 
 		if (Random.Float() < 0.15f*hero.pointsInTalent(Talent.ASTRO_OMEN)){

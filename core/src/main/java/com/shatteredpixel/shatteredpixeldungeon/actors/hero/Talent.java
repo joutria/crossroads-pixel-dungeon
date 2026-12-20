@@ -225,6 +225,16 @@ public enum Talent {
 	//Scout, Shaman T3
 	SCOUT_SWIFT(79, 3), SCOUT_TRAILBLAZER(118, 3), SHAMAN_STORM(117, 3), SHAMAN_SPIRIT_MEND(102, 3),
 
+	//fork: own talents that replaced the SPD ones the borrowed classes used to share
+	SORC_SEED_HARVEST(99), SORC_QUICK_BREW(44), SORC_TONIC_MEAL(132), SORC_VENOM_RESIDUE(101), SORC_MIASMA_WALKER(70),
+	SORC_ACRID_STRIKE(141), SORC_FUME_BURST(49), SORC_NOXIOUS_AURA(51, 3), ASTRO_CONSTELLATION(107, 3), WITCH_CURSED_BLOOD(52, 3),
+	EXILE_SALTED_MEAL(0), EXILE_MAGIC_SCORN(3), EXILE_CAMP_MEAL(4), EXILE_KEEP_BACK(22), EXILE_SCAVENGER(8),
+	EXILE_SURVIVOR(12), EXILE_GRIT(24), EXILE_SUNDER(152, 3), LANCER_IMPALE(137, 3), DRUNK_STAGGER(17, 3),
+	NECRO_GRAVE_MEAL(64), NECRO_DEATH_SENSE(77), NECRO_MARROW_MEAL(68), NECRO_BONE_SPIKES(23), NECRO_GRAVE_SILENCE(71),
+	NECRO_COMMANDER(75), NECRO_DARK_PACT(41), NECRO_CORPSE_BLIGHT(82, 3), LICH_GRAVE_WARD(131, 3), BONELORD_CRIPPLING_BONES(73, 3),
+	ELF_LIGHT_MEAL(96), ELF_FIRST_SHOT(98), ELF_MOON_MEAL(100), ELF_NATURE_TOUCH(102), ELF_FOOTWORK(78),
+	ELF_THROWER(104), ELF_THORN_ARROW(110), ELF_SYLVAN_VEIL(74, 3), SCOUT_HIT_AND_RUN(81, 3), SHAMAN_CHAIN(150, 3),
+
 	//fork: armor ability talents of the borrowed classes (T4)
 	STAR_SHARDS(50, 4), DAZZLING_STARS(120, 4), FALLING_FORTUNE(54, 4),
 	LINGERING_HEX(86, 4), HEX_LEECH(184, 4), CRIPPLING_HEX(152, 4),
@@ -522,8 +532,7 @@ public enum Talent {
 	}
 
 	public String desc(boolean metamorphed){
-		//fork: borrowed classes reuse SPD talents, so they read the "other hero" text
-		if (metamorphed || com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.reusedTalent(this)){
+		if (metamorphed){
 			String metaDesc = Messages.get(this, name() + ".meta_desc");
 			if (!metaDesc.equals(Messages.NO_TEXT_FOUND)){
 				return Messages.get(this, name() + ".desc") + "\n\n" + metaDesc;
@@ -744,6 +753,7 @@ public enum Talent {
 	}
 
 	public static void onPotionUsed( Hero hero, int cell, float factor ){
+		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.potionUsed(hero); //fork: venom residue
 		if (hero.hasTalent(LIQUID_WILLPOWER)){
 			// 6.5/10% of max HP
 			int shieldToGive = Math.round( factor * hero.HT * (0.030f + 0.035f*hero.pointsInTalent(LIQUID_WILLPOWER)));
@@ -1032,16 +1042,16 @@ public enum Talent {
 				Collections.addAll(tierTalents, SATIATED_SPELLS, HOLY_INTUITION, SEARING_LIGHT, SHIELD_OF_LIGHT);
 				break;
 			case SORCERESS:
-				Collections.addAll(tierTalents, SORC_HERBAL_MEAL, SORC_ALCHEMIST_EYE, NATURES_AID, FOLLOWUP_STRIKE);
+				Collections.addAll(tierTalents, SORC_HERBAL_MEAL, SORC_ALCHEMIST_EYE, SORC_SEED_HARVEST, SORC_QUICK_BREW);
 				break;
 			case EXILE:
-				Collections.addAll(tierTalents, EXILE_HARD_DRINKER, EXILE_POLEARM_GRIP, HEARTY_MEAL, VETERANS_INTUITION);
+				Collections.addAll(tierTalents, EXILE_HARD_DRINKER, EXILE_POLEARM_GRIP, EXILE_SALTED_MEAL, EXILE_MAGIC_SCORN);
 				break;
 			case NECROMANCER:
-				Collections.addAll(tierTalents, NECRO_SOUL_HARVEST, NECRO_BONE_ARMOR, CACHED_RATIONS, SUCKER_PUNCH);
+				Collections.addAll(tierTalents, NECRO_SOUL_HARVEST, NECRO_BONE_ARMOR, NECRO_GRAVE_MEAL, NECRO_DEATH_SENSE);
 				break;
 			case ELF:
-				Collections.addAll(tierTalents, ELF_FOREST_GRACE, ELF_KEEN_EYES, NATURES_BOUNTY, FOLLOWUP_STRIKE);
+				Collections.addAll(tierTalents, ELF_FOREST_GRACE, ELF_KEEN_EYES, ELF_LIGHT_MEAL, ELF_FIRST_SHOT);
 				break;
 		}
 		for (Talent talent : tierTalents){
@@ -1073,16 +1083,16 @@ public enum Talent {
 				Collections.addAll(tierTalents, ENLIGHTENING_MEAL, RECALL_INSCRIPTION, SUNRAY, DIVINE_SENSE, BLESS);
 				break;
 			case SORCERESS:
-				Collections.addAll(tierTalents, ENERGIZING_MEAL, LIQUID_NATURE, WIDE_SEARCH, HEIGHTENED_SENSES, ARCANE_VISION);
+				Collections.addAll(tierTalents, SORC_TONIC_MEAL, SORC_VENOM_RESIDUE, SORC_MIASMA_WALKER, SORC_ACRID_STRIKE, SORC_FUME_BURST);
 				break;
 			case EXILE:
-				Collections.addAll(tierTalents, IRON_STOMACH, LETHAL_MOMENTUM, IMPROVISED_PROJECTILES, LETHAL_HASTE, LIQUID_AGILITY);
+				Collections.addAll(tierTalents, EXILE_CAMP_MEAL, EXILE_KEEP_BACK, EXILE_SCAVENGER, EXILE_SURVIVOR, EXILE_GRIT);
 				break;
 			case NECROMANCER:
-				Collections.addAll(tierTalents, MYSTICAL_MEAL, INSCRIBED_STEALTH, SILENT_STEPS, ROGUES_FORESIGHT, ARCANE_VISION);
+				Collections.addAll(tierTalents, NECRO_MARROW_MEAL, NECRO_BONE_SPIKES, NECRO_GRAVE_SILENCE, NECRO_COMMANDER, NECRO_DARK_PACT);
 				break;
 			case ELF:
-				Collections.addAll(tierTalents, INVIGORATING_MEAL, REJUVENATING_STEPS, HEIGHTENED_SENSES, DURABLE_PROJECTILES, LIQUID_AGILITY);
+				Collections.addAll(tierTalents, ELF_MOON_MEAL, ELF_NATURE_TOUCH, ELF_FOOTWORK, ELF_THROWER, ELF_THORN_ARROW);
 				break;
 		}
 		for (Talent talent : tierTalents){
@@ -1114,16 +1124,16 @@ public enum Talent {
 				Collections.addAll(tierTalents, CLEANSE, LIGHT_READING);
 				break;
 			case SORCERESS:
-				Collections.addAll(tierTalents, SORC_TOXIC_TOUCH, HOLD_FAST);
+				Collections.addAll(tierTalents, SORC_TOXIC_TOUCH, SORC_NOXIOUS_AURA);
 				break;
 			case EXILE:
-				Collections.addAll(tierTalents, EXILE_LONG_REACH, STRONGMAN);
+				Collections.addAll(tierTalents, EXILE_LONG_REACH, EXILE_SUNDER);
 				break;
 			case NECROMANCER:
-				Collections.addAll(tierTalents, NECRO_HARDY_MINIONS, ALLY_WARP);
+				Collections.addAll(tierTalents, NECRO_HARDY_MINIONS, NECRO_CORPSE_BLIGHT);
 				break;
 			case ELF:
-				Collections.addAll(tierTalents, ELF_TRUE_SHOT, POINT_BLANK);
+				Collections.addAll(tierTalents, ELF_TRUE_SHOT, ELF_SYLVAN_VEIL);
 				break;
 		}
 		for (Talent talent : tierTalents){
@@ -1190,28 +1200,28 @@ public enum Talent {
 				Collections.addAll(tierTalents, LAY_ON_HANDS, AURA_OF_PROTECTION, WALL_OF_LIGHT);
 				break;
 			case ASTROLOGER:
-				Collections.addAll(tierTalents, ASTRO_STARLIGHT, ASTRO_OMEN, ENHANCED_RINGS);
+				Collections.addAll(tierTalents, ASTRO_STARLIGHT, ASTRO_OMEN, ASTRO_CONSTELLATION);
 				break;
 			case WITCH:
-				Collections.addAll(tierTalents, WITCH_HEX_BREW, WITCH_DOUBLE_DISTILL, DEADLY_FOLLOWUP);
+				Collections.addAll(tierTalents, WITCH_HEX_BREW, WITCH_DOUBLE_DISTILL, WITCH_CURSED_BLOOD);
 				break;
 			case LANCER:
-				Collections.addAll(tierTalents, LANCER_PIERCE, LANCER_BRACE, PRECISE_ASSAULT);
+				Collections.addAll(tierTalents, LANCER_PIERCE, LANCER_BRACE, LANCER_IMPALE);
 				break;
 			case DRUNKARD:
-				Collections.addAll(tierTalents, DRUNK_BRAWLER, DRUNK_DEEP_GOURD, HOLD_FAST);
+				Collections.addAll(tierTalents, DRUNK_BRAWLER, DRUNK_DEEP_GOURD, DRUNK_STAGGER);
 				break;
 			case LICH:
-				Collections.addAll(tierTalents, LICH_LIFE_DRAIN, LICH_COLD_TOUCH, HOLD_FAST);
+				Collections.addAll(tierTalents, LICH_LIFE_DRAIN, LICH_COLD_TOUCH, LICH_GRAVE_WARD);
 				break;
 			case BONELORD:
-				Collections.addAll(tierTalents, BONELORD_LEGION, BONELORD_BONE_BURST, ENHANCED_RINGS);
+				Collections.addAll(tierTalents, BONELORD_LEGION, BONELORD_BONE_BURST, BONELORD_CRIPPLING_BONES);
 				break;
 			case SCOUT:
-				Collections.addAll(tierTalents, SCOUT_SWIFT, SCOUT_TRAILBLAZER, DEADLY_FOLLOWUP);
+				Collections.addAll(tierTalents, SCOUT_SWIFT, SCOUT_TRAILBLAZER, SCOUT_HIT_AND_RUN);
 				break;
 			case SHAMAN:
-				Collections.addAll(tierTalents, SHAMAN_STORM, SHAMAN_SPIRIT_MEND, ALLY_WARP);
+				Collections.addAll(tierTalents, SHAMAN_STORM, SHAMAN_SPIRIT_MEND, SHAMAN_CHAIN);
 				break;
 		}
 		for (Talent talent : tierTalents){

@@ -147,7 +147,9 @@ public class ForkSettings extends GameSettings {
 		HEIRLOOM        ( "heirloom",       true, Group.FATE ),
 		UNIQUES         ( "uniques",        true, Group.FATE ),
 		//playable classes from other forks: Sorceress and Exile (Darkest PD), Necromancer and Elf (Remixed PD)
-		FORK_CLASSES    ( "fork_classes",   true, Group.CLASSES );
+		FORK_CLASSES    ( "fork_classes",   true, Group.CLASSES ),
+		//one more row of backpack slots
+		BIG_BACKPACK    ( "big_backpack",   true, Group.ITEMS );
 
 		public final String key;
 		public final boolean defaultOn;

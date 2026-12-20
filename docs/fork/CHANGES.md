@@ -52,11 +52,14 @@ one-line hooks marked `//fork:`.
   random spawn about 35% of the time. Shared helpers: `Caster.java` (ranged spell with cooldown) and
   `ForkMobSprite.java`.
 - **Four more optional zones** (`fork/zones/ForkZones.java`, one 2-floor branch per region, each with a switch):
-  Flooded Cisterns (sewers, branch 4: currents, electric eels, Eel Mother), Quarantine Ward (prison, branch 5:
+  Flooded Cisterns (sewers, branch 4: up to 3 small patches of current that slow anyone wading through
+  them, marked with pale teal swirls; electric eels, Eel Mother), Quarantine Ward (prison, branch 5:
   gas vents, infected patients, Plague Doctor), Cold Vaults (city, branch 6: slippery ice, frost wraiths,
   Frost Guardian) and the Veil (halls, branch 7: darkness, braziers, veil stalkers, Shadow Lord). The Volcanic
   Rifts now use the same framework. The zone opens from one floor of its region; leaving the second floor
-  returns to the main path one floor down.
+  returns to the main path one floor down. Like SPD's own branches, zone floors have no locked or crystal
+  chests and no keys (keys only remember the depth, so a zone chest's key pointed at the main-path floor);
+  `ZoneHelper.removeKeys` turns those chests into normal ones.
 - **More NPCs** (`fork/quests/`, each with a switch): the Gambler (off by default: dice and mystery bags),
   the Cartographer (floor maps, Magic Mapping, zone rumours), the Tamer (gives a pet, rod and fish), the Bard
   (up to 3 temporary boosts) and the Relic Trader (relics for gold, gems, +1 wand/ring or an artifact).
@@ -78,8 +81,10 @@ one-line hooks marked `//fork:`.
   Necromancer (Remixed PD): grimoire that raises skeleton allies (they decay, kills recharge it); subclasses
   Lich (life drain, poison immunity) and Bone Lord (two skeletons). Elf (Remixed PD): elven bow (a spirit bow),
   elven dagger, walks through grass like the Huntress; subclasses Scout (shot after moving) and Shaman
-  (lightning arrows). Each class has 7 new talents plus SPD talents that work for any hero (shown with
-  their "other hero" text). Hooks: `actors/hero/HeroClass.java`,
+  (lightning arrows). Every talent of these classes and their subclasses is their own (11 per class, 3 per
+  subclass), none borrowed from SPD's heroes; effects live in `ForkClasses.java`, `BoneMinion.java` and
+  `ExtractionFlask.java`, with extra hooks in `Talent.onPotionUsed`, `HighGrass` (seed chance), the rest and
+  stealth hooks of `ForkHooks`, and `ClassTrait` (per-turn effects). Hooks: `actors/hero/HeroClass.java`,
   `HeroSubClass.java`, `Talent.java`, `Hero.java` (accuracy, evasion, speed, grass), `scenes/HeroSelectScene.java`
   (hidden when off, two rows of hero buttons), `items/armor/ClassArmor.java`, `windows/WndHeroInfo.java`,
   `ui/Icons.java`, `Badges.java` (no mastery badge), the Blacksmith, Wandmaker and Vault Mirror, and
@@ -102,6 +107,9 @@ one-line hooks marked `//fork:`.
   spectral, colossus and eternal variants. Ability icons are Remixed PD's original spell icons
   (`hero_icons_custom.png`, indices 8-19). Smoke-tested in the desktop build: all 12 abilities in their plain
   and both subclass forms, plus save and reload.
+- **Bigger backpack** (switch "Bigger backpack" in group "Items", on by default): one more row, 25 slots
+  instead of 20. Hooks: `Belongings.Backpack.capacity`, `windows/WndBag.java` (6 rows),
+  `ui/InventoryPane.java` (desktop pane grows by one row while the backpack is shown).
 - **Remains and other class systems for the borrowed classes**: a fallen hero of a borrowed class now leaves
   its own remains in the next run instead of the Warrior's seal shards (`fork/classes/`, hook in
   `items/remains/RemainsItem.get`): cracked flask (Sorceress, purges harmful effects), cracked gourd (Exile,

@@ -153,4 +153,11 @@ public class VolcanicLevel extends CavesLevel {
 		if (tile == Terrain.EMPTY_DECO) return Messages.get(VolcanicLevel.class, "rock_desc");
 		return super.tileDesc(tile);
 	}
+
+	//keys do not work on branch floors
+	@Override
+	protected void createItems() {
+		super.createItems();
+		ZoneHelper.removeKeys(this);
+	}
 }

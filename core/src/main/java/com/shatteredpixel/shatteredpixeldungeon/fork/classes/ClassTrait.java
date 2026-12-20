@@ -89,6 +89,7 @@ public class ClassTrait extends Buff {
 			}
 			lastPos = hero.pos;
 		}
+		if (hero != null) ForkClasses.natureTouch(hero);
 		spend(TICK);
 		return true;
 	}

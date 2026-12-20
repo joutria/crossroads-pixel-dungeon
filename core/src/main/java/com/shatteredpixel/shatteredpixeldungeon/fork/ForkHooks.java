@@ -124,6 +124,9 @@ public class ForkHooks {
 		Relic.onMobDeath(mob, cause);
 		com.shatteredpixel.shatteredpixeldungeon.fork.mobs.SoulEater.soulReleased(mob);
 		gemDrop(mob, cause);
+		if (cause != com.shatteredpixel.shatteredpixeldungeon.levels.features.Chasm.class){
+			com.shatteredpixel.shatteredpixeldungeon.fork.fate.Uniques.mobDied(mob);
+		}
 		QuestMark mark = mob.buff(QuestMark.class);
 		if (mark != null) mark.onDeath();
 		Oaths.bossKilled(mob);
@@ -167,12 +170,14 @@ public class ForkHooks {
 	//Hero.attackProc: the third blessing makes weapons holy
 	public static int heroAttackProc( Hero hero, Char enemy, int damage ){
 		damage = Relic.holyBonus(hero, enemy, damage);
+		damage = com.shatteredpixel.shatteredpixeldungeon.fork.fate.Uniques.attackProc(hero, enemy, damage);
 		return com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.attackProc(hero, enemy, damage);
 	}
 
 	//Hero.damage, before anything is applied: perks that soften damage
 	public static int heroIncomingDamage( Hero hero, int dmg, Object src ){
 		dmg = Oaths.incomingDamage(hero, dmg, src);
+		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.fate.Uniques.incomingDamage(hero, dmg, src);
 		return com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.incomingDamage(hero, dmg, src);
 	}
 

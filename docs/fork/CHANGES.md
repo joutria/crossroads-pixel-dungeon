@@ -79,12 +79,29 @@ one-line hooks marked `//fork:`.
   Lich (life drain, poison immunity) and Bone Lord (two skeletons). Elf (Remixed PD): elven bow (a spirit bow),
   elven dagger, walks through grass like the Huntress; subclasses Scout (shot after moving) and Shaman
   (lightning arrows). Each class has 7 new talents plus SPD talents that work for any hero (shown with
-  their "other hero" text), and borrows three existing armor abilities. Hooks: `actors/hero/HeroClass.java`,
+  their "other hero" text). Hooks: `actors/hero/HeroClass.java`,
   `HeroSubClass.java`, `Talent.java`, `Hero.java` (accuracy, evasion, speed, grass), `scenes/HeroSelectScene.java`
   (hidden when off, two rows of hero buttons), `items/armor/ClassArmor.java`, `windows/WndHeroInfo.java`,
   `ui/Icons.java`, `Badges.java` (no mastery badge), the Blacksmith, Wandmaker and Vault Mirror, and
   `levels/features/HighGrass.java`. Smoke-tested in the desktop build: every class starts, uses its item,
   fights with all talents maxed, upgrades its armor and survives save and reload.
+- **Armor abilities of the borrowed classes** (`fork/classes/abilities/`): each borrowed class has three
+  abilities of its own, and its subclass turns each one into a different form (shown in the ability text).
+  Sorceress: Starfall (Astrologer: one star on each of the 3 nearest enemies; Witch: corrosive gas),
+  Malediction (Astrologer: sealed fate, half the lost health again when it ends; Witch: the curse jumps on
+  death), Arcane Ward (Astrologer: sees every creature; Witch: random healing, haste or invisibility). Exile:
+  Lance Charge (Lancer: +50% damage and pins; Drunkard: dizzy and berserk enemies), Exile's Cry (Lancer: also
+  vulnerable; Drunkard: enemies fight each other), Last Drink (Lancer: next 3 attacks always hit for +50%;
+  Drunkard: double heal and half damage taken). Necromancer: Raise the Horde (Lich: one more, spectral
+  skeletons burst; Bone Lord: one bone colossus), Soul Drain (Lich: overheal becomes a shield; Bone Lord: heals
+  and enrages skeletons), Death Touch (Lich: kills up to 35% health and refunds charge; Bone Lord: the risen
+  skeleton never crumbles). Elf: Arrow Storm (Scout: 5x5, harder, marks targets; Shaman: roots and grass),
+  Call of the Forest (Scout: invisible and fast; Shaman: healing grove), Wind Step (Scout: longer, invisible
+  and fast; Shaman: blows enemies away). 36 new tier 4 talents (3 per ability). Hooks: `HeroClass.armorAbilities`,
+  `Talent.java`, and `ForkClasses` (accuracy, attack, incoming damage, mob death); the Bone Minion gained the
+  spectral, colossus and eternal variants. Ability icons are Remixed PD's original spell icons
+  (`hero_icons_custom.png`, indices 8-19). Smoke-tested in the desktop build: all 12 abilities in their plain
+  and both subclass forms, plus save and reload.
 
 ## Art
 - Darkest Pixel Dungeon artifacts, the Wand Guard, Glow Worm, Abyss Warrior and the quest NPCs (Sister Ash,

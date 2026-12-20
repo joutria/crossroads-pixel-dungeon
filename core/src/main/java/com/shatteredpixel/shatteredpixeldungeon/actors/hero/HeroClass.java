@@ -307,14 +307,23 @@ public enum HeroClass {
 				return new ArmorAbility[]{new Challenge(), new ElementalStrike(), new Feint()};
 			case CLERIC:
 				return new ArmorAbility[]{new AscendedForm(), new Trinity(), new PowerOfMany()};
+			//fork: each borrowed class has its own abilities, changed by its subclass
 			case SORCERESS:
-				return new ArmorAbility[]{new SpiritHawk(), new SmokeBomb(), new Shockwave()};
+				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.Starfall(),
+						new com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.Malediction(),
+						new com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.ArcaneWard()};
 			case EXILE:
-				return new ArmorAbility[]{new HeroicLeap(), new Endure(), new Challenge()};
+				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.LanceCharge(),
+						new com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.ExileCry(),
+						new com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.LastDrink()};
 			case NECROMANCER:
-				return new ArmorAbility[]{new DeathMark(), new ShadowClone(), new SmokeBomb()};
+				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.RaiseHorde(),
+						new com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.SoulDrain(),
+						new com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.DeathTouch()};
 			case ELF:
-				return new ArmorAbility[]{new SpectralBlades(), new NaturesPower(), new SpiritHawk()};
+				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.ArrowStorm(),
+						new com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.ForestCall(),
+						new com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.WindStep()};
 		}
 	}
 

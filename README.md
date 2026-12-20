@@ -39,6 +39,10 @@ Cuatro clases jugables de otros forks, con su arte original y dos subclases cada
 - **Nigromante** (Remixed PD): levanta esqueletos aliados con su grimorio. Liche o Señor de los huesos.
 - **Elfo** (Remixed PD): arco élfico y paso libre por la hierba. Explorador o Chamán.
 
+Cada una tiene tres habilidades de armadura propias, y la subclase que elijas transforma cada habilidad en
+algo distinto (por ejemplo, la Lluvia de estrellas de la Hechicera se vuelve una constelación para la
+Astróloga y una lluvia ácida para la Bruja).
+
 ### Menú de desarrollo
 Un botón "Dev menu" en el menú de partida para probar cosas: crear objetos y enemigos, colocar gases y
 elementos, modo dios, curar, subir de nivel, revelar el mapa, teletransportarse y saltar a cualquier piso.

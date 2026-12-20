@@ -233,6 +233,9 @@ public class ForkClasses {
 	//Hero.attackSkill
 	public static float accuracyMulti( Hero hero, Char target, KindOfWeapon wep ){
 		float multi = 1f;
+		if (hero.buff(com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.LastDrink.FirmStance.class) != null){
+			multi *= 100f; //firm stance: never misses
+		}
 		if (wep instanceof SpiritBow.SpiritArrow){
 			multi *= 1f + 0.1f*hero.pointsInTalent(Talent.ELF_KEEN_EYES);
 			if (hero.subClass == HeroSubClass.SCOUT && hero.buff(ClassTrait.Stride.class) != null){
@@ -272,6 +275,24 @@ public class ForkClasses {
 		if (!isForkClass(hero.heroClass) && hero.metamorphedTalents.isEmpty()) return damage;
 		KindOfWeapon wep = hero.belongings.attackingWeapon();
 		boolean melee = !(wep instanceof MissileWeapon);
+
+		//armor abilities
+		com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.LastDrink.FirmStance stance = hero.buff(com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.LastDrink.FirmStance.class);
+		if (stance != null){
+			damage = Math.round(damage * 1.5f);
+			stance.use();
+		}
+		com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.WindStep.Tailwind wind = hero.buff(com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.WindStep.Tailwind.class);
+		if (wind != null){
+			damage = Math.round(damage * (1f + wind.power));
+			wind.detach();
+		}
+		if (hero.hasTalent(Talent.HEX_LEECH) && enemy.buff(com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.Malediction.Mark.class) != null
+				&& hero.HP < hero.HT){
+			int heal = Math.min(hero.pointsInTalent(Talent.HEX_LEECH), hero.HT - hero.HP);
+			hero.HP += heal;
+			hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(heal), FloatingText.HEALING);
+		}
 
 		//sorceress
 		if (melee && hero.hasTalent(Talent.SORC_TOXIC_TOUCH)
@@ -357,6 +378,9 @@ public class ForkClasses {
 	//Hero.damage before anything is applied (through ForkHooks)
 	public static int incomingDamage( Hero hero, int dmg, Object src ){
 		if (dmg <= 0 || !isForkClass(hero.heroClass)) return dmg;
+		if (hero.buff(com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.LastDrink.StoneDrunk.class) != null){
+			dmg = Math.round(dmg * 0.5f);
+		}
 		if (hero.heroClass == HeroClass.EXILE && src != null && AntiMagic.RESISTS.contains(src.getClass())){
 			dmg = Math.round(dmg * 1.15f);
 		}
@@ -374,6 +398,10 @@ public class ForkClasses {
 	//Mob.die (through ForkHooks): souls feed the grimoire
 	public static void mobDied( Mob mob, Object cause ){
 		Hero hero = Dungeon.hero;
+		if (hero != null && Dungeon.level != null){
+			com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.Malediction.Mark mark = mob.buff(com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.Malediction.Mark.class);
+			if (mark != null) mark.onDeath(hero);
+		}
 		if (hero == null || mob.alignment != Char.Alignment.ENEMY || mob instanceof BoneMinion) return;
 		Grimoire grimoire = hero.belongings.getItem(Grimoire.class);
 		if (grimoire != null && grimoire.isEquipped(hero)){

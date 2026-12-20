@@ -211,11 +211,13 @@ public class ScrollOfMetamorphosis extends ExoticScroll {
 			Set<Talent> curTalentsAtTier = Dungeon.hero.talents.get(tier-1).keySet();
 
 			for (HeroClass cls : HeroClass.values()){
+				if (!com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.metamorphClass(cls)) continue; //fork
 
 				ArrayList<LinkedHashMap<Talent, Integer>> clsTalents = new ArrayList<>();
 				Talent.initClassTalents(cls, clsTalents);
 
 				Set<Talent> clsTalentsAtTier = clsTalents.get(tier-1).keySet();
+				clsTalentsAtTier.removeIf(t -> t != replacing && !com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.metamorphTalent(Dungeon.hero, t)); //fork
 				boolean replacingIsInSet = false;
 				for (Talent talent : clsTalentsAtTier.toArray(new Talent[0])){
 					if (talent == replacing){

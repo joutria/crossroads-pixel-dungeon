@@ -424,4 +424,41 @@ public class ForkClasses {
 			((Potion) item).identify();
 		}
 	}
+
+	//RemainsItem.get: what a fallen hero of a borrowed class leaves in its bones
+	public static com.shatteredpixel.shatteredpixeldungeon.items.remains.RemainsItem remains( HeroClass cls ){
+		switch (cls){
+			case SORCERESS: return new CrackedFlask();
+			case EXILE:     return new CrackedGourd();
+			case NECROMANCER: return new GrimoirePage();
+			case ELF:       return new ElvenBowShard();
+			default:        return new com.shatteredpixel.shatteredpixeldungeon.items.remains.SealShard();
+		}
+	}
+
+	//ScrollOfMetamorphosis: borrowed classes only offer talents while the switch is on, and never
+	//talents that only work with their own class item
+	public static boolean metamorphClass( HeroClass cls ){
+		return !isForkClass(cls) || on();
+	}
+
+	public static boolean metamorphTalent( Hero hero, Talent talent ){
+		switch (talent){
+			case SORC_HERBAL_MEAL:
+				return hero.heroClass == HeroClass.SORCERESS;
+			case EXILE_HARD_DRINKER:
+				return hero.heroClass == HeroClass.EXILE;
+			case NECRO_SOUL_HARVEST: case NECRO_BONE_ARMOR: case NECRO_HARDY_MINIONS:
+				return hero.heroClass == HeroClass.NECROMANCER;
+			default:
+				return true;
+		}
+	}
+
+	//SurfaceScene avatar art for the borrowed classes, from their own forks
+	public static com.watabou.noosa.Image avatar( HeroClass cls ){
+		com.watabou.noosa.Image img = new com.watabou.noosa.Image(com.shatteredpixel.shatteredpixeldungeon.Assets.Custom.FORK_AVATARS);
+		img.frame(new com.watabou.noosa.TextureFilm(img.texture, 24, 32).get(cls.ordinal() - HeroClass.SORCERESS.ordinal()));
+		return img;
+	}
 }

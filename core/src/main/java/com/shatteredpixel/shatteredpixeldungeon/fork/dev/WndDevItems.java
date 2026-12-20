@@ -161,6 +161,10 @@ public class WndDevItems extends Window {
 		addGroup(grid, "cat_classes", new ArrayList<Class<?>>(Arrays.asList(
 				com.shatteredpixel.shatteredpixeldungeon.items.TengusMask.class,
 				com.shatteredpixel.shatteredpixeldungeon.items.KingsCrown.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.classes.CrackedFlask.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.classes.CrackedGourd.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.classes.GrimoirePage.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.classes.ElvenBowShard.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.classes.ExtractionFlask.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.classes.SorceressStaff.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.classes.Salt.class,

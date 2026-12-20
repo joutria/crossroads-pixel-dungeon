@@ -89,6 +89,7 @@ public class ForkHooks {
 	//GameScene, first visit to a floor: announce the fork's floor feelings
 	public static void floorEntered(){
 		ForkFeelings.announce();
+		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Heirloom.announce();
 	}
 
 	//Hero.damage, after damage is applied
@@ -121,6 +122,8 @@ public class ForkHooks {
 	//Mob.die, before anything else
 	public static void mobDied( Mob mob, Object cause ){
 		Relic.onMobDeath(mob, cause);
+		com.shatteredpixel.shatteredpixeldungeon.fork.mobs.SoulEater.soulReleased(mob);
+		gemDrop(mob, cause);
 		QuestMark mark = mob.buff(QuestMark.class);
 		if (mark != null) mark.onDeath();
 		Oaths.bossKilled(mob);
@@ -131,6 +134,21 @@ public class ForkHooks {
 			Pressure p = Dungeon.hero.buff(Pressure.class);
 			if (p != null && Dungeon.level.distance(mob.pos, Dungeon.hero.pos) <= 8) p.add(-2f);
 		}
+	}
+
+	//about 1 in 100 enemies drops a gem
+	private static void gemDrop( Mob mob, Object cause ){
+		if (!com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.on() || mob.alignment != Char.Alignment.ENEMY) return;
+		if (Dungeon.level == null || cause == com.shatteredpixel.shatteredpixeldungeon.levels.features.Chasm.class) return;
+		if (Random.Float() < com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.DROP_CHANCE
+				|| (Char.hasProp(mob, Char.Property.MINIBOSS) && Random.Int(2) == 0)){
+			Dungeon.level.drop(com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.randomGem(), mob.pos).sprite.drop();
+		}
+	}
+
+	//Weapon.info and Armor.info: a line for a set gem
+	public static String itemInfo( Item item ){
+		return com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.info(item);
 	}
 
 	//Char.stealth: terrain, darkness and lanterns change how easily the hero is noticed
@@ -148,12 +166,14 @@ public class ForkHooks {
 
 	//Hero.attackProc: the third blessing makes weapons holy
 	public static int heroAttackProc( Hero hero, Char enemy, int damage ){
-		return Relic.holyBonus(hero, enemy, damage);
+		damage = Relic.holyBonus(hero, enemy, damage);
+		return com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.attackProc(hero, enemy, damage);
 	}
 
 	//Hero.damage, before anything is applied: perks that soften damage
 	public static int heroIncomingDamage( Hero hero, int dmg, Object src ){
-		return Oaths.incomingDamage(hero, dmg, src);
+		dmg = Oaths.incomingDamage(hero, dmg, src);
+		return com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.incomingDamage(hero, dmg, src);
 	}
 
 	//Hero.rest
@@ -177,9 +197,11 @@ public class ForkHooks {
 	//Item.storeInBundle / restoreFromBundle: fork data that rides along with an item
 	public static void storeItem( Item item, Bundle bundle ){
 		Relic.store(item, bundle);
+		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.store(item, bundle);
 	}
 
 	public static void restoreItem( Item item, Bundle bundle ){
 		Relic.restore(item, bundle);
+		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.restore(item, bundle);
 	}
 }

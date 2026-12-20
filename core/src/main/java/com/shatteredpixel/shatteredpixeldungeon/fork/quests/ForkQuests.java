@@ -22,7 +22,8 @@ public class ForkQuests {
 
 	//the NPCs that can be picked at random; Sister Ash and the Chronicler always come
 	public enum Npc {
-		ASH, HUNTER, PRISONER, ADVENTURER, ALCHEMIST, ECHO, CHRONICLER
+		ASH, HUNTER, PRISONER, ADVENTURER, ALCHEMIST, ECHO, CHRONICLER,
+		GAMBLER, CARTOGRAPHER, TAMER, BARD, RELIC_TRADER
 	}
 
 	//quest progress, by quest id: 0 = not started, then each quest counts its own steps
@@ -79,9 +80,39 @@ public class ForkQuests {
 		Random.popGenerator();
 	}
 
+	//NPCs and zones added later get their own pick, so runs saved before them still get them
+	private static void pickExtra(){
+		if (progress.containsKey("picked_extra")) return;
+		progress.put("picked_extra", 1);
+		Random.pushGenerator(Dungeon.seed + 9137);
+		//the Gambler always comes when switched on (he is off by default); the others most runs
+		present[Npc.GAMBLER.ordinal()] = true;
+		present[Npc.CARTOGRAPHER.ordinal()] = Random.Float() < 0.7f;
+		present[Npc.TAMER.ordinal()] = true;
+		present[Npc.BARD.ordinal()] = Random.Float() < 0.7f;
+		present[Npc.RELIC_TRADER.ordinal()] = Random.Float() < 0.7f;
+		int p;
+		do { p = Random.IntRange(3, 19); } while (p % 5 == 0);
+		set("floor_gambler", p);
+		do { p = Random.IntRange(2, 18); } while (p % 5 == 0);
+		set("floor_cartographer", p);
+		set("floor_tamer", Random.IntRange(2, 4));
+		do { p = Random.IntRange(6, 23); } while (p % 5 == 0);
+		set("floor_bard", p);
+		do { p = Random.IntRange(8, 22); } while (p % 5 == 0);
+		set("floor_relic_trader", p);
+		//the zone entrances: one floor in each region
+		set("floor_cisterns", Random.IntRange(2, 3));
+		set("floor_quarantine", Random.IntRange(6, 8));
+		set("floor_cold", Random.IntRange(16, 18));
+		set("floor_veil", Random.IntRange(21, 23));
+		Random.popGenerator();
+	}
+
 	public static boolean present( Npc npc ){
 		if (!ForkSettings.on(Feature.QUESTS)) return false;
 		pick();
+		pickExtra();
 		return present[npc.ordinal()] && ForkSettings.on(feature(npc));
 	}
 
@@ -94,11 +125,17 @@ public class ForkQuests {
 			case ALCHEMIST:     return Feature.NPC_ALCHEMIST;
 			case ECHO:          return Feature.NPC_FALLEN_ECHO;
 			case CHRONICLER:    return Feature.NPC_CHRONICLER;
+			case GAMBLER:       return Feature.NPC_GAMBLER;
+			case CARTOGRAPHER:  return Feature.NPC_CARTOGRAPHER;
+			case TAMER:         return Feature.NPC_TAMER;
+			case BARD:          return Feature.NPC_BARD;
+			case RELIC_TRADER:  return Feature.NPC_RELIC_TRADER;
 		}
 	}
 
 	public static int get( String key ){
 		pick();
+		pickExtra();
 		Integer v = progress.get(key);
 		return v == null ? 0 : v;
 	}
@@ -140,7 +177,8 @@ public class ForkQuests {
 		}
 		picked = b.getBoolean("picked");
 		boolean[] p = b.getBooleanArray("present");
-		if (p != null && p.length == present.length) present = p;
+		//saves from before the newer NPCs have a shorter list; keep what they have
+		if (p != null) System.arraycopy(p, 0, present, 0, Math.min(p.length, present.length));
 		ashFreeBlessings = b.getInt("ash_free");
 		returnDepth = b.getInt("ret_depth");
 		returnBranch = b.getInt("ret_branch");

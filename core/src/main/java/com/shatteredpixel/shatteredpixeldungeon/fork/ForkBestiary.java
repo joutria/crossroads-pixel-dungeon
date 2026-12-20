@@ -38,7 +38,16 @@ public class ForkBestiary {
 
 	public static Class<?>[] regional(){
 		return new Class<?>[]{ Salamander.class,
-				GnollSlinger.class, SkeletonArcher.class, BruteThrower.class, MonkShuriken.class };
+				GnollSlinger.class, SkeletonArcher.class, BruteThrower.class, MonkShuriken.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.mobs.MudSlug.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.mobs.Leech.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.mobs.MadAlchemist.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.mobs.GuardDog.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.mobs.MinerMole.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.mobs.Gargoyle.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.mobs.CourtMage.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.mobs.Shade.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.mobs.SoulEater.class };
 	}
 
 	public static Class<?>[] rare(){
@@ -46,7 +55,15 @@ public class ForkBestiary {
 	}
 
 	public static Class<?>[] quest(){
-		return new Class<?>[]{ AshBat.class, MagmaColossus.class };
+		return new Class<?>[]{ AshBat.class, MagmaColossus.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.zones.ElectricEel.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.zones.EelMother.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.zones.InfectedPatient.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.zones.PlagueDoctor.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.zones.FrostWraith.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.zones.FrostGuardian.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.zones.VeilStalker.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.zones.ShadowLord.class };
 	}
 
 	public static Class<?>[] bosses(){
@@ -55,7 +72,13 @@ public class ForkBestiary {
 
 	public static Class<?>[] neutral(){
 		return new Class<?>[]{ SisterAsh.class, Hunter.class, Prisoner.class, LostAdventurer.class,
-				WanderingAlchemist.class, Chronicler.class };
+				WanderingAlchemist.class, Chronicler.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.quests.Gambler.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.quests.Cartographer.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.quests.Tamer.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.quests.Bard.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.quests.RelicTrader.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Pet.class };
 	}
 
 	//WndJournal: extra lines for an enemy entry, by how many of them you have killed

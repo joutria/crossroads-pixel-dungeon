@@ -81,7 +81,10 @@ public class ElementWeakness {
 				Elemental.FireElemental.class ),
 		FROST ( WandOfFrost.class, Elemental.FrostElemental.class ),
 		SHOCK ( Electricity.class, WandOfLightning.class, Shocking.class, Potential.class, ShockingDart.class,
-				Elemental.ShockElemental.class );
+				Elemental.ShockElemental.class ),
+		GAS   ( com.shatteredpixel.shatteredpixeldungeon.actors.blobs.ToxicGas.class,
+				com.shatteredpixel.shatteredpixeldungeon.actors.blobs.CorrosiveGas.class,
+				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Corrosion.class );
 
 		private final Class<?>[] sources;
 
@@ -143,6 +146,21 @@ public class ElementWeakness {
 		WEAKNESSES.put(com.shatteredpixel.shatteredpixeldungeon.fork.zones.Salamander.class,    Element.FROST);
 		WEAKNESSES.put(com.shatteredpixel.shatteredpixeldungeon.fork.zones.AshBat.class,        Element.FROST);
 		WEAKNESSES.put(com.shatteredpixel.shatteredpixeldungeon.fork.zones.MagmaColossus.class, Element.FROST);
+
+		//the fork's newer enemies, as in the zones design
+		WEAKNESSES.put(com.shatteredpixel.shatteredpixeldungeon.fork.mobs.MudSlug.class,        Element.FIRE);
+		WEAKNESSES.put(com.shatteredpixel.shatteredpixeldungeon.fork.mobs.Leech.class,          Element.SHOCK);
+		WEAKNESSES.put(com.shatteredpixel.shatteredpixeldungeon.fork.zones.ElectricEel.class,   Element.FROST);
+		WEAKNESSES.put(com.shatteredpixel.shatteredpixeldungeon.fork.zones.EelMother.class,     Element.FROST);
+		WEAKNESSES.put(com.shatteredpixel.shatteredpixeldungeon.fork.mobs.MadAlchemist.class,   Element.FIRE);
+		WEAKNESSES.put(com.shatteredpixel.shatteredpixeldungeon.fork.mobs.GuardDog.class,       Element.GAS);
+		WEAKNESSES.put(com.shatteredpixel.shatteredpixeldungeon.fork.zones.InfectedPatient.class, Element.FIRE);
+		WEAKNESSES.put(com.shatteredpixel.shatteredpixeldungeon.fork.zones.PlagueDoctor.class,  Element.FIRE);
+		WEAKNESSES.put(com.shatteredpixel.shatteredpixeldungeon.fork.mobs.MinerMole.class,      Element.GAS);
+		WEAKNESSES.put(com.shatteredpixel.shatteredpixeldungeon.fork.mobs.Gargoyle.class,       Element.SHOCK);
+		WEAKNESSES.put(com.shatteredpixel.shatteredpixeldungeon.fork.zones.FrostWraith.class,   Element.FIRE);
+		WEAKNESSES.put(com.shatteredpixel.shatteredpixeldungeon.fork.zones.FrostGuardian.class, Element.FIRE);
+		WEAKNESSES.put(com.shatteredpixel.shatteredpixeldungeon.fork.mobs.Shade.class,          Element.FIRE);
 	}
 
 	private static boolean on(){

@@ -17,9 +17,15 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Prisoner;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestNPC;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.SisterAsh;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.WanderingAlchemist;
-import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkPortal;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.Salamander;
-import com.shatteredpixel.shatteredpixeldungeon.fork.zones.VolcanicLevel;
+import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkPortal;
+import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones;
+import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Bard;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Cartographer;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Gambler;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.RelicTrader;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Tamer;
 import com.shatteredpixel.shatteredpixeldungeon.levels.DeadEndLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel;
@@ -33,43 +39,45 @@ import com.watabou.utils.Random;
 /**
  * Where the fork's NPCs, oath altars, the Volcanic Rifts and the Echoes of the past
  * live in the dungeon, and how you travel in and out of the fork's side areas.
- * Side areas use branch 2 (Volcanic Rifts) and 3 (Echoes); SPD uses 0 and 1.
+ * Side areas use branch 2 and 4-7 (zones, see ForkZones) and 3 (Echoes); SPD uses 0 and 1.
  */
 public class ForkWorld {
 
 	//Dungeon.newLevel: levels for the fork's branches
 	public static Level branchLevel( int depth, int branch ){
-		if (branch == VolcanicLevel.BRANCH) return new VolcanicLevel();
 		if (branch == EchoLevel.BRANCH) return new EchoLevel();
+		Zone z = ForkZones.ofBranch(branch);
+		if (z != null) return z.newLevel();
 		return new DeadEndLevel();
 	}
 
 	//Level.activateTransition: trips into and out of the fork's side areas
 	public static boolean activate( Hero hero, LevelTransition transition ){
-		if (Dungeon.branch == 0 && transition.destBranch >= VolcanicLevel.BRANCH){
+		if (Dungeon.branch == 0 && transition.destBranch >= 2){
 			ForkQuests.returnDepth = Dungeon.depth;
 			ForkQuests.returnBranch = 0;
 			ForkQuests.returnPos = transition.cell();
-			if (transition.destBranch == VolcanicLevel.BRANCH && ForkQuests.get("volcanic") == 0){
-				ForkQuests.set("volcanic", 1);
-				ForkQuests.log("volcanic", Dungeon.depth);
+			Zone z = ForkZones.ofBranch(transition.destBranch);
+			if (z != null && ForkQuests.get(z.id) == 0){
+				ForkQuests.set(z.id, 1);
+				ForkQuests.log(z.id, Dungeon.depth);
 			}
 			go(transition.destDepth, transition.destBranch, -1);
 			return true;
 		}
-		if (Dungeon.branch >= VolcanicLevel.BRANCH){
+		if (Dungeon.branch >= 2){
+			Zone z = ForkZones.current();
 			boolean up = transition.type == LevelTransition.Type.REGULAR_ENTRANCE
 					|| transition.type == LevelTransition.Type.BRANCH_ENTRANCE
 					|| transition.type == LevelTransition.Type.SURFACE; //rooms on depth 1 make a surface exit
 			boolean leaving = up
-					&& (Dungeon.branch == EchoLevel.BRANCH || Dungeon.depth == ForkQuests.get("volcanic_depth"));
+					&& (Dungeon.branch == EchoLevel.BRANCH || (z != null && Dungeon.depth == z.entryDepth()));
 			if (leaving && ForkQuests.returnDepth > 0){
 				go(ForkQuests.returnDepth, ForkQuests.returnBranch, ForkQuests.returnPos);
 				return true;
 			}
-			if (Dungeon.branch == VolcanicLevel.BRANCH && transition.type == LevelTransition.Type.REGULAR_EXIT
-					&& VolcanicLevel.isLastFloor()){
-				//the rifts come out one floor below where you went in
+			if (z != null && transition.type == LevelTransition.Type.REGULAR_EXIT && z.isLastFloor()){
+				//a zone comes out one floor below where you went in
 				go(Dungeon.depth, 0, -1);
 				return true;
 			}
@@ -151,17 +159,33 @@ public class ForkWorld {
 			FallenEcho.placeIfBones(level);
 		}
 
-		//the Volcanic Rifts open from one caves floor (skipping the blacksmith's)
-		if (ForkSettings.on(ForkSettings.Feature.ZONE_VOLCANIC) && depth >= 11 && depth <= 13
-				&& ForkQuests.get("volcanic_depth") == 0 && depth >= ForkQuests.get("floor_volcanic")
-				&& !hasBranchExit(level)){
+		//each region's zone opens from one of its floors (avoiding the floor with the blacksmith's or vault's way down, unless it is the last chance)
+		Zone zone = ForkZones.forDepth(depth);
+		if (zone != null && zone.on() && zone.entryDepth() == 0 && depth >= ForkQuests.get("floor_" + zone.id)
+				&& (depth >= zone.maxDepth || !hasBranchExit(level))){
 			int cell = crackCell(level);
+			//last chance in the region: any free cell will do
+			if (cell < 0 && depth >= zone.maxDepth) cell = QuestNPC.freeCell(level, level.entrance(), 4);
 			if (cell >= 0){
-				ForkQuests.set("volcanic_depth", depth);
-				level.transitions.add(new LevelTransition(level, cell, LevelTransition.Type.BRANCH_EXIT,
-						depth, VolcanicLevel.BRANCH, LevelTransition.Type.BRANCH_ENTRANCE));
-				Blob.seed(cell, 1, ForkPortal.Crack.class, level);
+				openZone(level, zone, cell, false);
 			}
+		}
+
+		//the newer NPCs
+		if (ForkQuests.present(Npc.GAMBLER) && depth == ForkQuests.get("floor_gambler")){
+			place(level, new Gambler(), QuestNPC.freeCell(level, entrance, 5));
+		}
+		if (ForkQuests.present(Npc.CARTOGRAPHER) && depth == ForkQuests.get("floor_cartographer")){
+			place(level, new Cartographer(), QuestNPC.freeCell(level, entrance, 3));
+		}
+		if (ForkQuests.present(Npc.TAMER) && depth == ForkQuests.get("floor_tamer")){
+			place(level, new Tamer(), QuestNPC.freeCell(level, entrance, 4));
+		}
+		if (ForkQuests.present(Npc.BARD) && depth == ForkQuests.get("floor_bard")){
+			place(level, new Bard(), QuestNPC.freeCell(level, entrance, 4));
+		}
+		if (ForkQuests.present(Npc.RELIC_TRADER) && depth == ForkQuests.get("floor_relic_trader")){
+			place(level, new RelicTrader(), QuestNPC.freeCell(level, entrance, 5));
 		}
 
 		//echo portals for the regions after the prison, once the Chronicler's quest is on
@@ -180,6 +204,21 @@ public class ForkWorld {
 				s.pos = cell;
 				level.mobs.add(s);
 			}
+		}
+	}
+
+	//puts a zone's entrance on a cell of the level
+	public static void openZone( Level level, Zone zone, int cell, boolean live ){
+		ForkQuests.set(zone.id + "_depth", Dungeon.depth);
+		if (level.map[cell] != Terrain.EMPTY_SP){
+			Level.set(cell, Terrain.EMPTY_SP, level);
+		}
+		level.transitions.add(new LevelTransition(level, cell, LevelTransition.Type.BRANCH_EXIT,
+				Dungeon.depth, zone.branch, LevelTransition.Type.BRANCH_ENTRANCE));
+		ForkZones.markEntrance(zone, cell, level);
+		if (live){
+			GameScene.updateMap(cell);
+			GameScene.add(level.blobs.get(zone.portal));
 		}
 	}
 

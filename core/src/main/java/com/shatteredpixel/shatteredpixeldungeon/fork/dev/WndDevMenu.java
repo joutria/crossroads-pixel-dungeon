@@ -154,9 +154,13 @@ public class WndDevMenu extends Window {
 		confirmButton("pressure_reset", new Runnable() { public void run() {
 			DevMenu.addPressure(-100);
 		}});
-		confirmButton("go_rifts", new Runnable() { public void run() {
-			DevMenu.goToRifts();
-		}});
+		for (final com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone z
+				: com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone.values()){
+			confirmButton(z == com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone.VOLCANIC ? "go_rifts" : "go_" + z.id,
+					new Runnable() { public void run() {
+				DevMenu.goToZone(z);
+			}});
+		}
 		confirmButton("echo_here", new Runnable() { public void run() {
 			DevMenu.openEchoHere();
 		}});

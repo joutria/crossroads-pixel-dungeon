@@ -55,7 +55,8 @@ public class ForkVariants {
 			GnollSlinger.class, SkeletonArcher.class, BruteThrower.class, MonkShuriken.class };
 
 	//called by MobSpawner on each floor's enemy rotation, after SPD's own rare variants
-	public static void swap( ArrayList<Class<? extends Mob>> rotation ){
+	public static void swap( ArrayList<Class<? extends Mob>> rotation, int depth ){
+		com.shatteredpixel.shatteredpixeldungeon.fork.mobs.RegionalMobs.add(rotation, depth);
 		if (!ForkSettings.on(ForkSettings.Feature.ENEMY_VARIANTS)) return;
 		for (int i = 0; i < rotation.size(); i++){
 			Class<? extends Mob> alt = VARIANTS.get(rotation.get(i));

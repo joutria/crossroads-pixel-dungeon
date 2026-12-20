@@ -65,7 +65,7 @@ public class MobSpawner extends Actor {
 		ArrayList<Class<? extends Mob>> mobs = standardMobRotation( depth );
 		addRareMobs(depth, mobs);
 		swapMobAlts(mobs);
-		com.shatteredpixel.shatteredpixeldungeon.fork.mobs.variants.ForkVariants.swap(mobs); //fork: enemy variants
+		com.shatteredpixel.shatteredpixeldungeon.fork.mobs.variants.ForkVariants.swap(mobs, depth); //fork: enemy variants and new regional enemies
 		Random.shuffle(mobs);
 		return mobs;
 	}

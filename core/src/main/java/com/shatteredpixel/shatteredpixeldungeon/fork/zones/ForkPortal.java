@@ -43,6 +43,42 @@ public abstract class ForkPortal extends Blob {
 		}
 	}
 
+	//a broken sewer grate into the Flooded Cisterns
+	public static class Grate extends ForkPortal {
+		@Override
+		public void use( BlobEmitter emitter ) {
+			super.use(emitter);
+			emitter.pour(Speck.factory(Speck.BUBBLE), 0.3f);
+		}
+	}
+
+	//a sealed cell door into the Quarantine Ward
+	public static class Seal extends ForkPortal {
+		@Override
+		public void use( BlobEmitter emitter ) {
+			super.use(emitter);
+			emitter.pour(Speck.factory(Speck.TOXIC), 0.4f);
+		}
+	}
+
+	//a frosted door into the Cold Vaults
+	public static class Frost extends ForkPortal {
+		@Override
+		public void use( BlobEmitter emitter ) {
+			super.use(emitter);
+			emitter.pour(com.shatteredpixel.shatteredpixeldungeon.effects.particles.SnowParticle.FACTORY, 0.2f);
+		}
+	}
+
+	//a dark mirror into the Veil
+	public static class Mirror extends ForkPortal {
+		@Override
+		public void use( BlobEmitter emitter ) {
+			super.use(emitter);
+			emitter.pour(ShadowParticle.CURSE, 0.2f);
+		}
+	}
+
 	public static class Echo extends ForkPortal {
 		@Override
 		public void use( BlobEmitter emitter ) {

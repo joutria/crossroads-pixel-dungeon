@@ -46,17 +46,41 @@ one-line hooks marked `//fork:`.
   with a ranged shot every few turns (`Volley.java`): gnoll slinger (stone, 3 turns), skeleton archer (arrow,
   4 turns), bolas brute (half damage + 3-turn cripple, 6 turns) and shuriken monk (60% damage, 4 turns).
   Slingers and archers wait in place while they reload. Hook: `actors/mobs/MobSpawner.java`.
+- **New normal-path enemies** (`fork/mobs/`, switch "New enemies", hook in `fork/mobs/RegionalMobs.java`
+  called from the variants hook): mud slug and leech (sewers), mad alchemist and guard dog (prison), miner mole
+  (caves, beside the salamander), gargoyle and court mage (city), shade and soul eater (halls). Each replaces a
+  random spawn about 35% of the time. Shared helpers: `Caster.java` (ranged spell with cooldown) and
+  `ForkMobSprite.java`.
+- **Four more optional zones** (`fork/zones/ForkZones.java`, one 2-floor branch per region, each with a switch):
+  Flooded Cisterns (sewers, branch 4: currents, electric eels, Eel Mother), Quarantine Ward (prison, branch 5:
+  gas vents, infected patients, Plague Doctor), Cold Vaults (city, branch 6: slippery ice, frost wraiths,
+  Frost Guardian) and the Veil (halls, branch 7: darkness, braziers, veil stalkers, Shadow Lord). The Volcanic
+  Rifts now use the same framework. The zone opens from one floor of its region; leaving the second floor
+  returns to the main path one floor down.
+- **More NPCs** (`fork/quests/`, each with a switch): the Gambler (off by default: dice and mystery bags),
+  the Cartographer (floor maps, Magic Mapping, zone rumours), the Tamer (gives a pet, rod and fish), the Bard
+  (up to 3 temporary boosts) and the Relic Trader (relics for gold, gems, +1 wand/ring or an artifact).
+- **Ideas from FATE** (`fork/fate/`, group "FATE ideas"): a pet that fights with you and transforms when
+  fed rare fish (crab, bat, salamander, spider; golden fish makes it permanent), fishing with a rod in any
+  water, socketable gems (one per weapon/armor: on-hit effect or damage resistance; hooks in
+  `items/weapon/melee/MeleeWeapon.java` and `items/armor/Armor.java` info) and heirlooms (your last dead
+  hero's best item waits on floor 1, capped at +1; hook in `actors/hero/Hero.java`).
 
 ## Art
 - Darkest Pixel Dungeon artifacts, the Wand Guard, Glow Worm, Abyss Warrior and the quest NPCs (Sister Ash,
   the Chronicler, the Wandering Alchemist, the Lost Adventurer, the Prisoner and the oath altar) use
   Darkest Pixel Dungeon's original sprites (github.com/egoal/darkest-pixel-dungeon, GPL-3.0), in
-  `assets/custom/dpd_*.png` and rows 2-3 of `items_custom.png`.
+  `assets/custom/dpd_*.png` and rows 2-3 of `items_custom.png`. The same applies to the mud slug, mad
+  alchemist, soul eater, Plague Doctor, Shadow Lord, the pet rat and the Gambler, Cartographer, Tamer, Bard and
+  Relic Trader. Gems are Darkest PD's seed gems and the rod its hook (row 4 of `items_custom.png`); fish are
+  recolours of SPD's piranha.
 - The echoes of DM-300 and Yog-Dzewa's fists use SPD v0.7.5's original sprites (`assets/custom/old_*.png`);
   the other old bosses never changed sprite.
 - Potion of Might and Scroll of Magical Infusion reuse SPD's Elixir of Might and exotic scroll sprites;
   relics and echo shards are recolours of SPD's dwarf token and shard; Salamander, Ash Bat and Magma Colossus
-  are recolours of SPD's snake, bat and golem, and the enemy variants are recolours of their base enemy
+  are recolours of SPD's snake, bat and golem; leech, infected patient, gargoyle and veil stalker are recolours of
+  Darkest PD's larva, undead, statue and skull; guard dog, miner mole, court mage, shade, frost wraith, Frost
+  Guardian, electric eel and Eel Mother are recolours of SPD's rat, warlock, wraith, golem and piranha; and the enemy variants are recolours of their base enemy
   (`assets/custom/fork_*.png`). Sprite style notes for new art: `docs/fork/SPRITES.md`. The Lantern is the only sprite drawn
   for the fork.
 

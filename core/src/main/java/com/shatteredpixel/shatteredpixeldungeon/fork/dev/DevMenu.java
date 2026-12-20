@@ -345,18 +345,21 @@ public class DevMenu {
 		com.shatteredpixel.shatteredpixeldungeon.utils.GLog.i(Messages.get(DevMenu.class, night ? "now_night" : "now_day"));
 	}
 
-	//enters the Volcanic Rifts from wherever you are; you come back here when you leave
-	public static void goToRifts(){
+	//enters a zone from wherever you are (its first floor at this depth); you come back here when you leave
+	public static void goToZone( com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone zone ){
 		if (Dungeon.branch != 0){
 			com.shatteredpixel.shatteredpixeldungeon.utils.GLog.w(Messages.get(DevMenu.class, "main_path_only"));
 			return;
 		}
-		com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.set("volcanic_depth", Dungeon.depth);
+		com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.set(zone.id + "_depth", Dungeon.depth);
 		com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.returnDepth = Dungeon.depth;
 		com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.returnBranch = 0;
 		com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.returnPos = Dungeon.hero.pos;
-		com.shatteredpixel.shatteredpixeldungeon.fork.ForkWorld.enter(Dungeon.depth,
-				com.shatteredpixel.shatteredpixeldungeon.fork.zones.VolcanicLevel.BRANCH);
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.get(zone.id) == 0){
+			com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.set(zone.id, 1);
+			com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.log(zone.id, Dungeon.depth);
+		}
+		com.shatteredpixel.shatteredpixeldungeon.fork.ForkWorld.enter(Dungeon.depth, zone.branch);
 	}
 
 	//opens a portal to this region's echo next to the hero

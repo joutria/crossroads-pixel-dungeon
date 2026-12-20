@@ -89,7 +89,13 @@ public enum HeroClass {
 	ROGUE( HeroSubClass.ASSASSIN, HeroSubClass.FREERUNNER ),
 	HUNTRESS( HeroSubClass.SNIPER, HeroSubClass.WARDEN ),
 	DUELIST( HeroSubClass.CHAMPION, HeroSubClass.MONK ),
-	CLERIC( HeroSubClass.PRIEST, HeroSubClass.PALADIN );
+	CLERIC( HeroSubClass.PRIEST, HeroSubClass.PALADIN ),
+
+	//fork: classes borrowed from other Pixel Dungeon versions (see fork/classes)
+	SORCERESS( HeroSubClass.ASTROLOGER, HeroSubClass.WITCH ),
+	EXILE( HeroSubClass.LANCER, HeroSubClass.DRUNKARD ),
+	NECROMANCER( HeroSubClass.LICH, HeroSubClass.BONELORD ),
+	ELF( HeroSubClass.SCOUT, HeroSubClass.SHAMAN );
 
 	private HeroSubClass[] subClasses;
 
@@ -140,6 +146,10 @@ public enum HeroClass {
 			case CLERIC:
 				initCleric( hero );
 				break;
+
+			case SORCERESS: case EXILE: case NECROMANCER: case ELF:
+				com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.initHero( hero );
+				break;
 		}
 
 		if (SPDSettings.quickslotWaterskin()) {
@@ -167,8 +177,9 @@ public enum HeroClass {
 				return Badges.Badge.MASTERY_DUELIST;
 			case CLERIC:
 				return Badges.Badge.MASTERY_CLERIC;
+			default:
+				return null; //fork classes have no badges of their own
 		}
-		return null;
 	}
 
 	private static void initWarrior( Hero hero ) {
@@ -260,6 +271,12 @@ public enum HeroClass {
 		new ScrollOfRemoveCurse().identify();
 	}
 
+	//fork: borrowed classes can be hidden from hero select with their switch
+	public boolean isAvailable(){
+		return !com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.isForkClass(this)
+				|| com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.on();
+	}
+
 	public String title() {
 		return Messages.get(HeroClass.class, name());
 	}
@@ -290,6 +307,14 @@ public enum HeroClass {
 				return new ArmorAbility[]{new Challenge(), new ElementalStrike(), new Feint()};
 			case CLERIC:
 				return new ArmorAbility[]{new AscendedForm(), new Trinity(), new PowerOfMany()};
+			case SORCERESS:
+				return new ArmorAbility[]{new SpiritHawk(), new SmokeBomb(), new Shockwave()};
+			case EXILE:
+				return new ArmorAbility[]{new HeroicLeap(), new Endure(), new Challenge()};
+			case NECROMANCER:
+				return new ArmorAbility[]{new DeathMark(), new ShadowClone(), new SmokeBomb()};
+			case ELF:
+				return new ArmorAbility[]{new SpectralBlades(), new NaturesPower(), new SpiritHawk()};
 		}
 	}
 
@@ -307,6 +332,14 @@ public enum HeroClass {
 				return Assets.Sprites.DUELIST;
 			case CLERIC:
 				return Assets.Sprites.CLERIC;
+			case SORCERESS:
+				return Assets.Sprites.FORK_SORCERESS;
+			case EXILE:
+				return Assets.Sprites.FORK_EXILE;
+			case NECROMANCER:
+				return Assets.Sprites.FORK_NECROMANCER;
+			case ELF:
+				return Assets.Sprites.FORK_ELF;
 		}
 	}
 
@@ -324,6 +357,14 @@ public enum HeroClass {
 				return Assets.Splashes.DUELIST;
 			case CLERIC:
 				return Assets.Splashes.CLERIC;
+			case SORCERESS:
+				return Assets.Splashes.FORK_SORCERESS;
+			case EXILE:
+				return Assets.Splashes.FORK_EXILE;
+			case NECROMANCER:
+				return Assets.Splashes.FORK_NECROMANCER;
+			case ELF:
+				return Assets.Splashes.FORK_ELF;
 		}
 	}
 	
@@ -344,6 +385,8 @@ public enum HeroClass {
 				return Badges.isUnlocked(Badges.Badge.UNLOCK_DUELIST);
 			case CLERIC:
 				return Badges.isUnlocked(Badges.Badge.UNLOCK_CLERIC);
+			case SORCERESS: case EXILE: case NECROMANCER: case ELF:
+				return com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.on();
 		}
 	}
 	

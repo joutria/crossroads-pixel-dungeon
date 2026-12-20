@@ -521,6 +521,7 @@ public class Hero extends Char {
 		float accuracy = 1;
 		accuracy *= RingOfAccuracy.accuracyMultiplier( this );
 		accuracy *= ForkHooks.heroCombatMulti( this ); //fork: pressure
+		accuracy *= com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.accuracyMulti( this, target, wep ); //fork: borrowed classes
 		
 		//precise assault and liquid agility
 		if (!(wep instanceof MissileWeapon)) {
@@ -590,6 +591,7 @@ public class Hero extends Char {
 		
 		evasion *= RingOfEvasion.evasionMultiplier( this );
 		evasion *= ForkHooks.heroCombatMulti( this ); //fork: pressure
+		evasion *= com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.evasionMulti( this ); //fork: borrowed classes
 
 		if (buff(Talent.LiquidAgilEVATracker.class) != null){
 			if (pointsInTalent(Talent.LIQUID_AGILITY) == 1){
@@ -729,6 +731,7 @@ public class Hero extends Char {
 		float speed = super.speed();
 
 		speed *= RingOfHaste.speedMultiplier(this);
+		speed *= com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.speedMulti(this); //fork: scout
 		
 		if (belongings.armor() != null) {
 			speed = belongings.armor().speedFactor(this, speed);
@@ -1022,7 +1025,7 @@ public class Hero extends Char {
 				//standing in high grass
 				(Dungeon.level.map[pos] == Terrain.HIGH_GRASS ||
 				//standing in furrowed grass and not huntress
-				(heroClass != HeroClass.HUNTRESS && Dungeon.level.map[pos] == Terrain.FURROWED_GRASS) ||
+				(heroClass != HeroClass.HUNTRESS && heroClass != HeroClass.ELF && Dungeon.level.map[pos] == Terrain.FURROWED_GRASS) || //fork: elf too
 				//standing on a plant
 				Dungeon.level.plants.get(pos) != null);
 	}

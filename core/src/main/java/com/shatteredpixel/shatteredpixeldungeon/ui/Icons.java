@@ -495,7 +495,7 @@ public enum Icons {
 			case CLERIC:
 				return new ItemSprite(ItemSpriteSheet.ARTIFACT_TOME);
 			default:
-				return null;
+				return new ItemSprite(com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.classIcon(cl)); //fork classes
 		}
 	}
 

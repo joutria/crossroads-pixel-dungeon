@@ -32,6 +32,13 @@ Pixel Dungeon y mecánicas nuevas de elementos y de inteligencia de enemigos.
 - **Debilidades:** algunos enemigos reciben +50% de daño de fuego, hielo o electricidad, y cualquier cosa
   dentro del agua recibe +50% de daño eléctrico.
 
+### Clases nuevas
+Cuatro clases jugables de otros forks, con su arte original y dos subclases cada una:
+- **Hechicera** (Darkest PD): destila semillas en pociones con su matraz y envenena. Astróloga o Bruja.
+- **Exiliado** (Darkest PD): lanza de alcance 2 y una calabaza que cura y emborracha. Lancero o Borracho.
+- **Nigromante** (Remixed PD): levanta esqueletos aliados con su grimorio. Liche o Señor de los huesos.
+- **Elfo** (Remixed PD): arco élfico y paso libre por la hierba. Explorador o Chamán.
+
 ### Menú de desarrollo
 Un botón "Dev menu" en el menú de partida para probar cosas: crear objetos y enemigos, colocar gases y
 elementos, modo dios, curar, subir de nivel, revelar el mapa, teletransportarse y saltar a cualquier piso.
@@ -89,5 +96,7 @@ Guarda las partidas en una carpeta propia ("Shattered Pixel Dungeon INDEV"), sep
   [Watabou](https://watabou.itch.io/).
 - Ideas tomadas de otros forks de Pixel Dungeon (Darkest Pixel Dungeon, YAPD, Experienced Pixel Dungeon,
   Skillful Pixel Dungeon, Remixed Dungeon), reescritas para la base actual de SPD.
+- Sprites de [Darkest Pixel Dungeon](https://github.com/egoal/darkest-pixel-dungeon) y
+  [Remixed Dungeon](https://github.com/NYRDS/remixed-dungeon) (ambos GPL-3.0).
 
 Licencia GPL-3.0, igual que SPD. Ver [LICENSE.txt](LICENSE.txt).

@@ -193,6 +193,7 @@ public class HeroSelectScene extends PixelScene {
 		add(infoButton);
 
 		for (HeroClass cl : HeroClass.values()){
+			if (!cl.isAvailable()) continue; //fork: borrowed classes switched off
 			HeroBtn button = new HeroBtn(cl);
 			add(button);
 			heroBtns.add(button);
@@ -255,13 +256,14 @@ public class HeroSelectScene extends PixelScene {
 			title.setPos(insets.left + (leftArea - title.width())/2f, (h-uiHeight)/2f);
 			align(title);
 
-			int btnWidth = HeroBtn.MIN_WIDTH + 15;
+			int cols = (int)Math.ceil(heroBtns.size()/2f);
+			//fork: shrink the buttons a little when the extra classes are shown
+			int btnWidth = Math.max(HeroBtn.MIN_WIDTH, Math.min(HeroBtn.MIN_WIDTH + 15, (int)((leftArea - 4) / cols) - 1));
 			int btnHeight = HeroBtn.HEIGHT;
 			if (uiHeight >= 180){
 				btnHeight += 6;
 			}
 
-			int cols = (int)Math.ceil(heroBtns.size()/2f);
 			float curX = insets.left + (leftArea - btnWidth * cols + (cols-1))/2f;
 			float curY = title.bottom() + uiSpacing;
 
@@ -327,16 +329,29 @@ public class HeroSelectScene extends PixelScene {
 
 			int btnWidth = HeroBtn.MIN_WIDTH;
 
-			float curX = insets.left + (w - btnWidth * heroBtns.size()) / 2f;
+			//fork: with more than 6 classes the buttons go in two rows
+			int perRow = heroBtns.size() > 6 ? (heroBtns.size()+1)/2 : heroBtns.size();
+			float curX = insets.left + (w - btnWidth * perRow) / 2f;
 			if (curX > 0) {
-				btnWidth += Math.min(curX / (heroBtns.size() / 2f), 15);
-				curX = insets.left + (w - btnWidth * heroBtns.size()) / 2f;
+				btnWidth += Math.min(curX / (perRow / 2f), 15);
+				curX = insets.left + (w - btnWidth * perRow) / 2f;
 			}
+			float rowStartX = curX;
 			float curY = insets.top + h - HeroBtn.HEIGHT + 3;
+			if (perRow < heroBtns.size()) curY -= HeroBtn.HEIGHT;
 
+			int inRow = 0;
 			for (StyledButton button : heroBtns) {
-				button.setRect(curX, curY, btnWidth, HeroBtn.HEIGHT + insets.bottom);
+				boolean lastRow = curY >= insets.top + h - HeroBtn.HEIGHT;
+				button.setRect(curX, curY, btnWidth, HeroBtn.HEIGHT + (lastRow ? insets.bottom : 0));
 				curX += btnWidth;
+				inRow++;
+				if (inRow >= perRow){
+					inRow = 0;
+					curY += HeroBtn.HEIGHT;
+					int left = heroBtns.size() - perRow;
+					curX = rowStartX + (perRow - left) * btnWidth / 2f;
+				}
 			}
 
 			//add a darkening bar along bottom
@@ -349,9 +364,9 @@ public class HeroSelectScene extends PixelScene {
 				add(blocker);
 			}
 
-			title.setPos(insets.left + (w - title.width()) / 2f, insets.top + (h - HeroBtn.HEIGHT - title.height() - 4));
+			title.setPos(insets.left + (w - title.width()) / 2f, heroBtns.get(0).top() - title.height() - 4);
 
-			btnOptions.setRect(heroBtns.get(0).left() + 16, Camera.main.height-HeroBtn.HEIGHT-16, 20, 21);
+			btnOptions.setRect(heroBtns.get(0).left() + 16, heroBtns.get(0).top()-16, 20, 21);
 			optionsPane.setPos(heroBtns.get(0).left(), 0);
 		}
 
@@ -388,6 +403,9 @@ public class HeroSelectScene extends PixelScene {
 		add(fadeResetter);
 		resetFade();
 
+		if (GamesInProgress.selectedClass != null && !GamesInProgress.selectedClass.isAvailable()){
+			GamesInProgress.selectedClass = null; //fork: its switch was turned off
+		}
 		if (GamesInProgress.selectedClass != null){
 			setSelectedHero(GamesInProgress.selectedClass);
 		}
@@ -463,7 +481,7 @@ public class HeroSelectScene extends PixelScene {
 			startBtn.text(Messages.titleCase(cl.title()));
 			startBtn.setSize(startBtn.reqWidth() + 8, 21);
 
-			startBtn.setPos((Camera.main.width - startBtn.width())/2f, (Camera.main.height - insets.bottom - HeroBtn.HEIGHT + 2 - startBtn.height()));
+			startBtn.setPos((Camera.main.width - startBtn.width())/2f, heroBtns.get(0).top() + 1 - startBtn.height()); //fork: above the hero rows
 			PixelScene.align(startBtn);
 
 			infoButton.visible = infoButton.active = true;
@@ -823,7 +841,7 @@ public class HeroSelectScene extends PixelScene {
 
 			int unlockedCount = 0;
 			for (HeroClass cls : HeroClass.values()){
-				if (cls.isUnlocked()) unlockedCount++;
+				if (cls.isUnlocked() && cls.isAvailable()) unlockedCount++;
 			}
 
 			if (unlockedCount >= 2) {
@@ -838,7 +856,7 @@ public class HeroSelectScene extends PixelScene {
 							HeroClass randomCls;
 							do {
 								randomCls = Random.oneOf(HeroClass.values());
-							} while (!randomCls.isUnlocked());
+							} while (!randomCls.isUnlocked() || !randomCls.isAvailable());
 							setSelectedHero(randomCls);
 							GamesInProgress.randomizedClass = true;
 						}
@@ -938,7 +956,7 @@ public class HeroSelectScene extends PixelScene {
 							HeroClass randomCls;
 							do {
 								randomCls = Random.oneOf(HeroClass.values());
-							} while (!randomCls.isUnlocked());
+							} while (!randomCls.isUnlocked() || !randomCls.isAvailable());
 							setSelectedHero(randomCls);
 							GamesInProgress.randomizedClass = true;
 						} else {

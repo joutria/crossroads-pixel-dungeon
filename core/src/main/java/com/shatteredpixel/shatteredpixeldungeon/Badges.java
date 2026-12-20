@@ -979,6 +979,8 @@ public class Badges {
 			case CLERIC:
 				badge = Badge.MASTERY_CLERIC;
 				break;
+			default: //fork classes have no mastery badge
+				return;
 		}
 		
 		unlock(badge);
@@ -1379,6 +1381,7 @@ public class Badges {
 
 		if (badge == Badge.BOSS_SLAIN_1_ALL_CLASSES){
 			for (HeroClass cls : HeroClass.values()){
+				if (com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.isForkClass(cls)) continue; //fork: no class badges
 				result += "\n";
 				if (isUnlocked(firstBossClassBadges.get(cls)))  result += "_" + Messages.titleCase(cls.title()) + "_";
 				else                                            result += Messages.titleCase(cls.title());
@@ -1389,6 +1392,7 @@ public class Badges {
 		} else if (badge == Badge.VICTORY_ALL_CLASSES) {
 
 			for (HeroClass cls : HeroClass.values()){
+				if (com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.isForkClass(cls)) continue; //fork: no class badges
 				result += "\n";
 				if (isUnlocked(victoryClassBadges.get(cls)))    result += "_" + Messages.titleCase(cls.title()) + "_";
 				else                                            result += Messages.titleCase(cls.title());

@@ -114,6 +114,7 @@ public class ForkHooks {
 
 	//Hunger.satisfy: eating calms you down
 	public static void ateFood( Char ch, float energy ){
+		if (ch instanceof Hero && energy > 0) com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.ate((Hero) ch);
 		Pressure p = ch.buff(Pressure.class);
 		if (p != null && energy > 0) p.add(-Math.min(20f, energy / 15f));
 		if (ch instanceof Hero && energy > 0) Oaths.ate();
@@ -121,6 +122,7 @@ public class ForkHooks {
 
 	//Mob.die, before anything else
 	public static void mobDied( Mob mob, Object cause ){
+		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.mobDied(mob, cause);
 		Relic.onMobDeath(mob, cause);
 		com.shatteredpixel.shatteredpixeldungeon.fork.mobs.SoulEater.soulReleased(mob);
 		gemDrop(mob, cause);
@@ -170,6 +172,7 @@ public class ForkHooks {
 	//Hero.attackProc: the third blessing makes weapons holy
 	public static int heroAttackProc( Hero hero, Char enemy, int damage ){
 		damage = Relic.holyBonus(hero, enemy, damage);
+		damage = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.attackProc(hero, enemy, damage);
 		damage = com.shatteredpixel.shatteredpixeldungeon.fork.fate.Uniques.attackProc(hero, enemy, damage);
 		return com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.attackProc(hero, enemy, damage);
 	}
@@ -177,6 +180,7 @@ public class ForkHooks {
 	//Hero.damage, before anything is applied: perks that soften damage
 	public static int heroIncomingDamage( Hero hero, int dmg, Object src ){
 		dmg = Oaths.incomingDamage(hero, dmg, src);
+		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.incomingDamage(hero, dmg, src);
 		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.fate.Uniques.incomingDamage(hero, dmg, src);
 		return com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.incomingDamage(hero, dmg, src);
 	}

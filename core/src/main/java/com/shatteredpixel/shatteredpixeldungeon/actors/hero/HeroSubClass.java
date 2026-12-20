@@ -48,7 +48,20 @@ public enum HeroSubClass {
 	MONK(HeroIcon.MONK),
 
 	PRIEST(HeroIcon.PRIEST),
-	PALADIN(HeroIcon.PALADIN);
+	PALADIN(HeroIcon.PALADIN),
+
+	//fork: subclasses of the classes borrowed from Darkest PD and Remixed PD
+	ASTROLOGER(HeroIcon.CUST+0),
+	WITCH(HeroIcon.CUST+1),
+
+	LANCER(HeroIcon.CUST+2),
+	DRUNKARD(HeroIcon.CUST+3),
+
+	LICH(HeroIcon.CUST+4),
+	BONELORD(HeroIcon.CUST+5),
+
+	SCOUT(HeroIcon.CUST+6),
+	SHAMAN(HeroIcon.CUST+7);
 
 	int icon;
 

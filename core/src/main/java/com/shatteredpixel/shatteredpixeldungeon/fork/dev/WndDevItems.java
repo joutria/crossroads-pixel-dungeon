@@ -157,6 +157,20 @@ public class WndDevItems extends Window {
 		addGroup(grid, "cat_uniques", new ArrayList<Class<?>>(Arrays.asList(
 				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Uniques.ALL)));
 
+		//fork: items of the borrowed classes, plus Tengu's mask and the crown to pick subclasses and abilities
+		addGroup(grid, "cat_classes", new ArrayList<Class<?>>(Arrays.asList(
+				com.shatteredpixel.shatteredpixeldungeon.items.TengusMask.class,
+				com.shatteredpixel.shatteredpixeldungeon.items.KingsCrown.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.classes.ExtractionFlask.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.classes.SorceressStaff.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.classes.Salt.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.classes.Gourd.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.classes.ShortSpear.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.classes.FlyCutter.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.classes.Grimoire.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.classes.ElvenBow.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.classes.ElvenDagger.class)));
+
 		grid.setRect(0, 0, width, height);
 	}
 

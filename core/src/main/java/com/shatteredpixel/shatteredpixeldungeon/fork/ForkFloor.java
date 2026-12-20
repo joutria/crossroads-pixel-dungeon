@@ -51,6 +51,9 @@ public class ForkFloor {
 		ForkMobsSpawner.populate(level);
 		ForkWorld.decorate(level);
 
+		//the last dead hero's heirloom, on the first floor
+		if (Dungeon.depth == 1) com.shatteredpixel.shatteredpixeldungeon.fork.fate.Heirloom.place(level);
+
 		//one lantern per run, on floor 2; one ceremonial dagger, on floor 4
 		if (Dungeon.depth == 2 && ForkSettings.on(ForkSettings.Feature.STEALTH_LANTERN)){
 			dropSomewhere(level, new Lantern());

@@ -366,6 +366,7 @@ public class MeleeWeapon extends Weapon {
 			info += "\n\n" + abilityInfo();
 		}
 		
+		info += com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.itemInfo(this); //fork: gems
 		return info;
 	}
 	

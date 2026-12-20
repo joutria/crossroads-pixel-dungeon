@@ -140,6 +140,20 @@ public class WndDevItems extends Window {
 				Lantern.class, CeremonialDagger.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoShard.class)));
 
+		addGroup(grid, "cat_fate", new ArrayList<Class<?>>(Arrays.asList(
+				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.Ruby.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.Sapphire.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.Emerald.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.Topaz.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.Amethyst.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.fate.FishingRod.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fish.River.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fish.Armored.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fish.Night.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fish.Lava.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fish.Cave.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fish.Golden.class)));
+
 		grid.setRect(0, 0, width, height);
 	}
 

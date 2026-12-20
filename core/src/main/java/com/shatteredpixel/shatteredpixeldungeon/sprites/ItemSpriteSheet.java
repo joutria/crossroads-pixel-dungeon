@@ -912,6 +912,25 @@ public class ItemSpriteSheet {
 			assignItemRect(i, 16, 16);
 	}
 
+	//fork: gems, fish and the fishing rod (ideas from FATE), row 4 of custom/items_custom.png
+	private static final int FORK_FATE            = CUSTOM_THRESHOLD+48;
+	public static final int FORK_GEM_RUBY           = FORK_FATE+0;
+	public static final int FORK_GEM_SAPPHIRE       = FORK_FATE+1;
+	public static final int FORK_GEM_EMERALD        = FORK_FATE+2;
+	public static final int FORK_GEM_TOPAZ          = FORK_FATE+3;
+	public static final int FORK_GEM_AMETHYST       = FORK_FATE+4;
+	public static final int FORK_FISH_RIVER         = FORK_FATE+5;
+	public static final int FORK_FISH_ARMORED       = FORK_FATE+6;
+	public static final int FORK_FISH_NIGHT         = FORK_FATE+7;
+	public static final int FORK_FISH_LAVA          = FORK_FATE+8;
+	public static final int FORK_FISH_GOLDEN        = FORK_FATE+9;
+	public static final int FORK_FISHING_ROD        = FORK_FATE+10;
+	public static final int FORK_FISH_CAVE          = FORK_FATE+11;
+	static {
+		for (int i = FORK_FATE; i < FORK_FATE+16; i++)
+			assignItemRect(i, 16, 16);
+	}
+
 	//for smaller 8x8 icons that often accompany an item sprite
 	public static class Icons {
 

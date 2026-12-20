@@ -61,7 +61,8 @@ public class MobTraits {
 			Golem.class,
 			DM200.class,            //also DM-201
 			Elemental.class,
-			Succubus.class
+			Succubus.class,
+			Smart.class             //the fork's own clever enemies
 	};
 
 	//when true, any other enemy has a small chance to be cunning and adapt too

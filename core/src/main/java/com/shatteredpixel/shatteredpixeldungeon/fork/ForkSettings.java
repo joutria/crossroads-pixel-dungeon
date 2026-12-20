@@ -42,7 +42,8 @@ public class ForkSettings extends GameSettings {
 		DARKEST     ( "group_darkest" ),
 		WORLD       ( "group_world" ),
 		NPCS        ( "group_npcs" ),
-		ZONES       ( "group_zones" );
+		ZONES       ( "group_zones" ),
+		FATE        ( "group_fate" );
 
 		public final String key;
 		Group( String key ){ this.key = key; }
@@ -109,13 +110,40 @@ public class ForkSettings extends GameSettings {
 		BESTIARY_KNOWLEDGE ( "bestiary_knowledge", true, Group.NPCS ),
 		//oath altars: keep an oath until the region boss for a perk
 		OATHS           ( "oaths",          true, Group.NPCS ),
+		//the Gambler: dice and mystery bags for gold (off unless you want it)
+		NPC_GAMBLER     ( "npc_gambler",    false, Group.NPCS ),
+		//the Cartographer sells maps of the floor
+		NPC_CARTOGRAPHER ( "npc_cartographer", true, Group.NPCS ),
+		//the Tamer gives you a pet that fights with you
+		NPC_TAMER       ( "npc_tamer",      true, Group.NPCS ),
+		//the Bard plays songs that give short boosts
+		NPC_BARD        ( "npc_bard",       true, Group.NPCS ),
+		//the Relic Trader swaps relics for items
+		NPC_RELIC_TRADER ( "npc_relic_trader", true, Group.NPCS ),
 
 		//the Volcanic Rifts, an optional 2-floor zone off the caves
 		ZONE_VOLCANIC   ( "zone_volcanic",  true, Group.ZONES ),
-		//salamanders on the normal path through the caves
+		//the Flooded Cisterns, off the sewers
+		ZONE_CISTERNS   ( "zone_cisterns",  true, Group.ZONES ),
+		//the Quarantine Ward, off the prison
+		ZONE_QUARANTINE ( "zone_quarantine", true, Group.ZONES ),
+		//the Cold Vaults, off the dwarven city
+		ZONE_COLD       ( "zone_cold",      true, Group.ZONES ),
+		//the Veil, off the demon halls
+		ZONE_VEIL       ( "zone_veil",      true, Group.ZONES ),
+		//the fork's new enemies on the normal path (salamanders, mud slugs, gargoyles...)
 		ZONE_ENEMIES    ( "zone_enemies",   true, Group.ZONES ),
 		//archer skeletons, slinger gnolls and other small variants with a ranged shot
-		ENEMY_VARIANTS  ( "enemy_variants", true, Group.ZONES );
+		ENEMY_VARIANTS  ( "enemy_variants", true, Group.ZONES ),
+
+		//the pet eats fish and changes shape for a while (or for good)
+		PET_FISH        ( "pet_fish",       true, Group.FATE ),
+		//fish in deep water with a fishing rod
+		FISHING         ( "fishing",        true, Group.FATE ),
+		//gems you set into weapons and armor
+		GEMS            ( "gems",           true, Group.FATE ),
+		//when a hero dies, the next one finds an heirloom from them
+		HEIRLOOM        ( "heirloom",       true, Group.FATE );
 
 		public final String key;
 		public final boolean defaultOn;

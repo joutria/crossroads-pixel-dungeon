@@ -74,6 +74,31 @@ public class NpcSprites {
 		public Altar(){ super(); setup("custom/dpd_statuary.png", 14, 16, 10, 0); }
 	}
 
+	//the Gambler: DPD's seeker
+	public static class Gambler extends Npc {
+		public Gambler(){ super(); setup("custom/dpd_seeker.png", 16, 16, 2, 0, 1); }
+	}
+
+	//the Cartographer: DPD's scroll seller
+	public static class Cartographer extends Npc {
+		public Cartographer(){ super(); setup("custom/dpd_scroll_seller.png", 12, 15, 1, 0, 1); }
+	}
+
+	//the Tamer: DPD's Yvette, the huntress
+	public static class Tamer extends Npc {
+		public Tamer(){ super(); setup("custom/dpd_yvette.png", 10, 14, 2, 0, 1); }
+	}
+
+	//the Bard: DPD's minstrel
+	public static class Bard extends Npc {
+		public Bard(){ super(); setup("custom/dpd_minstrel.png", 12, 15, 1, 0, 1); }
+	}
+
+	//the Relic Trader: DPD's barter man
+	public static class RelicTrader extends Npc {
+		public RelicTrader(){ super(); setup("custom/dpd_barter_man.png", 16, 16, 1, 0, 1); }
+	}
+
 	//echo of the fallen hero: SPD's ghost in gold
 	public static class Echo extends GhostSprite {
 		public Echo(){ super(); paint(); }

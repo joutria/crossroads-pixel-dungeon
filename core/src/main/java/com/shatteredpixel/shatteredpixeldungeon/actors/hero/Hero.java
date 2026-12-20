@@ -2282,6 +2282,7 @@ public class Hero extends Char {
 		}
 		
 		Bones.leave();
+		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Heirloom.heroDied(Dungeon.hero); //fork: heirlooms
 		
 		Dungeon.observe();
 		GameScene.updateFog();

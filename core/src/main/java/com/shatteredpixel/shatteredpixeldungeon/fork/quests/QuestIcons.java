@@ -23,6 +23,15 @@ public class QuestIcons {
 		else if (questKey.startsWith("chronicler")) s = new NpcSprites.Chronicler();
 		else if (questKey.startsWith("oath"))       s = new NpcSprites.Altar();
 		else if (questKey.startsWith("volcanic"))   s = new MagmaColossus.Sprite();
+		else if (questKey.startsWith("cisterns"))   s = new com.shatteredpixel.shatteredpixeldungeon.fork.zones.EelMother.Sprite();
+		else if (questKey.startsWith("quarantine")) s = new com.shatteredpixel.shatteredpixeldungeon.fork.zones.PlagueDoctor.Sprite();
+		else if (questKey.startsWith("cold"))       s = new com.shatteredpixel.shatteredpixeldungeon.fork.zones.FrostGuardian.Sprite();
+		else if (questKey.startsWith("veil"))       s = new com.shatteredpixel.shatteredpixeldungeon.fork.zones.ShadowLord.Sprite();
+		else if (questKey.startsWith("gambler"))    s = new NpcSprites.Gambler();
+		else if (questKey.startsWith("cartographer")) s = new NpcSprites.Cartographer();
+		else if (questKey.startsWith("tamer"))      s = new NpcSprites.Tamer();
+		else if (questKey.startsWith("bard"))       s = new NpcSprites.Bard();
+		else if (questKey.startsWith("relic_trader")) s = new NpcSprites.RelicTrader();
 		else                                         s = new NpcSprites.Echo();
 		s.idle();
 		return new Image(s);

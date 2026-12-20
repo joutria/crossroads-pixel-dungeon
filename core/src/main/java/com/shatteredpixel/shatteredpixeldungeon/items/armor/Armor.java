@@ -638,6 +638,7 @@ public class Armor extends EquipableItem {
 			info += "\n\n" + Messages.get(Armor.class, "seal_attached", seal.maxShield(tier, level()));
 		}
 		
+		info += com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.itemInfo(this); //fork: gems
 		return info;
 	}
 

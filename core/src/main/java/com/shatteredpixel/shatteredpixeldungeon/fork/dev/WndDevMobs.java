@@ -113,6 +113,25 @@ public class WndDevMobs extends Window {
 					com.shatteredpixel.shatteredpixeldungeon.fork.mobs.variants.SkeletonArcher.class,
 					com.shatteredpixel.shatteredpixeldungeon.fork.mobs.variants.BruteThrower.class,
 					com.shatteredpixel.shatteredpixeldungeon.fork.mobs.variants.MonkShuriken.class },
+			//new enemies on the normal path
+			{ com.shatteredpixel.shatteredpixeldungeon.fork.mobs.MudSlug.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.mobs.Leech.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.mobs.MadAlchemist.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.mobs.GuardDog.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.mobs.MinerMole.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.mobs.Gargoyle.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.mobs.CourtMage.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.mobs.Shade.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.mobs.SoulEater.class },
+			//the newer zones and their mini bosses
+			{ com.shatteredpixel.shatteredpixeldungeon.fork.zones.ElectricEel.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.zones.EelMother.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.zones.InfectedPatient.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.zones.PlagueDoctor.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.zones.FrostWraith.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.zones.FrostGuardian.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.zones.VeilStalker.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.zones.ShadowLord.class },
 			//volcanic rifts and the old bosses of the echoes
 			{ com.shatteredpixel.shatteredpixeldungeon.fork.zones.Salamander.class,
 					com.shatteredpixel.shatteredpixeldungeon.fork.zones.AshBat.class,
@@ -130,11 +149,17 @@ public class WndDevMobs extends Window {
 					com.shatteredpixel.shatteredpixeldungeon.fork.quests.WanderingAlchemist.class,
 					com.shatteredpixel.shatteredpixeldungeon.fork.quests.FallenEcho.class,
 					com.shatteredpixel.shatteredpixeldungeon.fork.echoes.Chronicler.class,
-					com.shatteredpixel.shatteredpixeldungeon.fork.oaths.OathAltar.class }
+					com.shatteredpixel.shatteredpixeldungeon.fork.oaths.OathAltar.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.quests.Gambler.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.quests.Cartographer.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.quests.Tamer.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.quests.Bard.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.quests.RelicTrader.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.fate.Pet.class }
 	};
 
 	private static final String[] GROUP_KEYS = new String[]{
-			"mobs_sewers", "mobs_prison", "mobs_caves", "mobs_city", "mobs_halls", "mobs_other", "mobs_fork", "mobs_variants", "mobs_zones", "mobs_npcs"
+			"mobs_sewers", "mobs_prison", "mobs_caves", "mobs_city", "mobs_halls", "mobs_other", "mobs_fork", "mobs_variants", "mobs_regional", "mobs_new_zones", "mobs_zones", "mobs_npcs"
 	};
 
 	public WndDevMobs(){

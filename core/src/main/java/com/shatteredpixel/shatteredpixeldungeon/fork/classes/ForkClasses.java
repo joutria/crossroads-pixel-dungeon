@@ -32,6 +32,19 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Chill;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Poison;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Bless;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Haste;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hex;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Roots;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vulnerable;
+import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.ToxicGas;
+import com.shatteredpixel.shatteredpixeldungeon.items.food.SmallRation;
+import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
+import com.watabou.utils.PathFinder;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
@@ -83,18 +96,6 @@ public class ForkClasses {
 	public static boolean isForkClass( HeroClass cls ){
 		return cls == HeroClass.SORCERESS || cls == HeroClass.EXILE
 				|| cls == HeroClass.NECROMANCER || cls == HeroClass.ELF;
-	}
-
-	//talents taken from SPD's own classes show their "for other heroes" text
-	public static boolean reusedTalent( Talent talent ){
-		if (talent.ordinal() >= Talent.SORC_HERBAL_MEAL.ordinal()) return false;
-		HeroClass cls;
-		if (Dungeon.hero != null && Game.scene() instanceof GameScene){
-			cls = Dungeon.hero.heroClass;
-		} else {
-			cls = GamesInProgress.selectedClass;
-		}
-		return cls != null && isForkClass(cls);
 	}
 
 	public static void initHero( Hero hero ){
@@ -242,6 +243,9 @@ public class ForkClasses {
 				multi *= 1.2f;
 			}
 		}
+		if (wep instanceof MissileWeapon && !(wep instanceof SpiritBow.SpiritArrow)){
+			multi *= 1f + 0.1f*hero.pointsInTalent(Talent.ELF_THROWER);
+		}
 		if (hero.buff(Gourd.Drunk.class) != null && hero.subClass != HeroSubClass.DRUNKARD
 				&& !(wep instanceof MissileWeapon)){
 			multi *= 0.8f;
@@ -257,6 +261,12 @@ public class ForkClasses {
 		}
 		if (hero.subClass == HeroSubClass.DRUNKARD && hero.buff(Gourd.Drunk.class) != null){
 			multi *= 1.25f;
+		}
+		if (hero.hasTalent(Talent.SORC_MIASMA_WALKER) && inGas(hero.pos)){
+			multi *= 1f + 0.2f*hero.pointsInTalent(Talent.SORC_MIASMA_WALKER);
+		}
+		if (hero.buff(Footwork.class) != null){
+			multi *= 1f + 0.2f*hero.pointsInTalent(Talent.ELF_FOOTWORK);
 		}
 		return multi;
 	}
@@ -299,6 +309,14 @@ public class ForkClasses {
 				&& Random.Float() < 0.15f*hero.pointsInTalent(Talent.SORC_TOXIC_TOUCH)){
 			Buff.affect(enemy, Poison.class).set(3 + hero.lvl/3);
 		}
+		VenomResidue residue = hero.buff(VenomResidue.class);
+		if (melee && residue != null){
+			Buff.affect(enemy, Poison.class).set(3 + hero.lvl/3);
+			residue.use();
+		}
+		if (hero.hasTalent(Talent.SORC_ACRID_STRIKE) && enemy.buff(Poison.class) != null){
+			damage = Math.round(damage * (1f + 0.1f*hero.pointsInTalent(Talent.SORC_ACRID_STRIKE)));
+		}
 
 		//exile and lancer
 		if (reachWeapon(hero, wep)){
@@ -310,9 +328,23 @@ public class ForkClasses {
 			if (hero.hasTalent(Talent.EXILE_LONG_REACH) && !Dungeon.level.adjacent(hero.pos, enemy.pos)){
 				damage = Math.round(damage * (1f + 0.1f*hero.pointsInTalent(Talent.EXILE_LONG_REACH)));
 			}
+			if (hero.hasTalent(Talent.EXILE_SUNDER)
+					&& Random.Float() < 0.1f*hero.pointsInTalent(Talent.EXILE_SUNDER)){
+				Buff.prolong(enemy, Vulnerable.class, 3f);
+			}
 			if (hero.subClass == HeroSubClass.LANCER){
 				pierce(hero, enemy, damage);
 			}
+			if (hero.hasTalent(Talent.EXILE_KEEP_BACK) && !Dungeon.level.adjacent(hero.pos, enemy.pos)
+					&& !Char.hasProp(enemy, Char.Property.IMMOVABLE)
+					&& Random.Float() < 0.2f*hero.pointsInTalent(Talent.EXILE_KEEP_BACK)){
+				Ballistica push = new Ballistica(enemy.pos, 2*enemy.pos - hero.pos, Ballistica.MAGIC_BOLT);
+				if (push.path.size() > 1) WandOfBlastWave.throwChar(enemy, push, 1, false, false, hero);
+			}
+		}
+		if (melee && hero.subClass == HeroSubClass.DRUNKARD && hero.buff(Gourd.Drunk.class) != null
+				&& Random.Float() < 0.1f*hero.pointsInTalent(Talent.DRUNK_STAGGER)){
+			Buff.prolong(enemy, Vertigo.class, 2f);
 		}
 		if (melee && hero.buff(Gourd.Drunk.class) != null){
 			float bonus = 0.2f;
@@ -337,6 +369,20 @@ public class ForkClasses {
 
 		//elf, scout and shaman
 		if (wep instanceof SpiritBow.SpiritArrow){
+			if (hero.hasTalent(Talent.ELF_FIRST_SHOT) && enemy.HP >= enemy.HT){
+				damage = Math.round(damage * (1f + 0.15f*hero.pointsInTalent(Talent.ELF_FIRST_SHOT)));
+			}
+			if (hero.hasTalent(Talent.ELF_FOOTWORK)){
+				Buff.prolong(hero, Footwork.class, 2f);
+			}
+			if (hero.hasTalent(Talent.ELF_THORN_ARROW) && onGrass(enemy.pos)
+					&& Random.Float() < 0.25f*hero.pointsInTalent(Talent.ELF_THORN_ARROW)){
+				Buff.prolong(enemy, Roots.class, 2f);
+			}
+			if (hero.subClass == HeroSubClass.SCOUT && hero.hasTalent(Talent.SCOUT_HIT_AND_RUN)
+					&& Random.Float() < 0.15f*hero.pointsInTalent(Talent.SCOUT_HIT_AND_RUN)){
+				Buff.prolong(hero, Haste.class, 2f);
+			}
 			if (hero.hasTalent(Talent.ELF_TRUE_SHOT) && Dungeon.level.distance(hero.pos, enemy.pos) >= 3){
 				damage = Math.round(damage * (1f + 0.1f*hero.pointsInTalent(Talent.ELF_TRUE_SHOT)));
 			}
@@ -350,6 +396,7 @@ public class ForkClasses {
 				int bolt = Random.NormalIntRange(2, 4 + hero.lvl/2);
 				damage += bolt;
 				if (enemy.sprite != null) enemy.sprite.centerEmitter().burst(SparkParticle.FACTORY, 6);
+				chainBolt(hero, enemy, bolt);
 				int mend = hero.pointsInTalent(Talent.SHAMAN_SPIRIT_MEND);
 				if (mend > 0 && hero.HP < hero.HT){
 					int heal = Math.min(mend, hero.HT - hero.HP);
@@ -373,6 +420,27 @@ public class ForkClasses {
 		int dmg = Math.max(1, Math.round(damage * pct) - other.drRoll());
 		other.damage(dmg, hero);
 		if (other.sprite != null) other.sprite.bloodBurstA(hero.sprite.center(), dmg);
+		if (other.isAlive() && hero.hasTalent(Talent.LANCER_IMPALE)){
+			Buff.prolong(other, Cripple.class, hero.pointsInTalent(Talent.LANCER_IMPALE));
+		}
+	}
+
+	//shaman: the storm bolt jumps to one more enemy close to the target
+	private static void chainBolt( Hero hero, Char enemy, int bolt ){
+		int pts = hero.pointsInTalent(Talent.SHAMAN_CHAIN);
+		if (pts == 0) return;
+		for (Char ch : Actor.chars()){
+			if (ch != enemy && ch.alignment == Char.Alignment.ENEMY && ch.isAlive()
+					&& Dungeon.level.distance(ch.pos, enemy.pos) <= 2 && Dungeon.level.heroFOV[ch.pos]){
+				int dmg = Math.max(1, Math.round(bolt * pts / 3f));
+				ch.damage(dmg, hero);
+				if (ch.sprite != null){
+					ch.sprite.centerEmitter().burst(SparkParticle.FACTORY, 6);
+					if (enemy.sprite != null) ch.sprite.parent.add(new com.shatteredpixel.shatteredpixeldungeon.effects.Lightning(enemy.sprite.center(), ch.sprite.center(), null));
+				}
+				return;
+			}
+		}
 	}
 
 	//Hero.damage before anything is applied (through ForkHooks)
@@ -382,7 +450,28 @@ public class ForkClasses {
 			dmg = Math.round(dmg * 0.5f);
 		}
 		if (hero.heroClass == HeroClass.EXILE && src != null && AntiMagic.RESISTS.contains(src.getClass())){
-			dmg = Math.round(dmg * 1.15f);
+			dmg = Math.round(dmg * (1.15f - 0.125f*hero.pointsInTalent(Talent.EXILE_MAGIC_SCORN)));
+		}
+		if (hero.hasTalent(Talent.EXILE_SURVIVOR) && hero.HP < hero.HT*0.3f){
+			dmg = Math.round(dmg * (1f - 0.1f*hero.pointsInTalent(Talent.EXILE_SURVIVOR)));
+		}
+		if (src instanceof Char && ((Char) src).isAlive() && Dungeon.level.adjacent(hero.pos, ((Char) src).pos)
+				&& ((Char) src).alignment == Char.Alignment.ENEMY){
+			Char attacker = (Char) src;
+			if (hero.hasTalent(Talent.SORC_NOXIOUS_AURA)
+					&& Random.Float() < 0.1f*hero.pointsInTalent(Talent.SORC_NOXIOUS_AURA)){
+				Buff.affect(attacker, Poison.class).set(3 + hero.lvl/3);
+			}
+			if (hero.hasTalent(Talent.NECRO_BONE_SPIKES)){
+				attacker.damage(Random.IntRange(1, 2*hero.pointsInTalent(Talent.NECRO_BONE_SPIKES)), hero);
+			}
+		}
+		if (hero.subClass == HeroSubClass.LICH && hero.hasTalent(Talent.LICH_GRAVE_WARD)
+				&& hero.HP - dmg < hero.HT*0.3f && hero.buff(GraveWardCooldown.class) == null){
+			int shield = 4*hero.pointsInTalent(Talent.LICH_GRAVE_WARD);
+			Buff.affect(hero, Barrier.class).incShield(shield);
+			hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(shield), FloatingText.SHIELDING);
+			Buff.affect(hero, GraveWardCooldown.class, 50f);
 		}
 		if (src instanceof Char){
 			if (hero.subClass == HeroSubClass.LANCER && reachWeapon(hero, hero.belongings.weapon())){
@@ -407,6 +496,34 @@ public class ForkClasses {
 		if (grimoire != null && grimoire.isEquipped(hero)){
 			grimoire.directCharge(0.1f * (1f + 0.5f*hero.pointsInTalent(Talent.NECRO_SOUL_HARVEST)));
 		}
+		if (hero.subClass == HeroSubClass.WITCH && hero.hasTalent(Talent.WITCH_CURSED_BLOOD)
+				&& mob.buff(Poison.class) != null && Dungeon.level != null){
+			GameScene.add(Blob.seed(mob.pos, 30*hero.pointsInTalent(Talent.WITCH_CURSED_BLOOD), ToxicGas.class));
+		}
+		boolean byHero = cause == hero || cause instanceof BoneMinion
+				|| (cause instanceof Item && Dungeon.level.heroFOV[mob.pos]);
+		if (!byHero || Dungeon.level == null) return;
+		if (hero.hasTalent(Talent.NECRO_DEATH_SENSE) && hero.isAlive() && hero.HP < hero.HT){
+			int heal = Math.min(hero.pointsInTalent(Talent.NECRO_DEATH_SENSE), hero.HT - hero.HP);
+			hero.HP += heal;
+			hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(heal), FloatingText.HEALING);
+		}
+		if (hero.hasTalent(Talent.EXILE_SCAVENGER)
+				&& Random.Float() < 0.05f*hero.pointsInTalent(Talent.EXILE_SCAVENGER)){
+			Dungeon.level.drop(new SmallRation(), mob.pos).sprite.drop();
+		}
+		if (hero.hasTalent(Talent.NECRO_CORPSE_BLIGHT)
+				&& Random.Float() < 0.15f*hero.pointsInTalent(Talent.NECRO_CORPSE_BLIGHT)){
+			for (int n : PathFinder.NEIGHBOURS8){
+				Char ch = Actor.findChar(mob.pos + n);
+				if (ch != null && ch.alignment == Char.Alignment.ENEMY && ch != mob){
+					Buff.prolong(ch, Hex.class, 3f);
+				}
+			}
+			if (mob.sprite != null && mob.sprite.visible){
+				mob.sprite.emitter().burst(com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle.UP, 8);
+			}
+		}
 	}
 
 	//Hunger.satisfy (through ForkHooks)
@@ -415,6 +532,125 @@ public class ForkClasses {
 			ExtractionFlask flask = hero.belongings.getItem(ExtractionFlask.class);
 			if (flask != null) flask.directCharge(0.5f*hero.pointsInTalent(Talent.SORC_HERBAL_MEAL));
 		}
+		if (hero.hasTalent(Talent.SORC_TONIC_MEAL)){
+			Buff.detach(hero, Poison.class);
+			heal(hero, 1 + 2*hero.pointsInTalent(Talent.SORC_TONIC_MEAL));
+		}
+		if (hero.hasTalent(Talent.EXILE_SALTED_MEAL)){
+			int shield = 1 + 2*hero.pointsInTalent(Talent.EXILE_SALTED_MEAL);
+			Buff.affect(hero, Barrier.class).incShield(shield);
+			hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(shield), FloatingText.SHIELDING);
+		}
+		if (hero.hasTalent(Talent.EXILE_CAMP_MEAL)){
+			Gourd gourd = hero.belongings.getItem(Gourd.class);
+			if (gourd != null) gourd.directCharge(0.5f*hero.pointsInTalent(Talent.EXILE_CAMP_MEAL));
+		}
+		if (hero.hasTalent(Talent.NECRO_GRAVE_MEAL)){
+			for (Char ch : Actor.chars()){
+				if (ch instanceof BoneMinion && ch.HP < ch.HT){
+					int heal = Math.min(5*hero.pointsInTalent(Talent.NECRO_GRAVE_MEAL), ch.HT - ch.HP);
+					ch.HP += heal;
+					if (ch.sprite != null) ch.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(heal), FloatingText.HEALING);
+				}
+			}
+		}
+		if (hero.hasTalent(Talent.NECRO_MARROW_MEAL)){
+			int shield = (1 + hero.pointsInTalent(Talent.NECRO_MARROW_MEAL)) * Math.max(1, Grimoire.minionCount());
+			Buff.affect(hero, Barrier.class).incShield(shield);
+			hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(shield), FloatingText.SHIELDING);
+		}
+		if (hero.hasTalent(Talent.ELF_LIGHT_MEAL)){
+			Buff.prolong(hero, Haste.class, 1 + hero.pointsInTalent(Talent.ELF_LIGHT_MEAL));
+		}
+		if (hero.hasTalent(Talent.ELF_MOON_MEAL)){
+			Buff.prolong(hero, Bless.class, 2 + 2*hero.pointsInTalent(Talent.ELF_MOON_MEAL));
+		}
+	}
+
+	private static void heal( Hero hero, int amount ){
+		amount = Math.min(amount, hero.HT - hero.HP);
+		if (amount <= 0) return;
+		hero.HP += amount;
+		hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(amount), FloatingText.HEALING);
+	}
+
+	//Talent.onPotionUsed: drinking or throwing a potion coats the next melee hits in poison
+	public static void potionUsed( Hero hero ){
+		if (hero.hasTalent(Talent.SORC_VENOM_RESIDUE)){
+			Buff.affect(hero, VenomResidue.class).set(hero.pointsInTalent(Talent.SORC_VENOM_RESIDUE));
+		}
+	}
+
+	//Hero.rest (through ForkHooks)
+	public static void rested( Hero hero ){
+		if (hero.hasTalent(Talent.EXILE_GRIT) && hero.HP < hero.HT
+				&& Random.Float() < 0.15f*hero.pointsInTalent(Talent.EXILE_GRIT)){
+			heal(hero, 1);
+		}
+	}
+
+	//Char.stealth (through ForkHooks)
+	public static float stealthBonus( Hero hero ){
+		float bonus = hero.pointsInTalent(Talent.NECRO_GRAVE_SILENCE);
+		if (onGrass(hero.pos)) bonus += hero.pointsInTalent(Talent.ELF_SYLVAN_VEIL);
+		return bonus;
+	}
+
+	//HighGrass.trample: the sorceress finds more seeds
+	public static float grassSeedMulti( Char ch ){
+		if (ch instanceof Hero) return 1f + 0.5f*((Hero) ch).pointsInTalent(Talent.SORC_SEED_HARVEST);
+		return 1f;
+	}
+
+	//ClassTrait.act, once per turn: the elf heals slowly while standing on grass
+	public static void natureTouch( Hero hero ){
+		if (hero.hasTalent(Talent.ELF_NATURE_TOUCH) && hero.HP < hero.HT && onGrass(hero.pos)
+				&& Random.Float() < 0.1f*hero.pointsInTalent(Talent.ELF_NATURE_TOUCH)){
+			heal(hero, 1);
+		}
+	}
+
+	private static boolean onGrass( int pos ){
+		if (Dungeon.level == null || pos < 0) return false;
+		int t = Dungeon.level.map[pos];
+		return t == Terrain.GRASS || t == Terrain.HIGH_GRASS || t == Terrain.FURROWED_GRASS;
+	}
+
+	//any harmful or obscuring gas on the cell
+	private static boolean inGas( int pos ){
+		if (Dungeon.level == null || pos < 0) return false;
+		for (Blob b : Dungeon.level.blobs.values()){
+			if (b instanceof com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Fire
+					|| b instanceof com.shatteredpixel.shatteredpixeldungeon.fork.zones.Current) continue;
+			if (b.volume > 0 && b.cur[pos] > 0
+					&& b.getClass().getSimpleName().endsWith("Gas")) return true;
+			if (b.volume > 0 && b.cur[pos] > 0 && b instanceof com.shatteredpixel.shatteredpixeldungeon.actors.blobs.SmokeScreen) return true;
+		}
+		return false;
+	}
+
+	//sorceress: melee hits left coated in poison after using a potion
+	public static class VenomResidue extends Buff {
+		{ type = buffType.POSITIVE; }
+		private int left;
+		public void set( int hits ){ left = Math.max(left, hits); }
+		public void use(){ if (--left <= 0) detach(); }
+		@Override public int icon(){ return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.POISON; }
+		@Override public void tintIcon( Image icon ){ icon.hardlight(0.4f, 1f, 0.4f); }
+		@Override public String iconTextDisplay(){ return Integer.toString(left); }
+		@Override public String desc(){ return com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(this, "desc", left); }
+		@Override public void storeInBundle( com.watabou.utils.Bundle b ){ super.storeInBundle(b); b.put("left", left); }
+		@Override public void restoreFromBundle( com.watabou.utils.Bundle b ){ super.restoreFromBundle(b); left = b.getInt("left"); }
+	}
+
+	//elf: short evasion boost after a bow hit
+	public static class Footwork extends FlavourBuff {
+		{ type = buffType.POSITIVE; }
+	}
+
+	//lich: grave ward can't trigger again for a while
+	public static class GraveWardCooldown extends FlavourBuff {
+		{ type = buffType.NEUTRAL; }
 	}
 
 	//Talent.onItemCollected
@@ -444,12 +680,15 @@ public class ForkClasses {
 
 	public static boolean metamorphTalent( Hero hero, Talent talent ){
 		switch (talent){
-			case SORC_HERBAL_MEAL:
+			case SORC_HERBAL_MEAL: case SORC_QUICK_BREW: case SORC_FUME_BURST:
 				return hero.heroClass == HeroClass.SORCERESS;
-			case EXILE_HARD_DRINKER:
+			case EXILE_HARD_DRINKER: case EXILE_CAMP_MEAL: case EXILE_MAGIC_SCORN:
 				return hero.heroClass == HeroClass.EXILE;
 			case NECRO_SOUL_HARVEST: case NECRO_BONE_ARMOR: case NECRO_HARDY_MINIONS:
+			case NECRO_GRAVE_MEAL: case NECRO_MARROW_MEAL: case NECRO_COMMANDER: case NECRO_DARK_PACT:
 				return hero.heroClass == HeroClass.NECROMANCER;
+			case ELF_KEEN_EYES: case ELF_FIRST_SHOT: case ELF_FOOTWORK: case ELF_THORN_ARROW:
+				return hero.heroClass == HeroClass.ELF || hero.heroClass == HeroClass.HUNTRESS;
 			default:
 				return true;
 		}

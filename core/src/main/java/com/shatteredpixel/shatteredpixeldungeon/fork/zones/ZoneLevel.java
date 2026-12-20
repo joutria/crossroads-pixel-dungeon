@@ -46,6 +46,15 @@ public abstract class ZoneLevel extends RegularLevel {
 		return 0;
 	}
 
+	//SPD keys only work on the main path (branch 0), and a zone floor shares its depth with a main floor,
+	//so locked and crystal chests here could never be opened and their keys would show up on the wrong
+	//floor in the journal. Zone floors get plain chests instead, and no keys.
+	@Override
+	protected void createItems() {
+		super.createItems();
+		ZoneHelper.removeKeys(this);
+	}
+
 	@Override
 	protected void createMobs() {
 		decorateZone();

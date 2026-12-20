@@ -79,15 +79,33 @@ public class CisternLevel extends ZoneLevel {
 
 	@Override
 	protected void decorateZone() {
-		//currents: about a third of the water drifts the same way
-		int dir = PathFinder.NEIGHBOURS4[Random.Int(4)];
+		//currents: at most 3 small patches (up to 7 tiles each), never next to the entrance
 		Current current = null;
-		for (int i = 0; i < length(); i++){
-			if (map[i] == Terrain.WATER && Random.Int(3) == 0){
-				current = Blob.seed(i, 1, Current.class, this);
+		boolean[] used = new boolean[length()];
+		for (int patch = 0; patch < 3; patch++){
+			int start = -1;
+			for (int tries = 0; tries < 60 && start == -1; tries++){
+				int c = Random.Int(length());
+				if (map[c] == Terrain.WATER && !used[c] && distance(c, entrance()) > 4) start = c;
+			}
+			if (start == -1) break;
+			java.util.ArrayList<Integer> open = new java.util.ArrayList<>();
+			open.add(start);
+			used[start] = true;
+			int size = 0, max = Random.IntRange(4, 7);
+			while (!open.isEmpty() && size < max){
+				int c = open.remove(Random.Int(open.size()));
+				current = Blob.seed(c, 1, Current.class, this);
+				size++;
+				for (int n : PathFinder.NEIGHBOURS4){
+					int nc = c + n;
+					if (insideMap(nc) && !used[nc] && map[nc] == Terrain.WATER && distance(nc, entrance()) > 4){
+						used[nc] = true;
+						open.add(nc);
+					}
+				}
 			}
 		}
-		if (current != null) current.dir = dir;
 	}
 
 	@Override

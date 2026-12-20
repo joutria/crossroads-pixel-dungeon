@@ -82,6 +82,14 @@ public class InventoryPane extends Component {
 
 	public static final int WIDTH = 187;
 	public static final int HEIGHT = 82;
+	//fork: a third row of slots when the bigger backpack is on
+	private static int paneHeight(){
+		return HEIGHT + (com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.extraBackpackSlots() > 0 ? SLOT_HEIGHT_FORK + 1 : 0);
+	}
+	private static final int SLOT_HEIGHT_FORK = 24;
+	private static int slotCount(){
+		return 20 + com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.extraBackpackSlots();
+	}
 
 	private static final int SLOT_WIDTH = 17;
 	private static final int SLOT_HEIGHT = 24;
@@ -176,7 +184,7 @@ public class InventoryPane extends Component {
 		add(promptTxt);
 
 		bagItems = new ArrayList<>();
-		for (int i = 0; i < 20; i++){
+		for (int i = 0; i < 25; i++){ //fork: room for the extra backpack row
 			InventorySlot btn = new InventoryPaneSlot(null);
 			bagItems.add(btn);
 			add(btn);
@@ -201,13 +209,13 @@ public class InventoryPane extends Component {
 		updateInventory();
 
 		width = WIDTH;
-		height = HEIGHT;
+		height = paneHeight(); //fork
 	}
 
 	@Override
 	protected void layout() {
 		width = WIDTH;
-		height = HEIGHT;
+		height = paneHeight(); //fork
 
 		bg.x = x;
 		bg.y = y;
@@ -311,7 +319,14 @@ public class InventoryPane extends Component {
 		}
 
 		int j = 0;
-		for (int i = 0; i < 20; i++){
+		for (int i = 0; i < bagItems.size(); i++){
+			//fork: the extra row only exists for the backpack, with the bigger backpack on
+			boolean shown = i < 20 || (i < slotCount() && lastBag == stuff.backpack);
+			bagItems.get(i).visible = bagItems.get(i).active = shown;
+			if (!shown){
+				bagItems.get(i).item(null);
+				continue;
+			}
 			if (i == 0 && lastBag != stuff.backpack){
 				bagItems.get(i).item(lastBag);
 				continue;

@@ -158,6 +158,7 @@ public class ForkHooks {
 
 	//Char.stealth: terrain, darkness and lanterns change how easily the hero is noticed
 	public static float stealth( Char ch, float stealth ){
+		if (ch instanceof Hero) stealth += com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.stealthBonus((Hero) ch);
 		if (!(ch instanceof Hero) || !ForkSettings.on(ForkSettings.Feature.STEALTH_LANTERN)) return stealth;
 		if (Dungeon.level == null || ch.pos < 0) return stealth;
 		int t = Dungeon.level.map[ch.pos];
@@ -188,6 +189,7 @@ public class ForkHooks {
 	//Hero.rest
 	public static void heroRested( Hero hero ){
 		Oaths.rested(hero);
+		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.rested(hero);
 	}
 
 	//Potion.drink, Scroll.execute (read) and Wand.wandUsed: oaths that forbid them
@@ -212,5 +214,10 @@ public class ForkHooks {
 	public static void restoreItem( Item item, Bundle bundle ){
 		Relic.restore(item, bundle);
 		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.restore(item, bundle);
+	}
+
+	//Belongings.Backpack.capacity: one more row of slots (5 in the bag window)
+	public static int extraBackpackSlots(){
+		return ForkSettings.on(ForkSettings.Feature.BIG_BACKPACK) ? 5 : 0;
 	}
 }

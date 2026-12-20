@@ -115,8 +115,21 @@ public class BoneMinion extends DirectableAlly {
 		int dmg = Math.round(Random.NormalIntRange(1 + power/4, 4 + power/2) * dmgMulti);
 		if (Dungeon.hero != null){
 			dmg = Math.round(dmg * (1f + 0.15f*Dungeon.hero.pointsInTalent(Talent.BONELORD_LEGION)));
+			dmg = Math.round(dmg * (1f + 0.15f*Dungeon.hero.pointsInTalent(Talent.NECRO_COMMANDER)));
 		}
 		return dmg;
+	}
+
+	@Override
+	public int attackProc( Char enemy, int damage ) {
+		damage = super.attackProc(enemy, damage);
+		Hero hero = Dungeon.hero;
+		if (hero != null && hero.hasTalent(Talent.BONELORD_CRIPPLING_BONES)
+				&& Random.Float() < 0.1f*hero.pointsInTalent(Talent.BONELORD_CRIPPLING_BONES)){
+			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.prolong(enemy,
+					com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple.class, 2f);
+		}
+		return damage;
 	}
 
 	@Override
@@ -161,6 +174,12 @@ public class BoneMinion extends DirectableAlly {
 				}
 			}
 			if (sprite != null && sprite.visible) sprite.emitter().burst(Speck.factory(Speck.BONE), 10);
+		}
+		if (hero != null && hero.isAlive() && hero.hasTalent(Talent.NECRO_DARK_PACT) && hero.HP < hero.HT){
+			int heal = Math.min(3*hero.pointsInTalent(Talent.NECRO_DARK_PACT), hero.HT - hero.HP);
+			hero.HP += heal;
+			if (hero.sprite != null) hero.sprite.showStatusWithIcon(com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite.POSITIVE,
+					Integer.toString(heal), com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText.HEALING);
 		}
 		super.die(cause);
 	}

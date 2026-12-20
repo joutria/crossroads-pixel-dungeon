@@ -62,4 +62,18 @@ public class ZoneHelper {
 			}
 		});
 	}
+
+	//keys only work on the main path (branch 0): a branch floor gets plain chests and no keys
+	public static void removeKeys( com.shatteredpixel.shatteredpixeldungeon.levels.Level level ){
+		for (com.shatteredpixel.shatteredpixeldungeon.items.Heap heap : level.heaps.valueList()){
+			if (heap.type == com.shatteredpixel.shatteredpixeldungeon.items.Heap.Type.LOCKED_CHEST
+					|| heap.type == com.shatteredpixel.shatteredpixeldungeon.items.Heap.Type.CRYSTAL_CHEST){
+				heap.type = com.shatteredpixel.shatteredpixeldungeon.items.Heap.Type.CHEST;
+			}
+			for (com.shatteredpixel.shatteredpixeldungeon.items.Item item : heap.items.toArray(new com.shatteredpixel.shatteredpixeldungeon.items.Item[0])){
+				if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.keys.Key) heap.items.remove(item);
+			}
+			if (heap.items.isEmpty()) level.heaps.remove(heap.pos);
+		}
+	}
 }

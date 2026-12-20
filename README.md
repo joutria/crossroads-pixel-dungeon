@@ -25,6 +25,7 @@ Pixel Dungeon y mecánicas nuevas de elementos y de inteligencia de enemigos.
 ### Objetos recuperados
 - **Varitas:** Parpadeo (Blink), Rebaño (Flock), Teletransporte y Avalancha, eliminadas en SPD 0.3.0.
 - **Artefactos:** Baliza de Lloyd (solo dentro del mismo piso y nunca en la sala de un jefe) y Capa de Espinas.
+- **Mochila más grande:** una fila más (25 huecos), porque el fork añade muchos objetos.
 
 ### Elementos
 - **Combinaciones:** el gas tóxico explota con fuego, las manchas de aceite arden, el fuego junto al agua
@@ -41,7 +42,7 @@ Cuatro clases jugables de otros forks, con su arte original y dos subclases cada
 
 Cada una tiene tres habilidades de armadura propias, y la subclase que elijas transforma cada habilidad en
 algo distinto (por ejemplo, la Lluvia de estrellas de la Hechicera se vuelve una constelación para la
-Astróloga y una lluvia ácida para la Bruja).
+Astróloga y una lluvia ácida para la Bruja). Todos sus talentos, también los de las subclases, son propios.
 
 ### Menú de desarrollo
 Un botón "Dev menu" en el menú de partida para probar cosas: crear objetos y enemigos, colocar gases y

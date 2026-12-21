@@ -282,8 +282,12 @@ public class AllySkills {
 	/** The skills window for one ally. */
 	public static class WndAllySkills extends WndOptions {
 
-		private final Mob ally;
-		private final ArrayList<Skill> skills;
+		private Mob ally;
+		private ArrayList<Skill> skills;
+		//WndOptions builds its buttons inside its constructor, before our fields are set,
+		//so the overridden checks below read the values stashed while building the options
+		private static Mob buildingAlly;
+		private static ArrayList<Skill> buildingSkills;
 
 		public WndAllySkills( Mob ally ){
 			this(ally, skillsOf(ally));
@@ -297,6 +301,8 @@ public class AllySkills {
 		}
 
 		private static String[] labels( Mob m, ArrayList<Skill> skills ){
+			buildingAlly = m;
+			buildingSkills = skills;
 			String[] out = new String[skills.size()];
 			for (int i = 0; i < skills.size(); i++){
 				int cd = cooldown(m, skills.get(i));
@@ -307,7 +313,9 @@ public class AllySkills {
 
 		@Override
 		protected boolean enabled( int index ) {
-			return cooldown(ally, skills.get(index)) <= 0;
+			Mob a = ally != null ? ally : buildingAlly;
+			ArrayList<Skill> s = skills != null ? skills : buildingSkills;
+			return cooldown(a, s.get(index)) <= 0;
 		}
 
 		@Override

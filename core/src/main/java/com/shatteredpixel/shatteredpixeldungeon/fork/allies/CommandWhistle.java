@@ -92,7 +92,14 @@ public class CommandWhistle extends Item {
 	public static class WndAllies extends WndOptions {
 
 		private static final int ALL = 5;
-		private final ArrayList<Mob> allies;
+		private ArrayList<Mob> allies;
+		//WndOptions builds its buttons inside its constructor, before our fields are set,
+		//so the overridden checks below read the values stashed while building the options
+		private static ArrayList<Mob> building;
+
+		private ArrayList<Mob> list(){
+			return allies != null ? allies : building;
+		}
 
 		public WndAllies( ArrayList<Mob> allies ){
 			super(new com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite(ItemSpriteSheet.FORK_WHISTLE), Messages.get(CommandWhistle.class, "wnd_title"),
@@ -101,6 +108,7 @@ public class CommandWhistle extends Item {
 		}
 
 		private static String[] options( ArrayList<Mob> allies ){
+			building = allies;
 			String[] opts = new String[ALL + allies.size()];
 			opts[0] = Messages.get(CommandWhistle.class, "all_follow");
 			opts[1] = Messages.get(CommandWhistle.class, "all_hold");
@@ -121,7 +129,7 @@ public class CommandWhistle extends Item {
 
 		@Override
 		protected Image getIcon( int index ) {
-			return index >= ALL ? allies.get(index - ALL).sprite() : null;
+			return index >= ALL ? list().get(index - ALL).sprite() : null;
 		}
 
 		@Override

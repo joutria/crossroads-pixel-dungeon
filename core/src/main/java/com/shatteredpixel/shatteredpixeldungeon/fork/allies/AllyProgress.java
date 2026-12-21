@@ -288,7 +288,10 @@ public class AllyProgress {
 	public static class WndAllyGear extends WndOptions {
 
 		private static final int SLOTS = 3, PACK = 3;
-		private final Mob ally;
+		private Mob ally;
+		//WndOptions builds its buttons inside its constructor, before our fields are set,
+		//so the overridden checks below read the values stashed while building the options
+		private static Mob building;
 
 		public WndAllyGear( Mob ally ){
 			super(ally.sprite(), Messages.titleCase(ally.name()), body(ally), options(ally));
@@ -306,6 +309,7 @@ public class AllyProgress {
 		}
 
 		private static String[] options( Mob m ){
+			building = m;
 			AllyData d = data(m);
 			String[] o = new String[SLOTS + 1];
 			String[] keys = {"slot_collar", "slot_barding", "slot_charm"};
@@ -320,7 +324,8 @@ public class AllyProgress {
 
 		@Override
 		protected boolean enabled( int index ) {
-			return index != PACK || packSize(data(ally).lvl) > 0 || !data(ally).pack.isEmpty();
+			Mob a = ally != null ? ally : building;
+			return index != PACK || packSize(data(a).lvl) > 0 || !data(a).pack.isEmpty();
 		}
 
 		@Override
@@ -364,7 +369,10 @@ public class AllyProgress {
 	/** What the ally carries for you: take things back or hand it more. */
 	public static class WndPack extends WndOptions {
 
-		private final Mob ally;
+		private Mob ally;
+		//WndOptions builds its buttons inside its constructor, before our fields are set,
+		//so the overridden checks below read the values stashed while building the options
+		private static Mob building;
 
 		public WndPack( Mob ally ){
 			super(ally.sprite(), Messages.get(AllyProgress.class, "pack_title"),
@@ -373,6 +381,7 @@ public class AllyProgress {
 		}
 
 		private static String[] options( Mob m ){
+			building = m;
 			AllyData d = data(m);
 			String[] o = new String[d.pack.size() + 1];
 			for (int i = 0; i < d.pack.size(); i++) o[i] = Messages.titleCase(d.pack.get(i).name())
@@ -383,7 +392,7 @@ public class AllyProgress {
 
 		@Override
 		protected boolean enabled( int index ) {
-			AllyData d = data(ally);
+			AllyData d = data(ally != null ? ally : building);
 			return index < d.pack.size() || d.pack.size() < packSize(d.lvl);
 		}
 

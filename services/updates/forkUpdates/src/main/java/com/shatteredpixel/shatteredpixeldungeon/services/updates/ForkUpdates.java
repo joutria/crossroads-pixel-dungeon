@@ -36,16 +36,18 @@ import javax.net.ssl.SSLProtocolException;
 public class ForkUpdates extends UpdateService {
 
 	public static final String REPO = "joutria/shattered-pixel-dungeon";
-	public static final String APK_NAME = "shattered-pixel-dungeon-fork.apk";
 
 	//build number of the running APK, 0 for local builds
 	public static int currentBuild = 0;
 
 	public interface ApkInstaller {
-		void downloadAndInstall( String url, String fileName );
+		//starts downloading the build in the background, if it isn't downloading or downloaded already
+		void download( String url, int build );
+		//installs the build if it's downloaded, otherwise starts the download
+		void installOrDownload( String url, int build );
 	}
 
-	//set by the Android launcher; without it the release page is opened instead
+	//set by the Android launcher; without it the APK link is opened in the browser instead
 	public static ApkInstaller installer = null;
 
 	private static final Pattern tagPattern = Pattern.compile("build-([0-9]+)");
@@ -88,6 +90,8 @@ public class ForkUpdates extends UpdateService {
 					if (update == null){
 						callback.onNoUpdateFound();
 					} else {
+						//download right away in the background, the player installs it when they want
+						if (installer != null) installer.download( update.URL, update.versionCode );
 						callback.onUpdateAvailable(update);
 					}
 				} catch (Exception e) {
@@ -146,7 +150,7 @@ public class ForkUpdates extends UpdateService {
 	@Override
 	public void initializeUpdate(AvailableUpdateData update) {
 		if (installer != null){
-			installer.downloadAndInstall( update.URL, APK_NAME );
+			installer.installOrDownload( update.URL, update.versionCode );
 		} else {
 			Game.platform.openURI( update.URL );
 		}

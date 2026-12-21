@@ -762,6 +762,9 @@ public class GameScene extends PixelScene {
 		if (!invVisible) toggleInvPane();
 		fadeIn();
 
+		//fork: also look for new builds while playing (hourly at most), so they download in the background
+		if (SPDSettings.updates()) com.shatteredpixel.shatteredpixeldungeon.services.updates.Updates.checkForUpdate();
+
 		//re-show WndResurrect if needed
 		if (!Dungeon.hero.isAlive()){
 			//check if hero has an unblessed ankh

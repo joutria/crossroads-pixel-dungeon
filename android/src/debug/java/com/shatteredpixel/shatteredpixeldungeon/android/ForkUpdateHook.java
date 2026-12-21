@@ -19,11 +19,13 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>
  */
 package com.shatteredpixel.shatteredpixeldungeon.android;
+package com.shatteredpixel.shatteredpixeldungeon.android;
 
 import android.app.Activity;
 import android.app.DownloadManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
@@ -31,131 +33,241 @@ import android.os.Environment;
 import android.provider.Settings;
 import android.widget.Toast;
 
+import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
+import com.shatteredpixel.shatteredpixeldungeon.fork.update.ForkUpdateBar;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.services.updates.ForkUpdates;
 
 import java.io.File;
 
 //fork: wires the fork's self-updater into debug (INDEV) builds.
-// Downloads the new APK with the system DownloadManager, then opens it in the system installer.
-public class ForkUpdateHook {
+// A new build is downloaded in the background with the system DownloadManager while the player keeps
+// playing (ForkUpdateBar draws the progress); the system installer opens only when the player chooses.
+// The download id is kept in SharedPreferences so a finished download survives restarting the game.
+public class ForkUpdateHook implements ForkUpdates.ApkInstaller, ForkUpdateBar.Download {
 
 	private static final String APK_MIME = "application/vnd.android.package-archive";
+	private static final String PREFS = "fork_update";
+	private static final String KEY_ID = "download_id";
+	private static final String KEY_BUILD = "build";
 
-	private static boolean downloading = false;
+	private final Activity activity;
+	private final DownloadManager dm;
+	private final SharedPreferences prefs;
 
-	public static void install( final Activity activity ){
+	private volatile long downloadId = -1;
+	private volatile int build = 0;
+	private volatile boolean downloading = false;
+	private volatile boolean ready = false;
+	private volatile float progress = -1;
+
+	public static void install( Activity activity ){
 		ForkUpdates.currentBuild = BuildConfig.FORK_BUILD;
-		ForkUpdates.installer = new ForkUpdates.ApkInstaller() {
-			@Override
-			public void downloadAndInstall(final String url, final String fileName) {
-				activity.runOnUiThread(new Runnable() {
-					@Override
-					public void run() {
-						start(activity, url, fileName);
-					}
-				});
-			}
-		};
+		ForkUpdateHook hook = new ForkUpdateHook(activity);
+		ForkUpdates.installer = hook;
+		ForkUpdateBar.download = hook;
+		hook.restore();
 	}
 
-	private static void toast( final Activity activity, final String key ){
-		activity.runOnUiThread(new Runnable() {
-			@Override
-			public void run() {
-				Toast.makeText(activity, Messages.get(ForkUpdateHook.class, key), Toast.LENGTH_LONG).show();
-			}
-		});
+	private ForkUpdateHook( Activity activity ){
+		this.activity = activity;
+		this.dm = (DownloadManager) activity.getSystemService(Context.DOWNLOAD_SERVICE);
+		this.prefs = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
 	}
 
-	private static void start( Activity activity, String url, String fileName ){
-		if (downloading){
-			toast(activity, "already");
+	//picks up a download started in an earlier session
+	private void restore(){
+		long id = prefs.getLong(KEY_ID, -1);
+		int savedBuild = prefs.getInt(KEY_BUILD, 0);
+		if (id < 0) return;
+
+		if (savedBuild <= ForkUpdates.currentBuild){
+			//already installed (or older), free the space
+			try { dm.remove(id); } catch (Exception ignored){}
+			prefs.edit().clear().apply();
 			return;
 		}
 
-		//Android 8+ asks the user once to allow this app to install other apps
-		if (Build.VERSION.SDK_INT >= 26 && !activity.getPackageManager().canRequestPackageInstalls()){
-			toast(activity, "permission");
-			try {
-				activity.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-						Uri.parse("package:" + activity.getPackageName())));
-			} catch (Exception e){
-				openInBrowser(activity, url);
-			}
-			return;
+		int status = status(id);
+		if (status == DownloadManager.STATUS_SUCCESSFUL){
+			downloadId = id;
+			build = savedBuild;
+			ready = true;
+			progress = 1;
+		} else if (status == DownloadManager.STATUS_FAILED || status < 0){
+			try { dm.remove(id); } catch (Exception ignored){}
+			prefs.edit().clear().apply();
+		} else {
+			downloadId = id;
+			build = savedBuild;
+			downloading = true;
+			watch(id);
 		}
+	}
+
+	@Override
+	public synchronized void download( String url, int newBuild ){
+		if (newBuild <= build && (downloading || ready)) return;
+
+		//a newer build replaces an older download
+		if (downloadId >= 0){
+			try { dm.remove(downloadId); } catch (Exception ignored){}
+		}
+		ready = false;
+		progress = -1;
 
 		try {
+			String fileName = "shattered-pixel-dungeon-fork-b" + newBuild + ".apk";
 			File dir = activity.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
 			if (dir != null) {
 				File old = new File(dir, fileName);
 				if (old.exists()) old.delete();
 			}
 
-			DownloadManager dm = (DownloadManager) activity.getSystemService(Context.DOWNLOAD_SERVICE);
 			DownloadManager.Request request = new DownloadManager.Request(Uri.parse(url));
 			request.setTitle(Messages.get(ForkUpdateHook.class, "notif_title"));
 			request.setMimeType(APK_MIME);
 			request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE);
+			request.setAllowedOverMetered(!SPDSettings.WiFi());
 			request.setDestinationInExternalFilesDir(activity, Environment.DIRECTORY_DOWNLOADS, fileName);
-			final long id = dm.enqueue(request);
+			long id = dm.enqueue(request);
 
+			downloadId = id;
+			build = newBuild;
 			downloading = true;
-			toast(activity, "downloading");
-			new Thread(new Runnable() {
-				@Override
-				public void run() {
-					waitAndInstall(activity, dm, id, url);
-				}
-			}).start();
+			prefs.edit().putLong(KEY_ID, id).putInt(KEY_BUILD, newBuild).apply();
+			watch(id);
 		} catch (Exception e){
-			openInBrowser(activity, url);
+			downloading = false;
+			downloadId = -1;
 		}
 	}
 
-	private static void waitAndInstall( Activity activity, DownloadManager dm, long id, String url ){
-		try {
-			//give up after 10 minutes
-			for (int i = 0; i < 1200; i++) {
-				Thread.sleep(500);
-				int status;
-				try (Cursor c = dm.query(new DownloadManager.Query().setFilterById(id))) {
-					if (c == null || !c.moveToFirst()) {
-						status = DownloadManager.STATUS_FAILED;
-					} else {
-						status = c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS));
+	@Override
+	public void installOrDownload( String url, int newBuild ){
+		if (ready && build >= newBuild){
+			install();
+		} else if (downloading && build >= newBuild){
+			toast("already");
+		} else {
+			download(url, newBuild);
+			toast("downloading");
+		}
+	}
+
+	private int status( long id ){
+		try (Cursor c = dm.query(new DownloadManager.Query().setFilterById(id))) {
+			if (c == null || !c.moveToFirst()) return -1;
+			return c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS));
+		} catch (Exception e){
+			return -1;
+		}
+	}
+
+	private void watch( final long id ){
+		new Thread(new Runnable() {
+			@Override
+			public void run() {
+				try {
+					while (downloadId == id) {
+						Thread.sleep(500);
+						int status;
+						long done = 0, total = -1;
+						try (Cursor c = dm.query(new DownloadManager.Query().setFilterById(id))) {
+							if (c == null || !c.moveToFirst()) {
+								status = DownloadManager.STATUS_FAILED;
+							} else {
+								status = c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS));
+								done = c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR));
+								total = c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES));
+							}
+						}
+						if (downloadId != id) return;
+
+						if (status == DownloadManager.STATUS_SUCCESSFUL) {
+							progress = 1;
+							ready = true;
+							downloading = false;
+							return;
+						} else if (status == DownloadManager.STATUS_FAILED) {
+							downloading = false;
+							downloadId = -1;
+							prefs.edit().clear().apply();
+							try { dm.remove(id); } catch (Exception ignored){}
+							toast("failed");
+							return;
+						} else {
+							progress = total > 0 ? done / (float) total : -1;
+						}
 					}
+				} catch (InterruptedException ignored) {
+				}
+			}
+		}).start();
+	}
+
+	@Override
+	public boolean downloading() {
+		return downloading;
+	}
+
+	@Override
+	public float progress() {
+		return progress;
+	}
+
+	@Override
+	public boolean ready() {
+		return ready;
+	}
+
+	@Override
+	public int build() {
+		return build;
+	}
+
+	@Override
+	public void install() {
+		activity.runOnUiThread(new Runnable() {
+			@Override
+			public void run() {
+				if (!ready) return;
+
+				//Android 8+ asks the user once to allow this app to install other apps
+				if (Build.VERSION.SDK_INT >= 26 && !activity.getPackageManager().canRequestPackageInstalls()) {
+					toast("permission");
+					try {
+						activity.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+								Uri.parse("package:" + activity.getPackageName())));
+					} catch (Exception ignored) {
+					}
+					return;
 				}
 
-				if (status == DownloadManager.STATUS_SUCCESSFUL) {
-					Uri apk = dm.getUriForDownloadedFile(id);
+				try {
+					Uri apk = dm.getUriForDownloadedFile(downloadId);
+					if (apk == null) throw new IllegalStateException("download missing");
 					Intent intent = new Intent(Intent.ACTION_VIEW);
 					intent.setDataAndType(apk, APK_MIME);
 					intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
 					activity.startActivity(intent);
-					return;
-				} else if (status == DownloadManager.STATUS_FAILED) {
-					toast(activity, "failed");
-					openInBrowser(activity, url);
-					return;
+				} catch (Exception e) {
+					//the file was deleted or can't be opened, start over next check
+					ready = false;
+					downloadId = -1;
+					prefs.edit().clear().apply();
+					toast("failed_install");
 				}
 			}
-			toast(activity, "failed");
-		} catch (Exception e) {
-			toast(activity, "failed");
-			openInBrowser(activity, url);
-		} finally {
-			downloading = false;
-		}
+		});
 	}
 
-	private static void openInBrowser( Activity activity, String url ){
-		try {
-			Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-			intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-			activity.startActivity(intent);
-		} catch (Exception ignored){
-		}
+	private void toast( final String key ){
+		activity.runOnUiThread(new Runnable() {
+			@Override
+			public void run() {
+				Toast.makeText(activity, Messages.get(ForkUpdateHook.class, key), Toast.LENGTH_LONG).show();
+			}
+		});
 	}
 }

@@ -213,6 +213,7 @@ public class PixelScene extends Scene {
 		}
 
 		super.update();
+		com.shatteredpixel.shatteredpixeldungeon.fork.update.ForkUpdateBar.update(this); //fork: update download bar
 		//20% deadzone
 		if (!Cursor.isCursorCaptured()) {
 			if (Math.abs(ControllerHandler.rightStickPosition.x) >= 0.2f
@@ -269,6 +270,7 @@ public class PixelScene extends Scene {
 	@Override
 	public synchronized void draw() {
 		super.draw();
+		com.shatteredpixel.shatteredpixeldungeon.fork.update.ForkUpdateBar.draw(); //fork: update download bar
 
 		//cursor is separate from the rest of the scene, always appears above
 		if (ControllerHandler.controllerPointerActive()){

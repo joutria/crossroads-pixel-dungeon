@@ -103,6 +103,11 @@ public class AscensionChallenge extends Buff {
 	}
 
 	public static float statModifier(Char ch){
+		//fork: enemies you have outgrown get tougher (ForkOverlevel)
+		return com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkOverlevel.mult(ch) * ascensionModifier(ch);
+	}
+
+	private static float ascensionModifier(Char ch){
 		if (Dungeon.hero == null || Dungeon.hero.buff(AscensionChallenge.class) == null){
 			return 1;
 		}

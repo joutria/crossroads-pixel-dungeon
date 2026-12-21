@@ -531,9 +531,9 @@ public class WndJournal extends WndTabbed {
 				ArrayList<Notes.Record> recs = Notes.getRecords(i);
 
 				if (i == Dungeon.depth) {
-					grid.addHeader("_" + Messages.get(this, "floor_header", i) + "_");
+					grid.addHeader("_" + Messages.get(this, "floor_header", com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth(i, 0)) + "_");
 				} else {
-					grid.addHeader(Messages.get(this, "floor_header", i));
+					grid.addHeader(Messages.get(this, "floor_header", com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth(i, 0)));
 				}
 				for( Notes.Record rec : recs){
 

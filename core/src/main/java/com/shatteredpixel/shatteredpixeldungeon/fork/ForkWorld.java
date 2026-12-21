@@ -17,6 +17,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Prisoner;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestNPC;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.SisterAsh;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.WanderingAlchemist;
+import com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.Salamander;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkPortal;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones;
@@ -48,6 +49,8 @@ public class ForkWorld {
 	//Dungeon.newLevel: levels for the fork's branches
 	public static Level branchLevel( int depth, int branch ){
 		if (branch == EchoLevel.BRANCH) return new EchoLevel();
+		Level region = ForkRegions.newLevel(depth, branch); //the new regions on the way down
+		if (region != null) return region;
 		Zone z = ForkZones.ofBranch(branch);
 		if (z != null) return z.newLevel();
 		return new DeadEndLevel();
@@ -55,6 +58,8 @@ public class ForkWorld {
 
 	//Level.activateTransition: trips into and out of the fork's side areas
 	public static boolean activate( Hero hero, LevelTransition transition ){
+		//the new regions are part of the way down: their stairs work like SPD's own
+		if (ForkRegions.isRegionBranch(transition.destBranch) || ForkRegions.inRegion()) return false;
 		if (Dungeon.branch == 0 && transition.destBranch >= 2){
 			Zone z = ForkZones.ofBranch(transition.destBranch);
 			if (z != null){

@@ -25,6 +25,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ai.MobTraits;
 import com.shatteredpixel.shatteredpixeldungeon.fork.elements.ElementWeakness;
 
@@ -40,6 +41,11 @@ public class ForkMobInfo {
 		}
 		for (String note : ElementWeakness.notes(mob)){
 			append(sb, note);
+		}
+		float over = com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkOverlevel.mult(mob);
+		if (over > 1f){
+			append(sb, Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkOverlevel.class,
+					"note", Math.round((over - 1f) * 100)));
 		}
 		return sb.toString();
 	}

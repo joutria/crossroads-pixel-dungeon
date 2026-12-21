@@ -146,6 +146,23 @@ one-line hooks marked `//fork:`.
   (`assets/custom/fork_*.png`). Sprite style notes for new art: `docs/fork/SPRITES.md`. The Lantern is the only sprite drawn
   for the fork.
 
+## New regions on the way down (`fork/regions/`)
+- Five new 5-floor regions, one after each SPD boss and one after Yog, so the descent is 51 floors
+  (Amulet on 51): Spider Nest, Earthen Deep, Frozen Ruins, Necropolis, Bowels of Yog. Region k lives on
+  branch 10+k at depths 5k+1..5k+5, so it scales like the SPD region after it and all SPD content (quests,
+  mine, vault, the fork's zones and echoes) keeps its depths. `ForkRegions.remap` rewires the default
+  stairs in `LevelTransition`; `displayDepth()` is the floor number shown (menu, log, journal, rankings).
+- `RegionLevel` uses the painter of the SPD region after it, a tile sheet recoloured from that region's
+  (`assets/custom/tiles_region_*.png`, made by gradient-mapping SPD's sheet), Remixed Dungeon water, and
+  that region's music. The boss floor (`RegionBossLevel`) is not sealed; the boss guards the stairs.
+- 27 enemies and 5 bosses in `fork/regions/mobs/`, sprites copied from Remixed Dungeon
+  (github.com/NYRDS/remixed-dungeon, GPL-3.0) into `assets/custom/regions/`.
+- Guaranteed drops count each region (old or new) as its own floor set (`ForkRegions.dropDepth`).
+- Runs started before this change keep SPD's 26 floors (run key `regions_on`).
+- Hero level cap raised from 30 to 99. `ForkOverlevel` (setting `overlevel_mobs`) makes enemies whose
+  maxLvl you passed by more than 2 tougher, +5% per level up to +60%, through
+  `AscensionChallenge.statModifier`.
+
 ## Testing tools
 - **Dev menu** (`fork/dev/`): a "Dev menu" button in the in-game menu. Spawn any item (read from SPD's own
   loot tables, so new SPD items appear automatically) or enemy (optionally forced cunning), place gases,

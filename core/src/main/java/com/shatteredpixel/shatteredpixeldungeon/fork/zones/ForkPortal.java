@@ -32,6 +32,12 @@ public abstract class ForkPortal extends Blob {
 		}
 	}
 
+	//zone particles only mark the alternate path's own stairs, on its floors; the gate on the
+	//normal floor is plain, its tile says enough
+	protected static boolean onAltPath(){
+		return Dungeon.branch != 0;
+	}
+
 	//the zone this blob marks the way into (null for echo portals)
 	private ForkZones.Zone zone(){
 		for (ForkZones.Zone z : ForkZones.Zone.values()){
@@ -43,6 +49,9 @@ public abstract class ForkPortal extends Blob {
 	@Override
 	public String tileDesc() {
 		ForkZones.Zone z = zone();
+		if (z != null && Dungeon.branch != 0){
+			return Messages.get(ForkPortal.class, "alt_stairs", Messages.get(ForkZones.class, "name_" + z.id));
+		}
 		if (z != null && Dungeon.branch == 0 && Dungeon.level != null
 				&& !com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestNPC.onTransition(Dungeon.level, com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.get(z.id + "_lock"))){
 			return Messages.get(this, "desc_locked");
@@ -54,7 +63,7 @@ public abstract class ForkPortal extends Blob {
 		@Override
 		public void use( BlobEmitter emitter ) {
 			super.use(emitter);
-			emitter.pour(FlameParticle.FACTORY, 0.15f);
+			if (onAltPath()) emitter.pour(FlameParticle.FACTORY, 0.15f);
 		}
 	}
 
@@ -63,7 +72,7 @@ public abstract class ForkPortal extends Blob {
 		@Override
 		public void use( BlobEmitter emitter ) {
 			super.use(emitter);
-			emitter.pour(Speck.factory(Speck.BUBBLE), 0.3f);
+			if (onAltPath()) emitter.pour(Speck.factory(Speck.BUBBLE), 0.6f);
 		}
 	}
 
@@ -72,7 +81,7 @@ public abstract class ForkPortal extends Blob {
 		@Override
 		public void use( BlobEmitter emitter ) {
 			super.use(emitter);
-			emitter.pour(Speck.factory(Speck.TOXIC), 0.4f);
+			if (onAltPath()) emitter.pour(Speck.factory(Speck.TOXIC), 0.4f);
 		}
 	}
 
@@ -81,7 +90,7 @@ public abstract class ForkPortal extends Blob {
 		@Override
 		public void use( BlobEmitter emitter ) {
 			super.use(emitter);
-			emitter.pour(com.shatteredpixel.shatteredpixeldungeon.effects.particles.SnowParticle.FACTORY, 0.2f);
+			if (onAltPath()) emitter.pour(com.shatteredpixel.shatteredpixeldungeon.effects.particles.SnowParticle.FACTORY, 0.2f);
 		}
 	}
 
@@ -90,7 +99,7 @@ public abstract class ForkPortal extends Blob {
 		@Override
 		public void use( BlobEmitter emitter ) {
 			super.use(emitter);
-			emitter.pour(ShadowParticle.CURSE, 0.2f);
+			if (onAltPath()) emitter.pour(ShadowParticle.CURSE, 0.2f);
 		}
 	}
 

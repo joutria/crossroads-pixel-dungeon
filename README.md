@@ -33,6 +33,27 @@ Pixel Dungeon y mecánicas nuevas de elementos y de inteligencia de enemigos.
 - **Debilidades:** algunos enemigos reciben +50% de daño de fuego, hielo o electricidad, y cualquier cosa
   dentro del agua recibe +50% de daño eléctrico.
 
+### Cinco regiones nuevas en el descenso
+El descenso tiene ahora 51 pisos y el Amuleto está en el 51. Entre cada región de SPD hay una región
+nueva de cinco pisos, y otra después de Yog:
+
+| Pisos | Región | Jefe |
+|---|---|---|
+| 6-10 | Nido de arañas | Reina Araña |
+| 16-20 | Profundidades de tierra | Gólem Primordial |
+| 26-30 | Ruinas heladas | Guardián de Hielo |
+| 36-40 | Necrópolis | Liche (y su Vasija de Almas) |
+| 46-50 | Entrañas de Yog | Corazón de Yog |
+
+- Salen siempre en partidas nuevas. Las partidas empezadas antes siguen con los 26 pisos de SPD.
+- Cada una tiene 4 a 6 enemigos propios con arte original de Remixed Dungeon y la música de la región
+  de SPD que va después.
+- El jefe espera junto a la escalera del último piso, pero nada se cierra: puedes esquivarlo y bajar
+  corriendo. Si lo vences, deja oro, reliquias y te deja elegir una varita, un anillo o un artefacto.
+- Cada región da sus propios pergaminos de mejora, pociones de fuerza y estiletes, como las de SPD.
+- **Sin tope de nivel.** A cambio, los enemigos que ya no te dan experiencia se vuelven más duros
+  (hasta +60%), con interruptor propio.
+
 ### Clases nuevas
 Cuatro clases jugables de otros forks, con su arte original y dos subclases cada una:
 - **Hechicera** (Darkest PD): destila semillas en pociones con su matraz y envenena. Astróloga o Bruja.

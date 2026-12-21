@@ -188,7 +188,7 @@ public abstract class StandardRoom extends Room {
 	
 	
 	public static StandardRoom createRoom(){
-		return Reflection.newInstance(rooms.get(Random.chances(chances[Dungeon.depth])));
+		return Reflection.newInstance(rooms.get(Random.chances(chances[com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.visualDepth()]))); //fork: the last new region uses the Halls' rooms
 	}
 	
 }

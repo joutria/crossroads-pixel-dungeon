@@ -84,6 +84,7 @@ public class LevelTransition extends Rect implements Bundlable {
 				destType = null;
 				break;
 		}
+		com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.remap(this); //fork: stairs through the new regions
 	}
 
 	//note that the center cell isn't always the actual center.

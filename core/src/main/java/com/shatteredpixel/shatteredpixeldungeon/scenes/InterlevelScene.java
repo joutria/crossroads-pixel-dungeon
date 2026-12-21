@@ -277,7 +277,8 @@ public class InterlevelScene extends PixelScene {
 		add(loadingText);
 
 		if (mode == Mode.DESCEND && lastRegion <= 5 && !DeviceCompat.isDebug()){
-			if (Dungeon.hero == null || (loadingDepth > Statistics.deepestFloor && loadingDepth % 5 == 1)){
+			if (Dungeon.hero == null || (loadingDepth > Statistics.deepestFloor && loadingDepth % 5 == 1
+					&& (curTransition == null || !com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.isRegionBranch(curTransition.destBranch)))){ //fork: no SPD intro for the new regions
 					storyMessage = PixelScene.renderTextBlock(Document.INTROS.pageBody(region), 6);
 					storyMessage.maxWidth( PixelScene.landscape() ? 180 : 125);
 					storyMessage.setPos(insets.left+(w-storyMessage.width())/2f, insets.top+(h-storyMessage.height())/2f);
@@ -647,7 +648,8 @@ public class InterlevelScene extends PixelScene {
 			Level level = Dungeon.newLevel();
 			Dungeon.switchLevel( level, -1 );
 		} else {
-			if (curTransition.destBranch != Dungeon.branch && Dungeon.depth >= 16 && Dungeon.depth <= 20) {
+			if (curTransition.destBranch != Dungeon.branch && Dungeon.depth >= 16 && Dungeon.depth <= 20
+				&& !com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.isRegionTrip(curTransition)) { //fork: allies follow you through the new regions
 				//FIXME avoids holding allies when entering city quest area, this is very sloppy though
 				// perhaps holding allies could be a property of the transition?
 			} else {
@@ -682,8 +684,10 @@ public class InterlevelScene extends PixelScene {
 		Dungeon.saveAll();
 
 		Level level;
+		int fallDepth = com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.fallTarget(Dungeon.depth, Dungeon.branch); //fork: new regions
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.isRegionBranch(Dungeon.branch) && com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.floorOf(Dungeon.depth) == 5) fallBranch = 0;
 		Dungeon.branch = fallBranch;
-		Dungeon.depth++;
+		Dungeon.depth = fallDepth;
 		if (Dungeon.levelHasBeenGenerated(Dungeon.depth, Dungeon.branch)) {
 			level = Dungeon.loadLevel( GamesInProgress.curSlot );
 		} else {
@@ -693,7 +697,8 @@ public class InterlevelScene extends PixelScene {
 	}
 
 	private void ascend() throws IOException {
-		if (curTransition.destBranch != Dungeon.branch && Dungeon.depth >= 16 && Dungeon.depth <= 20) {
+		if (curTransition.destBranch != Dungeon.branch && Dungeon.depth >= 16 && Dungeon.depth <= 20
+				&& !com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.isRegionTrip(curTransition)) { //fork: allies follow you through the new regions
 			//FIXME avoids holding allies when entering city quest area, this is very sloppy though
 			// perhaps holding allies could be a property of the transition?
 		} else {

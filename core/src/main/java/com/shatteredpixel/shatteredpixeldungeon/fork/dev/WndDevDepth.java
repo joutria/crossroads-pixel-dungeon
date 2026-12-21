@@ -27,22 +27,22 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.dev;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 
 /**
- * Dev menu: jump straight to any floor of the main dungeon (1-26).
+ * Dev menu: jump straight to any floor of the way down (1-51 with the new regions, else 1-26).
  * Floors in between are generated when you first visit them.
  */
 public class WndDevDepth extends Window {
 
 	private static final int WIDTH      = 120;
-	private static final int COLS       = 5;
+	private static final int COLS       = 6;
 	private static final int BTN_HEIGHT = 16;
 	private static final int GAP        = 1;
-	private static final int MAX_DEPTH  = 26;
 
 	public WndDevDepth(){
 		super();
@@ -55,22 +55,24 @@ public class WndDevDepth extends Window {
 
 		float top = title.bottom() + 4;
 		float btnWidth = (WIDTH - (COLS - 1) * GAP) / (float)COLS;
-		for (int d = 1; d <= MAX_DEPTH; d++){
-			final int depth = d;
+		final int maxDepth = ForkRegions.on() ? 51 : 26;
+		for (int d = 1; d <= maxDepth; d++){
+			final int[] where = ForkRegions.fromDisplay(d);
 			RedButton btn = new RedButton( Integer.toString(d), 8 ){
 				@Override
 				protected void onClick() {
 					hide();
-					DevMenu.goToDepth(depth);
+					DevMenu.goToDepth(where[0], where[1]);
 				}
 			};
-			if (d == Dungeon.depth && Dungeon.branch == 0) btn.textColor(TITLE_COLOR);
+			if (where[0] == Dungeon.depth && where[1] == Dungeon.branch) btn.textColor(TITLE_COLOR);
+			else if (ForkRegions.isRegionBranch(where[1])) btn.textColor(0x88CCFF);
 			int i = d - 1;
 			btn.setRect( (i % COLS) * (btnWidth + GAP), top + (i / COLS) * (BTN_HEIGHT + GAP), btnWidth, BTN_HEIGHT );
 			add( btn );
 		}
 
-		int rows = (MAX_DEPTH + COLS - 1) / COLS;
+		int rows = (maxDepth + COLS - 1) / COLS;
 		resize( WIDTH, (int)(top + rows * (BTN_HEIGHT + GAP)) );
 	}
 }

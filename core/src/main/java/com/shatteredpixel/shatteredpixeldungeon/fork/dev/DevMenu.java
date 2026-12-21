@@ -325,11 +325,15 @@ public class DevMenu {
 	}
 
 	public static void goToDepth( int depth ){
+		goToDepth(depth, 0);
+	}
+
+	public static void goToDepth( int depth, int branch ){
 		Level.beforeTransition();
 		Invisibility.dispel();
 		InterlevelScene.mode = InterlevelScene.Mode.RETURN;
 		InterlevelScene.returnDepth = depth;
-		InterlevelScene.returnBranch = 0;
+		InterlevelScene.returnBranch = branch;
 		InterlevelScene.returnPos = -1;
 		Game.switchScene(InterlevelScene.class);
 	}

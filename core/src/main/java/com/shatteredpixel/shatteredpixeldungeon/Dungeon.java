@@ -283,6 +283,7 @@ public class Dungeon {
 		Blacksmith.Quest.reset();
 		Imp.Quest.reset();
 		ForkQuests.reset(); //fork: fork quests
+		com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.newRun(); //fork: the new regions are on for every new run
 
 		hero = new Hero();
 		hero.live();
@@ -438,10 +439,12 @@ public class Dungeon {
 	}
 	
 	public static boolean shopOnLevel() {
+		if (branch != 0) return false; //fork: no shop on the new regions' floors
 		return depth == 6 || depth == 11 || depth == 16;
 	}
 	
 	public static boolean bossLevel() {
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.isRegionBranch(branch)) return false; //fork: the new regions' bosses don't seal their floor
 		return bossLevel( depth );
 	}
 	
@@ -453,7 +456,7 @@ public class Dungeon {
 	//is usually the dungeon depth, but can be set to 26 when ascending
 	public static int scalingDepth(){
 		if (Dungeon.hero != null && Dungeon.hero.buff(AscensionChallenge.class) != null){
-			return 26;
+			return Math.max(26, depth); //fork: the last new region is deeper than 26
 		} else {
 			return depth;
 		}
@@ -461,6 +464,7 @@ public class Dungeon {
 
 	public static boolean interfloorTeleportAllowed(){
 		if (Dungeon.level.locked
+				|| com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.inRegion() //fork: no skipping floors out of the new regions
 				|| Dungeon.level instanceof MiningLevel || Dungeon.level instanceof VaultLevel
 				|| (Dungeon.hero != null && Dungeon.hero.belongings.getItem(Amulet.class) != null)){
 			return false;
@@ -535,11 +539,12 @@ public class Dungeon {
 	}
 
 	public static boolean posNeeded() {
+		//fork: every region, old or new, is a floor set of its own (ForkRegions.dropDepth)
 		//2 POS each floor set
-		int posLeftThisSet = 2 - (LimitedDrops.STRENGTH_POTIONS.count - (depth / 5) * 2);
+		int posLeftThisSet = 2 - (LimitedDrops.STRENGTH_POTIONS.count - (com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.dropDepth() / 5) * 2);
 		if (posLeftThisSet <= 0) return false;
 
-		int floorThisSet = (depth % 5);
+		int floorThisSet = (com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.dropDepth() % 5);
 
 		//pos drops every two floors, (numbers 1-2, and 3-4) with a 50% chance for the earlier one each time.
 		int targetPOSLeft = 2 - floorThisSet/2;
@@ -553,20 +558,20 @@ public class Dungeon {
 	public static boolean souNeeded() {
 		int souLeftThisSet;
 		//3 SOU each floor set
-		souLeftThisSet = 3 - (LimitedDrops.UPGRADE_SCROLLS.count - (depth / 5) * 3);
+		souLeftThisSet = 3 - (LimitedDrops.UPGRADE_SCROLLS.count - (com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.dropDepth() / 5) * 3);
 		if (souLeftThisSet <= 0) return false;
 
-		int floorThisSet = (depth % 5);
+		int floorThisSet = (com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.dropDepth() % 5);
 		//chance is floors left / scrolls left
 		return Random.Int(5 - floorThisSet) < souLeftThisSet;
 	}
 	
 	public static boolean asNeeded() {
 		//1 AS each floor set
-		int asLeftThisSet = 1 - (LimitedDrops.ARCANE_STYLI.count - (depth / 5));
+		int asLeftThisSet = 1 - (LimitedDrops.ARCANE_STYLI.count - (com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.dropDepth() / 5));
 		if (asLeftThisSet <= 0) return false;
 
-		int floorThisSet = (depth % 5);
+		int floorThisSet = (com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.dropDepth() % 5);
 		//chance is floors left / scrolls left
 		return Random.Int(5 - floorThisSet) < asLeftThisSet;
 	}

@@ -149,7 +149,10 @@ public class ForkSettings extends GameSettings {
 		//playable classes from other forks: Sorceress and Exile (Darkest PD), Necromancer and Elf (Remixed PD)
 		FORK_CLASSES    ( "fork_classes",   true, Group.CLASSES ),
 		//one more row of backpack slots
-		BIG_BACKPACK    ( "big_backpack",   true, Group.ITEMS );
+		BIG_BACKPACK    ( "big_backpack",   true, Group.ITEMS ),
+
+		//enemies you have outgrown (hero level well past theirs) get tougher
+		OVERLEVEL_MOBS  ( "overlevel_mobs", true, Group.WORLD );
 
 		public final String key;
 		public final boolean defaultOn;

@@ -56,6 +56,9 @@ public class ForkFloor {
 		ForkMobsSpawner.populate(level);
 		ForkWorld.decorate(level);
 
+		//a shackled prisoner to free, now and then (Brogue's captives)
+		com.shatteredpixel.shatteredpixeldungeon.fork.allies.Captive.place(level);
+
 		//the last dead hero's heirloom, on the first floor
 		if (Dungeon.depth == 1) com.shatteredpixel.shatteredpixeldungeon.fork.fate.Heirloom.place(level);
 

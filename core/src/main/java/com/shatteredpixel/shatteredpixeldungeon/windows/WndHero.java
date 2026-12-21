@@ -111,6 +111,18 @@ public class WndHero extends WndTabbed {
 			}
 		} );
 
+		//fork: a details tab with combat numbers, hunger and resistances
+		final com.shatteredpixel.shatteredpixeldungeon.fork.hero.HeroDetails details = new com.shatteredpixel.shatteredpixeldungeon.fork.hero.HeroDetails();
+		add( details );
+		details.setRect(0, 0, WIDTH, HEIGHT);
+		add( new IconTab( Icons.get(Icons.INFO) ) {
+			protected void select( boolean value ) {
+				super.select( value );
+				if (selected) { lastIdx = 3; details.refresh(); }
+				details.visible = details.active = selected;
+			}
+		} );
+
 		layoutTabs();
 
 		talents.setRect(0, 0, WIDTH, HEIGHT);

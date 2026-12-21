@@ -1,0 +1,421 @@
+/*
+ * Pixel Dungeon
+ * Copyright (C) 2012-2015 Oleg Dolya
+ *
+ * Shattered Pixel Dungeon
+ * Copyright (C) 2014-2026 Evan Debenham
+ *
+ * Pixel dungeon fork additions
+ * Copyright (C) 2026 fork contributors
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>
+ */
+
+package com.shatteredpixel.shatteredpixeldungeon.fork.allies;
+
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Corruption;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
+import com.shatteredpixel.shatteredpixeldungeon.fork.classes.BoneMinion;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
+import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
+import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.levels.features.Chasm;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndBag;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
+import com.watabou.utils.Bundlable;
+import com.watabou.utils.Bundle;
+import com.watabou.utils.Random;
+
+import java.util.ArrayList;
+import java.util.Collection;
+
+/**
+ * Allies that grow: they earn experience from fights (more for the kills they land), level up
+ * to 10 (hitting harder and taking less), feed themselves from level 3 (slow healing on their own),
+ * and carry items for you from level 5. They also wear their own gear (collar, barding and charm),
+ * which can only drop from enemies while you have an ally with you on the floor.
+ *
+ * Hooks: Char.attack (damageMulti), Char.damage (incomingDamage), ForkHooks.mobDied.
+ */
+public class AllyProgress {
+
+	public static final int MAX_LEVEL = 10;
+	public static final int FORAGE_LEVEL = 3;
+	public static final int PACK_LEVEL = 5;
+	public static final float GEAR_CHANCE = 0.03f;
+
+	public static boolean on(){
+		return ForkSettings.on(ForkSettings.Feature.ALLY_PROGRESS);
+	}
+
+	public static AllyData data( Mob m ){
+		AllyData d = m.buff(AllyData.class);
+		return d != null ? d : Buff.affect(m, AllyData.class);
+	}
+
+	public static int xpToNext( int lvl ){
+		return 5 + 5 * lvl;
+	}
+
+	public static int packSize( int lvl ){
+		return lvl >= 8 ? 6 : (lvl >= PACK_LEVEL ? 4 : 0);
+	}
+
+	// ---- hooks ----
+
+	public static float damageMulti( Char ch ){
+		if (ch.alignment != Char.Alignment.ALLY || !(ch instanceof Mob) || !on()) return 1f;
+		AllyData d = ch.buff(AllyData.class);
+		if (d == null) return 1f;
+		float m = 1f + 0.06f * (d.lvl - 1);
+		if (d.collar != null) m *= 1.15f + 0.05f * d.collar.buffedLvl();
+		return m;
+	}
+
+	public static int incomingDamage( Char ch, int dmg, Object src ){
+		if (dmg <= 0 || ch.alignment != Char.Alignment.ALLY || !(ch instanceof Mob) || !on()) return dmg;
+		AllyData d = ch.buff(AllyData.class);
+		if (d == null) return dmg;
+		float taken = dmg * (1f - 0.03f * (d.lvl - 1));
+		if (d.barding != null && src instanceof Char){
+			taken -= Random.NormalIntRange(0, 2 + 2 * d.barding.buffedLvl());
+		}
+		return Math.max(dmg > 0 ? 1 : 0, Math.round(taken));
+	}
+
+	public static void mobDied( Mob mob, Object cause ){
+		if (!on() || Dungeon.level == null) return;
+
+		//a fallen ally drops what it wore and carried
+		AllyData mine = mob.buff(AllyData.class);
+		if (mine != null && mob.alignment == Char.Alignment.ALLY){
+			for (Item it : mine.dropAll()) drop(it, mob.pos);
+		}
+
+		if (mob.alignment != Char.Alignment.ENEMY) return;
+		ArrayList<Mob> allies = AllyOrders.allies();
+		if (allies.isEmpty()) return;
+
+		//experience: the killer gets double, every ally that saw the fight gets a share
+		int xp = Math.max(1, mob.EXP);
+		for (Mob a : allies){
+			boolean killer = cause == a;
+			boolean near = Dungeon.level.distance(a.pos, mob.pos) <= 6;
+			if (!killer && !near) continue;
+			data(a).gainXp(a, killer ? 2 * xp : xp);
+		}
+
+		//ally gear, at most one piece per floor, only while you have an ally here
+		if (cause == Chasm.class) return;
+		String key = "allygear_" + Dungeon.depth + "_" + Dungeon.branch;
+		if (ForkQuests.get(key) > 0 || Random.Float() >= GEAR_CHANCE) return;
+		ForkQuests.set(key, 1);
+		AllyGear g = Random.oneOf(new Collar(), new Barding(), new BondCharm());
+		if (Dungeon.depth >= 10 && Random.Int(2) == 0) g.upgrade();
+		if (Dungeon.depth >= 20 && Random.Int(2) == 0) g.upgrade();
+		drop(g, mob.pos);
+	}
+
+	private static void drop( Item it, int pos ){
+		Heap h = Dungeon.level.drop(it, pos);
+		if (h != null && h.sprite != null) h.sprite.drop();
+	}
+
+	/** Level, experience, gear and the pack of one ally. */
+	public static class AllyData extends Buff {
+
+		public int lvl = 1;
+		public int xp = 0;
+		public Collar collar;
+		public Barding barding;
+		public BondCharm charm;
+		public ArrayList<Item> pack = new ArrayList<>();
+		private int regenTick = 0;
+
+		public void gainXp( Mob m, int amount ){
+			if (lvl >= MAX_LEVEL) return;
+			xp += amount;
+			while (lvl < MAX_LEVEL && xp >= xpToNext(lvl)){
+				xp -= xpToNext(lvl);
+				lvl++;
+				if (m.sprite != null && m.sprite.visible){
+					m.sprite.showStatus(CharSprite.POSITIVE, Messages.get(AllyProgress.class, "level_up", lvl));
+					m.sprite.emitter().burst(Speck.factory(Speck.UP), 4);
+				}
+				if (lvl == FORAGE_LEVEL) GLog.p(Messages.get(AllyProgress.class, "forages", m.name()));
+				if (lvl == PACK_LEVEL) GLog.p(Messages.get(AllyProgress.class, "carries", m.name()));
+			}
+			if (lvl >= MAX_LEVEL) xp = 0;
+		}
+
+		@Override
+		public boolean act() {
+			if (on() && target.isAlive() && target.HP < target.HT && target instanceof Mob
+					&& target.buff(Corruption.class) == null
+					&& !(target instanceof BoneMinion && ((BoneMinion) target).kind() != BoneMinion.ETERNAL)){
+				Mob m = (Mob) target;
+				//foraging from level 3: slow healing away from fights; the bond charm heals faster, always
+				int every = Integer.MAX_VALUE;
+				if (lvl >= FORAGE_LEVEL && m.state != m.HUNTING) every = 10;
+				if (charm != null) every = Math.min(every, Math.max(2, 7 - charm.buffedLvl()));
+				if (every != Integer.MAX_VALUE && ++regenTick >= every){
+					regenTick = 0;
+					target.HP = Math.min(target.HT, target.HP + 1);
+				}
+			}
+			spend(TICK);
+			return true;
+		}
+
+		public ArrayList<Item> dropAll(){
+			ArrayList<Item> all = new ArrayList<>(pack);
+			if (collar != null) all.add(collar);
+			if (barding != null) all.add(barding);
+			if (charm != null) all.add(charm);
+			pack.clear();
+			collar = null; barding = null; charm = null;
+			return all;
+		}
+
+		public AllyGear slot( int i ){
+			return i == 0 ? collar : (i == 1 ? barding : charm);
+		}
+
+		public void slot( int i, AllyGear g ){
+			if (i == 0) collar = (Collar) g;
+			else if (i == 1) barding = (Barding) g;
+			else charm = (BondCharm) g;
+		}
+
+		@Override
+		public void storeInBundle( Bundle bundle ) {
+			super.storeInBundle(bundle);
+			bundle.put("lvl", lvl);
+			bundle.put("xp", xp);
+			if (collar != null) bundle.put("collar", collar);
+			if (barding != null) bundle.put("barding", barding);
+			if (charm != null) bundle.put("charm", charm);
+			bundle.put("pack", pack);
+		}
+
+		@Override
+		public void restoreFromBundle( Bundle bundle ) {
+			super.restoreFromBundle(bundle);
+			lvl = Math.max(1, bundle.getInt("lvl"));
+			xp = bundle.getInt("xp");
+			if (bundle.contains("collar")) collar = (Collar) bundle.get("collar");
+			if (bundle.contains("barding")) barding = (Barding) bundle.get("barding");
+			if (bundle.contains("charm")) charm = (BondCharm) bundle.get("charm");
+			pack.clear();
+			if (bundle.contains("pack")){
+				for (Bundlable b : bundle.getCollection("pack")) if (b instanceof Item) pack.add((Item) b);
+			}
+		}
+	}
+
+	// ---- gear ----
+
+	public static abstract class AllyGear extends Item {
+		{
+			levelKnown = true;
+			cursedKnown = true;
+		}
+
+		public abstract int slot();
+
+		@Override
+		public boolean isUpgradable() {
+			return true;
+		}
+
+		@Override
+		public boolean isIdentified() {
+			return true;
+		}
+
+		@Override
+		public int value() {
+			return 30 * (level() + 1);
+		}
+
+		@Override
+		public String info() {
+			return super.info() + "\n\n" + Messages.get(AllyProgress.class, "gear_how");
+		}
+	}
+
+	public static class Collar extends AllyGear {
+		{ image = ItemSpriteSheet.FORK_ALLY_COLLAR; }
+		@Override public int slot(){ return 0; }
+		@Override public String desc() { return Messages.get(this, "desc", 15 + 5 * buffedLvl()); }
+	}
+
+	public static class Barding extends AllyGear {
+		{ image = ItemSpriteSheet.FORK_ALLY_BARDING; }
+		@Override public int slot(){ return 1; }
+		@Override public String desc() { return Messages.get(this, "desc", 2 + 2 * buffedLvl()); }
+	}
+
+	public static class BondCharm extends AllyGear {
+		{ image = ItemSpriteSheet.FORK_ALLY_CHARM; }
+		@Override public int slot(){ return 2; }
+		@Override public String desc() { return Messages.get(this, "desc", Math.max(2, 7 - buffedLvl())); }
+	}
+
+	/** Gear and pack window for one ally. */
+	public static class WndAllyGear extends WndOptions {
+
+		private static final int SLOTS = 3, PACK = 3;
+		private final Mob ally;
+
+		public WndAllyGear( Mob ally ){
+			super(ally.sprite(), Messages.titleCase(ally.name()), body(ally), options(ally));
+			this.ally = ally;
+		}
+
+		private static String body( Mob m ){
+			AllyData d = data(m);
+			String s = d.lvl >= MAX_LEVEL ? Messages.get(AllyProgress.class, "lvl_max", d.lvl)
+					: Messages.get(AllyProgress.class, "lvl", d.lvl, d.xp, xpToNext(d.lvl));
+			if (d.lvl >= FORAGE_LEVEL) s += "\n" + Messages.get(AllyProgress.class, "perk_forage");
+			s += "\n" + (packSize(d.lvl) > 0 ? Messages.get(AllyProgress.class, "perk_pack", packSize(d.lvl))
+					: Messages.get(AllyProgress.class, "perk_pack_locked", PACK_LEVEL));
+			return s;
+		}
+
+		private static String[] options( Mob m ){
+			AllyData d = data(m);
+			String[] o = new String[SLOTS + 1];
+			String[] keys = {"slot_collar", "slot_barding", "slot_charm"};
+			for (int i = 0; i < SLOTS; i++){
+				AllyGear g = d.slot(i);
+				o[i] = Messages.get(AllyProgress.class, keys[i]) + ": "
+						+ (g == null ? Messages.get(AllyProgress.class, "empty") : Messages.titleCase(g.name()) + (g.level() > 0 ? " +" + g.level() : ""));
+			}
+			o[PACK] = Messages.get(AllyProgress.class, "pack", d.pack.size(), packSize(d.lvl));
+			return o;
+		}
+
+		@Override
+		protected boolean enabled( int index ) {
+			return index != PACK || packSize(data(ally).lvl) > 0 || !data(ally).pack.isEmpty();
+		}
+
+		@Override
+		protected void onSelect( final int index ) {
+			if (!ally.isAlive()) return;
+			final AllyData d = data(ally);
+			final Hero hero = Dungeon.hero;
+			if (index < SLOTS){
+				AllyGear worn = d.slot(index);
+				if (worn != null){
+					d.slot(index, null);
+					if (!worn.collect()) drop(worn, hero.pos);
+					GLog.i(Messages.get(AllyProgress.class, "took_off", worn.name()));
+					GameScene.show(new WndAllyGear(ally));
+					return;
+				}
+				GameScene.selectItem(new WndBag.ItemSelector() {
+					@Override
+					public String textPrompt() {
+						return Messages.get(AllyProgress.class, "pick_gear");
+					}
+					@Override
+					public boolean itemSelectable( Item item ) {
+						return item instanceof AllyGear && ((AllyGear) item).slot() == index;
+					}
+					@Override
+					public void onSelect( Item item ) {
+						if (!(item instanceof AllyGear) || !ally.isAlive()) return;
+						item.detach(hero.belongings.backpack);
+						d.slot(index, (AllyGear) item);
+						GLog.i(Messages.get(AllyProgress.class, "put_on", item.name(), ally.name()));
+						GameScene.show(new WndAllyGear(ally));
+					}
+				});
+			} else {
+				GameScene.show(new WndPack(ally));
+			}
+		}
+	}
+
+	/** What the ally carries for you: take things back or hand it more. */
+	public static class WndPack extends WndOptions {
+
+		private final Mob ally;
+
+		public WndPack( Mob ally ){
+			super(ally.sprite(), Messages.get(AllyProgress.class, "pack_title"),
+					Messages.get(AllyProgress.class, "pack_body"), options(ally));
+			this.ally = ally;
+		}
+
+		private static String[] options( Mob m ){
+			AllyData d = data(m);
+			String[] o = new String[d.pack.size() + 1];
+			for (int i = 0; i < d.pack.size(); i++) o[i] = Messages.titleCase(d.pack.get(i).name())
+					+ (d.pack.get(i).quantity() > 1 ? " x" + d.pack.get(i).quantity() : "");
+			o[d.pack.size()] = Messages.get(AllyProgress.class, "give");
+			return o;
+		}
+
+		@Override
+		protected boolean enabled( int index ) {
+			AllyData d = data(ally);
+			return index < d.pack.size() || d.pack.size() < packSize(d.lvl);
+		}
+
+		@Override
+		protected void onSelect( int index ) {
+			if (!ally.isAlive()) return;
+			final AllyData d = data(ally);
+			final Hero hero = Dungeon.hero;
+			if (index < d.pack.size()){
+				Item it = d.pack.remove(index);
+				if (!it.collect()) drop(it, hero.pos);
+				GameScene.show(new WndPack(ally));
+				return;
+			}
+			GameScene.selectItem(new WndBag.ItemSelector() {
+				@Override
+				public String textPrompt() {
+					return Messages.get(AllyProgress.class, "pick_carry");
+				}
+				@Override
+				public boolean itemSelectable( Item item ) {
+					return !item.isEquipped(hero) && !(item instanceof CommandWhistle)
+							&& !(item instanceof com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag);
+				}
+				@Override
+				public void onSelect( Item item ) {
+					if (item == null || !ally.isAlive() || d.pack.size() >= packSize(d.lvl)) return;
+					Item taken = item.detachAll(hero.belongings.backpack);
+					d.pack.add(taken);
+					GameScene.show(new WndPack(ally));
+				}
+			});
+		}
+	}
+}

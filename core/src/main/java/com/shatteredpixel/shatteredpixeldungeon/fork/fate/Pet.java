@@ -30,7 +30,7 @@ import com.watabou.utils.Random;
 public class Pet extends DirectableAlly {
 
 	public enum Form {
-		RAT, CRAB, BAT, SALAMANDER, SPIDER
+		RAT, CRAB, BAT, SALAMANDER, SPIDER, SNAKE
 	}
 
 	public static final int TRANSFORM_TIME = 250;
@@ -42,6 +42,8 @@ public class Pet extends DirectableAlly {
 	}
 
 	private Form form = Form.RAT;
+	//the shape it goes back to when a fish's change wears off (a bought pet keeps its own species)
+	private Form baseForm = Form.RAT;
 	//turns left in the current shape; -1 means it stays
 	private int formTimer = -1;
 	private int lvl = 0;
@@ -62,7 +64,7 @@ public class Pet extends DirectableAlly {
 			HT = ht;
 			HP = Math.max(1, Math.round(HT * ratio));
 		}
-		defenseSkill = 4 + lvl + (form == Form.BAT ? 4 : 0);
+		defenseSkill = 4 + lvl + (form == Form.BAT ? 4 : 0) + (form == Form.SNAKE ? 6 : 0);
 		flying = form == Form.BAT;
 		baseSpeed = form == Form.BAT ? 2f : 1f;
 	}
@@ -74,8 +76,8 @@ public class Pet extends DirectableAlly {
 			formTimer--;
 			if (formTimer == 0){
 				formTimer = -1;
-				setForm(Form.RAT, -1);
-				if (Dungeon.level.heroFOV[pos]) GLog.i(Messages.get(Pet.class, "back"));
+				setForm(baseForm, -1);
+				if (Dungeon.level.heroFOV[pos]) GLog.i(Messages.get(Pet.class, "back_to", name()));
 			}
 		}
 		return super.act();
@@ -118,6 +120,9 @@ public class Pet extends DirectableAlly {
 			case SPIDER:
 				if (Random.Int(3) == 0) Buff.prolong(enemy, Cripple.class, 3f);
 				break;
+			case SNAKE:
+				if (Random.Int(3) == 0) Buff.affect(enemy, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Poison.class).set(2 + lvl/3);
+				break;
 			default:
 		}
 		return damage;
@@ -132,6 +137,7 @@ public class Pet extends DirectableAlly {
 	//changes shape; turns = -1 keeps it for good
 	public void setForm( Form f, int turns ){
 		form = f;
+		if (turns < 0) baseForm = f;
 		formTimer = turns;
 		spriteClass = spriteFor(f);
 		scale();
@@ -152,8 +158,26 @@ public class Pet extends DirectableAlly {
 			case BAT:        return BatSprite.class;
 			case SALAMANDER: return Salamander.Sprite.class;
 			case SPIDER:     return SpinnerSprite.class;
+			case SNAKE:      return com.shatteredpixel.shatteredpixeldungeon.sprites.SnakeSprite.class;
 			case RAT: default: return RatSprite.class;
 		}
+	}
+
+	//pets on this floor (you can have up to two: the Tamer's rat and one bought from her)
+	public static int count(){
+		int n = 0;
+		if (Dungeon.level == null) return 0;
+		for (Mob m : Dungeon.level.mobs) if (m instanceof Pet && m.isAlive()) n++;
+		return n;
+	}
+
+	//a pet bought from the Tamer: born in its own shape, for good
+	public static Pet ofSpecies( Form f ){
+		Pet p = new Pet();
+		p.setForm(f, -1);
+		p.scale();
+		p.HP = p.HT;
+		return p;
 	}
 
 	//the pet on this floor, or null
@@ -173,7 +197,7 @@ public class Pet extends DirectableAlly {
 	@Override
 	public String description() {
 		String d = Messages.get(Pet.class, "desc_" + form.name().toLowerCase());
-		if (form != Form.RAT){
+		if (form != baseForm || form != Form.RAT){
 			d += "\n\n" + (formTimer < 0 ? Messages.get(Pet.class, "for_good")
 					: Messages.get(Pet.class, "turns_left", formTimer));
 		}
@@ -194,6 +218,7 @@ public class Pet extends DirectableAlly {
 		bundle.put(FORM, form.name());
 		bundle.put(TIMER, formTimer);
 		bundle.put(LVL, lvl);
+		bundle.put("base_form", baseForm.name());
 	}
 
 	@Override
@@ -205,6 +230,11 @@ public class Pet extends DirectableAlly {
 			form = Form.RAT;
 		}
 		formTimer = bundle.getInt(TIMER);
+		try {
+			baseForm = bundle.contains("base_form") ? Form.valueOf(bundle.getString("base_form")) : Form.RAT;
+		} catch (Exception e){
+			baseForm = Form.RAT;
+		}
 		lvl = bundle.getInt(LVL);
 		spriteClass = spriteFor(form);
 		flying = form == Form.BAT;

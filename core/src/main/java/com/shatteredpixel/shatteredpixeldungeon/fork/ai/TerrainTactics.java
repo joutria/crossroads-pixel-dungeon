@@ -34,10 +34,18 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DM100;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Elemental;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.GnollTrickster;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Scorpio;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Shaman;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Warlock;
 import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.Caster;
+import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.variants.BruteThrower;
+import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.variants.GnollSlinger;
+import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.variants.MonkShuriken;
+import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.variants.SkeletonArcher;
+import com.shatteredpixel.shatteredpixeldungeon.fork.zones.MagmaColossus;
+import com.shatteredpixel.shatteredpixeldungeon.fork.zones.Salamander;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Lightning;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SparkParticle;
@@ -58,8 +66,9 @@ import com.watabou.utils.Random;
  * barrel next to the hero, shock the water the hero stands in, or light the grass or oil
  * under the hero. Only enemies that adapt (see MobTraits) do this, and not too often.
  *
- * Only spellcasters (gnoll shamans, warlocks, DM-100s, shock elementals and the fork's casters)
- * shock water. Shocking the water is telegraphed: the enemy spends a turn charging (sparks, a warning in
+ * Each tactic needs a power the enemy already has (see canShock, canIgnite, canShoot):
+ * only lightning users shock water, only fire creatures light grass, and only enemies with
+ * a ranged attack set off barrels. Beasts like rats never use the terrain, cunning or not. Shocking the water is telegraphed: the enemy spends a turn charging (sparks, a warning in
  * the log) and only zaps on its next turn if the hero is still standing in water. The shock
  * is short (2 turns), and each enemy waits a long while before trying it again.
  */
@@ -87,6 +96,7 @@ public class TerrainTactics {
 			return releaseShock(mob);
 		}
 		if (mob.buff(Cooldown.class) != null || !MobTraits.adapts(mob)) return false;
+		if (!canShoot(mob) && !canShock(mob) && !canIgnite(mob)) return false;
 		Char hero = Dungeon.hero;
 		if (hero == null || !hero.isAlive() || mob.fieldOfView == null || !mob.fieldOfView[hero.pos]) return false;
 		int dist = Dungeon.level.distance(mob.pos, hero.pos);
@@ -96,10 +106,13 @@ public class TerrainTactics {
 
 		//1: an explosive barrel right next to the hero, and far enough from the mob
 		for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])){
-			if (m instanceof ExplosiveBarrel && Dungeon.level.adjacent(m.pos, hero.pos)
+			if (canShoot(mob) && m instanceof ExplosiveBarrel && Dungeon.level.adjacent(m.pos, hero.pos)
 					&& Dungeon.level.distance(m.pos, mob.pos) >= 2 && mob.fieldOfView[m.pos]){
 				announce(mob, "barrel");
-				MagicMissile.boltFromChar(mob.sprite.parent, MagicMissile.FIRE, mob.sprite, m.pos, null);
+				if (mob.sprite != null && mob.sprite.parent != null){
+					MagicMissile.boltFromChar(mob.sprite.parent, canIgnite(mob) ? MagicMissile.FIRE : MagicMissile.MAGIC_MISSILE,
+							mob.sprite, m.pos, null);
+				}
 				m.damage(1, mob);
 				return used(mob);
 			}
@@ -122,7 +135,7 @@ public class TerrainTactics {
 		boolean oilHere = Dungeon.level.blobs.get(Oil.class) != null && Dungeon.level.blobs.get(Oil.class).cur[hero.pos] > 0;
 		int t = Dungeon.level.map[hero.pos];
 		boolean grass = t == Terrain.GRASS || t == Terrain.HIGH_GRASS || t == Terrain.FURROWED_GRASS;
-		if ((oilHere || grass) && !Dungeon.level.flamable[mob.pos]){
+		if (canIgnite(mob) && (oilHere || grass) && !Dungeon.level.flamable[mob.pos]){
 			announce(mob, "ignite");
 			MagicMissile.boltFromChar(mob.sprite.parent, MagicMissile.FIRE, mob.sprite, hero.pos, null);
 			GameScene.add(Blob.seed(hero.pos, 4, Fire.class));
@@ -132,10 +145,24 @@ public class TerrainTactics {
 		return false;
 	}
 
-	//only spellcasters that already throw magic can shock water: a cunning rat or gnoll won't
+	//each tactic needs a power the enemy already has, so a cunning rat stays a rat.
+	//shocking water: only enemies that already throw lightning
 	private static boolean canShock( Mob mob ){
-		return mob instanceof Shaman || mob instanceof Warlock || mob instanceof DM100
-				|| mob instanceof Elemental.ShockElemental || mob instanceof Caster;
+		return mob instanceof DM100 || mob instanceof Elemental.ShockElemental;
+	}
+
+	//lighting grass or oil: only enemies made of or throwing fire
+	private static boolean canIgnite( Mob mob ){
+		return mob instanceof Elemental.FireElemental || mob instanceof Salamander || mob instanceof MagmaColossus;
+	}
+
+	//setting off a barrel from afar: anything with a ranged attack, magic or thrown
+	private static boolean canShoot( Mob mob ){
+		return canShock(mob) || canIgnite(mob)
+				|| mob instanceof Shaman || mob instanceof Warlock || mob instanceof Elemental
+				|| mob instanceof Caster || mob instanceof Scorpio || mob instanceof GnollTrickster
+				|| mob instanceof GnollSlinger || mob instanceof SkeletonArcher
+				|| mob instanceof BruteThrower || mob instanceof MonkShuriken;
 	}
 
 	private static boolean releaseShock( Mob mob ){

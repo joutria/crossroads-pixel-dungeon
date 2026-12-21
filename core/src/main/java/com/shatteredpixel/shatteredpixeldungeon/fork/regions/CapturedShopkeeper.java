@@ -65,8 +65,6 @@ public class CapturedShopkeeper extends QuestNPC {
 		if (r != null) ShopRescue.markRescued(r);
 
 		destroy();
-		if (sprite != null) sprite.killAndErase();
-		CellEmitter.get(pos).burst(Speck.factory(Speck.WOOL), 6);
 
 		Shopkeeper keeper = new Shopkeeper();
 		int cell = shopPos;
@@ -82,6 +80,9 @@ public class CapturedShopkeeper extends QuestNPC {
 		}
 		stashItems.clear();
 		stashCells.clear();
+		//the shop is open again before any of the show
+		if (sprite != null) sprite.killAndErase();
+		CellEmitter.get(pos).burst(Speck.factory(Speck.WOOL), 6);
 		GLog.p(txt("freed"));
 		say("thanks");
 	}

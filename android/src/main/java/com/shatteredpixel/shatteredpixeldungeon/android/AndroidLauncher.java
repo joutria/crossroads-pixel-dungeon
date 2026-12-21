@@ -124,6 +124,7 @@ public class AndroidLauncher extends AndroidApplication {
 			if (UpdateImpl.supportsUpdates()
 					&& !installer.contains("fdroid") && !installer.contains("com.looker.droidify") && !installer.contains("com.uptodown")) {
 				Updates.service = UpdateImpl.getUpdateService();
+				ForkUpdateHook.install(this); //fork: self-updater for the fork's APK builds
 			}
 
 			//F-Droid specifically considers auto news checking to be an 'anti-feature', so default it to false

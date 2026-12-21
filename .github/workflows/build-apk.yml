@@ -1,11 +1,20 @@
 # Builds a debug APK on every push and pull request, and on demand.
 # Download it from the run's "Artifacts" section in the Actions tab.
+#
+# fork: every push to master is also published as a GitHub Release tagged "build-N"
+# (N = this workflow's run number) with the APK attached. The installed game checks
+# the latest release from the title screen and offers to download and install it.
+# Stable link for friends:
+#   https://github.com/joutria/shattered-pixel-dungeon/releases/latest/download/shattered-pixel-dungeon-fork.apk
 name: Build Android APK
 
 on:
   push:
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -22,10 +31,34 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
 
       - name: Build debug APK
-        run: ./gradlew --no-daemon android:assembleDebug
+        run: ./gradlew --no-daemon android:assembleDebug -PforkBuild=${{ github.run_number }}
 
       - uses: actions/upload-artifact@v7
         with:
           name: debug-apk-${{ github.sha }}
           path: android/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
+      - name: Publish release for the in-game updater
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD: ${{ github.run_number }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          cp android/build/outputs/apk/debug/*.apk shattered-pixel-dungeon-fork.apk
+          {
+            printf '%s\n' "$COMMIT_MSG" | head -n 1
+            echo
+            echo "---"
+            echo "Fork build $BUILD, commit ${GITHUB_SHA::7}."
+          } > notes.md
+          gh release create "build-$BUILD" shattered-pixel-dungeon-fork.apk \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Build $BUILD" --notes-file notes.md --latest
+          # keep only the 10 newest builds
+          gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName,createdAt \
+            --jq 'map(select(.tagName | startswith("build-"))) | sort_by(.createdAt) | reverse | .[10:] | .[].tagName' |
+          while read -r tag; do
+            gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag
+          done

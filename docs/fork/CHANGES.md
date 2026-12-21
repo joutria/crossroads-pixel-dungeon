@@ -173,3 +173,15 @@ one-line hooks marked `//fork:`.
   off in release builds; the "Dev menu" checkbox in the title-screen fork window overrides that.
   Hooks: `windows/WndGame.java` (button) and `actors/hero/Hero.java` (god mode). Spanish texts in
   `messages/custom/custom_es.properties`.
+
+## APK self-updater
+- Every push to master publishes a GitHub Release `build-N` (N = Actions run number) with
+  `shattered-pixel-dungeon-fork.apk` (`.github/workflows/build-apk.yml`, keeps the 10 newest). Latest APK:
+  `https://github.com/joutria/shattered-pixel-dungeon/releases/latest/download/shattered-pixel-dungeon-fork.apk`.
+- Debug (INDEV) APKs use `services/updates/forkUpdates` instead of `debugUpdates`: from the title screen
+  (once an hour, Wi-Fi only unless changed in Settings > Data) it reads the latest release; if its build is
+  newer than `BuildConfig.FORK_BUILD`, the "Changes" button turns into "Update". Tapping it downloads the
+  APK with DownloadManager and opens the system installer (`android/src/debug/.../ForkUpdateHook.java`).
+  Android asks once to allow installing apps from the game.
+- All APKs are signed with the committed `android/fork-signing.keystore` (password `spdfork`) so a new
+  build installs over the old one and keeps saves. Version name shows the build: `4.0.4-INDEV-b57`.

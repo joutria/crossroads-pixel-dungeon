@@ -20,6 +20,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.rings.Ring;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.PiranhaSprite;
 import com.watabou.utils.BArray;
@@ -84,8 +85,13 @@ public class EelMother extends Caster implements Smart {
 	protected boolean act() {
 		if (state == HUNTING){
 			pulseTimer -= 1f;
+			if (pulseTimer == 1f && Dungeon.level.heroFOV[pos]){
+				//one turn of warning before the water goes live
+				sprite.centerEmitter().burst(SparkParticle.FACTORY, 10);
+				GLog.w(Messages.get(this, "charge"));
+			}
 			if (pulseTimer <= 0){
-				pulseTimer = 6f;
+				pulseTimer = 8f;
 				pulse();
 			}
 		}
@@ -97,7 +103,7 @@ public class EelMother extends Caster implements Smart {
 		boolean seen = false;
 		for (int i = 0; i < Dungeon.level.length(); i++){
 			if (Dungeon.level.water[i] && Dungeon.level.distance(i, pos) <= 3 && i != pos){
-				GameScene.add(Blob.seed(i, 2, Electricity.class));
+				GameScene.add(Blob.seed(i, 1, Electricity.class));
 				if (Dungeon.level.heroFOV[i]) seen = true;
 			}
 		}

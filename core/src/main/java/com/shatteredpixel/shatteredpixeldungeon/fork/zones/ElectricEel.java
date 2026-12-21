@@ -35,7 +35,7 @@ public class ElectricEel extends Piranha implements Smart {
 	@Override
 	public int attackProc( Char enemy, int damage ) {
 		damage = super.attackProc(enemy, damage);
-		if (Dungeon.level.water[enemy.pos] && !enemy.flying && Random.Int(2) == 0){
+		if (Dungeon.level.water[enemy.pos] && !enemy.flying && Random.Int(4) == 0){
 			GameScene.add(Blob.seed(enemy.pos, 2, Electricity.class));
 		}
 		return damage;

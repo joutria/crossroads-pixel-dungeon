@@ -61,6 +61,8 @@ public class ForkSettings extends GameSettings {
 		ELEMENT_WEAKNESS ( "element_weakness", true, Group.AI_ELEMENTS ),
 		//clever enemies use terrain against the hero: shock water, light grass and oil, kick barrels
 		TERRAIN_TACTICS ( "terrain_tactics", true, Group.AI_ELEMENTS ),
+		//part of the above: enemies may charge up and electrify the water the hero stands in
+		WATER_SHOCK     ( "water_shock",    true, Group.AI_ELEMENTS ),
 		//liquid flame is weaker near water, storms stronger on it, and water douses fire
 		WATER_POTIONS   ( "water_potions",  true, Group.AI_ELEMENTS ),
 

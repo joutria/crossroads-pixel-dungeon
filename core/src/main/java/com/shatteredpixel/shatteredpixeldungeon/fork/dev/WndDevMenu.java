@@ -161,6 +161,9 @@ public class WndDevMenu extends Window {
 				DevMenu.goToZone(z);
 			}});
 		}
+		confirmButton("alt_door_here", new Runnable() { public void run() {
+			DevMenu.altDoorHere();
+		}});
 		confirmButton("echo_here", new Runnable() { public void run() {
 			DevMenu.openEchoHere();
 		}});

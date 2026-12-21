@@ -13,7 +13,9 @@ public class QuestIcons {
 
 	public static Image icon( String questKey ){
 		CharSprite s;
-		if (questKey.startsWith("ash"))             s = new NpcSprites.Ash();
+		if (questKey.startsWith("zq_"))             s = com.watabou.utils.Reflection.newInstance(
+				com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneQuestGiver.spriteFor(questKey.substring(3)));
+		else if (questKey.startsWith("ash"))        s = new NpcSprites.Ash();
 		else if (questKey.startsWith("hunter"))     s = new GnollExileSprite();
 		else if (questKey.startsWith("prisoner"))   s = new NpcSprites.Prisoner();
 		else if (questKey.startsWith("adventurer")) s = new NpcSprites.Adventurer();

@@ -131,6 +131,9 @@ public class ForkHooks {
 		}
 		QuestMark mark = mob.buff(QuestMark.class);
 		if (mark != null) mark.onDeath();
+		com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates.KeyBearer bearer
+				= mob.buff(com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates.KeyBearer.class);
+		if (bearer != null) bearer.onDeath(cause == com.shatteredpixel.shatteredpixeldungeon.levels.features.Chasm.class);
 		Oaths.bossKilled(mob);
 		if (mob.alignment == Char.Alignment.ENEMY && Oaths.bestiaryBonus() > 0){
 			com.shatteredpixel.shatteredpixeldungeon.journal.Bestiary.countEncounter(mob.getClass());

@@ -21,6 +21,8 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.zones.Salamander;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkPortal;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone;
+import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates;
+import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneQuestGiver;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Bard;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Cartographer;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Gambler;
@@ -54,14 +56,19 @@ public class ForkWorld {
 	//Level.activateTransition: trips into and out of the fork's side areas
 	public static boolean activate( Hero hero, LevelTransition transition ){
 		if (Dungeon.branch == 0 && transition.destBranch >= 2){
+			Zone z = ForkZones.ofBranch(transition.destBranch);
+			if (z != null){
+				//an alternate path: its two floors run alongside this region's next two
+				if (ForkQuests.get(z.id) == 0){
+					ForkQuests.set(z.id, 1);
+					ForkQuests.log(z.id, Dungeon.depth);
+				}
+				go(transition.destDepth, transition.destBranch, -1);
+				return true;
+			}
 			ForkQuests.returnDepth = Dungeon.depth;
 			ForkQuests.returnBranch = 0;
 			ForkQuests.returnPos = transition.cell();
-			Zone z = ForkZones.ofBranch(transition.destBranch);
-			if (z != null && ForkQuests.get(z.id) == 0){
-				ForkQuests.set(z.id, 1);
-				ForkQuests.log(z.id, Dungeon.depth);
-			}
 			go(transition.destDepth, transition.destBranch, -1);
 			return true;
 		}
@@ -70,19 +77,32 @@ public class ForkWorld {
 			boolean up = transition.type == LevelTransition.Type.REGULAR_ENTRANCE
 					|| transition.type == LevelTransition.Type.BRANCH_ENTRANCE
 					|| transition.type == LevelTransition.Type.SURFACE; //rooms on depth 1 make a surface exit
-			boolean leaving = up
-					&& (Dungeon.branch == EchoLevel.BRANCH || (z != null && Dungeon.depth == z.entryDepth()));
+			//an alternate path's stairs up lead back to its way in (dev menu trips have none, so they use the return spot)
+			if (up && z != null && Dungeon.depth == z.entryDepth() && ForkQuests.get(z.id + "_door") > 0){
+				go(ForkQuests.get(z.id + "_door"), 0, ForkQuests.get(z.id + "_lock"));
+				return true;
+			}
+			boolean leaving = up && (Dungeon.branch == EchoLevel.BRANCH
+					|| (z != null && Dungeon.depth == z.entryDepth()));
 			if (leaving && ForkQuests.returnDepth > 0){
 				go(ForkQuests.returnDepth, ForkQuests.returnBranch, ForkQuests.returnPos);
 				return true;
 			}
 			if (z != null && transition.type == LevelTransition.Type.REGULAR_EXIT && z.isLastFloor()){
-				//a zone comes out one floor below where you went in
-				go(Dungeon.depth, 0, -1);
+				//an alternate path comes out on the region's boss floor
+				go(Dungeon.depth + 1, 0, -1);
 				return true;
 			}
 		}
 		return false;
+	}
+
+	//InterlevelScene.fall: which branch you land on when you fall to the next floor
+	public static int fallBranch(){
+		Zone z = ForkZones.current();
+		//falling off an alternate path's last floor lands you on the boss floor
+		if (z != null && z.isLastFloor()) return 0;
+		return Dungeon.branch;
 	}
 
 	//straight into a side area's first floor (used by the dev menu)
@@ -100,12 +120,24 @@ public class ForkWorld {
 	}
 
 	//ForkFloor.decorate, for new main-path floors: NPCs, altars, the crack and echo portals
+	//also runs on the alternate paths' floors (main == false), where only the zone's own quest giver goes
 	public static void decorate( Level level ){
-		if (!(level instanceof RegularLevel) || Dungeon.branch != 0 || Dungeon.bossLevel()) return;
+		if (!(level instanceof RegularLevel) || Dungeon.bossLevel()) return;
+		boolean main = Dungeon.branch == 0;
 		int depth = Dungeon.depth;
 		int entrance = level.entrance();
+		if (!main){
+			Zone z = ForkZones.current();
+			if (z != null && depth == z.entryDepth() && ForkQuests.get(ZoneQuestGiver.key(z)) == 0
+					&& ForkSettings.on(ForkSettings.Feature.QUESTS)){
+				ZoneQuestGiver g = new ZoneQuestGiver();
+				g.setZone(z);
+				place(level, g, QuestNPC.freeCell(level, entrance, 3));
+			}
+			return;
+		}
 
-		if (Oaths.on() && depth % 5 == 1){
+		if (main && Oaths.on() && depth % 5 == 1){
 			int cell = QuestNPC.freeCell(level, -1, 0);
 			for (int tries = 0; tries < 300; tries++){
 				int c = QuestNPC.freeCell(level, -1, 0);
@@ -159,16 +191,10 @@ public class ForkWorld {
 			FallenEcho.placeIfBones(level);
 		}
 
-		//each region's zone opens from one of its floors (avoiding the floor with the blacksmith's or vault's way down, unless it is the last chance)
+		//each region's alternate path: a locked way in on the region's second floor
 		Zone zone = ForkZones.forDepth(depth);
-		if (zone != null && zone.on() && zone.entryDepth() == 0 && depth >= ForkQuests.get("floor_" + zone.id)
-				&& (depth >= zone.maxDepth || !hasBranchExit(level))){
-			int cell = crackCell(level);
-			//last chance in the region: any free cell will do
-			if (cell < 0 && depth >= zone.maxDepth) cell = QuestNPC.freeCell(level, level.entrance(), 4);
-			if (cell >= 0){
-				openZone(level, zone, cell, false);
-			}
+		if (main && zone != null && zone.on() && ForkQuests.get(zone.id + "_door") == 0){
+			ZoneGates.place(level, zone, false);
 		}
 
 		//the newer NPCs
@@ -189,7 +215,7 @@ public class ForkWorld {
 		}
 
 		//echo portals for the regions after the prison, once the Chronicler's quest is on
-		if (ForkQuests.get("chronicler") >= 1 && depth > 10){
+		if (main && ForkQuests.get("chronicler") >= 1 && depth > 10){
 			int bossDepth = ((depth - 1) / 5 + 1) * 5;
 			if (ForkQuests.get("echo_portal_" + bossDepth) == 0){
 				openEchoPortal(level, QuestNPC.freeCell(level, entrance, 6), bossDepth, false);
@@ -197,7 +223,7 @@ public class ForkWorld {
 		}
 
 		//salamanders on the normal path through the caves
-		if (ForkSettings.on(ForkSettings.Feature.ZONE_ENEMIES) && depth >= 11 && depth <= 14 && Random.Int(2) == 0){
+		if (main && ForkSettings.on(ForkSettings.Feature.ZONE_ENEMIES) && depth >= 11 && depth <= 14 && Random.Int(2) == 0){
 			int cell = QuestNPC.freeCell(level, entrance, 8);
 			if (cell >= 0){
 				Salamander s = new Salamander();
@@ -207,48 +233,10 @@ public class ForkWorld {
 		}
 	}
 
-	//puts a zone's entrance on a cell of the level
-	public static void openZone( Level level, Zone zone, int cell, boolean live ){
-		ForkQuests.set(zone.id + "_depth", Dungeon.depth);
-		if (level.map[cell] != Terrain.EMPTY_SP){
-			Level.set(cell, Terrain.EMPTY_SP, level);
-		}
-		level.transitions.add(new LevelTransition(level, cell, LevelTransition.Type.BRANCH_EXIT,
-				Dungeon.depth, zone.branch, LevelTransition.Type.BRANCH_ENTRANCE));
-		ForkZones.markEntrance(zone, cell, level);
-		if (live){
-			GameScene.updateMap(cell);
-			GameScene.add(level.blobs.get(zone.portal));
-		}
-	}
-
-	//level.getTransition(type) falls back to the entrance, so look for the type itself
-	private static boolean hasBranchExit( Level level ){
-		for (LevelTransition t : level.transitions){
-			if (t.type == LevelTransition.Type.BRANCH_EXIT) return true;
-		}
-		return false;
-	}
-
 	private static void place( Level level, Mob npc, int cell ){
 		if (cell < 0) return;
 		npc.pos = cell;
 		level.mobs.add(npc);
-	}
-
-	//a floor cell next to a wall, for the hot crack
-	private static int crackCell( Level level ){
-		for (int tries = 0; tries < 500; tries++){
-			int c = QuestNPC.freeCell(level, level.entrance(), 6);
-			if (c < 0 || level.map[c] != Terrain.EMPTY) continue;
-			if (level.distance(c, level.exit()) < 4) continue;
-			for (int n : com.watabou.utils.PathFinder.NEIGHBOURS4){
-				if (level.map[c + n] == Terrain.WALL){
-					return c;
-				}
-			}
-		}
-		return -1;
 	}
 
 	//a shadowy portal into the echo of the region whose boss lives at bossDepth

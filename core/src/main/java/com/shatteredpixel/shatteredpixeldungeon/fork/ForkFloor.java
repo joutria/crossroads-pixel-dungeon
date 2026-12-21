@@ -45,6 +45,11 @@ public class ForkFloor {
 	public static void decorate( Level level ){
 		ForkLevelFeatures.decorate(level);
 
+		//the alternate paths' floors get the NPCs of the main floors they replace
+		if (level instanceof RegularLevel && Dungeon.branch != 0
+				&& com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.current() != null){
+			ForkWorld.decorate(level);
+		}
 		if (!(level instanceof RegularLevel) || Dungeon.branch != 0) return;
 
 		ForkFeelings.apply(level);

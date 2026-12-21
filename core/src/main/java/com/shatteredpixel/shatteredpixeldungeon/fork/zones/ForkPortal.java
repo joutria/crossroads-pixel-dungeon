@@ -19,6 +19,7 @@ public abstract class ForkPortal extends Blob {
 	@Override
 	protected void evolve() {
 		Level level = Dungeon.level;
+		ForkZones.Zone zone = zone();
 		int cell;
 		for (int i = area.left-1; i <= area.right; i++) {
 			for (int j = area.top-1; j <= area.bottom; j++) {
@@ -26,12 +27,26 @@ public abstract class ForkPortal extends Blob {
 				if (!level.insideMap(cell)) continue;
 				off[cell] = cur[cell];
 				volume += off[cell];
+				if (cur[cell] > 0 && zone != null) ZoneGates.check(level, zone, cell);
 			}
 		}
 	}
 
+	//the zone this blob marks the way into (null for echo portals)
+	private ForkZones.Zone zone(){
+		for (ForkZones.Zone z : ForkZones.Zone.values()){
+			if (z.portal == getClass()) return z;
+		}
+		return null;
+	}
+
 	@Override
 	public String tileDesc() {
+		ForkZones.Zone z = zone();
+		if (z != null && Dungeon.branch == 0 && Dungeon.level != null
+				&& !com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestNPC.onTransition(Dungeon.level, com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.get(z.id + "_lock"))){
+			return Messages.get(this, "desc_locked");
+		}
 		return Messages.get(this, "desc");
 	}
 

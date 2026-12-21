@@ -352,6 +352,7 @@ public class DevMenu {
 			return;
 		}
 		com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.set(zone.id + "_depth", Dungeon.depth);
+		com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.set(zone.id + "_door", 0); //a dev trip, so the way back stays open
 		com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.returnDepth = Dungeon.depth;
 		com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.returnBranch = 0;
 		com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.returnPos = Dungeon.hero.pos;
@@ -360,6 +361,26 @@ public class DevMenu {
 			com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.log(zone.id, Dungeon.depth);
 		}
 		com.shatteredpixel.shatteredpixeldungeon.fork.ForkWorld.enter(Dungeon.depth, zone.branch);
+	}
+
+	//puts this region's locked way into its alternate path on the current floor, to try its lock
+	public static void altDoorHere(){
+		if (Dungeon.branch != 0){
+			com.shatteredpixel.shatteredpixeldungeon.utils.GLog.w(Messages.get(DevMenu.class, "main_path_only"));
+			return;
+		}
+		com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone z
+				= com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.forRegion(Dungeon.depth);
+		if (z == null) z = com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone.CISTERNS;
+		for (String k : new String[]{"", "_blasts", "_paid"}){
+			com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.set(z.id + k, 0);
+		}
+		if (!com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates.place(Dungeon.level, z, true)){
+			com.shatteredpixel.shatteredpixeldungeon.utils.GLog.w(Messages.get(DevMenu.class, "alt_door_none"));
+			return;
+		}
+		com.shatteredpixel.shatteredpixeldungeon.utils.GLog.p(Messages.get(DevMenu.class, "alt_door_placed",
+				Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.class, "name_" + z.id)));
 	}
 
 	//opens a portal to this region's echo next to the hero

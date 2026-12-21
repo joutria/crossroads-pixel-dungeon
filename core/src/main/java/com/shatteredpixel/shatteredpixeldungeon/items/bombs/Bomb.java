@@ -143,6 +143,7 @@ public class Bomb extends Item {
 		}
 
 		Sample.INSTANCE.play( Assets.Sounds.BLAST );
+		com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates.explosion(cell); //fork: cracked walls
 
 		if (explodesDestructively()) {
 

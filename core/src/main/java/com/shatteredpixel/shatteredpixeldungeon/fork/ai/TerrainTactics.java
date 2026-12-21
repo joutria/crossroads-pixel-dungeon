@@ -147,17 +147,17 @@ public class TerrainTactics {
 
 	//each tactic needs a power the enemy already has, so a cunning rat stays a rat.
 	//shocking water: only enemies that already throw lightning
-	private static boolean canShock( Mob mob ){
+	static boolean canShock( Mob mob ){
 		return mob instanceof DM100 || mob instanceof Elemental.ShockElemental;
 	}
 
 	//lighting grass or oil: only enemies made of or throwing fire
-	private static boolean canIgnite( Mob mob ){
+	static boolean canIgnite( Mob mob ){
 		return mob instanceof Elemental.FireElemental || mob instanceof Salamander || mob instanceof MagmaColossus;
 	}
 
 	//setting off a barrel from afar: anything with a ranged attack, magic or thrown
-	private static boolean canShoot( Mob mob ){
+	static boolean canShoot( Mob mob ){
 		return canShock(mob) || canIgnite(mob)
 				|| mob instanceof Shaman || mob instanceof Warlock || mob instanceof Elemental
 				|| mob instanceof Caster || mob instanceof Scorpio || mob instanceof GnollTrickster

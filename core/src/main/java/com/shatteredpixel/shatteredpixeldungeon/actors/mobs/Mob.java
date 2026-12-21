@@ -22,6 +22,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ai.BeastCall;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
@@ -979,6 +980,7 @@ public abstract class Mob extends Char {
 		}
 		
 		super.damage( dmg, src );
+		BeastCall.afterDamage(this); //fork: cunning beasts call for help when badly hurt
 	}
 	
 	

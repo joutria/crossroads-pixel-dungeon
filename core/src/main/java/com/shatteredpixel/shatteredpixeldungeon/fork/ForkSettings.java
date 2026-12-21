@@ -63,6 +63,8 @@ public class ForkSettings extends GameSettings {
 		TERRAIN_TACTICS ( "terrain_tactics", true, Group.AI_ELEMENTS ),
 		//part of the above: enemies may charge up and electrify the water the hero stands in
 		WATER_SHOCK     ( "water_shock",    true, Group.AI_ELEMENTS ),
+		//cunning beasts call for help once per floor when badly hurt
+		BEAST_CALL      ( "beast_call",     true, Group.AI_ELEMENTS ),
 		//liquid flame is weaker near water, storms stronger on it, and water douses fire
 		WATER_POTIONS   ( "water_potions",  true, Group.AI_ELEMENTS ),
 

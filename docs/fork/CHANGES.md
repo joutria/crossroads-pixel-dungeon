@@ -210,3 +210,17 @@ one-line hooks marked `//fork:`.
 - `fork/MobStatus`: status line at the top of every creature's description (`Mob.info`).
 - `fork/hero/HeroDetails`: 4th tab in the hero window with combat numbers, food and resistances (`WndHero`).
 - Sprites: whistle, collar, barding, charm in `custom/items_custom.png` row 6, cols 1-4 (drawn for the fork).
+
+## Gem sockets, reworked (asked by Jose 2026-12-21)
+- `fork/fate/Sockets`: sockets per item by tier (1-2: 1, 3-4: 2, 5: 3; uniques +1; thrown weapons none), up to
+  one extra opened by the blacksmith. Gems have grades (rough/polished/flawless, `Gem.grade`); effects scale with
+  the sum of grades of a kind, and 2+ gems of one kind in an item resonate (stronger effect). Old single-gem saves
+  load as one rough gem (`fork_gem` key).
+- `Gem`: confirmation window before socketing (sockets used/total, the effect with this gem, the enchantment is
+  kept, which gem breaks if replacing); FUSE action (3 of a kind and grade -> next grade); TAKE OUT GEM action on
+  weapons/armor (gem drops a grade, rough breaks; hooks in `MeleeWeapon`/`Armor` actions and execute).
+- `SocketMarks`: per-socket squares at the bottom left of item slots (`ItemSlot`).
+- `SmithSockets`: troll blacksmith options "open a socket" (500 + 500 per use, favor) and "take gems out intact"
+  (250). Reforge moves the destroyed item's gems and extra socket to the kept item (`WndBlacksmith`).
+- Scroll/Water of Transmutation: gems follow the weapon (`ScrollOfTransmutation.changeItem`), and gems themselves
+  can be transmuted into another kind of the same grade. Class armor keeps the armor's gems (`ClassArmor.upgrade`).

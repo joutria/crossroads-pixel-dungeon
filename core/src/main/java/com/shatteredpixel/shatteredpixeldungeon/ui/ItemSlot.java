@@ -58,6 +58,7 @@ public class ItemSlot extends Button {
 	protected BitmapText extra;
 	protected Image      itemIcon;
 	protected BitmapText level;
+	protected com.shatteredpixel.shatteredpixeldungeon.fork.fate.SocketMarks sockets; //fork: gem sockets
 	
 	private static final String TXT_STRENGTH	= ":%d";
 	private static final String TXT_TYPICAL_STR	= "%d?";
@@ -117,6 +118,9 @@ public class ItemSlot extends Button {
 		
 		level = new BitmapText( PixelScene.pixelFont);
 		add(level);
+
+		sockets = new com.shatteredpixel.shatteredpixeldungeon.fork.fate.SocketMarks();
+		add(sockets);
 	}
 	
 	@Override
@@ -163,6 +167,10 @@ public class ItemSlot extends Button {
 			PixelScene.align(itemIcon);
 		}
 		
+		if (sockets != null) {
+			sockets.place( x + margin.left, y + height - margin.bottom - sockets.height() );
+		}
+
 		if (level != null) {
 			level.x = x + (width - level.width()) - margin.right;
 			level.y = y + (height - level.baseLine() - 1) - margin.bottom;
@@ -178,6 +186,7 @@ public class ItemSlot extends Button {
 		if (status != null)     status.alpha(value);
 		if (itemIcon != null)   itemIcon.alpha(value);
 		if (level != null)      level.alpha(value);
+		if (sockets != null)    sockets.alpha(value);
 	}
 
 	public void clear(){
@@ -222,6 +231,8 @@ public class ItemSlot extends Button {
 			remove(itemIcon);
 			itemIcon = null;
 		}
+
+		if (sockets != null){ sockets.item(item); sockets.alpha(active ? ENABLED : DISABLED); }
 
 		if (item == null){
 			status.visible = extra.visible = level.visible = false;
@@ -320,6 +331,7 @@ public class ItemSlot extends Button {
 		extra.alpha( alpha );
 		level.alpha( alpha );
 		if (itemIcon != null) itemIcon.alpha( alpha );
+		if (sockets != null) sockets.alpha( alpha );
 	}
 
 	public void showExtraInfo( boolean show ){
@@ -337,10 +349,12 @@ public class ItemSlot extends Button {
 			add(status);
 			add(extra);
 			add(level);
+			if (sockets != null) add(sockets);
 		} else {
 			remove(status);
 			remove(extra);
 			remove(level);
+			if (sockets != null) remove(sockets);
 		}
 	}
 

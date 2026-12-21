@@ -142,6 +142,7 @@ abstract public class ClassArmor extends Armor {
 		}
 
 		classArmor.charge = 50;
+		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Sockets.transfer(armor, classArmor); //fork: gems move to the class armor
 		
 		return classArmor;
 	}

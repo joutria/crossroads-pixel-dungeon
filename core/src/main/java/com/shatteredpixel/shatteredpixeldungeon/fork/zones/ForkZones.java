@@ -8,44 +8,63 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 
 /**
- * The fork's optional 2-floor zones, one per region. Each one opens from a marked cell on
- * one floor of its region (the zone's first floor sits at that depth on its own branch,
- * the second one depth lower) and ends with a mini boss guarding the way out.
+ * The fork's 2-floor zones, one per region, as an alternate path (like the alternate floors
+ * of The Binding of Isaac). On the second floor of each region there is a locked way in; open it
+ * and go through, and the zone's two floors replace the region's 3rd and 4th floors. The zone ends
+ * with a mini boss by the way out, which leads to the region's boss floor. Take the normal stairs
+ * down instead and the way in closes for good. Each zone's way in opens differently (see Lock).
  * Branch 1 is SPD's (mine and vault) and branch 3 is the Echoes of the past.
  *
  * Quest progress keys, by zone id: "id" (0 = not found, 1 = entered, 2 = mini boss beaten),
- * "id_depth" (the floor the entrance is on) and "floor_id" (the floor picked for it this run).
+ * "id_depth" (the zone's first floor), "id_door" (the floor with the way in), "id_lock" (its cell),
+ * "id_sealed" (1 = the normal stairs were taken), "id_blasts" and "id_paid" (lock progress).
  */
 public class ForkZones {
 
 	public enum Zone {
-		CISTERNS   ( 4, "cisterns",   Feature.ZONE_CISTERNS,   2,  3, ForkPortal.Grate.class ),
-		QUARANTINE ( 5, "quarantine", Feature.ZONE_QUARANTINE, 6,  8, ForkPortal.Seal.class ),
-		VOLCANIC   ( 2, "volcanic",   Feature.ZONE_VOLCANIC,   11, 13, ForkPortal.Crack.class ),
-		COLD       ( 6, "cold",       Feature.ZONE_COLD,       16, 18, ForkPortal.Frost.class ),
-		VEIL       ( 7, "veil",       Feature.ZONE_VEIL,       21, 23, ForkPortal.Mirror.class );
+		CISTERNS   ( 4, "cisterns",   Feature.ZONE_CISTERNS,   2,  Lock.KEY,      ForkPortal.Grate.class ),
+		QUARANTINE ( 5, "quarantine", Feature.ZONE_QUARANTINE, 7,  Lock.BURN,     ForkPortal.Seal.class ),
+		VOLCANIC   ( 2, "volcanic",   Feature.ZONE_VOLCANIC,   12, Lock.BLAST,    ForkPortal.Crack.class ),
+		COLD       ( 6, "cold",       Feature.ZONE_COLD,       17, Lock.BLOOD,    ForkPortal.Frost.class ),
+		VEIL       ( 7, "veil",       Feature.ZONE_VEIL,       22, Lock.OFFERING, ForkPortal.Mirror.class );
 
 		public final int branch;
 		public final String id;
 		public final Feature feature;
-		//the entrance can be on any floor from minDepth to maxDepth (never a boss floor below it)
-		public final int minDepth, maxDepth;
+		//the floor with the way in: the region's second floor. The zone takes the next two floors
+		//and comes out on the region's boss floor. A 6th region would only need another row here.
+		public final int doorDepth;
+		public final Lock lock;
 		public final Class<? extends ForkPortal> portal;
 
-		Zone( int branch, String id, Feature feature, int minDepth, int maxDepth, Class<? extends ForkPortal> portal ){
+		Zone( int branch, String id, Feature feature, int doorDepth, Lock lock, Class<? extends ForkPortal> portal ){
 			this.branch = branch;
 			this.id = id;
 			this.feature = feature;
-			this.minDepth = minDepth;
-			this.maxDepth = maxDepth;
+			this.doorDepth = doorDepth;
+			this.lock = lock;
 			this.portal = portal;
+		}
+
+		//the region's boss floor, where the zone comes out
+		public int bossDepth(){
+			return doorDepth + 3;
+		}
+
+		public boolean sealed(){
+			return ForkQuests.get(id + "_sealed") > 0;
+		}
+
+		//the hero went in: the region's 3rd and 4th floors are the zone's this run
+		public boolean taken(){
+			return ForkQuests.get(id) >= 1;
 		}
 
 		public boolean on(){
 			return ForkSettings.on(feature);
 		}
 
-		//the floor the entrance is on this run, or 0 while it hasn't appeared
+		//the zone's first floor this run, or 0 while its way in hasn't appeared
 		public int entryDepth(){
 			return ForkQuests.get(id + "_depth");
 		}
@@ -86,12 +105,29 @@ public class ForkZones {
 		return ofBranch(Dungeon.branch);
 	}
 
-	//the zone whose entrance can appear on this depth, or null
+	//the zone whose way in is on this depth, or null
 	public static Zone forDepth( int depth ){
 		for (Zone z : Zone.values()){
-			if (depth >= z.minDepth && depth <= z.maxDepth) return z;
+			if (depth == z.doorDepth) return z;
 		}
 		return null;
+	}
+
+	//the zone of the region this depth belongs to, or null
+	public static Zone forRegion( int depth ){
+		for (Zone z : Zone.values()){
+			if (depth > z.doorDepth - 2 && depth <= z.bossDepth()) return z;
+		}
+		return null;
+	}
+
+	//how each zone's way in is opened
+	public enum Lock {
+		KEY,      //a locked grate: one enemy on the floor carries the key
+		BURN,     //a wooden barricade: burn it (or blow it up)
+		BLAST,    //a cracked wall: two explosions next to it
+		BLOOD,    //a blood altar: pay with your own health
+		OFFERING  //an altar of offerings: hand over a cursed item, or relics
 	}
 
 	//marks the entrance cell with the zone's particles

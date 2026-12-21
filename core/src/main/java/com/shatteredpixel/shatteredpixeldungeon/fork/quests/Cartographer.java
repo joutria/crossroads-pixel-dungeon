@@ -89,7 +89,7 @@ public class Cartographer extends QuestNPC {
 		int depth = Dungeon.depth;
 		ForkZones.Zone z = null;
 		for (ForkZones.Zone zone : ForkZones.Zone.values()){
-			if (zone.on() && depth <= zone.maxDepth + 1 && (z == null || zone.minDepth < z.minDepth)){
+			if (zone.on() && depth <= zone.doorDepth && (z == null || zone.doorDepth < z.doorDepth)){
 				z = zone;
 			}
 		}
@@ -98,8 +98,6 @@ public class Cartographer extends QuestNPC {
 			return;
 		}
 		String zoneName = Messages.get(ForkZones.class, "name_" + z.id);
-		int floor = z.entryDepth() > 0 ? z.entryDepth() : ForkQuests.get("floor_" + z.id);
-		if (z.entryDepth() > 0 && depth > z.entryDepth()) say("zone_passed", zoneName, floor);
-		else say("zone_at", zoneName, floor);
+		say("zone_at", zoneName, z.doorDepth, Messages.get(ForkZones.class, "hint_" + z.lock.name().toLowerCase(java.util.Locale.ROOT)));
 	}
 }

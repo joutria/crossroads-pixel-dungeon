@@ -678,9 +678,11 @@ public class InterlevelScene extends PixelScene {
 		Mob.holdAllies( Dungeon.level );
 		
 		Buff.affect( Dungeon.hero, Chasm.Falling.class );
+		int fallBranch = com.shatteredpixel.shatteredpixeldungeon.fork.ForkWorld.fallBranch(); //fork: alternate paths
 		Dungeon.saveAll();
 
 		Level level;
+		Dungeon.branch = fallBranch;
 		Dungeon.depth++;
 		if (Dungeon.levelHasBeenGenerated(Dungeon.depth, Dungeon.branch)) {
 			level = Dungeon.loadLevel( GamesInProgress.curSlot );

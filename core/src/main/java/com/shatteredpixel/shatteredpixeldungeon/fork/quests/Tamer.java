@@ -82,13 +82,13 @@ public class Tamer extends QuestNPC {
 		});
 	}
 
-	private static String skillName( Pet.Form f ){
+	static String skillName( Pet.Form f ){
 		java.util.ArrayList<com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllySkills.Skill> s =
 				com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllySkills.skillsOf(Pet.ofSpecies(f));
 		return s.get(0).title() + ": " + s.get(0).desc();
 	}
 
-	private void buyPet( int i ){
+	public void buyPet( int i ){
 		if (Pet.count() >= 2){
 			GLog.w(Messages.get(Tamer.class, "too_many_pets"));
 			return;

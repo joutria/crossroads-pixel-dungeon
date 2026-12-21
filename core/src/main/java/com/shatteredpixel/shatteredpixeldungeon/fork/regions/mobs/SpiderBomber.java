@@ -10,6 +10,7 @@ public class SpiderBomber extends RegionMob {
 
 	{
 		spriteClass = Sprite.class;
+		immunities.add(com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Web.class);
 		HP = HT = 8;
 		defenseSkill = 6;
 		acc = 50;

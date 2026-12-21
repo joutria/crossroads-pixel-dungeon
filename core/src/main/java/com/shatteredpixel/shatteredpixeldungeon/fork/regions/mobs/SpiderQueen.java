@@ -15,6 +15,7 @@ public class SpiderQueen extends RegionBoss {
 
 	{
 		spriteClass = Sprite.class;
+		immunities.add(com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Web.class);
 		HP = HT = 240;
 		defenseSkill = 14;
 		acc = 18;

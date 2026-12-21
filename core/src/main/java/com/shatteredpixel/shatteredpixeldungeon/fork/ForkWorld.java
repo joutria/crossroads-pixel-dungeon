@@ -209,7 +209,9 @@ public class ForkWorld {
 		if (ForkQuests.present(Npc.CARTOGRAPHER) && depth == ForkQuests.get("floor_cartographer")){
 			place(level, new Cartographer(), QuestNPC.freeCell(level, entrance, 3));
 		}
-		if (ForkQuests.present(Npc.TAMER) && depth == ForkQuests.get("floor_tamer")){
+		//the Tamer stands in her own room, if the floor has one (see PetShopRoom)
+		if (ForkQuests.present(Npc.TAMER) && depth == ForkQuests.get("floor_tamer")
+				&& !com.shatteredpixel.shatteredpixeldungeon.fork.quests.PetShopRoom.onLevel(level)){
 			place(level, new Tamer(), QuestNPC.freeCell(level, entrance, 4));
 		}
 		if (ForkQuests.present(Npc.BARD) && depth == ForkQuests.get("floor_bard")){

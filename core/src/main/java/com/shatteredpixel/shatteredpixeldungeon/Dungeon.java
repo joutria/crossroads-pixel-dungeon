@@ -439,7 +439,10 @@ public class Dungeon {
 	}
 	
 	public static boolean shopOnLevel() {
-		if (branch != 0) return false; //fork: no shop on the new regions' floors
+		//fork: the new regions have a shop on their first floor
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.isRegionBranch(branch))
+			return com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.floorOf(depth) == 1;
+		if (branch != 0) return false;
 		return depth == 6 || depth == 11 || depth == 16;
 	}
 	

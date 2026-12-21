@@ -10,6 +10,7 @@ public class SpiderEgg extends RegionMob {
 
 	{
 		spriteClass = Sprite.class;
+		immunities.add(com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Web.class);
 		HP = HT = 14;
 		defenseSkill = 0;
 		acc = 1;

@@ -162,6 +162,17 @@ one-line hooks marked `//fork:`.
 - Hero level cap raised from 30 to 99. `ForkOverlevel` (setting `overlevel_mobs`) makes enemies whose
   maxLvl you passed by more than 2 tougher, +5% per level up to +60%, through
   `AscensionChallenge.statModifier`.
+- `RegionDecor`: inner-corner cobwebs (real `Web` blobs, 100000 turns, never next to doors or in corridors)
+  in the Spider Nest, and harmless particle-only blobs (dust, snow, grave mist, blood) elsewhere.
+- 12 more enemies from Remixed sprites; `Region.mids` are mid-tier enemies, about 1 in 12 spawns
+  (`RegionLevel.MID_EVERY`). Spider enemies are immune to webs.
+- Shops: `Dungeon.shopOnLevel` is true on each region's first floor; `RegionShop.themedStock` adds region
+  items, the region after Yog stocks like SPD's last shop, and sand bags only come from SPD's shops.
+- `ShopRescue` + `CapturedShopkeeper`: one region per run (run key `region_rescue`) has its shopkeeper and
+  stock taken away at generation and a guarded captive on the floor; freeing them restores the shop and
+  `Shopkeeper.sellPrice` gives 20% off in that region.
+- `fork/quests/PetShopRoom` + `PetDisplay`: the Tamer's floor gets her own room with one display animal per
+  species; talking to one buys it through `Tamer.buyPet`.
 
 ## Testing tools
 - **Dev menu** (`fork/dev/`): a "Dev menu" button in the in-game menu. Spawn any item (read from SPD's own

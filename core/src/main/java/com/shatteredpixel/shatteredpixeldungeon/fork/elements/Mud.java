@@ -30,7 +30,7 @@ public class Mud extends Blob {
 					off[cell] = 0;
 					continue;
 				}
-				if ((fire != null && fire.cur[cell] > 0) || level.solid[cell]){
+				if (ForkBlobs.at(fire, cell) > 0 || level.solid[cell]){
 					off[cell] = 0;
 					continue;
 				}

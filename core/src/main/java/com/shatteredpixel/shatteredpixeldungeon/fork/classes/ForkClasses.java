@@ -622,9 +622,9 @@ public class ForkClasses {
 		for (Blob b : Dungeon.level.blobs.values()){
 			if (b instanceof com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Fire
 					|| b instanceof com.shatteredpixel.shatteredpixeldungeon.fork.zones.Current) continue;
-			if (b.volume > 0 && b.cur[pos] > 0
+			if (com.shatteredpixel.shatteredpixeldungeon.fork.elements.ForkBlobs.at(b, pos) > 0
 					&& b.getClass().getSimpleName().endsWith("Gas")) return true;
-			if (b.volume > 0 && b.cur[pos] > 0 && b instanceof com.shatteredpixel.shatteredpixeldungeon.actors.blobs.SmokeScreen) return true;
+			if (com.shatteredpixel.shatteredpixeldungeon.fork.elements.ForkBlobs.at(b, pos) > 0 && b instanceof com.shatteredpixel.shatteredpixeldungeon.actors.blobs.SmokeScreen) return true;
 		}
 		return false;
 	}

@@ -87,6 +87,7 @@ public class ElementReactions {
 
 	private static ArrayList<Integer> activeCells( Blob blob ){
 		ArrayList<Integer> cells = new ArrayList<>();
+		if (blob == null || blob.cur == null) return cells;
 		int w = Dungeon.level.width();
 		int top = Math.max(0, blob.area.top - 1), bottom = Math.min(Dungeon.level.height() - 1, blob.area.bottom);
 		int left = Math.max(0, blob.area.left - 1), right = Math.min(w - 1, blob.area.right);
@@ -128,7 +129,7 @@ public class ElementReactions {
 
 		Blob ice = Dungeon.level.blobs.get(Ice.class);
 		for (int c : steamCells){
-			if (ice != null && ice.volume > 0 && ice.cur[c] > 0){
+			if (ForkBlobs.at(ice, c) > 0){
 				ice.clear(c);
 				GameScene.add(Blob.seed(c, 10, Steam.class));
 			} else if (Random.Int(3) == 0){
@@ -143,7 +144,7 @@ public class ElementReactions {
 			if (Dungeon.level.water[cell] && amountAt(Ice.class, cell) < 20){
 				GameScene.add(Blob.seed(cell, 40, Ice.class));
 			}
-			if (steam != null && steam.volume > 0 && steam.cur[cell] > 0){
+			if (ForkBlobs.at(steam, cell) > 0){
 				steam.clear(cell);
 			}
 		}

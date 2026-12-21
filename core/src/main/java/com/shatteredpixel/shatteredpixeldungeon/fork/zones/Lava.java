@@ -43,7 +43,7 @@ public class Lava extends Blob {
 				off[cell] = cur[cell];
 				if (off[cell] <= 0) continue;
 
-				boolean cooled = (freezing != null && freezing.cur[cell] > 0) || (ice != null && ice.cur[cell] > 0);
+				boolean cooled = com.shatteredpixel.shatteredpixeldungeon.fork.elements.ForkBlobs.at(freezing, cell) > 0 || com.shatteredpixel.shatteredpixeldungeon.fork.elements.ForkBlobs.at(ice, cell) > 0;
 				if (cooled){
 					cool(cell);
 					continue;

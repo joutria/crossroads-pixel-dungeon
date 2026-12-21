@@ -103,8 +103,9 @@ public class HazardAI {
 		for (Class<? extends Blob> b : HARMFUL.keySet()){
 			if (ignoreFire && (b == Fire.class || b == Inferno.class)) continue;
 			Blob blob = Dungeon.level.blobs.get(b);
-			if (blob != null && blob.volume > 0 && blob.cur[cell] > 0 && harms(ch, b)){
-				total += blob.cur[cell];
+			int amt = com.shatteredpixel.shatteredpixeldungeon.fork.elements.ForkBlobs.at(blob, cell);
+			if (amt > 0 && harms(ch, b)){
+				total += amt;
 			}
 		}
 		return total;
@@ -122,7 +123,7 @@ public class HazardAI {
 		for (Class<? extends Blob> b : HARMFUL.keySet()){
 			if (ignoreFire && (b == Fire.class || b == Inferno.class)) continue;
 			Blob blob = Dungeon.level.blobs.get(b);
-			if (blob == null || blob.volume <= 0 || !harms(ch, b)) continue;
+			if (!com.shatteredpixel.shatteredpixeldungeon.fork.elements.ForkBlobs.live(blob) || !harms(ch, b)) continue;
 			//area may be stale by a turn, so pad it by 1
 			int top = Math.max(0, blob.area.top - 1), bottom = Math.min(Dungeon.level.height()-1, blob.area.bottom + 1);
 			int left = Math.max(0, blob.area.left - 1), right = Math.min(width-1, blob.area.right + 1);

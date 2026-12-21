@@ -53,6 +53,17 @@ nueva de cinco pisos, y otra después de Yog:
 - Cada región da sus propios pergaminos de mejora, pociones de fuerza y estiletes, como las de SPD.
 - **Sin tope de nivel.** A cambio, los enemigos que ya no te dan experiencia se vuelven más duros
   (hasta +60%), con interruptor propio.
+- Cada región tiene su propio ambiente: telarañas en las esquinas del nido, polvo en las profundidades,
+  nieve en las ruinas, niebla en la necrópolis y sangre en las entrañas.
+- Más enemigos por región y un enemigo de rango medio cada doce, más o menos: cazadora roja, elemental
+  de magma, espectro de escarcha, sombra y los puños de Yog.
+- **Tiendas temáticas** en el primer piso de cada región nueva (pisos 6, 16, 26, 36 y 46), además de
+  las de SPD (11, 21 y 31). Además de lo normal venden cosas pensadas para esa región.
+- **Rescate del tendero:** en una región por partida, el tendero ha sido secuestrado. La tienda está
+  vacía y él está atado en otro lugar del piso, vigilado. Si lo liberas, abre la tienda con un 20% de
+  descuento.
+- La **domadora** tiene su propia habitación, con un animal de cada especie en exhibición: háblale a
+  uno para ver lo que hace y comprarlo.
 
 ### Clases nuevas
 Cuatro clases jugables de otros forks, con su arte original y dos subclases cada una:

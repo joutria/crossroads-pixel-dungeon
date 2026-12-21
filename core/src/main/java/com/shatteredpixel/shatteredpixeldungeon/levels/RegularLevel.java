@@ -144,6 +144,12 @@ public abstract class RegularLevel extends Level {
 		if (Dungeon.shopOnLevel())
 			initRooms.add(new ShopRoom());
 
+		//fork: the Tamer's pet shop, on her floor of the main path
+		if (Dungeon.branch == 0
+				&& com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.present(com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.Npc.TAMER)
+				&& Dungeon.depth == com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.get("floor_tamer"))
+			initRooms.add(new com.shatteredpixel.shatteredpixeldungeon.fork.quests.PetShopRoom());
+
 		//force max special rooms and add one more for large levels
 		int specials = specialRooms(feeling == Feeling.LARGE);
 		if (feeling == Feeling.LARGE){

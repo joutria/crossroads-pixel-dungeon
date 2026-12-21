@@ -230,7 +230,9 @@ public class ShopRoom extends SpecialRoom {
 
 		MeleeWeapon w;
 		MissileWeapon m;
-		switch (Dungeon.depth) {
+		//fork: the region after Yog (depth 26) stocks like the last SPD shop
+		int shopDepth = Math.min(Dungeon.depth, 21);
+		switch (shopDepth) {
 		case 6: default:
 			w = (MeleeWeapon) Generator.random(Generator.wepTiers[1]);
 			m = (MissileWeapon) Generator.random(Generator.misTiers[1]);
@@ -312,8 +314,12 @@ public class ShopRoom extends SpecialRoom {
 		itemsToSpawn.add( new Ankh() );
 		itemsToSpawn.add( new StoneOfAugmentation() );
 
+		//fork: themed extra stock in the new regions' shops
+		itemsToSpawn.addAll( com.shatteredpixel.shatteredpixeldungeon.fork.regions.RegionShop.themedStock() );
+
 		TimekeepersHourglass hourglass = Dungeon.hero.belongings.getItem(TimekeepersHourglass.class);
-		if (hourglass != null && hourglass.isIdentified() && !hourglass.cursed){
+		//fork: sand bags only in the SPD shops, so the new regions' shops don't drain them early
+		if (hourglass != null && hourglass.isIdentified() && !hourglass.cursed && Dungeon.branch == 0){
 			int bags = 0;
 			//creates the given float percent of the remaining bags to be dropped.
 			//this way players who get the hourglass late can still max it, usually.

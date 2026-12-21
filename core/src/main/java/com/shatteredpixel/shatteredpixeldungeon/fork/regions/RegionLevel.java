@@ -99,8 +99,15 @@ public class RegionLevel extends RegularLevel {
 	}
 
 	//the region's own enemies, weighted, the tougher ones only from a later floor on
+	public static final int MID_EVERY = 12;
+
 	@Override
 	public Mob createMob() {
+		//now and then a mid-tier enemy
+		Class<? extends Mob>[] mids = region().mids;
+		if (mids.length > 0 && Random.Int(MID_EVERY) == 0){
+			return Reflection.newInstance(Random.element(mids));
+		}
 		if (rotation.isEmpty()){
 			int f = floor();
 			for (Region.Spawn s : region().spawns){
@@ -122,11 +129,13 @@ public class RegionLevel extends RegularLevel {
 	@Override
 	protected void createMobs() {
 		decorateRegion();
+		if (floor() == 1) ShopRescue.setup(this, region());
 		super.createMobs();
 	}
 
 	//a touch of the region's element on the floor
 	protected void decorateRegion(){
+		RegionDecor.decorate(this, region());
 		if (region() == Region.ICE){
 			int patches = 3 + Random.Int(3);
 			for (int n = 0; n < patches; n++){

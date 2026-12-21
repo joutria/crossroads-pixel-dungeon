@@ -30,6 +30,7 @@ public class ForkRegions {
 	//a new run always has the extra regions
 	public static void newRun(){
 		ForkQuests.set(KEY, 1);
+		ShopRescue.newRun();
 	}
 
 	public static boolean on(){

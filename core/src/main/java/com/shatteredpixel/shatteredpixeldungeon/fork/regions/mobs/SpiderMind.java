@@ -11,6 +11,7 @@ public class SpiderMind extends RegionMob {
 
 	{
 		spriteClass = Sprite.class;
+		immunities.add(com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Web.class);
 		HP = HT = 16;
 		defenseSkill = 10;
 		acc = 14;

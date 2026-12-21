@@ -199,7 +199,8 @@ public class Shopkeeper extends NPC {
 
 	//shopkeepers are greedy!
 	public static int sellPrice(Item item){
-		return item.value() * 5 * (Dungeon.depth / 5 + 1);
+		//fork: cheaper in a region shop whose keeper you freed
+		return com.shatteredpixel.shatteredpixeldungeon.fork.regions.ShopRescue.price(item.value() * 5 * (Dungeon.depth / 5 + 1));
 	}
 	
 	public static WndBag sell() {

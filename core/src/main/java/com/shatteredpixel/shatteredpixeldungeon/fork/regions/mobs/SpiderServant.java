@@ -10,6 +10,7 @@ public class SpiderServant extends RegionMob {
 
 	{
 		spriteClass = Sprite.class;
+		immunities.add(com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Web.class);
 		HP = HT = 24;
 		defenseSkill = 8;
 		acc = 12;

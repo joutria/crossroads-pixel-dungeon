@@ -12,6 +12,7 @@ include ':services'
     //updates
     include ':services:updates:debugUpdates'
     include ':services:updates:githubUpdates'
+    include ':services:updates:forkUpdates' //fork: self-update from the fork's GitHub Releases
     //news
     include ':services:news:debugNews'
     include ':services:news:shatteredNews'

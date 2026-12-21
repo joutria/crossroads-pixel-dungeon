@@ -76,8 +76,8 @@ public class ExplosiveBarrel extends Mob {
 		Blob inferno = Dungeon.level.blobs.get(Inferno.class);
 		for (int n : PathFinder.NEIGHBOURS9){
 			int c = cell + n;
-			if ((fire != null && fire.volume > 0 && fire.cur[c] > 0)
-					|| (inferno != null && inferno.volume > 0 && inferno.cur[c] > 0)){
+			if (ForkBlobs.at(fire, c) > 0
+					|| ForkBlobs.at(inferno, c) > 0){
 				return true;
 			}
 		}

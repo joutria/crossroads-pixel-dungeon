@@ -132,7 +132,7 @@ public class TerrainTactics {
 		}
 
 		//3: light the grass or oil under the hero, as long as the mob isn't standing in it too
-		boolean oilHere = Dungeon.level.blobs.get(Oil.class) != null && Dungeon.level.blobs.get(Oil.class).cur[hero.pos] > 0;
+		boolean oilHere = com.shatteredpixel.shatteredpixeldungeon.fork.elements.ForkBlobs.at(Oil.class, hero.pos) > 0;
 		int t = Dungeon.level.map[hero.pos];
 		boolean grass = t == Terrain.GRASS || t == Terrain.HIGH_GRASS || t == Terrain.FURROWED_GRASS;
 		if (canIgnite(mob) && (oilHere || grass) && !Dungeon.level.flamable[mob.pos]){

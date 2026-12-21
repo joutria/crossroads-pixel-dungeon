@@ -72,7 +72,7 @@ public class WaterPotions {
 	public static void douse( int cell ){
 		if (!on()) return;
 		Blob fire = Dungeon.level.blobs.get(Fire.class);
-		if (fire == null || fire.volume == 0) return;
+		if (!com.shatteredpixel.shatteredpixeldungeon.fork.elements.ForkBlobs.live(fire)) return;
 		boolean doused = false;
 		for (int n : PathFinder.NEIGHBOURS9){
 			int c = cell + n;

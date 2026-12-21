@@ -51,7 +51,7 @@ public class AshBat extends Mob {
 				int c = enemy.pos + n;
 				if (c == pos || !Dungeon.level.insideMap(c) || Dungeon.level.solid[c]) continue;
 				if (com.shatteredpixel.shatteredpixeldungeon.actors.Actor.findChar(c) != null) continue;
-				if (lava != null && lava.cur[c] > 0 && Dungeon.level.adjacent(c, away)){
+				if (com.shatteredpixel.shatteredpixeldungeon.fork.elements.ForkBlobs.at(lava, c) > 0 && Dungeon.level.adjacent(c, away)){
 					best = c;
 					break;
 				}

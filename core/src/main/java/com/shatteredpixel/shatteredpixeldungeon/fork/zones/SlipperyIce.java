@@ -43,10 +43,10 @@ public class SlipperyIce extends Blob {
 					off[cell] = 0;
 					continue;
 				}
-				if ((fire != null && fire.cur[cell] > 0) || level.solid[cell] || level.pit[cell]){
+				if (com.shatteredpixel.shatteredpixeldungeon.fork.elements.ForkBlobs.at(fire, cell) > 0 || level.solid[cell] || level.pit[cell]){
 					//melts into a puddle
 					off[cell] = 0;
-					if (fire != null && fire.cur[cell] > 0 && level.map[cell] == Terrain.EMPTY){
+					if (com.shatteredpixel.shatteredpixeldungeon.fork.elements.ForkBlobs.at(fire, cell) > 0 && level.map[cell] == Terrain.EMPTY){
 						Level.set(cell, Terrain.WATER, level);
 						GameScene.updateMap(cell);
 					}
@@ -103,7 +103,7 @@ public class SlipperyIce extends Blob {
 		Level level = Dungeon.level;
 		if (level.solid[cell] || level.pit[cell]) return;
 		SlipperyIce ice = (SlipperyIce) level.blobs.get(SlipperyIce.class);
-		if (ice != null && ice.cur[cell] >= PERMANENT) return;
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.elements.ForkBlobs.at(ice, cell) >= PERMANENT) return;
 		GameScene.add(Blob.seed(cell, 30, SlipperyIce.class));
 	}
 }

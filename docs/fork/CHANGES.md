@@ -178,11 +178,14 @@ one-line hooks marked `//fork:`.
 - Every push to master publishes a GitHub Release `build-N` (N = Actions run number) with
   `shattered-pixel-dungeon-fork.apk` (`.github/workflows/build-apk.yml`, keeps the 10 newest). Latest APK:
   `https://github.com/joutria/shattered-pixel-dungeon/releases/latest/download/shattered-pixel-dungeon-fork.apk`.
-- Debug (INDEV) APKs use `services/updates/forkUpdates` instead of `debugUpdates`: from the title screen
-  (once an hour, Wi-Fi only unless changed in Settings > Data) it reads the latest release; if its build is
-  newer than `BuildConfig.FORK_BUILD`, the "Changes" button turns into "Update". Tapping it downloads the
-  APK with DownloadManager and opens the system installer (`android/src/debug/.../ForkUpdateHook.java`).
-  Android asks once to allow installing apps from the game.
+- Debug (INDEV) APKs use `services/updates/forkUpdates` instead of `debugUpdates`: from the title screen and
+  on entering a floor (once an hour, Wi-Fi only unless changed in Settings > Data) it reads the latest
+  release; if its build is newer than `BuildConfig.FORK_BUILD`, the APK starts downloading in the background
+  with DownloadManager (`android/src/debug/.../ForkUpdateHook.java`). `fork/update/ForkUpdateBar` draws a
+  1px line along the top of every screen that fills as it downloads (hooks in `PixelScene.update/draw`) and
+  turns green when done; the game log says so. The player installs when they want: "Install update" in the
+  in-game menu (saves first) or the "Update" button on the title screen. A finished download survives
+  restarts (id kept in SharedPreferences). Android asks once to allow installing apps from the game.
 - All APKs are signed with the committed `android/fork-signing.keystore` (password `spdfork`) so a new
   build installs over the old one and keeps saves. Version name shows the build: `4.0.4-INDEV-b57`.
 

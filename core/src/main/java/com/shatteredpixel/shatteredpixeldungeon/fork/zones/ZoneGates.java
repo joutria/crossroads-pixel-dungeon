@@ -17,7 +17,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Lock;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.bombs.Bomb;
-import com.shatteredpixel.shatteredpixeldungeon.items.keys.IronKey;
+import com.shatteredpixel.shatteredpixeldungeon.items.keys.WornKey;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
@@ -34,8 +34,8 @@ import com.watabou.utils.Random;
 import java.util.ArrayList;
 
 /**
- * The locked ways into the alternate paths. Each zone's way in sits in a wall of the region's
- * second floor, marked with the zone's particles, and opens one way (ForkZones.Lock):
+ * The locked ways into the alternate paths. Each zone's way in is a gate in the top wall of a room
+ * on the region's second floor (SPD's exit gate look) and opens one way (ForkZones.Lock):
  * a key carried by one enemy, burning a barricade, two explosions, a blood price or an offering.
  * The zone's portal blob checks every turn whether the lock gave way, and then adds the way in.
  */
@@ -53,22 +53,24 @@ public class ZoneGates {
 		ForkQuests.set(zone.id + "_depth", Dungeon.depth + 1);
 		ForkQuests.set(zone.id + "_lock", wall);
 
+		//every way in is a gate in the top wall of a room, like SPD's own exits from boss floors;
+		//once open it is a dark passage down
 		switch (zone.lock){
 			case KEY:
-				Level.set(wall, Terrain.LOCKED_DOOR, level);
+				Level.set(wall, Terrain.LOCKED_EXIT, level);
 				pickKeyBearer(level, wall);
 				break;
 			case BURN:
 				Level.set(wall, Terrain.BARRICADE, level);
 				break;
 			case BLAST:
-				Level.set(wall, Terrain.WALL_DECO, level);
+				Level.set(wall, Terrain.LOCKED_EXIT, level);
 				//one bomb on the floor; the second explosion is up to you
 				int b = QuestNPC.freeCell(level, wall, 6);
 				if (b >= 0 && !live) level.drop(new Bomb(), b);
 				break;
 			case BLOOD: case OFFERING:
-				Level.set(wall, Terrain.WALL_DECO, level);
+				Level.set(wall, Terrain.LOCKED_EXIT, level);
 				Altar altar = zone.lock == Lock.BLOOD ? new BloodAltar() : new OfferingAltar();
 				altar.zoneId = zone.id;
 				altar.pos = floor;
@@ -84,32 +86,35 @@ public class ZoneGates {
 		return true;
 	}
 
-	//a plain wall with exactly one open side, next to a roomy floor cell away from the stairs
+	//a wall cell right above a roomy floor cell (walls to its sides and above), away from the stairs,
+	//so the gate reads like the exit of a room
 	private static int[] findSpot( Level level ){
 		int w = level.width();
-		for (int tries = 0; tries < 800; tries++){
-			int c = QuestNPC.freeCell(level, level.entrance(), tries < 500 ? 6 : 3);
-			if (c < 0 || level.map[c] != Terrain.EMPTY && level.map[c] != Terrain.EMPTY_DECO) continue;
-			if (level.distance(c, level.exit()) < 4) continue;
-			int open = 0;
-			for (int n : PathFinder.NEIGHBOURS8){
-				if (level.passable[c + n]) open++;
-			}
-			if (open < 5) continue;
-			for (int n : PathFinder.NEIGHBOURS4){
-				int wall = c + n;
-				int x = wall % w, y = wall / w;
-				if (x < 1 || y < 1 || x >= w - 1 || y >= level.height() - 1) continue;
-				if (level.map[wall] != Terrain.WALL) continue;
-				int sides = 0;
-				for (int m : PathFinder.NEIGHBOURS4){
-					if (level.passable[wall + m] || level.map[wall + m] == Terrain.DOOR
-							|| level.map[wall + m] == Terrain.SECRET_DOOR) sides++;
+		//strict first (a room's top wall, roomy floor below), then looser
+		for (int pass = 0; pass < 3; pass++){
+			for (int tries = 0; tries < 600; tries++){
+				int c = QuestNPC.freeCell(level, level.entrance(), pass == 0 ? 6 : 3);
+				if (c < 0 || level.map[c] != Terrain.EMPTY && level.map[c] != Terrain.EMPTY_DECO) continue;
+				if (pass < 2 && level.distance(c, level.exit()) < 4) continue;
+				int open = 0;
+				for (int n : PathFinder.NEIGHBOURS8){
+					if (level.passable[c + n]) open++;
 				}
-				if (sides == 1) return new int[]{wall, c};
+				if (open < (pass == 0 ? 5 : 3)) continue;
+				int wall = c - w;
+				if (wall / w < 1) continue;
+				if (pass < 2 ? level.map[wall] != Terrain.WALL : !isWall(level, wall)) continue;
+				if (pass < 2 && !isWall(level, wall - w)) continue;
+				if (pass < 2 && (!isWall(level, wall - 1) || !isWall(level, wall + 1))) continue;
+				return new int[]{wall, c};
 			}
 		}
 		return null;
+	}
+
+	private static boolean isWall( Level level, int cell ){
+		int t = level.map[cell];
+		return t == Terrain.WALL || t == Terrain.WALL_DECO;
 	}
 
 	//the zone whose locked way in is on this cell of the current floor, if any
@@ -127,7 +132,7 @@ public class ZoneGates {
 		if (ForkQuests.get(zone.id + "_lock") != cell || ForkQuests.get(zone.id + "_door") != Dungeon.depth) return;
 		boolean open;
 		switch (zone.lock){
-			case KEY:   open = level.map[cell] == Terrain.DOOR || level.map[cell] == Terrain.OPEN_DOOR; break;
+			case KEY:   open = level.map[cell] == Terrain.UNLOCKED_EXIT; break;
 			case BURN:  open = level.map[cell] != Terrain.BARRICADE; break;
 			case BLAST: open = ForkQuests.get(zone.id + "_blasts") >= BLASTS_NEEDED; break;
 			default:    open = ForkQuests.get(zone.id + "_paid") > 0; break;
@@ -136,9 +141,7 @@ public class ZoneGates {
 	}
 
 	public static void open( Level level, Zone zone, int cell ){
-		if (!level.passable[cell] || level.map[cell] == Terrain.EMBERS){
-			Level.set(cell, Terrain.EMPTY_SP, level);
-		}
+		Level.set(cell, Terrain.UNLOCKED_EXIT, level);
 		level.transitions.add(new LevelTransition(level, cell, LevelTransition.Type.BRANCH_EXIT,
 				Dungeon.depth + 1, zone.branch, LevelTransition.Type.BRANCH_ENTRANCE));
 		if (level == Dungeon.level){
@@ -238,7 +241,7 @@ public class ZoneGates {
 				int c = QuestNPC.freeNeighbour(Dungeon.level, lock);
 				if (c >= 0) cell = c;
 			}
-			Dungeon.level.drop(new IronKey(Dungeon.depth), cell).sprite.drop();
+			Dungeon.level.drop(new WornKey(Dungeon.depth), cell).sprite.drop();
 			GLog.p(Messages.get(this, "dropped"));
 		}
 	}

@@ -82,6 +82,11 @@ public class ForkWorld {
 			boolean up = transition.type == LevelTransition.Type.REGULAR_ENTRANCE
 					|| transition.type == LevelTransition.Type.BRANCH_ENTRANCE
 					|| transition.type == LevelTransition.Type.SURFACE; //rooms on depth 1 make a surface exit
+			//the plain stairs down on an alternate path's floor lead to the next floor of the normal path
+			if (z != null && transition.type == LevelTransition.Type.BRANCH_EXIT && transition.destBranch == 0){
+				go(transition.destDepth, 0, -1);
+				return true;
+			}
 			//an alternate path's stairs up lead back to its way in (dev menu trips have none, so they use the return spot)
 			if (up && z != null && Dungeon.depth == z.entryDepth() && ForkQuests.get(z.id + "_door") > 0){
 				go(ForkQuests.get(z.id + "_door"), 0, ForkQuests.get(z.id + "_lock"));
@@ -133,6 +138,7 @@ public class ForkWorld {
 		int entrance = level.entrance();
 		if (!main){
 			Zone z = ForkZones.current();
+			if (z != null) altPathStairs(level, z);
 			if (z != null && depth == z.entryDepth() && ForkQuests.get(ZoneQuestGiver.key(z)) == 0
 					&& ForkSettings.on(ForkSettings.Feature.QUESTS)){
 				ZoneQuestGiver g = new ZoneQuestGiver();
@@ -236,6 +242,31 @@ public class ForkWorld {
 				level.mobs.add(s);
 			}
 		}
+	}
+
+	//an alternate path's own stairs are marked with the zone's particles; its first floor also gets
+	//plain stairs down to the next floor of the normal path, so the two paths connect floor by floor
+	private static void altPathStairs( Level level, Zone z ){
+		for (LevelTransition t : level.transitions){
+			if (t.type == LevelTransition.Type.REGULAR_ENTRANCE || t.type == LevelTransition.Type.REGULAR_EXIT){
+				ForkZones.markEntrance(z, t.cell(), level);
+			}
+		}
+		if (Dungeon.depth != z.entryDepth() || z.isLastFloorDepth(Dungeon.depth)) return;
+		int cell = -1;
+		for (int tries = 0; tries < 900 && cell < 0; tries++){
+			int strict = tries < 300 ? 2 : tries < 600 ? 1 : 0;
+			int c = QuestNPC.freeCell(level, level.entrance(), 3 + 2*strict);
+			if (c < 0 || level.distance(c, level.exit()) < 3 + 2*strict) continue;
+			if (level.map[c] != Terrain.EMPTY && level.map[c] != Terrain.EMPTY_DECO && level.map[c] != Terrain.GRASS) continue;
+			int open = 0;
+			for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8) if (level.passable[c + n]) open++;
+			if (open >= 4 + 2*strict) cell = c;
+		}
+		if (cell < 0) return;
+		Level.set(cell, Terrain.EXIT, level);
+		level.transitions.add(new LevelTransition(level, cell, LevelTransition.Type.BRANCH_EXIT,
+				Dungeon.depth + 1, 0, LevelTransition.Type.REGULAR_ENTRANCE));
 	}
 
 	private static void place( Level level, Mob npc, int cell ){

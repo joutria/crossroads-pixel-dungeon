@@ -71,6 +71,10 @@ public class ForkZones {
 			return ForkQuests.get(id) >= 2;
 		}
 
+		public boolean isLastFloorDepth( int depth ){
+			return depth == entryDepth() + 1;
+		}
+
 		public boolean isLastFloor(){
 			return Dungeon.branch == branch && Dungeon.depth == entryDepth() + 1;
 		}

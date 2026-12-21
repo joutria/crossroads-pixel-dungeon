@@ -119,6 +119,17 @@ public class Captive {
 		if (!(self instanceof Mob) || !(c instanceof Hero) || self.buff(Shackles.class) == null) return false;
 		final Mob m = (Mob) self;
 		final Hero hero = (Hero) c;
+		//interact runs on the actor thread: windows (and their text) must be built on the render thread
+		com.watabou.noosa.Game.runOnRenderThread(new com.watabou.utils.Callback() {
+			@Override
+			public void call() {
+				showFreeWindow(m, hero);
+			}
+		});
+		return true;
+	}
+
+	private static void showFreeWindow( final Mob m, final Hero hero ){
 		GameScene.show(new WndOptions(m.sprite(), Messages.titleCase(Messages.get(Captive.class, "title", m.name())),
 				Messages.get(Captive.class, "ask", m.name()),
 				Messages.get(Captive.class, "free"), Messages.get(Captive.class, "leave")){
@@ -131,7 +142,6 @@ public class Captive {
 				hero.spendAndNext(FREE_TIME);
 			}
 		});
-		return true;
 	}
 
 	public static void free( Mob m ){

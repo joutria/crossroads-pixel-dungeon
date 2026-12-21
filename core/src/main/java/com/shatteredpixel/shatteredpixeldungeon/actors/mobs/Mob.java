@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyOrders;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ai.BeastCall;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
@@ -292,7 +293,8 @@ public abstract class Mob extends Char {
 		}
 		
 		enemy = chooseEnemy();
-		
+		enemy = AllyOrders.filterEnemy(this, enemy, recentlyAttackedBy); //fork: ally orders and stances
+
 		boolean enemyInFOV = enemy != null && enemy.isAlive() && fieldOfView[enemy.pos] && enemy.invisible <= 0;
 
 		//prevents action, but still updates enemy seen status
@@ -576,6 +578,12 @@ public abstract class Mob extends Char {
 		return false;
 	}
 	
+	//fork: ally orders need to ask these from outside
+	public boolean canAttackFrom( Char enemy ){ return canAttack(enemy); }
+	public void forkTarget( int cell ){ target = cell; }
+	public void forkSpend( float time ){ spend(time); }
+	public Char forkEnemy(){ return enemy; }
+
 	protected boolean canAttack( Char enemy ) {
 		if (Dungeon.level.adjacent( pos, enemy.pos )){
 			return true;
@@ -1211,7 +1219,8 @@ public abstract class Mob extends Char {
 	}
 
 	public String info(){
-		String desc = description() + ForkMobInfo.notes(this); //fork: extra notes (cunning, weaknesses)
+		String desc = com.shatteredpixel.shatteredpixeldungeon.fork.MobStatus.line(this) //fork: what it's doing right now
+				+ description() + ForkMobInfo.notes(this); //fork: extra notes (cunning, weaknesses)
 
 		for (Buff b : buffs(ChampionEnemy.class)){
 			desc += "\n\n_" + Messages.titleCase(b.name()) + "_\n" + b.desc();
@@ -1356,7 +1365,16 @@ public abstract class Mob extends Char {
 		
 		protected boolean continueWandering(){
 			enemySeen = false;
-			
+
+			//fork: allies with orders follow, hold their spot or retreat instead of roaming
+			int ordered = AllyOrders.wanderTarget(Mob.this);
+			if (ordered == AllyOrders.STAY){
+				spend( TICK );
+				return true;
+			} else if (ordered >= 0){
+				target = ordered;
+			}
+
 			int oldPos = pos;
 			if (target != -1 && getCloser( target )) {
 				spend( 1 / speed() );
@@ -1463,6 +1481,7 @@ public abstract class Mob extends Char {
 				Char oldEnemy = enemy;
 				enemy = null;
 				enemy = chooseEnemy();
+				enemy = AllyOrders.filterEnemy(Mob.this, enemy, recentlyAttackedBy); //fork: ally orders
 				if (enemy != null && enemy != oldEnemy) {
 					recursing = true;
 					boolean result = act(enemyInFOV, justAlerted);
@@ -1773,6 +1792,11 @@ public abstract class Mob extends Char {
 			} else if (mob.alignment == Alignment.ALLY
 					&& mob.intelligentAlly
 					&& Dungeon.level.distance(holdFromPos, mob.pos) <= 5){
+				level.mobs.remove( mob );
+				heldAllies.add(mob);
+
+			//fork: any ally told to follow comes along if it's close
+			} else if (AllyOrders.followsHero(mob, holdFromPos)){
 				level.mobs.remove( mob );
 				heldAllies.add(mob);
 			}

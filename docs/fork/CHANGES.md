@@ -185,3 +185,25 @@ one-line hooks marked `//fork:`.
   Android asks once to allow installing apps from the game.
 - All APKs are signed with the committed `android/fork-signing.keystore` (password `spdfork`) so a new
   build installs over the old one and keeps saves. Version name shows the build: `4.0.4-INDEV-b57`.
+
+## Allies: orders, skills, levels, gear, captives (group "Allies" in the fork settings)
+- `fork/allies/AllyOrders`: orders (follow, hold, go there / attack, roam and hunt, retreat) and stances
+  (aggressive = SPD, defensive, passive) for any ally, stored in the hidden `OrderBuff`. An ally never given
+  an order behaves as in SPD. Opened by examining an ally (`GameScene.examineObject`) or with the
+  `CommandWhistle` (handed out with the first ally of a run). Hooks: `Mob.act` and
+  `Mob.Hunting.handleUnreachableTarget` (filterEnemy), `Mob.Wandering.continueWandering` (wanderTarget),
+  `Mob.holdAllies` (followers change floors), `DirectableAlly` commands (directed / roamTarget).
+  Switch ALLY_ORDERS; ALLY_CARE (allies heal while you rest, `Hero.rest` via ForkHooks).
+- `AllySkills`: per-ally skills window with cooldowns (taunt, charge, second wind; pet skill per shape;
+  bone burst for necromancer skeletons).
+- `AllyProgress`: ally XP and levels 1-10 (`AllyData` buff), self-healing from lv 3, item pack from lv 5,
+  gear slots (collar, barding, bond charm) that only drop (3%, max 1 per floor) while you have an ally.
+  Hooks: `Char.attack` (damageMulti), `Char.damage` (incomingDamage), ForkHooks.mobDied. Switch ALLY_PROGRESS.
+- `AllySwap`: the hero's path may go through allies, swapping places on the way (`Hero.getCloser`). ALLY_SWAP.
+- `Captive`: Brogue-style shackled monster with a sleeping jailer on ~20% of main-path floors from 3 (`ForkFloor`);
+  tapping it (`Char.interact`) offers to free it. Switch CAPTIVES.
+- Tamer pet shop: crab, bat, snake (new pet shape), spider, salamander; up to two pets. Pets remember their
+  own species (`Pet.baseForm`) when a fish's change wears off.
+- `fork/MobStatus`: status line at the top of every creature's description (`Mob.info`).
+- `fork/hero/HeroDetails`: 4th tab in the hero window with combat numbers, food and resistances (`WndHero`).
+- Sprites: whistle, collar, barding, charm in `custom/items_custom.png` row 6, cols 1-4 (drawn for the fork).

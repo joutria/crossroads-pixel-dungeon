@@ -251,6 +251,7 @@ public abstract class Char extends Actor {
 	
 	//swaps places by default
 	public boolean interact(Char c){
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.allies.Captive.interact(this, c)) return true; //fork: captives
 
 		//don't allow char to swap onto hazard unless they're flying
 		//you can swap onto a hazard though, as you're not the one instigating the swap
@@ -458,6 +459,7 @@ public abstract class Char extends Actor {
 			}
 
 			dmg *= AscensionChallenge.statModifier(this);
+			dmg *= com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyProgress.damageMulti(this); //fork: ally levels and gear
 
 			//friendly endure
 			Endure.EndureTracker endure = buff(Endure.EndureTracker.class);
@@ -845,6 +847,8 @@ public abstract class Char extends Actor {
 			sprite.showStatus(CharSprite.POSITIVE, Messages.get(this, "invulnerable"));
 			return;
 		}
+
+		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyProgress.incomingDamage(this, dmg, src); //fork: ally levels and gear
 
 		if (!(src instanceof LifeLink || src instanceof Hunger) && buff(LifeLink.class) != null){
 			HashSet<LifeLink> links = buffs(LifeLink.class);

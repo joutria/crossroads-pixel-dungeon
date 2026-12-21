@@ -44,7 +44,8 @@ public class ForkSettings extends GameSettings {
 		NPCS        ( "group_npcs" ),
 		ZONES       ( "group_zones" ),
 		FATE        ( "group_fate" ),
-		CLASSES     ( "group_classes" );
+		CLASSES     ( "group_classes" ),
+		ALLIES      ( "group_allies" );
 
 		public final String key;
 		Group( String key ){ this.key = key; }
@@ -154,6 +155,17 @@ public class ForkSettings extends GameSettings {
 		FORK_CLASSES    ( "fork_classes",   true, Group.CLASSES ),
 		//one more row of backpack slots
 		BIG_BACKPACK    ( "big_backpack",   true, Group.ITEMS ),
+
+		//orders and stances for pets, summons and every other ally, with a command whistle
+		ALLY_ORDERS     ( "ally_orders",    true, Group.ALLIES ),
+		//allies near you heal while you rest
+		ALLY_CARE       ( "ally_care",      true, Group.ALLIES ),
+		//shackled prisoners you can free to fight beside you
+		CAPTIVES        ( "captives",       true, Group.ALLIES ),
+		//walking to a spot goes through allies (swapping places) instead of around them
+		ALLY_SWAP       ( "ally_swap",      true, Group.ALLIES ),
+		//allies gain experience and levels, can carry items, and wear gear that only drops while you have an ally
+		ALLY_PROGRESS   ( "ally_progress",  true, Group.ALLIES ),
 
 		//enemies you have outgrown (hero level well past theirs) get tougher
 		OVERLEVEL_MOBS  ( "overlevel_mobs", true, Group.WORLD );

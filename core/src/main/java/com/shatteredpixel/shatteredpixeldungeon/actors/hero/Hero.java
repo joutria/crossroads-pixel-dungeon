@@ -1882,7 +1882,7 @@ public class Hero extends Char {
 					passable[i] = p[i] && (v[i] || m[i]);
 				}
 
-				PathFinder.Path newpath = Dungeon.findPath(this, target, passable, fieldOfView, true);
+				PathFinder.Path newpath = com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllySwap.heroPath(this, target, passable, fieldOfView); //fork: path through allies
 				if (newpath != null && path != null && newpath.size() > 2*path.size()){
 					path = null;
 				} else {
@@ -1892,6 +1892,10 @@ public class Hero extends Char {
 
 			if (path == null) return false;
 			step = path.removeFirst();
+
+			//fork: an ally in the way swaps places with you instead of forcing a detour
+			int swapped = com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllySwap.swapStep(this, step);
+			if (swapped != 0) { if (swapped < 0) path = null; return swapped > 0; }
 
 		}
 

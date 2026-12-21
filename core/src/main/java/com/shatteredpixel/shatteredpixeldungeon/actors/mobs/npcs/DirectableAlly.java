@@ -51,11 +51,13 @@ public class DirectableAlly extends NPC {
 		movingToDefendPos = true;
 		aggro(null);
 		state = WANDERING;
+		com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyOrders.directed(this, com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyOrders.Order.GOTO, cell, null); //fork: ally orders
 	}
 
 	public void clearDefensingPos(){
 		defendingPos = -1;
 		movingToDefendPos = false;
+		com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyOrders.directed(this, com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyOrders.Order.FOLLOW, -1, null); //fork: ally orders
 	}
 
 	public void followHero(){
@@ -63,6 +65,7 @@ public class DirectableAlly extends NPC {
 		movingToDefendPos = false;
 		aggro(null);
 		state = WANDERING;
+		com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyOrders.directed(this, com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyOrders.Order.FOLLOW, -1, null); //fork: ally orders
 	}
 
 	public void targetChar( Char ch ){
@@ -70,6 +73,7 @@ public class DirectableAlly extends NPC {
 		movingToDefendPos = false;
 		aggro(ch);
 		target = ch.pos;
+		com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyOrders.directed(this, com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyOrders.Order.ATTACK, -1, ch); //fork: ally orders
 	}
 
 	@Override
@@ -136,6 +140,7 @@ public class DirectableAlly extends NPC {
 
 				int oldPos = pos;
 				target = defendingPos != -1 ? defendingPos : Dungeon.hero.pos;
+				target = com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyOrders.roamTarget(DirectableAlly.this, target); //fork: roaming allies
 				//always move towards the hero when wandering
 				if (getCloser( target )) {
 					spend( 1 / speed() );

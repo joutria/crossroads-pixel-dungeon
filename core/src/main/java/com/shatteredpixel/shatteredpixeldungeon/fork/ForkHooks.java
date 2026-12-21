@@ -122,6 +122,7 @@ public class ForkHooks {
 
 	//Mob.die, before anything else
 	public static void mobDied( Mob mob, Object cause ){
+		com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyProgress.mobDied(mob, cause);
 		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.mobDied(mob, cause);
 		Relic.onMobDeath(mob, cause);
 		com.shatteredpixel.shatteredpixeldungeon.fork.mobs.SoulEater.soulReleased(mob);
@@ -193,6 +194,7 @@ public class ForkHooks {
 	public static void heroRested( Hero hero ){
 		Oaths.rested(hero);
 		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.rested(hero);
+		com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyOrders.heroRested(hero);
 	}
 
 	//Potion.drink, Scroll.execute (read) and Wand.wandUsed: oaths that forbid them

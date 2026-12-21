@@ -999,6 +999,18 @@ public class ItemSpriteSheet {
 		assignItemRect(FORK_REMAINS_BOW, 12, 9);
 	}
 
+	//fork: the command whistle for allies, row 6 col 1 of custom/items_custom.png
+	public static final int FORK_WHISTLE          = FORK_CLASSES+17;
+	public static final int FORK_ALLY_COLLAR      = FORK_CLASSES+18;
+	public static final int FORK_ALLY_BARDING     = FORK_CLASSES+19;
+	public static final int FORK_ALLY_CHARM       = FORK_CLASSES+20;
+	static {
+		assignItemRect(FORK_WHISTLE, 13, 9);
+		assignItemRect(FORK_ALLY_COLLAR, 12, 12);
+		assignItemRect(FORK_ALLY_BARDING, 14, 11);
+		assignItemRect(FORK_ALLY_CHARM, 9, 13);
+	}
+
 	//for smaller 8x8 icons that often accompany an item sprite
 	public static class Icons {
 

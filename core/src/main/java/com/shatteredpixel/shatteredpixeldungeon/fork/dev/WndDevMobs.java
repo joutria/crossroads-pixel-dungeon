@@ -155,7 +155,8 @@ public class WndDevMobs extends Window {
 					com.shatteredpixel.shatteredpixeldungeon.fork.quests.Tamer.class,
 					com.shatteredpixel.shatteredpixeldungeon.fork.quests.Bard.class,
 					com.shatteredpixel.shatteredpixeldungeon.fork.quests.RelicTrader.class,
-					com.shatteredpixel.shatteredpixeldungeon.fork.fate.Pet.class }
+					com.shatteredpixel.shatteredpixeldungeon.fork.fate.Pet.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.allies.Captive.DevSample.class }
 	};
 
 	private static final String[] GROUP_KEYS = new String[]{

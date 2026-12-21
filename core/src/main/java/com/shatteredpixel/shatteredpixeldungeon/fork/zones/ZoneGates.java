@@ -116,15 +116,14 @@ public class ZoneGates {
 	public static Zone lockedAt( int cell ){
 		if (Dungeon.branch != 0) return null;
 		for (Zone z : Zone.values()){
-			if (ForkQuests.get(z.id + "_door") == Dungeon.depth && ForkQuests.get(z.id + "_lock") == cell
-					&& !z.sealed()) return z;
+			if (ForkQuests.get(z.id + "_door") == Dungeon.depth && ForkQuests.get(z.id + "_lock") == cell) return z;
 		}
 		return null;
 	}
 
 	//called by the zone's portal blob every turn: has the lock given way?
 	public static void check( Level level, Zone zone, int cell ){
-		if (Dungeon.branch != 0 || zone.sealed() || QuestNPC.onTransition(level, cell)) return;
+		if (Dungeon.branch != 0 || QuestNPC.onTransition(level, cell)) return;
 		if (ForkQuests.get(zone.id + "_lock") != cell || ForkQuests.get(zone.id + "_door") != Dungeon.depth) return;
 		boolean open;
 		switch (zone.lock){
@@ -151,28 +150,11 @@ public class ZoneGates {
 		}
 	}
 
-	//the normal stairs down were taken: this region's way in closes for good
-	public static void seal( Level level, Zone zone ){
-		if (zone.taken() || zone.sealed() || ForkQuests.get(zone.id + "_door") != Dungeon.depth) return;
-		ForkQuests.set(zone.id + "_sealed", 1);
-		int cell = ForkQuests.get(zone.id + "_lock");
-		for (LevelTransition t : level.transitions.toArray(new LevelTransition[0])){
-			if (t.destBranch == zone.branch) level.transitions.remove(t);
-		}
-		if (cell > 0 && cell < level.length()) Level.set(cell, Terrain.WALL, level);
-		com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob portal = level.blobs.get(zone.portal);
-		if (portal != null) portal.fullyClear();
-		for (Mob m : level.mobs.toArray(new Mob[0])){
-			if (m instanceof Altar) level.mobs.remove(m);
-		}
-		GLog.w(Messages.get(ZoneGates.class, "sealed", Messages.get(ForkZones.class, "name_" + zone.id)));
-	}
-
 	//Bomb.explode: an explosion next to a cracked wall counts towards breaking it
 	public static void explosion( int cell ){
 		if (Dungeon.branch != 0 || Dungeon.level == null) return;
 		for (Zone z : Zone.values()){
-			if (z.lock != Lock.BLAST || z.sealed() || ForkQuests.get(z.id + "_door") != Dungeon.depth) continue;
+			if (z.lock != Lock.BLAST || ForkQuests.get(z.id + "_door") != Dungeon.depth) continue;
 			int lock = ForkQuests.get(z.id + "_lock");
 			if (QuestNPC.onTransition(Dungeon.level, lock)) continue;
 			if (Dungeon.level.distance(cell, lock) <= 2){

@@ -22,6 +22,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkPortal;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates;
+import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneQuestGiver;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Bard;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Cartographer;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Gambler;
@@ -52,28 +53,12 @@ public class ForkWorld {
 		return new DeadEndLevel();
 	}
 
-	//Level.activateTransition, before anything else: ways that are closed. True = stay put.
-	public static boolean blocked( Hero hero, LevelTransition transition ){
-		Zone z = ForkZones.current();
-		//the way back from an alternate path's first floor caved in behind you
-		if (z != null && Dungeon.depth == z.entryDepth() && ForkQuests.get(z.id + "_door") > 0
-				&& hero.belongings.getItem(com.shatteredpixel.shatteredpixeldungeon.items.Amulet.class) == null
-				&& (transition.type == LevelTransition.Type.REGULAR_ENTRANCE
-					|| transition.type == LevelTransition.Type.BRANCH_ENTRANCE
-					|| transition.type == LevelTransition.Type.SURFACE)){
-			com.shatteredpixel.shatteredpixeldungeon.utils.GLog.w(
-					com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(ZoneGates.class, "no_way_back"));
-			return true;
-		}
-		return false;
-	}
-
 	//Level.activateTransition: trips into and out of the fork's side areas
 	public static boolean activate( Hero hero, LevelTransition transition ){
 		if (Dungeon.branch == 0 && transition.destBranch >= 2){
 			Zone z = ForkZones.ofBranch(transition.destBranch);
 			if (z != null){
-				//an alternate path: a one-way trip that replaces this region's next two floors
+				//an alternate path: its two floors run alongside this region's next two
 				if (ForkQuests.get(z.id) == 0){
 					ForkQuests.set(z.id, 1);
 					ForkQuests.log(z.id, Dungeon.depth);
@@ -87,28 +72,12 @@ public class ForkWorld {
 			go(transition.destDepth, transition.destBranch, -1);
 			return true;
 		}
-		if (Dungeon.branch == 0){
-			Zone z = ForkZones.forRegion(Dungeon.depth);
-			if (z != null && z.on()){
-				//the normal stairs down from the floor with the way in: the alternate path closes
-				if (transition.type == LevelTransition.Type.REGULAR_EXIT && Dungeon.depth == z.doorDepth){
-					ZoneGates.seal(Dungeon.level, z);
-				}
-				//the boss floor's stairs up lead back into the alternate path you came through
-				if (transition.type == LevelTransition.Type.REGULAR_ENTRANCE && z.taken()
-						&& Dungeon.depth == z.bossDepth() && z.entryDepth() + 1 == Dungeon.depth - 1){
-					go(Dungeon.depth - 1, z.branch, -2);
-					return true;
-				}
-			}
-			return false;
-		}
 		if (Dungeon.branch >= 2){
 			Zone z = ForkZones.current();
 			boolean up = transition.type == LevelTransition.Type.REGULAR_ENTRANCE
 					|| transition.type == LevelTransition.Type.BRANCH_ENTRANCE
 					|| transition.type == LevelTransition.Type.SURFACE; //rooms on depth 1 make a surface exit
-			//a zone's way back only opens on the ascent with the Amulet, or on dev menu trips (which have no way in)
+			//an alternate path's stairs up lead back to its way in (dev menu trips have none, so they use the return spot)
 			if (up && z != null && Dungeon.depth == z.entryDepth() && ForkQuests.get(z.id + "_door") > 0){
 				go(ForkQuests.get(z.id + "_door"), 0, ForkQuests.get(z.id + "_lock"));
 				return true;
@@ -130,12 +99,6 @@ public class ForkWorld {
 
 	//InterlevelScene.fall: which branch you land on when you fall to the next floor
 	public static int fallBranch(){
-		if (Dungeon.branch == 0){
-			//falling off the floor with the way in counts as taking the normal path
-			Zone z = ForkZones.forDepth(Dungeon.depth);
-			if (z != null && z.on() && Dungeon.level != null) ZoneGates.seal(Dungeon.level, z);
-			return 0;
-		}
 		Zone z = ForkZones.current();
 		//falling off an alternate path's last floor lands you on the boss floor
 		if (z != null && z.isLastFloor()) return 0;
@@ -157,13 +120,22 @@ public class ForkWorld {
 	}
 
 	//ForkFloor.decorate, for new main-path floors: NPCs, altars, the crack and echo portals
-	//also runs on the alternate paths' floors (main == false), so the NPCs of the floors they replace still show up
+	//also runs on the alternate paths' floors (main == false), where only the zone's own quest giver goes
 	public static void decorate( Level level ){
 		if (!(level instanceof RegularLevel) || Dungeon.bossLevel()) return;
 		boolean main = Dungeon.branch == 0;
-		if (!main && ForkZones.current() == null) return;
 		int depth = Dungeon.depth;
 		int entrance = level.entrance();
+		if (!main){
+			Zone z = ForkZones.current();
+			if (z != null && depth == z.entryDepth() && ForkQuests.get(ZoneQuestGiver.key(z)) == 0
+					&& ForkSettings.on(ForkSettings.Feature.QUESTS)){
+				ZoneQuestGiver g = new ZoneQuestGiver();
+				g.setZone(z);
+				place(level, g, QuestNPC.freeCell(level, entrance, 3));
+			}
+			return;
+		}
 
 		if (main && Oaths.on() && depth % 5 == 1){
 			int cell = QuestNPC.freeCell(level, -1, 0);
@@ -221,7 +193,7 @@ public class ForkWorld {
 
 		//each region's alternate path: a locked way in on the region's second floor
 		Zone zone = ForkZones.forDepth(depth);
-		if (main && zone != null && zone.on() && ForkQuests.get(zone.id + "_door") == 0 && !zone.taken()){
+		if (main && zone != null && zone.on() && ForkQuests.get(zone.id + "_door") == 0){
 			ZoneGates.place(level, zone, false);
 		}
 

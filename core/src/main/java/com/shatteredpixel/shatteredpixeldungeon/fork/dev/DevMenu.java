@@ -372,7 +372,7 @@ public class DevMenu {
 		com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone z
 				= com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.forRegion(Dungeon.depth);
 		if (z == null) z = com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone.CISTERNS;
-		for (String k : new String[]{"", "_sealed", "_blasts", "_paid"}){
+		for (String k : new String[]{"", "_blasts", "_paid"}){
 			com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.set(z.id + k, 0);
 		}
 		if (!com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates.place(Dungeon.level, z, true)){

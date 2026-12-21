@@ -10,14 +10,16 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 /**
  * The fork's 2-floor zones, one per region, as an alternate path (like the alternate floors
  * of The Binding of Isaac). On the second floor of each region there is a locked way in; open it
- * and go through, and the zone's two floors replace the region's 3rd and 4th floors. The zone ends
- * with a mini boss by the way out, which leads to the region's boss floor. Take the normal stairs
- * down instead and the way in closes for good. Each zone's way in opens differently (see Lock).
+ * and go through, and the zone's two floors run alongside the region's 3rd and 4th floors. The zone
+ * ends with a mini boss by the way out, which leads to the region's boss floor. Its stairs up lead
+ * back to the way in, so both paths can be walked. Each zone's way in opens differently (see Lock),
+ * and each zone has its own quest giver on its first floor (ZoneQuestGiver), worth as much as the
+ * SPD quest of the floors it runs alongside.
  * Branch 1 is SPD's (mine and vault) and branch 3 is the Echoes of the past.
  *
  * Quest progress keys, by zone id: "id" (0 = not found, 1 = entered, 2 = mini boss beaten),
  * "id_depth" (the zone's first floor), "id_door" (the floor with the way in), "id_lock" (its cell),
- * "id_sealed" (1 = the normal stairs were taken), "id_blasts" and "id_paid" (lock progress).
+ * "id_blasts" and "id_paid" (lock progress).
  */
 public class ForkZones {
 
@@ -51,11 +53,7 @@ public class ForkZones {
 			return doorDepth + 3;
 		}
 
-		public boolean sealed(){
-			return ForkQuests.get(id + "_sealed") > 0;
-		}
-
-		//the hero went in: the region's 3rd and 4th floors are the zone's this run
+		//the hero has been in
 		public boolean taken(){
 			return ForkQuests.get(id) >= 1;
 		}

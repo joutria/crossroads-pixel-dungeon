@@ -180,6 +180,7 @@ public class Armor extends EquipableItem {
 	public ArrayList<String> actions(Hero hero) {
 		ArrayList<String> actions = super.actions(hero);
 		if (seal != null) actions.add(AC_DETACH);
+		com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.socketActions(hero, this, actions); //fork: gems
 		return actions;
 	}
 
@@ -187,6 +188,7 @@ public class Armor extends EquipableItem {
 	public void execute(Hero hero, String action) {
 
 		super.execute(hero, action);
+		com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.socketExecute(hero, this, action); //fork: gems
 
 		if (action.equals(AC_DETACH) && seal != null){
 			BrokenSeal detaching = detachSeal();

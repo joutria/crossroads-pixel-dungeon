@@ -165,6 +165,29 @@ public class WndBlacksmith extends Window {
 		smith.enable(Blacksmith.Quest.favor >= 2000);
 		buttons.add(smith);
 
+		//fork: sockets. Open one more socket, or take gems out without damage
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.on()){
+			final int openCost = com.shatteredpixel.shatteredpixeldungeon.fork.fate.SmithSockets.openCost();
+			RedButton openSocket = new RedButton(Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.fate.SmithSockets.class, "open", openCost), 6){
+				@Override
+				protected void onClick() {
+					GameScene.selectItem(com.shatteredpixel.shatteredpixeldungeon.fork.fate.SmithSockets.openSelector(WndBlacksmith.this));
+				}
+			};
+			openSocket.enable(Blacksmith.Quest.favor >= openCost);
+			buttons.add(openSocket);
+
+			final int outCost = com.shatteredpixel.shatteredpixeldungeon.fork.fate.SmithSockets.REMOVE_COST;
+			RedButton takeOut = new RedButton(Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.fate.SmithSockets.class, "remove", outCost), 6){
+				@Override
+				protected void onClick() {
+					GameScene.selectItem(com.shatteredpixel.shatteredpixeldungeon.fork.fate.SmithSockets.removeSelector(WndBlacksmith.this));
+				}
+			};
+			takeOut.enable(Blacksmith.Quest.favor >= outCost);
+			buttons.add(takeOut);
+		}
+
 		RedButton cashOut = new RedButton(Messages.get(this, "cashout"), 6){
 			@Override
 			protected void onClick() {
@@ -227,7 +250,9 @@ public class WndBlacksmith extends Window {
 			titlebar.setRect( 0, 0, WIDTH, 0 );
 			add( titlebar );
 
-			RenderedTextBlock message = PixelScene.renderTextBlock( Messages.get(this, "message"), 6 );
+			RenderedTextBlock message = PixelScene.renderTextBlock( Messages.get(this, "message")
+					+ (com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.on()
+						? "\n\n" + Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.fate.SmithSockets.class, "reforge_note") : ""), 6 ); //fork: gems
 			message.maxWidth( WIDTH);
 			message.setPos(0, titlebar.bottom() + GAP);
 			add( message );
@@ -273,6 +298,7 @@ public class WndBlacksmith extends Window {
 						((EquipableItem)second).doUnequip( Dungeon.hero, false );
 					}
 					second.detachAll( Dungeon.hero.belongings.backpack );
+					com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.reforged( first, second ); //fork: gems
 
 					if (second instanceof Armor){
 						BrokenSeal seal = ((Armor) second).checkSeal();

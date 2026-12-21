@@ -48,6 +48,8 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 
 import java.util.List;
 
@@ -151,7 +153,9 @@ public class ForkHooks {
 		if (Dungeon.level == null || cause == com.shatteredpixel.shatteredpixeldungeon.levels.features.Chasm.class) return;
 		if (Random.Float() < com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.DROP_CHANCE
 				|| (Char.hasProp(mob, Char.Property.MINIBOSS) && Random.Int(2) == 0)){
-			Dungeon.level.drop(com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.randomGem(), mob.pos).sprite.drop();
+			boolean boss = Char.hasProp(mob, Char.Property.MINIBOSS) || Char.hasProp(mob, Char.Property.BOSS);
+			Dungeon.level.drop(com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.randomGem(
+					com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.randomGrade(boss)), mob.pos).sprite.drop();
 		}
 	}
 
@@ -219,6 +223,44 @@ public class ForkHooks {
 	public static void restoreItem( Item item, Bundle bundle ){
 		Relic.restore(item, bundle);
 		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.restore(item, bundle);
+	}
+
+	//MeleeWeapon/Armor actions and execute: take a gem out by hand
+	public static void socketActions( Hero hero, Item item, java.util.ArrayList<String> actions ){
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.canUnsocket(hero, item)){
+			actions.add(com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.AC_UNSOCKET);
+		}
+	}
+
+	public static void socketExecute( Hero hero, Item item, String action ){
+		if (action.equals(com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.AC_UNSOCKET)
+				&& com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.canUnsocket(hero, item)){
+			com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.unsocketWindow(item);
+		}
+	}
+
+	//ScrollOfTransmutation.changeItem (also the Water of Transmutation): gems follow the item
+	public static void transmuted( Item from, Item to ){
+		if (to != null && to != from) com.shatteredpixel.shatteredpixeldungeon.fork.fate.Sockets.transfer(from, to);
+	}
+
+	//a transmuted gem becomes another kind of the same grade
+	public static Item transmuteGem( Item item ){
+		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem g = (com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem) item;
+		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.Kind k;
+		do {
+			k = Random.element(com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.Kind.values());
+		} while (k == g.kind());
+		return com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.make(k, g.grade);
+	}
+
+	//WndBlacksmith reforge: the destroyed item's gems and opened socket move to the kept one
+	public static void reforged( Item kept, Item destroyed ){
+		int back = com.shatteredpixel.shatteredpixeldungeon.fork.fate.Sockets.transfer(destroyed, kept);
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.fate.Sockets.used(kept) > 0 && back == 0
+				&& com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.on()){
+			GLog.i(Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.fate.Sockets.class, "reforged"));
+		}
 	}
 
 	//Belongings.Backpack.capacity: one more row of slots (5 in the bag window)

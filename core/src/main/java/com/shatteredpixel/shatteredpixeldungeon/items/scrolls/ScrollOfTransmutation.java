@@ -89,6 +89,10 @@ public class ScrollOfTransmutation extends InventoryScroll {
 		} else if (item instanceof Artifact) {
 			return !item.unique;
 
+		//fork: gems
+		} else if (item instanceof com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem) {
+			return com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.on();
+
 		//all rings, wands, trinkets, seeds, and runestones
 		} else {
 			return item instanceof Ring || item instanceof Wand || item instanceof Trinket
@@ -155,7 +159,16 @@ public class ScrollOfTransmutation extends InventoryScroll {
 	}
 
 	public static Item changeItem( Item item ){
-		if (item instanceof MagesStaff) {
+		//fork: gems and sockets follow the weapon into its new form; gems can be transmuted too
+		Item result = changeItemBase(item);
+		com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.transmuted(item, result);
+		return result;
+	}
+
+	private static Item changeItemBase( Item item ){
+		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem) {
+			return com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.transmuteGem(item);
+		} else if (item instanceof MagesStaff) {
 			return changeStaff((MagesStaff) item);
 		}else if (item instanceof TippedDart){
 			return changeTippedDart( (TippedDart)item );

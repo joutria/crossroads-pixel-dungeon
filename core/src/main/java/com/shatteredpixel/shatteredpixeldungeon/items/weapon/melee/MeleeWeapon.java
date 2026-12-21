@@ -88,6 +88,7 @@ public class MeleeWeapon extends Weapon {
 		if (isEquipped(hero) && hero.heroClass == HeroClass.DUELIST){
 			actions.add(AC_ABILITY);
 		}
+		com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.socketActions(hero, this, actions); //fork: gems
 		return actions;
 	}
 
@@ -103,6 +104,7 @@ public class MeleeWeapon extends Weapon {
 	@Override
 	public void execute(Hero hero, String action) {
 		super.execute(hero, action);
+		com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.socketExecute(hero, this, action); //fork: gems
 
 		if (action.equals(AC_ABILITY)){
 			usesTargeting = false;

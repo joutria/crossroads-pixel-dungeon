@@ -389,6 +389,11 @@ public class GameScene extends PixelScene {
 		float[] buffBarRowLimits = new float[9];
 		float[] buffBarRowAdjusts = new float[9];
 
+		//fork: the pressure meter sits between the health bar and the buffs
+		com.shatteredpixel.shatteredpixeldungeon.fork.hero.PressureBar.setup( uiSize > 0,
+				largeInsetTop == 0 && insets.top > 0 ? Game.platform.getDisplayCutout().scale(1f / defaultZoom) : null );
+		int pressureShift = uiSize > 0 ? 0 : com.shatteredpixel.shatteredpixeldungeon.fork.hero.PressureBar.shift(false);
+
 		if (largeInsetTop == 0 && insets.top > 0){
 				//smaller non-notch cutouts are of varying size and may obstruct various UI elements
 				// some are small hole punches, some are huge dynamic islands
@@ -419,11 +424,11 @@ public class GameScene extends PixelScene {
 				}
 				//if the cutout is positioned to obstruct the buff bar
 				if (cutout.left < 84
-						&& cutout.top < 10
+						&& cutout.top < 10 + pressureShift
 						&& cutout.right > 32
-						&& cutout.bottom > 11) {
+						&& cutout.bottom > 11 + pressureShift) {
 					int i = 1;
-					int rowTop = 11;
+					int rowTop = 11 + pressureShift;
 					//in most cases this just obstructs one row, but dynamic island can block more =S
 					while (cutout.bottom > rowTop){
 						if (i == 1 || cutout.bottom > rowTop+2 ) { //always shorten first row
@@ -483,7 +488,7 @@ public class GameScene extends PixelScene {
 
 		boss = new BossHealthBar();
 		boss.camera = uiCamera;
-		boss.setPos( (uiCamera.width - boss.width())/2, screentop + (landscape() ? 7 : 26));
+		boss.setPos( (uiCamera.width - boss.width())/2, screentop + (landscape() ? 7 : 26 + pressureShift)); //fork: + pressureShift
 		if (buffBarRowLimits[2] != 0){
 			//if we potentially have a 3rd buff bar row, lower by 7px
 			boss.setPos(boss.left(), boss.top() + 7);
@@ -990,7 +995,8 @@ public class GameScene extends PixelScene {
 		float tagWidth = Tag.SIZE + (tagsOnLeft ? insets.left : insets.right);
 		float tagLeft = tagsOnLeft ? 0 : uiCamera.width - tagWidth;
 
-		float y = SPDSettings.interfaceSize() == 0 ? scene.toolbar.top()-2 : scene.status.top()-2;
+		float y = SPDSettings.interfaceSize() == 0 ? scene.toolbar.top()-2 : scene.status.top()-2
+				- com.shatteredpixel.shatteredpixeldungeon.fork.hero.PressureBar.shift(true); //fork: the meter raises the large pane
 		if (SPDSettings.interfaceSize() == 0){
 			if (tagsOnLeft) {
 				scene.log.setRect(tagWidth, y, uiCamera.width - tagWidth - insets.right, 0);
@@ -1007,7 +1013,7 @@ public class GameScene extends PixelScene {
 
 		float pos = scene.toolbar.top();
 		if (tagsOnLeft && SPDSettings.interfaceSize() > 0){
-			pos = scene.status.top();
+			pos = scene.status.top() - com.shatteredpixel.shatteredpixeldungeon.fork.hero.PressureBar.shift(true); //fork
 		}
 
 		if (scene.tagAttack){

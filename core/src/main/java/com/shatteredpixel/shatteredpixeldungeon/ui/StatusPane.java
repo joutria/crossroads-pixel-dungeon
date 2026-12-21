@@ -28,6 +28,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CircleArc;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
+import com.shatteredpixel.shatteredpixeldungeon.fork.hero.PressureBar;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
@@ -77,6 +78,8 @@ public class StatusPane extends Component {
 	private BusyIndicator busy;
 	private CircleArc counter;
 
+	private PressureBar pressure; //fork: null when there is no pressure meter
+
 	private boolean large;
 
 	//potentially extends the hero portrait space to avoid some cutouts
@@ -99,6 +102,12 @@ public class StatusPane extends Component {
 		if (large)  bg = new NinePatch( asset, 0, 64, 41, 39, 33, 0, 4, 0 );
 		else        bg = new NinePatch( asset, 0,  0, 82, 38, 32, 0, 5, 0 );
 		add( bg );
+
+		//fork: pressure meter under the health bar
+		if (PressureBar.shown()){
+			pressure = new PressureBar( large );
+			add( pressure );
+		}
 
 		heroPaneCutout = new NinePatch(asset, 0, 0, 5, 36, 4, 0, 0, 0);
 		heroPaneCutout.visible = false;
@@ -216,6 +225,7 @@ public class StatusPane extends Component {
 	protected void layout() {
 
 		height = large ? 39 : 38;
+		int shift = pressure == null ? 0 : PressureBar.shift(large); //fork: room for the pressure meter
 
 		float heroPaneWidth = 30 + heroPaneExtraWidth;
 
@@ -239,7 +249,7 @@ public class StatusPane extends Component {
 			exp.y = y + 30;
 
 			hp.x = shieldHP.x = Dot.x = x + 30;
-			hp.y = shieldHP.y = Dot.y = y + 19;
+			hp.y = shieldHP.y = Dot.y = y + 19 - shift;
 
 			hpText.x = hp.x + (128 - hpText.width())/2f;
 			hpText.y = hp.y + 1;
@@ -249,10 +259,11 @@ public class StatusPane extends Component {
 			expText.y = exp.y;
 			PixelScene.align(expText);
 
-			heroInfoOnBar.setRect(heroInfo.right(), y + 19, 130, 20);
+			heroInfoOnBar.setRect(heroInfo.right(), y + 19 - shift, 130, 20 + shift);
+			if (pressure != null) pressure.setPos(x + 30, y + 17 - shift);
 
 			//little extra for 14th buff
-			buffs.setRect(x + 31, y, 142, 16);
+			buffs.setRect(x + 31, y - shift, 142, 16);
 
 			busy.x = x + bg.width + 1;
 			busy.y = y + bg.height - 9;
@@ -297,7 +308,8 @@ public class StatusPane extends Component {
 			expText.y -= 0.001f; //prefer to be slightly higher
 			PixelScene.align(expText);
 
-			heroInfoOnBar.setRect(heroInfo.right(), y, 50, 9);
+			heroInfoOnBar.setRect(heroInfo.right(), y, 50, pressure == null ? 9 : 7);
+			if (pressure != null) pressure.setPos(x + heroPaneWidth, y + 7);
 
 			if (buffBarRowMaxWidths != null){
 				buffs.rowWidthLimits = buffBarRowMaxWidths;
@@ -305,7 +317,7 @@ public class StatusPane extends Component {
 			if (buffBarRowAdjusts != null){
 				buffs.rowHeightAdjusts = buffBarRowAdjusts;
 			}
-			buffs.setRect( x + heroPaneWidth + 1, y + 8, 55, 16 );
+			buffs.setRect( x + heroPaneWidth + 1, y + 8 + shift, 55, 16 );
 
 			busy.x = x + 1;
 			busy.y = y + 37;
@@ -422,6 +434,7 @@ public class StatusPane extends Component {
 	public void alpha( float value ){
 		value = GameMath.gate(0, value, 1f);
 		bg.alpha(value);
+		if (pressure != null) pressure.alpha(value);
 		heroPaneCutout.alpha(value);
 		hpCutout.alpha(value);
 		avatar.alpha(value);

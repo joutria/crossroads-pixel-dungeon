@@ -26,7 +26,7 @@ one-line hooks marked `//fork:`.
 - **Darkest Pixel Dungeon artifacts** in the loot pool (Cloak of Sheep, Cracked Coin, Eyes of the Elder,
   Gold-plated Statue, Hand of the Elder, Handle of the Abyss, Heart of Satan, Riemann's Manifold Shield,
   Hand of Midas), plus the Potion of Might, Scroll of Magical Infusion, Stunning and Blinding enchantments,
-  Well of Transmutation, pressure, day/night, Wand Guard, Glow Worm, YAPD floor feelings, water-aware
+  Well of Transmutation, pressure (meter under the health bar, `fork/hero/PressureBar.java`), day/night, Wand Guard, Glow Worm, YAPD floor feelings, water-aware
   potions, stealth by light plus the Lantern, enemies that use terrain, and relics to bless gear (max 3).
 - **Quests and NPCs** (`fork/quests/`): Sister Ash (blessings paid with relics, free one per quest),
   the Hunter (bounties on marked champions), a chained Prisoner who becomes an ally, a Lost Adventurer to

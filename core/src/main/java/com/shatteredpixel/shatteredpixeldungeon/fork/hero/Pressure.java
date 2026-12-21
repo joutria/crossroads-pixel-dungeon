@@ -134,7 +134,12 @@ public class Pressure extends Buff {
 
 	@Override
 	public int icon() {
-		return active() && value >= 20 ? BuffIndicator.TERROR : BuffIndicator.NONE;
+		return active() ? BuffIndicator.TERROR : BuffIndicator.NONE;
+	}
+
+	//BuffIndicator: the icon is only needed if there's no room for the meter, and not while calm
+	public static boolean hiddenInBuffBar( Buff buff ){
+		return buff instanceof Pressure && (PressureBar.shown() || ((Pressure) buff).value < 20);
 	}
 
 	@Override
@@ -161,7 +166,7 @@ public class Pressure extends Buff {
 
 	@Override
 	public String desc() {
-		String d = Messages.get(this, "desc", Math.round(value));
+		String d = Messages.get(this, "desc", (int)value);
 		if (value >= BREAKING) d += "\n\n" + Messages.get(this, "desc_breaking");
 		else if (nervous())    d += "\n\n" + Messages.get(this, "desc_nervous");
 		return d;

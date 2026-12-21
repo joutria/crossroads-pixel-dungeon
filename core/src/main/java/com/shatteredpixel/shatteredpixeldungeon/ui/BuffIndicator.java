@@ -198,7 +198,8 @@ public class BuffIndicator extends Component {
 
 		ArrayList<Buff> newBuffs = new ArrayList<>();
 		for (Buff buff : ch.buffs()) {
-			if (buff.icon() != NONE) {
+			if (buff.icon() != NONE
+					&& !com.shatteredpixel.shatteredpixeldungeon.fork.hero.Pressure.hiddenInBuffBar(buff)) { //fork: has its own meter
 				newBuffs.add(buff);
 			}
 		}

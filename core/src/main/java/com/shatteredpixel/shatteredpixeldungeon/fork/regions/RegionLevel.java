@@ -150,4 +150,11 @@ public class RegionLevel extends RegularLevel {
 			}
 		}
 	}
+
+	//fork: floors saved before side floors unlocked their doors get fixed when loaded
+	@Override
+	public void restoreFromBundle( com.watabou.utils.Bundle bundle ) {
+		super.restoreFromBundle(bundle);
+		com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneHelper.removeKeys(this);
+	}
 }

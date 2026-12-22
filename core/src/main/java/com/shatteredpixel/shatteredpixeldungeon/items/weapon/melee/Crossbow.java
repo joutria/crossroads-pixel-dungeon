@@ -64,6 +64,7 @@ public class Crossbow extends MeleeWeapon {
 	@Override
 	public float accuracyFactor(Char owner, Char target) {
 		if (owner.buff(Crossbow.ChargedShot.class) != null){
+			if (target == null) return Float.POSITIVE_INFINITY; //fork: no target when the hero window asks
 			Actor.add(new Actor() {
 				{ actPriority = VFX_PRIO; }
 				@Override

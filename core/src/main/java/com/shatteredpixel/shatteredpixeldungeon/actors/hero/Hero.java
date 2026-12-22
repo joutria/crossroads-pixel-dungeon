@@ -555,7 +555,7 @@ public class Hero extends Char {
 					// 3x/inf. ACC, depending on talent level
 					accuracy *= pointsInTalent(Talent.LIQUID_AGILITY) == 2 ? Float.POSITIVE_INFINITY : 3f;
 					Talent.LiquidAgilACCTracker buff = buff(Talent.LiquidAgilACCTracker.class);
-					buff.uses--;
+					if (target != null) buff.uses--; //fork: no target when the hero window asks
 				}
 			}
 		} else {
@@ -579,7 +579,7 @@ public class Hero extends Char {
 	public int defenseSkill( Char enemy ) {
 
 		if (buff(Combo.ParryTracker.class) != null){
-			if (canAttack(enemy) && !isCharmedBy(enemy)){
+			if (enemy != null && canAttack(enemy) && !isCharmedBy(enemy)){ //fork: no target when the hero window asks
 				Buff.affect(this, Combo.RiposteTracker.class).enemy = enemy;
 			}
 			return INFINITE_EVASION;
@@ -1457,7 +1457,8 @@ public class Hero extends Char {
 
 		} else if (!Dungeon.level.locked && transition != null && transition.inside(pos)) {
 
-			if (Dungeon.level.activateTransition(this, transition)){
+			if (!com.shatteredpixel.shatteredpixeldungeon.fork.ForkWorld.closed(transition) //fork: side areas
+					&& Dungeon.level.activateTransition(this, transition)){
 				curAction = null;
 			} else {
 				ready();

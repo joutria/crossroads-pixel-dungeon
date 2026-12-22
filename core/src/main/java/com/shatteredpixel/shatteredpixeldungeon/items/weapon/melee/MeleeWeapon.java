@@ -85,7 +85,7 @@ public class MeleeWeapon extends Weapon {
 	@Override
 	public ArrayList<String> actions(Hero hero) {
 		ArrayList<String> actions = super.actions(hero);
-		if (isEquipped(hero) && hero.heroClass.is(HeroClass.DUELIST) && !(this instanceof MagesStaff)){ //fork: rat king
+		if (isEquipped(hero) && hero.heroClass.is(HeroClass.DUELIST) && hasAbility()){ //fork: rat king
 			actions.add(AC_ABILITY);
 		}
 		com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.socketActions(hero, this, actions); //fork: gems
@@ -371,7 +371,7 @@ public class MeleeWeapon extends Weapon {
 		}
 
 		//the mage's staff has no ability as it can only be gained by the mage
-		if (Dungeon.hero != null && Dungeon.hero.heroClass.is(HeroClass.DUELIST) && !(this instanceof MagesStaff)){
+		if (Dungeon.hero != null && Dungeon.hero.heroClass.is(HeroClass.DUELIST) && hasAbility()){
 			info += "\n\n" + abilityInfo();
 		}
 		
@@ -381,6 +381,13 @@ public class MeleeWeapon extends Weapon {
 	
 	public String statsInfo(){
 		return Messages.get(this, "stats_desc");
+	}
+
+	//fork: other classes' starting weapons have no ability, and the Rat King can carry any of them
+	public boolean hasAbility() {
+		if (this instanceof MagesStaff) return false;
+		String info = abilityInfo();
+		return !info.isEmpty() && !info.equals(Messages.NO_TEXT_FOUND);
 	}
 
 	public String abilityInfo() {

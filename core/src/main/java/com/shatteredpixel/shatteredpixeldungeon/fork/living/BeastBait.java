@@ -107,7 +107,7 @@ public class BeastBait {
 			return EATING;
 		}
 		int step = Dungeon.findStep(mob, l.cell, Dungeon.level.passable, mob.fieldOfView, true);
-		if (step == -1){
+		if (step == -1 || Actor.findChar(step) != null){
 			l.detach();
 			return NONE;
 		}

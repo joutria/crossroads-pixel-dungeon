@@ -2,10 +2,13 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.quests;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Tengu;
 import com.shatteredpixel.shatteredpixeldungeon.fork.regions.CapturedShopkeeper;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
+import com.shatteredpixel.shatteredpixeldungeon.levels.PrisonBossLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
@@ -17,6 +20,7 @@ import com.watabou.utils.PathFinder;
 
 import java.util.ArrayDeque;
 import java.util.Arrays;
+import java.util.HashSet;
 
 /**
  * Where the fork may put characters that never move: somewhere the hero can walk to from the stairs
@@ -115,8 +119,50 @@ public class Placement {
 		return r instanceof SpecialRoom;
 	}
 
+	//Mob.restoreAllies: the closest cell nobody stands on that can be walked to from here; here if there is none
+	public static int nearestFree( Level level, int from ){
+		boolean[] seen = new boolean[level.length()];
+		ArrayDeque<Integer> queue = new ArrayDeque<>();
+		seen[from] = true;
+		queue.add(from);
+		while (!queue.isEmpty()){
+			int cell = queue.poll();
+			for (int n : PathFinder.NEIGHBOURS8){
+				int c = cell + n;
+				if (!level.insideMap(c) || seen[c] || !level.passable[c] || level.solid[c] || level.avoid[c]) continue;
+				seen[c] = true;
+				if (level.findMob(c) == null && c != Dungeon.hero.pos) return c;
+				queue.add(c);
+			}
+		}
+		return from;
+	}
+
+	//older versions could leave a barrel in the same cell as an enemy
+	private static void unstack( Level level ){
+		HashSet<Integer> taken = new HashSet<>();
+		for (Mob m : level.mobs) if (Char.hasProp(m, Char.Property.IMMOVABLE)) taken.add(m.pos);
+		for (Mob m : level.mobs.toArray(new Mob[0])){
+			if (Char.hasProp(m, Char.Property.IMMOVABLE) || m.pos < 0 || taken.add(m.pos)) continue;
+			m.pos = nearestFree(level, m.pos);
+			taken.add(m.pos);
+		}
+	}
+
+	//Tengu's bombs, fire and shockers are tied to cells of the floor he is on, but they ride on the hero:
+	//on any other floor those cells mean nothing, or don't exist, and the game would stop
+	private static void dropTenguTraps( Level level ){
+		if (level instanceof PrisonBossLevel) return;
+		for (Mob m : level.mobs) if (m instanceof Tengu) return;
+		for (Buff b : Dungeon.hero.buffs().toArray(new Buff[0])){
+			if (b instanceof Tengu.BombAbility || b instanceof Tengu.FireAbility || b instanceof Tengu.ShockerAbility) b.detach();
+		}
+	}
+
 	//Dungeon.switchLevel, before the floor's actors start: puts right what older versions left on a floor
 	public static void onSwitch( Level level ){
+		dropTenguTraps(level);
+		unstack(level);
 		if (!(level instanceof RegularLevel) || Dungeon.bossLevel()) return;
 		if (Dungeon.branch == 0) ZoneGates.repair(level);
 		boolean moved = false;
@@ -126,10 +172,12 @@ public class Placement {
 					&& !(m instanceof Tamer && inSpecialRoom(level, m.pos));
 			boolean lost = m instanceof LostAdventurer && !((LostAdventurer) m).escorting;
 			if (!npc && !lost || good(level, m.pos)) continue;
+			//look with them already gone, or the new spot could block the one they leave
+			int before = m.pos;
+			m.pos = -1;
 			int cell = nearHero(level);
-			if (cell < 0) continue;
-			m.pos = cell;
-			moved = true;
+			m.pos = cell < 0 ? before : cell;
+			moved |= cell >= 0;
 		}
 		if (moved) GLog.i(Messages.get(Placement.class, "moved"));
 	}

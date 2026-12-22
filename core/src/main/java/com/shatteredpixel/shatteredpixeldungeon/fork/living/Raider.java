@@ -98,7 +98,7 @@ public class Raider extends Thief {
 					return true;
 				}
 				int step = Dungeon.findStep(this, h.pos, Dungeon.level.passable, fieldOfView, true);
-				if (step != -1){
+				if (step != -1 && Actor.findChar(step) == null){
 					int old = pos;
 					move(step);
 					spend(1 / speed());

@@ -308,8 +308,8 @@ public class AllyOrders {
 	public static void heroRested( Hero hero ){
 		if (!ForkSettings.on(ForkSettings.Feature.ALLY_CARE) || Dungeon.level == null) return;
 		for (Mob m : Dungeon.level.mobs){
-			if (m.alignment == Char.Alignment.ENEMY && m.isAlive() && hero.fieldOfView != null
-					&& hero.fieldOfView[m.pos] && m.state == m.HUNTING) return; //no resting in a fight
+			if (m.alignment == Char.Alignment.ENEMY && m.isAlive()
+					&& Dungeon.level.heroFOV[m.pos] && m.state == m.HUNTING) return; //no resting in a fight
 		}
 		for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])){
 			if (!commandable(m) || m.HP >= m.HT) continue;

@@ -40,6 +40,7 @@ public class Lich extends RegionBoss {
 		for (int tries = 0; tries < 60; tries++){
 			int c = level.randomRespawnCell(null);
 			if (c < 0 || level.findMob(c) != null) continue;
+			if (!com.shatteredpixel.shatteredpixeldungeon.fork.quests.Placement.good(level, c)) continue;
 			if (best == -1 || level.distance(c, level.exit()) > level.distance(best, level.exit())) best = c;
 		}
 		if (best < 0) return;

@@ -7,6 +7,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.fork.fate.Pet;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Placement;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.utils.Bundlable;
@@ -82,17 +83,10 @@ public class PetFlight {
 		}
 	}
 
+	//somewhere you can walk to: a pet put behind a wall could be lost
 	private static int freeCellNear( int pos ){
-		for (int r = 1; r <= 3; r++){
-			for (int i = 0; i < Dungeon.level.length(); i++){
-				if (Dungeon.level.distance(pos, i) != r) continue;
-				if (Dungeon.level.passable[i] && !Dungeon.level.avoid[i]
-						&& Actor.findChar(i) == null && Dungeon.level.findMob(i) == null){
-					return i;
-				}
-			}
-		}
-		return -1;
+		int cell = Placement.nearestFree(Dungeon.level, pos);
+		return cell == pos ? -1 : cell;
 	}
 
 	public static int fledCount(){

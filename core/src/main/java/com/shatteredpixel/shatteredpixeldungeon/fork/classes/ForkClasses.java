@@ -277,7 +277,7 @@ public class ForkClasses {
 				&& hero.visibleEnemies() == 0){
 			return 1f + 0.1f*hero.pointsInTalent(Talent.SCOUT_TRAILBLAZER);
 		}
-		return 1f;
+		return ThirdSubs.speedMulti(hero);
 	}
 
 	//Hero.attackProc (through ForkHooks)
@@ -592,6 +592,7 @@ public class ForkClasses {
 	//Char.stealth (through ForkHooks)
 	public static float stealthBonus( Hero hero ){
 		float bonus = hero.pointsInTalent(Talent.NECRO_GRAVE_SILENCE);
+		bonus += ThirdSubs.stealthBonus(hero);
 		if (onGrass(hero.pos)) bonus += hero.pointsInTalent(Talent.ELF_SYLVAN_VEIL);
 		return bonus;
 	}

@@ -40,6 +40,11 @@ public class Door {
 			Dungeon.observe();
 			Sample.INSTANCE.play( Assets.Sounds.OPEN );
 		}
+
+		//fork: the crawler slips out of sight
+		if (Dungeon.hero != null && Dungeon.hero.pos == pos){
+			com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.slippedIn( Dungeon.hero, false );
+		}
 	}
 
 	public static void leave( int pos ) {

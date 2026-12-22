@@ -108,6 +108,7 @@ public class ForkHooks {
 	//GameScene, first visit to a floor: announce the fork's floor feelings
 	public static void floorEntered(){
 		ForkFeelings.announce();
+		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.slippedIn(Dungeon.hero, true);
 		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Heirloom.announce();
 	}
 
@@ -143,6 +144,7 @@ public class ForkHooks {
 	public static void mobDied( Mob mob, Object cause ){
 		com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyProgress.mobDied(mob, cause);
 		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.mobDied(mob, cause);
+		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.mobDied(mob, cause);
 		com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.mobDied(mob, cause);
 		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame.mobDied(mob);
 		Relic.onMobDeath(mob, cause);
@@ -212,6 +214,7 @@ public class ForkHooks {
 		damage = Relic.holyBonus(hero, enemy, damage);
 		damage = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.attackProc(hero, enemy, damage);
 		damage = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.attackProc(hero, enemy, damage);
+		damage = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.attackProc(hero, enemy, damage);
 		damage = com.shatteredpixel.shatteredpixeldungeon.fork.fate.Uniques.attackProc(hero, enemy, damage);
 		return com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.attackProc(hero, enemy, damage);
 	}
@@ -221,6 +224,7 @@ public class ForkHooks {
 		dmg = Oaths.incomingDamage(hero, dmg, src);
 		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.incomingDamage(hero, dmg, src);
 		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.incomingDamage(hero, dmg, src);
+		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.incomingDamage(hero, dmg);
 		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.fate.Uniques.incomingDamage(hero, dmg, src);
 		return com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.incomingDamage(hero, dmg, src);
 	}
@@ -239,6 +243,7 @@ public class ForkHooks {
 
 	public static void scrollRead( Item scroll ){
 		Oaths.readScroll();
+		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.scrollRead(scroll);
 	}
 
 	public static void wandZapped( Item wand ){

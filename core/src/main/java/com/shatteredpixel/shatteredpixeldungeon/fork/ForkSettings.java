@@ -184,6 +184,8 @@ public class ForkSettings extends GameSettings {
 		MOD_BOMBS       ( "mod_bombs",      true, Group.MODS ),
 		//fifteen staffs that call creatures, from Summoning PD
 		SUMMON_STAFFS   ( "summon_staffs",  true, Group.MODS ),
+		//Knight, Scribe, Crawler and Chaser, from Renewed PD
+		THIRD_SUBCLASSES ( "third_subclasses", true, Group.MODS ),
 		//helmet and shield slots, with eight helmets and five shields
 		GEAR_SLOTS      ( "gear_slots",     true, Group.MODS ),
 		//bonuses for matching helmet, shield, armor and weapon

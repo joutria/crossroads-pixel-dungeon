@@ -61,7 +61,13 @@ public enum HeroSubClass {
 	BONELORD(HeroIcon.CUST+5),
 
 	SCOUT(HeroIcon.CUST+6),
-	SHAMAN(HeroIcon.CUST+7);
+	SHAMAN(HeroIcon.CUST+7),
+
+	//fork: third subclasses for SPD's classes, from Renewed PD (see fork/classes/ThirdSubs)
+	KNIGHT(HeroIcon.CUST+20),
+	SCRIBE(HeroIcon.CUST+21),
+	CRAWLER(HeroIcon.CUST+22),
+	CHASER(HeroIcon.CUST+23);
 
 	int icon;
 

@@ -249,6 +249,12 @@ public enum Talent {
 	VINE_REACH(116, 4), THORNY_VINES(117, 4), LASTING_ROOTS(181, 4),
 	FAR_STEP(57, 4), TAILWIND(121, 4), STEP_CHAIN(19, 4),
 
+	//fork: third subclasses
+	KNIGHT_DUEL(14, 3), KNIGHT_BULWARK(9, 3), KNIGHT_RIPOSTE(15, 3),
+	SCRIBE_RUNES(6, 3), SCRIBE_WARD(35, 3), SCRIBE_INK(37, 3),
+	CRAWLER_LONG(82, 3), CRAWLER_AMBUSH(75, 3), CRAWLER_SLIP(81, 3),
+	CHASER_SCENT(105, 3), CHASER_SECOND_WIND(118, 3), CHASER_TROPHY(110, 3),
+
 	//universal T4
 	HEROIC_ENERGY(26, 4), //See icon() and title() for special logic for this one
 	//Ratmogrify T4
@@ -1222,6 +1228,18 @@ public enum Talent {
 				break;
 			case SHAMAN:
 				Collections.addAll(tierTalents, SHAMAN_STORM, SHAMAN_SPIRIT_MEND, SHAMAN_CHAIN);
+				break;
+			case KNIGHT:
+				Collections.addAll(tierTalents, KNIGHT_DUEL, KNIGHT_BULWARK, KNIGHT_RIPOSTE);
+				break;
+			case SCRIBE:
+				Collections.addAll(tierTalents, SCRIBE_RUNES, SCRIBE_WARD, SCRIBE_INK);
+				break;
+			case CRAWLER:
+				Collections.addAll(tierTalents, CRAWLER_LONG, CRAWLER_AMBUSH, CRAWLER_SLIP);
+				break;
+			case CHASER:
+				Collections.addAll(tierTalents, CHASER_SCENT, CHASER_SECOND_WIND, CHASER_TROPHY);
 				break;
 		}
 		for (Talent talent : tierTalents){

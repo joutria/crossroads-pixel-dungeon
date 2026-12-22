@@ -484,7 +484,7 @@ public class Armor extends EquipableItem {
 					lossChanceStart += 1+Dungeon.hero.pointsInTalent(Talent.RUNIC_TRANSFERENCE);
 				}
 
-				if (level() >= lossChanceStart && Random.Float(10) < Math.pow(2, level()-4)) {
+				if (!com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.keepsRunes() && level() >= lossChanceStart && Random.Float(10) < Math.pow(2, level()-4)) {
 					inscribe(null);
 				}
 			}
@@ -835,6 +835,7 @@ public class Armor extends EquipableItem {
 				multi += 0.25f + 0.25f*Dungeon.hero.pointsInTalent(Talent.AURA_OF_PROTECTION);
 			}
 
+			multi *= com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.procMulti(defender); //fork: scribe
 			return multi;
 		}
 		

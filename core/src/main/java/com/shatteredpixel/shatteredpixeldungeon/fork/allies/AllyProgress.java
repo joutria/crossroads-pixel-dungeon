@@ -42,7 +42,6 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
-import com.shatteredpixel.shatteredpixeldungeon.windows.WndBag;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
 import com.watabou.utils.Bundlable;
 import com.watabou.utils.Bundle;
@@ -356,14 +355,60 @@ public class AllyProgress {
 		GLog.i(Messages.get(AllyProgress.class, "put_on", g.name(), ally.name()));
 	}
 
-	//takes the gear in that slot back into your bag
-	public static void takeOff( Hero hero, Mob ally, int slot ){
+	//takes the gear in that slot back into your bag, if there is room
+	public static boolean takeOff( Hero hero, Mob ally, int slot ){
 		AllyData d = data(ally);
 		AllyGear worn = d.slot(slot);
-		if (worn == null) return;
+		if (worn == null || !toBag(hero, worn)) return false;
 		d.slot(slot, null);
-		if (!worn.collect()) drop(worn, hero.pos);
 		GLog.i(Messages.get(AllyProgress.class, "took_off", worn.name()));
+		return true;
+	}
+
+	private static boolean toBag( Hero hero, Item it ){
+		if (it.collect(hero.belongings.backpack)) return true;
+		GLog.w(Messages.get(AllyProgress.class, "bag_full"));
+		return false;
+	}
+
+	// ---- pack ----
+
+	//an equal stack it already carries, which more of the same can join without taking up room
+	private static Item stackFor( AllyData d, Item it ){
+		if (it.stackable) for (Item p : d.pack) if (p.isSimilar(it)) return p;
+		return null;
+	}
+
+	//ally gear is put on; anything else goes in the pack, if there is one with room
+	public static boolean canGive( Hero hero, Mob ally, Item it ){
+		if (it == null || it.isEquipped(hero) || it instanceof CommandWhistle
+				|| it instanceof com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag) return false;
+		if (it instanceof AllyGear) return true;
+		AllyData d = data(ally);
+		int size = packSize(d.lvl);
+		return size > 0 && (d.pack.size() < size || stackFor(d, it) != null);
+	}
+
+	public static boolean give( Hero hero, Mob ally, Item it ){
+		if (!canGive(hero, ally, it) || !hero.belongings.backpack.contains(it)) return false;
+		if (it instanceof AllyGear){
+			equip(hero, ally, (AllyGear) it);
+			return true;
+		}
+		AllyData d = data(ally);
+		Item stack = stackFor(d, it);
+		Item given = it.detachAll(hero.belongings.backpack);
+		if (stack != null) stack.merge(given);
+		else d.pack.add(given);
+		return true;
+	}
+
+	//it stays with the ally if your bag is full
+	public static boolean takeBack( Hero hero, Mob ally, Item it ){
+		AllyData d = data(ally);
+		if (!d.pack.contains(it) || !toBag(hero, it)) return false;
+		d.pack.remove(it);
+		return true;
 	}
 
 	public static class Collar extends AllyGear {
@@ -384,17 +429,13 @@ public class AllyProgress {
 		@Override public String desc() { return Messages.get(this, "desc", Math.max(2, 7 - buffedLvl())); }
 	}
 
-	/** Gear and pack window for one ally. */
+	/** Level and perks of one ally, with the way to its double inventory. */
 	public static class WndAllyGear extends WndOptions {
 
-		private static final int SLOTS = 3, PACK = 3;
-		private Mob ally;
-		//WndOptions builds its buttons inside its constructor, before our fields are set,
-		//so the overridden checks below read the values stashed while building the options
-		private static Mob building;
+		private final Mob ally;
 
 		public WndAllyGear( Mob ally ){
-			super(ally.sprite(), Messages.titleCase(ally.name()), body(ally), options(ally));
+			super(ally.sprite(), Messages.titleCase(ally.name()), body(ally), Messages.get(AllyProgress.class, "open_inventory"));
 			this.ally = ally;
 		}
 
@@ -412,119 +453,9 @@ public class AllyProgress {
 			return s;
 		}
 
-		private static String[] options( Mob m ){
-			building = m;
-			AllyData d = data(m);
-			String[] o = new String[SLOTS + 1];
-			String[] keys = {"slot_collar", "slot_barding", "slot_charm"};
-			for (int i = 0; i < SLOTS; i++){
-				AllyGear g = d.slot(i);
-				o[i] = Messages.get(AllyProgress.class, keys[i]) + ": "
-						+ (g == null ? Messages.get(AllyProgress.class, "empty") : Messages.titleCase(g.name()) + (g.level() > 0 ? " +" + g.level() : ""));
-			}
-			o[PACK] = Messages.get(AllyProgress.class, "pack", d.pack.size(), packSize(d.lvl));
-			return o;
-		}
-
-		@Override
-		protected boolean enabled( int index ) {
-			Mob a = ally != null ? ally : building;
-			return index != PACK || packSize(data(a).lvl) > 0 || !data(a).pack.isEmpty();
-		}
-
-		@Override
-		protected void onSelect( final int index ) {
-			if (!ally.isAlive()) return;
-			final AllyData d = data(ally);
-			final Hero hero = Dungeon.hero;
-			if (index < SLOTS){
-				AllyGear worn = d.slot(index);
-				if (worn != null){
-					takeOff(hero, ally, index);
-					GameScene.show(new WndAllyGear(ally));
-					return;
-				}
-				GameScene.selectItem(new WndBag.ItemSelector() {
-					@Override
-					public String textPrompt() {
-						return Messages.get(AllyProgress.class, "pick_gear");
-					}
-					@Override
-					public boolean itemSelectable( Item item ) {
-						return item instanceof AllyGear && ((AllyGear) item).slot() == index;
-					}
-					@Override
-					public void onSelect( Item item ) {
-						if (!(item instanceof AllyGear) || !ally.isAlive()) return;
-						equip(hero, ally, (AllyGear) item);
-						GameScene.show(new WndAllyGear(ally));
-					}
-				});
-			} else {
-				GameScene.show(new WndPack(ally));
-			}
-		}
-	}
-
-	/** What the ally carries for you: take things back or hand it more. */
-	public static class WndPack extends WndOptions {
-
-		private Mob ally;
-		//WndOptions builds its buttons inside its constructor, before our fields are set,
-		//so the overridden checks below read the values stashed while building the options
-		private static Mob building;
-
-		public WndPack( Mob ally ){
-			super(ally.sprite(), Messages.get(AllyProgress.class, "pack_title"),
-					Messages.get(AllyProgress.class, "pack_body"), options(ally));
-			this.ally = ally;
-		}
-
-		private static String[] options( Mob m ){
-			building = m;
-			AllyData d = data(m);
-			String[] o = new String[d.pack.size() + 1];
-			for (int i = 0; i < d.pack.size(); i++) o[i] = Messages.titleCase(d.pack.get(i).name())
-					+ (d.pack.get(i).quantity() > 1 ? " x" + d.pack.get(i).quantity() : "");
-			o[d.pack.size()] = Messages.get(AllyProgress.class, "give");
-			return o;
-		}
-
-		@Override
-		protected boolean enabled( int index ) {
-			AllyData d = data(ally != null ? ally : building);
-			return index < d.pack.size() || d.pack.size() < packSize(d.lvl);
-		}
-
 		@Override
 		protected void onSelect( int index ) {
-			if (!ally.isAlive()) return;
-			final AllyData d = data(ally);
-			final Hero hero = Dungeon.hero;
-			if (index < d.pack.size()){
-				Item it = d.pack.remove(index);
-				if (!it.collect()) drop(it, hero.pos);
-				GameScene.show(new WndPack(ally));
-				return;
-			}
-			GameScene.selectItem(new WndBag.ItemSelector() {
-				@Override
-				public String textPrompt() {
-					return Messages.get(AllyProgress.class, "pick_carry");
-				}
-				@Override
-				public boolean itemSelectable( Item item ) {
-					return !item.isEquipped(hero) && !(item instanceof CommandWhistle)
-							&& !(item instanceof com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag);
-				}
-				@Override
-				public void onSelect( Item item ) {
-					if (item == null || !ally.isAlive() || d.pack.size() >= packSize(d.lvl)) return;
-					Item taken = item.detachAll(hero.belongings.backpack);
-					d.pack.add(taken);
-					GameScene.show(new WndPack(ally));
-				}
-			});
+			if (ally.isAlive()) GameScene.show(new WndAllyInventory(ally));
 		}
 	}
 }

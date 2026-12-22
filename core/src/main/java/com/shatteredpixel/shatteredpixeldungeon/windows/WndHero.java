@@ -25,7 +25,6 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.SPDAction;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
-import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -42,7 +41,6 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.StatusPane;
 import com.shatteredpixel.shatteredpixeldungeon.ui.TalentButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.TalentsPane;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
-import com.shatteredpixel.shatteredpixeldungeon.utils.DungeonSeed;
 import com.watabou.input.KeyBindings;
 import com.watabou.input.KeyEvent;
 import com.watabou.noosa.Gizmo;
@@ -57,13 +55,19 @@ import java.util.Locale;
 public class WndHero extends WndTabbed {
 	
 	private static final int WIDTH		= 120;
-	private static final int HEIGHT		= 120;
+	private final int HEIGHT = height(); //fork: was always 120
 	
 	private StatsTab stats;
 	private TalentsTab talents;
 	private BuffsTab buffs;
+	private com.shatteredpixel.shatteredpixeldungeon.fork.hero.HeroDetails details; //fork
 
 	public static int lastIdx = 0;
+
+	//fork: tall phones have room for more, which saves scrolling
+	private static int height(){
+		return PixelScene.landscape() ? 120 : Math.max(120, Math.min(160, PixelScene.uiCamera.height - 90));
+	}
 
 	public WndHero() {
 		
@@ -73,6 +77,7 @@ public class WndHero extends WndTabbed {
 		
 		stats = new StatsTab();
 		add( stats );
+		stats.initialize();
 
 		talents = new TalentsTab();
 		add(talents);
@@ -112,10 +117,10 @@ public class WndHero extends WndTabbed {
 		} );
 
 		//fork: a details tab with combat numbers, hunger and resistances
-		final com.shatteredpixel.shatteredpixeldungeon.fork.hero.HeroDetails details = new com.shatteredpixel.shatteredpixeldungeon.fork.hero.HeroDetails();
+		details = new com.shatteredpixel.shatteredpixeldungeon.fork.hero.HeroDetails();
 		add( details );
 		details.setRect(0, 0, WIDTH, HEIGHT);
-		add( new IconTab( Icons.get(Icons.INFO) ) {
+		add( new IconTab( new com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite(com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet.ROUND_SHIELD) ) {
 			protected void select( boolean value ) {
 				super.select( value );
 				if (selected) { lastIdx = 3; details.refresh(); }
@@ -147,17 +152,13 @@ public class WndHero extends WndTabbed {
 		super.offset(xOffset, yOffset);
 		talents.layout();
 		buffs.layout();
+		stats.layoutList(); //fork
+		details.setPos(0, 0);
 	}
 
 	private class StatsTab extends Group {
 		
-		private static final int GAP = 6;
-		
-		private float pos;
-		
-		public StatsTab() {
-			initialize();
-		}
+		private com.shatteredpixel.shatteredpixeldungeon.fork.hero.HeroOverview overview;
 
 		public void initialize(){
 
@@ -198,65 +199,18 @@ public class WndHero extends WndTabbed {
 			infoButton.setRect(title.right(), 0, 16, 16);
 			add(infoButton);
 
-			pos = title.bottom() + 2*GAP;
-
-			int strBonus = hero.STR() - hero.STR;
-			if (strBonus > 0)           statSlot( Messages.get(this, "str"), hero.STR + " + " + strBonus );
-			else if (strBonus < 0)      statSlot( Messages.get(this, "str"), hero.STR + " - " + -strBonus );
-			else                        statSlot( Messages.get(this, "str"), hero.STR() );
-			if (hero.shielding() > 0)   statSlot( Messages.get(this, "health"), hero.HP + "+" + hero.shielding() + "/" + hero.HT );
-			else                        statSlot( Messages.get(this, "health"), (hero.HP) + "/" + hero.HT );
-			statSlot( Messages.get(this, "exp"), hero.exp + "/" + hero.maxExp() );
-
-			pos += GAP;
-
-			statSlot( Messages.get(this, "gold"), Statistics.goldCollected );
-			statSlot( Messages.get(this, "depth"), com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.deepestShown() ); //fork: floors counted with the new regions
-			if (Dungeon.daily){
-				if (!Dungeon.dailyReplay) {
-					statSlot(Messages.get(this, "daily_for"), "_" + Dungeon.customSeedText + "_");
-				} else {
-					statSlot(Messages.get(this, "replay_for"), "_" + Dungeon.customSeedText + "_");
-				}
-			} else if (!Dungeon.customSeedText.isEmpty()){
-				statSlot( Messages.get(this, "custom_seed"), "_" + Dungeon.customSeedText + "_" );
-			} else {
-				statSlot( Messages.get(this, "dungeon_seed"), DungeonSeed.convertToCode(Dungeon.seed) );
-			}
-
-			pos += GAP;
+			//fork: icons, bars and explanations instead of plain text
+			overview = new com.shatteredpixel.shatteredpixeldungeon.fork.hero.HeroOverview();
+			add(overview);
+			float top = Math.max(title.bottom(), 16) + 3;
+			//the rows share the space there is, and scroll if it is too little
+			overview.rowHeight(Math.max(18, Math.min(24, (int)((HEIGHT - top) / 5))));
+			overview.setRect(0, top, WIDTH, HEIGHT - top);
+			overview.refresh();
 		}
 
-		private void statSlot( String label, String value ) {
-
-			int size = 8;
-			RenderedTextBlock txt;
-			do {
-				txt = PixelScene.renderTextBlock( label, size );
-				size--;
-			} while (txt.width() >= WIDTH * 0.55f);
-			txt.setPos(0, pos + (6 - txt.height())/2);
-			PixelScene.align(txt);
-			add( txt );
-
-			size = 8;
-			do {
-				txt = PixelScene.renderTextBlock( value, size );
-				size--;
-			} while (txt.width() >= WIDTH * 0.45f);
-			txt.setPos(WIDTH * 0.55f, pos + (6 - txt.height())/2);
-			PixelScene.align(txt);
-			add( txt );
-			
-			pos += GAP + txt.height();
-		}
-		
-		private void statSlot( String label, int value ) {
-			statSlot( label, Integer.toString( value ) );
-		}
-		
-		public float height() {
-			return pos;
+		public void layoutList(){
+			overview.setPos(overview.left(), overview.top());
 		}
 	}
 

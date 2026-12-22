@@ -75,6 +75,12 @@ public class Fame {
 		return r;
 	}
 
+	//how much of the way from this rank to the next is done
+	public static float progress(){
+		int r = rank();
+		return (points() - needed(r)) / (float) (needed(r + 1) - needed(r));
+	}
+
 	public static String title( int rank ){
 		String s = Messages.get(Fame.class, "rank_" + Math.min(rank, NAMED));
 		return rank > NAMED ? s + " +" + (rank - NAMED) : s;
@@ -143,7 +149,7 @@ public class Fame {
 		gain(points);
 	}
 
-	//HeroDetails
+	//HeroOverview
 	public static String describe(){
 		int r = rank();
 		return Messages.get(Fame.class, "status", title(r), points(), needed(r + 1))

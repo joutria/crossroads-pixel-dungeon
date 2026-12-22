@@ -29,9 +29,7 @@ package com.shatteredpixel.shatteredpixeldungeon.fork;
  */
 public class ForkLinks {
 
-	//the repository's original name on purpose: GitHub forwards it to the current one, so it works
-	// before and after a rename
-	public static final String REPO     = "https://github.com/joutria/shattered-pixel-dungeon";
+	public static final String REPO     = "https://github.com/joutria/crossroads-pixel-dungeon";
 	public static final String RELEASES = REPO + "/releases";
 	public static final String NEW_ISSUE = REPO + "/issues/new";
 

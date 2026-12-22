@@ -98,6 +98,7 @@ public class WndGame extends Window {
 			curBtn.icon(Icons.get(Icons.RANKINGS));
 		}
 
+		if (Dungeon.hero != null && com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteMap.on()) addButton( com.shatteredpixel.shatteredpixeldungeon.fork.route.WndRouteMap.menuButton(this) ); //fork: route map
 		addButton( com.shatteredpixel.shatteredpixeldungeon.fork.WndForkSettings.menuButton(this) ); //fork: feature switches
 		if (DevMenu.enabled()) addButton( DevMenu.button(this) ); //fork: dev menu
 		addButton( com.shatteredpixel.shatteredpixeldungeon.fork.report.WndBugReport.button(this) ); //fork: bug report

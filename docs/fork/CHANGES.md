@@ -14,7 +14,7 @@ Base: SPD v4.0.4
   package (`com.shatteredpixel.shatteredpixeldungeon.indev`), the signing key and the desktop save folder
   (`DesktopLauncher.saveTitle`), or players lose their saves and updates. The game finds its repository by
   GitHub id (`ForkUpdates`, `ForkNews`), so renaming the repository is safe.
-- `Messages.getFromBundle` replaces "Shattered" with "Crossroads" in every language's texts, except keys that
+- `Messages.getFromBundle` puts the game's name in place of SPD's (also as Chinese and Korean write it), except in keys that
   start with `fork.` and the two that really are about SPD. SPD's changelogs and credits are untouched.
 - Title: `custom/title_crossroads.png` (hook in `BannerSprites`), built from SPD's own title letters. Icons:
   two crossing stairs in the colours of SPD's chest, `custom/icon_crossroads.png` in the menus.
@@ -233,7 +233,10 @@ one-line hooks marked `//fork:`.
 - Tamer pet shop: crab, bat, snake (new pet shape), spider, salamander; up to two pets. Pets remember their
   own species (`Pet.baseForm`) when a fish's change wears off.
 - `fork/MobStatus`: status line at the top of every creature's description (`Mob.info`).
-- `fork/hero/HeroDetails`: 4th tab in the hero window with combat numbers, food and resistances (`WndHero`).
+- `fork/hero/HeroDetails`: 4th tab in the hero window (`WndHero`) with combat numbers, equipment sets, resistances,
+  masteries and factions. `fork/hero/HeroOverview` fills the first tab. Both extend `StatList`: a new stat is one
+  `cell(...)` or `line(...)` with its icon, value and explanation (shown on tap). The lightning icon is ours, first
+  slot of `large_buffs_custom.png`. The window is taller in portrait when there is room.
 - Sprites: whistle, collar, barding, charm in `custom/items_custom.png` row 6, cols 1-4 (drawn for the fork).
 
 ## Gem sockets, reworked (asked by Jose 2026-12-21)
@@ -357,3 +360,11 @@ Ideas only: no art, text or code comes from those games. Code in `fork/living/`,
 - Oath PENANCE and perks WILDFIRE, RIPOSTE and SHOCKWAVE; the heirloom tells its owner's story; the fallen echo marks
   the species that killed the last hero.
 - Dev menu: `DevLiving` has a button for each of the events and characters.
+
+## Route map (asked by Jose 2026-12-22)
+Code in `fork/route/`, switch ROUTE_MAP (Interface). Opens from the floor number in the menu pane and from the game menu.
+- `RouteMap`: floors visited come from `Dungeon.generatedLevels`; the stairs taken are saved in `ForkQuests` as
+  `way_a_b` keys (hook at the end of `Dungeon.switchLevel`). Runs from before get them worked out once from the order of
+  their floors. A new path or region must be added to `RouteMap.above` and drawn in `WndRouteMap`.
+- `MapTravel`: travel to a visited floor for one scroll of teleportation, scroll of passage or beacon of returning. Not
+  from a locked floor, the mine, the vault or while carrying the Amulet, and never into quest areas or echoes.

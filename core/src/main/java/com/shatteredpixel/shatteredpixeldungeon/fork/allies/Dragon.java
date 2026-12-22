@@ -26,12 +26,14 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.allies;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.ToxicGas;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Blindness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Chill;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Frost;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Slow;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -49,6 +51,7 @@ import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Callback;
+import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
 /**
@@ -62,7 +65,8 @@ public class Dragon extends DirectableAlly {
 		WATER  (7, MagicMissile.FROST,      0x3E8FC8),
 		POISON (3, MagicMissile.POISON,     0x60C040),
 		ICE    (1, MagicMissile.FROST_CONE, 0x9CE8F0),
-		SHADOW (6, MagicMissile.SHADOW,     0x8020B0);
+		SHADOW (6, MagicMissile.SHADOW,     0x8020B0),
+		FIVE   (0, MagicMissile.FIRE,       0xF4CC5C); //the other five fused: breathes with each head in turn
 
 		final int row, bolt, color;
 
@@ -70,6 +74,10 @@ public class Dragon extends DirectableAlly {
 			this.row = row;
 			this.bolt = bolt;
 			this.color = color;
+		}
+
+		public int color(){
+			return color;
 		}
 
 		public String key(){
@@ -82,18 +90,23 @@ public class Dragon extends DirectableAlly {
 				case POISON: return Sprites.Poison.class;
 				case ICE:    return Sprites.Ice.class;
 				case SHADOW: return Sprites.Shadow.class;
+				case FIVE:   return Sprites.Five.class;
 				default:     return Sprites.Fire.class;
 			}
 		}
 	}
 
 	public static final int RANGE = 4;
+	//in the order they breathe
+	public static final Kind[] HEADS = { Kind.FIRE, Kind.WATER, Kind.POISON, Kind.ICE, Kind.SHADOW };
 
 	private Kind kind = Kind.FIRE;
 	private int lvl = 1;
 	//turns until it can breathe again
 	private int breath = 0;
 	private int check = 0;
+	//which of the five heads breathes next
+	private int head = 0;
 
 	{
 		spriteClass = Sprites.Fire.class;
@@ -122,6 +135,10 @@ public class Dragon extends DirectableAlly {
 			case POISON: immunities.add(ToxicGas.class); immunities.add(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Poison.class); break;
 			case WATER:  immunities.add(Burning.class); break;
 			case SHADOW: immunities.add(Blindness.class); break;
+			case FIVE:
+				immunities.addAll(java.util.Arrays.asList(Burning.class, ToxicGas.class, Chill.class, Frost.class, Blindness.class,
+						com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Poison.class));
+				break;
 		}
 	}
 
@@ -129,6 +146,7 @@ public class Dragon extends DirectableAlly {
 	private void scale(){
 		lvl = Dungeon.hero == null ? 1 : Dungeon.hero.lvl;
 		int ht = 14 + 7 * lvl / 2;
+		if (kind == Kind.FIVE) ht *= 2;
 		if (ht != HT){
 			float ratio = HT > 0 ? HP / (float) HT : 1f;
 			HT = ht;
@@ -169,7 +187,7 @@ public class Dragon extends DirectableAlly {
 
 	@Override
 	public String description(){
-		return Messages.get(this, "desc") + "\n\n" + Messages.get(this, "breath_" + kind.key());
+		return Messages.get(this, kind == Kind.FIVE ? "desc_five" : "desc") + "\n\n" + Messages.get(this, "breath_" + kind.key());
 	}
 
 	@Override
@@ -179,12 +197,25 @@ public class Dragon extends DirectableAlly {
 
 	@Override
 	public int damageRoll(){
-		return Random.NormalIntRange(1 + lvl / 3, 4 + lvl * 9 / 10);
+		int dmg = Random.NormalIntRange(1 + lvl / 3, 4 + lvl * 9 / 10);
+		return kind == Kind.FIVE ? Math.round(dmg * 1.5f) : dmg;
 	}
 
 	@Override
 	public int drRoll(){
 		return super.drRoll() + Random.NormalIntRange(0, 1 + lvl / 4);
+	}
+
+	//like the card it nods to, elemental creatures can hardly beat it
+	@Override
+	public void damage( int dmg, Object src ){
+		if (kind == Kind.FIVE && dmg > 1 && src instanceof Char && elemental((Char) src)) dmg = (dmg + 1) / 2;
+		super.damage(dmg, src);
+	}
+
+	private static boolean elemental( Char ch ){
+		return Char.hasProp(ch, Property.FIERY) || Char.hasProp(ch, Property.ICY)
+				|| Char.hasProp(ch, Property.ELECTRIC) || Char.hasProp(ch, Property.ACIDIC);
 	}
 
 	private boolean canBreathe( Char enemy ){
@@ -200,16 +231,17 @@ public class Dragon extends DirectableAlly {
 	@Override
 	protected boolean doAttack( final Char enemy ){
 		if (!canBreathe(enemy)) return super.doAttack(enemy);
-		breath = 5;
+		breath = kind == Kind.FIVE ? 3 : 5;
+		final Kind element = kind == Kind.FIVE ? HEADS[head++ % HEADS.length] : kind;
 		if (sprite == null || sprite.parent == null || enemy.sprite == null || !(sprite.visible || enemy.sprite.visible)){
-			breathe(enemy);
+			breathe(enemy, element);
 			return true;
 		}
 		sprite.zap(enemy.pos);
-		MagicMissile.boltFromChar(sprite.parent, kind.bolt, sprite, enemy.pos, new Callback(){
+		MagicMissile.boltFromChar(sprite.parent, element.bolt, sprite, enemy.pos, new Callback(){
 			@Override
 			public void call(){
-				breathe(enemy);
+				breathe(enemy, element);
 				next();
 			}
 		});
@@ -217,18 +249,28 @@ public class Dragon extends DirectableAlly {
 		return false;
 	}
 
-	private void breathe( Char enemy ){
+	private void breathe( Char enemy, Kind element ){
 		spend(attackDelay());
-		if (!enemy.isAlive()) return;
+		if (kind == Kind.FIVE){
+			//big enough to catch whoever stands next to the target
+			for (int n : PathFinder.NEIGHBOURS8){
+				Char near = Actor.findChar(enemy.pos + n);
+				if (near != null && near != this && near.alignment == Alignment.ENEMY) burn(near, element, 0.5f);
+			}
+		}
+		if (enemy.isAlive()) burn(enemy, element, 1f);
+	}
+
+	private void burn( Char enemy, Kind element, float power ){
 		if (!hit(this, enemy, true)){
 			if (enemy.sprite != null) enemy.sprite.showStatus(CharSprite.NEUTRAL, enemy.defenseVerb());
 			return;
 		}
-		float multi = AllyProgress.damageMulti(this) * com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.allyDamage();
+		float multi = power * AllyProgress.damageMulti(this) * com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.allyDamage();
 		enemy.damage(Math.max(1, Math.round(damageRoll() * multi)), this);
-		if (enemy.sprite != null && enemy.sprite.visible) enemy.sprite.burst(0xFF000000 | kind.color, 6);
+		if (enemy.sprite != null && enemy.sprite.visible) enemy.sprite.burst(0xFF000000 | element.color, 6);
 		if (!enemy.isAlive()) return;
-		switch (kind){
+		switch (element){
 			case FIRE:
 				if (!Dungeon.level.water[enemy.pos]) Buff.affect(enemy, Burning.class).reignite(enemy, 4f);
 				break;
@@ -268,6 +310,7 @@ public class Dragon extends DirectableAlly {
 		super.storeInBundle(bundle);
 		bundle.put("kind", kind);
 		bundle.put("breath", breath);
+		bundle.put("head", head % HEADS.length);
 	}
 
 	@Override
@@ -275,6 +318,7 @@ public class Dragon extends DirectableAlly {
 		setKind(bundle.getEnum("kind", Kind.class));
 		super.restoreFromBundle(bundle);
 		breath = bundle.getInt("breath");
+		head = bundle.getInt("head");
 		lvl = Dungeon.hero == null ? 1 : Dungeon.hero.lvl;
 		defenseSkill = 5 + lvl;
 	}
@@ -295,5 +339,12 @@ public class Dragon extends DirectableAlly {
 		public static class Poison extends Base { public Poison(){ super(Kind.POISON); } }
 		public static class Ice extends Base { public Ice(){ super(Kind.ICE); } }
 		public static class Shadow extends Base { public Shadow(){ super(Kind.SHADOW); } }
+
+		public static class Five extends ForkMobSprite {
+			public Five(){
+				super();
+				setup("custom/mods/dragon_five.png", 32, 26, f(0, 0, 1, 1), 4, f(2, 3, 4, 3), f(5, 6, 7, 0), f(8, 9, 10, 11));
+			}
+		}
 	}
 }

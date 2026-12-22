@@ -753,15 +753,21 @@ azul en el suelo para que no los confundas con los salvajes.
 </tr>
 </table>
 
+<img align="right" hspace="8" src="docs/guia/pantallas/ally-bag.png" alt="La carga de una mascota y tu mochila en la misma ventana" width="26%">
+
 - **Órdenes:** mantén pulsado a un aliado, o usa el silbato, para que te siga, espere, ataque, explore o se retire. No
   gasta turnos.
 - **Niveles:** ganan experiencia hasta el nivel 10 y eligen habilidades en un árbol. Desde el 5 cargan objetos, y las
   mascotas huyen en vez de morir.
+- **Equipo y carga:** cada aliado tiene su pestaña en tu mochila, con sus cosas y las tuyas en la misma ventana. Toca un
+  objeto para pasarlo al otro lado.
 - **Peces:** pesca con la caña y dales de comer. Los comunes curan, los raros las transforman un tiempo y el dorado las
   deja así para siempre.
 - **Cautivos:** en algunos pisos hay monstruos encadenados. Libéralos y pelearán contigo.
 - **Mercenarios:** en los pisos 3, 13, 23, 33 y 43 un reclutador ofrece espadachín, arquera, mago de hielo y sanador. Los
   mejores solo siguen a héroes con fama.
+
+<br clear="right">
 
 ## Personajes
 

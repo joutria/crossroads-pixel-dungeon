@@ -57,7 +57,7 @@ public class ForkRecipes {
 	private static final ForkRecipe[] ALL = {
 			new FisherStewRecipe(), new CampFeastRecipe(), new CalmTeaRecipe(), new TreatRecipe(), new BaitRecipe(),
 			new OilRecipe(), new BarrelRecipe(), new RecastGems(), new MeltStaff(), new BladeOilRecipe(),
-			new HolyWaterRecipe(), new WeatherRecipe(), new GemCollar(), new MeltGear()
+			new HolyWaterRecipe(), new WeatherRecipe(), new GemCollar(), new MeltGear(), new MeltPiece()
 	};
 
 	//Recipe.findRecipes
@@ -71,7 +71,7 @@ public class ForkRecipes {
 
 	//Recipe.usableInRecipe: equipment that SPD keeps out of the pot; never what you are wearing
 	public static boolean usable( Item item ){
-		return on() && (item instanceof SummonStaff || item instanceof Gear) && meltable(item);
+		return on() && (item instanceof SummonStaff || item instanceof Gear || MeltPiece.piece(item)) && meltable(item);
 	}
 
 	private static boolean meltable( Item item ){
@@ -82,7 +82,7 @@ public class ForkRecipes {
 	public static void skipWorn( ArrayList<Item> found ){
 		for (int i = found.size() - 1; i >= 0; i--){
 			Item item = found.get(i);
-			if ((item instanceof SummonStaff || item instanceof Gear) && item.isEquipped(Dungeon.hero)) found.remove(i);
+			if ((item instanceof SummonStaff || item instanceof Gear || MeltPiece.piece(item)) && item.isEquipped(Dungeon.hero)) found.remove(i);
 		}
 	}
 
@@ -421,6 +421,60 @@ public class ForkRecipes {
 		}
 	}
 
+	/**
+	 * Recycling a weapon or armor: its gems come back intact, a good enchantment or glyph is kept
+	 * as a rune to put on another piece, and the metal is liquid metal (as for helmets and shields).
+	 * Upgrades and blessings are lost. Class armor and unique items can't be melted.
+	 */
+	private static class MeltPiece extends Melt {
+		@Override public int cost( ArrayList<Item> ingredients ){ return 4; }
+
+		static boolean piece( Item i ){
+			return (i instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon
+					|| i instanceof com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor)
+					&& !(i instanceof com.shatteredpixel.shatteredpixeldungeon.items.armor.ClassArmor)
+					&& !(i instanceof com.shatteredpixel.shatteredpixeldungeon.fork.fate.Uniques.Unique)
+					&& !(i instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff)
+					&& !(i instanceof SummonStaff);
+		}
+
+		@Override boolean is( Item i ){ return piece(i); }
+		@Override Item product(){ return new LiquidMetal(); }
+
+		static int tier( Item i ){
+			if (i instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon)
+				return ((com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon) i).tier;
+			return ((com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor) i).tier;
+		}
+
+		//like the helmets and shields: as much as two thrown weapons of its tier
+		@Override int amount( Item i ){
+			return (int) Math.round(10 * (tier(i) + 1) * Math.pow(1.35, Math.max(0, Math.min(5, i.level()))));
+		}
+
+		@Override void melted( Item i ){
+			Sockets.giveBack(Sockets.removeAll(i));
+			com.shatteredpixel.shatteredpixeldungeon.fork.fate.EnchantEssence rune =
+					com.shatteredpixel.shatteredpixeldungeon.fork.fate.EnchantEssence.of(i);
+			if (rune != null){
+				if (!rune.collect()) Dungeon.level.drop(rune, Dungeon.hero.pos).sprite.drop();
+				com.shatteredpixel.shatteredpixeldungeon.utils.GLog.p(Messages.get(ForkRecipes.class, "rune_kept", rune.name()));
+			}
+			if (i instanceof com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor){
+				com.shatteredpixel.shatteredpixeldungeon.items.BrokenSeal seal =
+						((com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor) i).checkSeal() != null
+						? ((com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor) i).detachSeal() : null;
+				if (seal != null && !seal.collect()) Dungeon.level.drop(seal, Dungeon.hero.pos).sprite.drop();
+			}
+		}
+	}
+
+	public static class AnyPiece extends Item {
+		{ image = ItemSpriteSheet.WEAPON_HOLDER; }
+		@Override public boolean isSimilar( Item item ){ return MeltPiece.piece(item) && usable(item); }
+		@Override public String info(){ return ""; }
+	}
+
 	//------------------------------------------------------------------
 	// the guide
 
@@ -468,6 +522,8 @@ public class ForkRecipes {
 		ForkRecipe staff = new MeltStaff(), gear = new MeltGear();
 		if (staff.enabled()) list.add(new QuickRecipe(staff, items(new AnyStaff()), new PactSap()));
 		if (gear.enabled()) list.add(new QuickRecipe(gear, items(new AnyGear()), new LiquidMetal()));
+		ForkRecipe piece = new MeltPiece();
+		if (piece.enabled()) list.add(new QuickRecipe(piece, items(new AnyPiece()), new LiquidMetal()));
 		return list;
 	}
 

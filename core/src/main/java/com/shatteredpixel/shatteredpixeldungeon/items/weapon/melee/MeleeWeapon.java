@@ -89,6 +89,7 @@ public class MeleeWeapon extends Weapon {
 			actions.add(AC_ABILITY);
 		}
 		com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.socketActions(hero, this, actions); //fork: gems
+		com.shatteredpixel.shatteredpixeldungeon.fork.hero.DualStrike.actions(hero, this, actions); //fork: double strike
 		return actions;
 	}
 
@@ -112,6 +113,7 @@ public class MeleeWeapon extends Weapon {
 	public void execute(Hero hero, String action) {
 		super.execute(hero, action);
 		com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.socketExecute(hero, this, action); //fork: gems
+		com.shatteredpixel.shatteredpixeldungeon.fork.hero.DualStrike.execute(hero, action); //fork: double strike
 
 		if (action.equals(AC_ABILITY)){
 			usesTargeting = false;
@@ -376,6 +378,7 @@ public class MeleeWeapon extends Weapon {
 		}
 		
 		info += com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.itemInfo(this); //fork: gems
+		info += com.shatteredpixel.shatteredpixeldungeon.fork.hero.DualStrike.info(this); //fork: double strike
 		return info;
 	}
 	

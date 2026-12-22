@@ -362,3 +362,11 @@ Ideas only: no art, text or code comes from those games. Code in `fork/living/`,
 - Oath PENANCE and perks WILDFIRE, RIPOSTE and SHOCKWAVE; the heirloom tells its owner's story; the fallen echo marks
   the species that killed the last hero.
 - Dev menu: `DevLiving` has a button for each of the events and characters.
+
+## Route map (asked by Jose 2026-12-22)
+Code in `fork/route/`, switch ROUTE_MAP (Interface). Opens from the floor number in the menu pane and from the game menu.
+- `RouteMap`: floors visited come from `Dungeon.generatedLevels`; the stairs taken are saved in `ForkQuests` as
+  `way_a_b` keys (hook at the end of `Dungeon.switchLevel`). Runs from before get them worked out once from the order of
+  their floors. A new path or region must be added to `RouteMap.above` and drawn in `WndRouteMap`.
+- `MapTravel`: travel to a visited floor for one scroll of teleportation, scroll of passage or beacon of returning. Not
+  from a locked floor, the mine, the vault or while carrying the Amulet, and never into quest areas or echoes.

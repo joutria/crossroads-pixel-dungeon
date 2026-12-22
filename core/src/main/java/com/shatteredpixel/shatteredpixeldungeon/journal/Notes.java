@@ -334,6 +334,11 @@ public class Notes {
 		
 		public int branch(){ return key.branch; } //fork
 
+		//fork: which floor the key belongs to, for the route map
+		public boolean isFor( int depth, int branch ){
+			return key.depth == depth && key.branch == branch;
+		}
+
 		public Class<? extends Key> type(){
 			return key.getClass();
 		}

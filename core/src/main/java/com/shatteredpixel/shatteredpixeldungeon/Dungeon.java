@@ -500,6 +500,7 @@ public class Dungeon {
 		com.shatteredpixel.shatteredpixeldungeon.fork.regions.ShopRepair.onSwitch(level); //fork: shops missed by older saves
 		com.shatteredpixel.shatteredpixeldungeon.fork.quests.Placement.onSwitch(level); //fork: characters in the way and locks without a solution, in older saves
 		com.shatteredpixel.shatteredpixeldungeon.fork.living.Living.onSwitch(level); //fork: torches, daylight and frozen water
+		com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteMap.onSwitch(); //fork: the stairs taken, for the route map
 
 		if (hero.buff(AscensionChallenge.class) != null){
 			hero.buff(AscensionChallenge.class).onLevelSwitch();

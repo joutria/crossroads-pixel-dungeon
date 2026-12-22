@@ -108,7 +108,7 @@ public class WndInfoItem extends Window {
 		IconTitle titlebar = new IconTitle( item );
 		titlebar.color( color );
 		
-		RenderedTextBlock txtInfo = PixelScene.renderTextBlock( item.info(), 6 );
+		RenderedTextBlock txtInfo = PixelScene.renderTextBlock( item.info() + com.shatteredpixel.shatteredpixeldungeon.fork.fate.Heirloom.story(item), 6 ); //fork: heirlooms tell who carried them
 		
 		layoutFields(titlebar, txtInfo);
 	}

@@ -50,6 +50,7 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.Lightning;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SparkParticle;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
+import com.shatteredpixel.shatteredpixeldungeon.fork.living.FriendlyFire;
 import com.shatteredpixel.shatteredpixeldungeon.fork.elements.ExplosiveBarrel;
 import com.shatteredpixel.shatteredpixeldungeon.fork.elements.Oil;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
@@ -107,7 +108,8 @@ public class TerrainTactics {
 		//1: an explosive barrel right next to the hero, and far enough from the mob
 		for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])){
 			if (canShoot(mob) && m instanceof ExplosiveBarrel && Dungeon.level.adjacent(m.pos, hero.pos)
-					&& Dungeon.level.distance(m.pos, mob.pos) >= 2 && mob.fieldOfView[m.pos]){
+					&& Dungeon.level.distance(m.pos, mob.pos) >= 2 && mob.fieldOfView[m.pos]
+					&& !FriendlyFire.holdsBack(mob, m.pos, 2, null)){
 				announce(mob, "barrel");
 				if (mob.sprite != null && mob.sprite.parent != null){
 					MagicMissile.boltFromChar(mob.sprite.parent, canIgnite(mob) ? MagicMissile.FIRE : MagicMissile.MAGIC_MISSILE,
@@ -120,7 +122,8 @@ public class TerrainTactics {
 
 		//2: charge up to shock the water the hero stands in (it fires next turn, see releaseShock)
 		if (ForkSettings.on(ForkSettings.Feature.WATER_SHOCK) && canShock(mob)
-				&& Dungeon.level.water[hero.pos] && !Dungeon.level.water[mob.pos] && !hero.flying){
+				&& Dungeon.level.water[hero.pos] && !Dungeon.level.water[mob.pos] && !hero.flying
+				&& !FriendlyFire.holdsBack(mob, hero.pos, 2, Electricity.class)){
 			Buff.affect(mob, Charging.class, 3f);
 			if (mob.sprite != null && Dungeon.level.heroFOV[mob.pos]){
 				announce(mob, "charge");
@@ -135,7 +138,8 @@ public class TerrainTactics {
 		boolean oilHere = com.shatteredpixel.shatteredpixeldungeon.fork.elements.ForkBlobs.at(Oil.class, hero.pos) > 0;
 		int t = Dungeon.level.map[hero.pos];
 		boolean grass = t == Terrain.GRASS || t == Terrain.HIGH_GRASS || t == Terrain.FURROWED_GRASS;
-		if (canIgnite(mob) && (oilHere || grass) && !Dungeon.level.flamable[mob.pos]){
+		if (canIgnite(mob) && (oilHere || grass) && !Dungeon.level.flamable[mob.pos]
+				&& !FriendlyFire.holdsBack(mob, hero.pos, 1, Fire.class)){
 			announce(mob, "ignite");
 			MagicMissile.boltFromChar(mob.sprite.parent, MagicMissile.FIRE, mob.sprite, hero.pos, null);
 			GameScene.add(Blob.seed(hero.pos, 4, Fire.class));

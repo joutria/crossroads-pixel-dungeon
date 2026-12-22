@@ -1,6 +1,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.quests;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.fork.echoes.Chronicler;
 import com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoShard;
@@ -38,7 +39,8 @@ public class ForkQuests {
 		CARTOGRAPHER ( Feature.NPC_CARTOGRAPHER, "cartographer", Cartographer.class, 3, true ),
 		TAMER        ( Feature.NPC_TAMER,        "tamer",        Tamer.class, 4, true ),
 		BARD         ( Feature.NPC_BARD,         "bard",         Bard.class, 4, true ),
-		RELIC_TRADER ( Feature.NPC_RELIC_TRADER, "relic_trader", RelicTrader.class, 5, true );
+		RELIC_TRADER ( Feature.NPC_RELIC_TRADER, "relic_trader", RelicTrader.class, 5, true ),
+		TWINS        ( Feature.TWIN_ALTARS,      "twins",        com.shatteredpixel.shatteredpixeldungeon.fork.living.TwinAltar.class, 4, false );
 
 		public final Feature feature;
 		//name of their quest in the journal, and of their floor ("floor_<id>")
@@ -143,10 +145,25 @@ public class ForkQuests {
 		Random.popGenerator();
 	}
 
+	//same again for the twin altars, for runs saved before them
+	private static void pickLiving(){
+		if (progress.containsKey("picked_living")) return;
+		progress.put("picked_living", 1);
+		Random.pushGenerator(Dungeon.seed + 11279);
+		present[Npc.TWINS.ordinal()] = true;
+		int p;
+		//in a run already past the usual floors, a bit further down
+		int from = Math.min(18, Math.max(6, Statistics.deepestFloor + 1));
+		do { p = Random.IntRange(from, 19); } while (p % 5 == 0);
+		set("floor_twins", p);
+		Random.popGenerator();
+	}
+
 	public static boolean present( Npc npc ){
 		if (!ForkSettings.on(Feature.QUESTS)) return false;
 		pick();
 		pickExtra();
+		pickLiving();
 		return present[npc.ordinal()] && ForkSettings.on(feature(npc));
 	}
 
@@ -157,6 +174,7 @@ public class ForkQuests {
 	public static int get( String key ){
 		pick();
 		pickExtra();
+		pickLiving();
 		Integer v = progress.get(key);
 		return v == null ? 0 : v;
 	}

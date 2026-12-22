@@ -92,6 +92,20 @@ public class QuestMark extends Buff {
 
 	//picks an enemy on this floor (or makes one), turns it into a champion and marks it
 	public static Mob markTarget( String questKey, int near, boolean champion ){
+		return markTarget(questKey, near, champion, null);
+	}
+
+	//the marked enemy of a quest, if it is on this floor
+	public static Mob target( String questKey ){
+		for (Mob m : Dungeon.level.mobs){
+			QuestMark mark = m.buff(QuestMark.class);
+			if (mark != null && mark.questKey.equals(questKey) && m.isAlive()) return m;
+		}
+		return null;
+	}
+
+	//with a species: one of those if there is any, or a new one
+	public static Mob markTarget( String questKey, int near, boolean champion, Class<? extends Mob> species ){
 		Mob target = null;
 		java.util.ArrayList<Mob> candidates = new java.util.ArrayList<>();
 		for (Mob m : Dungeon.level.mobs){
@@ -101,10 +115,16 @@ public class QuestMark extends Buff {
 				candidates.add(m);
 			}
 		}
+		if (species != null){
+			java.util.ArrayList<Mob> same = new java.util.ArrayList<>();
+			for (Mob m : candidates) if (m.getClass() == species) same.add(m);
+			candidates = same;
+		}
 		if (!candidates.isEmpty()){
 			target = Random.element(candidates);
 		} else {
-			target = Dungeon.level.createMob();
+			if (species != null) target = com.watabou.utils.Reflection.newInstance(species);
+			if (target == null) target = Dungeon.level.createMob();
 			if (target == null) return null;
 			int cell = QuestNPC.freeCell(Dungeon.level, near, 6);
 			if (cell < 0) return null;

@@ -42,6 +42,7 @@ public class ShopRescue {
 	public static int price( int price ){
 		Region r = ForkRegions.current();
 		if (r != null && rescued(r)) return Math.max(1, price * 4 / 5);
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.living.FloorEvents.shopSaved()) return Math.max(1, price * 4 / 5);
 		return price;
 	}
 

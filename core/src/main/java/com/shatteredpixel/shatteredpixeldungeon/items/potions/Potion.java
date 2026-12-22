@@ -340,6 +340,7 @@ public class Potion extends Item {
 	
 	public void shatter( int cell ) {
 		WaterPotions.douse( cell ); //fork: potions put out fire
+		com.shatteredpixel.shatteredpixeldungeon.fork.living.LightSpots.douse( cell ); //fork: and torches
 		splash( cell );
 		if (Dungeon.level.heroFOV[cell]) {
 			GLog.i( Messages.get(Potion.class, "shatter") );

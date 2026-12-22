@@ -67,6 +67,8 @@ public class DayNight extends Buff {
 	}
 
 	public static Phase phase(){
+		//a dead sun: always night
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.living.BossLegacy.darkSun()) return Phase.NIGHT;
 		int t = (int)(Statistics.duration % DAY_LENGTH);
 		if (t >= MIDNIGHT_START) return Phase.MIDNIGHT;
 		if (t >= NIGHT_START) return Phase.NIGHT;
@@ -87,12 +89,13 @@ public class DayNight extends Buff {
 			if (phase() == Phase.MIDNIGHT) sight = Math.min(sight, Math.max(2, base - 4));
 		}
 		if (Lantern.lit(hero)) sight = Math.max(sight, Math.max(base, Light.DISTANCE));
-		return sight;
+		return com.shatteredpixel.shatteredpixeldungeon.fork.living.FloorWeather.sight(sight);
 	}
 
 	@Override
 	public boolean act() {
 		if (target == Dungeon.hero) com.shatteredpixel.shatteredpixeldungeon.fork.oaths.Oaths.offerOwed();
+		if (target == Dungeon.hero) com.shatteredpixel.shatteredpixeldungeon.fork.living.Living.tick((Hero) target);
 		Phase p = phase();
 		if (active() && lastPhase != null && p != lastPhase && target == Dungeon.hero){
 			GLog.i( Messages.get(this, "now_" + p.name().toLowerCase()) );
@@ -140,6 +143,9 @@ public class DayNight extends Buff {
 
 	@Override
 	public String desc() {
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.living.BossLegacy.darkSun()){
+			return com.shatteredpixel.shatteredpixeldungeon.fork.living.BossLegacy.desc(com.shatteredpixel.shatteredpixeldungeon.fork.living.BossLegacy.Change.DEAD_SUN);
+		}
 		int left = DAY_LENGTH - (int)(Statistics.duration % DAY_LENGTH);
 		return Messages.get(this, "desc_" + phase().name().toLowerCase(), left);
 	}

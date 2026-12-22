@@ -160,17 +160,18 @@ public class AbyssLevel extends RegularLevel {
 		}
 	}
 
-	//keys only work on the main path
+	//fork: locked rooms keep their keys; only locks without a key on the floor get opened
 	@Override
 	protected void createItems(){
 		super.createItems();
-		ZoneHelper.removeKeys(this);
+		ZoneHelper.fixLocks(this);
 	}
 
+	//floors saved before keys worked off the main path get their keyless locks opened once
 	@Override
 	public void restoreFromBundle( Bundle bundle ){
 		super.restoreFromBundle(bundle);
-		ZoneHelper.removeKeys(this);
+		if (!bundle.getBoolean(ZoneHelper.LOCKS_CHECKED)) ZoneHelper.fixLocks(this);
 	}
 
 	@Override
@@ -195,5 +196,11 @@ public class AbyssLevel extends RegularLevel {
 			case Terrain.EXIT:       return Messages.get(AbyssLevel.class, "exit_desc");
 			default:                 return super.tileDesc(tile);
 		}
+	}
+
+	@Override
+	public void storeInBundle( Bundle bundle ){
+		super.storeInBundle(bundle);
+		bundle.put(ZoneHelper.LOCKS_CHECKED, true);
 	}
 }

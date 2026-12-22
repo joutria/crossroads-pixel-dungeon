@@ -259,6 +259,17 @@ one-line hooks marked `//fork:`.
 - `fork/allies/WndAllyInventory`: inventory tabs, one per ally on the floor (up to 3, nearest first), showing gear and
   pack; one-line hook in `WndBag` (only when browsing, not when picking an item).
 
+## Ally skill trees (asked by Jose 2026-12-22)
+- `fork/allies/AllyTree`: three branches for every ally (Ferocity, Guard, Instinct) plus a species branch first
+  (each pet shape, necromancer skeletons). Root = active skill known from the start (what allies already had);
+  tiers 2-3 need ally level 3/6 and a point (one every 2 levels). 13 passive perks via `AllyProgress` damage
+  hooks and one line in `Char.attack` (`AllyTree.onHit`). New creature: `species(key, ...)` + `speciesKey`.
+- Allies use their active skills on their own when it makes sense (`AllyTree.auto`, from `AllyData.act`);
+  passive stance only uses defensive ones; a checkbox per ally turns it off. Doesn't add orders, so unordered
+  allies keep vanilla behaviour. Cooldowns moved to `AllyData` (old ones in `OrderBuff` still read).
+- `WndSkillTree` (opened as `AllySkills.WndAllySkills`): one column per branch, tap a node to read/learn/use;
+  tighter layout without legend on short (landscape) screens.
+- Saves: learned nodes in `AllyData` ("branch:tier"); older allies keep their roots and get their points.
 ## Bug reports and quick dev menu (asked by Jose 2026-12-22)
 - `fork/report/BugReport`: writes the report (version, device, screen, hero, floor, seed, changed switches, last
   messages, crash) and the address of a pre-filled GitHub issue (`ForkLinks.NEW_ISSUE`). There is no GitHub token in the

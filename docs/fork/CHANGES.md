@@ -261,6 +261,8 @@ one-line hooks marked `//fork:`.
 - Ally gear (`AllyProgress.AllyGear`): "Put on ally" button; with several allies, tap the one that gets it.
 - `fork/allies/WndAllyInventory`: inventory tabs, one per ally on the floor (up to 3, nearest first), showing gear and
   pack; one-line hook in `WndBag` (only when browsing, not when picking an item).
+  The hero's bag is in the same window: a tap passes an item to the other side. What may move is decided by
+  `AllyProgress.canGive/give/takeBack/takeOff`; slots shrink until both sides fit the screen.
 
 ## Ally skill trees (asked by Jose 2026-12-22)
 - `fork/allies/AllyTree`: three branches for every ally (Ferocity, Guard, Instinct) plus a species branch first

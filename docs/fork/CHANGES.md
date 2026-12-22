@@ -271,3 +271,25 @@ one-line hooks marked `//fork:`.
   dialog opens the issue instead of an email.
 - `fork/dev/DevTag`: purple tag under the enemy counter that opens the dev menu; hook in `MenuPane`. Only while the dev
   menu switch is on.
+
+## Design review: nothing blocked, nothing lost (asked by Jose 2026-12-22)
+- `fork/quests/Placement`: characters that never move only stand where the hero can walk to (no key, secret door
+  or fire needed) and never plug a corridor, a door or the stairs. `QuestNPC.freeCell` tries this first; also used by
+  captives, Wand Guards, the captured shopkeeper and the regions' stationary enemies. `Placement.onSwitch`
+  (`Dungeon.switchLevel`) moves badly placed characters next to the hero on floors from older saves.
+- `fork/quests/RewardParcel`: "pick one" rewards are an item in the pack; closing the window no longer loses them.
+  Region, zone and colossus prizes, relic trader, alchemist, echo shards, lost adventurer. Oath perks not picked yet
+  are kept in the run (`perks_owed`) and offered again.
+- `ZoneGates.repair`: on every main floor entered, a missing or unreachable gate is placed again, and a lost key,
+  fire potion or second bomb is left next to the hero (once per run). New gates always come with what opens them.
+- Quest targets that vanish without dying count as done (`Mob.destroy` hook, `QuestMark.checkLost`).
+- Characters whose floor was passed without them appearing wait on the next new floor, one per floor
+  (`ForkWorld.due`). Echo portals of skipped regions open later, so the five shards can always be found.
+- The offering altar lets the player choose which cursed item to give. The Hunter's offer is no longer re-rolled.
+- Journal: progress of each quest, oath and perks earned; traders listed apart. Floor numbers shown everywhere count
+  the new regions (saved games, rankings, hero window, journal notes, beacons, heirloom).
+- All fork texts have a Spanish version.
+- Performance: fork switches are read from the preferences once, not several times per enemy and turn; mud draws a
+  quarter of the particles.
+- To add an NPC: one line in `ForkQuests.Npc`, a floor in `pickExtra`, a switch in `ForkSettings` and its texts.
+  `ForkWorld` places it and the journal lists it.

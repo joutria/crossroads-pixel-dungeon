@@ -48,7 +48,8 @@ public class Mud extends Blob {
 	public void use( BlobEmitter emitter ) {
 		super.use(emitter);
 		//a lasting brown puddle so the mud is easy to see on the floor
-		emitter.pour(MudParticle.FACTORY, 0.04f);
+		//each particle is a draw call: a few large ones per tile instead of forty small ones
+		emitter.pour(MudParticle.FACTORY, 0.16f);
 	}
 
 	@Override

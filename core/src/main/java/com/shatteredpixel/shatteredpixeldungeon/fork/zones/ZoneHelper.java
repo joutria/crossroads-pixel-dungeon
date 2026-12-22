@@ -4,7 +4,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.Relic;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestNPC;
-import com.shatteredpixel.shatteredpixeldungeon.fork.quests.WndChooseReward;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.RewardParcel;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -53,12 +53,7 @@ public class ZoneHelper {
 			@Override
 			public void call() {
 				CharSprite icon = boss.sprite();
-				GameScene.show(new WndChooseReward(icon, name, text, rewards, new WndChooseReward.Listener() {
-					@Override
-					public void onChosen( Item item ) {
-						WndChooseReward.grant(item);
-					}
-				}));
+				RewardParcel.offer(icon, name, text, rewards);
 			}
 		});
 	}

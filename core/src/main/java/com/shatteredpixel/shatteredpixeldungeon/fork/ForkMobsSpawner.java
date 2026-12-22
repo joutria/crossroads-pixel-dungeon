@@ -64,7 +64,7 @@ public class ForkMobsSpawner {
 				if (level.map[cell+n] == Terrain.WALL || level.map[cell+n] == Terrain.WALL_DECO) byWall = true;
 				if (level.map[cell+n] == Terrain.DOOR || level.map[cell+n] == Terrain.OPEN_DOOR) blocksDoor = true;
 			}
-			if (byWall && !blocksDoor) return cell;
+			if (byWall && !blocksDoor && com.shatteredpixel.shatteredpixeldungeon.fork.quests.Placement.leavesWayOpen(level, cell)) return cell;
 		}
 		return -1;
 	}

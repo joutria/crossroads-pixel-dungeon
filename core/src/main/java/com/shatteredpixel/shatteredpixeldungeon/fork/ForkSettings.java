@@ -183,11 +183,17 @@ public class ForkSettings extends GameSettings {
 
 	private static final String PREFIX = "fork_";
 
+	private static final Boolean[] cache = new Boolean[Feature.values().length];
+
 	public static boolean on( Feature f ){
-		return getBoolean( PREFIX + f.key, f.defaultOn );
+		//asked many times per enemy and turn: read the phone's preferences once, not every time
+		Boolean value = cache[f.ordinal()];
+		if (value == null) cache[f.ordinal()] = value = getBoolean( PREFIX + f.key, f.defaultOn );
+		return value;
 	}
 
 	public static void set( Feature f, boolean value ){
+		cache[f.ordinal()] = value;
 		put( PREFIX + f.key, value );
 	}
 

@@ -5,7 +5,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.Relic;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
-import com.shatteredpixel.shatteredpixeldungeon.fork.quests.WndChooseReward;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.RewardParcel;
 import com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions;
 import com.shatteredpixel.shatteredpixeldungeon.fork.regions.Region;
 import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
@@ -108,12 +108,7 @@ public abstract class RegionBoss extends RegionMob {
 			@Override
 			public void call() {
 				CharSprite icon = boss.sprite();
-				GameScene.show(new WndChooseReward(icon, name, text, rewards, new WndChooseReward.Listener() {
-					@Override
-					public void onChosen( Item item ) {
-						WndChooseReward.grant(item);
-					}
-				}));
+				RewardParcel.offer(icon, name, text, rewards);
 			}
 		});
 	}

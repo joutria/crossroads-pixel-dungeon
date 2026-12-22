@@ -270,6 +270,13 @@ public class Belongings implements Iterable<Item> {
 				result.add((Bag)i);
 			}
 		}
+		//fork: ours goes last, so that the others keep their place and their key
+		for (int i = 1; i < result.size() - 1; i++){
+			if (result.get(i) instanceof com.shatteredpixel.shatteredpixeldungeon.fork.items.bags.TokenPouch){
+				result.add(result.remove(i));
+				break;
+			}
+		}
 
 		return result;
 	}

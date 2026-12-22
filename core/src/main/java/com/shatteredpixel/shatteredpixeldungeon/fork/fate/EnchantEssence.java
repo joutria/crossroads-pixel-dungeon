@@ -120,6 +120,11 @@ public class EnchantEssence extends Item {
 		}
 
 		@Override
+		public Class<? extends com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag> preferredBag() {
+			return com.shatteredpixel.shatteredpixeldungeon.actors.hero.Belongings.Backpack.class;
+		}
+
+		@Override
 		public boolean itemSelectable( Item item ) {
 			return fits(item);
 		}

@@ -1219,6 +1219,14 @@ public class ItemSpriteSheet {
 		assignItemRect(FORK_ALCHEMY+20, 12, 14);
 	}
 
+	//fork: the token pouch and its icon for tabs, at the end of custom/items_custom.png
+	public static final int FORK_TOKEN_POUCH      = CUSTOM_THRESHOLD+254;
+	public static final int FORK_TOKEN_ICON       = CUSTOM_THRESHOLD+255;
+	static {
+		assignItemRect(FORK_TOKEN_POUCH, 14, 15);
+		assignItemRect(FORK_TOKEN_ICON, 10, 10);
+	}
+
 	//for smaller 8x8 icons that often accompany an item sprite
 	public static class Icons {
 

@@ -400,6 +400,17 @@ Code in `fork/alchemy/`, switch ALCHEMY (Items). Works in runs already in progre
   items go to your bag (or at your feet if full). Carried loot is saved in `AllyData.loot` and dropped if it dies.
 - Both work at once in saved games (they only read the ally's level).
 
+## 40-slot backpack with penalties, and token pouch (asked by Jose 2026-12-22)
+- `fork/hero/Burden`, switch BIG_BACKPACK (Items): 40 slots, the first 25 free, then three tiers of five with less
+  evasion, faster hunger and less speed. All the numbers are in the tables at the top of the class. Only slots of the
+  main backpack count, and they are counted each time, so the buff never holds state that could be wrong in a save.
+- Shown by `fork/ui/BurdenBar` (backpack window), colored lines on the slots (`InventorySlot.burden`), a buff icon (slot 1
+  of the custom buff sheets) and a cell in the hero window. `WndBag.fitSlots` picks the columns that give the biggest
+  slots on each screen; the desktop pane (`InventoryPane`) gets more rows as the backpack fills up.
+- `fork/items/bags/TokenPouch`, switch TOKEN_POUCH (Items): given in `ForkHooks.levelSwitched`, so old runs get it too.
+  A new kind of token only needs to be added to `TokenPouch.holds` (check that `capacity` is still enough). It is always
+  the last bag of `Belongings.getBags`. Never given inside the Imp's vault or while the inventory is lost.
+
 ## Recycling gear and moving enchantments (asked by Jose 2026-12-22)
 - Alchemy `ForkRecipes.MeltPiece`: one melee weapon or armor (not worn, not cursed, not class armor, unique,
   mage's staff or summon staff) melts into liquid metal like helmets/shields; its gems come back intact and a good

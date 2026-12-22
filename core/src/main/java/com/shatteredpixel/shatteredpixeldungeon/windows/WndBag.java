@@ -81,6 +81,9 @@ public class WndBag extends WndTabbed {
 	protected int col;
 	protected int row;
 	
+	//fork: position of the next slot in the main backpack, -1 for worn items and other bags
+	private int bagIndex = -1;
+	
 	private static Bag lastBag;
 
 	public WndBag( Bag bag ) {
@@ -100,36 +103,18 @@ public class WndBag extends WndTabbed {
 		
 		lastBag = bag;
 
-		slotWidth = PixelScene.landscape() ? SLOT_WIDTH_L : SLOT_WIDTH_P;
-		slotHeight = PixelScene.landscape() ? SLOT_HEIGHT_L : SLOT_HEIGHT_P;
-
-		nCols = PixelScene.landscape() ? COLS_L : COLS_P;
-		//fork: a wide screen fits all seven worn items in one row, which also saves a row
-		boolean gear = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.on();
-		if (gear && PixelScene.landscape()) nCols = 7;
-		nRows = (int)Math.ceil((25 + (gear ? 2 : 0) + com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.extraBackpackSlots())/(float)nCols); //we expect to lay out 25 slots in all cases //fork: plus the extra backpack row
+		//fork: as many columns as it takes for the slots to be as big as possible on this screen
+		fitSlots();
 
 		int windowWidth = slotWidth * nCols + SLOT_MARGIN * (nCols - 1);
-		int windowHeight = TITLE_HEIGHT + slotHeight * nRows + SLOT_MARGIN * (nRows - 1);
-
-		if (PixelScene.landscape()){
-			while (slotHeight >= 24 && (windowHeight + 20 + chrome.marginTop()) > PixelScene.uiCamera.height){
-				slotHeight--;
-				windowHeight -= nRows;
-			}
-		} else {
-			while (slotWidth >= 26 && (windowWidth + chrome.marginHor()) > PixelScene.uiCamera.width){
-				slotWidth--;
-				windowWidth -= nCols;
-			}
-			//fork: the row for helmet and shield must also fit on short screens
-			while (slotHeight >= 22 && (windowHeight + 20 + chrome.marginVer()) > PixelScene.uiCamera.height){
-				slotHeight--;
-				windowHeight -= nRows;
-			}
-		}
+		int windowHeight = gridTop() + slotHeight * nRows + SLOT_MARGIN * (nRows - 1);
 
 		placeTitle( bag, windowWidth );
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.on()){ //fork: how loaded the hero is
+			com.shatteredpixel.shatteredpixeldungeon.fork.ui.BurdenBar load = new com.shatteredpixel.shatteredpixeldungeon.fork.ui.BurdenBar();
+			load.setRect(0, 0, windowWidth, gridTop());
+			add(load);
+		}
 		
 		placeItems( bag );
 
@@ -149,6 +134,37 @@ public class WndBag extends WndTabbed {
 		if (selector == null) for (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m : com.shatteredpixel.shatteredpixeldungeon.fork.allies.WndAllyInventory.companions()) add(com.shatteredpixel.shatteredpixeldungeon.fork.allies.WndAllyInventory.tab(this, m)); //fork: companion tabs
 
 		layoutTabs();
+	}
+
+	//fork: room for the load bar, under the title
+	private static int gridTop(){
+		return TITLE_HEIGHT + (com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.on() ? com.shatteredpixel.shatteredpixeldungeon.fork.ui.BurdenBar.HEIGHT : 0);
+	}
+
+	//fork: picks columns, rows and slot size. The same for every bag, so that the window doesn't change between tabs
+	private void fitSlots(){
+		boolean land = PixelScene.landscape();
+		boolean gear = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.on();
+		//more items than slots happen when the bigger backpack is switched off during a run
+		int slots = 5 + (gear ? 2 : 0) + Math.max(20 + com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.extraBackpackSlots(),
+				com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.slots(Dungeon.hero));
+		int maxWidth = land ? SLOT_WIDTH_L : SLOT_WIDTH_P;
+		int maxHeight = land ? SLOT_HEIGHT_L : SLOT_HEIGHT_P;
+		//a wide screen fits all the worn items in one row
+		int from = land ? (gear ? 7 : COLS_L) : COLS_P;
+		int best = 0;
+		for (int cols = from; cols <= (land ? 12 : 7); cols++){
+			int rows = (slots + cols - 1) / cols;
+			int w = Math.min(maxWidth, (PixelScene.uiCamera.width - chrome.marginHor() - SLOT_MARGIN * (cols - 1)) / cols);
+			int h = Math.min(maxHeight, (PixelScene.uiCamera.height - chrome.marginVer() - tabHeight() - gridTop() - SLOT_MARGIN * (rows - 1)) / rows);
+			if (Math.min(w, h) > best){
+				best = Math.min(w, h);
+				nCols = cols;
+				nRows = rows;
+				slotWidth = w;
+				slotHeight = h;
+			}
+		}
 	}
 
 	public ItemSelector getSelector() {
@@ -267,6 +283,8 @@ public class WndBag extends WndTabbed {
 			equipped += 2;
 		}
 
+		bagIndex = container == stuff.backpack ? 0 : -1; //fork
+
 		//the container itself if it's not the root backpack
 		if (container != Dungeon.hero.belongings.backpack){
 			placeItem(container);
@@ -297,7 +315,7 @@ public class WndBag extends WndTabbed {
 		count++;
 		
 		int x = col * (slotWidth + SLOT_MARGIN);
-		int y = TITLE_HEIGHT + row * (slotHeight + SLOT_MARGIN);
+		int y = gridTop() + row * (slotHeight + SLOT_MARGIN);
 
 		InventorySlot slot = new InventorySlot( item ){
 			@Override
@@ -365,6 +383,7 @@ public class WndBag extends WndTabbed {
 			}
 		};
 		slot.setRect( x, y, slotWidth, slotHeight );
+		if (bagIndex >= 0) slot.burden(com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.slotTier(bagIndex++)); //fork
 		add(slot);
 
 		if (item == null || (selector != null && !selector.itemSelectable(item))){
@@ -421,6 +440,7 @@ public class WndBag extends WndTabbed {
 	}
 	
 	private Image icon( Bag bag ) {
+		if (bag instanceof com.shatteredpixel.shatteredpixeldungeon.fork.items.bags.TokenPouch) return com.shatteredpixel.shatteredpixeldungeon.fork.items.bags.TokenPouch.icon(); //fork
 		if (bag instanceof VelvetPouch) {
 			return Icons.get( Icons.SEED_POUCH );
 		} else if (bag instanceof ScrollHolder) {
@@ -459,6 +479,8 @@ public class WndBag extends WndTabbed {
 					return SPDAction.BAG_4;
 				case 5:
 					return SPDAction.BAG_5;
+				case 6: //fork: no key left for the last one
+					return null;
 			}
 		}
 

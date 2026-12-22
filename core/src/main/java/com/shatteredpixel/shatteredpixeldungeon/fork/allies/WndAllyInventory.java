@@ -3,6 +3,8 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.allies;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.bags.TokenPouch;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag;
 import com.shatteredpixel.shatteredpixeldungeon.items.bags.MagicalHolster;
@@ -40,7 +42,7 @@ public class WndAllyInventory extends WndTabbed {
 	public static final int MAX_TABS = 3;
 
 	private static final int MARGIN = 1, TITLE = 14, GAP = 4, HEADER = 17, NOTE = 16;
-	private static final int BIG = 28, SMALL = 18, MIN_COLS = 5, MAX_COLS = 8, SIDE_COLS = 3;
+	private static final int BIG = 28, SMALL = 15, MIN_COLS = 5, MAX_COLS = 8, SIDE_COLS = 3;
 
 	private final Mob ally;
 	private final Bag bag;
@@ -73,6 +75,7 @@ public class WndAllyInventory extends WndTabbed {
 	}
 
 	private static Image bagIcon( Bag bag ){
+		if (bag instanceof TokenPouch) return TokenPouch.icon();
 		if (bag instanceof VelvetPouch) return Icons.get(Icons.SEED_POUCH);
 		if (bag instanceof ScrollHolder) return Icons.get(Icons.SCROLL_HOLDER);
 		if (bag instanceof MagicalHolster) return Icons.get(Icons.WAND_HOLSTER);
@@ -177,7 +180,9 @@ public class WndAllyInventory extends WndTabbed {
 		add(yours);
 
 		if (bags.size() > 1){
-			float x = width - bags.size() * 16;
+			//with many bags on a narrow screen the buttons shrink, so that they don't cover the title
+			int btnWidth = (int) Math.max(10, Math.min(16, (width - left - yours.width() - 2) / bags.size()));
+			float x = width - bags.size() * btnWidth;
 			for (final Bag b : bags){
 				IconButton btn = new IconButton(bagIcon(b)){
 					@Override
@@ -189,17 +194,18 @@ public class WndAllyInventory extends WndTabbed {
 						return Messages.titleCase(b.name());
 					}
 				};
-				btn.setRect(x, top, 16, 16);
+				btn.setRect(x, top, btnWidth, 16);
 				add(btn);
 				if (b != bag) btn.icon().alpha(0.4f);
-				x += 16;
+				x += btnWidth;
 			}
 		}
 
 		for (int i = 0; i < bagSlots; i++){
 			final Item it = i < mine.size() ? mine.get(i) : null;
 			slot(it, AllyProgress.canGive(Dungeon.hero, ally, it), left + (i % cols) * step, top + HEADER + (i / cols) * step, slot,
-					() -> AllyProgress.give(Dungeon.hero, ally, it), it);
+					() -> AllyProgress.give(Dungeon.hero, ally, it), it)
+					.burden(bag == Dungeon.hero.belongings.backpack ? Burden.slotTier(i + (Dungeon.hero.belongings.secondWep != null ? 1 : 0)) : 0);
 		}
 
 		resize(width, height(side, slot, cols, packSlots, roomFor));
@@ -261,7 +267,7 @@ public class WndAllyInventory extends WndTabbed {
 	private interface Move { boolean run(); }
 
 	//a slot that passes its item to the other side; info is what a long press explains, if anything
-	private void slot( Item shown, boolean active, float x, float y, int size, final Move move, final Item info ){
+	private InventorySlot slot( Item shown, boolean active, float x, float y, int size, final Move move, final Item info ){
 		InventorySlot s = new InventorySlot(shown){
 			@Override
 			protected void onClick() {
@@ -279,6 +285,7 @@ public class WndAllyInventory extends WndTabbed {
 		s.setRect(x, y, size, size);
 		if (!active) s.enable(false);
 		add(s);
+		return s;
 	}
 
 	private void reopen( Bag shown ){

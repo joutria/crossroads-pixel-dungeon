@@ -38,6 +38,7 @@ public class InventorySlot extends ItemSlot {
 	private static final int EQUIPPED	= 0x9991938C;
 
 	private ColorBlock bg;
+	private ColorBlock burden; //fork: line on the slots that weigh you down, made when needed
 
 	public InventorySlot( Item item ) {
 
@@ -57,14 +58,36 @@ public class InventorySlot extends ItemSlot {
 		bg.size(width, height);
 		bg.x = x;
 		bg.y = y;
+		layoutBurden();
 
 		super.layout();
+	}
+
+	private void layoutBurden(){
+		if (burden == null) return;
+		burden.size(width, 1);
+		burden.x = x;
+		burden.y = y;
+	}
+
+	//fork: tier of Burden that filling this slot brings, 0 for none
+	public void burden( int tier ){
+		if (tier > 0 && burden == null){
+			burden = new ColorBlock( 1, 1, 0xFFFFFFFF );
+			add( burden );
+			layoutBurden();
+		}
+		if (burden != null){
+			burden.visible = tier > 0;
+			burden.hardlight( com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.color( tier ) );
+		}
 	}
 
 	@Override
 	public void alpha(float value) {
 		super.alpha(value);
 		bg.alpha(value);
+		if (burden != null) burden.alpha(value);
 	}
 
 	@Override

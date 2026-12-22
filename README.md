@@ -46,7 +46,7 @@ principal.
 | [El descenso](#el-descenso) | Las 11 regiones, sus enemigos y sus jefes |
 | [Caminos alternos](#caminos-alternos) | Cinco zonas opcionales y cómo abrirlas |
 | [El Abismo](#el-abismo) | Lo que hay detrás del Amuleto |
-| [Equipo y objetos](#equipo-y-objetos) | Gemas, cascos, escudos, bastones, varitas, objetos únicos y recetas de alquimia |
+| [Equipo y objetos](#equipo-y-objetos) | Mochila, gemas, cascos, escudos, bastones, varitas, objetos únicos y recetas de alquimia |
 | [Mascotas y aliados](#mascotas-y-aliados) | Órdenes, habilidades y mercenarios |
 | [Personajes](#personajes) | A quién encontrarás y qué quiere |
 | [Una mazmorra viva](#una-mazmorra-viva) | Elementos, clima, presión, juramentos y maestrías |
@@ -536,6 +536,27 @@ volver a subir cuando quieras y terminar la aventura.
 </details>
 
 ## Equipo y objetos
+
+### La mochila
+
+La mochila tiene **40 huecos**. Los primeros 25 son gratis; los demás llevan una línea de color y tienen un precio:
+
+| Objetos | Vas | Evasión | Hambre | Velocidad |
+|---|---|---|---|---|
+| Hasta 25 | Ligero | Normal | Normal | Normal |
+| 26 a 30 | Cargado | -10 % | +15 % | Normal |
+| 31 a 35 | Sobrecargado | -20 % | +30 % | -10 % |
+| 36 a 40 | Al límite | -35 % | +50 % | -25 % |
+
+Solo pesa la mochila principal: lo que llevas puesto y lo que va dentro de otros bolsos no cuenta. Si vas muy lleno,
+vende, compra bolsos o reparte objetos entre tus aliados.
+
+<img src="docs/guia/objetos/TokenPouch.png" alt="Bolso de tokens" width="48" align="left" hspace="8">
+
+**Bolso de tokens:** lo llevas desde el principio. Guarda reliquias, gemas, runas de encantamiento, fragmentos de eco,
+oro oscuro y tokens de enano, que así no ocupan sitio ni pesan.
+
+<br clear="left">
 
 ### Gemas y engarces
 

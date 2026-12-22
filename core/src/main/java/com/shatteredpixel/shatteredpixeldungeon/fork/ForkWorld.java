@@ -56,6 +56,18 @@ public class ForkWorld {
 		return new DeadEndLevel();
 	}
 
+	//Hero.actTransition: tinted stairs back up to an alternate path only work once you've been in it.
+	//The hero must get the turn back, so this can't be part of activate, where true means "on the way"
+	public static boolean closed( LevelTransition transition ){
+		if (Dungeon.branch != 0 || transition.destBranch < 2 || transition.type != LevelTransition.Type.BRANCH_ENTRANCE) return false;
+		if (ForkRegions.isRegionBranch(transition.destBranch) || Abyss.is(transition.destBranch)) return false;
+		Zone z = ForkZones.ofBranch(transition.destBranch);
+		if (z == null || z.taken()) return false;
+		com.shatteredpixel.shatteredpixeldungeon.utils.GLog.w(
+				com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(ZoneGates.class, "link_blocked"));
+		return true;
+	}
+
 	//Level.activateTransition: trips into and out of the fork's side areas
 	public static boolean activate( Hero hero, LevelTransition transition ){
 		//the new regions are part of the way down: their stairs work like SPD's own
@@ -63,15 +75,8 @@ public class ForkWorld {
 		if (Abyss.is(transition.destBranch) || Abyss.in()) return false; //and so do the Abyss's
 		if (Dungeon.branch == 0 && transition.destBranch >= 2){
 			Zone z = ForkZones.ofBranch(transition.destBranch);
-			if (z != null && transition.type == LevelTransition.Type.BRANCH_ENTRANCE){
-				//tinted stairs back up to the alternate path: only once you've been in it
-				if (!z.taken()){
-					com.shatteredpixel.shatteredpixeldungeon.utils.GLog.w(
-							com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(ZoneGates.class, "link_blocked"));
-					return true;
-				}
-				return false; //SPD's own ascent: you arrive by the stairs you came down
-			}
+			//tinted stairs back up to the alternate path. SPD's own ascent: you arrive by the stairs you came down
+			if (z != null && transition.type == LevelTransition.Type.BRANCH_ENTRANCE) return false;
 			if (z != null){
 				//an alternate path: its two floors run alongside this region's next two
 				if (ForkQuests.get(z.id) == 0){

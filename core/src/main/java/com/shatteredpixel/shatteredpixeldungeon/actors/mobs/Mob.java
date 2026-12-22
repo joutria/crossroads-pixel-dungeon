@@ -1876,7 +1876,7 @@ public abstract class Mob extends Char {
 				if (!candidatePositions.isEmpty()){
 					ally.pos = candidatePositions.remove(0);
 				} else {
-					ally.pos = pos;
+					ally.pos = com.shatteredpixel.shatteredpixeldungeon.fork.quests.Placement.nearestFree(level, pos); //fork: many allies can arrive together
 				}
 				if (ally.sprite != null) ally.sprite.place(ally.pos);
 

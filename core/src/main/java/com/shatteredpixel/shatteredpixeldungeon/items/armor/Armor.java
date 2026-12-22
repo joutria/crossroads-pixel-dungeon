@@ -648,8 +648,9 @@ public class Armor extends EquipableItem {
 	public Emitter emitter() {
 		if (seal != null) {
 			Emitter emitter = new Emitter();
+			com.watabou.utils.RectF frame = ItemSpriteSheet.getFrame(image); //fork: getFilm(image).width(image) is null for custom sprites
 			TextureFilm film = ItemSpriteSheet.getFilm(image);
-			emitter.pos(film.width(image)/2f + 2f, film.height(image)/3f);
+			emitter.pos(film.width(frame)/2f + 2f, film.height(frame)/3f);
 			emitter.fillTarget = false;
 			emitter.pour(Speck.factory(Speck.RED_LIGHT), 0.6f);
 			return emitter;

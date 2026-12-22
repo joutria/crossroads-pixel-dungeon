@@ -68,7 +68,7 @@ public class ForkLevelFeatures {
 			int cell = level.randomRespawnCell(null);
 			if (cell == -1) continue;
 			if (cell == level.entrance() || cell == level.exit()) continue;
-			if (level.heaps.get(cell) != null || level.traps.get(cell) != null || level.plants.get(cell) != null) continue;
+			if (level.findMob(cell) != null || level.heaps.get(cell) != null || level.traps.get(cell) != null || level.plants.get(cell) != null) continue;
 			if (level.map[cell] != Terrain.EMPTY && level.map[cell] != Terrain.EMPTY_DECO
 					&& level.map[cell] != Terrain.GRASS) continue;
 

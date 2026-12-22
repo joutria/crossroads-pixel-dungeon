@@ -268,15 +268,18 @@ public class Ratmogrify extends ArmorAbility {
 		}
 
 		public int attackSkill(Char target) {
+			if (original == null) return 0; //fork: it turned back while its last attack was still being drawn
 			return original.attackSkill(target);
 		}
 
 		public int drRoll() {
+			if (original == null) return 0; //fork
 			return original.drRoll();
 		}
 
 		@Override
 		public int damageRoll() {
+			if (original == null) return 0; //fork
 			int damage = original.damageRoll();
 			if (!allied && Dungeon.hero.hasTalent(Talent.RATSISTANCE)){
 				damage *= Math.pow(0.9f, Dungeon.hero.pointsInTalent(Talent.RATSISTANCE));
@@ -286,6 +289,7 @@ public class Ratmogrify extends ArmorAbility {
 
 		@Override
 		public float attackDelay() {
+			if (original == null) return super.attackDelay(); //fork
 			return original.attackDelay();
 		}
 
@@ -331,6 +335,7 @@ public class Ratmogrify extends ArmorAbility {
 			super.restoreFromBundle(bundle);
 
 			original = (Mob) bundle.get(ORIGINAL);
+			if (original == null) original = new Rat(); //fork: older versions could save one with nobody inside
 			defenseSkill = original.defenseSkill;
 			EXP = original.EXP;
 

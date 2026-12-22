@@ -67,6 +67,7 @@ public class Flail extends MeleeWeapon {
 	@Override
 	public float accuracyFactor(Char owner, Char target) {
 		SpinAbilityTracker spin = owner.buff(SpinAbilityTracker.class);
+		if (spin != null && target == null) return Float.POSITIVE_INFINITY; //fork: no target when the hero window asks
 		if (spin != null && spinBoost == 0) {
 			Actor.add(new Actor() {
 				{ actPriority = VFX_PRIO; }

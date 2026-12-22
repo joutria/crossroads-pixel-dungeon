@@ -1,6 +1,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.zones;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Electricity;
@@ -118,7 +119,7 @@ public class EelMother extends Caster implements Smart {
 	protected boolean getCloser( int target ) {
 		if (rooted) return false;
 		int step = Dungeon.findStep(this, target, BArray.and(Dungeon.level.water, Dungeon.level.passable, null), fieldOfView, true);
-		if (step != -1){
+		if (step != -1 && Actor.findChar(step) == null){
 			move(step);
 			return true;
 		}
@@ -128,7 +129,7 @@ public class EelMother extends Caster implements Smart {
 	@Override
 	protected boolean getFurther( int target ) {
 		int step = Dungeon.flee(this, target, BArray.and(Dungeon.level.water, Dungeon.level.passable, null), fieldOfView, true);
-		if (step != -1){
+		if (step != -1 && Actor.findChar(step) == null){
 			move(step);
 			return true;
 		}

@@ -241,7 +241,9 @@ public class HeroSelectScene extends PixelScene {
 		}
 
 		if (landscape()){
-			float leftArea = Math.max(100, w/3f);
+			//fork: more classes than SPD go in smaller buttons and more rows
+			boolean many = heroBtns.size() > 12;
+			float leftArea = Math.max(many ? 126 : 100, w/3f);
 			float uiHeight = Math.min(h-20, 300);
 			float uiSpacing = (uiHeight-120)/2f;
 
@@ -250,16 +252,16 @@ public class HeroSelectScene extends PixelScene {
 
 			background.x += insets.left + leftArea/6f;
 
-			float fadeLeftScale = 47 * (leftArea - background.x)/leftArea;
+			float fadeLeftScale = (many ? 62 : 47) * (leftArea - background.x)/leftArea;
 			fadeLeft.scale = new PointF(3 + Math.max(0, fadeLeftScale), background.height());
 
 			title.setPos(insets.left + (leftArea - title.width())/2f, (h-uiHeight)/2f);
 			align(title);
 
-			int cols = (int)Math.ceil(heroBtns.size()/2f);
+			int cols = (int)Math.ceil(heroBtns.size()/(many ? 3f : 2f));
 			//fork: shrink the buttons a little when the extra classes are shown
 			int btnWidth = Math.max(HeroBtn.MIN_WIDTH, Math.min(HeroBtn.MIN_WIDTH + 15, (int)((leftArea - 4) / cols) - 1));
-			int btnHeight = HeroBtn.HEIGHT;
+			int btnHeight = many ? 20 : HeroBtn.HEIGHT;
 			if (uiHeight >= 180){
 				btnHeight += 6;
 			}
@@ -273,11 +275,12 @@ public class HeroSelectScene extends PixelScene {
 				align(button);
 				curX += btnWidth+1;
 				count++;
-				if (count >= (1+heroBtns.size())/2){
+				if (count >= cols){
 					curX -= btnWidth*count + count;
 					curY += btnHeight+1;
-					if (heroBtns.size()%2 != 0){
-						curX += btnWidth/2f;
+					int left = heroBtns.size() - heroBtns.indexOf(button) - 1;
+					if (left < cols){
+						curX += (cols - left) * (btnWidth+1)/2f;
 					}
 					count = 0;
 				}
@@ -329,8 +332,10 @@ public class HeroSelectScene extends PixelScene {
 
 			int btnWidth = HeroBtn.MIN_WIDTH;
 
-			//fork: with more than 6 classes the buttons go in two rows
-			int perRow = heroBtns.size() > 6 ? (heroBtns.size()+1)/2 : heroBtns.size();
+			//fork: with more than 6 classes the buttons go in as many rows as they need
+			int fit = Math.max(6, (int)(w / HeroBtn.MIN_WIDTH));
+			int rows = heroBtns.size() > 6 ? Math.max(2, (heroBtns.size() + fit - 1) / fit) : 1;
+			int perRow = (heroBtns.size() + rows - 1) / rows;
 			float curX = insets.left + (w - btnWidth * perRow) / 2f;
 			if (curX > 0) {
 				btnWidth += Math.min(curX / (perRow / 2f), 15);
@@ -338,7 +343,7 @@ public class HeroSelectScene extends PixelScene {
 			}
 			float rowStartX = curX;
 			float curY = insets.top + h - HeroBtn.HEIGHT + 3;
-			if (perRow < heroBtns.size()) curY -= HeroBtn.HEIGHT;
+			curY -= HeroBtn.HEIGHT * (rows - 1);
 
 			int inRow = 0;
 			for (StyledButton button : heroBtns) {
@@ -349,7 +354,7 @@ public class HeroSelectScene extends PixelScene {
 				if (inRow >= perRow){
 					inRow = 0;
 					curY += HeroBtn.HEIGHT;
-					int left = heroBtns.size() - perRow;
+					int left = Math.min(perRow, heroBtns.size() - heroBtns.indexOf(button) - 1);
 					curX = rowStartX + (perRow - left) * btnWidth / 2f;
 				}
 			}
@@ -548,11 +553,12 @@ public class HeroSelectScene extends PixelScene {
 
 			background.x = insets.left + (w - background.width())/2f;
 
-			float leftPortion = Math.max(100, w/3f);
+			boolean many = heroBtns.size() > 12; //fork
+			float leftPortion = Math.max(many ? 126 : 100, w/3f);
 
 			background.x += (leftPortion/2f)*alpha;
 
-			float fadeLeftScale = 47 * (leftPortion - (background.x - insets.left))/leftPortion;
+			float fadeLeftScale = (many ? 62 : 47) * (leftPortion - (background.x - insets.left))/leftPortion;
 			fadeLeft.scale.x = 3 + Math.max(fadeLeftScale, 0)*alpha;
 			fadeLeft.x = background.x-4;
 			fadeRight.x = background.x + background.width() + 4;

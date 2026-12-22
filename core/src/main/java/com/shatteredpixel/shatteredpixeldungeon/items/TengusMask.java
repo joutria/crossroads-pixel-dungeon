@@ -99,7 +99,7 @@ public class TengusMask extends Item {
 		curUser.spend( Actor.TICK );
 		curUser.busy();
 		
-		curUser.subClass = way;
+		curUser.subClass = com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.RatKing.firstCrown(way); //fork: rat king
 		Talent.initSubclassTalents(curUser);
 
 		if (way == HeroSubClass.ASSASSIN && curUser.invisible > 0){

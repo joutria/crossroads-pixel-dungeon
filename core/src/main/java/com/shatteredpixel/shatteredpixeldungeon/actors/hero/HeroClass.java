@@ -95,12 +95,24 @@ public enum HeroClass {
 	SORCERESS( HeroSubClass.ASTROLOGER, HeroSubClass.WITCH ),
 	EXILE( HeroSubClass.LANCER, HeroSubClass.DRUNKARD ),
 	NECROMANCER( HeroSubClass.LICH, HeroSubClass.BONELORD ),
-	ELF( HeroSubClass.SCOUT, HeroSubClass.SHAMAN );
+	ELF( HeroSubClass.SCOUT, HeroSubClass.SHAMAN ),
+
+	//fork: see fork/classes/mods
+	GNOLL( HeroSubClass.GUARDIAN, HeroSubClass.WITCHDOCTOR ),
+	DOCTOR( HeroSubClass.SURGEON, HeroSubClass.PLAGUE_DOCTOR ),
+	HIGH_PRIEST( HeroSubClass.EXORCIST, HeroSubClass.ORACLE ),
+	CONJURER( HeroSubClass.REAVER, HeroSubClass.OCCULTIST ),
+	RAT_KING( HeroSubClass.KING );
 
 	private HeroSubClass[] subClasses;
 
 	HeroClass( HeroSubClass...subClasses ) {
 		this.subClasses = subClasses;
+	}
+
+	//fork: the Rat King counts as each of SPD's six classes
+	public boolean is( HeroClass cls ){
+		return this == cls || (this == RAT_KING && cls != null && cls.ordinal() <= CLERIC.ordinal());
 	}
 
 	public void initHero( Hero hero ) {
@@ -148,6 +160,9 @@ public enum HeroClass {
 				break;
 
 			case SORCERESS: case EXILE: case NECROMANCER: case ELF:
+				com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.initHero( hero );
+				break;
+			case GNOLL: case DOCTOR: case HIGH_PRIEST: case CONJURER: case RAT_KING:
 				com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.initHero( hero );
 				break;
 		}
@@ -274,7 +289,7 @@ public enum HeroClass {
 	//fork: borrowed classes can be hidden from hero select with their switch
 	public boolean isAvailable(){
 		return !com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.isForkClass(this)
-				|| com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.on();
+				|| com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.on(this);
 	}
 
 	public String title() {
@@ -297,6 +312,8 @@ public enum HeroClass {
 		switch (this) {
 			case WARRIOR: default:
 				return new ArmorAbility[]{new HeroicLeap(), new Shockwave(), new Endure()};
+			case GNOLL: case DOCTOR: case HIGH_PRIEST: case CONJURER: case RAT_KING: //fork
+				return com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModClasses.armorAbilities(this);
 			case MAGE:
 				return new ArmorAbility[]{new ElementalBlast(), new WildMagic(), new WarpBeacon()};
 			case ROGUE:
@@ -349,6 +366,16 @@ public enum HeroClass {
 				return Assets.Sprites.FORK_NECROMANCER;
 			case ELF:
 				return Assets.Sprites.FORK_ELF;
+			case GNOLL:
+				return Assets.Sprites.FORK_GNOLL;
+			case DOCTOR:
+				return Assets.Sprites.FORK_DOCTOR;
+			case HIGH_PRIEST:
+				return Assets.Sprites.FORK_HIGH_PRIEST;
+			case CONJURER:
+				return Assets.Sprites.FORK_CONJURER;
+			case RAT_KING:
+				return Assets.Sprites.FORK_RAT_KING;
 		}
 	}
 
@@ -374,6 +401,16 @@ public enum HeroClass {
 				return Assets.Splashes.FORK_NECROMANCER;
 			case ELF:
 				return Assets.Splashes.FORK_ELF;
+			case GNOLL:
+				return Assets.Splashes.FORK_GNOLL;
+			case DOCTOR:
+				return Assets.Splashes.FORK_DOCTOR;
+			case HIGH_PRIEST:
+				return Assets.Splashes.FORK_HIGH_PRIEST;
+			case CONJURER:
+				return Assets.Splashes.FORK_CONJURER;
+			case RAT_KING:
+				return Assets.Splashes.FORK_RAT_KING;
 		}
 	}
 	
@@ -395,7 +432,8 @@ public enum HeroClass {
 			case CLERIC:
 				return Badges.isUnlocked(Badges.Badge.UNLOCK_CLERIC);
 			case SORCERESS: case EXILE: case NECROMANCER: case ELF:
-				return com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.on();
+			case GNOLL: case DOCTOR: case HIGH_PRIEST: case CONJURER: case RAT_KING:
+				return com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.on(this);
 		}
 	}
 	

@@ -396,7 +396,9 @@ public abstract class Gear extends EquipableItem {
 
 	//Char.damage, for the hero's allies
 	public static int allyIncoming( Char ch, int dmg ){
-		if (ch.alignment != Char.Alignment.ALLY || !(ch instanceof Mob) || Dungeon.hero == null || !on()) return dmg;
+		if (ch.alignment != Char.Alignment.ALLY || !(ch instanceof Mob) || Dungeon.hero == null) return dmg;
+		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModClasses.allyIncoming(ch, dmg);
+		if (!on()) return dmg;
 		return GearSet.pieces(Dungeon.hero, GearSet.SUMMONER) >= 3 ? Math.round(dmg * 0.85f) : dmg;
 	}
 

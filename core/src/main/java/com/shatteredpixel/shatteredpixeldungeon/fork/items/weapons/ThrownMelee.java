@@ -50,6 +50,7 @@ public class ThrownMelee {
 
 	//light weapons and polearms fly well, heavy ones don't
 	public static float factor( MeleeWeapon wep ){
+		if (wep instanceof com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.Tomahawk) return 1f;
 		if (wep.RCH > 1)    return 0.9f;
 		if (wep.tier <= 2)  return 0.8f;
 		if (wep.DLY > 1f)   return 0.5f;

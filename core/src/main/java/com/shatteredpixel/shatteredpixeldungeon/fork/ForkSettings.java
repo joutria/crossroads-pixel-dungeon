@@ -184,6 +184,8 @@ public class ForkSettings extends GameSettings {
 		MOD_BOMBS       ( "mod_bombs",      true, Group.MODS ),
 		//fifteen staffs that call creatures, from Summoning PD
 		SUMMON_STAFFS   ( "summon_staffs",  true, Group.MODS ),
+		//Gnoll, Doctor, High Priest, Conjurer and Rat King, from Remixed, Summoning and RKPD2
+		MOD_CLASSES     ( "mod_classes",    true, Group.MODS ),
 		//Knight, Scribe, Crawler and Chaser, from Renewed PD
 		THIRD_SUBCLASSES ( "third_subclasses", true, Group.MODS ),
 		//helmet and shield slots, with eight helmets and five shields

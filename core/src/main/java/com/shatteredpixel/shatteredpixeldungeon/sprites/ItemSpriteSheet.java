@@ -1060,6 +1060,23 @@ public class ItemSpriteSheet {
 	public static final int FORK_STAFF_GOO = FORK_MODS+48;
 	public static final int FORK_STAFF_IMP = FORK_MODS+49;
 	public static final int FORK_STAFF_STORM = FORK_MODS+50;
+	public static final int FORK_TOMAHAWK = FORK_MODS+51;
+	public static final int FORK_WAR_HORN = FORK_MODS+52;
+	public static final int FORK_ARMOR_GNOLL = FORK_MODS+53;
+	public static final int FORK_REMAINS_HORN = FORK_MODS+54;
+	public static final int FORK_BONE_SAW = FORK_MODS+55;
+	public static final int FORK_DOCTOR_KIT = FORK_MODS+56;
+	public static final int FORK_ARMOR_DOCTOR = FORK_MODS+57;
+	public static final int FORK_REMAINS_VIAL = FORK_MODS+58;
+	public static final int FORK_PILGRIM_STAFF = FORK_MODS+59;
+	public static final int FORK_RELIQUARY = FORK_MODS+60;
+	public static final int FORK_ARMOR_HIGH_PRIEST = FORK_MODS+61;
+	public static final int FORK_REMAINS_RELIC = FORK_MODS+62;
+	public static final int FORK_CONJURER_BOOK = FORK_MODS+63;
+	public static final int FORK_ARMOR_CONJURER = FORK_MODS+64;
+	public static final int FORK_REMAINS_BOOK = FORK_MODS+65;
+	public static final int FORK_ROYAL_CROWN = FORK_MODS+66;
+	public static final int FORK_ARMOR_RAT_KING = FORK_MODS+67;
 	static {
 		assignItemRect(FORK_FALX, 10, 14);
 		assignItemRect(FORK_CUTLASS, 14, 16);
@@ -1113,6 +1130,23 @@ public class ItemSpriteSheet {
 		assignItemRect(FORK_STAFF_GOO, 16, 16);
 		assignItemRect(FORK_STAFF_IMP, 16, 16);
 		assignItemRect(FORK_STAFF_STORM, 15, 15);
+		assignItemRect(FORK_TOMAHAWK, 12, 11);
+		assignItemRect(FORK_WAR_HORN, 16, 16);
+		assignItemRect(FORK_ARMOR_GNOLL, 12, 11);
+		assignItemRect(FORK_REMAINS_HORN, 13, 13);
+		assignItemRect(FORK_BONE_SAW, 13, 12);
+		assignItemRect(FORK_DOCTOR_KIT, 16, 15);
+		assignItemRect(FORK_ARMOR_DOCTOR, 12, 15);
+		assignItemRect(FORK_REMAINS_VIAL, 12, 12);
+		assignItemRect(FORK_PILGRIM_STAFF, 16, 16);
+		assignItemRect(FORK_RELIQUARY, 13, 14);
+		assignItemRect(FORK_ARMOR_HIGH_PRIEST, 15, 13);
+		assignItemRect(FORK_REMAINS_RELIC, 12, 12);
+		assignItemRect(FORK_CONJURER_BOOK, 13, 16);
+		assignItemRect(FORK_ARMOR_CONJURER, 13, 15);
+		assignItemRect(FORK_REMAINS_BOOK, 13, 16);
+		assignItemRect(FORK_ROYAL_CROWN, 16, 13);
+		assignItemRect(FORK_ARMOR_RAT_KING, 12, 6);
 	}
 
 	//for smaller 8x8 icons that often accompany an item sprite

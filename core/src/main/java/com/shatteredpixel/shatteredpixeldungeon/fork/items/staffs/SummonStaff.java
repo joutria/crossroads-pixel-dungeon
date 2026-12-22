@@ -34,6 +34,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Recharging;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Regeneration;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModClasses;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.GearSet;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestNPC;
@@ -84,7 +85,7 @@ public abstract class SummonStaff extends MeleeWeapon {
 	public static float used(){
 		float n = 0;
 		if (Dungeon.level != null) for (Mob m : Dungeon.level.mobs){
-			if (m instanceof SummonedMinion && m.isAlive()) n += ((SummonedMinion) m).cost();
+			if (m instanceof SummonedMinion && m.isAlive()) n += ((SummonedMinion) m).room();
 		}
 		return n;
 	}
@@ -93,7 +94,18 @@ public abstract class SummonStaff extends MeleeWeapon {
 	public static float capacity( Hero hero ){
 		int n = Math.min(6, 2 + hero.lvl / 15);
 		if (GearSet.pieces(hero, GearSet.SUMMONER) >= 4) n++;
-		return n;
+		return n + ModClasses.extraRoom(hero);
+	}
+
+	public void recharge( float amount ){
+		charge = Math.min(1, charge + amount);
+		updateQuickslot();
+	}
+
+	//conjurers handle them with less strength
+	@Override
+	public int STRReq( int lvl ){
+		return super.STRReq(lvl) - (ModClasses.callsFromBag(Dungeon.hero) ? 2 : 0);
 	}
 
 	public boolean ready(){
@@ -125,7 +137,7 @@ public abstract class SummonStaff extends MeleeWeapon {
 
 	public boolean summon( Hero hero ){
 		String no = null;
-		if (!isEquipped(hero)) no = "need_equip";
+		if (!isEquipped(hero) && !ModClasses.callsFromBag(hero)) no = "need_equip";
 		else if (cursed) no = "cursed_staff";
 		else if (!ready()) no = "not_ready";
 		else if (used() + kind().cost > capacity(hero)) no = "no_capacity";
@@ -137,7 +149,7 @@ public abstract class SummonStaff extends MeleeWeapon {
 		for (int i = 0; i < kind().number(); i++){
 			int cell = QuestNPC.freeNeighbour(Dungeon.level, hero.pos);
 			if (cell < 0) break;
-			SummonedMinion.appear(kind(), buffedLvl(), cell);
+			ModClasses.summoned(hero, SummonedMinion.appear(kind(), buffedLvl(), cell));
 			come++;
 		}
 		if (come == 0){
@@ -155,7 +167,7 @@ public abstract class SummonStaff extends MeleeWeapon {
 	}
 
 	//the staff of this kind that the hero carries, the best one if there are several
-	static SummonStaff carried( Hero hero, Summon kind ){
+	public static SummonStaff carried( Hero hero, Summon kind ){
 		SummonStaff best = null;
 		for (Item i : hero.belongings){
 			if (i instanceof SummonStaff && ((SummonStaff) i).kind() == kind
@@ -182,7 +194,7 @@ public abstract class SummonStaff extends MeleeWeapon {
 			boolean waiting = false;
 			if (target instanceof Hero){
 				float gain = 0;
-				if (Regeneration.regenOn()) gain = STEP / RECHARGE * RingOfEnergy.rechargeSpeedMultiplier(target) * Gear.wandRecharge(target);
+				if (Regeneration.regenOn()) gain = STEP / RECHARGE * RingOfEnergy.rechargeSpeedMultiplier(target) * Gear.wandRecharge(target) * ModClasses.staffRecharge((Hero) target);
 				if (target.buff(Recharging.class) != null) gain += STEP / 60f;
 				for (Item i : ((Hero) target).belongings){
 					if (!(i instanceof SummonStaff) || ((SummonStaff) i).ready()) continue;

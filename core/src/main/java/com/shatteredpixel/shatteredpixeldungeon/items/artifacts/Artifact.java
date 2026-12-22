@@ -162,7 +162,7 @@ public class Artifact extends KindofMisc {
 		}
 
 		if (target.alignment != Char.Alignment.ALLY
-				&& Dungeon.hero.heroClass != HeroClass.CLERIC
+				&& !Dungeon.hero.heroClass.is(HeroClass.CLERIC)
 				&& Dungeon.hero.hasTalent(Talent.SEARING_LIGHT)
 				&& Dungeon.hero.buff(Talent.SearingLightCooldown.class) == null){
 			Buff.affect(target, GuidingLight.Illuminated.class);
@@ -170,7 +170,7 @@ public class Artifact extends KindofMisc {
 		}
 
 		if (target.alignment != Char.Alignment.ALLY
-				&& Dungeon.hero.heroClass != HeroClass.CLERIC
+				&& !Dungeon.hero.heroClass.is(HeroClass.CLERIC)
 				&& Dungeon.hero.hasTalent(Talent.SUNRAY)){
 			// 15/25% chance
 			if (Random.Int(20) < 1 + 2*Dungeon.hero.pointsInTalent(Talent.SUNRAY)){
@@ -264,7 +264,7 @@ public class Artifact extends KindofMisc {
 		multiplier *= RingOfEnergy.rechargeSpeedMultiplier(target);
 
 		if (target instanceof Hero
-				&& ((Hero) target).heroClass != HeroClass.ROGUE
+				&& !((Hero) target).heroClass.is(HeroClass.ROGUE)
 				&& ((Hero) target).hasTalent(Talent.LIGHT_CLOAK)){
 			multiplier *= 1f + (0.2f * ((Hero) target).pointsInTalent(Talent.LIGHT_CLOAK)/3f);
 		}

@@ -109,6 +109,7 @@ public class ForkHooks {
 	public static void floorEntered(){
 		ForkFeelings.announce();
 		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.slippedIn(Dungeon.hero, true);
+		com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModClasses.floorEntered(Dungeon.hero);
 		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Heirloom.announce();
 	}
 
@@ -243,6 +244,7 @@ public class ForkHooks {
 
 	public static void scrollRead( Item scroll ){
 		Oaths.readScroll();
+		if (Dungeon.hero != null) com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModClasses.scrollRead(Dungeon.hero);
 		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.scrollRead(scroll);
 	}
 

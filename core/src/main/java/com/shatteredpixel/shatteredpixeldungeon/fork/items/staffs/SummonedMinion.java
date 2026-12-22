@@ -48,6 +48,7 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Pushing;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
+import com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModClasses;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestNPC;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -124,12 +125,25 @@ public class SummonedMinion extends DirectableAlly {
 		return kind.cost / kind.number();
 	}
 
+	//called by something other than a staff: stays for some turns and takes no room
+	private boolean guest = false;
+
+	public SummonedMinion guest( int turns ){
+		guest = true;
+		life = turns;
+		return this;
+	}
+
+	public float room(){
+		return guest ? 0 : cost();
+	}
+
 	private void strength( int lvl ){
 		Hero hero = Dungeon.hero;
 		int heroLvl = hero == null ? 1 : hero.lvl;
 		int before = HT;
 		staffLvl = lvl;
-		HT = kind.maxHP(lvl, heroLvl);
+		HT = Math.round(kind.maxHP(lvl, heroLvl) * ModClasses.minionHealth());
 		HP = Math.min(HT, HP + Math.max(0, HT - before));
 		defenseSkill = kind.planted() ? 0 : 5 + heroLvl;
 	}
@@ -160,7 +174,7 @@ public class SummonedMinion extends DirectableAlly {
 		int heroLvl = hero == null ? 1 : hero.lvl;
 		float dmg = Random.NormalIntRange(kind.damageMin(staffLvl, heroLvl), kind.damageMax(staffLvl, heroLvl));
 		//they fight better when led with a staff in hand
-		if (hero != null && !(hero.belongings.weapon() instanceof SummonStaff)) dmg *= 0.6f;
+		if (hero != null && !guest && !(hero.belongings.weapon() instanceof SummonStaff)) dmg *= 0.6f;
 		if (kind == Summon.GOO && trick <= 0) dmg *= 2;
 		return Math.round(dmg);
 	}
@@ -172,7 +186,7 @@ public class SummonedMinion extends DirectableAlly {
 
 	@Override
 	public int attackProc( Char enemy, int damage ){
-		damage = super.attackProc(enemy, damage);
+		damage = ModClasses.minionHit(enemy, super.attackProc(enemy, damage));
 		//the staff's enchantment works through its summons
 		Hero hero = Dungeon.hero;
 		if (hero != null && hero.belongings.weapon() instanceof SummonStaff && ((SummonStaff) hero.belongings.weapon()).kind() == kind){
@@ -453,7 +467,7 @@ public class SummonedMinion extends DirectableAlly {
 		super.die(cause);
 	}
 
-	private static final String KIND = "kind", LVL = "staff_lvl", LIFE = "life", TRICK = "trick";
+	private static final String KIND = "kind", LVL = "staff_lvl", LIFE = "life", TRICK = "trick", GUEST = "guest";
 
 	@Override
 	public void storeInBundle( Bundle bundle ){
@@ -462,6 +476,7 @@ public class SummonedMinion extends DirectableAlly {
 		bundle.put(LVL, staffLvl);
 		bundle.put(LIFE, life);
 		bundle.put(TRICK, trick);
+		bundle.put(GUEST, guest);
 	}
 
 	@Override
@@ -472,5 +487,6 @@ public class SummonedMinion extends DirectableAlly {
 		defenseSkill = kind.planted() || Dungeon.hero == null ? 0 : 5 + Dungeon.hero.lvl;
 		life = bundle.getInt(LIFE);
 		trick = bundle.getInt(TRICK);
+		guest = bundle.getBoolean(GUEST);
 	}
 }

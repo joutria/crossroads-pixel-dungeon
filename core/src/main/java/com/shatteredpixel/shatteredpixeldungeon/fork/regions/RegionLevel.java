@@ -127,7 +127,7 @@ public class RegionLevel extends RegularLevel {
 	@Override
 	protected void createItems() {
 		super.createItems();
-		ZoneHelper.removeKeys(this);
+		ZoneHelper.fixLocks(this);
 	}
 
 	@Override
@@ -162,10 +162,16 @@ public class RegionLevel extends RegularLevel {
 		}
 	}
 
-	//fork: floors saved before side floors unlocked their doors get fixed when loaded
+	//fork: floors saved before keys worked off the main path get their keyless locks opened once
 	@Override
 	public void restoreFromBundle( com.watabou.utils.Bundle bundle ) {
 		super.restoreFromBundle(bundle);
-		com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneHelper.removeKeys(this);
+		if (!bundle.getBoolean(com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneHelper.LOCKS_CHECKED)) com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneHelper.fixLocks(this);
+	}
+
+	@Override
+	public void storeInBundle( com.watabou.utils.Bundle bundle ) {
+		super.storeInBundle(bundle);
+		bundle.put(com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneHelper.LOCKS_CHECKED, true);
 	}
 }

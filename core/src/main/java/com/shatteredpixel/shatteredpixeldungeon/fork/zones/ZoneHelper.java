@@ -58,29 +58,68 @@ public class ZoneHelper {
 		});
 	}
 
-	//keys only work on the main path (Hero.actUnlock refuses them on any other branch), so floors
-	//off it get no keys, plain chests, and open doors where SPD's rooms would put locked ones
-	public static boolean removeKeys( com.shatteredpixel.shatteredpixeldungeon.levels.Level level ){
+	//fork: keys work on every branch now, so side floors keep SPD's locked rooms with their keys.
+	//Only a lock whose key is missing gets opened (iron door / golden chest without enough keys,
+	//crystal locks with no crystal key at all). Runs once per floor: on generation, and once on
+	//the first load of a floor saved before this check existed (see LOCKS_CHECKED).
+	public static final String LOCKS_CHECKED = "fork_locks_checked";
+
+	public static boolean fixLocks( com.shatteredpixel.shatteredpixeldungeon.levels.Level level ){
+		int depth = com.shatteredpixel.shatteredpixeldungeon.Dungeon.depth;
+		int branch = com.shatteredpixel.shatteredpixeldungeon.Dungeon.branch;
+		java.util.ArrayList<com.shatteredpixel.shatteredpixeldungeon.items.Item> items = new java.util.ArrayList<>();
+		for (com.shatteredpixel.shatteredpixeldungeon.items.Heap heap : level.heaps.valueList()) items.addAll(heap.items);
+		for (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m : level.mobs){
+			if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mimic
+					&& ((com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mimic) m).items != null){
+				items.addAll(((com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mimic) m).items);
+			}
+		}
+		int iron = 0, golden = 0, crystal = 0;
+		for (com.shatteredpixel.shatteredpixeldungeon.items.Item it : items){
+			if (!(it instanceof com.shatteredpixel.shatteredpixeldungeon.items.keys.Key)) continue;
+			//a key lying on this floor belongs to this floor
+			((com.shatteredpixel.shatteredpixeldungeon.items.keys.Key) it).depth = depth;
+			((com.shatteredpixel.shatteredpixeldungeon.items.keys.Key) it).branch = branch;
+			if (it instanceof com.shatteredpixel.shatteredpixeldungeon.items.keys.IronKey) iron += it.quantity();
+			if (it instanceof com.shatteredpixel.shatteredpixeldungeon.items.keys.GoldenKey) golden += it.quantity();
+			if (it instanceof com.shatteredpixel.shatteredpixeldungeon.items.keys.CrystalKey) crystal += it.quantity();
+		}
+		//keys the hero already carries for this floor
+		iron += com.shatteredpixel.shatteredpixeldungeon.journal.Notes.keyCount(new com.shatteredpixel.shatteredpixeldungeon.items.keys.IronKey(depth));
+		golden += com.shatteredpixel.shatteredpixeldungeon.journal.Notes.keyCount(new com.shatteredpixel.shatteredpixeldungeon.items.keys.GoldenKey(depth));
+		crystal += com.shatteredpixel.shatteredpixeldungeon.journal.Notes.keyCount(new com.shatteredpixel.shatteredpixeldungeon.items.keys.CrystalKey(depth));
+
 		boolean changed = false;
+		int lockedDoors = 0;
+		for (int i = 0; i < level.length(); i++){
+			if (level.map[i] == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.LOCKED_DOOR) lockedDoors++;
+		}
 		for (int i = 0; i < level.length(); i++){
 			int t = level.map[i];
-			if (t == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.LOCKED_DOOR
-					|| t == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.CRYSTAL_DOOR){
+			if (t == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.LOCKED_DOOR && lockedDoors > iron){
+				level.map[i] = com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.DOOR;
+				lockedDoors--;
+				changed = true;
+			} else if (t == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.CRYSTAL_DOOR && crystal == 0){
 				level.map[i] = com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.DOOR;
 				changed = true;
 			}
 		}
 		if (changed) level.buildFlagMaps();
+		int lockedChests = 0;
 		for (com.shatteredpixel.shatteredpixeldungeon.items.Heap heap : level.heaps.valueList()){
-			if (heap.type == com.shatteredpixel.shatteredpixeldungeon.items.Heap.Type.LOCKED_CHEST
-					|| heap.type == com.shatteredpixel.shatteredpixeldungeon.items.Heap.Type.CRYSTAL_CHEST){
+			if (heap.type == com.shatteredpixel.shatteredpixeldungeon.items.Heap.Type.LOCKED_CHEST) lockedChests++;
+		}
+		for (com.shatteredpixel.shatteredpixeldungeon.items.Heap heap : level.heaps.valueList()){
+			if (heap.type == com.shatteredpixel.shatteredpixeldungeon.items.Heap.Type.LOCKED_CHEST && lockedChests > golden){
+				heap.type = com.shatteredpixel.shatteredpixeldungeon.items.Heap.Type.CHEST;
+				lockedChests--;
+				changed = true;
+			} else if (heap.type == com.shatteredpixel.shatteredpixeldungeon.items.Heap.Type.CRYSTAL_CHEST && crystal == 0){
 				heap.type = com.shatteredpixel.shatteredpixeldungeon.items.Heap.Type.CHEST;
 				changed = true;
 			}
-			for (com.shatteredpixel.shatteredpixeldungeon.items.Item item : heap.items.toArray(new com.shatteredpixel.shatteredpixeldungeon.items.Item[0])){
-				if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.keys.Key){ heap.items.remove(item); changed = true; }
-			}
-			if (heap.items.isEmpty()) level.heaps.remove(heap.pos);
 		}
 		return changed;
 	}

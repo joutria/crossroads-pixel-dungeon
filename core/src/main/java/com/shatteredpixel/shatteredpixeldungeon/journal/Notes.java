@@ -332,6 +332,8 @@ public class Notes {
 			return key.desc();
 		}
 		
+		public int branch(){ return key.branch; } //fork
+
 		public Class<? extends Key> type(){
 			return key.getClass();
 		}

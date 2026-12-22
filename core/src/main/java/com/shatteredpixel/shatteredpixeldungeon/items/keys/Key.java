@@ -44,10 +44,12 @@ public abstract class Key extends Item {
 
 	//TODO currently keys can only appear on branch = 0, add branch support here if that changes
 	public int depth;
+	//fork: keys also work off the main path, so they remember the branch they were made on
+	public int branch = com.shatteredpixel.shatteredpixeldungeon.Dungeon.branch;
 	
 	@Override
 	public boolean isSimilar( Item item ) {
-		return super.isSimilar(item) && ((Key)item).depth == depth;
+		return super.isSimilar(item) && ((Key)item).depth == depth && ((Key)item).branch == branch;
 	}
 
 	@Override
@@ -74,12 +76,14 @@ public abstract class Key extends Item {
 	public void storeInBundle( Bundle bundle ) {
 		super.storeInBundle( bundle );
 		bundle.put( DEPTH, depth );
+		bundle.put( "fork_branch", branch );
 	}
 	
 	@Override
 	public void restoreFromBundle( Bundle bundle ) {
 		super.restoreFromBundle( bundle );
 		depth = bundle.getInt( DEPTH );
+		branch = bundle.getInt( "fork_branch" ); //older keys were all made on the main path
 	}
 	
 	@Override

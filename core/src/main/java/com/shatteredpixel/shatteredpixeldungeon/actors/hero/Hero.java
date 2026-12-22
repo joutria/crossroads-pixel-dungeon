@@ -841,11 +841,13 @@ public class Hero extends Char {
 	public void spend( float time ) {
 		time = com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.spend(this, time); //fork: the ochre Dongfus
 		super.spend(time);
+		com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.used(); //fork: whatever was being read or drunk is done
 	}
 
 	@Override
 	public void spendConstant(float time) {
 		super.spendConstant(time);
+		com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.used(); //fork
 	}
 
 	public void spendAndNextConstant(float time ) {

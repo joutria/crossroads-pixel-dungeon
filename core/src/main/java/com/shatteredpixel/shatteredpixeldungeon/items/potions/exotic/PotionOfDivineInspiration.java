@@ -58,6 +58,7 @@ public class PotionOfDivineInspiration extends ExoticPotion {
 		if (!isKnown()) {
 			identify();
 			curItem = detach( hero.belongings.backpack );
+			com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.hold(curItem); //fork: not lost if the game closes before the choice
 			identifiedByUse = true;
 		} else {
 			identifiedByUse = false;

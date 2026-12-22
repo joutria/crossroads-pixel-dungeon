@@ -220,7 +220,9 @@ public abstract class Elemental extends Mob {
 		}
 		summonedALly = bundle.getBoolean( SUMMONED_ALLY );
 		if (summonedALly){
+			int ht = HT;
 			setSummonedALly();
+			HT = Math.max(ht, HT); //fork: back on a shallower floor it had more health than its maximum
 		}
 	}
 	

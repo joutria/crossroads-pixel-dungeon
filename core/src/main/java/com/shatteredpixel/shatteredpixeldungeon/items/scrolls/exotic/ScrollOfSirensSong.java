@@ -52,6 +52,7 @@ public class ScrollOfSirensSong extends ExoticScroll {
 		if (!isKnown()) {
 			identify();
 			curItem = detach(curUser.belongings.backpack);
+			com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.hold(curItem); //fork: not lost if the game closes before the choice
 			identifiedByUse = true;
 		} else {
 			identifiedByUse = false;
@@ -63,7 +64,7 @@ public class ScrollOfSirensSong extends ExoticScroll {
 
 		@Override
 		public void onSelect(Integer cell) {
-			if (cell == null && isKnown()){
+			if (cell == null && isKnown() && !identifiedByUse){ //fork: read unknown, it still sings to everyone
 				return;
 			}
 

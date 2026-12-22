@@ -116,7 +116,7 @@ public class ForkBestiary {
 				max = Math.max(max, d);
 			}
 			Random.popGenerator();
-			sb.append("\n\n").append(Messages.get(ForkBestiary.class, "stats", mob.HT, min, max, mob.defenseSkill(com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero)));
+			sb.append("\n\n").append(Messages.get(ForkBestiary.class, "stats", mob.HT, min, max, mob.defenseSkill));
 		} else {
 			sb.append("\n\n").append(Messages.get(ForkBestiary.class, "next", STUDIED));
 			return sb.toString();

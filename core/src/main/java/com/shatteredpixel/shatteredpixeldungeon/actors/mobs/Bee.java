@@ -74,7 +74,9 @@ public class Bee extends Mob {
 	@Override
 	public void restoreFromBundle( Bundle bundle ) {
 		super.restoreFromBundle( bundle );
+		int ht = HT;
 		spawn( bundle.getInt( LEVEL ) );
+		if (ht > 0) HT = ht; //fork: keeps the health that the Abyss or its training gave it
 		potPos = bundle.getInt( POTPOS );
 		potHolder = bundle.getInt( POTHOLDER );
 		if (bundle.contains(ALIGMNENT)) alignment = bundle.getEnum( ALIGMNENT, Alignment.class);

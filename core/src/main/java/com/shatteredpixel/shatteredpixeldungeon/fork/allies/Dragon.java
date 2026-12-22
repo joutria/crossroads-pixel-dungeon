@@ -38,6 +38,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Slow;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.DirectableAlly;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
@@ -162,6 +163,12 @@ public class Dragon extends DirectableAlly {
 		if (check-- <= 0){
 			check = 10;
 			Hero hero = Dungeon.hero;
+			//called again on another floor while this one stayed behind: one pendant, one dragon
+			for (Mob m : Dungeon.level.mobs){
+				if (m == this || !(m instanceof Dragon) || !m.isAlive() || ((Dragon) m).kind != kind || m.id() < id()) continue;
+				leave();
+				return true;
+			}
 			if (hero != null && !hero.belongings.lostInventory() && DragonPendant.carried(hero, kind) == null){
 				GLog.i(Messages.get(this, "no_pendant", name()));
 				leave();

@@ -109,6 +109,15 @@ public class ForkHooks {
 		com.shatteredpixel.shatteredpixeldungeon.fork.items.Extras.levelSwitched(hero);
 	}
 
+	//GameScene.restoreWindows: the screen was remade (turned, resized). Windows made on the spot don't come back,
+	//so what they were asking is offered again or given back
+	public static void windowsRestored( com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene scene ){
+		if (scene.choosing()) return;
+		Oaths.levelSwitched();
+		com.shatteredpixel.shatteredpixeldungeon.fork.living.BossLegacy.windowLost();
+		com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.giveBack();
+	}
+
 	//GameScene, first visit to a floor: announce the fork's floor feelings
 	public static void floorEntered(){
 		ForkFeelings.announce();

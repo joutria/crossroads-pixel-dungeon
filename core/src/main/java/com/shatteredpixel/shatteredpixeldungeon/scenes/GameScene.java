@@ -1706,6 +1706,13 @@ public class GameScene extends PixelScene {
 		}
 	}
 
+	//fork: is a window or an item choice open?
+	public boolean choosing(){
+		if (inventory != null && inventory.getSelector() != null) return true;
+		for (Gizmo g : members) if (g instanceof Window && g.exists) return true;
+		return false;
+	}
+
 	@Override
 	public synchronized void restoreWindows() {
 		super.restoreWindows();
@@ -1717,6 +1724,7 @@ public class GameScene extends PixelScene {
 			}
 			savedSelector = null;
 		}
+		com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.windowsRestored(this); //fork: choices whose window could not come back
 	}
 
 	public static boolean cancel() {

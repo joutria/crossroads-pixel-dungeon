@@ -231,11 +231,11 @@ public class ZoneGates {
 	//so the gate reads like the exit of a room
 	private static int[] findSpot( Level level ){
 		int w = level.width();
-		//strict first (a room's top wall, roomy floor below), then looser
-		for (int pass = 0; pass < 3; pass++){
+		//strict first (a room's top wall, roomy floor below), then looser, then on any floor: some floors have no plain one
+		for (int pass = 0; pass < 4; pass++){
 			for (int tries = 0; tries < 600; tries++){
 				int c = QuestNPC.freeCell(level, level.entrance(), pass == 0 ? 6 : 3);
-				if (c < 0 || level.map[c] != Terrain.EMPTY && level.map[c] != Terrain.EMPTY_DECO) continue;
+				if (c < 0 || !isFloor(level.map[c], pass == 3)) continue;
 				if (pass < 2 && level.distance(c, level.exit()) < 4) continue;
 				int open = 0;
 				for (int n : PathFinder.NEIGHBOURS8){
@@ -251,6 +251,10 @@ public class ZoneGates {
 			}
 		}
 		return null;
+	}
+
+	private static boolean isFloor( int t, boolean any ){
+		return t == Terrain.EMPTY || t == Terrain.EMPTY_DECO || any && (t == Terrain.EMPTY_SP || t == Terrain.GRASS || t == Terrain.EMBERS);
 	}
 
 	private static boolean isWall( Level level, int cell ){

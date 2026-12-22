@@ -293,6 +293,8 @@ public class GameScene extends PixelScene {
 			addHeapSprite( heap );
 		}
 
+		add( new com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoMirrors() ); //fork: the ways into the old bosses
+
 		emitters = new Group();
 		effects = new Group();
 		healthIndicators = new Group();

@@ -121,11 +121,11 @@ public abstract class ForkPortal extends Blob {
 		}
 	}
 
+	//a mirror into an echo of an old boss: echoes.EchoMirrors draws and describes it
 	public static class Echo extends ForkPortal {
 		@Override
-		public void use( BlobEmitter emitter ) {
-			super.use(emitter);
-			emitter.pour(ShadowParticle.UP, 0.1f);
+		public String tileDesc() {
+			return null;
 		}
 	}
 }

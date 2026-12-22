@@ -512,6 +512,10 @@ public class GameScene extends PixelScene {
 		loot.camera = uiCamera;
 		add( loot );
 
+		com.shatteredpixel.shatteredpixeldungeon.fork.hero.StyleIndicator style = new com.shatteredpixel.shatteredpixeldungeon.fork.hero.StyleIndicator(); //fork: combat styles
+		style.camera = uiCamera;
+		add( style );
+
 		attack = new AttackIndicator();
 		attack.camera = uiCamera;
 		add( attack );
@@ -1017,6 +1021,8 @@ public class GameScene extends PixelScene {
 		if (tagsOnLeft && SPDSettings.interfaceSize() > 0){
 			pos = scene.status.top() - com.shatteredpixel.shatteredpixeldungeon.fork.hero.PressureBar.shift(true); //fork
 		}
+
+		pos = com.shatteredpixel.shatteredpixeldungeon.fork.hero.StyleIndicator.place(tagLeft, pos, tagWidth, tagsOnLeft); //fork: combat styles
 
 		if (scene.tagAttack){
 			scene.attack.setRect( tagLeft, pos - Tag.SIZE, tagWidth, Tag.SIZE );

@@ -372,6 +372,7 @@ public class SpiritBow extends Weapon {
 				if (!curUser.shoot( enemy, this )) {
 					Splash.at(cell, 0xCC99FFFF, 1);
 				}
+				if (!sniperSpecial) com.shatteredpixel.shatteredpixeldungeon.fork.hero.CombatStyle.arrowLanded(curUser, enemy, cell, this); //fork: combat styles
 				if (sniperSpecial && SpiritBow.this.augment != Augment.SPEED) sniperSpecial = false;
 			}
 		}

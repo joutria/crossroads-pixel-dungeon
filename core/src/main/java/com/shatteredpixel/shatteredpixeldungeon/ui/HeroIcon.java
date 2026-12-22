@@ -139,7 +139,7 @@ public class HeroIcon extends Image {
 		this(spell.icon());
 	}
 
-	private HeroIcon(int icon){
+	public HeroIcon(int icon){ //fork: was private, for combat styles
 		super();
 		if (icon < CUSTOM_THRESHOLD){
 			texture( Assets.Interfaces.HERO_ICONS );

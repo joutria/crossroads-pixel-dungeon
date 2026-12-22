@@ -3,6 +3,7 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.ui;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
+import com.shatteredpixel.shatteredpixeldungeon.fork.hero.CombatStyle;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestIcons;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
@@ -39,6 +40,7 @@ public class ForkGuide {
 
 	//in the order they are listed
 	private enum Page {
+		STYLES   ( Section.HERO, ForkSettings.Feature.COMBAT_STYLES ),
 		PRESSURE ( Section.HERO, ForkSettings.Feature.PRESSURE ),
 		LOAD     ( Section.HERO, ForkSettings.Feature.BIG_BACKPACK ),
 		TOKENS   ( Section.HERO, ForkSettings.Feature.TOKEN_POUCH ),
@@ -76,6 +78,7 @@ public class ForkGuide {
 
 		Image icon(){
 			switch (this){
+				case STYLES:        return CombatStyle.Style.DOUBLE.icon();
 				case PRESSURE:      return Icons.get(Icons.WARNING);
 				case LOAD:          return new ItemSprite(ItemSpriteSheet.BACKPACK);
 				case TOKENS:        return new ItemSprite(ItemSpriteSheet.FORK_TOKEN_POUCH);

@@ -105,8 +105,9 @@ public class WandOfMagicMissile extends DamageWand {
 		private Wand wandJustApplied; //we don't bundle this as it's only used right as the buff is applied
 
 		public void setup(Wand wand){
-			if (level < wand.buffedLvl()){
-				this.level = wand.buffedLvl();
+			int lvl = com.shatteredpixel.shatteredpixeldungeon.fork.hero.CombatStyle.plainLevel(wand); //fork: combat styles
+			if (level < lvl){
+				this.level = lvl;
 				this.wandJustApplied = wand;
 			}
 		}

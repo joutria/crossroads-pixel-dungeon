@@ -84,7 +84,7 @@ talentos y tres habilidades de armadura. La subclase se elige tras vencer al jef
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/heroes/huntress.gif" alt="Cazadora" width="80"><b>Cazadora</b><br>Dispara un arco de flechas infinitas y cruza la hierba sin pisarla.<br><img src="docs/guia/objetos/SUB_SNIPER.png" alt="" width="18"> Francotiradora &nbsp;<img src="docs/guia/objetos/SUB_WARDEN.png" alt="" width="18"> Guardabosques &nbsp;<img src="docs/guia/objetos/SUB_CHASER.png" alt="" width="18"> Perseguidora</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/heroes/duelist.gif" alt="Duelista" width="80"><b>Duelista</b><br>Saca una habilidad especial distinta de cada arma del juego. La Campeona lleva dos armas y puede golpear con ambas: la segunda, al 50 % de su daño.<br><img src="docs/guia/objetos/SUB_CHAMPION.png" alt="" width="18"> Campeona &nbsp;<img src="docs/guia/objetos/SUB_MONK.png" alt="" width="18"> Monje</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/heroes/duelist.gif" alt="Duelista" width="80"><b>Duelista</b><br>Saca una habilidad especial distinta de cada arma del juego. La Campeona lleva dos armas y las usa a la vez en su golpe doble.<br><img src="docs/guia/objetos/SUB_CHAMPION.png" alt="" width="18"> Campeona &nbsp;<img src="docs/guia/objetos/SUB_MONK.png" alt="" width="18"> Monje</td>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/heroes/cleric.gif" alt="Clérigo" width="80"><b>Clérigo</b><br>Lanza hechizos con su tomo sagrado y aprende más con sus talentos.<br><img src="docs/guia/objetos/SUB_PRIEST.png" alt="" width="18"> Sacerdote &nbsp;<img src="docs/guia/objetos/SUB_PALADIN.png" alt="" width="18"> Paladín</td>
 </tr>
 </table>
@@ -112,6 +112,30 @@ talentos y tres habilidades de armadura. La subclase se elige tras vencer al jef
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/heroes/rat_king.gif" alt="Rey Rata" width="80"><b>Rey Rata</b><br>El modo fácil: juega con las seis clases originales a la vez. <i>RKPD2.</i><br><img src="docs/guia/objetos/SUB_KING.png" alt="" width="18"> Corona</td>
 </tr>
 </table>
+
+### Estilos de combate
+
+Cada clase tiene un ataque especial. Prepáralo con el botón que está sobre la barra de objetos y lo usará tu siguiente
+ataque normal, flecha o hechizo. Después se recarga: el número del botón dice cuántos turnos faltan. Si fallas o no se
+cumple lo que pide, no se gasta. Mantén pulsado el botón para ver el tuyo o para que se prepare solo.
+
+| Clase | Estilo | Qué hace | Recarga |
+|---|---|---|---|
+| Guerrero | Golpe cargado | Gasta un turno en prepararse; el golpe hace 175 % y empuja 2 casillas | 15 |
+| Mago | Sobrecarga | El hechizo gasta una carga más y es cerca de un 50 % más fuerte | 15 |
+| Pícaro | Golpe y retirada | Golpea al 70 % y retrocede una casilla en el mismo turno | 10 |
+| Cazadora | Disparo doble | Una segunda flecha al 50 % contra otro enemigo cercano | 10 |
+| Duelista | Golpe doble | Un segundo golpe al 30 %; el de la Campeona es con su otra arma, al 50 % | 6 |
+| Clérigo | Golpe consagrado | Golpea al 75 % y cura al más herido entre él y sus aliados | 15 |
+| Hechicera | Estallido de veneno | Golpea al 75 % y el veneno del enemigo hace de golpe el daño que le quedaba | 12 |
+| Exiliado | Barrido | Golpea al 80 %, y al 50 % a todos los demás a su alcance | 12 |
+| Nigromante | Golpe de huesos | Golpea al 160 %, pero un esqueleto suyo pierde un 25 % de vida | 12 |
+| Elfo | Flecha perforante | La flecha sigue y hace 60 % a los que estén detrás en línea | 10 |
+| Gnoll | Golpe temerario | Golpea al 150 %, pero recibe un 33 % más de daño durante 3 turnos | 12 |
+| Doctor | Corte preciso | Golpea al 75 % y debilita al enemigo 5 turnos | 12 |
+| Sacerdote | Golpe deslumbrante | Golpea al 75 % y aturde al enemigo y a los que tenga al lado | 15 |
+| Conjurador | Golpe de mando | Golpea al 75 % y dos aliados junto al enemigo lo golpean también | 15 |
+| Rey Rata | El que elija | Uno de los seis primeros; se cambia manteniendo pulsado el botón | |
 
 Al empezar, un paquete en la mochila te deja elegir uno de tres objetos pensados para tu héroe.
 

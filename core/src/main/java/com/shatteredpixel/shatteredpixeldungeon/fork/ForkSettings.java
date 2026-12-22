@@ -197,8 +197,8 @@ public class ForkSettings extends GameSettings {
 		THIRD_SUBCLASSES ( "third_subclasses", true, Group.HEROES ),
 		//helmet and shield slots, with eight helmets and five shields
 		GEAR_SLOTS      ( "gear_slots",     true, Group.GEAR ),
-		//the Champion's attacks also strike with her secondary weapon
-		DUAL_STRIKE     ( "dual_strike",    true, Group.HEROES ),
+		//each class has a special attack with a price and a recharge
+		COMBAT_STYLES   ( "combat_styles",  true, Group.HEROES ),
 		//bonuses for matching helmet, shield, armor and weapon
 		GEAR_SETS       ( "gear_sets",      true, Group.GEAR ),
 		//one of three class-themed items at the start of a run

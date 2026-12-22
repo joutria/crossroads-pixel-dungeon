@@ -401,6 +401,7 @@ public abstract class Wand extends Item {
 			if (charger.target.buff(ScrollEmpower.class) != null){
 				lvl += 2;
 			}
+			lvl += com.shatteredpixel.shatteredpixeldungeon.fork.hero.CombatStyle.overloadLevels(this, lvl); //fork: combat styles
 
 			if (curCharges == 1 && charger.target instanceof Hero && ((Hero)charger.target).hasTalent(Talent.DESPERATE_POWER)){
 				lvl += ((Hero)charger.target).pointsInTalent(Talent.DESPERATE_POWER);
@@ -538,6 +539,7 @@ public abstract class Wand extends Item {
 			if (removed) new Flare( 6, 32 ).color(0xFF4CD2, true).show( Dungeon.hero.sprite, 2f );
 		}
 
+		curCharges -= com.shatteredpixel.shatteredpixeldungeon.fork.hero.CombatStyle.endZap(curUser, this); //fork: combat styles
 		Invisibility.dispel();
 		updateQuickslot();
 
@@ -718,6 +720,7 @@ public abstract class Wand extends Item {
 					QuickSlotButton.target(Actor.findChar(cell));
 				
 				if (curWand.tryToZap(curUser, target)) {
+					com.shatteredpixel.shatteredpixeldungeon.fork.hero.CombatStyle.startZap(curUser, curWand, curWand.curCharges > curWand.chargesPerCast()); //fork: combat styles
 					
 					curUser.busy();
 

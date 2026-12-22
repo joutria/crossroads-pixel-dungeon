@@ -24,9 +24,39 @@ import java.util.LinkedHashMap;
 public class ForkQuests {
 
 	//the NPCs that can be picked at random; Sister Ash and the Chronicler always come
+	//To add one: a line here (new ones go last, saves store them by position), its floor in pickExtra,
+	//its switch in ForkSettings and its texts. ForkWorld places it and the journal lists it by itself.
 	public enum Npc {
-		ASH, HUNTER, PRISONER, ADVENTURER, ALCHEMIST, ECHO, CHRONICLER,
-		GAMBLER, CARTOGRAPHER, TAMER, BARD, RELIC_TRADER
+		ASH          ( Feature.NPC_ASH,          "ash",          null, 6, false ),
+		HUNTER       ( Feature.NPC_HUNTER,       "hunter",       null, 6, false ),
+		PRISONER     ( Feature.NPC_PRISONER,     "prisoner",     null, 8, false ),
+		ADVENTURER   ( Feature.NPC_ADVENTURER,   "adventurer",   null, 4, false ),
+		ALCHEMIST    ( Feature.NPC_ALCHEMIST,    "alchemist",    WanderingAlchemist.class, 5, true ),
+		ECHO         ( Feature.NPC_FALLEN_ECHO,  "echo",         null, 0, false ),
+		CHRONICLER   ( Feature.NPC_CHRONICLER,   "chronicler",   Chronicler.class, 5, false ),
+		GAMBLER      ( Feature.NPC_GAMBLER,      "gambler",      Gambler.class, 5, true ),
+		CARTOGRAPHER ( Feature.NPC_CARTOGRAPHER, "cartographer", Cartographer.class, 3, true ),
+		TAMER        ( Feature.NPC_TAMER,        "tamer",        Tamer.class, 4, true ),
+		BARD         ( Feature.NPC_BARD,         "bard",         Bard.class, 4, true ),
+		RELIC_TRADER ( Feature.NPC_RELIC_TRADER, "relic_trader", RelicTrader.class, 5, true );
+
+		public final Feature feature;
+		//name of their quest in the journal, and of their floor ("floor_<id>")
+		public final String id;
+		//who to place on their floor; null if ForkWorld places them in a way of their own
+		public final Class<? extends QuestNPC> cls;
+		//how far from the stairs
+		public final int distance;
+		//sells or trades: nothing to complete, so never listed as an open quest
+		public final boolean trader;
+
+		Npc( Feature feature, String id, Class<? extends QuestNPC> cls, int distance, boolean trader ){
+			this.feature = feature;
+			this.id = id;
+			this.cls = cls;
+			this.distance = distance;
+			this.trader = trader;
+		}
 	}
 
 	//quest progress, by quest id: 0 = not started, then each quest counts its own steps
@@ -120,20 +150,7 @@ public class ForkQuests {
 	}
 
 	public static Feature feature( Npc npc ){
-		switch (npc){
-			case ASH: default:  return Feature.NPC_ASH;
-			case HUNTER:        return Feature.NPC_HUNTER;
-			case PRISONER:      return Feature.NPC_PRISONER;
-			case ADVENTURER:    return Feature.NPC_ADVENTURER;
-			case ALCHEMIST:     return Feature.NPC_ALCHEMIST;
-			case ECHO:          return Feature.NPC_FALLEN_ECHO;
-			case CHRONICLER:    return Feature.NPC_CHRONICLER;
-			case GAMBLER:       return Feature.NPC_GAMBLER;
-			case CARTOGRAPHER:  return Feature.NPC_CARTOGRAPHER;
-			case TAMER:         return Feature.NPC_TAMER;
-			case BARD:          return Feature.NPC_BARD;
-			case RELIC_TRADER:  return Feature.NPC_RELIC_TRADER;
-		}
+		return npc.feature;
 	}
 
 	public static int get( String key ){
@@ -236,7 +253,7 @@ public class ForkQuests {
 			if (k.startsWith("log_")){
 				String q = k.substring(4);
 				if (isTrader(q)) met.add(q);
-				else if (finished(q)) done.add(q); else active.add(q);
+				else if (finished(q) || q.startsWith("oath") && Oaths.over(oathRegion(q))) done.add(q); else active.add(q);
 			}
 		}
 		if (!active.isEmpty() || !done.isEmpty()){
@@ -252,17 +269,17 @@ public class ForkQuests {
 
 	//people who sell or trade: there is nothing to complete, so they aren't listed as open quests
 	private static boolean isTrader( String q ){
-		switch (q){
-			case "alchemist": case "gambler": case "cartographer": case "tamer": case "bard": case "relic_trader":
-				return true;
-			default:
-				return false;
-		}
+		for (Npc n : Npc.values()) if (n.trader && n.id.equals(q)) return true;
+		return false;
+	}
+
+	private static int oathRegion( String q ){
+		return q.charAt(q.length() - 1) - '0';
 	}
 
 	//how an open quest is going: what is left to do, or that it's time to go back
 	private static String state( String q ){
-		if (q.startsWith("oath")) return Oaths.journalText(q.charAt(q.length() - 1) - '0');
+		if (q.startsWith("oath")) return Oaths.journalText(oathRegion(q));
 		if (finished(q)) return "";
 		if (q.equals("chronicler")){
 			EchoShard s = Dungeon.hero == null ? null : Dungeon.hero.belongings.getItem(EchoShard.class);

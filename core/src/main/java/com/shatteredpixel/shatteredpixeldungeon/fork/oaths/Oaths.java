@@ -1,6 +1,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.oaths;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -76,10 +77,20 @@ public class Oaths {
 		String state;
 		if (ForkQuests.get("oath_done_" + region) > 0) state = Messages.get(OathAltar.class, "state_done");
 		else if (ForkQuests.get("oath_broken_" + region) > 0) state = Messages.get(OathAltar.class, "state_broken");
+		else if (over(region)) state = Messages.get(OathAltar.class, "state_missed");
 		else if (o == Oath.ELEMENTAL) state = Messages.get(OathAltar.class, "state_hits",
 				ForkQuests.get("oath_hits_" + region), ELEMENTAL_HITS);
 		else state = Messages.get(OathAltar.class, "state_kept");
-		return "_" + name(o) + ":_ " + desc(o) + "\n" + state;
+		StringBuilder s = new StringBuilder("_" + name(o) + ":_ " + desc(o) + "\n" + state);
+		//what earlier oaths have already given you
+		for (Perk p : Perk.values()) if (has(p)) s.append("\n\n_").append(name(p)).append(":_ ").append(desc(p));
+		return s.toString();
+	}
+
+	//nothing more can happen to this region's oath: rewarded, broken, or its boss is behind you
+	public static boolean over( int region ){
+		return ForkQuests.get("oath_done_" + region) > 0 || ForkQuests.get("oath_broken_" + region) > 0
+				|| (Statistics.deepestFloor - 1) / 5 > region;
 	}
 
 	public static boolean broken(){

@@ -67,7 +67,7 @@ public class Prisoner extends QuestNPC {
 		for (int i = 0; i < 2; i++){
 			int g = freeNeighbour(level, cell);
 			Mob guard = level.createMob();
-			if (g < 0 || guard == null) continue;
+			if (g < 0 || guard == null || !Placement.reachable(level)[g]) continue;
 			guard.pos = g;
 			guard.state = guard.SLEEPING;
 			level.mobs.add(guard);

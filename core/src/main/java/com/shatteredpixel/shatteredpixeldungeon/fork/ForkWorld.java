@@ -15,8 +15,8 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Hunter;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.LostAdventurer;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Prisoner;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestNPC;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.PetShopRoom;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.SisterAsh;
-import com.shatteredpixel.shatteredpixeldungeon.fork.quests.WanderingAlchemist;
 import com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.Salamander;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkPortal;
@@ -25,11 +25,6 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneQuestGiver;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.AltStairsTile;
-import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Bard;
-import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Cartographer;
-import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Gambler;
-import com.shatteredpixel.shatteredpixeldungeon.fork.quests.RelicTrader;
-import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Tamer;
 import com.shatteredpixel.shatteredpixeldungeon.levels.DeadEndLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel;
@@ -39,6 +34,7 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene;
 import com.watabou.noosa.Game;
 import com.watabou.utils.Random;
+import com.watabou.utils.Reflection;
 
 /**
  * Where the fork's NPCs, oath altars, the Volcanic Rifts and the Echoes of the past
@@ -199,12 +195,6 @@ public class ForkWorld {
 			int cell = QuestNPC.freeCell(level, level.exit(), 12);
 			placed("floor_adventurer", place(level, a, cell >= 0 ? cell : QuestNPC.freeCell(level, entrance, 4)));
 		}
-		if (ForkQuests.present(Npc.ALCHEMIST) && due("floor_alchemist", false, "alchemist")){
-			placed("floor_alchemist", place(level, new WanderingAlchemist(), QuestNPC.freeCell(level, entrance, 5)));
-		}
-		if (ForkQuests.present(Npc.CHRONICLER) && due("floor_chronicler", false, "chronicler")){
-			placed("floor_chronicler", place(level, new Chronicler(), QuestNPC.freeCell(level, entrance, 5)));
-		}
 		if (ForkQuests.present(Npc.ECHO)){
 			FallenEcho.placeIfBones(level);
 		}
@@ -214,24 +204,13 @@ public class ForkWorld {
 			ZoneGates.place(level, zone, false);
 		}
 
-		//the newer NPCs
-		if (ForkQuests.present(Npc.GAMBLER) && due("floor_gambler", false, "gambler")){
-			placed("floor_gambler", place(level, new Gambler(), QuestNPC.freeCell(level, entrance, 5)));
-		}
-		if (ForkQuests.present(Npc.CARTOGRAPHER) && due("floor_cartographer", false, "cartographer")){
-			placed("floor_cartographer", place(level, new Cartographer(), QuestNPC.freeCell(level, entrance, 3)));
-		}
-		//the Tamer stands in her own room, if the floor has one (see PetShopRoom)
-		if (com.shatteredpixel.shatteredpixeldungeon.fork.quests.PetShopRoom.onLevel(level)){
-			placed("floor_tamer", true);
-		} else if (ForkQuests.present(Npc.TAMER) && due("floor_tamer", false, "tamer")){
-			placed("floor_tamer", place(level, new Tamer(), QuestNPC.freeCell(level, entrance, 4)));
-		}
-		if (ForkQuests.present(Npc.BARD) && due("floor_bard", false, "bard")){
-			placed("floor_bard", place(level, new Bard(), QuestNPC.freeCell(level, entrance, 4)));
-		}
-		if (ForkQuests.present(Npc.RELIC_TRADER) && due("floor_relic_trader", false, "relic_trader")){
-			placed("floor_relic_trader", place(level, new RelicTrader(), QuestNPC.freeCell(level, entrance, 5)));
+		//the Tamer stands in her own room, if the floor has one
+		if (PetShopRoom.onLevel(level)) placed("floor_tamer", true);
+		//everybody else just stands somewhere on their floor
+		for (Npc n : Npc.values()){
+			if (n.cls != null && ForkQuests.present(n) && due("floor_" + n.id, false, n.id)){
+				placed("floor_" + n.id, place(level, Reflection.newInstance(n.cls), QuestNPC.freeCell(level, entrance, n.distance)));
+			}
 		}
 
 		//echo portals for the regions after the prison, once the Chronicler's quest is on;

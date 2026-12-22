@@ -125,7 +125,14 @@ public class Relic extends Item {
 	//+1 level and one more blessing on the item
 	public static void bless( Item item ){
 		Hero hero = Dungeon.hero;
-		item.upgrade();
+		//a blessing never takes away a good enchantment or glyph (a scroll of upgrade can)
+		if (item instanceof Weapon && ((Weapon) item).hasGoodEnchant()){
+			((Weapon) item).upgrade(true);
+		} else if (item instanceof Armor && ((Armor) item).hasGoodGlyph()){
+			((Armor) item).upgrade(true);
+		} else {
+			item.upgrade();
+		}
 		BLESSED.put(item, blessings(item) + 1);
 		hero.sprite.emitter().start(Speck.factory(Speck.LIGHT), 0.1f, 6);
 		Sample.INSTANCE.play(Assets.Sounds.READ);

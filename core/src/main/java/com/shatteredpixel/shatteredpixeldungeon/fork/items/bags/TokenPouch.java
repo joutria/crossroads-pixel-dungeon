@@ -30,6 +30,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LostInventory;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoShard;
+import com.shatteredpixel.shatteredpixeldungeon.fork.fate.EnchantEssence;
 import com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.Relic;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
@@ -46,8 +47,8 @@ import com.watabou.noosa.Image;
 import java.util.ArrayList;
 
 /**
- * A bag every hero starts with, for everything that works like a coin: relics, gems, echo shards, dark gold and dwarf
- * tokens. A new kind of token only has to be added to holds(). Runs from before get it when they are opened.
+ * A bag every hero starts with, for everything that works like a coin: relics, gems, enchantment runes, echo shards, dark
+ * gold and dwarf tokens. A new kind of token only has to be added to holds(). Runs from before get it when they are opened.
  */
 public class TokenPouch extends Bag {
 
@@ -56,8 +57,8 @@ public class TokenPouch extends Bag {
 	}
 
 	public static boolean holds( Item item ){
-		return item instanceof Relic || item instanceof Gem || item instanceof EchoShard
-				|| item instanceof DarkGold || item instanceof DwarfToken;
+		return item instanceof Relic || item instanceof Gem || item instanceof EnchantEssence
+				|| item instanceof EchoShard || item instanceof DarkGold || item instanceof DwarfToken;
 	}
 
 	@Override
@@ -65,7 +66,7 @@ public class TokenPouch extends Bag {
 		return holds(item) && super.canHold(item);
 	}
 
-	//five gems of three grades each, and the other four
+	//room for every gem of every grade and the stacking tokens; what does not fit stays in the backpack
 	@Override
 	public int capacity(){
 		return 19;

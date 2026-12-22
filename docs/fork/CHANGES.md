@@ -410,3 +410,13 @@ Code in `fork/alchemy/`, switch ALCHEMY (Items). Works in runs already in progre
 - `fork/items/bags/TokenPouch`, switch TOKEN_POUCH (Items): given in `ForkHooks.levelSwitched`, so old runs get it too.
   A new kind of token only needs to be added to `TokenPouch.holds` (check that `capacity` is still enough). It is always
   the last bag of `Belongings.getBags`. Never given inside the Imp's vault or while the inventory is lost.
+
+## Recycling gear and moving enchantments (asked by Jose 2026-12-22)
+- Alchemy `ForkRecipes.MeltPiece`: one melee weapon or armor (not worn, not cursed, not class armor, unique,
+  mage's staff or summon staff) melts into liquid metal like helmets/shields; its gems come back intact and a good
+  enchantment or glyph becomes a `fork/fate/EnchantEssence` ("rune"), which you APPLY to another weapon/armor
+  (replaces its enchantment, keeps upgrades, gems and blessings; not hardened). An armor's broken seal comes back.
+- Blacksmith `SmithSockets.transferSelector`: move a good enchantment/glyph from one piece to another of the same
+  type for 750 favor; hardening moves with it; the old piece is left plain.
+- `Relic.bless`: blessings use `upgrade(true)` on pieces with a good enchantment/glyph, so a blessing never removes
+  it (Jose: relics must not risk the enchantment like a scroll of upgrade).

@@ -14,6 +14,11 @@ import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndBag;
 import com.watabou.noosa.audio.Sample;
 
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
+
 import java.util.ArrayList;
 
 /**
@@ -98,5 +103,100 @@ public class SmithSockets {
 				done(parent);
 			}
 		};
+	}
+
+	//------- moving an enchantment or glyph from one piece to another -------
+
+	public static final int TRANSFER_COST = 750;
+
+	static boolean hasMagic( Item item ){
+		return (item instanceof Weapon && ((Weapon) item).hasGoodEnchant())
+				|| (item instanceof Armor && ((Armor) item).hasGoodGlyph());
+	}
+
+	static boolean sameKind( Item a, Item b ){
+		return (a instanceof Weapon && b instanceof Weapon) || (a instanceof Armor && b instanceof Armor);
+	}
+
+	public static WndBag.ItemSelector transferSelector( final Window parent ){
+		return new WndBag.ItemSelector() {
+			@Override
+			public String textPrompt() {
+				return Messages.get(SmithSockets.class, "transfer_from");
+			}
+
+			@Override
+			public Class<? extends Bag> preferredBag() {
+				return Belongings.Backpack.class;
+			}
+
+			@Override
+			public boolean itemSelectable( Item item ) {
+				return hasMagic(item) && !item.cursed;
+			}
+
+			@Override
+			public void onSelect( final Item from ) {
+				if (from == null || !hasMagic(from)) return;
+				GameScene.selectItem(targetSelector(parent, from));
+			}
+		};
+	}
+
+	private static WndBag.ItemSelector targetSelector( final Window smithWindow, final Item from ){
+		return new WndBag.ItemSelector() {
+			@Override
+			public String textPrompt() {
+				return Messages.get(SmithSockets.class, "transfer_to", Sockets.enchantName(from));
+			}
+
+			@Override
+			public Class<? extends Bag> preferredBag() {
+				return Belongings.Backpack.class;
+			}
+
+			@Override
+			public boolean itemSelectable( Item item ) {
+				return item != from && sameKind(from, item) && !(item.cursed && item.cursedKnown);
+			}
+
+			@Override
+			public void onSelect( final Item to ) {
+				if (to == null || to == from || !sameKind(from, to)) return;
+				String old = Sockets.enchantName(to);
+				String msg = Messages.get(SmithSockets.class, "transfer_confirm",
+						Sockets.enchantName(from), from.name(), to.name())
+						+ (old != null ? "\n\n" + Messages.get(SmithSockets.class, "transfer_replaces", old) : "");
+				GameScene.show(new WndOptions(Messages.titleCase(Messages.get(SmithSockets.class, "transfer_title")), msg,
+						Messages.get(SmithSockets.class, "transfer_yes", TRANSFER_COST), Messages.get(Gem.class, "opt_cancel")){
+					@Override
+					protected void onSelect( int index ) {
+						if (index != 0 || Blacksmith.Quest.favor < TRANSFER_COST) return;
+						Blacksmith.Quest.favor -= TRANSFER_COST;
+						String name = Sockets.enchantName(from);
+						transfer(from, to);
+						GLog.p(Messages.get(SmithSockets.class, "transferred", name, to.name()));
+						done(smithWindow);
+					}
+				});
+			}
+		};
+	}
+
+	//the magic and its hardening move; the old piece is left plain
+	public static void transfer( Item from, Item to ){
+		if (from instanceof Weapon && to instanceof Weapon){
+			Weapon f = (Weapon) from, t = (Weapon) to;
+			t.enchant(f.enchantment);
+			t.enchantHardened = f.enchantHardened;
+			f.enchant(null);
+			f.enchantHardened = false;
+		} else if (from instanceof Armor && to instanceof Armor){
+			Armor f = (Armor) from, t = (Armor) to;
+			t.inscribe(f.glyph);
+			t.glyphHardened = f.glyphHardened;
+			f.inscribe(null);
+			f.glyphHardened = false;
+		}
 	}
 }

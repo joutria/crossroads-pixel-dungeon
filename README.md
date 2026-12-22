@@ -553,8 +553,8 @@ vende, compra bolsos o reparte objetos entre tus aliados.
 
 <img src="docs/guia/objetos/TokenPouch.png" alt="Bolso de tokens" width="48" align="left" hspace="8">
 
-**Bolso de tokens:** lo llevas desde el principio. Guarda reliquias, gemas, fragmentos de eco, oro oscuro y tokens de
-enano, que así no ocupan sitio ni pesan.
+**Bolso de tokens:** lo llevas desde el principio. Guarda reliquias, gemas, runas de encantamiento, fragmentos de eco,
+oro oscuro y tokens de enano, que así no ocupan sitio ni pesan.
 
 <br clear="left">
 

@@ -187,6 +187,17 @@ public class WndBlacksmith extends Window {
 			takeOut.enable(Blacksmith.Quest.favor >= outCost);
 			buttons.add(takeOut);
 		}
+		{ //fork: move an enchantment or glyph to another piece
+			final int moveCost = com.shatteredpixel.shatteredpixeldungeon.fork.fate.SmithSockets.TRANSFER_COST;
+			RedButton moveEnchant = new RedButton(Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.fate.SmithSockets.class, "transfer", moveCost), 6){
+				@Override
+				protected void onClick() {
+					GameScene.selectItem(com.shatteredpixel.shatteredpixeldungeon.fork.fate.SmithSockets.transferSelector(WndBlacksmith.this));
+				}
+			};
+			moveEnchant.enable(Blacksmith.Quest.favor >= moveCost);
+			buttons.add(moveEnchant);
+		}
 
 		RedButton cashOut = new RedButton(Messages.get(this, "cashout"), 6){
 			@Override

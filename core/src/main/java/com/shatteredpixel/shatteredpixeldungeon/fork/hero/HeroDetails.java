@@ -96,6 +96,7 @@ public class HeroDetails extends Component {
 		if (hero == null) return "";
 		StringBuilder s = new StringBuilder();
 
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame.on()) s.append(com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame.describe()).append("\n\n");
 		s.append(t("combat")).append("\n");
 		KindOfWeapon w = hero.belongings.attackingWeapon();
 		if (w != null) s.append(line(t("damage"), w.min() + "-" + w.max()));

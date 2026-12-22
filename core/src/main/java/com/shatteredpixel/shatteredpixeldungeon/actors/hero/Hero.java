@@ -265,6 +265,7 @@ public class Hero extends Char {
 		
 		HT = 20 + 5*(lvl-1) + HTBoost;
 		float multiplier = RingOfMight.HTMultiplier(this);
+		multiplier *= com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame.healthMulti(this); //fork: fame
 		HT = Math.round(multiplier * HT);
 		
 		if (buff(ElixirOfMight.HTBoost.class) != null){

@@ -239,6 +239,7 @@ public class ForkQuests {
 	}
 
 	public static void finish( String questKey ){
+		if (!finished(questKey)) com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame.questDone(questKey);
 		set("done_" + questKey, 1);
 	}
 

@@ -101,6 +101,8 @@ public class ForkHooks {
 		hero.viewDistance = DayNight.heroSight(hero);
 		Oaths.levelSwitched();
 		com.shatteredpixel.shatteredpixeldungeon.fork.allies.PetFlight.comeBack();
+		com.shatteredpixel.shatteredpixeldungeon.fork.quests.StartGift.check(hero);
+		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame.check(hero);
 	}
 
 	//GameScene, first visit to a floor: announce the fork's floor feelings
@@ -142,6 +144,7 @@ public class ForkHooks {
 		com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyProgress.mobDied(mob, cause);
 		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.mobDied(mob, cause);
 		com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.mobDied(mob, cause);
+		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame.mobDied(mob);
 		Relic.onMobDeath(mob, cause);
 		com.shatteredpixel.shatteredpixeldungeon.fork.mobs.SoulEater.soulReleased(mob);
 		gemDrop(mob, cause);

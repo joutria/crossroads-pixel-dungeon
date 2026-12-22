@@ -185,7 +185,13 @@ public class ForkSettings extends GameSettings {
 		//helmet and shield slots, with eight helmets and five shields
 		GEAR_SLOTS      ( "gear_slots",     true, Group.MODS ),
 		//bonuses for matching helmet, shield, armor and weapon
-		GEAR_SETS       ( "gear_sets",      true, Group.MODS );
+		GEAR_SETS       ( "gear_sets",      true, Group.MODS ),
+		//one of three class-themed items at the start of a run
+		START_GIFT      ( "start_gift",     true, Group.MODS ),
+		//fame ranks from bosses, champions, quests and floors
+		FAME            ( "fame",           true, Group.FATE ),
+		//hired fighters
+		MERCENARIES     ( "mercenaries",    true, Group.FATE );
 
 		public final String key;
 		public final boolean defaultOn;

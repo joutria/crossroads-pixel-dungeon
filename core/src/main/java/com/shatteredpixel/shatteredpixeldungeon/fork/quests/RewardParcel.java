@@ -36,14 +36,21 @@ public class RewardParcel extends Item {
 
 	//hands the reward over and opens the window to pick from it; on the render thread
 	public static RewardParcel offer( Image icon, String title, String text, List<Item> rewards ){
+		RewardParcel p = leave(title, text, rewards);
+		p.show(icon);
+		return p;
+	}
+
+	//hands the parcel over without opening it
+	public static RewardParcel leave( String title, String text, List<Item> rewards ){
 		RewardParcel p = new RewardParcel();
 		p.title = title;
 		p.text = text;
 		for (Item i : rewards) if (i != null) p.options.add(i);
 		if (!p.collect(Dungeon.hero.belongings.backpack)){
-			Dungeon.level.drop(p, Dungeon.hero.pos).sprite.drop();
+			Heap h = Dungeon.level.drop(p, Dungeon.hero.pos);
+			if (h.sprite != null) h.sprite.drop();
 		}
-		p.show(icon);
 		return p;
 	}
 

@@ -2706,8 +2706,12 @@ public class Hero extends Char {
 
 	@Override
 	public void next() {
-		if (isAlive())
+		if (isAlive()) {
+			//fork: from the tap until act() picks the action up, nothing else may be done. Otherwise a second tap
+			//in that instant works on the hero and the bag from one thread while the first does so from another
+			if (curAction != null) ready = false;
 			super.next();
+		}
 	}
 
 	public static interface Doom {

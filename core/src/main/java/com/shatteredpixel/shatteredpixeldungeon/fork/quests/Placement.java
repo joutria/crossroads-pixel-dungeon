@@ -141,7 +141,12 @@ public class Placement {
 	//older versions could leave a barrel in the same cell as an enemy
 	private static void unstack( Level level ){
 		HashSet<Integer> taken = new HashSet<>();
-		for (Mob m : level.mobs) if (Char.hasProp(m, Char.Property.IMMOVABLE)) taken.add(m.pos);
+		for (Mob m : level.mobs){
+			//somebody standing where you arrive. SPD only looks for room right next to you, and never moves the ones
+			//that can't walk, so a flock of sheep on the stairs or a quest character would share your cell
+			if (m.pos == Dungeon.hero.pos) m.pos = nearestFree(level, m.pos);
+			if (Char.hasProp(m, Char.Property.IMMOVABLE)) taken.add(m.pos);
+		}
 		for (Mob m : level.mobs.toArray(new Mob[0])){
 			if (Char.hasProp(m, Char.Property.IMMOVABLE) || m.pos < 0 || taken.add(m.pos)) continue;
 			m.pos = nearestFree(level, m.pos);

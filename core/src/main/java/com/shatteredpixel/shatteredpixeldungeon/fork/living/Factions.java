@@ -143,8 +143,15 @@ public class Factions {
 					? new String[]{ Messages.get(Factions.class, "buy", goods.name(), price()),
 							Messages.get(Factions.class, "attack"), Messages.get(Factions.class, "leave") }
 					: new String[]{ Messages.get(Factions.class, "attack"), Messages.get(Factions.class, "leave") };
+			//called while the window is being made: may only use captured variables
+			final boolean canBuy = !sells || Dungeon.gold >= price();
 			GameScene.show(new WndOptions(self.sprite(), Messages.titleCase(self.name()),
 					Messages.get(Factions.class, sells ? "ask_trade" : "ask"), options){
+				@Override
+				protected boolean enabled( int index ) {
+					return index > 0 || canBuy;
+				}
+
 				@Override
 				protected void onSelect( int index ) {
 					if (!sells) index++;

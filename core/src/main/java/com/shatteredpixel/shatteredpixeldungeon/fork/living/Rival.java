@@ -244,7 +244,15 @@ public class Rival extends DirectableAlly {
 		String fight = Messages.get(Rival.class, "opt_fight"), bye = Messages.get(Rival.class, "opt_bye");
 		String[] options = sells ? new String[]{ Messages.get(Rival.class, "opt_buy", sale.title(), salePrice()), hire, fight, bye }
 				: new String[]{ hire, fight, bye };
+		//called while the window is being made: may only use captured variables
+		final boolean canBuy = sells && Dungeon.gold >= salePrice(), canHire = Dungeon.gold >= hirePrice();
 		GameScene.show(new WndOptions(sprite(), Messages.titleCase(name()), text, options){
+			@Override
+			protected boolean enabled( int index ) {
+				int i = sells ? index : index + 1;
+				return i == 0 ? canBuy : i != 1 || canHire;
+			}
+
 			@Override
 			protected void onSelect( int index ) {
 				if (alignment != Alignment.NEUTRAL || !isAlive()) return;
@@ -285,8 +293,8 @@ public class Rival extends DirectableAlly {
 	@Override
 	public void die( Object cause ) {
 		boolean foe = alignment == Alignment.ENEMY;
-		super.die(cause);
 		ForkQuests.set(STATE, DEAD);
+		super.die(cause);
 		ForkQuests.finish("rival");
 		if (taken != null) Dungeon.level.drop(taken, pos);
 		if (foe && sale != null) Dungeon.level.drop(sale, pos);

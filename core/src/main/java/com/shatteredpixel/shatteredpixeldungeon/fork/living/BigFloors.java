@@ -11,7 +11,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
  */
 public class BigFloors {
 
-	public static final float ROOMS = 1.5f;
+	public static final float ROOMS = 1.9f;
 	public static final float MOBS = 1.3f;
 	public static final float HUNGER = 0.7f;
 	public static final int EXTRA_ITEMS = 1;
@@ -23,9 +23,10 @@ public class BigFloors {
 	}
 
 	//RegularLevel.initRooms. SPD's large floors already have 1.5x, so they grow less
+	//(only plain rooms are counted here: about 40% more floor to walk in all)
 	public static int rooms( int standards, Level.Feeling feeling ){
 		if (!on()) return standards;
-		return (int)Math.ceil(standards * (feeling == Level.Feeling.LARGE ? 1.2f : ROOMS));
+		return (int)Math.ceil(standards * (feeling == Level.Feeling.LARGE ? 1.4f : ROOMS));
 	}
 
 	//RegularLevel.mobLimit

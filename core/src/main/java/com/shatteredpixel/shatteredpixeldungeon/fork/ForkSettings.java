@@ -192,7 +192,7 @@ public class ForkSettings extends GameSettings {
 		MASTERIES       ( "masteries",      true, Group.LIVING ),
 		//the fork's own weapons join the loot
 		FORK_WEAPONS    ( "fork_weapons",   true, Group.LIVING ),
-		//floors with about half more rooms
+		//floors with about 45% more room
 		BIG_FLOORS      ( "big_floors",     true, Group.LIVING ),
 		//hunger comes 30% slower
 		SLOW_HUNGER     ( "slow_hunger",    true, Group.LIVING ),

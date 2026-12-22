@@ -3,6 +3,7 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.living;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Thief;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
@@ -25,6 +26,18 @@ public class Raider extends Thief {
 	{
 		loot = null;
 		lootChance = 0;
+		FLEEING = new Running();
+	}
+
+	//out of sight with the goods: gone for good, unlike SPD's thief
+	private boolean gone = false;
+
+	private class Running extends Mob.Fleeing {
+		@Override
+		protected void escaped() {
+			if (item != null && !Dungeon.level.heroFOV[pos]) gone = true;
+			else state = WANDERING;
+		}
 	}
 
 	public void setup(){
@@ -69,10 +82,8 @@ public class Raider extends Thief {
 	protected boolean act() {
 		if (item != null){
 			//after a while they are gone with it
-			if (++carrying > 25 && !Dungeon.level.heroFOV[pos]) return escape();
+			if (gone || ++carrying > 25 && !Dungeon.level.heroFOV[pos]) return escape();
 			if (paralysed <= 0 && state != SLEEPING) state = FLEEING;
-		} else if (carrying > 0){
-			return escape(); //SPD's thief already slipped away with it
 		} else if (!provoked && paralysed <= 0 && !rooted && fieldOfView != null){
 			Heap h = goods();
 			if (h != null){

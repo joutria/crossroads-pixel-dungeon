@@ -88,6 +88,11 @@ public class BossLegacy {
 		GLog.p(Messages.get(BossLegacy.class, "chosen", name(c)));
 	}
 
+	static void offerNow(){
+		if (Living.region() < Living.lastRegion()) Living.set(OWED, Living.region() + 2);
+		offer();
+	}
+
 	private static void offer(){
 		final int region = Living.get(OWED) - 1;
 		if (region < 0) return;

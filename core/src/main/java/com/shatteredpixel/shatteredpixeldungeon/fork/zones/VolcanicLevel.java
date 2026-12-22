@@ -149,7 +149,7 @@ public class VolcanicLevel extends CavesLevel {
 
 	@Override
 	public String tileDesc( int tile ) {
-		if (tile == Terrain.WATER) return Messages.get(VolcanicLevel.class, "lava_desc");
+		if (tile == Terrain.WATER) return Messages.get(VolcanicLevel.class, LavaWalk.brimstoneFound() ? "lava_desc" : "lava_desc_gentle");
 		if (tile == Terrain.EMPTY_DECO) return Messages.get(VolcanicLevel.class, "rock_desc");
 		return super.tileDesc(tile);
 	}

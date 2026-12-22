@@ -41,7 +41,8 @@ public class AshBat extends Mob {
 	@Override
 	public int attackProc( Char enemy, int damage ) {
 		damage = super.attackProc(enemy, damage);
-		if (Random.Int(3) == 0 && !Char.hasProp(enemy, Property.IMMOVABLE)){
+		if (Random.Int(3) == 0 && !Char.hasProp(enemy, Property.IMMOVABLE)
+				&& !com.shatteredpixel.shatteredpixeldungeon.fork.elements.GlyphTerrain.anchored(enemy)){
 			//shove the target one tile, towards lava if there is some next to it,
 			//otherwise straight away from the bat
 			int away = enemy.pos + (enemy.pos - pos);

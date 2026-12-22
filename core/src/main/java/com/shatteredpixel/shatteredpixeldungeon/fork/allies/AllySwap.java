@@ -31,6 +31,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
+import com.shatteredpixel.shatteredpixeldungeon.fork.zones.LavaWalk;
 import com.watabou.utils.PathFinder;
 
 /**
@@ -54,7 +55,7 @@ public class AllySwap {
 		if (Char.hasProp(ch, Char.Property.LARGE) && !Dungeon.level.openSpace[hero.pos]) return false;
 		if (ch.paralysed > 0 || ch.rooted || ch.buff(Vertigo.class) != null) return false;
 		//it has to be able to stand where the hero was, and the hero where it is
-		if (!Dungeon.level.passable[ch.pos] && !hero.flying) return false;
+		if (!Dungeon.level.passable[ch.pos] && !hero.flying && !LavaWalk.open(hero, ch.pos)) return false;
 		return true;
 	}
 

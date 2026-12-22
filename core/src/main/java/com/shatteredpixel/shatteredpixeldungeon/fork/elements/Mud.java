@@ -37,7 +37,7 @@ public class Mud extends Blob {
 				off[cell] = cur[cell] - 1;
 				volume += off[cell];
 				Char ch = Actor.findChar(cell);
-				if (ch != null && !ch.flying && !(ch instanceof MudSlug)){
+				if (ch != null && !ch.flying && !(ch instanceof MudSlug) && !GlyphTerrain.wadesMud(ch)){
 					Buff.prolong(ch, Cripple.class, 2f);
 				}
 			}

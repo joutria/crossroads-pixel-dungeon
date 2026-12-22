@@ -72,6 +72,9 @@ public class ForkSettings extends GameSettings {
 		//liquid flame is weaker near water, storms stronger on it, and water douses fire
 		WATER_POTIONS   ( "water_potions",  true, Group.SURVIVAL ),
 
+		//some glyphs shrug off the terrain that matches them, and allies share the hero's protection from it
+		GLYPH_TERRAIN   ( "glyph_terrain",  true, Group.SURVIVAL ),
+
 		//Blink, Flock, Teleportation and Avalanche wands can drop
 		RESTORED_WANDS  ( "restored_wands", true, Group.MAGIC ),
 		//Lloyd's Beacon (same floor only) and Cape of Thorns join the artifact pool

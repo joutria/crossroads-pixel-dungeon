@@ -59,7 +59,7 @@ public class SlipperyIce extends Blob {
 		HashMap<Integer, Integer> seen = new HashMap<>();
 		for (Char ch : Actor.chars().toArray(new Char[0])){
 			seen.put(ch.id(), ch.pos);
-			if (ch.pos < 0 || off[ch.pos] <= 0 || ch.flying || ch.isImmune(Frost.class) || !ch.isAlive()) continue;
+			if (ch.pos < 0 || off[ch.pos] <= 0 || ch.flying || ch.isImmune(Frost.class) || com.shatteredpixel.shatteredpixeldungeon.fork.elements.GlyphTerrain.sureFooted(ch) || !ch.isAlive()) continue;
 			if (Char.hasProp(ch, Char.Property.IMMOVABLE) || Char.hasProp(ch, Char.Property.LARGE)) continue;
 			Integer prev = lastPos.get(ch.id());
 			if (prev == null || prev == ch.pos || !level.adjacent(prev, ch.pos)) continue;

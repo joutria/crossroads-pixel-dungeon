@@ -171,6 +171,7 @@ public class Placement {
 		if (!(level instanceof RegularLevel) || Dungeon.bossLevel()) return;
 		if (Dungeon.branch == 0) ZoneGates.repair(level);
 		com.shatteredpixel.shatteredpixeldungeon.fork.zones.GasControl.onSwitch(level);
+		com.shatteredpixel.shatteredpixeldungeon.fork.zones.LavaWalk.onSwitch(level);
 		boolean moved = false;
 		for (Mob m : level.mobs.toArray(new Mob[0])){
 			boolean npc = m instanceof QuestNPC && !(m instanceof PetDisplay) && !(m instanceof ZoneGates.Altar)

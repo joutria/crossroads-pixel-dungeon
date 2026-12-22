@@ -33,6 +33,7 @@ public abstract class Gem extends Item {
 	public static final String AC_SOCKET   = "SOCKET";
 	public static final String AC_FUSE     = "FUSE";
 	public static final String AC_UNSOCKET = "UNSOCKET";
+	public static final String AC_SOCKET_GEM = "SOCKET_GEM"; //from the weapon or armor
 	public static final float DROP_CHANCE = 0.01f;
 	public static final int MAX_GRADE = 3;
 
@@ -128,6 +129,37 @@ public abstract class Gem extends Item {
 			showSocketWindow(item);
 		}
 	};
+
+	//a weapon or armor with a free socket, and a gem to put in it
+	public static boolean canSocketInto( Hero hero, Item item ){
+		return on() && Sockets.free(item) > 0 && hero.belongings.contains(item)
+				&& hero.belongings.getItem(Gem.class) != null;
+	}
+
+	//the same as using a gem, starting from the item: with one kind of gem there is nothing to choose
+	public static void socketInto( Hero hero, final Item item ){
+		ArrayList<Gem> gems = hero.belongings.getAllItems(Gem.class);
+		if (gems.size() == 1){
+			gems.get(0).showSocketWindow(item);
+			return;
+		}
+		GameScene.selectItem(new WndBag.ItemSelector() {
+			@Override
+			public String textPrompt() {
+				return Messages.get(Gem.class, "prompt_gem");
+			}
+
+			@Override
+			public boolean itemSelectable( Item gem ) {
+				return gem instanceof Gem;
+			}
+
+			@Override
+			public void onSelect( Item gem ) {
+				if (gem instanceof Gem) ((Gem) gem).showSocketWindow(item);
+			}
+		});
+	}
 
 	//the confirmation: shows sockets, says the enchantment stays, lets you choose a socket
 	private void showSocketWindow( final Item item ){

@@ -222,6 +222,8 @@ public class HornOfPlenty extends Artifact {
 		return this;
 	}
 	
+	public int storedFood(){ return storedFoodEnergy; } //fork: read by fork/ui/ItemGrowth
+
 	public void gainFoodValue( Food food ){
 		if (level() >= 10) return;
 		

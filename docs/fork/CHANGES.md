@@ -484,3 +484,10 @@ Items that wink at famous games, with our own names and drawings (never the orig
 - `fork/elements/GlyphTerrain`, switch `GLYPH_TERRAIN`: Flow against ice and currents, Stone against shoves, Entanglement against mud,
   Potential against electricity. Allies share these and the hero's immunity to blobs, burning, cold and corrosion (hook in `Char.isImmune`).
   A new terrain should ask it before harming a char.
+
+## Nothing is lost by leaving (Jose, 2026-12-22: "Prueba si salir durante diálogos o cuadros hace que pierdas oportunidades")
+- `fork/quests/PendingUse`: an item that leaves the backpack before its window asks something is held here and saved with the run. Any time
+  spent by the hero (`Hero.spend`) means it was used; if the window is gone (load, or a redrawn screen) it goes back. Scrolls cast by an
+  unstable spell or the spellbook are read again instead (`ExploitHandler`). A new item that detaches first and asks later must call `hold`.
+- `ForkHooks.windowsRestored` runs when the game screen is made again: offers with no window left are made again.
+- `SlipperyIce.slid` stops the hero's walk when the ice takes them twice to the same cell on one way.

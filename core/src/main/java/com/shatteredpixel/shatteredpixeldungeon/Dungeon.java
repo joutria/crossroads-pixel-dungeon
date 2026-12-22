@@ -813,7 +813,7 @@ public class Dungeon {
 			}
 
 			droppedItems = new SparseArray<>();
-			for (int i=1; i <= 26; i++) {
+			for (int i=1; i <= 500; i++) { //fork: was 26, the regions and the Abyss go deeper
 
 				//dropped items
 				ArrayList<Item> items = new ArrayList<>();
@@ -839,6 +839,7 @@ public class Dungeon {
 		
 		hero = null;
 		hero = (Hero)bundle.get( HERO );
+		if (fullLoad) com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.giveBack(); //fork: a scroll or potion whose choice was never made
 		
 		depth = bundle.getInt( DEPTH );
 		branch = bundle.getInt( BRANCH );

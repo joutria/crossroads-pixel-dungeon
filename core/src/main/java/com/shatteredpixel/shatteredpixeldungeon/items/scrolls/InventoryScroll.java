@@ -41,9 +41,11 @@ public abstract class InventoryScroll extends Scroll {
 		if (!isKnown()) {
 			identify();
 			curItem = detach( curUser.belongings.backpack );
+			com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.hold(curItem); //fork: not lost if the game closes before the choice
 			identifiedByUse = true;
 		} else {
 			identifiedByUse = false;
+			if (anonymous) com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.hold(this); //fork: cast by a spell or a book
 		}
 		
 		GameScene.selectItem( itemSelector );
@@ -58,7 +60,7 @@ public abstract class InventoryScroll extends Scroll {
 		public WndConfirmCancel(){
 			super(new ItemSprite(InventoryScroll.this),
 					Messages.titleCase(name()),
-					Messages.get(InventoryScroll.this, "warning"),
+					anonymous ? com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.warning() : Messages.get(InventoryScroll.this, "warning"), //fork
 					Messages.get(InventoryScroll.this, "yes"),
 					Messages.get(InventoryScroll.this, "no") );
 		}
@@ -140,7 +142,8 @@ public abstract class InventoryScroll extends Scroll {
 				
 			} else if (((Scroll)curItem).anonymous) {
 
-				curUser.spendAndNext( TIME_TO_READ );
+				//fork: asks first too, it was lost by tapping outside
+				((InventoryScroll)curItem).confirmCancelation();
 
 			}
 		}

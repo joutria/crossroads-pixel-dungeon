@@ -14,8 +14,12 @@ import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroAction;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 
 import java.util.HashMap;
+import java.util.HashSet;
 
 /**
  * Slippery ice for the Cold Vaults: step on it and you keep sliding the way you were going
@@ -28,6 +32,19 @@ public class SlipperyIce extends Blob {
 
 	//last position of each char, to know who just moved onto the ice and which way. Not saved.
 	private final HashMap<Integer, Integer> lastPos = new HashMap<>();
+	//where the hero slid to on the way to one same destination. Not saved.
+	private final HashSet<Integer> landings = new HashSet<>();
+	private HeroAction walk = null;
+
+	//the ice took the hero back to where it had already left them: without this they would walk in circles for ever
+	private void slid( Hero hero, int cell ){
+		if (hero.curAction != walk) landings.clear();
+		walk = hero.curAction;
+		if (walk == null || landings.add(cell)) return;
+		landings.clear();
+		hero.interrupt();
+		GLog.w(Messages.get(this, "circles"));
+	}
 
 	@Override
 	protected void evolve() {
@@ -80,6 +97,7 @@ public class SlipperyIce extends Blob {
 				}
 				WandOfBlastWave.throwChar(ch, new Ballistica(ch.pos, c, Ballistica.MAGIC_BOLT), dist, false, false, this);
 				seen.put(ch.id(), c);
+				if (ch == Dungeon.hero) slid(Dungeon.hero, c);
 			}
 		}
 		lastPos.clear();

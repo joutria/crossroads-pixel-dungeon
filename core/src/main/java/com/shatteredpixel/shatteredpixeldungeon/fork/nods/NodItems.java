@@ -338,7 +338,7 @@ public class NodItems {
 				return;
 			}
 			Mob mob = (Mob) ch;
-			boolean strong = Char.hasProp(mob, Char.Property.BOSS) || Char.hasProp(mob, Char.Property.MINIBOSS)
+			boolean strong = mob instanceof NodMobs.Foe || Char.hasProp(mob, Char.Property.BOSS) || Char.hasProp(mob, Char.Property.MINIBOSS)
 					|| Char.hasProp(mob, Char.Property.IMMOVABLE) || Char.hasProp(mob, Char.Property.OBJECT);
 			if (strong || mob.HP >= mob.HT * WEAK){
 				GLog.w(Messages.get(this, strong ? "never" : "not_yet"));

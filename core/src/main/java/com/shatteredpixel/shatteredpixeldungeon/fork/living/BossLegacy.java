@@ -63,6 +63,11 @@ public class BossLegacy {
 	private static final String OWED = "legacy_owed"; //the region it is for, plus one
 	private static Object offeredOn = null; //the floor whose window is open, so it only opens once
 
+	//the window closed without an answer: ask again on the next turn
+	public static void windowLost(){
+		offeredOn = null;
+	}
+
 	public static void bossKilled( Mob mob ){
 		if (!on()) return;
 		boolean boss = mob instanceof RegionBoss || Dungeon.branch == 0 && Oaths.isRegionBoss(mob);

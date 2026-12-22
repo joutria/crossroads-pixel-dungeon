@@ -61,9 +61,11 @@ public class ScrollOfMetamorphosis extends ExoticScroll {
 		if (!isKnown()) {
 			identify();
 			curItem = detach(curUser.belongings.backpack);
+			com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.hold(curItem); //fork: not lost if the game closes before the choice
 			identifiedByUse = true;
 		} else {
 			identifiedByUse = false;
+			if (anonymous) com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.hold(this); //fork: cast by a spell or a book
 		}
 		GameScene.show(new WndMetamorphChoose());
 	}
@@ -157,7 +159,7 @@ public class ScrollOfMetamorphosis extends ExoticScroll {
 		@Override
 		public void onBackPressed() {
 
-			if (identifiedByUse){
+			if (identifiedByUse || curItem instanceof ScrollOfMetamorphosis && ((ScrollOfMetamorphosis) curItem).anonymous){ //fork: + anonymous
 				((ScrollOfMetamorphosis)curItem).confirmCancelation(this, true);
 			} else {
 				super.onBackPressed();
@@ -198,7 +200,8 @@ public class ScrollOfMetamorphosis extends ExoticScroll {
 			super();
 
 			if (!identifiedByUse && curItem instanceof ScrollOfMetamorphosis) {
-				curItem.detach(curUser.belongings.backpack);
+				curItem = curItem.detach(curUser.belongings.backpack); //fork: assigned, to hold it
+				com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.hold(curItem); //fork: not lost if the game closes before the choice
 			}
 			identifiedByUse = false;
 

@@ -59,9 +59,11 @@ public class ScrollOfEnchantment extends ExoticScroll {
 		if (!isKnown()) {
 			identify();
 			curItem = detach(curUser.belongings.backpack);
+			com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.hold(curItem); //fork: not lost if the game closes before the choice
 			identifiedByUse = true;
 		} else {
 			identifiedByUse = false;
+			if (anonymous) com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.hold(this); //fork: cast by a spell or a book
 		}
 		GameScene.selectItem( itemSelector );
 	}
@@ -74,7 +76,7 @@ public class ScrollOfEnchantment extends ExoticScroll {
 	private void confirmCancelation() {
 		GameScene.show( new WndOptions(new ItemSprite(this),
 				Messages.titleCase(name()),
-				Messages.get(InventoryScroll.class, "warning"),
+				anonymous ? com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.warning() : Messages.get(InventoryScroll.class, "warning"), //fork
 				Messages.get(InventoryScroll.class, "yes"),
 				Messages.get(InventoryScroll.class, "no") ) {
 			@Override
@@ -115,7 +117,8 @@ public class ScrollOfEnchantment extends ExoticScroll {
 			
 			if (item instanceof Weapon){
 				if (!identifiedByUse) {
-					curItem.detach(curUser.belongings.backpack);
+					curItem = curItem.detach(curUser.belongings.backpack); //fork: assigned, to hold it
+					com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.hold(curItem); //fork: not lost if the game closes before the choice
 				}
 				identifiedByUse = false;
 				
@@ -130,7 +133,8 @@ public class ScrollOfEnchantment extends ExoticScroll {
 			
 			} else if (item instanceof Armor) {
 				if (!identifiedByUse) {
-					curItem.detach(curUser.belongings.backpack);
+					curItem = curItem.detach(curUser.belongings.backpack); //fork: assigned, to hold it
+					com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.hold(curItem); //fork: not lost if the game closes before the choice
 				}
 				identifiedByUse = false;
 				
@@ -142,7 +146,7 @@ public class ScrollOfEnchantment extends ExoticScroll {
 				glyphs[2] = Armor.Glyph.random( existing, glyphs[0].getClass(), glyphs[1].getClass());
 				
 				GameScene.show(new WndGlyphSelect((Armor) item, glyphs[0], glyphs[1], glyphs[2]));
-			} else if (identifiedByUse){
+			} else if (identifiedByUse || curItem instanceof ScrollOfEnchantment && ((ScrollOfEnchantment) curItem).anonymous){ //fork: + anonymous
 				((ScrollOfEnchantment)curItem).confirmCancelation();
 			}
 		}

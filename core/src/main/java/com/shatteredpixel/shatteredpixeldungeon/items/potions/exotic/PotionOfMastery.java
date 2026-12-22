@@ -58,6 +58,7 @@ public class PotionOfMastery extends ExoticPotion {
 		if (!isKnown()) {
 			identify();
 			curItem = detach( hero.belongings.backpack );
+			com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.hold(curItem); //fork: not lost if the game closes before the choice
 			identifiedByUse = true;
 		} else {
 			identifiedByUse = false;
@@ -121,6 +122,7 @@ public class PotionOfMastery extends ExoticPotion {
 					curItem.detach(curUser.belongings.backpack);
 				}
 				identifiedByUse = false;
+				com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.used(); //fork
 
 				if (!anonymous) {
 					Catalog.countUse(PotionOfMastery.class);

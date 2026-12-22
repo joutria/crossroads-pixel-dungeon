@@ -157,8 +157,10 @@ public class ForkSettings extends GameSettings {
 		UNIQUES         ( "uniques",        true, Group.FATE ),
 		//playable classes from other forks: Sorceress and Exile (Darkest PD), Necromancer and Elf (Remixed PD)
 		FORK_CLASSES    ( "fork_classes",   true, Group.CLASSES ),
-		//one more row of backpack slots
+		//twice the backpack slots, with penalties past the first 25
 		BIG_BACKPACK    ( "big_backpack",   true, Group.ITEMS ),
+		//a bag for relics, gems and other tokens that every hero starts with
+		TOKEN_POUCH     ( "token_pouch",    true, Group.ITEMS ),
 
 		//orders and stances for pets, summons and every other ally, with a command whistle
 		ALLY_ORDERS     ( "ally_orders",    true, Group.ALLIES ),

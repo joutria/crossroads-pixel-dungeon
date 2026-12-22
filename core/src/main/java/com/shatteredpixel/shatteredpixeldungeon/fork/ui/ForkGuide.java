@@ -22,6 +22,8 @@ public class ForkGuide {
 
 	private enum Page {
 		PRESSURE ( ForkSettings.Feature.PRESSURE ),
+		LOAD     ( ForkSettings.Feature.BIG_BACKPACK ),
+		TOKENS   ( ForkSettings.Feature.TOKEN_POUCH ),
 		NIGHT    ( ForkSettings.Feature.DAY_NIGHT ),
 		ELEMENTS ( ForkSettings.Feature.ELEMENT_COMBOS ),
 		GEMS     ( ForkSettings.Feature.GEMS ),
@@ -47,6 +49,8 @@ public class ForkGuide {
 		Image icon(){
 			switch (this){
 				case PRESSURE:      return Icons.get(Icons.WARNING);
+				case LOAD:          return new ItemSprite(ItemSpriteSheet.BACKPACK);
+				case TOKENS:        return new ItemSprite(ItemSpriteSheet.FORK_TOKEN_POUCH);
 				case NIGHT:         return new ItemSprite(ItemSpriteSheet.TORCH);
 				case ELEMENTS:      return new ItemSprite(ItemSpriteSheet.POTION_CRIMSON);
 				case GEMS:          return new ItemSprite(ItemSpriteSheet.FORK_GEM_RUBY);

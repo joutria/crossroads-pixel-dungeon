@@ -78,6 +78,12 @@ public class HeroOverview extends StatList {
 					.bar(p.value() / 100f, p.nervous() ? 0xFF8822 : 0xAA77FF);
 		}
 
+		if (Burden.on()){
+			int slots = Burden.slots(hero), tier = Burden.tier(hero), max = Burden.FREE + Burden.TIERS * Burden.TIER_SIZE;
+			cell(HeroDetails.item(ItemSpriteSheet.BACKPACK), t("load"), slots + "/" + max, Burden.describe(hero))
+					.bar(slots / (float) max, Burden.color(tier));
+		}
+
 		int bonus = hero.STR() - hero.STR;
 		cell(() -> new TalentIcon(Talent.STRONGMAN), t("str"), hero.STR + (bonus > 0 ? " + " + bonus : bonus < 0 ? " - " + -bonus : ""), t("str_info"));
 		if (Fame.on()){

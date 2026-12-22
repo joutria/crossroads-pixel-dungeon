@@ -119,6 +119,11 @@ public abstract class Gem extends Item {
 		}
 
 		@Override
+		public Class<? extends com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag> preferredBag() {
+			return com.shatteredpixel.shatteredpixeldungeon.actors.hero.Belongings.Backpack.class;
+		}
+
+		@Override
 		public boolean itemSelectable( Item item ) {
 			return Sockets.hasSockets(item);
 		}
@@ -147,6 +152,11 @@ public abstract class Gem extends Item {
 			@Override
 			public String textPrompt() {
 				return Messages.get(Gem.class, "prompt_gem");
+			}
+
+			@Override
+			public Class<? extends com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag> preferredBag() {
+				return com.shatteredpixel.shatteredpixeldungeon.fork.items.bags.TokenPouch.class;
 			}
 
 			@Override

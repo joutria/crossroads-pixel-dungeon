@@ -1481,6 +1481,14 @@ public class GameScene extends PixelScene {
 		}
 	}
 
+	//fork: the inventory pane got more or fewer rows
+	public static void invPaneResized(){
+		if (scene != null && scene.inventory != null && scene.inventory.visible && scene.toolbar != null){
+			scene.toolbar.setPos(scene.toolbar.left(), scene.inventory.top()-scene.toolbar.height());
+			layoutTags();
+		}
+	}
+
 	public static void centerNextWndOnInvPane(){
 		if (scene != null && scene.inventory != null && scene.inventory.visible){
 			lastOffset = new Point((int)scene.inventory.centerX() - uiCamera.width/2,

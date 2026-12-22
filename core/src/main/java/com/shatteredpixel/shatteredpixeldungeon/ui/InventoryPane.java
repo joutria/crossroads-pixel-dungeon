@@ -82,11 +82,31 @@ public class InventoryPane extends Component {
 
 	public static final int WIDTH = 187;
 	public static final int HEIGHT = 82;
-	//fork: a third row of slots when the bigger backpack is on
-	private static int paneHeight(){
-		return HEIGHT + (com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.extraBackpackSlots() > 0 || com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.on() ? SLOT_HEIGHT_FORK + 1 : 0);
+	private static final int COLS = 10;
+	private static final int MAX_SLOTS = 40;
+	//fork: rows of slots for the bigger backpack, which grow as it fills up
+	private int rows; //no initial value: createChildren sets it before field initializers would run
+	private int paneHeight(){
+		return HEIGHT + (rows - 2) * (SLOT_HEIGHT + 1);
 	}
-	private static final int SLOT_HEIGHT_FORK = 24;
+	//helmet and shield take the end of the third row
+	private static boolean gearSlot( int cell ){
+		return com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.on() && (cell == 3*COLS-2 || cell == 3*COLS-1);
+	}
+	private static int neededRows(){
+		boolean big = com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.extraBackpackSlots() > 0;
+		boolean gear = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.on();
+		int min = big || gear ? 3 : 2;
+		//always a free slot in sight, up to the last one
+		int cells = Math.min(MAX_SLOTS, com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.slots(Dungeon.hero) + (big ? 1 : 0));
+		if (gear && cells > 3*COLS - 2) cells += 2;
+		return Math.max(min, (cells + COLS - 1) / COLS);
+	}
+	//slots of the main backpack on screen
+	private int shownSlots(){
+		boolean gear = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.on();
+		return Math.min(Math.max(slotCount(), com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.slots(Dungeon.hero)), rows*COLS - (gear && rows >= 3 ? 2 : 0));
+	}
 	private static int slotCount(){
 		return 20 + com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.extraBackpackSlots();
 	}
@@ -184,14 +204,14 @@ public class InventoryPane extends Component {
 		add(promptTxt);
 
 		bagItems = new ArrayList<>();
-		for (int i = 0; i < 25; i++){ //fork: room for the extra backpack row
+		for (int i = 0; i < MAX_SLOTS; i++){ //fork: room for the bigger backpack
 			InventorySlot btn = new InventoryPaneSlot(null);
 			bagItems.add(btn);
 			add(btn);
 		}
 
 		bags = new ArrayList<>();
-		for (int i = 0; i < 5; i++){
+		for (int i = 0; i < 6; i++){ //fork: plus the token pouch
 			BagButton btn = new BagButton(null, i+1);
 			bags.add(btn);
 			add(btn);
@@ -253,20 +273,19 @@ public class InventoryPane extends Component {
 		energy.x = energyTxt.x + energyTxt.width() + 1;
 		energy.y = energyTxt.y;
 
+		boolean manyBags = Dungeon.hero.belongings.getBags().size() > 5;
 		for (BagButton b : bags){
-			b.setRect(left, y + 14, SLOT_WIDTH, 14);
+			b.setRect(left, y + 14, manyBags ? 14 : SLOT_WIDTH, 14); //fork: six bags fit in the room of five
 			left = b.right()+1;
 		}
 
 		left = x+4;
 		float top = y+4+SLOT_HEIGHT+1;
+		int cell = 0;
 		for (InventorySlot b : bagItems){
-			b.setRect(left, top, SLOT_WIDTH, SLOT_HEIGHT);
-			left = b.right()+1;
-			if (left - x > width - 17){
-				left = x+4;
-				top += SLOT_HEIGHT+1;
-			}
+			while (gearSlot(cell)) cell++; //fork
+			b.setRect(left + (cell % COLS)*(SLOT_WIDTH+1), top + (cell / COLS)*(SLOT_HEIGHT+1), SLOT_WIDTH, SLOT_HEIGHT);
+			cell++;
 		}
 
 		super.layout();
@@ -327,15 +346,20 @@ public class InventoryPane extends Component {
 			items.add(0, stuff.secondWep);
 		}
 
+		int oldHeight = paneHeight(); //fork
+		rows = neededRows();
+		int shownSlots = shownSlots();
+
 		int j = 0;
 		for (int i = 0; i < bagItems.size(); i++){
-			//fork: the extra row only exists for the backpack, with the bigger backpack on
-			boolean shown = i < 20 || (i < slotCount() && lastBag == stuff.backpack);
+			//fork: the extra rows only exist for the backpack, with the bigger backpack on
+			boolean shown = i < 20 || (i < shownSlots && lastBag == stuff.backpack);
 			bagItems.get(i).visible = bagItems.get(i).active = shown;
 			if (!shown){
 				bagItems.get(i).item(null);
 				continue;
 			}
+			bagItems.get(i).burden(lastBag == stuff.backpack ? com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.slotTier(i) : 0);
 			if (i == 0 && lastBag != stuff.backpack){
 				bagItems.get(i).item(lastBag);
 				continue;
@@ -402,7 +426,13 @@ public class InventoryPane extends Component {
 		energyTxt.alpha( lastEnabled ? 1f : 0.3f );
 		energy.alpha( lastEnabled ? 1f : 0.3f );
 
-		layout();
+		if (height > 0 && paneHeight() != oldHeight){ //fork: it grows upward, and pushes the toolbar
+			y += oldHeight - paneHeight();
+			layout();
+			GameScene.invPaneResized();
+		} else {
+			layout();
+		}
 	}
 
 	public void setSelector(WndBag.ItemSelector selector){
@@ -500,6 +530,7 @@ public class InventoryPane extends Component {
 	}
 
 	private Image bagIcon(Bag bag ) {
+		if (bag instanceof com.shatteredpixel.shatteredpixeldungeon.fork.items.bags.TokenPouch) return com.shatteredpixel.shatteredpixeldungeon.fork.items.bags.TokenPouch.icon(); //fork
 		if (bag instanceof VelvetPouch) {
 			return Icons.get( Icons.SEED_POUCH );
 		} else if (bag instanceof ScrollHolder) {
@@ -718,6 +749,8 @@ public class InventoryPane extends Component {
 					return SPDAction.BAG_4;
 				case 5:
 					return SPDAction.BAG_5;
+				case 6: //fork: no key left for the last one
+					return null;
 			}
 		}
 

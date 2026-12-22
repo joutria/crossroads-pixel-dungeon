@@ -98,6 +98,8 @@ public class ForkHooks {
 	public static void levelSwitched( Hero hero ){
 		if (hero.buff(Pressure.class) == null) Buff.affect(hero, Pressure.class);
 		if (hero.buff(DayNight.class) == null) Buff.affect(hero, DayNight.class);
+		if (hero.buff(com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.class) == null) Buff.affect(hero, com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.class);
+		com.shatteredpixel.shatteredpixeldungeon.fork.items.bags.TokenPouch.check(hero);
 		hero.viewDistance = DayNight.heroSight(hero);
 		Oaths.levelSwitched();
 		com.shatteredpixel.shatteredpixeldungeon.fork.allies.PetFlight.comeBack();
@@ -322,8 +324,8 @@ public class ForkHooks {
 		}
 	}
 
-	//Belongings.Backpack.capacity: one more row of slots (5 in the bag window)
+	//Belongings.Backpack.capacity: slots past the free ones slow the hero down, see Burden
 	public static int extraBackpackSlots(){
-		return ForkSettings.on(ForkSettings.Feature.BIG_BACKPACK) ? 5 : 0;
+		return com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.on() ? com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.EXTRA_SLOTS : 0;
 	}
 }

@@ -156,6 +156,7 @@ public class ElementWeakness {
 		WEAKNESSES.put(com.shatteredpixel.shatteredpixeldungeon.fork.mobs.GuardDog.class,       Element.GAS);
 		WEAKNESSES.put(com.shatteredpixel.shatteredpixeldungeon.fork.zones.InfectedPatient.class, Element.FIRE);
 		WEAKNESSES.put(com.shatteredpixel.shatteredpixeldungeon.fork.zones.PlagueDoctor.class,  Element.FIRE);
+		WEAKNESSES.put(com.shatteredpixel.shatteredpixeldungeon.fork.zones.GasKeeper.class,     Element.SHOCK);
 		WEAKNESSES.put(com.shatteredpixel.shatteredpixeldungeon.fork.mobs.MinerMole.class,      Element.GAS);
 		WEAKNESSES.put(com.shatteredpixel.shatteredpixeldungeon.fork.mobs.Gargoyle.class,       Element.SHOCK);
 		WEAKNESSES.put(com.shatteredpixel.shatteredpixeldungeon.fork.zones.FrostWraith.class,   Element.FIRE);

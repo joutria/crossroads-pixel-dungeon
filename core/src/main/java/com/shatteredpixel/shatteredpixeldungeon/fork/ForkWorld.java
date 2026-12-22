@@ -24,6 +24,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneQuestGiver;
+import com.shatteredpixel.shatteredpixeldungeon.fork.zones.AltStairsTile;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Bard;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Cartographer;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Gambler;
@@ -62,6 +63,15 @@ public class ForkWorld {
 		if (ForkRegions.isRegionBranch(transition.destBranch) || ForkRegions.inRegion()) return false;
 		if (Dungeon.branch == 0 && transition.destBranch >= 2){
 			Zone z = ForkZones.ofBranch(transition.destBranch);
+			if (z != null && transition.type == LevelTransition.Type.BRANCH_ENTRANCE){
+				//tinted stairs back up to the alternate path: only once you've been in it
+				if (!z.taken()){
+					com.shatteredpixel.shatteredpixeldungeon.utils.GLog.w(
+							com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(ZoneGates.class, "link_blocked"));
+					return true;
+				}
+				return false; //SPD's own ascent: you arrive by the stairs you came down
+			}
 			if (z != null){
 				//an alternate path: its two floors run alongside this region's next two
 				if (ForkQuests.get(z.id) == 0){
@@ -83,9 +93,9 @@ public class ForkWorld {
 					|| transition.type == LevelTransition.Type.BRANCH_ENTRANCE
 					|| transition.type == LevelTransition.Type.SURFACE; //rooms on depth 1 make a surface exit
 			//the plain stairs down on an alternate path's floor lead to the next floor of the normal path
+			//(SPD's own descent: you arrive by the tinted stairs back up)
 			if (z != null && transition.type == LevelTransition.Type.BRANCH_EXIT && transition.destBranch == 0){
-				go(transition.destDepth, 0, -1);
-				return true;
+				return false;
 			}
 			//an alternate path's stairs up lead back to its way in (dev menu trips have none, so they use the return spot)
 			if (up && z != null && Dungeon.depth == z.entryDepth() && ForkQuests.get(z.id + "_door") > 0){
@@ -99,8 +109,8 @@ public class ForkWorld {
 				return true;
 			}
 			if (z != null && transition.type == LevelTransition.Type.REGULAR_EXIT && z.isLastFloor()){
-				//an alternate path comes out on the region's boss floor
-				go(Dungeon.depth + 1, 0, -1);
+				//an alternate path comes out on the region's boss floor, by its tinted stairs back up
+				go(Dungeon.depth + 1, 0, -3);
 				return true;
 			}
 		}
@@ -138,7 +148,6 @@ public class ForkWorld {
 		int entrance = level.entrance();
 		if (!main){
 			Zone z = ForkZones.current();
-			if (z != null) altPathStairs(level, z);
 			if (z != null && depth == z.entryDepth() && ForkQuests.get(ZoneQuestGiver.key(z)) == 0
 					&& ForkSettings.on(ForkSettings.Feature.QUESTS)){
 				ZoneQuestGiver g = new ZoneQuestGiver();
@@ -246,29 +255,134 @@ public class ForkWorld {
 		}
 	}
 
-	//an alternate path's own stairs are marked with the zone's particles; its first floor also gets
-	//plain stairs down to the next floor of the normal path, so the two paths connect floor by floor
-	private static void altPathStairs( Level level, Zone z ){
+	//Every way down has its own way back up, and the alternate path's stairs look a bit different
+	//(tinted towards the zone's colour, with its particles on the alternate floors):
+	// - an alternate floor's own stairs: tinted, with particles;
+	// - the first alternate floor also has plain stairs down to the next normal floor, and that
+	//   normal floor gets tinted stairs back up to it;
+	// - the boss floor gets tinted stairs back up to the last alternate floor.
+	//Runs on every new floor (ForkFloor) and on every floor loaded from a save (Dungeon.loadLevel),
+	//so floors generated before this existed get these stairs too. It only adds what is missing.
+	public static void retrofit( Level level ){
+		if (level == null) return;
+		if (Dungeon.branch == 0){
+			Zone z = ForkZones.forRegion(Dungeon.depth);
+			if (z == null || !z.on()) return;
+			//Tengu's floor is redrawn during the fight: its stairs back up appear once he's beaten
+			if (level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.PrisonBossLevel
+					&& ((com.shatteredpixel.shatteredpixeldungeon.levels.PrisonBossLevel) level).state()
+					!= com.shatteredpixel.shatteredpixeldungeon.levels.PrisonBossLevel.State.WON) return;
+			int door = ForkQuests.get(z.id + "_door");
+			if (door <= 0) return;
+			if (Dungeon.depth == door + 2){
+				linkUp(level, z, door + 1, LevelTransition.Type.BRANCH_EXIT);
+			} else if (Dungeon.depth == door + 3){
+				linkUp(level, z, door + 2, LevelTransition.Type.REGULAR_EXIT);
+			}
+			return;
+		}
+		Zone z = ForkZones.current();
+		if (z == null) return;
 		for (LevelTransition t : level.transitions){
 			if (t.type == LevelTransition.Type.REGULAR_ENTRANCE || t.type == LevelTransition.Type.REGULAR_EXIT){
-				ForkZones.markEntrance(z, t.cell(), level);
+				com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob b = level.blobs.get(z.portal);
+				if (b == null || b.cur == null || b.cur[t.cell()] == 0) ForkZones.markEntrance(z, t.cell(), level);
+				tint(level, z, t.cell());
 			}
 		}
 		if (Dungeon.depth != z.entryDepth() || z.isLastFloorDepth(Dungeon.depth)) return;
-		int cell = -1;
-		for (int tries = 0; tries < 900 && cell < 0; tries++){
-			int strict = tries < 300 ? 2 : tries < 600 ? 1 : 0;
-			int c = QuestNPC.freeCell(level, level.entrance(), 3 + 2*strict);
-			if (c < 0 || level.distance(c, level.exit()) < 3 + 2*strict) continue;
-			if (level.map[c] != Terrain.EMPTY && level.map[c] != Terrain.EMPTY_DECO && level.map[c] != Terrain.GRASS) continue;
-			int open = 0;
-			for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8) if (level.passable[c + n]) open++;
-			if (open >= 4 + 2*strict) cell = c;
+		for (LevelTransition t : level.transitions){
+			if (t.type == LevelTransition.Type.BRANCH_EXIT && t.destBranch == 0){
+				t.destType = LevelTransition.Type.BRANCH_ENTRANCE; //saves from before: arrive by the way back up
+				return;
+			}
 		}
+		int cell = stairsCell(level, level.entrance(), 8, level.exit());
 		if (cell < 0) return;
 		Level.set(cell, Terrain.EXIT, level);
 		level.transitions.add(new LevelTransition(level, cell, LevelTransition.Type.BRANCH_EXIT,
-				Dungeon.depth + 1, 0, LevelTransition.Type.REGULAR_ENTRANCE));
+				Dungeon.depth + 1, 0, LevelTransition.Type.BRANCH_ENTRANCE));
+	}
+
+	//tinted stairs on a normal floor, back up to the alternate floor you came down from
+	private static void linkUp( Level level, Zone z, int destDepth, LevelTransition.Type destType ){
+		for (LevelTransition t : level.transitions){
+			if (t.type == LevelTransition.Type.BRANCH_ENTRANCE && t.destBranch == z.branch){
+				//a boss fight can redraw the floor: put the stairs back if they were drawn over
+				if (level.map[t.cell()] != Terrain.ENTRANCE) Level.set(t.cell(), Terrain.ENTRANCE, level);
+				tint(level, z, t.cell());
+				return;
+			}
+		}
+		int cell = stairsCell(level, level.entrance(), 2, -1);
+		if (cell < 0) return;
+		Level.set(cell, Terrain.ENTRANCE, level);
+		level.transitions.add(new LevelTransition(level, cell, LevelTransition.Type.BRANCH_ENTRANCE,
+				destDepth, z.branch, destType));
+		tint(level, z, cell);
+	}
+
+	private static void tint( Level level, Zone z, int cell ){
+		for (com.shatteredpixel.shatteredpixeldungeon.tiles.CustomTilemap c : level.customTiles){
+			if (c instanceof AltStairsTile && c.tileX + c.tileY * level.width() == cell) return;
+		}
+		AltStairsTile tile = AltStairsTile.add(level, z, cell);
+		//added while the floor is on screen (Tengu's floor after the fight): draw it now
+		if (tile != null && Dungeon.level == level
+				&& com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon.scene()
+				instanceof com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene){
+			com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.add(tile, false);
+			com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.updateMap(cell);
+		}
+	}
+
+	//Dungeon.switchLevel, position -3: the tinted stairs back up to the alternate path, if this floor has them
+	public static int linkCell( Level level ){
+		for (LevelTransition t : level.transitions){
+			if (t.type == LevelTransition.Type.BRANCH_ENTRANCE && ForkZones.ofBranch(t.destBranch) != null
+					&& Dungeon.branch == 0) return t.cell();
+		}
+		return -1;
+	}
+
+	//InterlevelScene: allies come along between the alternate paths and the normal path
+	public static boolean zoneTrip( LevelTransition t ){
+		return t != null && (ForkZones.ofBranch(t.destBranch) != null || ForkZones.ofBranch(Dungeon.branch) != null);
+	}
+
+	//a roomy, plain floor cell at least minDist from one cell (and from another, if given),
+	//as close to the first one as possible
+	private static int stairsCell( Level level, int from, int minDist, int awayFrom ){
+		int best = -1, bestDist = Integer.MAX_VALUE;
+		for (int strict = 2; strict >= 0 && best < 0; strict--){
+			for (int c = 0; c < level.length(); c++){
+				int t = level.map[c];
+				if (t != Terrain.EMPTY && t != Terrain.EMPTY_DECO && t != Terrain.EMPTY_SP && t != Terrain.GRASS) continue;
+				if (!level.insideMap(c) || level.findMob(c) != null || level.heaps.get(c) != null) continue;
+				if (level.traps.get(c) != null || level.plants.get(c) != null || QuestNPC.onTransition(level, c)) continue;
+				int d = level.distance(c, from);
+				if (d < minDist - (2 - strict)) continue;
+				if (awayFrom >= 0 && level.distance(c, awayFrom) < 3 + strict) continue;
+				int open = 0;
+				for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8) if (level.passable[c + n]) open++;
+				if (open < 4 + 2*strict) continue;
+				//not on a custom-drawn part of a boss arena, unless the whole floor is drawn that way (the Dwarf King's)
+				boolean custom = false;
+				if (strict > 0) for (com.shatteredpixel.shatteredpixeldungeon.tiles.CustomTilemap ct : level.customTiles){
+					int x = c % level.width(), y = c / level.width();
+					if (x >= ct.tileX && x < ct.tileX + ct.tileW && y >= ct.tileY && y < ct.tileY + ct.tileH){
+						custom = true;
+						break;
+					}
+				}
+				if (custom) continue;
+				if (d < bestDist){
+					best = c;
+					bestDist = d;
+				}
+			}
+		}
+		return best;
 	}
 
 	private static boolean place( Level level, Mob npc, int cell ){

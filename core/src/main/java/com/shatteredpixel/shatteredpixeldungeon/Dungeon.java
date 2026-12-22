@@ -477,6 +477,8 @@ public class Dungeon {
 	
 	public static void switchLevel( final Level level, int pos ) {
 
+		if (pos == -3) pos = com.shatteredpixel.shatteredpixeldungeon.fork.ForkWorld.linkCell(level); //fork: alternate path's stairs back up
+
 		//Position of -2 specifically means trying to place the hero the exit
 		if (pos == -2){
 			LevelTransition t = level.getTransition(LevelTransition.Type.REGULAR_EXIT);
@@ -857,6 +859,7 @@ public class Dungeon {
 		if (level == null){
 			throw new IOException();
 		} else {
+			com.shatteredpixel.shatteredpixeldungeon.fork.ForkWorld.retrofit(level); //fork: newer stairs on saved floors
 			return level;
 		}
 	}

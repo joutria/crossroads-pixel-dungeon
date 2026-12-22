@@ -72,6 +72,11 @@ public abstract class QuestNPC extends NPC {
 		return true;
 	}
 
+	//altars, panels and other things that only work like an NPC: no green ring under them (AllyMark)
+	public boolean isObject(){
+		return false;
+	}
+
 	//what happens when the hero talks to this NPC, on the render thread
 	protected abstract void talk();
 

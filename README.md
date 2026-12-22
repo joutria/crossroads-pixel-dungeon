@@ -952,7 +952,7 @@ desde el piso 5, y a veces los guarda un jefe. Si el dragón cae, su colgante lo
 
 ## Personajes
 
-No salen todos en cada partida.
+No salen todos en cada partida. Los reconoces por el **círculo verde** bajo sus pies: puedes hablar o comerciar con ellos.
 
 <table>
 <tr>

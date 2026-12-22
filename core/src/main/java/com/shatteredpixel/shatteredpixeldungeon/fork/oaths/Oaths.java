@@ -68,6 +68,20 @@ public class Oaths {
 		return v <= 0 ? null : Oath.values()[v - 1];
 	}
 
+	//the oath of a region as the journal tells it: what it asks and how it is going
+	public static String journalText( int region ){
+		int v = ForkQuests.get("oath_" + region);
+		if (v <= 0) return "";
+		Oath o = Oath.values()[v - 1];
+		String state;
+		if (ForkQuests.get("oath_done_" + region) > 0) state = Messages.get(OathAltar.class, "state_done");
+		else if (ForkQuests.get("oath_broken_" + region) > 0) state = Messages.get(OathAltar.class, "state_broken");
+		else if (o == Oath.ELEMENTAL) state = Messages.get(OathAltar.class, "state_hits",
+				ForkQuests.get("oath_hits_" + region), ELEMENTAL_HITS);
+		else state = Messages.get(OathAltar.class, "state_kept");
+		return "_" + name(o) + ":_ " + desc(o) + "\n" + state;
+	}
+
 	public static boolean broken(){
 		return ForkQuests.get("oath_broken_" + region()) > 0;
 	}
@@ -100,6 +114,8 @@ public class Oaths {
 		ArrayList<Oath> list = new ArrayList<>(java.util.Arrays.asList(Oath.values()));
 		Random.shuffle(list);
 		Random.popGenerator();
+		//without weaknesses in the game there is no way to keep this one
+		if (!ForkSettings.on(ForkSettings.Feature.ELEMENT_WEAKNESS)) list.remove(Oath.ELEMENTAL);
 		return new Oath[]{ list.get(0), list.get(1), list.get(2) };
 	}
 
@@ -119,7 +135,8 @@ public class Oaths {
 	}
 
 	public static void heroDamaged( int dmg ){
-		if (on() && active() == Oath.UNTOUCHABLE && Dungeon.bossLevel()){
+		if (on() && active() == Oath.UNTOUCHABLE
+				&& Dungeon.branch == 0 && Dungeon.bossLevel()){ //not in the echo of an old boss
 			ForkQuests.add("oath_bossdmg_" + region(), dmg);
 		}
 	}
@@ -144,6 +161,27 @@ public class Oaths {
 		}
 		ForkQuests.set("oath_done_" + region(), 1);
 		ForkQuests.finish("oath" + region());
+		ForkQuests.add(PERKS_OWED, 1);
+		offerOwed();
+	}
+
+	//perks earned but not picked yet: kept with the run, in case the game closes with the window open
+	private static final String PERKS_OWED = "perks_owed";
+	private static boolean offering = false;
+
+	//Dungeon.switchLevel (also when a saved game is loaded): no window is open any more
+	public static void levelSwitched(){
+		offering = false;
+	}
+
+	//every turn, and right after the boss dies
+	public static void offerOwed(){
+		if (offering || !on() || ForkQuests.get(PERKS_OWED) <= 0) return;
+		if (perkCount() >= MAX_PERKS){
+			ForkQuests.set(PERKS_OWED, 0);
+			return;
+		}
+		offering = true;
 		Game.runOnRenderThread(new Callback() {
 			@Override
 			public void call() {
@@ -177,6 +215,8 @@ public class Oaths {
 		GameScene.show(new WndOptions(Messages.get(Oaths.class, "perk_title"), text.toString(), opts){
 			@Override
 			protected void onSelect( int index ) {
+				ForkQuests.add(PERKS_OWED, -1);
+				offering = false;
 				grant(choice[index]);
 			}
 

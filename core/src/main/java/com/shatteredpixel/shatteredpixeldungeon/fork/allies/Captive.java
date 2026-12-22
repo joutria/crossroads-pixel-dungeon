@@ -84,6 +84,8 @@ public class Captive {
 		for (int tries = 0; tries < 30; tries++){
 			int cell = level.randomRespawnCell(null);
 			if (cell == -1 || level.findMob(cell) != null) continue;
+			//chained up for good: not in a corridor, nor behind a lock
+			if (tries < 29 && !com.shatteredpixel.shatteredpixeldungeon.fork.quests.Placement.good(level, cell)) continue;
 			Mob m = Reflection.newInstance(pickType(Dungeon.depth));
 			if (m == null) return;
 			m.pos = cell;

@@ -30,6 +30,10 @@ public class Chronicler extends QuestNPC {
 						//the sewers and prison echoes open right here; later regions get theirs as you go
 						ForkWorld.openEchoPortal(Dungeon.level, freeNeighbour(Dungeon.level, pos), 5, true);
 						ForkWorld.openEchoPortal(Dungeon.level, freeNeighbour(Dungeon.level, pos), 10, true);
+						//met late: the regions already reached won't get a new floor for theirs
+						for (int boss = 15; boss <= ForkWorld.bossOf(Dungeon.depth); boss += 5){
+							ForkWorld.openEchoPortal(Dungeon.level, freeNeighbour(Dungeon.level, pos), boss, true);
+						}
 						say("accepted");
 					}
 				}

@@ -25,14 +25,15 @@ public class FallenEcho extends QuestNPC {
 
 	@Override
 	protected void talk() {
+		if (marked) QuestMark.checkLost("echo");
 		int q = ForkQuests.get("echo");
 		if (q <= 1){
 			if (!marked){
-				marked = true;
 				if (QuestMark.markTarget("echo", pos, true) == null){
 					say("calm");
 					return;
 				}
+				marked = true;
 				ForkQuests.set("echo", 1);
 				ForkQuests.log("echo", Dungeon.depth);
 			}

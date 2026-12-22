@@ -81,13 +81,7 @@ public class RelicTrader extends QuestNPC {
 		r.cursed = false;
 		r.upgrade();
 		rewards.add(r);
-		GameScene.show(new WndChooseReward(sprite(), Messages.titleCase(name()), txt("pick"), rewards,
-				new WndChooseReward.Listener() {
-					@Override
-					public void onChosen( Item item ) {
-						WndChooseReward.grant(item);
-					}
-				}));
+		RewardParcel.offer(sprite(), Messages.titleCase(name()), txt("pick"), rewards);
 	}
 
 	private void artifact(){

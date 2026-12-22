@@ -10,7 +10,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Frost;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.Relic;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
-import com.shatteredpixel.shatteredpixeldungeon.fork.quests.WndChooseReward;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.RewardParcel;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
@@ -123,13 +123,8 @@ public class MagmaColossus extends Mob {
 		a.upgrade();
 		rewards.add(a);
 		rewards.add(new Relic().quantity(3));
-		GameScene.show(new WndChooseReward(new Sprite(), Messages.titleCase(Messages.get(MagmaColossus.class, "name")),
-				Messages.get(MagmaColossus.class, "reward"), rewards, new WndChooseReward.Listener() {
-			@Override
-			public void onChosen( Item item ) {
-				WndChooseReward.grant(item);
-			}
-		}));
+		RewardParcel.offer(new Sprite(), Messages.titleCase(Messages.get(MagmaColossus.class, "name")),
+				Messages.get(MagmaColossus.class, "reward"), rewards);
 	}
 
 	public static class Sprite extends GolemSprite {

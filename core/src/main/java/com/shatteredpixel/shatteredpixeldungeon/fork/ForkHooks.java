@@ -86,6 +86,7 @@ public class ForkHooks {
 		if (hero.buff(Pressure.class) == null) Buff.affect(hero, Pressure.class);
 		if (hero.buff(DayNight.class) == null) Buff.affect(hero, DayNight.class);
 		hero.viewDistance = DayNight.heroSight(hero);
+		Oaths.levelSwitched();
 	}
 
 	//GameScene, first visit to a floor: announce the fork's floor feelings
@@ -145,6 +146,15 @@ public class ForkHooks {
 			Pressure p = Dungeon.hero.buff(Pressure.class);
 			if (p != null && Dungeon.level.distance(mob.pos, Dungeon.hero.pos) <= 8) p.add(-2f);
 		}
+	}
+
+	//Mob.destroy: also runs for enemies that leave without dying; both do nothing the second time
+	public static void mobGone( Mob mob ){
+		QuestMark mark = mob.buff(QuestMark.class);
+		if (mark != null) mark.onDeath();
+		com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates.KeyBearer bearer
+				= mob.buff(com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates.KeyBearer.class);
+		if (bearer != null) bearer.onDeath(false);
 	}
 
 	//about 1 in 100 enemies drops a gem

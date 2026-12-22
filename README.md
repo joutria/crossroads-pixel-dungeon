@@ -823,7 +823,7 @@ mensaje te da una pista, y el diario guarda lo que debes hacer. Puedes irte de c
 <table>
 <tr>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodRope.png" alt="Tricuerda" width="48"><b>Tricuerda</b><br>Tres cuerdas, una por virtud: vence a un rival sin curarte, completa el templo y termina un camino alterno.</td>
-<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodCacao.png" alt="Esmeraldas del cacao" width="48"><b>Esmeraldas del cacao</b><br>Siete carreras contra el reloj de arena. Juntas dan una forma dorada: el doble de velocidad y 90% menos de daño.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodCacao.png" alt="Esmeraldas del cacao" width="48"><b>Esmeraldas del cacao</b><br>Siete carreras contra el reloj de arena: sigue los puntos verdes hasta la esmeralda, y si fallas, vuelve a girarlo. Juntas dan una forma dorada: el doble de velocidad y 90% menos de daño.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodOchre.png" alt="Dongfus ocre" width="48"><b>Dongfus ocre</b><br>Una de cada seis acciones no te cuesta tiempo. Derrota a decenas de especies distintas en la misma partida.</td>

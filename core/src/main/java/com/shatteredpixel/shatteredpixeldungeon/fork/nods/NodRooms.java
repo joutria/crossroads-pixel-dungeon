@@ -147,7 +147,7 @@ class NodRooms {
 				&& ForkQuests.get("pig_region") != Living.region() + 1 && (Living.floorInRegion() >= 3 || Random.Int(3) == 0)){
 			if (stand(level, new NodMobs.DragonPig(), 8)) ForkQuests.set("pig_region", Living.region() + 1);
 		}
-		//a race for the cacao, as long as this run is owed one: a new hourglass each region, and one for each that was turned
+		//a race for the cacao, as long as this run is owed one: a new hourglass each region, and one for each race won
 		if (NodRelics.Cacao.due() > 0 && ForkQuests.get("cacao_glass") != Living.region() + 1 && ForkRegions.displayDepth() > 1 && (Living.floorInRegion() >= 3 || Random.Int(2) == 0)){
 			if (stand(level, new NodProps.Hourglass(), 4)) ForkQuests.set("cacao_glass", Living.region() + 1);
 		}

@@ -38,6 +38,8 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.living.Living;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
 import com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions;
 import com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RivalArena;
+import com.shatteredpixel.shatteredpixeldungeon.levels.traps.Trap;
+import com.watabou.utils.PathFinder;
 import com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RivalBoss;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
@@ -354,7 +356,10 @@ public class NodRelics {
 	/** Running for a piece of cacao before the sand runs out. */
 	public static class Race extends Buff {
 
-		int left = 0, total = 1, goal = -1, floor = 0;
+		int left = 0, total = 1, goal = -1, floor = 0, glass = -1;
+
+		//the cells from the hero to the goal, for RaceMark: worked out here because PathFinder belongs to this thread
+		volatile int[] way = new int[0];
 
 		{ type = buffType.NEUTRAL; }
 
@@ -365,13 +370,58 @@ public class NodRelics {
 		@Override
 		public boolean act(){
 			if (floor != here()) lose("left");
+			//close enough to grab it: an exact tap at a full run would be the hard part
+			else if (Dungeon.level.adjacent(target.pos, goal) && Dungeon.level.heroFOV[goal]) win();
 			else if (left-- <= 0) lose("late");
-			else spend(TICK);
+			else {
+				findWay();
+				spend(TICK);
+			}
 			return true;
+		}
+
+		//where one can run: a trap would end the race
+		static boolean[] ways(){
+			boolean[] open = Dungeon.level.passable.clone();
+			for (Trap t : Dungeon.level.traps.valueList()) if (t.active) open[t.pos] = false;
+			return open;
+		}
+
+		void findWay(){
+			PathFinder.Path path = PathFinder.find(target.pos, goal, ways());
+			if (path == null) return;
+			int[] cells = new int[path.size()];
+			int i = 0;
+			for (int c : path) cells[i++] = c;
+			way = cells;
+		}
+
+		@Override
+		public void fx( boolean on ){
+			if (!on || floor != here()) return;
+			findWay();
+			RaceMark.show(this);
+		}
+
+		void win(){
+			detach();
+			glass(true);
+			//the next floor may have another one, if this run is still owed any
+			ForkQuests.set("cacao_glass", 0);
+			Cacao.piece(Dungeon.hero);
+			Sample.INSTANCE.play(Assets.Sounds.MASTERY);
+			clearGoal();
+		}
+
+		private void glass( boolean won ){
+			for (Mob m : Dungeon.level.mobs){
+				if (m instanceof NodProps.Hourglass && m.pos == glass) ((NodProps.Hourglass) m).turned(won);
+			}
 		}
 
 		void lose( String why ){
 			detach();
+			if (floor == here()) glass(false);
 			GLog.n(Messages.get(this, why));
 			Sample.INSTANCE.play(Assets.Sounds.DEGRADE);
 			clearGoal();
@@ -407,6 +457,7 @@ public class NodRelics {
 			bundle.put("left", left);
 			bundle.put("total", total);
 			bundle.put("goal", goal);
+			bundle.put("glass", glass);
 			bundle.put("race_floor", floor);
 		}
 
@@ -416,6 +467,7 @@ public class NodRelics {
 			left = bundle.getInt("left");
 			total = Math.max(1, bundle.getInt("total"));
 			goal = bundle.getInt("goal");
+			glass = bundle.contains("glass") ? bundle.getInt("glass") : -1;
 			floor = bundle.getInt("race_floor");
 		}
 	}

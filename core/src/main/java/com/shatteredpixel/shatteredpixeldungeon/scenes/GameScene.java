@@ -1222,6 +1222,11 @@ public class GameScene extends PixelScene {
 		if (scene != null) scene.overFogEffects.add( effect );
 	}
 	
+	//fork: groups too, for marks that the fog must not hide
+	public static void overFog( Gizmo mark ) {
+		if (scene != null) scene.overFogEffects.add( mark );
+	}
+
 	public static CheckedCell checkedCell( int pos, int source ){
 		if (scene != null) {
 			CheckedCell check = (CheckedCell) scene.checkedCells.recycle(CheckedCell.class);

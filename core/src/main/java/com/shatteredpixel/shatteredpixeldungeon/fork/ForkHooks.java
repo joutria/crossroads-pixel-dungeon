@@ -279,9 +279,16 @@ public class ForkHooks {
 		if (com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.canUnsocket(hero, item)){
 			actions.add(com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.AC_UNSOCKET);
 		}
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.canSocketInto(hero, item)){
+			actions.add(com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.AC_SOCKET_GEM);
+		}
 	}
 
 	public static void socketExecute( Hero hero, Item item, String action ){
+		if (action.equals(com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.AC_SOCKET_GEM)
+				&& com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.canSocketInto(hero, item)){
+			com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.socketInto(hero, item);
+		}
 		if (action.equals(com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.AC_UNSOCKET)
 				&& com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.canUnsocket(hero, item)){
 			com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.unsocketWindow(item);

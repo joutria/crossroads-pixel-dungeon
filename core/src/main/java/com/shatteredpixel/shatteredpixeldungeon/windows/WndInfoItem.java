@@ -118,10 +118,11 @@ public class WndInfoItem extends Window {
 
 		info.maxWidth(width);
 
+		boolean panelled = com.shatteredpixel.shatteredpixeldungeon.fork.ui.ItemPanel.of(item, width) != null;
 		//window can go out of the screen on landscape, so widen it as appropriate
 		while (PixelScene.landscape()
-				&& info.height() > 100
-				&& width < WIDTH_MAX){
+				&& info.height() > (panelled ? 75 : 100) //fork: leave room for the panel
+				&& width < Math.max(WIDTH_MAX, Math.min(300, PixelScene.uiCamera.width - 40))){ //fork: wider than SPD's 220 if there is room
 			width += 20;
 			info.maxWidth(width);
 		}
@@ -141,7 +142,14 @@ public class WndInfoItem extends Window {
 		}
 		add( title );
 
-		info.setPos(title.left(), title.bottom() + GAP);
+		//fork: experience of items that grow, and comparison with what you wear
+		com.shatteredpixel.shatteredpixeldungeon.fork.ui.ItemPanel panel = com.shatteredpixel.shatteredpixeldungeon.fork.ui.ItemPanel.of(item, width);
+		if (panel != null){
+			panel.moveTo(title.bottom() + GAP);
+			add( panel );
+		}
+
+		info.setPos(title.left(), panel != null ? panel.bottom() + GAP : title.bottom() + GAP);
 		add( info );
 
 		resize( width, (int)(info.bottom() + 2) );

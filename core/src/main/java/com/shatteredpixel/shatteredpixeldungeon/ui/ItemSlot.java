@@ -59,6 +59,7 @@ public class ItemSlot extends Button {
 	protected Image      itemIcon;
 	protected BitmapText level;
 	protected com.shatteredpixel.shatteredpixeldungeon.fork.fate.SocketMarks sockets; //fork: gem sockets
+	protected com.shatteredpixel.shatteredpixeldungeon.fork.ui.GrowthBar growth; //fork: experience of items that level up, made when needed
 	
 	private static final String TXT_STRENGTH	= ":%d";
 	private static final String TXT_TYPICAL_STR	= "%d?";
@@ -171,6 +172,10 @@ public class ItemSlot extends Button {
 			sockets.place( x + margin.left, y + height - margin.bottom - sockets.height() );
 		}
 
+		if (growth != null) {
+			growth.setRect( x + margin.left + 1, y + height - margin.bottom - 1, width - margin.left - margin.right - 2, 1 );
+		}
+
 		if (level != null) {
 			level.x = x + (width - level.width()) - margin.right;
 			level.y = y + (height - level.baseLine() - 1) - margin.bottom;
@@ -187,6 +192,7 @@ public class ItemSlot extends Button {
 		if (itemIcon != null)   itemIcon.alpha(value);
 		if (level != null)      level.alpha(value);
 		if (sockets != null)    sockets.alpha(value);
+		if (growth != null)     growth.alpha(value);
 	}
 
 	public void clear(){
@@ -225,6 +231,20 @@ public class ItemSlot extends Button {
 		}
 	}
 
+	//fork: experience of items that level up
+	private void updateGrowth(){
+		float fill = com.shatteredpixel.shatteredpixeldungeon.fork.ui.ItemGrowth.slotFill(item);
+		if (fill >= 0 && growth == null){
+			growth = new com.shatteredpixel.shatteredpixeldungeon.fork.ui.GrowthBar();
+			add(growth);
+		}
+		if (growth != null){
+			growth.visible = fill >= 0;
+			growth.value(Math.max(0, fill));
+			growth.alpha(active ? ENABLED : DISABLED);
+		}
+	}
+
 	public void updateText(){
 
 		if (itemIcon != null){
@@ -233,6 +253,7 @@ public class ItemSlot extends Button {
 		}
 
 		if (sockets != null){ sockets.item(item); sockets.alpha(active ? ENABLED : DISABLED); }
+		updateGrowth();
 
 		if (item == null){
 			status.visible = extra.visible = level.visible = false;

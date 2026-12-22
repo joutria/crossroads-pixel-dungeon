@@ -143,6 +143,17 @@ public class Artifact extends KindofMisc {
 		return level();
 	}
 
+	//fork: experience and top level, read by fork/ui/ItemGrowth
+	public int exp(){ return exp; }
+	public int levelCap(){ return levelCap; }
+
+	@Override
+	public Item upgrade() {
+		super.upgrade();
+		com.shatteredpixel.shatteredpixeldungeon.fork.ui.ItemGrowth.leveledUp(this); //fork: tell the player
+		return this;
+	}
+
 	//transfers upgrades from another artifact, transfer level will equal the displayed level
 	public void transferUpgrade(int transferLvl) {
 		upgrade(Math.round((transferLvl*levelCap)/10f));

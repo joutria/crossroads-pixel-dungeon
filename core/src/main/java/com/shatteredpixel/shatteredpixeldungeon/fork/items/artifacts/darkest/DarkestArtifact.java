@@ -67,6 +67,10 @@ public abstract class DarkestArtifact extends Artifact {
 		return 2 + level();
 	}
 
+	public int expNeeded(){
+		return expToLevel();
+	}
+
 	//whether using the artifact needs a target cell
 	protected boolean targeted(){
 		return false;

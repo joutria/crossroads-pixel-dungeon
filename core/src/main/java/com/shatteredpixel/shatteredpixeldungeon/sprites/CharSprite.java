@@ -780,6 +780,8 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 		if (texture == null || (!dirty && buffer == null))
 			return;
 
+		com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyMark.draw(this); //fork: ring under allies
+
 		if (renderShadow) {
 			if (dirty) {
 				((Buffer)verticesBuffer).position(0);

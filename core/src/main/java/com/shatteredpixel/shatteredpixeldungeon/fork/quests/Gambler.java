@@ -35,6 +35,7 @@ public class Gambler extends QuestNPC {
 			ForkQuests.set("gambler", 1);
 			ForkQuests.log("gambler", Dungeon.depth);
 		}
+		onlyIf(Dungeon.gold >= bet(), Dungeon.gold >= bagPrice());
 		ask(txt("hello") + "\n\n" + txt("gold", Dungeon.gold), new OptionHandler() {
 			@Override
 			public void onPick( int index ) {

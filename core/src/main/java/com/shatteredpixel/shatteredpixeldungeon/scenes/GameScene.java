@@ -1081,7 +1081,9 @@ public class GameScene extends PixelScene {
 	
 	private void addBlobSprite( final Blob gas ) {
 		if (gas.emitter == null) {
-			gases.add( new BlobEmitter( gas ) );
+			//fork: puddles and ice lie on the floor, under creatures and items
+			if (com.shatteredpixel.shatteredpixeldungeon.fork.elements.ForkBlobs.onFloor( gas )) floorEmitters.add( new BlobEmitter( gas ) );
+			else gases.add( new BlobEmitter( gas ) );
 		}
 	}
 	

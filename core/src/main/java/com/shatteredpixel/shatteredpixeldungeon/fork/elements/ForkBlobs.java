@@ -24,4 +24,10 @@ public class ForkBlobs {
 	public static boolean live( Blob b ){
 		return b != null && b.volume > 0 && b.cur != null;
 	}
+
+	//puddles, mud and ice are drawn under creatures and items instead of over them
+	public static boolean onFloor( Blob b ){
+		return b instanceof Oil || b instanceof Ice || b instanceof Mud
+				|| b instanceof com.shatteredpixel.shatteredpixeldungeon.fork.zones.SlipperyIce;
+	}
 }

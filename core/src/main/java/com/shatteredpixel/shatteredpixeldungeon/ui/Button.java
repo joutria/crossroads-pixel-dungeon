@@ -44,6 +44,11 @@ public class Button extends Component {
 	//only one button should be pressed at a time
 	protected static Button pressedButton;
 	protected float pressTime;
+
+	//fork: a press that became a drag no longer counts as a click or a long click
+	public static void releasePressed(){
+		pressedButton = null;
+	}
 	protected boolean clickReady;
 
 	@Override

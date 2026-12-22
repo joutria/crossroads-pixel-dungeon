@@ -246,9 +246,9 @@ public abstract class Gem extends Item {
 		String s = Messages.get(this, "desc") + "\n\n"
 				+ Messages.get(Gem.class, "grade_line", Messages.get(Gem.class, "grade_" + grade)) + "\n\n"
 				+ Messages.get(Gem.class, "weapon_effect", Sockets.effectText(false, k, grade, false)) + "\n"
-				+ Messages.get(Gem.class, "armor_effect", Sockets.effectText(true, k, grade, false)) + "\n\n"
-				+ Messages.get(Gem.class, "rules");
+				+ Messages.get(Gem.class, "armor_effect", Sockets.effectText(true, k, grade, false));
 		if (grade < MAX_GRADE) s += "\n\n" + Messages.get(Gem.class, "fuse_hint", name(k, grade + 1));
+		s += "\n\n" + Messages.get(Gem.class, "guide_hint");
 		return s;
 	}
 

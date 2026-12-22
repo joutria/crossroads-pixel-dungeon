@@ -391,3 +391,11 @@ Code in `fork/alchemy/`, switch ALCHEMY (Items). Works in runs already in progre
   `Sockets.proc` with weapon gems and with collars that carry a gem (`AllyProgress.attackProc`).
 - Weather bottle: `FloorWeather.brew` keeps kind, floor and end turn in `ForkQuests`, and wins over the schedule.
 - `PortableBarrel.Placed` can be picked up again, so it never blocks a corridor, and opens cracked walls like a bomb.
+
+## Bond vision and loot-fetching allies (asked by Jose 2026-12-22)
+- `fork/allies/AllySenses`: from ally level 3 you always see your allies and the cells around them, like mind
+  vision locked on them (one-line hooks in `Level.updateFieldOfView` and `Dungeon.observe`).
+- At ally level 10, allies told to roam pick up loot you haven't seen yet (plain heaps only: no shops, chests,
+  keys, dew or the Amulet), up to 6 stacks, and bring it back; next to you, gold and energy are added and
+  items go to your bag (or at your feet if full). Carried loot is saved in `AllyData.loot` and dropped if it dies.
+- Both work at once in saved games (they only read the ally's level).

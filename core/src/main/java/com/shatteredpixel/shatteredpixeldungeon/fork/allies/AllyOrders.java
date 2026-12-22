@@ -162,6 +162,8 @@ public class AllyOrders {
 		if (!on()) return fallback;
 		OrderBuff b = m.buff(OrderBuff.class);
 		if (b == null || b.order != Order.ROAM) return fallback;
+		int loot = AllySenses.target(m);
+		if (loot != -1) return loot;
 		if (b.cell == -1 || b.cell == m.pos || !Dungeon.level.passable[b.cell] || Random.Int(15) == 0){
 			b.cell = Dungeon.level.randomDestination(m);
 		}
@@ -277,7 +279,7 @@ public class AllyOrders {
 		Hero hero = Dungeon.hero;
 		switch (b.order){
 			case ROAM:
-				return -1; //SPD's own wandering: it roams the floor
+				return AllySenses.target(m); //SPD's own wandering, unless it's fetching loot
 			case HOLD: case GOTO:
 				if (m.pos == b.cell) return STAY;
 				return b.cell;

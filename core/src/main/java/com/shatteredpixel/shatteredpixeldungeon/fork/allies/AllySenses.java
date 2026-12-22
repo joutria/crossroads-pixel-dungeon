@@ -120,13 +120,14 @@ public class AllySenses {
 		if (d.loot.size() < MAX_LOOT && m.fieldOfView != null && m.fieldOfView.length == Dungeon.level.length()){
 			ArrayList<Heap> found = new ArrayList<>();
 			for (Heap h : Dungeon.level.heaps.valueList()){
-				if (h.pos != m.pos && h.pos != Dungeon.hero.pos && m.fieldOfView[h.pos]
-						&& Dungeon.level.distance(m.pos, h.pos) <= LOOT_RANGE && takeable(h)) found.add(h);
+				//what it sees around it, and what you've already seen anywhere on the floor
+				boolean near = m.fieldOfView[h.pos] && Dungeon.level.distance(m.pos, h.pos) <= LOOT_RANGE;
+				if (h.pos != m.pos && h.pos != Dungeon.hero.pos && (near || h.seen) && takeable(h)) found.add(h);
 			}
 			if (!found.isEmpty()){
 				//only what it can walk to, or it would get stuck staring across a chasm
 				PathFinder.buildDistanceMap(m.pos,
-						Dungeon.findPassable(m, Dungeon.level.passable, m.fieldOfView, true), 2 * LOOT_RANGE);
+						Dungeon.findPassable(m, Dungeon.level.passable, m.fieldOfView, true));
 				int bestDist = Integer.MAX_VALUE;
 				for (Heap h : found){
 					if (PathFinder.distance[h.pos] < bestDist){
@@ -137,7 +138,7 @@ public class AllySenses {
 			}
 		}
 		if (best != -1) return best;
-		//carrying something and nothing else in sight: back to you
+		//carrying something and nothing else to fetch: back to you
 		if (!d.loot.isEmpty()) return Dungeon.hero.pos;
 		return -1;
 	}

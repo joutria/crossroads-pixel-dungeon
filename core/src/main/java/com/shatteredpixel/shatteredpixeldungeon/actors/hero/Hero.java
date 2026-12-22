@@ -591,6 +591,7 @@ public class Hero extends Char {
 		
 		evasion *= RingOfEvasion.evasionMultiplier( this );
 		evasion *= ForkHooks.heroCombatMulti( this ); //fork: pressure
+		evasion *= com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.evasionMulti( this ); //fork: shields and sets
 		evasion *= com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.evasionMulti( this ); //fork: borrowed classes
 
 		if (buff(Talent.LiquidAgilEVATracker.class) != null){
@@ -673,7 +674,7 @@ public class Hero extends Char {
 			dr += buff(HoldFast.class).armorBonus();
 		}
 		
-		return dr;
+		return com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.armorBonus(this, dr); //fork: helmet and shield
 	}
 	
 	@Override
@@ -732,6 +733,7 @@ public class Hero extends Char {
 
 		speed *= RingOfHaste.speedMultiplier(this);
 		speed *= com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.speedMulti(this); //fork: scout
+		speed *= com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.speedMulti(this); //fork: sets
 		
 		if (belongings.armor() != null) {
 			speed = belongings.armor().speedFactor(this, speed);

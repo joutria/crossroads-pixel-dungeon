@@ -84,7 +84,7 @@ public class InventoryPane extends Component {
 	public static final int HEIGHT = 82;
 	//fork: a third row of slots when the bigger backpack is on
 	private static int paneHeight(){
-		return HEIGHT + (com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.extraBackpackSlots() > 0 ? SLOT_HEIGHT_FORK + 1 : 0);
+		return HEIGHT + (com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.extraBackpackSlots() > 0 || com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.on() ? SLOT_HEIGHT_FORK + 1 : 0);
 	}
 	private static final int SLOT_HEIGHT_FORK = 24;
 	private static int slotCount(){
@@ -161,7 +161,7 @@ public class InventoryPane extends Component {
 		};
 
 		equipped = new ArrayList<>();
-		for (int i = 0; i < 5; i++){
+		for (int i = 0; i < 7; i++){ //fork: plus helmet and shield, at the end of the last row
 			InventorySlot btn = new InventoryPaneSlot(null);
 			equipped.add(btn);
 			add(btn);
@@ -223,6 +223,11 @@ public class InventoryPane extends Component {
 
 		float left = x+4;
 		for (InventorySlot i : equipped){
+			int n = equipped.indexOf(i);
+			if (n >= 5){ //fork: helmet and shield
+				i.setRect(x + 4 + (n+3)*(SLOT_WIDTH+1), y + 4 + 3*(SLOT_HEIGHT+1), SLOT_WIDTH, SLOT_HEIGHT);
+				continue;
+			}
 			i.setRect(left, y+4, SLOT_WIDTH, SLOT_HEIGHT);
 			left = i.right()+1;
 		}
@@ -311,6 +316,10 @@ public class InventoryPane extends Component {
 		equipped.get(2).item(stuff.artifact == null ? new WndBag.Placeholder( ItemSpriteSheet.ARTIFACT_HOLDER ) : stuff.artifact);
 		equipped.get(3).item(stuff.misc == null ? new WndBag.Placeholder( ItemSpriteSheet.SOMETHING ) : stuff.misc);
 		equipped.get(4).item(stuff.ring == null ? new WndBag.Placeholder( ItemSpriteSheet.RING_HOLDER ) : stuff.ring);
+		//fork: helmet and shield
+		equipped.get(5).item(stuff.helmet == null ? new WndBag.Placeholder( ItemSpriteSheet.FORK_HELMET_HOLDER ) : stuff.helmet);
+		equipped.get(6).item(stuff.shield == null ? new WndBag.Placeholder( ItemSpriteSheet.FORK_SHIELD_HOLDER ) : stuff.shield);
+		equipped.get(5).visible = equipped.get(5).active = equipped.get(6).visible = equipped.get(6).active = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.on();
 
 		ArrayList<Item> items = (ArrayList<Item>) lastBag.items.clone();
 

@@ -460,6 +460,7 @@ public abstract class Char extends Actor {
 
 			dmg *= AscensionChallenge.statModifier(this);
 			dmg *= com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyProgress.damageMulti(this); //fork: ally levels and gear
+			if (alignment == Alignment.ALLY) dmg *= com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.allyDamage(); //fork: dwarven crown
 
 			//friendly endure
 			Endure.EndureTracker endure = buff(Endure.EndureTracker.class);

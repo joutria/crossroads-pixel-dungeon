@@ -104,6 +104,8 @@ public class HeroDetails extends Component {
 		s.append(line(t("evasion"), safe(() -> hero.defenseSkill(null))));
 		Armor a = hero.belongings.armor();
 		s.append(line(t("armor"), a != null ? a.DRMin() + "-" + a.DRMax() : "0"));
+		int gear = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.armorMax(hero);
+		if (gear > 0) s.append(line(t("gear"), "0-" + gear));
 		s.append(line(t("attack_speed"), pct(1f / Math.max(0.01f, hero.attackDelay()))));
 		s.append(line(t("move_speed"), pct(hero.speed())));
 		s.append(line(t("stealth"), String.format(java.util.Locale.ENGLISH, "%.1f", hero.stealth())));
@@ -119,6 +121,9 @@ public class HeroDetails extends Component {
 		if (p != null && Pressure.active()) s.append(line(t("pressure"), Math.round(p.value()) + "%"));
 		int allies = AllyOrders.allies().size();
 		if (allies > 0) s.append(line(t("allies"), Integer.toString(allies)));
+
+		String sets = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.GearSet.active(hero);
+		if (!sets.isEmpty()) s.append("\n").append(t("sets")).append("\n").append(sets);
 
 		s.append("\n").append(t("resistances")).append("\n");
 		s.append(line(t("res_fire"), res(hero, Burning.class)));

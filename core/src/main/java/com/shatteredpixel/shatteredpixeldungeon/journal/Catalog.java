@@ -194,6 +194,7 @@ public enum Catalog {
 		MELEE_WEAPONS.addItems(Generator.Category.WEP_T5.classes);
 
 		ARMOR.addItems(Generator.Category.ARMOR.classes);
+		ARMOR.addItems(com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.all()); //fork: helmets and shields
 
 		THROWN_WEAPONS.addItems(Generator.Category.MIS_T1.classes);
 		THROWN_WEAPONS.addItems(Generator.Category.MIS_T2.classes);

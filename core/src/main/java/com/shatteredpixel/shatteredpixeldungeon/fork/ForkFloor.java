@@ -52,6 +52,8 @@ public class ForkFloor {
 				&& com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.current() != null){
 			ForkWorld.decorate(level);
 		}
+		if (level instanceof RegularLevel) com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.place(level);
+
 		if (!(level instanceof RegularLevel) || Dungeon.branch != 0) return;
 
 		ForkFeelings.apply(level);

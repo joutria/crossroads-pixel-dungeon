@@ -104,7 +104,10 @@ public class WndBag extends WndTabbed {
 		slotHeight = PixelScene.landscape() ? SLOT_HEIGHT_L : SLOT_HEIGHT_P;
 
 		nCols = PixelScene.landscape() ? COLS_L : COLS_P;
-		nRows = (int)Math.ceil((25 + com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.extraBackpackSlots())/(float)nCols); //we expect to lay out 25 slots in all cases //fork: plus the extra backpack row
+		//fork: a wide screen fits all seven worn items in one row, which also saves a row
+		boolean gear = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.on();
+		if (gear && PixelScene.landscape()) nCols = 7;
+		nRows = (int)Math.ceil((25 + (gear ? 2 : 0) + com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.extraBackpackSlots())/(float)nCols); //we expect to lay out 25 slots in all cases //fork: plus the extra backpack row
 
 		int windowWidth = slotWidth * nCols + SLOT_MARGIN * (nCols - 1);
 		int windowHeight = TITLE_HEIGHT + slotHeight * nRows + SLOT_MARGIN * (nRows - 1);
@@ -118,6 +121,11 @@ public class WndBag extends WndTabbed {
 			while (slotWidth >= 26 && (windowWidth + chrome.marginHor()) > PixelScene.uiCamera.width){
 				slotWidth--;
 				windowWidth -= nCols;
+			}
+			//fork: the row for helmet and shield must also fit on short screens
+			while (slotHeight >= 22 && (windowHeight + 20 + chrome.marginVer()) > PixelScene.uiCamera.height){
+				slotHeight--;
+				windowHeight -= nRows;
 			}
 		}
 
@@ -252,6 +260,12 @@ public class WndBag extends WndTabbed {
 		placeItem( stuff.ring != null ? stuff.ring : new Placeholder( ItemSpriteSheet.RING_HOLDER ) );
 
 		int equipped = 5;
+
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.on()){ //fork: helmet and shield slots
+			placeItem( stuff.helmet != null ? stuff.helmet : new Placeholder( ItemSpriteSheet.FORK_HELMET_HOLDER ) );
+			placeItem( stuff.shield != null ? stuff.shield : new Placeholder( ItemSpriteSheet.FORK_SHIELD_HOLDER ) );
+			equipped += 2;
+		}
 
 		//the container itself if it's not the root backpack
 		if (container != Dungeon.hero.belongings.backpack){

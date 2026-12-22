@@ -388,11 +388,19 @@ public class WndRanking extends WndTabbed {
 				slotsActive++;
 			}
 
+			//fork: helmet and shield share the last row
+			java.util.ArrayList<Item> gear = new java.util.ArrayList<>();
+			if (stuff.helmet != null) gear.add(stuff.helmet);
+			if (stuff.shield != null) gear.add(stuff.shield);
+			slotsActive += gear.size();
+
 			float slotWidth = Math.min(28, ((WIDTH - slotsActive + 1) / (float)slotsActive));
 
-			for (int i = -1; i < QuickSlot.SIZE; i++){
+			for (int i = -1 - gear.size(); i < QuickSlot.SIZE; i++){
 				Item item = null;
-				if (i == -1){
+				if (i < -1){ //fork
+					item = gear.get(-2 - i);
+				} else if (i == -1){
 					item = trinket;
 				} else if (Dungeon.quickslot.isNonePlaceholder(i)) {
 					item = Dungeon.quickslot.getItem(i);

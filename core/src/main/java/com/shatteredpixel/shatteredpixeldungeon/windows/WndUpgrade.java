@@ -235,6 +235,10 @@ public class WndUpgrade extends Window {
 					((Armor) toUpgrade).DRMin(levelFrom) + "-" + (((Armor) toUpgrade).DRMax(levelFrom)),
 					((Armor) toUpgrade).DRMin(levelTo) + "-" +  (((Armor) toUpgrade).DRMax(levelTo)),
 					bottom);
+		} else if (toUpgrade instanceof com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear){ //fork: helmets and shields
+			com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear gear = (com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear) toUpgrade;
+			bottom = fillFields(Messages.get(this, "blocking"), "0-" + gear.DRMax(levelFrom), "0-" + gear.DRMax(levelTo), bottom);
+			bottom = fillFields(Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.class, "effect_stat"), gear.effectStat(levelFrom), gear.effectStat(levelTo), bottom);
 		} else if (toUpgrade instanceof RoundShield){
 			bottom = fillFields(Messages.get(this, "blocking"),
 					0 + "-" + ((RoundShield) toUpgrade).DRMax(levelFrom),

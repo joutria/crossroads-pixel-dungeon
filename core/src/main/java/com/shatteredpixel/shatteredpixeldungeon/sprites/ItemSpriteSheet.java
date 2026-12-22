@@ -1030,6 +1030,21 @@ public class ItemSpriteSheet {
 	public static final int FORK_BOMB_SHOCK = FORK_MODS+14;
 	public static final int FORK_BOMB_DIZZY = FORK_MODS+15;
 	public static final int FORK_BOMB_DEMOLITION = FORK_MODS+16;
+	public static final int FORK_HELM_GUARD = FORK_MODS+17;
+	public static final int FORK_HELM_HORNED = FORK_MODS+18;
+	public static final int FORK_HELM_COIF = FORK_MODS+19;
+	public static final int FORK_HELM_HOOD = FORK_MODS+20;
+	public static final int FORK_HELM_SAGE = FORK_MODS+21;
+	public static final int FORK_HELM_HEADDRESS = FORK_MODS+22;
+	public static final int FORK_HELM_CIRCLET = FORK_MODS+23;
+	public static final int FORK_HELM_CROWN = FORK_MODS+24;
+	public static final int FORK_HELMET_HOLDER = FORK_MODS+25;
+	public static final int FORK_SHIELD_HOLDER = FORK_MODS+26;
+	public static final int FORK_SHIELD_BUCKLER = FORK_MODS+27;
+	public static final int FORK_SHIELD_BRACED = FORK_MODS+28;
+	public static final int FORK_SHIELD_ROYAL = FORK_MODS+29;
+	public static final int FORK_SHIELD_RUNE = FORK_MODS+30;
+	public static final int FORK_SHIELD_CHAOS = FORK_MODS+31;
 	static {
 		assignItemRect(FORK_FALX, 10, 14);
 		assignItemRect(FORK_CUTLASS, 14, 16);
@@ -1048,6 +1063,26 @@ public class ItemSpriteSheet {
 		assignItemRect(FORK_BOMB_SHOCK, 9, 15);
 		assignItemRect(FORK_BOMB_DIZZY, 11, 15);
 		assignItemRect(FORK_BOMB_DEMOLITION, 9, 15);
+		//helmets, shields and their empty slots; the chaos shield has five sizes
+		assignItemRect(FORK_HELM_GUARD, 10, 13);
+		assignItemRect(FORK_HELM_HORNED, 14, 13);
+		assignItemRect(FORK_HELM_COIF, 13, 14);
+		assignItemRect(FORK_HELM_HOOD, 14, 14);
+		assignItemRect(FORK_HELM_SAGE, 14, 12);
+		assignItemRect(FORK_HELM_HEADDRESS, 10, 13);
+		assignItemRect(FORK_HELM_CIRCLET, 12, 6);
+		assignItemRect(FORK_HELM_CROWN, 11, 10);
+		assignItemRect(FORK_HELMET_HOLDER, 10, 12);
+		assignItemRect(FORK_SHIELD_HOLDER, 10, 12);
+		assignItemRect(FORK_SHIELD_BUCKLER, 10, 12);
+		assignItemRect(FORK_SHIELD_BRACED, 12, 14);
+		assignItemRect(FORK_SHIELD_ROYAL, 14, 14);
+		assignItemRect(FORK_SHIELD_RUNE, 13, 13);
+		assignItemRect(FORK_SHIELD_CHAOS, 9, 9);
+		assignItemRect(FORK_SHIELD_CHAOS+1, 9, 11);
+		assignItemRect(FORK_SHIELD_CHAOS+2, 11, 12);
+		assignItemRect(FORK_SHIELD_CHAOS+3, 11, 12);
+		assignItemRect(FORK_SHIELD_CHAOS+4, 13, 14);
 	}
 
 	//for smaller 8x8 icons that often accompany an item sprite

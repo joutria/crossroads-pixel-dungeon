@@ -181,7 +181,11 @@ public class ForkSettings extends GameSettings {
 		//five wands from Summoning PD
 		SUMMONING_WANDS ( "summoning_wands", true, Group.MODS ),
 		//web, shock, dizzy and demolition bombs
-		MOD_BOMBS       ( "mod_bombs",      true, Group.MODS );
+		MOD_BOMBS       ( "mod_bombs",      true, Group.MODS ),
+		//helmet and shield slots, with eight helmets and five shields
+		GEAR_SLOTS      ( "gear_slots",     true, Group.MODS ),
+		//bonuses for matching helmet, shield, armor and weapon
+		GEAR_SETS       ( "gear_sets",      true, Group.MODS );
 
 		public final String key;
 		public final boolean defaultOn;

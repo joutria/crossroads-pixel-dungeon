@@ -24,6 +24,7 @@ package com.shatteredpixel.shatteredpixeldungeon.scenes;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkChanges;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Languages;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
@@ -63,7 +64,7 @@ import java.util.ArrayList;
 
 public class ChangesScene extends PixelScene {
 	
-	public static int changesSelected = 0;
+	public static int changesSelected = ForkChanges.TAB; //fork: was 0
 
 	private NinePatch rightPanel;
 	private ScrollPane rightScroll;
@@ -150,13 +151,16 @@ public class ChangesScene extends PixelScene {
 		
 		final ArrayList<ChangeInfo> changeInfos = new ArrayList<>();
 
-		if (Messages.lang() != Languages.ENGLISH){
+		if (Messages.lang() != Languages.ENGLISH && changesSelected != ForkChanges.TAB){
 			ChangeInfo langWarn = new ChangeInfo("", true, Messages.get(this, "lang_warn"));
 			langWarn.hardlight(CharSprite.WARNING);
 			changeInfos.add(langWarn);
 		}
 		
 		switch (changesSelected){
+			case ForkChanges.TAB: //fork
+				ForkChanges.addAllChanges(changeInfos);
+				break;
 			case 0: default:
 				v4_X_Changes.addAllChanges(changeInfos);
 				break;
@@ -245,13 +249,15 @@ public class ChangesScene extends PixelScene {
 
 		float left = list.left()-4f;
 
-		if (changesSelected <= 3){
+		if (changesSelected <= 3 || changesSelected == ForkChanges.TAB){
 
-			left = setupChangesSelectionButton(0, "v4.X", left, list.bottom(), 24);
-			left = setupChangesSelectionButton(1, "v3.X", left, list.bottom(), 24);
-			left = setupChangesSelectionButton(2, "v2.X", left, list.bottom(), 24);
-			left = setupChangesSelectionButton(3, "v1.X", left, list.bottom(), 24);
-			left = setupChangesSelectionButton(4, "PreRelease->", left, list.bottom(), 53);
+			//fork: our own tab first, SPD's are narrower to make room
+			left = setupChangesSelectionButton(ForkChanges.TAB, "Crossroads", left, list.bottom(), 51);
+			left = setupChangesSelectionButton(0, "v4", left, list.bottom(), 18);
+			left = setupChangesSelectionButton(1, "v3", left, list.bottom(), 18);
+			left = setupChangesSelectionButton(2, "v2", left, list.bottom(), 18);
+			left = setupChangesSelectionButton(3, "v1", left, list.bottom(), 18);
+			left = setupChangesSelectionButton(4, "v0->", left, list.bottom(), 28);
 
 		} else {
 

@@ -5,7 +5,8 @@
 # (N = this workflow's run number) with the APK attached. The installed game checks
 # the latest release from the title screen and offers to download and install it.
 # Stable link for friends:
-#   https://github.com/joutria/shattered-pixel-dungeon/releases/latest/download/shattered-pixel-dungeon-fork.apk
+#   https://github.com/joutria/crossroads-pixel-dungeon/releases/latest/download/crossroads-pixel-dungeon.apk
+# The APK is also attached under its old name, so links shared before the rename keep working.
 name: Build Android APK
 
 on:
@@ -46,14 +47,15 @@ jobs:
           BUILD: ${{ github.run_number }}
           COMMIT_MSG: ${{ github.event.head_commit.message }}
         run: |
-          cp android/build/outputs/apk/debug/*.apk shattered-pixel-dungeon-fork.apk
+          cp android/build/outputs/apk/debug/*.apk crossroads-pixel-dungeon.apk
+          cp crossroads-pixel-dungeon.apk shattered-pixel-dungeon-fork.apk
           {
             printf '%s\n' "$COMMIT_MSG" | head -n 1
             echo
             echo "---"
             echo "Fork build $BUILD, commit ${GITHUB_SHA::7}."
           } > notes.md
-          gh release create "build-$BUILD" shattered-pixel-dungeon-fork.apk \
+          gh release create "build-$BUILD" crossroads-pixel-dungeon.apk shattered-pixel-dungeon-fork.apk \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "Build $BUILD" --notes-file notes.md --latest
           # keep only the 10 newest builds

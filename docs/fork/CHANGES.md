@@ -1,4 +1,4 @@
-# Changes from Shattered Pixel Dungeon
+# Crossroads Pixel Dungeon: changes from Shattered Pixel Dungeon
 
 Base: SPD v4.0.4
 
@@ -6,11 +6,25 @@ Base: SPD v4.0.4
 - GitHub Actions workflow that builds a debug APK on every push (`.github/workflows/build-apk.yml`).
 - PC test build (`.github/workflows/build-desktop.yml`): self-contained Windows and Linux apps on every push.
   `-Pindev` in `desktop/build.gradle` makes an INDEV desktop build like the debug APK (title
-  "Shattered Pixel Dungeon INDEV", so a separate save folder; debug update/news services).
+  "Crossroads Pixel Dungeon INDEV"; saves stay in the old "Shattered Pixel Dungeon INDEV" folder; no update checks).
 - `tools/sync-upstream.sh` and `docs/fork/UPDATING.md` for merging new SPD releases.
 
+## Name, logo and main menu
+- The game is "Crossroads Pixel Dungeon" (`appName` in `build.gradle`). What must **not** change: the Android
+  package (`com.shatteredpixel.shatteredpixeldungeon.indev`), the signing key and the desktop save folder
+  (`DesktopLauncher.saveTitle`), or players lose their saves and updates. The game finds its repository by
+  GitHub id (`ForkUpdates`, `ForkNews`), so renaming the repository is safe.
+- `Messages.getFromBundle` replaces "Shattered" with "Crossroads" in every language's texts, except keys that
+  start with `fork.` and the two that really are about SPD. SPD's changelogs and credits are untouched.
+- Title: `custom/title_crossroads.png` (hook in `BannerSprites`), built from SPD's own title letters. Icons:
+  two crossing stairs in the colours of SPD's chest, `custom/icon_crossroads.png` in the menus.
+- Main menu: "New content" (`fork/ForkMenuButton`) replaces the Patreon button, News lists the fork's GitHub
+  Releases (`services/news/forkNews`), Changes opens on our patch notes ([PATCH_NOTES.md](PATCH_NOTES.md),
+  `fork/ForkChanges`), About starts with this game and keeps every original credit. The Patreon prompts after
+  the first boss and after winning are off. Crash reports are no longer addressed to SPD's developer.
+
 ## Gameplay
-Every feature can be switched off from the button in the top-left corner of the title screen
+Every feature can be switched off with the "New content" button of the main menu
 (`fork/ForkSettings.java`). Fork code lives in `core/.../shatteredpixeldungeon/fork/`; SPD files only get
 one-line hooks marked `//fork:`.
 
@@ -187,8 +201,8 @@ one-line hooks marked `//fork:`.
 
 ## APK self-updater
 - Every push to master publishes a GitHub Release `build-N` (N = Actions run number) with
-  `shattered-pixel-dungeon-fork.apk` (`.github/workflows/build-apk.yml`, keeps the 10 newest). Latest APK:
-  `https://github.com/joutria/shattered-pixel-dungeon/releases/latest/download/shattered-pixel-dungeon-fork.apk`.
+  `crossroads-pixel-dungeon.apk` (and a copy under its old name, `shattered-pixel-dungeon-fork.apk`; `.github/workflows/build-apk.yml`, keeps the 10 newest). Latest APK:
+  `https://github.com/joutria/crossroads-pixel-dungeon/releases/latest/download/crossroads-pixel-dungeon.apk`.
 - Debug (INDEV) APKs use `services/updates/forkUpdates` instead of `debugUpdates`: from the title screen and
   on entering a floor (once an hour, Wi-Fi only unless changed in Settings > Data) it reads the latest
   release; if its build is newer than `BuildConfig.FORK_BUILD`, the APK starts downloading in the background

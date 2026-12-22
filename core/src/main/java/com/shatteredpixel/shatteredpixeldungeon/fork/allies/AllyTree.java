@@ -34,6 +34,9 @@ import java.util.HashMap;
  * To give a new creature its own branch: {@code species(key, active, perk2, perk3)} in the
  * static block, and make {@link #speciesKey} return that key for it.
  *
+ * Points spent on a species branch only count while the ally has that shape: another shape gets them
+ * back to spend, and the old nodes wait for it to return ({@link #reshaped}).
+ *
  * Saves: learned nodes are "branch:tier" strings in AllyData; allies from older saves keep
  * their roots (what they had) and get their points to spend.
  */
@@ -171,7 +174,25 @@ public class AllyTree {
 
 	public static int pointsLeft( Mob m ){
 		AllyProgress.AllyData d = AllyProgress.data(m);
-		return Math.max(0, pointsTotal(d.lvl) - d.learned.size());
+		return Math.max(0, pointsTotal(d.lvl) - spent(m, d));
+	}
+
+	//points in the branches of the shape it has now
+	private static int spent( Mob m, AllyProgress.AllyData d ){
+		int n = 0;
+		for (Branch b : treeOf(m)){
+			for (int t = 1; t < b.nodes.length; t++) if (d.learned.contains(id(b, t))) n++;
+		}
+		return n;
+	}
+
+	//Pet.setForm: back in a shape whose points went elsewhere meanwhile, it forgets the top of that branch
+	public static void reshaped( Mob m ){
+		AllyProgress.AllyData d = m.buff(AllyProgress.AllyData.class);
+		String k = speciesKey(m);
+		if (d == null || k == null || !SPECIES.containsKey(k)) return;
+		Branch b = SPECIES.get(k);
+		for (int t = b.nodes.length - 1; t > 0 && spent(m, d) > pointsTotal(d.lvl); t--) d.learned.remove(id(b, t));
 	}
 
 	public static boolean canLearn( Mob m, Branch b, int tier ){

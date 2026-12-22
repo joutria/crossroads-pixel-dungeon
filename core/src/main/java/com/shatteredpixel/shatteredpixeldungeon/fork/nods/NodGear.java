@@ -349,6 +349,8 @@ public class NodGear {
 			for (int i = 0; i < z.swords.length; i++){
 				z.swords[i] = parts.get(i).image();
 				level = Math.max(level, parts.get(i).level());
+				//what the best of them learned counts, so melting never gives the same levels twice
+				if (parts.get(i) instanceof MeleeWeapon) z.forkKills = Math.max(z.forkKills, ((MeleeWeapon) parts.get(i)).forkKills);
 			}
 			z.level(level);
 			z.identify();

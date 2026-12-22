@@ -116,14 +116,14 @@ public class AllyProgress {
 		return AllyTree.incomingDamage(ch, Math.max(dmg > 0 ? 1 : 0, Math.round(taken)), src);
 	}
 
+	//Mob.destroy: an ally that dies or vanishes gives you back what it wore and carried
+	public static void gone( Mob mob ){
+		AllyData d = mob.buff(AllyData.class);
+		if (d != null) AllySenses.handBack(mob, d.dropAll());
+	}
+
 	public static void mobDied( Mob mob, Object cause ){
 		if (!on() || Dungeon.level == null) return;
-
-		//a fallen ally drops what it wore and carried
-		AllyData mine = mob.buff(AllyData.class);
-		if (mine != null && mob.alignment == Char.Alignment.ALLY){
-			for (Item it : mine.dropAll()) drop(it, mob.pos);
-		}
 
 		if (mob.alignment != Char.Alignment.ENEMY) return;
 		ArrayList<Mob> allies = AllyOrders.allies();
@@ -216,14 +216,20 @@ public class AllyProgress {
 			return true;
 		}
 
-		public ArrayList<Item> dropAll(){
+		//what it carries, but not what it wears
+		public ArrayList<Item> unload(){
 			ArrayList<Item> all = new ArrayList<>(pack);
 			all.addAll(loot);
+			pack.clear();
 			loot.clear();
+			return all;
+		}
+
+		public ArrayList<Item> dropAll(){
+			ArrayList<Item> all = unload();
 			if (collar != null) all.add(collar);
 			if (barding != null) all.add(barding);
 			if (charm != null) all.add(charm);
-			pack.clear();
 			collar = null; barding = null; charm = null;
 			return all;
 		}

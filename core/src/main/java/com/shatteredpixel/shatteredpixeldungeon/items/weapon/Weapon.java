@@ -216,6 +216,8 @@ abstract public class Weapon extends KindOfWeapon {
 		}
 	}
 	
+	public int forkKills = 0; //fork: enemies defeated with this unique weapon (UniqueGrowth)
+
 	private static final String USES_LEFT_TO_ID = "uses_left_to_id";
 	private static final String AVAILABLE_USES  = "available_uses";
 	private static final String ENCHANTMENT	    = "enchantment";
@@ -234,6 +236,7 @@ abstract public class Weapon extends KindOfWeapon {
 		bundle.put( CURSE_INFUSION_BONUS, curseInfusionBonus );
 		bundle.put( MASTERY_POTION_BONUS, masteryPotionBonus );
 		bundle.put( AUGMENT, augment );
+		if (forkKills > 0) bundle.put( "fork_kills", forkKills ); //fork
 	}
 	
 	@Override
@@ -247,6 +250,7 @@ abstract public class Weapon extends KindOfWeapon {
 		masteryPotionBonus = bundle.getBoolean( MASTERY_POTION_BONUS );
 
 		augment = bundle.getEnum(AUGMENT, Augment.class);
+		forkKills = bundle.getInt( "fork_kills" ); //fork
 	}
 	
 	@Override

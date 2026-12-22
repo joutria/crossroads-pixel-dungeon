@@ -78,6 +78,7 @@ public class Heap implements Bundlable {
 	public boolean haunted = false;
 	public boolean autoExplored = false; //used to determine if this heap should count for exploration bonus
 	public boolean hidden = false; //sets alpha to 15%
+	public boolean forkLeft = false; //fork: the hero left it here on purpose, pets don't fetch it
 	
 	public LinkedList<Item> items = new LinkedList<>();
 	
@@ -451,6 +452,7 @@ public class Heap implements Bundlable {
 		haunted = bundle.getBoolean( HAUNTED );
 		autoExplored = bundle.getBoolean( AUTO_EXPLORED );
 		hidden = bundle.getBoolean( HIDDEN );
+		forkLeft = bundle.getBoolean( "fork_left" ); //fork
 	}
 
 	@Override
@@ -462,6 +464,7 @@ public class Heap implements Bundlable {
 		bundle.put( HAUNTED, haunted );
 		bundle.put( AUTO_EXPLORED, autoExplored );
 		bundle.put( HIDDEN, hidden );
+		if (forkLeft) bundle.put( "fork_left", true ); //fork
 	}
 	
 }

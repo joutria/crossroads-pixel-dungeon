@@ -93,6 +93,7 @@ public class Living {
 		LootBearer.died(mob);
 		if (!fell) Factions.killed(mob);
 		if (!fell) Masteries.killed(mob, cause);
+		if (!fell) com.shatteredpixel.shatteredpixeldungeon.fork.fate.UniqueGrowth.killed(mob, cause);
 		BossLegacy.bossKilled(mob);
 	}
 

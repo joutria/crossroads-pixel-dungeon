@@ -1005,7 +1005,8 @@ azul en el suelo para que no los confundas con los salvajes.
 - **Órdenes:** mantén pulsado a un aliado, o usa el silbato, para que te siga, espere, ataque, explore o se retire. No
   gasta turnos.
 - **Niveles:** ganan experiencia hasta el nivel 10 y eligen habilidades en un árbol. Desde el 5 cargan objetos, y las
-  mascotas huyen en vez de morir.
+  mascotas huyen en vez de morir. En el 10, si les mandas explorar, te traen el botín que encuentran. Si uno cae, lo que
+  cargaba aparece a tus pies.
 - **Equipo y carga:** cada aliado tiene su pestaña en tu mochila, con sus cosas y las tuyas en la misma ventana. Toca un
   objeto para pasarlo al otro lado.
 - **Peces:** pesca con la caña y dales de comer. Los comunes curan, los raros las transforman un tiempo y el dorado las
@@ -1128,7 +1129,8 @@ cumples la que elijas hasta que caiga el jefe, te llevas una ventaja para el res
 
 - **Fama:** la dan los jefes, los campeones, las misiones y los pisos nuevos. Cada rango suma un 2 % de vida máxima y
   baja los precios un 2 %.
-- **Maestrías:** cada tipo de arma mejora al vencer 8, 25 y 50 enemigos con ella: precisión, daño y un efecto propio.
+- **Maestrías:** cada tipo de arma mejora al vencer 8, 25 y 50 enemigos con ella: precisión, daño y un efecto propio. Cada
+  arma única tiene además su propio nivel: +1 a los 10, 25 y 50 enemigos vencidos con ella.
 - **Bestiario:** cuantos más enemigos de un tipo mates, más sabrás de él: datos a los 5, debilidades a los 15 y qué suelta
   a los 30.
 

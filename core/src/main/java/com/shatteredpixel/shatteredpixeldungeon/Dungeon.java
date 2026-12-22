@@ -985,6 +985,8 @@ public class Dungeon {
 			}
 		}
 
+		com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllySenses.observe(level); //fork: you always see seasoned allies
+
 		if (hero.buff(Awareness.class) != null){
 			for (Heap h : level.heaps.valueList()){
 				BArray.or( level.visited, level.heroFOV, h.pos - 1 - level.width(), 3, level.visited );

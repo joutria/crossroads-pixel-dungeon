@@ -1522,6 +1522,8 @@ public abstract class Level implements Bundlable {
 				for (int i : PathFinder.NEIGHBOURS9) heroMindFov[a.pos+i] = true;
 			}
 
+			com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllySenses.mindVision(this, heroMindFov); //fork: you always see seasoned allies
+
 			//set mind vision chars
 			for (Mob mob : mobs) {
 				if (heroMindFov[mob.pos] && !fieldOfView[mob.pos]){

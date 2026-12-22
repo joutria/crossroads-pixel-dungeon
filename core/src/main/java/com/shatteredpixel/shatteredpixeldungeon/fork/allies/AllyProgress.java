@@ -168,6 +168,8 @@ public class AllyProgress {
 		public ArrayList<String> learned = new ArrayList<>();
 		public boolean autoSkills = true;
 		public int[] cooldowns = new int[LAST_STAND_CD + 1];
+		//top level, roaming: loot it picked up and is bringing back to you
+		public ArrayList<Item> loot = new ArrayList<>();
 
 		public void gainXp( Mob m, int amount ){
 			if (lvl >= MAX_LEVEL) return;
@@ -180,6 +182,8 @@ public class AllyProgress {
 					m.sprite.emitter().burst(Speck.factory(Speck.UP), 4);
 				}
 				if (lvl == FORAGE_LEVEL) GLog.p(Messages.get(AllyProgress.class, "forages", m.name()));
+				if (lvl == AllySenses.VISION_LEVEL) GLog.p(Messages.get(AllySenses.class, "learned_vision", m.name()));
+				if (lvl == MAX_LEVEL) GLog.p(Messages.get(AllySenses.class, "learned_loot", m.name()));
 				if (lvl == PACK_LEVEL) GLog.p(Messages.get(AllyProgress.class, "carries", m.name()));
 				if (lvl == PetFlight.FLEE_LEVEL && m instanceof com.shatteredpixel.shatteredpixeldungeon.fork.fate.Pet)
 					GLog.p(Messages.get(PetFlight.class, "learned", m.name()));
@@ -204,13 +208,18 @@ public class AllyProgress {
 				}
 			}
 			for (int i = 0; i < cooldowns.length; i++) if (cooldowns[i] > 0) cooldowns[i]--;
-			if (target instanceof Mob && target.alignment == Char.Alignment.ALLY) AllyTree.auto((Mob) target, this);
+			if (target instanceof Mob && target.alignment == Char.Alignment.ALLY){
+				AllyTree.auto((Mob) target, this);
+				AllySenses.act((Mob) target, this);
+			}
 			spend(TICK);
 			return true;
 		}
 
 		public ArrayList<Item> dropAll(){
 			ArrayList<Item> all = new ArrayList<>(pack);
+			all.addAll(loot);
+			loot.clear();
 			if (collar != null) all.add(collar);
 			if (barding != null) all.add(barding);
 			if (charm != null) all.add(charm);
@@ -241,6 +250,7 @@ public class AllyProgress {
 			bundle.put("learned", learned.toArray(new String[0]));
 			bundle.put("auto_skills", autoSkills);
 			bundle.put("cooldowns", cooldowns);
+			bundle.put("loot", loot);
 		}
 
 		@Override
@@ -259,6 +269,10 @@ public class AllyProgress {
 			learned.clear();
 			if (bundle.contains("learned")) java.util.Collections.addAll(learned, bundle.getStringArray("learned"));
 			autoSkills = !bundle.contains("auto_skills") || bundle.getBoolean("auto_skills");
+			loot.clear();
+			if (bundle.contains("loot")){
+				for (Bundlable b : bundle.getCollection("loot")) if (b instanceof Item) loot.add((Item) b);
+			}
 			if (bundle.contains("cooldowns")){
 				int[] cd = bundle.getIntArray("cooldowns");
 				System.arraycopy(cd, 0, cooldowns, 0, Math.min(cd.length, cooldowns.length));
@@ -495,6 +509,10 @@ public class AllyProgress {
 			s += "\n" + (d.lvl >= PetFlight.FLEE_LEVEL ? Messages.get(PetFlight.class, "perk")
 					: Messages.get(PetFlight.class, "perk_locked", PetFlight.FLEE_LEVEL));
 		}
+		s += "\n" + (d.lvl >= AllySenses.VISION_LEVEL ? Messages.get(AllySenses.class, "perk_vision")
+				: Messages.get(AllySenses.class, "perk_vision_locked", AllySenses.VISION_LEVEL));
+		s += "\n" + (d.lvl >= MAX_LEVEL ? Messages.get(AllySenses.class, "perk_loot")
+				: Messages.get(AllySenses.class, "perk_loot_locked", MAX_LEVEL));
 		return s;
 	}
 }

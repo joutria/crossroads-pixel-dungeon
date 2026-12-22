@@ -151,15 +151,15 @@ public class ChangesScene extends PixelScene {
 		
 		final ArrayList<ChangeInfo> changeInfos = new ArrayList<>();
 
-		if (Messages.lang() != Languages.ENGLISH && changesSelected != ForkChanges.TAB){
+		if (Messages.lang() != Languages.ENGLISH && !ForkChanges.isForkTab(changesSelected)){
 			ChangeInfo langWarn = new ChangeInfo("", true, Messages.get(this, "lang_warn"));
 			langWarn.hardlight(CharSprite.WARNING);
 			changeInfos.add(langWarn);
 		}
 		
 		switch (changesSelected){
-			case ForkChanges.TAB: //fork
-				ForkChanges.addAllChanges(changeInfos);
+			case ForkChanges.TAB: case ForkChanges.TAB_OLD: case ForkChanges.TAB_SUMMARY: //fork
+				ForkChanges.addAllChanges(changeInfos, changesSelected);
 				break;
 			case 0: default:
 				v4_X_Changes.addAllChanges(changeInfos);
@@ -249,14 +249,22 @@ public class ChangesScene extends PixelScene {
 
 		float left = list.left()-4f;
 
-		if (changesSelected <= 3 || changesSelected == ForkChanges.TAB){
+		if (ForkChanges.isForkTab(changesSelected)){
 
-			//fork: our own tab first, SPD's are narrower to make room
-			left = setupChangesSelectionButton(ForkChanges.TAB, "Crossroads", left, list.bottom(), 51);
-			left = setupChangesSelectionButton(0, "v4", left, list.bottom(), 18);
-			left = setupChangesSelectionButton(1, "v3", left, list.bottom(), 18);
-			left = setupChangesSelectionButton(2, "v2", left, list.bottom(), 18);
-			left = setupChangesSelectionButton(3, "v1", left, list.bottom(), 18);
+			//fork: our own versions have their own row of tabs, apart from SPD's
+			left = setupChangesSelectionButton(ForkChanges.TAB, "v1", left, list.bottom(), 24);
+			left = setupChangesSelectionButton(ForkChanges.TAB_OLD, "v0", left, list.bottom(), 24);
+			left = setupChangesSelectionButton(ForkChanges.TAB_SUMMARY, Messages.get(ForkChanges.class, "tab_summary"), left, list.bottom(), 44);
+			left = setupChangesSelectionButton(0, "Shattered->", left, list.bottom(), 55);
+
+		} else if (changesSelected <= 3){
+
+			//fork: SPD's are narrower to make room for the way back to ours
+			left = setupChangesSelectionButton(ForkChanges.TAB, "<-Crossroads", left, list.bottom(), 57);
+			left = setupChangesSelectionButton(0, "v4", left, list.bottom(), 16);
+			left = setupChangesSelectionButton(1, "v3", left, list.bottom(), 16);
+			left = setupChangesSelectionButton(2, "v2", left, list.bottom(), 16);
+			left = setupChangesSelectionButton(3, "v1", left, list.bottom(), 16);
 			left = setupChangesSelectionButton(4, "v0->", left, list.bottom(), 28);
 
 		} else {

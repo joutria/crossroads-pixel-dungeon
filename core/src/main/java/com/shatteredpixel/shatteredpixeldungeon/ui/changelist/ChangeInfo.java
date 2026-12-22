@@ -69,6 +69,16 @@ public class ChangeInfo extends Component {
 		}
 	}
 	
+	//fork: a short grey line centered under the title, for the date of a version
+	private boolean subtitle = false;
+
+	public void textAsSubtitle(){
+		if (text != null) {
+			subtitle = true;
+			text.hardlight(0xAAAAAA);
+		}
+	}
+	
 	public void addButton( ChangeButton button ){
 		buttons.add(button);
 		add(button);
@@ -101,7 +111,8 @@ public class ChangeInfo extends Component {
 		
 		if (text != null) {
 			text.maxWidth((int) width());
-			text.setPos(x, posY);
+			text.setPos(subtitle ? x + (width - text.width()) / 2f : x, posY); //fork: was x
+			if (subtitle) PixelScene.align( text );
 			posY += text.height();
 		}
 		

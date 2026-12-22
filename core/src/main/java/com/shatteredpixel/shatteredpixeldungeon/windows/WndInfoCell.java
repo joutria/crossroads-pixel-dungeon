@@ -40,6 +40,10 @@ public class WndInfoCell extends Window {
 	private static final int WIDTH = 120;
 
 	public static Image cellImage( int cell ){
+
+		//fork: the mirrors into the echoes stand on plain floor
+		Image mirror = com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoMirrors.icon(cell);
+		if (mirror != null) return mirror;
 		int tile = Dungeon.level.map[cell];
 		if (Dungeon.level.water[cell]) {
 			tile = Terrain.WATER;
@@ -84,6 +88,9 @@ public class WndInfoCell extends Window {
 	}
 
 	public static String cellName( int cell ){
+
+		String mirror = com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoMirrors.name(cell); //fork
+		if (mirror != null) return mirror;
 
 		CustomTilemap customTile = null;
 		int x = cell % Dungeon.level.width();
@@ -166,6 +173,7 @@ public class WndInfoCell extends Window {
 
 			desc += Dungeon.level.tileDesc(Dungeon.level.map[cell]);
 		}
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoMirrors.desc(cell) != null) desc = com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoMirrors.desc(cell); //fork
 		titlebar.setRect(0, 0, WIDTH, 0);
 		add(titlebar);
 

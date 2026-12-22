@@ -1048,7 +1048,7 @@ No salen todos en cada partida. Los reconoces por el **círculo verde** bajo sus
 </tr>
 <tr>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/Hunter.gif" alt="El Cazador" width="72"><b>El Cazador</b><br>Paga por matar al campeón que marque.</td>
-<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/Chronicler.gif" alt="El Cronista" width="72"><b>El Cronista</b><br>Abre portales a los jefes antiguos. Con sus cinco fragmentos hay un gran premio.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/Chronicler.gif" alt="El Cronista" width="72"><b>El Cronista</b><br>Abre espejos a los jefes antiguos. Con sus cinco fragmentos hay un gran premio.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/Cartographer.gif" alt="Cartógrafa" width="72"><b>Cartógrafa</b><br>Vende mapas y sabe dónde se abren los caminos alternos.</td>
@@ -1074,6 +1074,11 @@ No salen todos en cada partida. Los reconoces por el **círculo verde** bajo sus
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/Gambler.gif" alt="Apostador" width="72"><b>Apostador</b><br>Dados y bolsas misteriosas. Viene apagado: actívalo en "Contenido nuevo".</td>
 </tr>
 </table>
+
+<p align="center"><img src="docs/guia/personajes/espejos-del-eco.gif" alt="Espejos del eco: Goo, Tengu, DM-300, Rey enano, Yog-Dzewa y uno roto" width="396"></p>
+
+**Espejos del eco:** cada espejo del Cronista muestra al jefe antiguo que espera dentro. Entra en él para pelear y ganar
+su fragmento. Cuando lo vences, el espejo se rompe.
 
 Siguen el fantasma triste, el artesano de varitas, el herrero troll, el diablillo y los tenderos de SPD. En una región nueva
 por partida han secuestrado al tendero: si lo liberas, te hace un 20 % de descuento.

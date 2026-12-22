@@ -54,7 +54,8 @@ one-line hooks marked `//fork:`.
   fire vents, Salamanders, Ash Bats and the Magma Colossus mini boss. Uses branch 2.
 - **Echoes of the past** (`fork/echoes/`): the Chronicler opens portals to one-room arenas with
   remakes of the old Goo, Tengu, DM-300, Dwarf King and Yog-Dzewa (branch 3). Each drops an echo shard;
-  five shards call a final reward. Travel in and out of branches 2 and 3 goes through `fork/ForkWorld.java`
+  five shards call a final reward. The ways in are golden mirrors with the boss inside (`EchoMirrors.java`,
+  drawn from the floor's transitions, so saves need nothing). Travel in and out of branches 2 and 3 goes through `fork/ForkWorld.java`
   (hooks in `levels/Level.java`, `levels/CavesLevel.java` and `levels/CityLevel.java`).
 - **Enemy variants** (`fork/mobs/variants/`): about 1 in 6 gnolls, skeletons, brutes and monks is a variant
   with a ranged shot every few turns (`Volley.java`): gnoll slinger (stone, 3 turns), skeleton archer (arrow,

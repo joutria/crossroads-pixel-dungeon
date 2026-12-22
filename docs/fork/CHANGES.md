@@ -233,7 +233,10 @@ one-line hooks marked `//fork:`.
 - Tamer pet shop: crab, bat, snake (new pet shape), spider, salamander; up to two pets. Pets remember their
   own species (`Pet.baseForm`) when a fish's change wears off.
 - `fork/MobStatus`: status line at the top of every creature's description (`Mob.info`).
-- `fork/hero/HeroDetails`: 4th tab in the hero window with combat numbers, food and resistances (`WndHero`).
+- `fork/hero/HeroDetails`: 4th tab in the hero window (`WndHero`) with combat numbers, equipment sets, resistances,
+  masteries and factions. `fork/hero/HeroOverview` fills the first tab. Both extend `StatList`: a new stat is one
+  `cell(...)` or `line(...)` with its icon, value and explanation (shown on tap). The lightning icon is ours, first
+  slot of `large_buffs_custom.png`. The window is taller in portrait when there is room.
 - Sprites: whistle, collar, barding, charm in `custom/items_custom.png` row 6, cols 1-4 (drawn for the fork).
 
 ## Gem sockets, reworked (asked by Jose 2026-12-21)

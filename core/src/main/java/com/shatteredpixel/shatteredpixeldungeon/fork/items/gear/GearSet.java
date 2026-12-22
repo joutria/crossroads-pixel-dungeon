@@ -161,13 +161,11 @@ public enum GearSet {
 		return s.toString();
 	}
 
-	//HeroDetails: only the sets in use
-	public static String active( Hero hero ){
-		StringBuilder s = new StringBuilder();
-		for (GearSet set : values()){
-			int n = pieces(hero, set);
-			if (n < 2) continue;
-			s.append("_").append(set.title()).append(" (").append(n).append("/4):_ ").append(set.bonus(n)).append("\n");
+	//HeroDetails: what each number of pieces gives, with the bonuses in use highlighted
+	public String detail( int pieces ){
+		StringBuilder s = new StringBuilder(Messages.get(GearSet.class, "asks_" + name().toLowerCase(Locale.ENGLISH)));
+		for (int i = 2; i <= 4; i++){
+			s.append("\n\n").append(pieces >= i ? "_" + i + ":_ " : i + ": ").append(bonus(i));
 		}
 		return s.toString();
 	}

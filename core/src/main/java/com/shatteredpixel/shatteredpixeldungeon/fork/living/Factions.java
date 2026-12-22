@@ -102,15 +102,14 @@ public class Factions {
 	}
 
 	//hero window
-	public static String summary(){
-		StringBuilder s = new StringBuilder();
-		for (Faction f : Faction.values()){
-			int v = fame(f);
-			String mood = Messages.get(Factions.class, v >= FRIEND ? "mood_friend" : v <= -FRIEND ? "mood_hated" : "mood_neutral");
-			s.append("_").append(Messages.titleCase(name(f))).append(":_ ").append(mood)
-					.append(" (").append(v > 0 ? "+" : "").append(v).append(")\n");
-		}
-		return s.toString();
+	public static String mood( Faction f ){
+		int v = fame(f);
+		return Messages.get(Factions.class, v >= FRIEND ? "mood_friend" : v <= -FRIEND ? "mood_hated" : "mood_neutral")
+				+ " (" + (v > 0 ? "+" : "") + v + ")";
+	}
+
+	public static String detail( Faction f ){
+		return Messages.get(Factions.class, "detail", FRIEND, -LIMIT, LIMIT, Messages.get(Factions.class, "rises_" + f.name().toLowerCase()));
 	}
 
 	/** One of their people who leaves you alone, and has something to sell. */

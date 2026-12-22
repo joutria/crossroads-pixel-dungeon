@@ -622,7 +622,7 @@ oro oscuro y tokens de enano, que así no ocupan sitio ni pesan.
 
 ### Gemas y engarces
 
-<img src="docs/guia/pantallas/gems.png" alt="Una espada larga con tres gemas engarzadas" width="240" align="right">
+<img src="docs/guia/pantallas/gems.png" alt="Una espada larga con tres gemas engarzadas" width="28%" hspace="8" align="right">
 
 Las armas y armaduras tienen huecos para gemas: **1** en los tier 1 y 2, **2** en los tier 3 y 4, y **3** en el tier 5. Los objetos únicos tienen uno más.
 Engarzar no quita ni el encantamiento ni las mejoras.

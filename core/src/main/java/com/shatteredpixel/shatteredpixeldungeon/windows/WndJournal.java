@@ -290,7 +290,7 @@ public class WndJournal extends WndTabbed {
 	public static class AlchemyTab extends Component {
 		
 		private RedButton[] pageButtons;
-		private static final int NUM_BUTTONS = 9;
+		private static int NUM_BUTTONS = 9; //fork: 10 with our own recipes, set in createChildren
 		
 		private static final int[] sprites = {
 				ItemSpriteSheet.SEED_HOLDER,
@@ -301,7 +301,8 @@ public class WndJournal extends WndTabbed {
 				ItemSpriteSheet.BOMB_HOLDER,
 				ItemSpriteSheet.MISSILE_HOLDER,
 				ItemSpriteSheet.ELIXIR_HOLDER,
-				ItemSpriteSheet.SPELL_HOLDER
+				ItemSpriteSheet.SPELL_HOLDER,
+				ItemSpriteSheet.FORK_FISHER_STEW //fork
 		};
 		
 		public static int currentPageIdx   = 0;
@@ -314,6 +315,7 @@ public class WndJournal extends WndTabbed {
 		
 		@Override
 		protected void createChildren() {
+			NUM_BUTTONS = 9 + com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkRecipes.pages(); //fork
 			pageButtons = new RedButton[NUM_BUTTONS];
 			for (int i = 0; i < NUM_BUTTONS; i++){
 				final int idx = i;
@@ -324,7 +326,7 @@ public class WndJournal extends WndTabbed {
 						updateList();
 					}
 				};
-				if (Document.ALCHEMY_GUIDE.isPageFound(i)) {
+				if (com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkRecipes.found(i)) {
 					pageButtons[i].icon(new ItemSprite(sprites[i], null));
 				} else {
 					pageButtons[i].icon(new ItemSprite(ItemSpriteSheet.SOMETHING, null));
@@ -365,7 +367,7 @@ public class WndJournal extends WndTabbed {
 					if (i == 4){
 						y += ITEM_HEIGHT;
 						x = 0;
-						buttonWidth = width()/4;
+						buttonWidth = width()/(NUM_BUTTONS - 5); //fork: was 4
 					}
 				}
 			}
@@ -378,7 +380,7 @@ public class WndJournal extends WndTabbed {
 		
 		public void updateList() {
 
-			if (currentPageIdx != -1 && !Document.ALCHEMY_GUIDE.isPageFound(currentPageIdx)){
+			if (currentPageIdx != -1 && !com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkRecipes.found(currentPageIdx)){
 				currentPageIdx = -1;
 			}
 
@@ -407,16 +409,17 @@ public class WndJournal extends WndTabbed {
 			content.clear();
 			
 			title.visible = true;
-			title.label(Document.ALCHEMY_GUIDE.pageTitle(currentPageIdx));
+			boolean forkPage = currentPageIdx == com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkRecipes.PAGE; //fork
+			title.label(forkPage ? com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkRecipes.title() : Document.ALCHEMY_GUIDE.pageTitle(currentPageIdx));
 			title.setRect(0, 0, width(), 10);
 			content.add(title);
 			
 			body.maxWidth((int)width());
-			body.text(Document.ALCHEMY_GUIDE.pageBody(currentPageIdx));
+			body.text(forkPage ? com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkRecipes.body() : Document.ALCHEMY_GUIDE.pageBody(currentPageIdx));
 			body.setPos(0, title.bottom());
 			content.add(body);
 
-			Document.ALCHEMY_GUIDE.readPage(currentPageIdx);
+			if (!forkPage) Document.ALCHEMY_GUIDE.readPage(currentPageIdx);
 			
 			ArrayList<QuickRecipe> toAdd = QuickRecipe.getRecipes(currentPageIdx);
 			

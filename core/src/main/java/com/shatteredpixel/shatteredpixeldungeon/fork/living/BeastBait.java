@@ -15,6 +15,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.regions.mobs.SpiderElite;
 import com.shatteredpixel.shatteredpixeldungeon.fork.regions.mobs.SpiderGuard;
 import com.shatteredpixel.shatteredpixeldungeon.fork.regions.mobs.SpiderServant;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.AshBat;
+import com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.PoisonedBait;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.Salamander;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
@@ -46,7 +47,8 @@ public class BeastBait {
 
 	private static final Class<?>[] BAIT = {
 			MysteryMeat.class, ChargrilledMeat.class, StewedMeat.class, FrozenCarpaccio.class,
-			PhantomMeat.class, MeatPie.class, Fish.class, Pasty.FishLeftover.class
+			PhantomMeat.class, MeatPie.class, Fish.class, Pasty.FishLeftover.class,
+			PoisonedBait.class
 	};
 
 	private static boolean isOne( Class<?>[] list, Object o ){
@@ -98,6 +100,10 @@ public class BeastBait {
 			return NONE;
 		}
 		if (mob.pos == l.cell || Dungeon.level.adjacent(mob.pos, l.cell) && Actor.findChar(l.cell) != null){
+			if (bait instanceof PoisonedBait){
+				l.poisoned = true;
+				PoisonedBait.bitten(mob);
+			}
 			if (++l.bites >= BITES){
 				Heap h = Dungeon.level.heaps.get(l.cell);
 				if (bait.quantity() > 1) bait.quantity(bait.quantity() - 1);
@@ -118,6 +124,8 @@ public class BeastBait {
 	public static class Lured extends Buff {
 
 		int cell = -1, bites = 0, left = PATIENCE;
+		//it has tasted poisoned bait: the poison doesn't put it off
+		boolean poisoned = false;
 
 		void set( int cell ){
 			this.cell = cell;
@@ -137,6 +145,7 @@ public class BeastBait {
 			b.put("cell", cell);
 			b.put("bites", bites);
 			b.put("left_turns", left);
+			b.put("poisoned", poisoned);
 		}
 
 		@Override
@@ -145,6 +154,7 @@ public class BeastBait {
 			cell = b.getInt("cell");
 			bites = b.getInt("bites");
 			left = b.getInt("left_turns");
+			poisoned = b.getBoolean("poisoned");
 		}
 	}
 }

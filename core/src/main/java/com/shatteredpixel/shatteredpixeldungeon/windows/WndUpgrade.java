@@ -108,6 +108,10 @@ public class WndUpgrade extends Window {
 			levelTo--;
 		}
 
+		//fork: like resin, pact sap gives way to real upgrades
+		boolean sapped = toUpgrade instanceof com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.SummonStaff
+				&& ((com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.SummonStaff) toUpgrade).sapLevels() > 0;
+
 		boolean curseInfused = (toUpgrade instanceof Weapon && ((Weapon) toUpgrade).curseInfusionBonus)
 				|| (toUpgrade instanceof Armor && ((Armor) toUpgrade).curseInfusionBonus)
 				|| (toUpgrade instanceof Wand && ((Wand) toUpgrade).curseInfusionBonus);
@@ -432,6 +436,8 @@ public class WndUpgrade extends Window {
 		if (toUpgrade instanceof Wand && ((Wand) toUpgrade).resinBonus > 0){
 			bottom = addMessage(Messages.get(this, "resin"), CharSprite.WARNING, bottom);
 		}
+
+		if (sapped) bottom = addMessage(Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.PactSap.class, "upgrade_warning"), CharSprite.WARNING, bottom); //fork
 
 		if (toUpgrade instanceof MissileWeapon && ((MissileWeapon) toUpgrade).extraThrownLeft){
 			bottom = addMessage(Messages.get(this, "thrown_dust"), CharSprite.WARNING, bottom);

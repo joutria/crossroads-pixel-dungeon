@@ -46,7 +46,7 @@ principal.
 | [El descenso](#el-descenso) | Las 11 regiones, sus enemigos y sus jefes |
 | [Caminos alternos](#caminos-alternos) | Cinco zonas opcionales y cómo abrirlas |
 | [El Abismo](#el-abismo) | Lo que hay detrás del Amuleto |
-| [Equipo y objetos](#equipo-y-objetos) | Gemas, cascos, escudos, bastones, varitas y objetos únicos |
+| [Equipo y objetos](#equipo-y-objetos) | Gemas, cascos, escudos, bastones, varitas, objetos únicos y recetas de alquimia |
 | [Mascotas y aliados](#mascotas-y-aliados) | Órdenes, habilidades y mercenarios |
 | [Personajes](#personajes) | A quién encontrarás y qué quiere |
 | [Una mazmorra viva](#una-mazmorra-viva) | Elementos, clima, presión, juramentos y maestrías |
@@ -725,6 +725,45 @@ También vuelven la poción de poder, el pergamino de infusión mágica y varios
 
 Los monstruos dejan una de vez en cuando. La Hermana Ceniza las usa para bendecir un arma o armadura: +1 cada vez y
 hasta tres veces por objeto. Cuestan 1, 2 y 3 reliquias.
+
+### Recetas de alquimia
+
+Además de las recetas de SPD, la olla de alquimia tiene catorce que usan lo que ya encuentras en la mazmorra. Las tienes
+en la última página de la guía de alquimia, en el diario.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/FisherStew.png" alt="Guiso de pescador" width="48"><b>Guiso de pescador</b><br><i>2 peces + 1 semilla.</i> Llena como una ración y baja la presión.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/CampFeast.png" alt="Banquete de campamento" width="48"><b>Banquete de campamento</b><br><i>Ración + pez + carne.</i> Llena el doble, baja la presión y cura a tus aliados cercanos.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/CalmTea.png" alt="Tisana de calma" width="48"><b>Tisana de calma</b><br><i>Semillas de magoreal y hierbasol.</i> Baja la presión y no la deja subir durante 100 turnos.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/SpeciesTreat.png" alt="Golosina de especie" width="48"><b>Golosina de especie</b><br><i>3 peces raros iguales.</i> Tu mascota se queda para siempre con la forma de ese pez.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/PoisonedBait.png" alt="Cebo envenenado" width="48"><b>Cebo envenenado</b><br><i>Carne misteriosa + semilla de musgopena.</i> Dos cebos: las bestias van a comerlo y se envenenan.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/OilFlask.png" alt="Frasco de aceite" width="48"><b>Frasco de aceite</b><br><i>Carne misteriosa + semilla de florígnea.</i> Tres frascos. El charco arde de golpe con cualquier llama.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/PortableBarrel.png" alt="Barril portátil" width="48"><b>Barril portátil</b><br><i>Bomba + frasco de aceite.</i> Se coloca, se recoge y abre paredes agrietadas al explotar.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/RandomGem.png" alt="Gema al azar" width="48"><b>Gema al azar</b><br><i>3 gemas distintas del mismo grado.</i> Una gema de un grado más.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/PactSap.png" alt="Savia de pacto" width="48"><b>Savia de pacto</b><br><i>Un bastón de invocación.</i> Refuerza otro bastón hasta +3.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/BladeOil.png" alt="Aceite de filo" width="48"><b>Aceite de filo</b><br><i>Gema tallada + gota de Gú.</i> Dos aceites: 50 golpes con el efecto de esa gema, sin gastar un engarce.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/HolyWater.png" alt="Agua bendita" width="48"><b>Agua bendita</b><br><i>Reliquia + poción de pureza.</i> Tres frascos: queman a muertos vivientes y demonios, y te quitan los efectos dañinos.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/WeatherBottle.png" alt="Botella de clima" width="48"><b>Botella de clima</b><br><i>Poción de nubes de tormenta + semilla.</i> Cambia el clima del piso durante 120 turnos.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/GemCollar.png" alt="Collar engarzado" width="48"><b>Collar engarzado</b><br><i>Collar de colmillos + gema.</i> Los golpes de tu aliado tienen el efecto de la gema.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/MeltGear.png" alt="Metal líquido" width="48"><b>Metal líquido</b><br><i>Un casco o un escudo.</i> Repara tus armas arrojadizas.</td>
+</tr>
+</table>
+
+- **Fundir equipo:** los bastones, cascos y escudos no se pueden fundir si los llevas puestos ni si están o pueden estar malditos.
+- **Clima:** la semilla decide el resultado. La de hongohielo da humedad, la de florígnea aire seco y la de ciegahierba niebla.
 
 ## Mascotas y aliados
 

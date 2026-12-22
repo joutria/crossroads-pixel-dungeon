@@ -298,6 +298,9 @@ public class ForkHooks {
 	//ScrollOfTransmutation.changeItem (also the Water of Transmutation): gems follow the item
 	public static void transmuted( Item from, Item to ){
 		if (to != null && to != from) com.shatteredpixel.shatteredpixeldungeon.fork.fate.Sockets.transfer(from, to);
+		if (from instanceof com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.SummonStaff && to instanceof com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.SummonStaff){
+			((com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.SummonStaff) to).copySap((com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.SummonStaff) from);
+		}
 	}
 
 	//a transmuted gem becomes another kind of the same grade

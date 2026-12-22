@@ -8,6 +8,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Fire;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
 import com.shatteredpixel.shatteredpixeldungeon.fork.elements.Ice;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
@@ -51,13 +52,38 @@ public class FloorWeather {
 		return ForkSettings.on(ForkSettings.Feature.FLOOR_WEATHER) && Living.mainFloor(Dungeon.level);
 	}
 
+	//weather from a bottle, on one floor at a time and stronger than the schedule; kept with the quests of the save
+	private static final String KIND = "weather_kind", UNTIL = "weather_until", WHERE = "weather_where";
+
+	private static int here(){
+		return Dungeon.depth * 100 + Dungeon.branch;
+	}
+
+	private static boolean bottled(){
+		return ForkQuests.get(UNTIL) > time() && ForkQuests.get(WHERE) == here() && on();
+	}
+
+	//false where there is no weather
+	public static boolean brew( Weather w ){
+		if (!on() || w == Weather.NONE) return false;
+		boolean change = now() != Weather.NONE;
+		ForkQuests.set(KIND, w.ordinal());
+		ForkQuests.set(UNTIL, time() + LENGTH);
+		ForkQuests.set(WHERE, here());
+		//tick() only announces it when there was none before
+		if (change) GLog.w(txt(w, "_start"));
+		return true;
+	}
+
 	public static Weather now(){
+		if (bottled()) return Weather.values()[ForkQuests.get(KIND)];
 		int t = time() % CYCLE;
 		if (t < START || t >= START + LENGTH || !on()) return Weather.NONE;
 		return scheduled(time() / CYCLE);
 	}
 
 	public static int turnsLeft(){
+		if (bottled()) return ForkQuests.get(UNTIL) - time();
 		return START + LENGTH - time() % CYCLE;
 	}
 

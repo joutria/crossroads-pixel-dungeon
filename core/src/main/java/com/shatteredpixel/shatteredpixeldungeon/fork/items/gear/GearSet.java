@@ -86,7 +86,9 @@ public enum GearSet {
 	ARCHMAGE( false, new Class<?>[]{ SageHat.class, EmeraldCirclet.class }, new Class<?>[]{ RuneShield.class },
 			MagesStaff.class, Quarterstaff.class, RunicBlade.class, Sickle.class, WarScythe.class ),
 	CRUSADER( true, new Class<?>[]{ HolyCoif.class, DwarvenCrown.class }, new Class<?>[]{ BracedShield.class, RoyalShield.class, RuneShield.class },
-			Cudgel.class, Mace.class, WarHammer.class, Sword.class, Longsword.class, Greatsword.class, Guandao.class, Brandistock.class );
+			Cudgel.class, Mace.class, WarHammer.class, Sword.class, Longsword.class, Greatsword.class, Guandao.class, Brandistock.class ),
+	SUMMONER( false, new Class<?>[]{ DwarvenCrown.class, FeatherHeaddress.class }, new Class<?>[]{ RuneShield.class, Buckler.class },
+			com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.SummonStaff.class );
 
 	private final boolean heavy;
 	private final Class<?>[] helmets, shields, weapons;

@@ -850,6 +850,7 @@ public abstract class Char extends Actor {
 		}
 
 		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyProgress.incomingDamage(this, dmg, src); //fork: ally levels and gear
+		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.allyIncoming(this, dmg); //fork: summoner set
 
 		if (!(src instanceof LifeLink || src instanceof Hunger) && buff(LifeLink.class) != null){
 			HashSet<LifeLink> links = buffs(LifeLink.class);

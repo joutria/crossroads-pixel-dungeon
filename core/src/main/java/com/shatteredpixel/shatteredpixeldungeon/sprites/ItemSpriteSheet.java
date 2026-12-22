@@ -1045,6 +1045,21 @@ public class ItemSpriteSheet {
 	public static final int FORK_SHIELD_ROYAL = FORK_MODS+29;
 	public static final int FORK_SHIELD_RUNE = FORK_MODS+30;
 	public static final int FORK_SHIELD_CHAOS = FORK_MODS+31;
+	public static final int FORK_STAFF_CRAB = FORK_MODS+36;
+	public static final int FORK_STAFF_RAT = FORK_MODS+37;
+	public static final int FORK_STAFF_SLIME = FORK_MODS+38;
+	public static final int FORK_STAFF_SHEEP = FORK_MODS+39;
+	public static final int FORK_STAFF_SKELETON = FORK_MODS+40;
+	public static final int FORK_STAFF_GNOLL = FORK_MODS+41;
+	public static final int FORK_STAFF_CHICKEN = FORK_MODS+42;
+	public static final int FORK_STAFF_SENTRY = FORK_MODS+43;
+	public static final int FORK_STAFF_WIZARD = FORK_MODS+44;
+	public static final int FORK_STAFF_ROSE = FORK_MODS+45;
+	public static final int FORK_STAFF_ROBOT = FORK_MODS+46;
+	public static final int FORK_STAFF_FROST = FORK_MODS+47;
+	public static final int FORK_STAFF_GOO = FORK_MODS+48;
+	public static final int FORK_STAFF_IMP = FORK_MODS+49;
+	public static final int FORK_STAFF_STORM = FORK_MODS+50;
 	static {
 		assignItemRect(FORK_FALX, 10, 14);
 		assignItemRect(FORK_CUTLASS, 14, 16);
@@ -1083,6 +1098,21 @@ public class ItemSpriteSheet {
 		assignItemRect(FORK_SHIELD_CHAOS+2, 11, 12);
 		assignItemRect(FORK_SHIELD_CHAOS+3, 11, 12);
 		assignItemRect(FORK_SHIELD_CHAOS+4, 13, 14);
+		assignItemRect(FORK_STAFF_CRAB, 14, 14);
+		assignItemRect(FORK_STAFF_RAT, 16, 16);
+		assignItemRect(FORK_STAFF_SLIME, 14, 14);
+		assignItemRect(FORK_STAFF_SHEEP, 16, 16);
+		assignItemRect(FORK_STAFF_SKELETON, 15, 15);
+		assignItemRect(FORK_STAFF_GNOLL, 16, 16);
+		assignItemRect(FORK_STAFF_CHICKEN, 16, 16);
+		assignItemRect(FORK_STAFF_SENTRY, 14, 14);
+		assignItemRect(FORK_STAFF_WIZARD, 16, 16);
+		assignItemRect(FORK_STAFF_ROSE, 14, 14);
+		assignItemRect(FORK_STAFF_ROBOT, 16, 16);
+		assignItemRect(FORK_STAFF_FROST, 15, 15);
+		assignItemRect(FORK_STAFF_GOO, 16, 16);
+		assignItemRect(FORK_STAFF_IMP, 16, 16);
+		assignItemRect(FORK_STAFF_STORM, 15, 15);
 	}
 
 	//for smaller 8x8 icons that often accompany an item sprite

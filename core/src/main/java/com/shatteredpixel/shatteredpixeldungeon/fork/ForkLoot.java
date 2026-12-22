@@ -97,6 +97,12 @@ public class ForkLoot {
 		add(Generator.Category.WEP_T4, com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons.Falx.class, 1, ForkSettings.Feature.RENEWED_WEAPONS);
 		add(Generator.Category.WEP_T5, com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons.Guandao.class, 1, ForkSettings.Feature.RENEWED_WEAPONS);
 
+		//summoning staffs: about one weapon in six
+		Generator.Category[] tiers = { Generator.Category.WEP_T2, Generator.Category.WEP_T3, Generator.Category.WEP_T4, Generator.Category.WEP_T5 };
+		for (int i = 0; i < com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.Staffs.ALL.length; i++){
+			add(tiers[i / 4], com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.Staffs.ALL[i], 0.5f, ForkSettings.Feature.SUMMON_STAFFS);
+		}
+
 		add(Generator.Category.ARTIFACT, FloorBeacon.class,     1, ForkSettings.Feature.RESTORED_ARTIFACTS);
 		add(Generator.Category.ARTIFACT, CapeOfThorns.class,    1, ForkSettings.Feature.RESTORED_ARTIFACTS);
 

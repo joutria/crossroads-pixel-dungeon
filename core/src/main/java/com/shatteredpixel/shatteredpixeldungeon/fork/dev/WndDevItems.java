@@ -135,6 +135,8 @@ public class WndDevItems extends Window {
 				Ankh.class, Honeypot.class, TengusMask.class, KingsCrown.class, Torch.class,
 				Stylus.class, ArcaneResin.class, LiquidMetal.class, EnergyCrystal.class)));
 
+		addGroup(grid, "cat_staffs", new ArrayList<Class<?>>(Arrays.asList(com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.Staffs.ALL)));
+
 		addGroup(grid, "cat_gear", new ArrayList<Class<?>>(Arrays.asList(com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.all())));
 
 		addGroup(grid, "cat_mod_bombs", new ArrayList<Class<?>>(Arrays.asList(

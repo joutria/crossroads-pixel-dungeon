@@ -388,7 +388,16 @@ public abstract class Gear extends EquipableItem {
 
 	//AllyProgress.damageMulti
 	public static float allyDamage(){
-		return 1f + effectOf(helmet(Dungeon.hero), DwarvenCrown.class) / 100f;
+		if (Dungeon.hero == null || !on()) return 1f;
+		float multi = 1f + effectOf(helmet(Dungeon.hero), DwarvenCrown.class) / 100f;
+		if (GearSet.pieces(Dungeon.hero, GearSet.SUMMONER) >= 2) multi += 0.1f;
+		return multi;
+	}
+
+	//Char.damage, for the hero's allies
+	public static int allyIncoming( Char ch, int dmg ){
+		if (ch.alignment != Char.Alignment.ALLY || !(ch instanceof Mob) || Dungeon.hero == null || !on()) return dmg;
+		return GearSet.pieces(Dungeon.hero, GearSet.SUMMONER) >= 3 ? Math.round(dmg * 0.85f) : dmg;
 	}
 
 	//HeroDetails: armor from both slots

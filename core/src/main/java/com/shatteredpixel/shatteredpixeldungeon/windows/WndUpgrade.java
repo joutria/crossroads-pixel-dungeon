@@ -228,6 +228,13 @@ public class WndUpgrade extends Window {
 					bottom);
 		}
 
+		//fork: what summoning staffs call
+		if (toUpgrade instanceof com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.SummonStaff){
+			com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.SummonStaff staff = (com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.SummonStaff) toUpgrade;
+			bottom = fillFields(Messages.get(staff, "minion_hp"), staff.minionHP(levelFrom), staff.minionHP(levelTo), bottom);
+			bottom = fillFields(Messages.get(staff, "minion_damage"), staff.minionDamage(levelFrom), staff.minionDamage(levelTo), bottom);
+		}
+
 		//blocking (armor and shields)
 		if (toUpgrade instanceof Armor){
 			Armor.Augment aug = ((Armor) toUpgrade).augment;

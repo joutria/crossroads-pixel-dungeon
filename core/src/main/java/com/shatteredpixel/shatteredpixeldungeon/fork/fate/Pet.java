@@ -168,7 +168,7 @@ public class Pet extends DirectableAlly {
 		int n = 0;
 		if (Dungeon.level == null) return 0;
 		for (Mob m : Dungeon.level.mobs) if (m instanceof Pet && m.isAlive()) n++;
-		return n;
+		return n + com.shatteredpixel.shatteredpixeldungeon.fork.allies.PetFlight.fledCount();
 	}
 
 	//a pet bought from the Tamer: born in its own shape, for good
@@ -206,6 +206,7 @@ public class Pet extends DirectableAlly {
 
 	@Override
 	public void die( Object cause ) {
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.allies.PetFlight.tryFlee(this, cause)) return; //fork: seasoned pets run away instead
 		super.die(cause);
 		GLog.n(Messages.get(Pet.class, "died"));
 	}

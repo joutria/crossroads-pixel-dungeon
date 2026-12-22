@@ -138,6 +138,7 @@ public class WndBag extends WndTabbed {
 				}
 			}
 		}
+		if (selector == null) for (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m : com.shatteredpixel.shatteredpixeldungeon.fork.allies.WndAllyInventory.companions()) add(com.shatteredpixel.shatteredpixeldungeon.fork.allies.WndAllyInventory.tab(this, m)); //fork: companion tabs
 
 		layoutTabs();
 	}

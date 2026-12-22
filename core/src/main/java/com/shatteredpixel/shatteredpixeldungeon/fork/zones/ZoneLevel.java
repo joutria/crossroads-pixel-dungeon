@@ -74,4 +74,11 @@ public abstract class ZoneLevel extends RegularLevel {
 	protected static boolean chance( int oneIn ){
 		return Random.Int(oneIn) == 0;
 	}
+
+	//fork: floors saved before side floors unlocked their doors get fixed when loaded
+	@Override
+	public void restoreFromBundle( com.watabou.utils.Bundle bundle ) {
+		super.restoreFromBundle(bundle);
+		ZoneHelper.removeKeys(this);
+	}
 }

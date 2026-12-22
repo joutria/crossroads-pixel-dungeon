@@ -31,6 +31,7 @@ public class ForkRegions {
 	public static void newRun(){
 		ForkQuests.set(KEY, 1);
 		ShopRescue.newRun();
+		ShopRepair.newRun();
 	}
 
 	public static boolean on(){

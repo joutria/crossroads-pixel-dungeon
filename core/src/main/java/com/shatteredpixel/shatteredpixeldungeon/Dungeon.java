@@ -494,6 +494,8 @@ public class Dungeon {
 		Dungeon.level = level;
 		hero.pos = pos;
 
+		com.shatteredpixel.shatteredpixeldungeon.fork.regions.ShopRepair.onSwitch(level); //fork: shops missed by older saves
+
 		if (hero.buff(AscensionChallenge.class) != null){
 			hero.buff(AscensionChallenge.class).onLevelSwitch();
 		}

@@ -160,4 +160,11 @@ public class VolcanicLevel extends CavesLevel {
 		super.createItems();
 		ZoneHelper.removeKeys(this);
 	}
+
+	//fork: floors saved before side floors unlocked their doors get fixed when loaded
+	@Override
+	public void restoreFromBundle( com.watabou.utils.Bundle bundle ) {
+		super.restoreFromBundle(bundle);
+		ZoneHelper.removeKeys(this);
+	}
 }

@@ -161,6 +161,10 @@ public abstract class RegularLevel extends Level {
 			SpecialRoom s = SpecialRoom.createRoom();
 			if (s instanceof PitRoom) specials++;
 			initRooms.add(s);
+			//fork: a floor with a toxic gas room also has the controls that shut it off
+			if (s instanceof com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.ToxicGasRoom
+					&& com.shatteredpixel.shatteredpixeldungeon.fork.zones.GasControl.on())
+				initRooms.add(new com.shatteredpixel.shatteredpixeldungeon.fork.zones.GasControlRoom());
 		}
 		
 		int secrets = SecretRoom.secretsForFloor(com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.visualDepth()); //fork: new regions

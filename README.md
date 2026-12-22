@@ -486,7 +486,7 @@ seguir por el camino normal.
 
 <table>
 <tr><td width="52%"><img src="docs/guia/caminos/cisterns.png" alt="Cisternas inundadas" width="100%"></td><td valign="top"><b>Cisternas inundadas</b><br><b>Entrada:</b> Piso 2. Un enemigo dorado del piso lleva la llave.<br><b>Dentro:</b> Corrientes que te frenan y anguilas que electrifican el agua.<br><img src="docs/guia/enemigos/EelMother.gif" alt="Anguila madre" width="48"> <b>Anguila madre</b>, 110 de vida</td></tr>
-<tr><td width="52%"><img src="docs/guia/caminos/quarantine.png" alt="Pabellón de cuarentena" width="100%"></td><td valign="top"><b>Pabellón de cuarentena</b><br><b>Entrada:</b> Piso 12. Quema la barricada, o vuélala.<br><b>Dentro:</b> Respiraderos de gas y pacientes que sueltan gas al morir.<br><img src="docs/guia/enemigos/PlagueDoctor.gif" alt="Médico de la peste" width="48"> <b>Médico de la peste</b>, 150 de vida</td></tr>
+<tr><td width="52%"><img src="docs/guia/caminos/quarantine.png" alt="Pabellón de cuarentena" width="100%"></td><td valign="top"><b>Pabellón de cuarentena</b><br><b>Entrada:</b> Piso 12. Quema la barricada, o vuélala.<br><b>Dentro:</b> Respiraderos de gas y pacientes que sueltan gas al morir. En cada piso, un panel vigilado cierra los respiraderos para siempre.<br><img src="docs/guia/enemigos/GasKeeper.gif" alt="Guardián de los controles" width="48"> <b>Guardián de los controles</b>, 68 de vida en el piso 13. Cuando el suelo sisee, apártate.<br><img src="docs/guia/enemigos/PlagueDoctor.gif" alt="Médico de la peste" width="48"> <b>Médico de la peste</b>, 150 de vida</td></tr>
 <tr><td width="52%"><img src="docs/guia/caminos/volcanic.png" alt="Grietas volcánicas" width="100%"></td><td valign="top"><b>Grietas volcánicas</b><br><b>Entrada:</b> Piso 22. Dos explosiones junto al rastrillo.<br><b>Dentro:</b> Lava, salamandras y murciélagos que te empujan hacia ella.<br><img src="docs/guia/enemigos/MagmaColossus.gif" alt="Coloso de magma" width="48"> <b>Coloso de magma</b>, 220 de vida</td></tr>
 <tr><td width="52%"><img src="docs/guia/caminos/cold.png" alt="Cámaras frigoríficas" width="100%"></td><td valign="top"><b>Cámaras frigoríficas</b><br><b>Entrada:</b> Piso 32. Un altar pide el 30 % de tu vida máxima.<br><b>Dentro:</b> Suelo de hielo que te hace resbalar y espectros helados.<br><img src="docs/guia/enemigos/FrostGuardian.gif" alt="Guardián del frío" width="48"> <b>Guardián del frío</b>, 280 de vida</td></tr>
 <tr><td width="52%"><img src="docs/guia/caminos/veil.png" alt="El Velo" width="100%"></td><td valign="top"><b>El Velo</b><br><b>Entrada:</b> Piso 42. Un altar pide un objeto maldito o tres reliquias.<br><b>Dentro:</b> Casi a oscuras. Los braseros son lo único que te protege.<br><img src="docs/guia/enemigos/ShadowLord.gif" alt="Señor de las sombras" width="48"> <b>Señor de las sombras</b>, 320 de vida</td></tr>
@@ -894,6 +894,9 @@ Si mueres, tu siguiente héroe encuentra en el piso 1 el mejor objeto del anteri
 
 Muchos enemigos reciben un 50 % más de daño de un elemento. Los más listos evitan el fuego y el gas, corren al agua si
 arden y usan el terreno si sus poderes se lo permiten. Las bestias malheridas pueden pedir ayuda una vez por piso.
+
+Si un piso tiene respiraderos tóxicos que nunca se cierran, también tiene una **sala de control**. Vence a su guardián,
+más duro cuanto más hondo estés, y el panel los cierra para siempre.
 
 ### El piso cambia mientras lo recorres
 

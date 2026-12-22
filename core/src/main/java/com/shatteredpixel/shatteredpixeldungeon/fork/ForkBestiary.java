@@ -60,6 +60,7 @@ public class ForkBestiary {
 				com.shatteredpixel.shatteredpixeldungeon.fork.zones.EelMother.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.zones.InfectedPatient.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.zones.PlagueDoctor.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.zones.GasKeeper.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.zones.FrostWraith.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.zones.FrostGuardian.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.zones.VeilStalker.class,

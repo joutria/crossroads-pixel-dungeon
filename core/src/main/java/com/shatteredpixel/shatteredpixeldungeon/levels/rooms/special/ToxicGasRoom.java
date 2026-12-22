@@ -164,8 +164,18 @@ public class ToxicGasRoom extends SpecialRoom {
 			active = false;
 		}
 
+		//fork: shut off for good from the floor's control room
+		@Override
+		public String name() {
+			if (com.shatteredpixel.shatteredpixeldungeon.fork.zones.GasControl.closedVent(this))
+				return Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.zones.GasControl.class, "vent_name");
+			return super.name();
+		}
+
 		@Override
 		public String desc() {
+			if (com.shatteredpixel.shatteredpixeldungeon.fork.zones.GasControl.closedVent(this)) //fork
+				return Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.zones.GasControl.class, "vent_desc");
 			return Messages.get(this, "desc");
 		}
 

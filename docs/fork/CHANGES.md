@@ -420,3 +420,12 @@ Code in `fork/alchemy/`, switch ALCHEMY (Items). Works in runs already in progre
   type for 750 favor; hardening moves with it; the old piece is left plain.
 - `Relic.bless`: blessings use `upgrade(true)` on pieces with a good enchantment/glyph, so a blessing never removes
   it (Jose: relics must not risk the enchantment like a scroll of upgrade).
+
+## Gas control rooms (asked by Jose 2026-12-22)
+Switch GAS_CONTROL (Zones). Every floor with endless gas (`GasVent` in the Quarantine Ward, SPD's `ToxicGasRoom`) gets one.
+- `fork/zones/GasControl`: `ensure` (from `ForkWorld.retrofit`) digs the room into solid rock on saved floors, or leaves the
+  panel in the open if there is no space; `shut` removes the sources, clears the gas and leaves closed grates.
+  A new kind of endless gas only has to be added to `SOURCES`.
+- `GasControlRoom` is the room for new floors. Hooks: `RegularLevel.initRooms`, `QuarantineLevel.initRooms`.
+- `GasKeeper` scales with `Dungeon.scalingDepth()`; `GasPanel` works once no hostile keeper is left on the floor.
+  Sprites: SPD's guard recoloured (`custom/fork_gas_keeper.png`) and SPD's pylon.

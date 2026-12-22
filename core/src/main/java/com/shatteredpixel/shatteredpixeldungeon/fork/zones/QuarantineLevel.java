@@ -7,6 +7,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Skeleton;
 import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.GuardDog;
 import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.MadAlchemist;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
+import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.Room;
 import com.shatteredpixel.shatteredpixeldungeon.levels.painters.Painter;
 import com.shatteredpixel.shatteredpixeldungeon.levels.painters.PrisonPainter;
 import com.shatteredpixel.shatteredpixeldungeon.levels.traps.ConfusionTrap;
@@ -14,6 +15,8 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.traps.PoisonDartTrap;
 import com.shatteredpixel.shatteredpixeldungeon.levels.traps.ToxicTrap;
 import com.watabou.noosa.audio.Music;
 import com.watabou.utils.Random;
+
+import java.util.ArrayList;
 
 /**
  * The Quarantine Ward, off the prison: gas grates that puff toxic and paralytic gas,
@@ -45,6 +48,13 @@ public class QuarantineLevel extends ZoneLevel {
 	@Override
 	public String waterTex() {
 		return Assets.Environment.WATER_PRISON;
+	}
+
+	@Override
+	protected ArrayList<Room> initRooms() {
+		ArrayList<Room> rooms = super.initRooms();
+		if (GasControl.on()) rooms.add(new GasControlRoom());
+		return rooms;
 	}
 
 	@Override

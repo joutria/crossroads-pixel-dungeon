@@ -21,7 +21,10 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.scenes;
 
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkLinks;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Flare;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ExitButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
@@ -64,6 +67,38 @@ public class AboutScene extends PixelScene {
 		Component content = list.content();
 		content.clear();
 
+		//*** fork: Crossroads Pixel Dungeon Credits ***
+
+		CreditsBlock fork = new CreditsBlock(true, Window.TITLE_COLOR,
+				"Crossroads Pixel Dungeon",
+				new Image(Assets.Custom.ICON_CROSSROADS),
+				Messages.get(ForkLinks.class, "about"),
+				Messages.get(ForkLinks.class, "code"),
+				ForkLinks.REPO);
+		fork.setRect((w - colWidth)/2f, insets.top + 6, colWidth, 0);
+		content.add(fork);
+
+		CreditsBlock darkest = new CreditsBlock(false, Window.TITLE_COLOR,
+				Messages.get(ForkLinks.class, "art"),
+				null,
+				"Darkest Pixel Dungeon",
+				"github.com/egoal",
+				"https://github.com/egoal/darkest-pixel-dungeon");
+		darkest.setRect(fork.left(), fork.bottom() + 6, colWidth/2f - 2, 0);
+		content.add(darkest);
+
+		CreditsBlock remixed = new CreditsBlock(false, Window.TITLE_COLOR,
+				Messages.get(ForkLinks.class, "art"),
+				null,
+				"Remixed Dungeon",
+				"github.com/NYRDS",
+				"https://github.com/NYRDS/remixed-dungeon");
+		remixed.setRect(darkest.right() + 4, darkest.top(), colWidth/2f - 2, 0);
+		content.add(remixed);
+
+		//everything below starts under the fork's block
+		final float top = Math.max(darkest.bottom(), remixed.bottom()) + 4;
+
 		//*** Shattered Pixel Dungeon Credits ***
 
 		CreditsBlock shpx = new CreditsBlock(true, Window.SHPX_COLOR,
@@ -73,11 +108,13 @@ public class AboutScene extends PixelScene {
 				"ShatteredPixel.com",
 				"https://ShatteredPixel.com");
 		if (landscape()){
-			shpx.setRect((w - fullWidth)/2f - 6, insets.top + 26, 120, 0);
+			shpx.setRect((w - fullWidth)/2f - 6, top + 26, 120, 0);
 		} else {
-			shpx.setRect((w - fullWidth)/2f, insets.top + 6, 120, 0);
+			shpx.setRect((w - fullWidth)/2f, top + 6, 120, 0);
 		}
 		content.add(shpx);
+
+		addLine(top, content);
 
 		CreditsBlock aleks = new CreditsBlock(false, Window.SHPX_COLOR,
 				"Splash & Dungeon Art:",
@@ -87,7 +124,7 @@ public class AboutScene extends PixelScene {
 				"https://www.alekskomitov.com/");
 		aleks.setSize(colWidth/2f, 0);
 		if (landscape()){
-			aleks.setPos(shpx.right(), insets.top+6);
+			aleks.setPos(shpx.right(), top+6);
 		} else {
 			aleks.setPos(w/2f - colWidth/2f, shpx.bottom()+6);
 		}

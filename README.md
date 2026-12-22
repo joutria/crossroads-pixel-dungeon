@@ -1,18 +1,20 @@
-# Shattered Pixel Dungeon (fork de joutria)
+# Crossroads Pixel Dungeon
 
-Versión personal de [Shattered Pixel Dungeon](https://shatteredpixel.com/shatteredpd/) (SPD) para jugar en
+![Icono](desktop/src/main/assets/icons/icon_128.png)
+
+Fork personal de [Shattered Pixel Dungeon](https://shatteredpixel.com/shatteredpd/) (SPD) para jugar en
 Android con amigos. Parte del SPD oficial y le añade objetos que SPD quitó, ideas sacadas de otros forks de
 Pixel Dungeon y mecánicas nuevas de elementos y de inteligencia de enemigos.
 
 - **Base actual:** SPD v4.0.4
 - **Plataformas:** Android (APK) y PC de prueba (Windows y Linux)
-- **Todo lo nuevo se puede apagar** desde el botón de la esquina superior izquierda de la pantalla de título.
+- **Todo lo nuevo se puede apagar** desde el botón "Contenido nuevo" del menú principal.
+- **Notas de parche:** en el juego, en "Cambios". Cómo añadir una: [docs/fork/PATCH_NOTES.md](docs/fork/PATCH_NOTES.md).
 
 > Este es un proyecto **no oficial**. No tiene relación con Shattered Pixel o su autor (Evan Debenham), ni
 > cuenta con su apoyo. Parte del código de este fork se ha escrito con ayuda de IA, algo que el autor de SPD
 > rechaza expresamente, así que **no le escribas para pedir ayuda sobre este fork** ni le reportes fallos de
-> aquí. Los problemas de este fork van en los
-> [issues de este repositorio](https://github.com/joutria/shattered-pixel-dungeon/issues).
+> aquí.
 
 ## Qué cambia respecto a SPD
 
@@ -85,10 +87,11 @@ La lista completa y técnica de cambios está en [docs/fork/CHANGES.md](docs/for
 
 ## Instalar en Android
 
-1. Entra en la pestaña **Actions** de este repositorio y abre la ejecución más reciente de
-   **Build Android APK** que esté en verde.
-2. Descarga el artefacto `debug-apk-...` (un zip) y descomprímelo.
-3. Pasa el `.apk` al móvil, permite "Instalar apps desconocidas" para tu gestor de archivos y ábrelo.
+1. Descarga la última versión desde el móvil:
+   [crossroads-pixel-dungeon.apk](https://github.com/joutria/crossroads-pixel-dungeon/releases/latest/download/crossroads-pixel-dungeon.apk).
+2. Permite "Instalar apps desconocidas" para tu navegador o gestor de archivos y ábrela.
+
+Después el propio juego descarga las versiones nuevas y te deja elegir cuándo instalarlas.
 
 Se instala **al lado** del SPD oficial (paquete `com.shatteredpixel.shatteredpixeldungeon.indev`), con
 partidas guardadas separadas, así que no pierdes nada del juego original.
@@ -97,13 +100,13 @@ partidas guardadas separadas, así que no pierdes nada del juego original.
 
 1. Entra en la pestaña **Actions** y abre la ejecución más reciente de **Build PC version** que esté en verde.
 2. Descarga el artefacto de tu sistema:
-   - **Windows:** `spd-fork-windows-x64-...`. Descomprímelo y abre `Shattered Pixel Dungeon.exe`.
-   - **Linux:** `spd-fork-linux-x64-...`. Descomprime el zip y luego el `.tar.gz`
-     (`tar -xzf spd-fork-linux-x64.tar.gz`) y ejecuta `"Shattered Pixel Dungeon/bin/Shattered Pixel Dungeon"`.
+   - **Windows:** `crossroads-windows-x64-...`. Descomprímelo y abre `Crossroads Pixel Dungeon.exe`.
+   - **Linux:** `crossroads-linux-x64-...`. Descomprime el zip y luego el `.tar.gz`
+     (`tar -xzf crossroads-linux-x64.tar.gz`) y ejecuta `"Crossroads Pixel Dungeon/bin/Crossroads Pixel Dungeon"`.
 3. No hace falta instalar Java: cada versión lleva el suyo.
 
 Es una versión de prueba como el APK: trae el menú de desarrollo activado y todos los héroes desbloqueados.
-Guarda las partidas en una carpeta propia ("Shattered Pixel Dungeon INDEV"), separada del SPD oficial.
+Guarda las partidas en una carpeta propia ("Shattered Pixel Dungeon INDEV", el nombre antiguo, para no perder ninguna), separada del SPD oficial.
 
 ## Para desarrolladores
 

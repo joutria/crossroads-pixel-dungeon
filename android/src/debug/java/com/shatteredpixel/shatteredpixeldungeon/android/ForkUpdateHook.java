@@ -117,7 +117,7 @@ public class ForkUpdateHook implements ForkUpdates.ApkInstaller, ForkUpdateBar.D
 		progress = -1;
 
 		try {
-			String fileName = "shattered-pixel-dungeon-fork-b" + newBuild + ".apk";
+			String fileName = "crossroads-pixel-dungeon-b" + newBuild + ".apk";
 			File dir = activity.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
 			if (dir != null) {
 				File old = new File(dir, fileName);

@@ -36,7 +36,9 @@ public class BannerSprites {
 	}
 
 	public static Image get( Type type ) {
-		Image icon = new Image( Assets.Interfaces.BANNERS );
+		//fork: the title has its own texture
+		boolean title = type != Type.BOSS_SLAIN && type != Type.GAME_OVER;
+		Image icon = new Image( title ? Assets.Custom.TITLE : Assets.Interfaces.BANNERS );
 		switch (type) {
 			case TITLE_PORT:
 				icon.frame( icon.texture.uvRect( 0, 0, 139, 100 ) );

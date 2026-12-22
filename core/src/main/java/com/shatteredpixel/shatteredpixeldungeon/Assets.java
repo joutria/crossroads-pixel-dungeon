@@ -366,6 +366,9 @@ public class Assets {
 		public static final String TALENT_ICONS_CUSTOM = "custom/talent_icons_custom.png";
 		public static final String HERO_ICONS_CUSTOM = "custom/hero_icons_custom.png";
 		public static final String FORK_AVATARS = "custom/avatars_fork.png"; //fork: victory avatars of the borrowed classes
+		public static final String TITLE = "custom/title_crossroads.png"; //fork: title in the layout of banners.png
+		public static final String ICON_CROSSROADS = "custom/icon_crossroads.png"; //fork: menu-sized game icon
+		public static final String PATCH_NOTES = "custom/patch_notes.txt"; //fork: see docs/fork/PATCH_NOTES.md
 		public static final String BUFFS_SMALL_CUSTOM  = "custom/buffs_custom.png";
 		public static final String BUFFS_LARGE_CUSTOM = "custom/large_buffs_custom.png";
 

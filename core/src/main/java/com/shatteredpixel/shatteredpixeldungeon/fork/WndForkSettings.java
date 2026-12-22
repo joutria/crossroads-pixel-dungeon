@@ -42,7 +42,8 @@ import com.shatteredpixel.shatteredpixeldungeon.windows.WndMessage;
  */
 public class WndForkSettings extends Window {
 
-	private static final int WIDTH      = 120;
+	private static final int WIDTH_P    = 120;
+	private static final int WIDTH_L    = 210;
 	private static final int TTL_HEIGHT = 16;
 	private static final int BTN_HEIGHT = 16;
 	private static final int GAP        = 1;
@@ -53,6 +54,12 @@ public class WndForkSettings extends Window {
 
 	public WndForkSettings( final ForkSettings.Group group ) {
 		super();
+
+		//landscape phones are short, so buttons go in two columns there
+		final int cols = PixelScene.landscape() ? 2 : 1;
+		final int WIDTH = cols == 2 ? WIDTH_L : WIDTH_P;
+		final int colWidth = (WIDTH - (cols-1)*2) / cols;
+		int i = 0;
 
 		String ttl = group == null ? Messages.get(this, "title") : Messages.get(ForkSettings.class, group.key);
 		RenderedTextBlock title = PixelScene.renderTextBlock( ttl, group == null ? 12 : 9 );
@@ -79,10 +86,11 @@ public class WndForkSettings extends Window {
 						ShatteredPixelDungeon.scene().addToFront(new WndForkSettings(g));
 					}
 				};
-				btn.setRect(0, pos, WIDTH, BTN_HEIGHT);
+				btn.setRect((i % cols) * (colWidth + 2), pos + (i / cols) * (BTN_HEIGHT + GAP), colWidth, BTN_HEIGHT);
 				add(btn);
-				pos = btn.bottom() + GAP;
+				i++;
 			}
+			pos += ((i + cols - 1) / cols) * (BTN_HEIGHT + GAP);
 
 			//not a gameplay feature: shows the dev menu button in the in-game menu
 			CheckBox dev = new CheckBox( Messages.titleCase(Messages.get(ForkSettings.class, "dev_menu")) ){
@@ -110,12 +118,12 @@ public class WndForkSettings extends Window {
 					}
 				};
 				cb.checked( ForkSettings.on(f) );
-				cb.setRect( 0, pos, WIDTH-16, BTN_HEIGHT );
+				cb.setRect( (i % cols) * (colWidth + 2), pos + (i / cols) * (BTN_HEIGHT + GAP), colWidth-16, BTN_HEIGHT );
 				add( cb );
 				addInfo(cb, f.key + "_desc");
-
-				pos = cb.bottom() + GAP;
+				i++;
 			}
+			pos += ((i + cols - 1) / cols) * (BTN_HEIGHT + GAP);
 		}
 
 		resize( WIDTH, (int)pos );

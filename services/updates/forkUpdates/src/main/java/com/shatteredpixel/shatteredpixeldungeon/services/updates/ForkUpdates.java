@@ -35,7 +35,8 @@ import javax.net.ssl.SSLProtocolException;
 // The launcher sets currentBuild (from BuildConfig) and an installer that downloads and opens the APK.
 public class ForkUpdates extends UpdateService {
 
-	public static final String REPO = "joutria/shattered-pixel-dungeon";
+	//GitHub's id of the fork's repository, unlike its name it never changes
+	public static final String REPO_ID = "1501985787";
 
 	//build number of the running APK, 0 for local builds
 	public static int currentBuild = 0;
@@ -72,7 +73,7 @@ public class ForkUpdates extends UpdateService {
 		}
 
 		Net.HttpRequest httpGet = new Net.HttpRequest(Net.HttpMethods.GET);
-		httpGet.setUrl("https://api.github.com/repos/" + REPO + "/releases/latest");
+		httpGet.setUrl("https://api.github.com/repositories/" + REPO_ID + "/releases/latest");
 		httpGet.setHeader("Accept", "application/vnd.github+json");
 
 		Gdx.net.sendHttpRequest(httpGet, new Net.HttpResponseListener() {

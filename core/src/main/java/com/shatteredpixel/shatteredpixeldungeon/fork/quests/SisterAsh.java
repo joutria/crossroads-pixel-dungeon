@@ -32,6 +32,7 @@ public class SisterAsh extends QuestNPC {
 
 	@Override
 	protected void talk() {
+		QuestMark.checkLost(questKey());
 		final int q = ForkQuests.get(questKey());
 		if (q == 2){
 			ForkQuests.set(questKey(), 3);

@@ -71,7 +71,8 @@ public class ShopRescue {
 		for (int dist = 20; dist >= 4 && cell < 0; dist -= 4){
 			for (int tries = 0; tries < 30; tries++){
 				int c = QuestNPC.freeCell(level, level.entrance(), dist);
-				if (c >= 0 && level.distance(c, captive.shopPos) >= dist / 2){
+				if (c >= 0 && level.distance(c, captive.shopPos) >= dist / 2
+						&& com.shatteredpixel.shatteredpixeldungeon.fork.quests.Placement.good(level, c)){
 					cell = c;
 					break;
 				}

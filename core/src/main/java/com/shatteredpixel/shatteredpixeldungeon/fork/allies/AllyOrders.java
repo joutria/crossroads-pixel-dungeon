@@ -194,6 +194,8 @@ public class AllyOrders {
 	//Mob.act, right after the mob picks its enemy: orders and stances can change that choice
 	public static Char filterEnemy( Mob m, Char chosen, Collection<Char> recentlyAttackedBy ){
 		if (m.alignment != Char.Alignment.ALLY) return chosen;
+		//every ally gets its progress tracker (levels, skill tree, using skills on its own)
+		if (AllyProgress.on() && m.buff(AllyProgress.AllyData.class) == null) AllyProgress.data(m);
 		if (!on()) return chosen;
 		WhistleGiver.check();
 		OrderBuff b = m.buff(OrderBuff.class);

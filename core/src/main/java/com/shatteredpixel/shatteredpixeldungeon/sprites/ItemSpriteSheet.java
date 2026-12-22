@@ -42,7 +42,7 @@ public class ItemSpriteSheet {
 	public static int CUST = CUSTOM_THRESHOLD; //shorthand
 
 	//We assume that the second spritesheet has the same width (16 items), but it can be taller or shorter
-	private static final int CUST_TX_HEIGHT = 256;
+	private static final int CUST_TX_HEIGHT = 512; //fork: 256 in SPD
 	public static TextureFilm cust_film = new TextureFilm( TX_WIDTH, CUST_TX_HEIGHT, SIZE, SIZE );
 
 	private static int xy(int x, int y){
@@ -1217,6 +1217,129 @@ public class ItemSpriteSheet {
 		assignItemRect(FORK_ALCHEMY+18, 12, 14);
 		assignItemRect(FORK_ALCHEMY+19, 12, 14);
 		assignItemRect(FORK_ALCHEMY+20, 12, 14);
+	}
+
+	//from ARranged, Cursed and Magic Ling, see tools/sprites/more_mods_icons.py; slots 245-253 are free
+	private static final int FORK_MORE_MODS       = CUSTOM_THRESHOLD+256;
+	public static final int FORK_BOOK_MAGIC            = FORK_MORE_MODS+0;
+	public static final int FORK_BOOK_FIRE             = FORK_MORE_MODS+1;
+	public static final int FORK_BOOK_FROST            = FORK_MORE_MODS+2;
+	public static final int FORK_BOOK_THUNDER          = FORK_MORE_MODS+3;
+	public static final int FORK_BOOK_DISINTEGRATION   = FORK_MORE_MODS+4;
+	public static final int FORK_BOOK_LIGHT            = FORK_MORE_MODS+5;
+	public static final int FORK_BOOK_CORROSION        = FORK_MORE_MODS+6;
+	public static final int FORK_BOOK_EARTH            = FORK_MORE_MODS+7;
+	public static final int FORK_BOOK_BLAST            = FORK_MORE_MODS+8;
+	public static final int FORK_BOOK_CORRUPTION       = FORK_MORE_MODS+9;
+	public static final int FORK_BOOK_WARDING          = FORK_MORE_MODS+10;
+	public static final int FORK_BOOK_REGROWTH         = FORK_MORE_MODS+11;
+	public static final int FORK_BOOK_TRANSFUSION      = FORK_MORE_MODS+12;
+	public static final int FORK_VINE_ROPE             = FORK_MORE_MODS+13;
+	public static final int FORK_BARRICADE             = FORK_MORE_MODS+14;
+	public static final int FORK_XRAY                  = FORK_MORE_MODS+15;
+	public static final int FORK_EVOLUTION             = FORK_MORE_MODS+16;
+	public static final int FORK_COMPASS               = FORK_MORE_MODS+17;
+	public static final int FORK_CRYSTAL_BALL          = FORK_MORE_MODS+18;
+	public static final int FORK_BROKEN_GLASS          = FORK_MORE_MODS+19;
+	public static final int FORK_SUSPICIOUS_KEY        = FORK_MORE_MODS+20;
+	public static final int FORK_PINK_GEM              = FORK_MORE_MODS+21;
+	public static final int FORK_NECKLACE              = FORK_MORE_MODS+22;
+	public static final int FORK_GRINDSTONE            = FORK_MORE_MODS+23;
+	public static final int FORK_LUCKY_GLOVE           = FORK_MORE_MODS+24;
+	public static final int FORK_KILLER_EYE            = FORK_MORE_MODS+25;
+	public static final int FORK_NEW_STEM              = FORK_MORE_MODS+26;
+	public static final int FORK_MONOCULAR             = FORK_MORE_MODS+27;
+	public static final int FORK_SHARED_SORROW         = FORK_MORE_MODS+28;
+	public static final int FORK_FATE_DIE              = FORK_MORE_MODS+29;
+	public static final int FORK_FINE_RECIPE           = FORK_MORE_MODS+30;
+	public static final int FORK_STABBING_SWORD        = FORK_MORE_MODS+31;
+	public static final int FORK_SHIELD_THORNS         = FORK_MORE_MODS+32;
+	public static final int FORK_SHIELD_MIDAS          = FORK_MORE_MODS+33;
+	public static final int FORK_SHIELD_MIRROR         = FORK_MORE_MODS+34;
+	public static final int FORK_SHIELD_PLAGUE         = FORK_MORE_MODS+35;
+	public static final int FORK_SHIELD_SORCERER       = FORK_MORE_MODS+36;
+	public static final int FORK_SHIELD_PANIC          = FORK_MORE_MODS+37;
+	public static final int FORK_SHIELD_TITAN          = FORK_MORE_MODS+38;
+	public static final int FORK_PARRYING_DAGGER       = FORK_MORE_MODS+39;
+	public static final int FORK_WAND_ACID             = FORK_MORE_MODS+40;
+	public static final int FORK_WAND_LIFE_DRAIN       = FORK_MORE_MODS+41;
+	public static final int FORK_WAND_BINDING          = FORK_MORE_MODS+42;
+	public static final int FORK_WAND_VOLTAGE          = FORK_MORE_MODS+43;
+	public static final int FORK_WAND_THORNVINE        = FORK_MORE_MODS+44;
+	public static final int FORK_WAND_CHAOS            = FORK_MORE_MODS+45;
+	public static final int FORK_CUP_SUFFERING         = FORK_MORE_MODS+46;
+	public static final int FORK_GARB_RETRIBUTION      = FORK_MORE_MODS+47;
+	public static final int FORK_TOME_GREED            = FORK_MORE_MODS+48;
+	public static final int FORK_PENDANT_FIRE          = FORK_MORE_MODS+49;
+	public static final int FORK_PENDANT_WATER         = FORK_MORE_MODS+50;
+	public static final int FORK_PENDANT_POISON        = FORK_MORE_MODS+51;
+	public static final int FORK_PENDANT_ICE           = FORK_MORE_MODS+52;
+	public static final int FORK_PENDANT_SHADOW        = FORK_MORE_MODS+53;
+	public static final int FORK_UNIQUE_THONOTH        = FORK_MORE_MODS+54;
+	public static final int FORK_UNIQUE_LORSION        = FORK_MORE_MODS+55;
+	public static final int FORK_UNIQUE_MARACAR        = FORK_MORE_MODS+56;
+	public static final int FORK_UNIQUE_NEPTUNE        = FORK_MORE_MODS+57;
+	public static final int FORK_UNIQUE_NAHU           = FORK_MORE_MODS+58;
+	static {
+		assignItemRect(FORK_MORE_MODS+0, 12, 16);
+		assignItemRect(FORK_MORE_MODS+1, 12, 16);
+		assignItemRect(FORK_MORE_MODS+2, 12, 16);
+		assignItemRect(FORK_MORE_MODS+3, 12, 16);
+		assignItemRect(FORK_MORE_MODS+4, 12, 16);
+		assignItemRect(FORK_MORE_MODS+5, 12, 16);
+		assignItemRect(FORK_MORE_MODS+6, 12, 16);
+		assignItemRect(FORK_MORE_MODS+7, 12, 16);
+		assignItemRect(FORK_MORE_MODS+8, 12, 16);
+		assignItemRect(FORK_MORE_MODS+9, 12, 16);
+		assignItemRect(FORK_MORE_MODS+10, 12, 16);
+		assignItemRect(FORK_MORE_MODS+11, 12, 16);
+		assignItemRect(FORK_MORE_MODS+12, 12, 16);
+		assignItemRect(FORK_MORE_MODS+13, 15, 16);
+		assignItemRect(FORK_MORE_MODS+14, 8, 16);
+		assignItemRect(FORK_MORE_MODS+15, 11, 11);
+		assignItemRect(FORK_MORE_MODS+16, 10, 15);
+		assignItemRect(FORK_MORE_MODS+17, 16, 11);
+		assignItemRect(FORK_MORE_MODS+18, 12, 14);
+		assignItemRect(FORK_MORE_MODS+19, 14, 14);
+		assignItemRect(FORK_MORE_MODS+20, 8, 14);
+		assignItemRect(FORK_MORE_MODS+21, 11, 9);
+		assignItemRect(FORK_MORE_MODS+22, 14, 15);
+		assignItemRect(FORK_MORE_MODS+23, 14, 11);
+		assignItemRect(FORK_MORE_MODS+24, 14, 14);
+		assignItemRect(FORK_MORE_MODS+25, 14, 14);
+		assignItemRect(FORK_MORE_MODS+26, 12, 12);
+		assignItemRect(FORK_MORE_MODS+27, 14, 9);
+		assignItemRect(FORK_MORE_MODS+28, 12, 12);
+		assignItemRect(FORK_MORE_MODS+29, 9, 13);
+		assignItemRect(FORK_MORE_MODS+30, 12, 14);
+		assignItemRect(FORK_MORE_MODS+31, 16, 16);
+		assignItemRect(FORK_MORE_MODS+32, 12, 14);
+		assignItemRect(FORK_MORE_MODS+33, 14, 16);
+		assignItemRect(FORK_MORE_MODS+34, 14, 14);
+		assignItemRect(FORK_MORE_MODS+35, 16, 16);
+		assignItemRect(FORK_MORE_MODS+36, 16, 16);
+		assignItemRect(FORK_MORE_MODS+37, 12, 16);
+		assignItemRect(FORK_MORE_MODS+38, 14, 16);
+		assignItemRect(FORK_MORE_MODS+39, 15, 16);
+		assignItemRect(FORK_MORE_MODS+40, 14, 14);
+		assignItemRect(FORK_MORE_MODS+41, 14, 14);
+		assignItemRect(FORK_MORE_MODS+42, 16, 16);
+		assignItemRect(FORK_MORE_MODS+43, 14, 14);
+		assignItemRect(FORK_MORE_MODS+44, 14, 14);
+		assignItemRect(FORK_MORE_MODS+45, 16, 16);
+		assignItemRect(FORK_MORE_MODS+46, 12, 15);
+		assignItemRect(FORK_MORE_MODS+47, 16, 14);
+		assignItemRect(FORK_MORE_MODS+48, 13, 16);
+		assignItemRect(FORK_MORE_MODS+49, 13, 15);
+		assignItemRect(FORK_MORE_MODS+50, 13, 15);
+		assignItemRect(FORK_MORE_MODS+51, 13, 15);
+		assignItemRect(FORK_MORE_MODS+52, 13, 15);
+		assignItemRect(FORK_MORE_MODS+53, 13, 15);
+		assignItemRect(FORK_MORE_MODS+54, 15, 16);
+		assignItemRect(FORK_MORE_MODS+55, 13, 16);
+		assignItemRect(FORK_MORE_MODS+56, 16, 15);
+		assignItemRect(FORK_MORE_MODS+57, 16, 16);
+		assignItemRect(FORK_MORE_MODS+58, 14, 14);
 	}
 
 	//fork: the token pouch and its icon for tabs, at the end of custom/items_custom.png

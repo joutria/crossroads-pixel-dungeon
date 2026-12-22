@@ -206,6 +206,26 @@ public class ForkSettings extends GameSettings {
 		ABYSS           ( "abyss",          true, Group.MODS ),
 		//fame ranks from bosses, champions, quests and floors
 		FAME            ( "fame",           true, Group.FATE ),
+		//thirteen reusable spellbooks, from ARranged PD
+		SPELL_BOOKS     ( "spell_books",    true, Group.MODS ),
+		//the vine rope, from ARranged PD
+		VINE_ROPE       ( "vine_rope",      true, Group.MODS ),
+		//fifteen trinkets from ARranged PD and Magic Ling PD
+		MOD_TRINKETS    ( "mod_trinkets",   true, Group.MODS ),
+		//barricade, x-ray and weapon evolution spells, from ARranged PD
+		MOD_SPELLS      ( "mod_spells",     true, Group.MODS ),
+		//raising the shield to parry, and eight shields from Cursed PD
+		PARRY           ( "parry",          true, Group.MODS ),
+		//six wands from Cursed PD
+		CURSED_WANDS    ( "cursed_wands",   true, Group.MODS ),
+		//Cup of Suffering, Garb of Retribution and Tome of Greed, from Cursed PD
+		CURSED_ARTIFACTS ( "cursed_artifacts", true, Group.MODS ),
+		//pendants that call a small dragon, from Cursed PD
+		DRAGONS         ( "dragons",        true, Group.MODS ),
+		//the temple of riddles, an optional path from ARranged PD
+		TEMPLE          ( "temple",         true, Group.MODS ),
+		//four bosses from Magic Ling PD, behind their own portals
+		RIVAL_BOSSES    ( "rival_bosses",   true, Group.MODS ),
 		//hired fighters
 		MERCENARIES     ( "mercenaries",    true, Group.FATE ),
 
@@ -278,7 +298,8 @@ public class ForkSettings extends GameSettings {
 
 	//loot tables are fixed when a game starts (ForkLoot.applySettings), so these only matter to new games
 	public static boolean newGamesOnly( Feature f ){
-		return f == Feature.RESTORED_WANDS || f == Feature.RESTORED_ARTIFACTS || f == Feature.DARKEST_ARTIFACTS;
+		return f == Feature.RESTORED_WANDS || f == Feature.RESTORED_ARTIFACTS || f == Feature.DARKEST_ARTIFACTS
+				|| f == Feature.CURSED_WANDS || f == Feature.CURSED_ARTIFACTS;
 	}
 
 	//every feature back to how the fork ships; the dev menu switch is left alone

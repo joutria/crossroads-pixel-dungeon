@@ -167,11 +167,16 @@ public class WndDevMobs extends Window {
 					com.shatteredpixel.shatteredpixeldungeon.fork.quests.Recruiter.class,
 					com.shatteredpixel.shatteredpixeldungeon.fork.fate.Mercenary.class,
 					com.shatteredpixel.shatteredpixeldungeon.fork.fate.Pet.class,
-					com.shatteredpixel.shatteredpixeldungeon.fork.allies.Captive.DevSample.class }
+					com.shatteredpixel.shatteredpixeldungeon.fork.allies.Captive.DevSample.class },
+			//the rivals
+			{ com.shatteredpixel.shatteredpixeldungeon.fork.rivals.CrivusFruit.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.rivals.DiamondKnight.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.rivals.DwarfGeneral.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.rivals.Cerberus.class }
 	};
 
 	private static final String[] GROUP_KEYS = new String[]{
-			"mobs_sewers", "mobs_prison", "mobs_caves", "mobs_city", "mobs_halls", "mobs_other", "mobs_fork", "mobs_variants", "mobs_regional", "mobs_new_zones", "mobs_zones", "mobs_abyss", "mobs_npcs"
+			"mobs_sewers", "mobs_prison", "mobs_caves", "mobs_city", "mobs_halls", "mobs_other", "mobs_fork", "mobs_variants", "mobs_regional", "mobs_new_zones", "mobs_zones", "mobs_abyss", "mobs_npcs", "mobs_rivals"
 	};
 
 	public WndDevMobs(){

@@ -291,6 +291,7 @@ public class Dungeon {
 		Badges.reset();
 		
 		GamesInProgress.selectedClass.initHero( hero );
+		com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush.newRun(); //fork: the boss rush starts on its own floors
 	}
 
 	public static boolean isChallenged( int mask ) {

@@ -44,6 +44,7 @@ public class ZoneHelper {
 
 	//on the mini boss's death: quest done, two relics on the floor, and a pick-one reward
 	public static void bossDied( final Mob boss, ForkZones.Zone zone, final ArrayList<Item> rewards ){
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush.in()) return; //the rush has its own rewards
 		zone.beaten();
 		Dungeon.level.drop(new Relic().quantity(2), boss.pos).sprite.drop();
 		GLog.p(Messages.get(boss, "defeated"));

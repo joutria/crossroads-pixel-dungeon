@@ -396,7 +396,7 @@ public abstract class Char extends Actor {
 
 		} else if (hit( this, enemy, accMulti, false )) {
 			
-			int dr = Math.round(enemy.drRoll() * AscensionChallenge.statModifier(enemy));
+			int dr = com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets.armorLeft(Math.round(enemy.drRoll() * AscensionChallenge.statModifier(enemy))); //fork: grindstone
 			
 			if (this instanceof Hero){
 				Hero h = (Hero)this;
@@ -569,6 +569,7 @@ public abstract class Char extends Actor {
 				combinedLethality.detach();
 			}
 
+			com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets.attacked(this); //fork: killer eye
 			if (enemy.sprite != null) {
 				enemy.sprite.bloodBurstA(sprite.center(), effectiveDamage);
 				enemy.sprite.flash();
@@ -615,6 +616,7 @@ public abstract class Char extends Actor {
 				//TODO enemy.defenseSound? currently miss plays for monks/crab even when they parry
 				Sample.INSTANCE.play(Assets.Sounds.MISS);
 			}
+			com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets.dodged(this, enemy); //fork: stabbing sword
 			
 			return false;
 			

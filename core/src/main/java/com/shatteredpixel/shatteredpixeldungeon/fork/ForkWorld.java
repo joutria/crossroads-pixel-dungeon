@@ -8,6 +8,12 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.abyss.Abyss;
 import com.shatteredpixel.shatteredpixeldungeon.fork.abyss.AbyssLevel;
 import com.shatteredpixel.shatteredpixeldungeon.fork.echoes.Chronicler;
 import com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoLevel;
+import com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RivalArena;
+import com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RivalBoss;
+import com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush;
+import com.shatteredpixel.shatteredpixeldungeon.fork.rush.RushLevel;
+import com.shatteredpixel.shatteredpixeldungeon.fork.temple.Temple;
+import com.shatteredpixel.shatteredpixeldungeon.fork.temple.TempleLevel;
 import com.shatteredpixel.shatteredpixeldungeon.fork.oaths.OathAltar;
 import com.shatteredpixel.shatteredpixeldungeon.fork.oaths.Oaths;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.FallenEcho;
@@ -41,13 +47,16 @@ import com.watabou.utils.Reflection;
 /**
  * Where the fork's NPCs, oath altars, the Volcanic Rifts and the Echoes of the past
  * live in the dungeon, and how you travel in and out of the fork's side areas.
- * Side areas use branch 2 and 4-7 (zones, see ForkZones) and 3 (Echoes); SPD uses 0 and 1.
+ * Side areas use branch 2 and 4-7 (zones, see ForkZones), 3 (Echoes), 8 (the temple and the rivals) and 9 (the boss
+ * rush, a run of its own); SPD uses 0 and 1.
  */
 public class ForkWorld {
 
 	//Dungeon.newLevel: levels for the fork's branches
 	public static Level branchLevel( int depth, int branch ){
 		if (branch == EchoLevel.BRANCH) return new EchoLevel();
+		if (branch == TempleLevel.BRANCH) return depth % 5 == 0 ? new RivalArena() : new TempleLevel();
+		if (branch == Rush.BRANCH) return new RushLevel();
 		if (Abyss.is(branch)) return new AbyssLevel(); //no bottom
 		Level region = ForkRegions.newLevel(depth, branch); //the new regions on the way down
 		if (region != null) return region;
@@ -59,6 +68,7 @@ public class ForkWorld {
 	//Hero.actTransition: tinted stairs back up to an alternate path only work once you've been in it.
 	//The hero must get the turn back, so this can't be part of activate, where true means "on the way"
 	public static boolean closed( LevelTransition transition ){
+		if (Rush.shut(transition)) return true;
 		if (Dungeon.branch != 0 || transition.destBranch < 2 || transition.type != LevelTransition.Type.BRANCH_ENTRANCE) return false;
 		if (ForkRegions.isRegionBranch(transition.destBranch) || Abyss.is(transition.destBranch)) return false;
 		Zone z = ForkZones.ofBranch(transition.destBranch);
@@ -73,6 +83,14 @@ public class ForkWorld {
 		//the new regions are part of the way down: their stairs work like SPD's own
 		if (ForkRegions.isRegionBranch(transition.destBranch) || ForkRegions.inRegion()) return false;
 		if (Abyss.is(transition.destBranch) || Abyss.in()) return false; //and so do the Abyss's
+		//the temple and the rivals' dens open from either path
+		if (transition.destBranch == TempleLevel.BRANCH && Dungeon.branch != TempleLevel.BRANCH){
+			ForkQuests.returnDepth = Dungeon.depth;
+			ForkQuests.returnBranch = Dungeon.branch;
+			ForkQuests.returnPos = transition.cell();
+			go(transition.destDepth, transition.destBranch, -1);
+			return true;
+		}
 		if (Dungeon.branch == 0 && transition.destBranch >= 2){
 			Zone z = ForkZones.ofBranch(transition.destBranch);
 			//tinted stairs back up to the alternate path. SPD's own ascent: you arrive by the stairs you came down
@@ -107,7 +125,7 @@ public class ForkWorld {
 				go(ForkQuests.get(z.id + "_door"), 0, ForkQuests.get(z.id + "_lock"));
 				return true;
 			}
-			boolean leaving = up && (Dungeon.branch == EchoLevel.BRANCH
+			boolean leaving = up && (Dungeon.branch == EchoLevel.BRANCH || Dungeon.branch == TempleLevel.BRANCH
 					|| (z != null && Dungeon.depth == z.entryDepth()));
 			if (leaving && ForkQuests.returnDepth > 0){
 				go(ForkQuests.returnDepth, ForkQuests.returnBranch, ForkQuests.returnPos);
@@ -124,6 +142,8 @@ public class ForkWorld {
 
 	//InterlevelScene.fall: which branch you land on when you fall to the next floor
 	public static int fallBranch(){
+		//the temple's pits lead to the floor below the one it was entered from
+		if (Dungeon.branch == TempleLevel.BRANCH) return ForkRegions.isRegionBranch(ForkQuests.returnBranch) ? ForkQuests.returnBranch : 0;
 		Zone z = ForkZones.current();
 		//falling off an alternate path's last floor lands you on the boss floor
 		if (z != null && z.isLastFloor()) return 0;
@@ -151,6 +171,8 @@ public class ForkWorld {
 		boolean main = Dungeon.branch == 0;
 		int depth = Dungeon.depth;
 		int entrance = level.entrance();
+		Temple.place(level);
+		RivalBoss.place(level);
 		if (!main){
 			Zone z = ForkZones.current();
 			if (z != null && depth == z.entryDepth() && ForkQuests.get(ZoneQuestGiver.key(z)) == 0
@@ -352,7 +374,7 @@ public class ForkWorld {
 
 	//a roomy, plain floor cell at least minDist from one cell (and from another, if given),
 	//as close to the first one as possible
-	private static int stairsCell( Level level, int from, int minDist, int awayFrom ){
+	public static int stairsCell( Level level, int from, int minDist, int awayFrom ){
 		int best = -1, bestDist = Integer.MAX_VALUE;
 		for (int strict = 2; strict >= 0 && best < 0; strict--){
 			for (int c = 0; c < level.length(); c++){

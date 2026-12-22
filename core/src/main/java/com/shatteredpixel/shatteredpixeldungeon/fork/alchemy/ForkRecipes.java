@@ -6,7 +6,18 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyProgress;
 import com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fish;
 import com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem;
 import com.shatteredpixel.shatteredpixeldungeon.fork.fate.Sockets;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.books.Books;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.spells.Barricade;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.spells.WeaponEvolution;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.spells.XRay;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfMindVision;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfMagicMapping;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTransmutation;
+import com.shatteredpixel.shatteredpixeldungeon.items.stones.Runestone;
+import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
+import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfMagicMissile;
+import com.shatteredpixel.shatteredpixeldungeon.plants.Earthroot;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.Relic;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.SummonStaff;
 import com.shatteredpixel.shatteredpixeldungeon.fork.living.FloorWeather;
@@ -57,7 +68,8 @@ public class ForkRecipes {
 	private static final ForkRecipe[] ALL = {
 			new FisherStewRecipe(), new CampFeastRecipe(), new CalmTeaRecipe(), new TreatRecipe(), new BaitRecipe(),
 			new OilRecipe(), new BarrelRecipe(), new RecastGems(), new MeltStaff(), new BladeOilRecipe(),
-			new HolyWaterRecipe(), new WeatherRecipe(), new GemCollar(), new MeltGear(), new MeltPiece()
+			new HolyWaterRecipe(), new WeatherRecipe(), new GemCollar(), new MeltGear(), new MeltPiece(),
+			new BookRecipe(), new BarricadeRecipe(), new XRayRecipe(), new EvolutionRecipe()
 	};
 
 	//Recipe.findRecipes
@@ -276,6 +288,49 @@ public class ForkRecipes {
 				if (w != null) return WeatherBottle.of(w);
 			}
 			return null;
+		}
+	}
+
+	//------------------------------------------------------------------
+	// from ARranged Pixel Dungeon
+
+	private static class BookRecipe extends Parts {
+		{ need = new int[]{ 1 }; cost = 5; features = new ForkSettings.Feature[]{ ForkSettings.Feature.SPELL_BOOKS }; }
+		@Override boolean is( int part, Item i ){
+			return i instanceof Wand && Books.from(i) != null && !i.cursed;
+		}
+		@Override public Item sampleOutput( ArrayList<Item> ingredients ){
+			return Books.from(ingredients.get(0));
+		}
+	}
+
+	private static class BarricadeRecipe extends Parts {
+		{ need = new int[]{ 1, 1 }; cost = 2; features = new ForkSettings.Feature[]{ ForkSettings.Feature.MOD_SPELLS }; }
+		@Override boolean is( int part, Item i ){
+			return part == 0 ? i instanceof Earthroot.Seed : i instanceof Runestone;
+		}
+		@Override public Item sampleOutput( ArrayList<Item> ingredients ){
+			return new Barricade().quantity(3);
+		}
+	}
+
+	private static class XRayRecipe extends Parts {
+		{ need = new int[]{ 1, 1 }; cost = 3; features = new ForkSettings.Feature[]{ ForkSettings.Feature.MOD_SPELLS }; }
+		@Override boolean is( int part, Item i ){
+			return part == 0 ? i instanceof ScrollOfMagicMapping : i instanceof PotionOfMindVision;
+		}
+		@Override public Item sampleOutput( ArrayList<Item> ingredients ){
+			return new XRay().quantity(4);
+		}
+	}
+
+	private static class EvolutionRecipe extends Parts {
+		{ need = new int[]{ 1, 10 }; cost = 8; features = new ForkSettings.Feature[]{ ForkSettings.Feature.MOD_SPELLS }; }
+		@Override boolean is( int part, Item i ){
+			return part == 0 ? i instanceof ScrollOfTransmutation : i instanceof LiquidMetal;
+		}
+		@Override public Item sampleOutput( ArrayList<Item> ingredients ){
+			return new WeaponEvolution();
 		}
 	}
 
@@ -514,6 +569,11 @@ public class ForkRecipes {
 		show(list, new WeatherRecipe(), new PotionOfStormClouds(), new Icecap.Seed());
 		show(list, new WeatherRecipe(), new PotionOfStormClouds(), new Firebloom.Seed());
 		show(list, new WeatherRecipe(), new PotionOfStormClouds(), new Blindweed.Seed());
+		list.add(null);
+		show(list, new BookRecipe(), new WandOfMagicMissile());
+		show(list, new BarricadeRecipe(), new Earthroot.Seed(), new Runestone.PlaceHolder());
+		show(list, new XRayRecipe(), new ScrollOfMagicMapping(), new PotionOfMindVision());
+		show(list, new EvolutionRecipe(), new ScrollOfTransmutation(), new LiquidMetal().quantity(10));
 		list.add(null);
 		show(list, new RecastGems(), differentGems());
 		show(list, new BladeOilRecipe(), carriedGem(true), new GooBlob());

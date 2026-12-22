@@ -64,6 +64,7 @@ public class ForkChanges {
 		add(changes, new ItemSprite(ItemSpriteSheet.FORK_RELIC), "npcs");
 		add(changes, new ItemSprite(ItemSpriteSheet.WAND_BLINK), "items");
 		add(changes, new ItemSprite(ItemSpriteSheet.FORK_GEM_RUBY), "gems");
+		add(changes, new ItemSprite(ItemSpriteSheet.FORK_BOOK_FIRE), "crossmods");
 		add(changes, Icons.SKULL.get(), "enemies");
 		add(changes, Icons.COMPASS.get(), "living");
 		add(changes, new ItemSprite(ItemSpriteSheet.FORK_FISHING_ROD), "fate");

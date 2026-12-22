@@ -105,11 +105,13 @@ public class ForkHooks {
 		com.shatteredpixel.shatteredpixeldungeon.fork.allies.PetFlight.comeBack();
 		com.shatteredpixel.shatteredpixeldungeon.fork.quests.StartGift.check(hero);
 		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame.check(hero);
+		com.shatteredpixel.shatteredpixeldungeon.fork.items.Extras.levelSwitched(hero);
 	}
 
 	//GameScene, first visit to a floor: announce the fork's floor feelings
 	public static void floorEntered(){
 		ForkFeelings.announce();
+		com.shatteredpixel.shatteredpixeldungeon.fork.items.Extras.floorEntered();
 		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.slippedIn(Dungeon.hero, true);
 		com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModClasses.floorEntered(Dungeon.hero);
 		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Heirloom.announce();
@@ -152,6 +154,7 @@ public class ForkHooks {
 		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.mobDied(mob, cause);
 		com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.mobDied(mob, cause);
 		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame.mobDied(mob);
+		com.shatteredpixel.shatteredpixeldungeon.fork.items.Extras.mobDied(mob, cause);
 		Relic.onMobDeath(mob, cause);
 		com.shatteredpixel.shatteredpixeldungeon.fork.mobs.SoulEater.soulReleased(mob);
 		gemDrop(mob, cause);
@@ -226,6 +229,7 @@ public class ForkHooks {
 		damage = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.attackProc(hero, enemy, damage);
 		damage = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.attackProc(hero, enemy, damage);
 		damage = com.shatteredpixel.shatteredpixeldungeon.fork.fate.Uniques.attackProc(hero, enemy, damage);
+		damage = com.shatteredpixel.shatteredpixeldungeon.fork.items.Extras.attackProc(hero, enemy, damage);
 		return com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.attackProc(hero, enemy, damage);
 	}
 
@@ -238,6 +242,7 @@ public class ForkHooks {
 		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.incomingDamage(hero, dmg, src);
 		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.incomingDamage(hero, dmg);
 		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.fate.Uniques.incomingDamage(hero, dmg, src);
+		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.items.Extras.incomingDamage(hero, dmg, src);
 		return com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.incomingDamage(hero, dmg, src);
 	}
 

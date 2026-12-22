@@ -149,11 +149,13 @@ public class WndRouteMap extends Window {
 			int main = RouteMap.code(top + i, 0);
 			float rowY = y + i*ROW;
 			linkUp(main, mainX, rowY);
-			for (int b : new int[]{1, EchoLevel.BRANCH}){
+			float x = sideX;
+			for (int b : new int[]{1, EchoLevel.BRANCH, com.shatteredpixel.shatteredpixeldungeon.fork.temple.TempleLevel.BRANCH}){
 				int side = RouteMap.code(top + i, b);
 				if (RouteMap.visited(side)){
-					line(sideX, rowY + NODE_H/2f, mainX, rowY + NODE_H/2f, true);
-					node(side, sideX, rowY);
+					line(x, rowY + NODE_H/2f, mainX, rowY + NODE_H/2f, true);
+					node(side, x, rowY);
+					x += 6; //two side places on the same floor
 				}
 			}
 			node(main, mainX, rowY);
@@ -373,6 +375,8 @@ public class WndRouteMap extends Window {
 		if (z != null) return RouteMap.state(floor) == State.AHEAD ? text("alternate") : Messages.get(ForkZones.class, "name_" + z.id);
 		if (Abyss.is(b)) return text("abyss");
 		if (b == EchoLevel.BRANCH) return text("echo");
+		if (b == com.shatteredpixel.shatteredpixeldungeon.fork.temple.TempleLevel.BRANCH) return text(d % 5 == 0 ? "rival" : "temple");
+		if (b == com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush.BRANCH) return text("rush");
 		if (b == 1) return text(d <= 15 ? "mine" : "vault");
 		if (ForkRegions.isRegionBranch(b)) return text("region_" + ForkRegions.regionOf(b));
 		if (d >= 26) return text("last");
@@ -415,7 +419,7 @@ public class WndRouteMap extends Window {
 		if (RouteMap.visited(floor)){
 			StringBuilder notes = new StringBuilder();
 			for (Notes.Record rec : Notes.getRecords(ForkRegions.noteDepth(d, b))){
-				if (zone != null || b == 1 || b == EchoLevel.BRANCH) break;
+				if (zone != null || b == 1 || b == EchoLevel.BRANCH || b == com.shatteredpixel.shatteredpixeldungeon.fork.temple.TempleLevel.BRANCH) break;
 				if (rec instanceof Notes.KeyRecord) continue;
 				notes.append("\n_-_ ").append(Messages.titleCase(rec.title()));
 			}

@@ -35,6 +35,8 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Random;
 
+import java.util.ArrayList;
+
 /** A shield may block a hit, which halves its damage. Weapons that need both hands get in its way. */
 public abstract class Shield extends Gear {
 
@@ -75,7 +77,42 @@ public abstract class Shield extends Gear {
 		return w instanceof MeleeWeapon && (((MeleeWeapon) w).RCH > 1 || ((MeleeWeapon) w).DLY > 1f);
 	}
 
+	//turns before it can parry again, and how hard the answer hits
+	int parryRest(){
+		return Parry.REST;
+	}
+
+	float riposte(){
+		return 1f;
+	}
+
+	@Override
+	public ArrayList<String> actions( Hero hero ){
+		ArrayList<String> actions = super.actions(hero);
+		if (isEquipped(hero) && Parry.on()) actions.add(Parry.AC_PARRY);
+		return actions;
+	}
+
+	//in a quickslot, a worn shield parries
+	@Override
+	public String defaultAction(){
+		return Dungeon.hero != null && isEquipped(Dungeon.hero) && Parry.on() ? Parry.AC_PARRY : super.defaultAction();
+	}
+
+	@Override
+	public String actionName( String action, Hero hero ){
+		return action.equals(Parry.AC_PARRY) ? Messages.get(Parry.class, "ac_parry") : super.actionName(action, hero);
+	}
+
+	@Override
+	public void execute( Hero hero, String action ){
+		super.execute(hero, action);
+		if (action.equals(Parry.AC_PARRY) && isEquipped(hero)) Parry.raise(hero, this);
+	}
+
 	int block( Hero hero, int dmg, Object src, boolean magic ){
+		int parried = Parry.parry(hero, this, dmg, src, magic);
+		if (parried >= 0) return parried;
 		if (hero.paralysed > 0 || (magic ? !blocksMagic() || cursed : !(src instanceof Char))) return dmg;
 		float chance = blockChance(buffedLvl());
 		if (GearSet.pieces(hero, GearSet.SENTINEL) >= 3) chance += 10;
@@ -95,6 +132,7 @@ public abstract class Shield extends Gear {
 	protected String effectText( int lvl ){
 		return Messages.get(Shield.class, "block", Math.round(blockChance(lvl)))
 				+ (Dungeon.hero != null && twoHanded(Dungeon.hero) ? " " + Messages.get(Shield.class, "two_handed") : "")
-				+ "\n\n" + Messages.get(this, "effect", Math.round(effect(lvl)));
+				+ "\n\n" + Messages.get(this, "effect", Math.round(effect(lvl)))
+				+ (Parry.on() ? "\n\n" + Messages.get(Parry.class, "how", parryRest()) : "");
 	}
 }

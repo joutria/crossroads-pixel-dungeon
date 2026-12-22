@@ -30,6 +30,7 @@ public abstract class EchoBoss extends Mob {
 	@Override
 	public void die( Object cause ) {
 		super.die(cause);
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush.in()) return; //the rush has its own rewards
 		ForkQuests.set("echo_" + Dungeon.depth, 2);
 		ForkQuests.finish("echo_" + Dungeon.depth);
 		Dungeon.level.drop(new EchoShard(), pos).sprite.drop();

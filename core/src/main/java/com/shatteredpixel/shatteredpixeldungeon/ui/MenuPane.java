@@ -109,7 +109,7 @@ public class MenuPane extends Component {
 				super.onClick();
 
 				//fork: the floor number opens the route map; its current floor describes the feeling
-				if (com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteMap.on()){
+				if (com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteMap.on() && !com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush.in()){
 					GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.fork.route.WndRouteMap());
 					return;
 				}

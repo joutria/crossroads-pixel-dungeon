@@ -79,6 +79,12 @@ public class Chains extends Group {
 		}
 	}
 
+	//fork: the vine rope is green
+	public Chains tint( int color ){
+		for (Image c : chains) c.hardlight(color);
+		return this;
+	}
+
 	@Override
 	public void update() {
 		if ((spent += Game.elapsed) > duration) {

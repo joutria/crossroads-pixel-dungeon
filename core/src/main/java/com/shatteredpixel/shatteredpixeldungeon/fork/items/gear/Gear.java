@@ -227,14 +227,27 @@ public abstract class Gear extends EquipableItem {
 	public static final Class<?>[] SHIELDS = {
 			Buckler.class, BracedShield.class, RoyalShield.class, RuneShield.class, ChaosShield.class };
 
-	public static Class<?>[] all(){
-		Class<?>[] all = Arrays.copyOf(HELMETS, HELMETS.length + SHIELDS.length);
-		System.arraycopy(SHIELDS, 0, all, HELMETS.length, SHIELDS.length);
+	//from Cursed Pixel Dungeon, with the switch for parrying
+	public static final Class<?>[] CURSED_SHIELDS = {
+			ThornShield.class, MidasShield.class, MirrorShield.class, PlagueShield.class,
+			SorcererShield.class, PanicShield.class, TitanShield.class, ParryingDagger.class };
+
+	private static Class<?>[] shields(){
+		return Parry.on() ? join(SHIELDS, CURSED_SHIELDS) : SHIELDS;
+	}
+
+	private static Class<?>[] join( Class<?>[] a, Class<?>[] b ){
+		Class<?>[] all = Arrays.copyOf(a, a.length + b.length);
+		System.arraycopy(b, 0, all, a.length, b.length);
 		return all;
 	}
 
+	public static Class<?>[] all(){
+		return join(HELMETS, join(SHIELDS, CURSED_SHIELDS));
+	}
+
 	public static Gear randomGear(){
-		return (Gear) randomOf(Random.Int(2) == 0 ? HELMETS : SHIELDS).random();
+		return (Gear) randomOf(Random.Int(2) == 0 ? HELMETS : shields()).random();
 	}
 
 	private static Gear randomOf( Class<?>[] pool ){
@@ -261,7 +274,7 @@ public abstract class Gear extends EquipableItem {
 
 	//ScrollOfTransmutation: another piece for the same slot
 	public static Gear transmute( Gear from ){
-		Class<?>[] pool = from instanceof Helmet ? HELMETS : SHIELDS;
+		Class<?>[] pool = from instanceof Helmet ? HELMETS : shields();
 		Gear to;
 		do {
 			to = randomOf(pool);
@@ -350,6 +363,7 @@ public abstract class Gear extends EquipableItem {
 	public static void mobDied( Mob mob, Object cause ){
 		Hero hero = Dungeon.hero;
 		if (hero == null || !hero.isAlive() || mob.alignment != Char.Alignment.ENEMY || cause != hero || !on()) return;
+		MidasShield.killed(mob, effectOf(shield(hero), MidasShield.class));
 		if (GearSet.pieces(hero, GearSet.WARLORD) >= 4
 				|| (holyFoe(mob) && GearSet.pieces(hero, GearSet.CRUSADER) >= 4)){
 			heal(hero, Math.max(1, Math.round(hero.HT * 0.04f)));
@@ -383,7 +397,9 @@ public abstract class Gear extends EquipableItem {
 
 	//Hero.speed
 	public static float speedMulti( Hero hero ){
-		return on() && GearSet.pieces(hero, GearSet.HUNTER) >= 4 ? 1.1f : 1f;
+		if (!on()) return 1f;
+		float multi = GearSet.pieces(hero, GearSet.HUNTER) >= 4 ? 1.1f : 1f;
+		return hero.belongings.shield() instanceof TitanShield ? multi * (1f - TitanShield.SLOWER / 100f) : multi;
 	}
 
 	//AllyProgress.damageMulti

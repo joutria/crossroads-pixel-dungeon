@@ -168,6 +168,12 @@ public class WndDevMenu extends Window {
 		confirmButton("echo_here", new Runnable() { public void run() {
 			DevMenu.openEchoHere();
 		}});
+		confirmButton("temple_here", new Runnable() { public void run() {
+			DevMenu.openTempleHere();
+		}});
+		confirmButton("rival_here", new Runnable() { public void run() {
+			DevMenu.openRivalHere();
+		}});
 		confirmButton("perk", new Runnable() { public void run() {
 			DevMenu.offerPerk();
 		}});

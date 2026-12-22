@@ -18,6 +18,10 @@ public class PuddleParticle extends PixelParticle {
 	private static final int[] ICE     = { 0xA9DDF5, 0xC4EBFA, 0x8CCBEA };
 	private static final int ICE_SHINE = 0xFFFFFF;
 
+	private static final int[] ACID    = { 0x4E8C14, 0x6CB31F, 0x3F7411 };
+	private static final int ACID_SHINE = 0xD6FF7A;
+
+	public static final Emitter.Factory ACID_FACTORY = factory(ACID, ACID_SHINE, 0.65f);
 	public static final Emitter.Factory OIL_FACTORY = factory(OIL, OIL_SHINE, 0.75f);
 	public static final Emitter.Factory ICE_FACTORY = factory(ICE, ICE_SHINE, 0.5f);
 

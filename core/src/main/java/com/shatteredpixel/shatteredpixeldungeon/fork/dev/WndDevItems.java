@@ -139,6 +139,15 @@ public class WndDevItems extends Window {
 
 		addGroup(grid, "cat_gear", new ArrayList<Class<?>>(Arrays.asList(com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.all())));
 
+		ArrayList<Class<?>> books = new ArrayList<Class<?>>(Arrays.asList(com.shatteredpixel.shatteredpixeldungeon.fork.items.books.Books.ALL));
+		books.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.VineRope.class);
+		books.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.spells.Barricade.class);
+		books.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.spells.XRay.class);
+		books.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.spells.WeaponEvolution.class);
+		addGroup(grid, "cat_books", books);
+
+		addGroup(grid, "cat_pendants", new ArrayList<Class<?>>(Arrays.asList(com.shatteredpixel.shatteredpixeldungeon.fork.items.DragonPendant.ALL)));
+
 		addGroup(grid, "cat_mod_bombs", new ArrayList<Class<?>>(Arrays.asList(
 				com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs.WebBomb.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs.DizzyBomb.class,

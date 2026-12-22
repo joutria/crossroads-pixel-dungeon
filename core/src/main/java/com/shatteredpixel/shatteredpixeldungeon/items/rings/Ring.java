@@ -370,6 +370,7 @@ public class Ring extends KindofMisc {
 				&& spiritForm.ring().buffClass == type){
 			bonus += spiritForm.ring().soloBonus();
 		}
+		bonus += com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets.ringBonus(target, type); //fork: gem necklace
 		return bonus;
 	}
 
@@ -385,6 +386,7 @@ public class Ring extends KindofMisc {
 				&& target.buff(SpiritForm.SpiritFormBuff.class).ring().buffClass == type){
 			bonus += target.buff(SpiritForm.SpiritFormBuff.class).ring().soloBuffedBonus();
 		}
+		bonus += com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets.ringBonus(target, type); //fork: gem necklace
 		return bonus;
 	}
 

@@ -53,6 +53,7 @@ public class ForkFloor {
 			ForkWorld.decorate(level);
 		}
 		if (level instanceof RegularLevel) com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.place(level);
+		if (level instanceof RegularLevel) com.shatteredpixel.shatteredpixeldungeon.fork.items.Extras.place(level);
 
 		if (!(level instanceof RegularLevel) || Dungeon.branch != 0){
 			com.shatteredpixel.shatteredpixeldungeon.fork.living.Living.decorate(level); //the new regions; it skips side areas by itself

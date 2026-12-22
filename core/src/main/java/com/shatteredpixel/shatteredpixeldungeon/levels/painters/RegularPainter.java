@@ -219,7 +219,7 @@ public abstract class RegularPainter extends Painter {
 				int door = d.x + d.y * l.width();
 				
 				if (d.type == Room.Door.Type.REGULAR){
-					if (Random.Float() < hiddenDoorChance) {
+					if (Random.Float() < hiddenDoorChance || com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets.hideDoor()) { //fork: suspicious key
 						d.type = Room.Door.Type.HIDDEN;
 						//all standard rooms must have an unbroken path to all other standard rooms
 						if (l.feeling != Level.Feeling.SECRETS){

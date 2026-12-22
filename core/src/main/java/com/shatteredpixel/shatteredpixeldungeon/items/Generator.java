@@ -958,6 +958,7 @@ public class Generator {
 				}
 
 				//pre-v3.3.0 conversion for artifacts (addition of tome and key)
+				if (cat == Category.ARTIFACT && probs.length != cat.defaultProbs.length && ForkLoot.olderArtifacts(probs, cat.probs)) continue; //fork: artifacts added since that save
 				if (cat == Category.ARTIFACT && probs.length != cat.defaultProbs.length){
 					int keyIDX = 9;
 					int j = 0;

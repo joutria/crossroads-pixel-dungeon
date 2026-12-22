@@ -353,7 +353,8 @@ public class Sockets {
 		switch (k){
 			case SAPPHIRE: return Messages.get(Sockets.class, key, procChance(s), (1 + 2 * s) * mult);
 			case AMETHYST: return Messages.get(Sockets.class, key, procChance(s), Math.round(Math.min(50, 10 * s * mult)));
-			default:       return Messages.get(Sockets.class, key, procChance(s));
+			//resonance adds something of its own to these, told only when it applies
+			default:       return Messages.get(Sockets.class, res ? key + "_res" : key, procChance(s));
 		}
 	}
 

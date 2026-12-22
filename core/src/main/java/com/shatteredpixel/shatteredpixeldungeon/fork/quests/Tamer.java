@@ -36,6 +36,7 @@ public class Tamer extends QuestNPC {
 			}, txt("opt_adopt"), txt("opt_later"));
 			return;
 		}
+		onlyIf(Dungeon.gold >= RIVER_PRICE, Dungeon.gold >= rarePrice());
 		ask(txt("hello") + "\n\n" + txt("gold", Dungeon.gold), new OptionHandler() {
 			@Override
 			public void onPick( int index ) {
@@ -62,6 +63,10 @@ public class Tamer extends QuestNPC {
 		opts[SPECIES.length] = txt("opt_bye");
 		GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions(sprite(),
 				Messages.titleCase(name()), txt("shop_intro") + "\n\n" + txt("gold", Dungeon.gold), opts){
+			@Override
+			protected boolean enabled( int index ) {
+				return index >= SPECIES.length || (Dungeon.gold >= petPrice(index) && Pet.count() < 2);
+			}
 			@Override
 			protected boolean hasInfo( int index ) {
 				return index < SPECIES.length;

@@ -304,3 +304,20 @@ one-line hooks marked `//fork:`.
   quarter of the particles.
 - To add an NPC: one line in `ForkQuests.Npc`, a floor in `pickExtra`, a switch in `ForkSettings` and its texts.
   `ForkWorld` places it and the journal lists it.
+
+## Interface and accessibility pass (from the audit Jose approved 2026-12-22)
+- `fork/ui/WindowScroll`: any window taller than the screen scrolls (drag or mouse wheel) instead of being cut off.
+  Hooks in `Window` (resize, update, destroy) and `Button.releasePressed`. Windows that fit are untouched, and
+  `WndTabbed` keeps its own layout. `WndOptions` buttons grow with their text.
+- Pets wear clothes (asked by Jose): `fork/fate/PetSprites` and `custom/pet_*.png`, the animals' own sheets with a few
+  pixels changed (rat neckerchief, crab boots and headscarf, bat bandana, salamander collar, spider vest, snake scarf).
+- `fork/allies/AllyMark`: blue ring under every ally (hook in `CharSprite.draw`). Switch ALLY_MARKS.
+- Oil and ice are drawn as covered tiles (`PuddleParticle`); oil, ice and mud now lie under creatures and items
+  (`ForkBlobs.onFloor`, hook in `GameScene.addBlobSprite`).
+- `SocketMarks`: one shape per gem kind (`custom/gem_marks.png`), white dots for the grade.
+- `fork/ui/ForkGuide`: guide pages for the fork's systems in the journal's guide tab (hook in `WndJournal.GuideTab`).
+  Not part of `Document`, so they need no finding and do not change badges.
+- "New content" window (`WndForkSettings`): entry in the in-game menu, "Restore defaults", and * on what only
+  affects new games. New group "Interface" with ALLY_MARKS and BIG_NUMBERS (`fork/ui/HudText`, off by default).
+- `QuestNPC.onlyIf`: options you cannot pay for are shown disabled.
+- The pressure bar has a larger touch area, and gem descriptions are shorter.

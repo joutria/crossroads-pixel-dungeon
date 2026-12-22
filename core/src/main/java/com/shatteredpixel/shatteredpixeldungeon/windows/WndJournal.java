@@ -280,6 +280,7 @@ public class WndJournal extends WndTabbed {
 				}
 				list.addItem(item);
 			}
+			com.shatteredpixel.shatteredpixeldungeon.fork.ui.ForkGuide.addTo(list); //fork: pages for the fork's systems
 
 			list.setRect(x, y, width, height);
 		}

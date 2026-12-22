@@ -34,7 +34,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Charm;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Chill;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Corrosion;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Frost;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hunger;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Poison;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Terror;
@@ -42,109 +41,147 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyOrders;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.GearSet;
+import com.shatteredpixel.shatteredpixeldungeon.fork.living.Factions;
+import com.shatteredpixel.shatteredpixeldungeon.fork.living.Masteries;
 import com.shatteredpixel.shatteredpixeldungeon.items.KindOfWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfMagicMissile;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
-import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
-import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollPane;
-import com.watabou.noosa.ui.Component;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
+import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIcon;
+import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 
 /**
- * An extra tab in the hero window (WndHero): combat numbers, hunger, and how much the hero
- * resists each element and mental effect, all worked out from what they wear and their buffs.
+ * An extra tab in the hero window (WndHero): combat numbers, equipment sets, how much the hero resists each element
+ * and mental effect, weapon masteries and factions, all worked out from what they wear and their buffs.
  */
-public class HeroDetails extends Component {
+public class HeroDetails extends StatList {
 
-	private ScrollPane pane;
-	private Component content;
-	private RenderedTextBlock text;
-
-	@Override
-	protected void createChildren() {
-		content = new Component();
-		text = PixelScene.renderTextBlock(6);
-		content.add(text);
-		pane = new ScrollPane(content);
-		add(pane);
-	}
+	//our own icon, in the sheet kept for forks: SPD has no effect icon for lightning
+	private static final int LIGHTNING = BuffIndicator.CUST;
 
 	public void refresh(){
-		text.text(build(Dungeon.hero));
-	}
-
-	@Override
-	protected void layout() {
-		refresh();
-		text.maxWidth((int) width);
-		text.setPos(0, 0);
-		content.setSize(width, text.height() + 2);
-		pane.setRect(x, y, width, height);
-		pane.scrollTo(0, 0);
+		clearRows();
+		Hero hero = Dungeon.hero;
+		if (hero != null) build(hero);
+		layout();
+		toTop();
 	}
 
 	private static String t( String key, Object... args ){
 		return Messages.get(HeroDetails.class, key, args);
 	}
 
-	private static String line( String label, String value ){
-		return "_" + label + ":_ " + value + "\n";
+	static IconSource buff( int icon ){
+		return () -> new BuffIcon(icon, true);
 	}
 
-	public static String build( Hero hero ){
-		if (hero == null) return "";
-		StringBuilder s = new StringBuilder();
+	static IconSource item( int image ){
+		return () -> new ItemSprite(image);
+	}
 
-		if (com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame.on()) s.append(com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame.describe()).append("\n\n");
-		s.append(t("combat")).append("\n");
+	private Row stat( String key, int icon, String value ){
+		return cell(buff(icon), t(key), value, t(key + "_info"));
+	}
+
+	private void build( Hero hero ){
+		header(t("combat"));
 		KindOfWeapon w = hero.belongings.attackingWeapon();
-		if (w != null) s.append(line(t("damage"), w.min() + "-" + w.max()));
-		else s.append(line(t("damage"), "1-" + Math.max(hero.STR() - 8, 1)));
-		s.append(line(t("accuracy"), safe(() -> hero.attackSkill(null))));
-		s.append(line(t("evasion"), safe(() -> hero.defenseSkill(null))));
+		stat("damage", BuffIndicator.WEAPON, w != null ? w.min() + "-" + w.max() : "1-" + Math.max(hero.STR() - 8, 1));
 		Armor a = hero.belongings.armor();
-		s.append(line(t("armor"), a != null ? a.DRMin() + "-" + a.DRMax() : "0"));
-		int gear = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.armorMax(hero);
-		if (gear > 0) s.append(line(t("gear"), "0-" + gear));
-		s.append(line(t("attack_speed"), pct(1f / Math.max(0.01f, hero.attackDelay()))));
-		s.append(line(t("move_speed"), pct(hero.speed())));
-		s.append(line(t("stealth"), String.format(java.util.Locale.ENGLISH, "%.1f", hero.stealth())));
-		s.append(line(t("sight"), Integer.toString(hero.viewDistance)));
-
-		Hunger h = hero.buff(Hunger.class);
-		if (h != null){
-			int full = Math.max(0, Math.round(100f * (1f - h.hunger() / Hunger.STARVING)));
-			String state = h.isStarving() ? t("starving") : (h.hunger() >= Hunger.HUNGRY ? t("hungry") : t("fed"));
-			s.append(line(t("hunger"), state + " (" + full + "%)"));
-		}
-		Pressure p = Pressure.get(hero);
-		if (p != null && Pressure.active()) s.append(line(t("pressure"), Math.round(p.value()) + "%"));
+		stat("armor", BuffIndicator.ARMOR, a != null ? a.DRMin() + "-" + a.DRMax() : "0");
+		stat("accuracy", BuffIndicator.INVERT_MARK, safe(() -> hero.attackSkill(null)));
+		stat("evasion", BuffIndicator.LEVITATION, safe(() -> hero.defenseSkill(null)));
+		speed("attack_speed", BuffIndicator.DUEL_DANCE, 1f / Math.max(0.01f, hero.attackDelay()));
+		speed("move_speed", BuffIndicator.HASTE, hero.speed());
+		stat("stealth", BuffIndicator.INVISIBLE, String.format(java.util.Locale.ENGLISH, "%.1f", hero.stealth()));
+		stat("sight", BuffIndicator.FORESIGHT, t("tiles", hero.viewDistance));
+		int gear = Gear.armorMax(hero);
+		if (gear > 0) stat("gear", BuffIndicator.SEAL_SHIELD, "0-" + gear);
 		int allies = AllyOrders.allies().size();
-		if (allies > 0) s.append(line(t("allies"), Integer.toString(allies)));
+		if (allies > 0) cell(item(ItemSpriteSheet.FORK_WHISTLE), t("allies"), Integer.toString(allies), t("allies_info"));
 
-		String sets = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.GearSet.active(hero);
-		if (!sets.isEmpty()) s.append("\n").append(t("sets")).append("\n").append(sets);
-		if (com.shatteredpixel.shatteredpixeldungeon.fork.living.Masteries.on()) s.append("\n").append(t("masteries")).append("\n").append(com.shatteredpixel.shatteredpixeldungeon.fork.living.Masteries.summary());
-		if (com.shatteredpixel.shatteredpixeldungeon.fork.living.Factions.on()) s.append("\n").append(t("factions")).append("\n").append(com.shatteredpixel.shatteredpixeldungeon.fork.living.Factions.summary());
+		boolean titled = false;
+		for (GearSet set : GearSet.values()){
+			int n = GearSet.pieces(hero, set);
+			if (n < 2) continue;
+			if (!titled) header(t("sets"));
+			titled = true;
+			IconSource icon = item(hero.belongings.helmet() != null ? hero.belongings.helmet().image() : hero.belongings.shield().image());
+			line(icon, set.title(), t("pieces", n), set.detail(n)).bar(n / 4f, GREAT);
+		}
 
-		s.append("\n").append(t("resistances")).append("\n");
-		s.append(line(t("res_fire"), res(hero, Burning.class)));
-		s.append(line(t("res_cold"), res(hero, Frost.class, Chill.class)));
-		s.append(line(t("res_shock"), res(hero, Electricity.class)));
-		s.append(line(t("res_poison"), res(hero, Poison.class, ToxicGas.class)));
-		s.append(line(t("res_acid"), res(hero, Corrosion.class)));
-		s.append(line(t("res_magic"), res(hero, WandOfMagicMissile.class)));
-		s.append("\n").append(t("mental")).append("\n");
-		s.append(line(t("res_fear"), res(hero, Terror.class)));
-		s.append(line(t("res_charm"), res(hero, Charm.class)));
-		s.append(line(t("res_rage"), res(hero, Amok.class)));
-		s.append(line(t("res_dizzy"), res(hero, Vertigo.class)));
-		s.append(line(t("res_paralysis"), res(hero, Paralysis.class)));
-		s.append(line(t("res_blind"), res(hero, Blindness.class)));
-		s.append(line(t("res_weak"), res(hero, Weakness.class)));
-		s.append("\n").append(t("res_note"));
-		return s.toString();
+		header(t("resistances"));
+		res(hero, "res_fire", BuffIndicator.FIRE, Burning.class);
+		res(hero, "res_cold", BuffIndicator.FROST, Frost.class, Chill.class);
+		res(hero, "res_shock", LIGHTNING, Electricity.class);
+		res(hero, "res_poison", BuffIndicator.POISON, Poison.class, ToxicGas.class);
+		res(hero, "res_acid", BuffIndicator.OOZE, Corrosion.class);
+		res(hero, "res_magic", BuffIndicator.WAND, WandOfMagicMissile.class);
+
+		header(t("mental"));
+		res(hero, "res_fear", BuffIndicator.TERROR, Terror.class);
+		res(hero, "res_charm", BuffIndicator.HEART, Charm.class);
+		res(hero, "res_rage", BuffIndicator.AMOK, Amok.class);
+		res(hero, "res_dizzy", BuffIndicator.VERTIGO, Vertigo.class);
+		res(hero, "res_paralysis", BuffIndicator.PARALYSIS, Paralysis.class);
+		res(hero, "res_blind", BuffIndicator.BLINDNESS, Blindness.class);
+		res(hero, "res_weak", BuffIndicator.WEAKNESS, Weakness.class);
+
+		if (Masteries.on()){
+			header(t("masteries"));
+			//the ones you have started with their progress, then the rest in a smaller space
+			for (Masteries.Family f : Masteries.Family.values()){
+				if (Masteries.count(f) <= 0) continue;
+				line(item(icon(f)), Messages.titleCase(Masteries.name(f)), Masteries.progress(f), Masteries.detail(f))
+						.bar(Masteries.progressLevel(f), Masteries.rank(f) >= Masteries.MILESTONES.length ? GREAT : 0x66AAFF);
+			}
+			for (Masteries.Family f : Masteries.Family.values()){
+				if (Masteries.count(f) > 0) continue;
+				cell(item(icon(f)), Messages.titleCase(Masteries.name(f)), "0/" + Masteries.MILESTONES[0], Masteries.detail(f)).color(DIM);
+			}
+		}
+
+		if (Factions.on()){
+			header(t("factions"));
+			for (Factions.Faction f : Factions.Faction.values()){
+				int fame = Factions.fame(f);
+				int color = fame >= Factions.FRIEND ? GOOD : fame <= -Factions.FRIEND ? BAD : PLAIN;
+				//the bar grows from the middle: right if they like you, left if they don't
+				line(item(icon(f)), Messages.titleCase(Factions.name(f)), Factions.mood(f), Factions.detail(f))
+						.color(color).bar(0.5f, 0.5f + fame / (2f * Factions.LIMIT), fame >= 0 ? GOOD : BAD);
+			}
+		}
+	}
+
+	private static int icon( Masteries.Family f ){
+		switch (f){
+			case SWORDS:    return ItemSpriteSheet.SWORD;
+			case DAGGERS:   return ItemSpriteSheet.DAGGER;
+			case AXES:      return ItemSpriteSheet.HAND_AXE;
+			case MACES:     return ItemSpriteSheet.MACE;
+			case POLEARMS:  return ItemSpriteSheet.SPEAR;
+			case FISTS:     return ItemSpriteSheet.GLOVES;
+			case SHIELDS:   return ItemSpriteSheet.ROUND_SHIELD;
+			case WHIPS:     return ItemSpriteSheet.WHIP;
+			default:        return ItemSpriteSheet.CROSSBOW;
+		}
+	}
+
+	private static int icon( Factions.Faction f ){
+		switch (f){
+			case GNOLLS:    return ItemSpriteSheet.FORK_TOMAHAWK;
+			case DWARVES:   return ItemSpriteSheet.CROWN;
+			default:        return ItemSpriteSheet.BONES;
+		}
+	}
+
+	private void speed( String key, int icon, float multi ){
+		int pct = Math.round(multi * 100);
+		stat(key, icon, pct + "%").color(pct > 100 ? GOOD : pct < 100 ? BAD : PLAIN);
 	}
 
 	private interface IntSource { int get(); }
@@ -157,21 +194,20 @@ public class HeroDetails extends Component {
 		}
 	}
 
-	private static String pct( float multi ){
-		return Math.round(multi * 100) + "%";
-	}
-
-	private static String res( Hero hero, Class<?>... effects ){
+	private void res( Hero hero, String key, int icon, Class<?>... effects ){
 		float worst = 0f;
 		boolean immune = true;
 		for (Class<?> c : effects){
 			if (!hero.isImmune(c)) immune = false;
-			float r = hero.resist(c);
-			worst = Math.max(worst, r);
+			worst = Math.max(worst, hero.resist(c));
 		}
-		if (immune) return t("immune");
 		int cut = Math.round((1f - worst) * 100);
-		if (cut == 0) return t("normal");
-		return cut > 0 ? t("resist", cut) : t("weak", -cut);
+		String value;
+		int color;
+		if (immune)         { value = t("immune");       color = GREAT; }
+		else if (cut == 0)  { value = t("normal");       color = PLAIN; }
+		else if (cut > 0)   { value = t("resist", cut);  color = GOOD; }
+		else                { value = t("weak", -cut);   color = BAD; }
+		cell(buff(icon), t(key), value, t(key + "_info") + "\n\n" + t("res_note")).color(color);
 	}
 }

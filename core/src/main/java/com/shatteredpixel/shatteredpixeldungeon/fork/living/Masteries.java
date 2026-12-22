@@ -148,18 +148,26 @@ public class Masteries {
 		return dmg;
 	}
 
-	//hero window: only the families you have started
-	public static String summary(){
-		StringBuilder s = new StringBuilder();
-		for (Family f : Family.values()){
-			int n = count(f), rank = rank(f);
-			if (n <= 0) continue;
-			s.append("_").append(Messages.titleCase(name(f))).append(":_ ");
-			s.append(rank >= MILESTONES.length ? Messages.get(Masteries.class, "complete")
-					: Messages.get(Masteries.class, "progress", rank, n, MILESTONES[rank])).append("\n");
-			for (int r = 1; r <= rank; r++) s.append("  ").append(bonus(f, r)).append("\n");
-			if (rank < MILESTONES.length) s.append("  ").append(Messages.get(Masteries.class, "next", bonus(f, rank + 1))).append("\n");
+	//hero window: how far along the next rank is
+	public static String progress( Family f ){
+		int n = count(f), rank = rank(f);
+		return rank >= MILESTONES.length ? Messages.get(Masteries.class, "complete")
+				: Messages.get(Masteries.class, "progress", rank, n, MILESTONES[rank]);
+	}
+
+	public static float progressLevel( Family f ){
+		int rank = rank(f);
+		return rank >= MILESTONES.length ? 1f : count(f) / (float) MILESTONES[rank];
+	}
+
+	//hero window: the bonuses of each rank, with the ones you have highlighted
+	public static String detail( Family f ){
+		StringBuilder s = new StringBuilder(Messages.get(Masteries.class, "how", Messages.titleCase(name(f))));
+		int rank = rank(f);
+		for (int r = 1; r <= MILESTONES.length; r++){
+			String head = Messages.get(Masteries.class, "rank", r, MILESTONES[r - 1]);
+			s.append("\n\n").append(rank >= r ? "_" + head + "_" : head).append(" ").append(bonus(f, r));
 		}
-		return s.length() == 0 ? Messages.get(Masteries.class, "none") : s.toString();
+		return s.toString();
 	}
 }

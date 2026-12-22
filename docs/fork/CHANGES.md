@@ -325,6 +325,8 @@ one-line hooks marked `//fork:`.
 - Pets wear clothes (asked by Jose): `fork/fate/PetSprites` and `custom/pet_*.png`, the animals' own sheets with a few
   pixels changed (rat neckerchief, crab boots and headscarf, bat bandana, salamander collar, spider vest, snake scarf).
 - `fork/allies/AllyMark`: blue ring under every ally (hook in `CharSprite.draw`). Switch ALLY_MARKS.
+  Also a green ring under neutral characters you can talk to (`isCharacter`; switch NPC_MARKS). A new `QuestNPC`
+  gets it by itself; override `isObject` for altars and the like.
 - Oil and ice are drawn as covered tiles (`PuddleParticle`); oil, ice and mud now lie under creatures and items
   (`ForkBlobs.onFloor`, hook in `GameScene.addBlobSprite`).
 - `SocketMarks`: one shape per gem kind (`custom/gem_marks.png`), white dots for the grade.

@@ -1022,6 +1022,7 @@ azul en el suelo para que no los confundas con los salvajes.
 
 Cinco colgantes llaman a un pequeño dragón que crece contigo, obedece órdenes y tiene su propio árbol de habilidades. Aparecen
 desde el piso 5, y a veces los guarda un jefe. Si el dragón cae, su colgante lo llama de nuevo tras 250 turnos.
+Cada colgante que encuentras hace más probable el siguiente.
 
 <table>
 <tr>
@@ -1034,6 +1035,7 @@ desde el piso 5, y a veces los guarda un jefe. Si el dragón cae, su colgante lo
 </tr>
 <tr>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/DragonShadow.gif" alt="Dragón de sombra" width="72"><b>Dragón de sombra</b><br>Ciega y debilita.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/DragonFive.gif" alt="Dragón de Cinco Cabezotas" width="128"><b>Dragón de Cinco Cabezotas</b><br>Reúne los cinco colgantes y fusiónalos. Sus cabezas se turnan para echar los cinco alientos y tiene el doble de vida.</td>
 </tr>
 </table>
 

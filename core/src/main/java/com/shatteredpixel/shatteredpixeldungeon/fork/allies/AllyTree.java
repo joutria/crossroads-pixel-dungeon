@@ -130,6 +130,7 @@ public class AllyTree {
 		species("dragon_poison", Skill.VENOM,       Perk.VENOM_FANG,   Perk.PLAGUE);
 		species("dragon_ice",    Skill.WEB,         Perk.CRIPPLING,    Perk.HARD_SHELL);
 		species("dragon_shadow", Skill.SWOOP,       Perk.LIFESTEAL,    Perk.FRENZY);
+		species("dragon_five",   Skill.FIRE_BREATH, Perk.HARD_SHELL,   Perk.FRENZY);
 		species("bones",      Skill.BONE_BURST,  Perk.HARD_SHELL,   Perk.RENDING);
 	}
 

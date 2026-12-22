@@ -60,7 +60,7 @@ public class Extras {
 		Nods.place(level);
 		if (SpellBook.on() && (Dungeon.depth == 4 && Dungeon.branch == 0 || Random.Float() < 0.12f)) ForkFloor.dropSomewhere(level, Books.random());
 		if (VineRope.on() && Random.Float() < 0.2f) ForkFloor.dropSomewhere(level, new VineRope().random());
-		if (DragonPendant.on() && Dungeon.depth >= 5 && Random.Float() < 0.04f){
+		if (DragonPendant.on() && Dungeon.depth >= 5 && Random.Float() < DragonPendant.chance()){
 			DragonPendant p = DragonPendant.unfound();
 			if (p != null) ForkFloor.dropSomewhere(level, p);
 		}

@@ -446,6 +446,8 @@ From ARranged, Cursed and Magic Ling Pixel Dungeon (GPL-3.0), rewritten for this
 - `VineRope`, `trinkets/ForkTrinkets` (15), `spells/` (Barricade, XRay, WeaponEvolution).
 - `gear/Parry`: button on every shield; stops 75% (50% with a slow or long weapon) and strikes back; 5 turns of rest. 8 shields.
 - `wands/CursedWands` (6), `artifacts/cursed` (3), 5 more `fate/Uniques`, `DragonPendant` + `allies/Dragon` (uses AllyData).
+  The five pendants fuse into `DragonPendant.Five` (`Dragon.Kind.FIVE`, art in `custom/mods/dragon_five.png`); each one found adds 2% to the
+  chance of the next (4% per floor at first).
 - `fork/temple`: `TempleLevel` (branch 8), floors 7-9 and 17-19 or the next new one; `Chambers` has 13 kinds; `TempleThread` always leads out.
 - `fork/rivals`: `RivalBoss` warns with red cells before strong blows; `RivalArena` is branch 8 at depths 5, 15, 20 and 25.
 - `fork/rush` (branch 9, picked with `RushButton`): 19 stages, then endless with `Rush.mult`. A new boss is one line in `STAGES`.

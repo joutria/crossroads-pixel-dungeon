@@ -1,0 +1,36 @@
+# La guía del README
+
+El README lleva una guía ilustrada del juego. Tiene que contar siempre el juego que hay en `master`: si un cambio la
+deja vieja, el mismo PR la actualiza.
+
+## Qué obliga a tocarla
+
+| Si cambias | Revisa en el README |
+|---|---|
+| Héroes o subclases | "Héroes" y los números de la portada |
+| Regiones, pisos, jefes o enemigos (también su vida o su debilidad) | "El descenso", la tabla de regiones y "El Abismo" |
+| Zonas opcionales o cómo se abren | "Caminos alternos" |
+| Gemas, equipo, conjuntos, bastones, varitas, bombas, armas o artefactos | "Equipo y objetos" |
+| Mascotas, órdenes, mercenarios o NPC | "Mascotas y aliados" y "Personajes" |
+| Elementos, clima, presión, juramentos, fama, maestrías o bestiario | "Una mazmorra viva" |
+| El aspecto de una pantalla que sale en la guía | Su captura en `docs/guia/pantallas/` |
+| La versión base de SPD, la instalación o las descargas | "Base actual" y "El proyecto" |
+
+No hace falta tocarla por arreglos internos, ajustes pequeños de equilibrio que la guía no menciona ni textos sueltos.
+
+## Cómo escribirla
+
+- En español, con frases cortas y consejos útiles. Un enemigo o un objeto, una o dos frases.
+- Los nombres, la vida y los pisos se copian del juego, no de memoria: textos en
+  `core/src/main/assets/messages/` y pisos tal como se ven en pantalla.
+- Los enemigos van dentro de `<details>` para que la página no se haga eterna.
+
+## Imágenes
+
+Están en `docs/guia/`, en una carpeta por tipo. Salen del propio juego: sprites ampliados sin suavizar (GIF si se mueven)
+y capturas de pantalla en español.
+
+- **Sprites:** PNG o GIF con fondo transparente, ampliados un número entero de veces.
+- **Pantallas:** capturas de móvil en vertical, sin el menú de desarrollo.
+- **Regiones:** GIF de una escena con sus enemigos y sin interfaz.
+- Borra las imágenes que dejen de usarse.

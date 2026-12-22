@@ -154,6 +154,19 @@ public class Messages {
 	private static final String SPD_BIRTHDAY = "items.food.pasty.shattered_desc";
 	private static final String SPD_UPDATE = "scenes.welcomescene.update_msg";
 
+	//fork: SPD's name as each translation writes it, longest first
+	private static final String[] SPD_NAMES = {"破碎的像素地牢", "破碎像素地牢", "破碎地牢", "破碎像素地城",
+			"섀터드 픽셀 던전", "Shattered"};
+
+	private static String withForkName(String text){
+		for (String name : SPD_NAMES){
+			if (text.contains(name)){
+				text = text.replace(name, name.equals("Shattered") ? "Crossroads" : "Crossroads Pixel Dungeon");
+			}
+		}
+		return text;
+	}
+
 	private static String getFromBundle(String key){
 		String result;
 		for (I18NBundle b : bundles){
@@ -161,9 +174,8 @@ public class Messages {
 			//if it isn't the return string for no key found, return it
 			if (result.length() != key.length()+6 || !result.contains(key)){
 				//fork: the game's new name in every language. Credits and changelogs aren't message files
-				if (result.contains("Shattered") && !key.startsWith("fork.")
-						&& !key.equals(SPD_BIRTHDAY) && !key.equals(SPD_UPDATE)) {
-					result = result.replace("Shattered", "Crossroads");
+				if (!key.startsWith("fork.") && !key.equals(SPD_BIRTHDAY) && !key.equals(SPD_UPDATE)) {
+					result = withForkName(result);
 				}
 				return result;
 			}

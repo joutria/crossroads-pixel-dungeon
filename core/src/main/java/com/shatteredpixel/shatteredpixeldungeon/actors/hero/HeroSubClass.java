@@ -61,7 +61,24 @@ public enum HeroSubClass {
 	BONELORD(HeroIcon.CUST+5),
 
 	SCOUT(HeroIcon.CUST+6),
-	SHAMAN(HeroIcon.CUST+7);
+	SHAMAN(HeroIcon.CUST+7),
+
+	//fork: third subclasses for SPD's classes, from Renewed PD (see fork/classes/ThirdSubs)
+	KNIGHT(HeroIcon.CUST+20),
+	SCRIBE(HeroIcon.CUST+21),
+	CRAWLER(HeroIcon.CUST+22),
+	CHASER(HeroIcon.CUST+23),
+
+	//fork: classes from Remixed, Summoning and Rat King PD (see fork/classes/mods)
+	GUARDIAN(HeroIcon.CUST+24),
+	WITCHDOCTOR(HeroIcon.CUST+25),
+	SURGEON(HeroIcon.CUST+26),
+	PLAGUE_DOCTOR(HeroIcon.CUST+27),
+	EXORCIST(HeroIcon.CUST+28),
+	ORACLE(HeroIcon.CUST+29),
+	REAVER(HeroIcon.CUST+30),
+	OCCULTIST(HeroIcon.CUST+31),
+	KING(HeroIcon.CUST+32);
 
 	int icon;
 

@@ -249,6 +249,163 @@ public enum Talent {
 	VINE_REACH(116, 4), THORNY_VINES(117, 4), LASTING_ROOTS(181, 4),
 	FAR_STEP(57, 4), TAILWIND(121, 4), STEP_CHAIN(19, 4),
 
+	//fork: third subclasses
+	KNIGHT_DUEL(14, 3), KNIGHT_BULWARK(9, 3), KNIGHT_RIPOSTE(15, 3),
+	SCRIBE_RUNES(6, 3), SCRIBE_WARD(35, 3), SCRIBE_INK(37, 3),
+	CRAWLER_LONG(82, 3), CRAWLER_AMBUSH(75, 3), CRAWLER_SLIP(81, 3),
+	CHASER_SCENT(105, 3), CHASER_SECOND_WIND(118, 3), CHASER_TROPHY(110, 3),
+
+	//fork: classes from Remixed, Summoning and Rat King PD (see fork/classes/mods)
+	//gnoll 1
+	GNOLL_RAW_MEAL(2),
+	GNOLL_NOSE(1),
+	GNOLL_PACK_HUNTER(2),
+	GNOLL_THICK_HIDE(3),
+	//gnoll 2
+	GNOLL_FEAST(4),
+	GNOLL_THROWER(8),
+	GNOLL_BLOODLUST(7),
+	GNOLL_RUNNER(118),
+	GNOLL_LOOTER(77),
+	//gnoll 3
+	GNOLL_ECHO(20, 3),
+	GNOLL_SKULLCRACKER(10, 3),
+	//guardian
+	GUARD_WALL(9, 3),
+	GUARD_RETALIATE(23, 3),
+	GUARD_BROTHERS(184, 3),
+	//witchdoctor
+	WD_CURSE(86, 3),
+	WD_SPIRITS(82, 3),
+	WD_TOTEM(102, 3),
+	//doctor 1
+	DOC_BROTH(0),
+	DOC_DIAGNOSIS(2),
+	DOC_STEADY_HANDS(66),
+	DOC_BANDAGE(24),
+	//doctor 2
+	DOC_TONIC(36),
+	DOC_VACCINE(3),
+	DOC_ANATOMY(162),
+	DOC_DISTILL(5),
+	DOC_AUTOPSY(46),
+	//doctor 3
+	DOC_LONG_SLEEP(71, 3),
+	DOC_TRANSFUSION(47, 3),
+	//surgeon
+	SURG_PRECISION(75, 3),
+	SURG_ARTERY(162, 3),
+	SURG_FIELD(24, 3),
+	//plague doctor
+	PLAGUE_SPREAD(49, 3),
+	PLAGUE_WEAKEN(84, 3),
+	PLAGUE_HARVEST(50, 3),
+	//high priest 1
+	HP_FAST_MEAL(160),
+	HP_DISCERN(161),
+	HP_ZEAL(162),
+	HP_FAITH(163),
+	//high priest 2
+	HP_COMMUNION(164),
+	HP_SCRIPTURE(165),
+	HP_GUIDANCE(167),
+	HP_ASYLUM(163),
+	HP_PILGRIM(97),
+	//high priest 3
+	HP_LONG_BLESSING(168, 3),
+	HP_HOLY_FIRE(166, 3),
+	//exorcist
+	EXO_BANISH(169, 3),
+	EXO_BRAND(171, 3),
+	EXO_WRATH(179, 3),
+	//oracle
+	ORA_MENDING(174, 3),
+	ORA_GUARD(175, 3),
+	ORA_FORESIGHT(167, 3),
+	//conjurer 1
+	CONJ_MEAL(64),
+	CONJ_SCHOLAR(33),
+	CONJ_BOND(42),
+	CONJ_SHIELD(35),
+	//conjurer 2
+	CONJ_STUDY_MEAL(36),
+	CONJ_HASTE(78),
+	CONJ_VIGOR(48),
+	CONJ_ECHO(40),
+	CONJ_LINK(184),
+	//conjurer 3
+	CONJ_LEGION(75, 3),
+	CONJ_RECHARGE(38, 3),
+	//reaver
+	REAV_FRENZY(13, 3),
+	REAV_BLOOD(47, 3),
+	REAV_STEP(80, 3),
+	//occultist
+	OCC_BLAST(18, 3),
+	OCC_SOULS(46, 3),
+	OCC_HEX(86, 3),
+	//rat king 1
+	ROYAL_MEAL(0),
+	ROYAL_INTUITION(33),
+	ROYAL_TEMPER(2),
+	ROYAL_BARRIER(35),
+	//rat king 2
+	ROYAL_BANQUET(4),
+	ROYAL_BREW(5),
+	ROYAL_TREASURE(77),
+	ROYAL_SENSES(39),
+	ROYAL_ARMS(40),
+	//rat king 3
+	ROYAL_MIGHT(10, 3),
+	ROYAL_REACH(42, 3),
+	//king
+	CROWN_FIRST(215, 3),
+	CROWN_SECOND(216, 3),
+	CROWN_THIRD(217, 3),
+	//t4
+	HOWL_NUMBERS(20, 4),
+	HOWL_FANGS(21, 4),
+	HOWL_LASTING(23, 4),
+	STORM_REACH(113, 4),
+	STORM_EDGE(22, 4),
+	STORM_BLOOD(146, 4),
+	RITE_POWER(25, 4),
+	RITE_THIRST(184, 4),
+	RITE_LASTING(24, 4),
+	OP_PRECISION(149, 4),
+	OP_CUT(152, 4),
+	OP_RECOVERY(147, 4),
+	CLOUD_SIZE(50, 4),
+	CLOUD_WEAKNESS(84, 4),
+	CLOUD_MASK(51, 4),
+	ELIXIR_DOSE(24, 4),
+	ELIXIR_SHARE(87, 4),
+	ELIXIR_RUSH(118, 4),
+	NOVA_RADIUS(49, 4),
+	NOVA_LIGHT(50, 4),
+	NOVA_BLIND(120, 4),
+	SANCTUARY_SIZE(20, 4),
+	SANCTUARY_TIME(178, 4),
+	SANCTUARY_PEACE(51, 4),
+	VERDICT_POWER(149, 4),
+	VERDICT_CHAIN(148, 4),
+	VERDICT_MARK(179, 4),
+	CALL_NUMBERS(89, 4),
+	CALL_POWER(88, 4),
+	CALL_TIME(87, 4),
+	SWAP_REACH(57, 4),
+	SWAP_GUARD(51, 4),
+	SWAP_RUSH(53, 4),
+	SACRIFICE_BLAST(50, 4),
+	SACRIFICE_RADIUS(49, 4),
+	SACRIFICE_RETURN(53, 4),
+	WHIM_FIRST(215, 4),
+	WHIM_SECOND(216, 4),
+	WHIM_THIRD(217, 4),
+	COURT_NUMBERS(217, 4),
+	COURT_TEETH(215, 4),
+	COURT_TIME(216, 4),
+
 	//universal T4
 	HEROIC_ENERGY(26, 4), //See icon() and title() for special logic for this one
 	//Ratmogrify T4
@@ -542,8 +699,10 @@ public enum Talent {
 	}
 
 	public static void onTalentUpgraded( Hero hero, Talent talent ){
+		com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.RatKing.talentUpgraded( hero, talent ); //fork: royal talents stand for others
+
 		//for metamorphosis
-		if (talent == IRON_WILL && hero.heroClass != HeroClass.WARRIOR){
+		if (talent == IRON_WILL && !hero.heroClass.is(HeroClass.WARRIOR)){
 			Buff.affect(hero, BrokenSeal.WarriorShield.class);
 		}
 
@@ -582,7 +741,7 @@ public enum Talent {
 			Buff.affect(hero, Talent.ProtectiveShadowsTracker.class);
 		}
 
-		if (talent == LIGHT_CLOAK && hero.heroClass == HeroClass.ROGUE){
+		if (talent == LIGHT_CLOAK && hero.heroClass.is(HeroClass.ROGUE)){
 			for (Item item : Dungeon.hero.belongings.backpack){
 				if (item instanceof CloakOfShadows){
 					if (!hero.belongings.lostInventory() || item.keptThroughLostInventory()) {
@@ -613,7 +772,7 @@ public enum Talent {
 			}
 		}
 
-		if (talent == LIGHT_READING && hero.heroClass == HeroClass.CLERIC){
+		if (talent == LIGHT_READING && hero.heroClass.is(HeroClass.CLERIC)){
 			for (Item item : Dungeon.hero.belongings.backpack){
 				if (item instanceof HolyTome){
 					if (!hero.belongings.lostInventory() || item.keptThroughLostInventory()) {
@@ -669,7 +828,7 @@ public enum Talent {
 			Buff.affect( hero, PhysicalEmpower.class).set(3, 1 + hero.pointsInTalent(STRENGTHENING_MEAL));
 		}
 		if (hero.hasTalent(FOCUSED_MEAL)){
-			if (hero.heroClass == HeroClass.DUELIST){
+			if (hero.heroClass.is(HeroClass.DUELIST)){
 				//0.67/1 charge for the duelist
 				Buff.affect( hero, MeleeWeapon.Charger.class ).gainCharge((hero.pointsInTalent(FOCUSED_MEAL)+1)/3f);
 				ScrollOfRecharging.charge( hero );
@@ -679,7 +838,7 @@ public enum Talent {
 			}
 		}
 		if (hero.hasTalent(SATIATED_SPELLS)){
-			if (hero.heroClass == HeroClass.CLERIC) {
+			if (hero.heroClass.is(HeroClass.CLERIC)) {
 				Buff.affect(hero, SatiatedSpellsTracker.class);
 			} else {
 				//3/5 shielding, delayed up to 10 turns
@@ -692,7 +851,7 @@ public enum Talent {
 			}
 		}
 		if (hero.hasTalent(ENLIGHTENING_MEAL)){
-			if (hero.heroClass == HeroClass.CLERIC) {
+			if (hero.heroClass.is(HeroClass.CLERIC)) {
 				HolyTome tome = hero.belongings.getItem(HolyTome.class);
 				if (tome != null) {
 					// 2/3 of a charge at +1, 1 full charge at +2
@@ -816,7 +975,7 @@ public enum Talent {
 			Sample.INSTANCE.play( Assets.Sounds.MELD );
 		}
 		if (hero.hasTalent(RECALL_INSCRIPTION) && Scroll.class.isAssignableFrom(cls) && cls != ScrollOfUpgrade.class){
-			if (hero.heroClass == HeroClass.CLERIC){
+			if (hero.heroClass.is(HeroClass.CLERIC)){
 				Buff.prolong(hero, RecallInscription.UsedItemTracker.class, hero.pointsInTalent(RECALL_INSCRIPTION) == 2 ? 300 : 10).item = cls;
 			} else {
 				// 10/15%
@@ -830,7 +989,7 @@ public enum Talent {
 
 	public static void onRunestoneUsed( Hero hero, int pos, Class<?extends Item> cls ){
 		if (hero.hasTalent(RECALL_INSCRIPTION) && Runestone.class.isAssignableFrom(cls)){
-			if (hero.heroClass == HeroClass.CLERIC){
+			if (hero.heroClass.is(HeroClass.CLERIC)){
 				Buff.prolong(hero, RecallInscription.UsedItemTracker.class, hero.pointsInTalent(RECALL_INSCRIPTION) == 2 ? 300 : 10).item = cls;
 			} else {
 
@@ -852,13 +1011,13 @@ public enum Talent {
 			Buff.prolong(hero, EnhancedRings.class, 3f*hero.pointsInTalent(ENHANCED_RINGS));
 		}
 
-		if (Dungeon.hero.heroClass != HeroClass.CLERIC
+		if (!Dungeon.hero.heroClass.is(HeroClass.CLERIC)
 				&& Dungeon.hero.hasTalent(Talent.DIVINE_SENSE)){
 			Buff.prolong(Dungeon.hero, DivineSense.DivineSenseTracker.class, Dungeon.hero.cooldown()+1);
 		}
 
 		// 10/20/30%
-		if (Dungeon.hero.heroClass != HeroClass.CLERIC
+		if (!Dungeon.hero.heroClass.is(HeroClass.CLERIC)
 				&& Dungeon.hero.hasTalent(Talent.CLEANSE)
 				&& Random.Int(10) < Dungeon.hero.pointsInTalent(Talent.CLEANSE)){
 			boolean removed = false;
@@ -1053,6 +1212,21 @@ public enum Talent {
 			case ELF:
 				Collections.addAll(tierTalents, ELF_FOREST_GRACE, ELF_KEEN_EYES, ELF_LIGHT_MEAL, ELF_FIRST_SHOT);
 				break;
+			case GNOLL:
+				Collections.addAll(tierTalents, GNOLL_RAW_MEAL, GNOLL_NOSE, GNOLL_PACK_HUNTER, GNOLL_THICK_HIDE);
+				break;
+			case DOCTOR:
+				Collections.addAll(tierTalents, DOC_BROTH, DOC_DIAGNOSIS, DOC_STEADY_HANDS, DOC_BANDAGE);
+				break;
+			case HIGH_PRIEST:
+				Collections.addAll(tierTalents, HP_FAST_MEAL, HP_DISCERN, HP_ZEAL, HP_FAITH);
+				break;
+			case CONJURER:
+				Collections.addAll(tierTalents, CONJ_MEAL, CONJ_SCHOLAR, CONJ_BOND, CONJ_SHIELD);
+				break;
+			case RAT_KING:
+				Collections.addAll(tierTalents, ROYAL_MEAL, ROYAL_INTUITION, ROYAL_TEMPER, ROYAL_BARRIER);
+				break;
 		}
 		for (Talent talent : tierTalents){
 			if (replacements.containsKey(talent)){
@@ -1093,6 +1267,21 @@ public enum Talent {
 				break;
 			case ELF:
 				Collections.addAll(tierTalents, ELF_MOON_MEAL, ELF_NATURE_TOUCH, ELF_FOOTWORK, ELF_THROWER, ELF_THORN_ARROW);
+				break;
+			case GNOLL:
+				Collections.addAll(tierTalents, GNOLL_FEAST, GNOLL_THROWER, GNOLL_BLOODLUST, GNOLL_RUNNER, GNOLL_LOOTER);
+				break;
+			case DOCTOR:
+				Collections.addAll(tierTalents, DOC_TONIC, DOC_VACCINE, DOC_ANATOMY, DOC_DISTILL, DOC_AUTOPSY);
+				break;
+			case HIGH_PRIEST:
+				Collections.addAll(tierTalents, HP_COMMUNION, HP_SCRIPTURE, HP_GUIDANCE, HP_ASYLUM, HP_PILGRIM);
+				break;
+			case CONJURER:
+				Collections.addAll(tierTalents, CONJ_STUDY_MEAL, CONJ_HASTE, CONJ_VIGOR, CONJ_ECHO, CONJ_LINK);
+				break;
+			case RAT_KING:
+				Collections.addAll(tierTalents, ROYAL_BANQUET, ROYAL_BREW, ROYAL_TREASURE, ROYAL_SENSES, ROYAL_ARMS);
 				break;
 		}
 		for (Talent talent : tierTalents){
@@ -1135,6 +1324,21 @@ public enum Talent {
 			case ELF:
 				Collections.addAll(tierTalents, ELF_TRUE_SHOT, ELF_SYLVAN_VEIL);
 				break;
+			case GNOLL:
+				Collections.addAll(tierTalents, GNOLL_ECHO, GNOLL_SKULLCRACKER);
+				break;
+			case DOCTOR:
+				Collections.addAll(tierTalents, DOC_LONG_SLEEP, DOC_TRANSFUSION);
+				break;
+			case HIGH_PRIEST:
+				Collections.addAll(tierTalents, HP_LONG_BLESSING, HP_HOLY_FIRE);
+				break;
+			case CONJURER:
+				Collections.addAll(tierTalents, CONJ_LEGION, CONJ_RECHARGE);
+				break;
+			case RAT_KING:
+				Collections.addAll(tierTalents, ROYAL_MIGHT, ROYAL_REACH);
+				break;
 		}
 		for (Talent talent : tierTalents){
 			if (replacements.containsKey(talent)){
@@ -1149,7 +1353,7 @@ public enum Talent {
 	}
 
 	public static void initSubclassTalents( Hero hero ){
-		initSubclassTalents( hero.subClass, hero.talents );
+		initSubclassTalents( com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.RatKing.talentSub(hero), hero.talents ); //fork: rat king
 	}
 
 	public static void initSubclassTalents( HeroSubClass cls, ArrayList<LinkedHashMap<Talent, Integer>> talents ){
@@ -1222,6 +1426,45 @@ public enum Talent {
 				break;
 			case SHAMAN:
 				Collections.addAll(tierTalents, SHAMAN_STORM, SHAMAN_SPIRIT_MEND, SHAMAN_CHAIN);
+				break;
+			case KNIGHT:
+				Collections.addAll(tierTalents, KNIGHT_DUEL, KNIGHT_BULWARK, KNIGHT_RIPOSTE);
+				break;
+			case SCRIBE:
+				Collections.addAll(tierTalents, SCRIBE_RUNES, SCRIBE_WARD, SCRIBE_INK);
+				break;
+			case CRAWLER:
+				Collections.addAll(tierTalents, CRAWLER_LONG, CRAWLER_AMBUSH, CRAWLER_SLIP);
+				break;
+			case CHASER:
+				Collections.addAll(tierTalents, CHASER_SCENT, CHASER_SECOND_WIND, CHASER_TROPHY);
+				break;
+			case GUARDIAN:
+				Collections.addAll(tierTalents, GUARD_WALL, GUARD_RETALIATE, GUARD_BROTHERS);
+				break;
+			case WITCHDOCTOR:
+				Collections.addAll(tierTalents, WD_CURSE, WD_SPIRITS, WD_TOTEM);
+				break;
+			case SURGEON:
+				Collections.addAll(tierTalents, SURG_PRECISION, SURG_ARTERY, SURG_FIELD);
+				break;
+			case PLAGUE_DOCTOR:
+				Collections.addAll(tierTalents, PLAGUE_SPREAD, PLAGUE_WEAKEN, PLAGUE_HARVEST);
+				break;
+			case EXORCIST:
+				Collections.addAll(tierTalents, EXO_BANISH, EXO_BRAND, EXO_WRATH);
+				break;
+			case ORACLE:
+				Collections.addAll(tierTalents, ORA_MENDING, ORA_GUARD, ORA_FORESIGHT);
+				break;
+			case REAVER:
+				Collections.addAll(tierTalents, REAV_FRENZY, REAV_BLOOD, REAV_STEP);
+				break;
+			case OCCULTIST:
+				Collections.addAll(tierTalents, OCC_BLAST, OCC_SOULS, OCC_HEX);
+				break;
+			case KING:
+				Collections.addAll(tierTalents, CROWN_FIRST, CROWN_SECOND, CROWN_THIRD);
 				break;
 		}
 		for (Talent talent : tierTalents){

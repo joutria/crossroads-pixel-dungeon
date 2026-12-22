@@ -220,12 +220,19 @@ public class WndUpgrade extends Window {
 					bottom);
 		}
 
-		if (Dungeon.hero != null && Dungeon.hero.heroClass == HeroClass.DUELIST
+		if (Dungeon.hero != null && Dungeon.hero.heroClass.is(HeroClass.DUELIST)
 				&& toUpgrade instanceof MeleeWeapon && ((MeleeWeapon) toUpgrade).upgradeAbilityStat(levelFrom) != null){
 			bottom = fillFields(Messages.get(toUpgrade, "upgrade_ability_stat_name"),
 					((MeleeWeapon) toUpgrade).upgradeAbilityStat(levelFrom),
 					((MeleeWeapon) toUpgrade).upgradeAbilityStat(levelTo),
 					bottom);
+		}
+
+		//fork: what summoning staffs call
+		if (toUpgrade instanceof com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.SummonStaff){
+			com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.SummonStaff staff = (com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.SummonStaff) toUpgrade;
+			bottom = fillFields(Messages.get(staff, "minion_hp"), staff.minionHP(levelFrom), staff.minionHP(levelTo), bottom);
+			bottom = fillFields(Messages.get(staff, "minion_damage"), staff.minionDamage(levelFrom), staff.minionDamage(levelTo), bottom);
 		}
 
 		//blocking (armor and shields)
@@ -235,6 +242,10 @@ public class WndUpgrade extends Window {
 					((Armor) toUpgrade).DRMin(levelFrom) + "-" + (((Armor) toUpgrade).DRMax(levelFrom)),
 					((Armor) toUpgrade).DRMin(levelTo) + "-" +  (((Armor) toUpgrade).DRMax(levelTo)),
 					bottom);
+		} else if (toUpgrade instanceof com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear){ //fork: helmets and shields
+			com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear gear = (com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear) toUpgrade;
+			bottom = fillFields(Messages.get(this, "blocking"), "0-" + gear.DRMax(levelFrom), "0-" + gear.DRMax(levelTo), bottom);
+			bottom = fillFields(Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.class, "effect_stat"), gear.effectStat(levelFrom), gear.effectStat(levelTo), bottom);
 		} else if (toUpgrade instanceof RoundShield){
 			bottom = fillFields(Messages.get(this, "blocking"),
 					0 + "-" + ((RoundShield) toUpgrade).DRMax(levelFrom),
@@ -373,7 +384,7 @@ public class WndUpgrade extends Window {
 					lossChance = Math.min(100, 10 * (int) Math.pow(2, levelFrom - 6));
 				} else {
 					lossChance = Math.min(100, 10 * (int) Math.pow(2, levelFrom - 4));
-					if (Dungeon.hero != null && Dungeon.hero.heroClass != HeroClass.WARRIOR && Dungeon.hero.hasTalent(Talent.RUNIC_TRANSFERENCE)){
+					if (Dungeon.hero != null && !Dungeon.hero.heroClass.is(HeroClass.WARRIOR) && Dungeon.hero.hasTalent(Talent.RUNIC_TRANSFERENCE)){
 						if (levelFrom < 5+Dungeon.hero.pointsInTalent(Talent.RUNIC_TRANSFERENCE)){
 							lossChance = 0;
 						}

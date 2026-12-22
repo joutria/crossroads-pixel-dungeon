@@ -222,7 +222,8 @@ public abstract class Level implements Bundlable {
 		Random.pushGenerator( Dungeon.seedCurDepth() );
 
 		//TODO maybe just make this part of RegularLevel?
-		if (!Dungeon.bossLevel() && Dungeon.branch == 0) {
+		//fork: the new regions and the Abyss are floors of the descent too, with their own food and upgrades
+		if (!Dungeon.bossLevel() && (Dungeon.branch == 0 || com.shatteredpixel.shatteredpixeldungeon.fork.ForkWorld.onDescent())) {
 
 			addItemToSpawn(Generator.random(Generator.Category.FOOD));
 
@@ -1451,7 +1452,7 @@ public abstract class Level implements Bundlable {
 					mindVisRange = 1 + ((Hero) c).pointsInTalent(Talent.HEIGHTENED_SENSES);
 				}
 				if (c.buff(DivineSense.DivineSenseTracker.class) != null) {
-					if (((Hero) c).heroClass == HeroClass.CLERIC) {
+					if (((Hero) c).heroClass.is(HeroClass.CLERIC)) {
 						mindVisRange = 4 + 4 * ((Hero) c).pointsInTalent(Talent.DIVINE_SENSE);
 					} else {
 						mindVisRange = 1 + 2 * ((Hero) c).pointsInTalent(Talent.DIVINE_SENSE);

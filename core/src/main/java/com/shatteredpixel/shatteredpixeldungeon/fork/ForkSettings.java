@@ -46,6 +46,8 @@ public class ForkSettings extends GameSettings {
 		FATE        ( "group_fate" ),
 		CLASSES     ( "group_classes" ),
 		ALLIES      ( "group_allies" ),
+		//things borrowed from other Pixel Dungeon mods
+		MODS        ( "group_mods" ),
 		INTERFACE   ( "group_interface" ),
 		LIVING      ( "group_living" );
 
@@ -171,6 +173,35 @@ public class ForkSettings extends GameSettings {
 
 		//enemies you have outgrown (hero level well past theirs) get tougher
 		OVERLEVEL_MOBS  ( "overlevel_mobs", true, Group.WORLD ),
+
+		//seven weapons from Renewed PD
+		RENEWED_WEAPONS ( "renewed_weapons", true, Group.MODS ),
+		//culling, initializing and binding weapons; melding and charging armor
+		RENEWED_ENCHANTS ( "renewed_enchants", true, Group.MODS ),
+		//melee weapons deal damage when thrown
+		THROWN_MELEE    ( "thrown_melee",   true, Group.MODS ),
+		//five wands from Summoning PD
+		SUMMONING_WANDS ( "summoning_wands", true, Group.MODS ),
+		//web, shock, dizzy and demolition bombs
+		MOD_BOMBS       ( "mod_bombs",      true, Group.MODS ),
+		//fifteen staffs that call creatures, from Summoning PD
+		SUMMON_STAFFS   ( "summon_staffs",  true, Group.MODS ),
+		//Gnoll, Doctor, High Priest, Conjurer and Rat King, from Remixed, Summoning and RKPD2
+		MOD_CLASSES     ( "mod_classes",    true, Group.MODS ),
+		//Knight, Scribe, Crawler and Chaser, from Renewed PD
+		THIRD_SUBCLASSES ( "third_subclasses", true, Group.MODS ),
+		//helmet and shield slots, with eight helmets and five shields
+		GEAR_SLOTS      ( "gear_slots",     true, Group.MODS ),
+		//bonuses for matching helmet, shield, armor and weapon
+		GEAR_SETS       ( "gear_sets",      true, Group.MODS ),
+		//one of three class-themed items at the start of a run
+		START_GIFT      ( "start_gift",     true, Group.MODS ),
+		//stairs behind the Amulet that go down forever, from Summoning PD
+		ABYSS           ( "abyss",          true, Group.MODS ),
+		//fame ranks from bosses, champions, quests and floors
+		FAME            ( "fame",           true, Group.FATE ),
+		//hired fighters
+		MERCENARIES     ( "mercenaries",    true, Group.FATE ),
 
 		//throw raw or mystery meat and hungry beasts go for it
 		BEAST_BAIT      ( "beast_bait",     true, Group.LIVING ),

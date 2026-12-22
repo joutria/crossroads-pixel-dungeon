@@ -96,6 +96,7 @@ public class HeroDetails extends Component {
 		if (hero == null) return "";
 		StringBuilder s = new StringBuilder();
 
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame.on()) s.append(com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame.describe()).append("\n\n");
 		s.append(t("combat")).append("\n");
 		KindOfWeapon w = hero.belongings.attackingWeapon();
 		if (w != null) s.append(line(t("damage"), w.min() + "-" + w.max()));
@@ -104,6 +105,8 @@ public class HeroDetails extends Component {
 		s.append(line(t("evasion"), safe(() -> hero.defenseSkill(null))));
 		Armor a = hero.belongings.armor();
 		s.append(line(t("armor"), a != null ? a.DRMin() + "-" + a.DRMax() : "0"));
+		int gear = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.armorMax(hero);
+		if (gear > 0) s.append(line(t("gear"), "0-" + gear));
 		s.append(line(t("attack_speed"), pct(1f / Math.max(0.01f, hero.attackDelay()))));
 		s.append(line(t("move_speed"), pct(hero.speed())));
 		s.append(line(t("stealth"), String.format(java.util.Locale.ENGLISH, "%.1f", hero.stealth())));
@@ -120,6 +123,8 @@ public class HeroDetails extends Component {
 		int allies = AllyOrders.allies().size();
 		if (allies > 0) s.append(line(t("allies"), Integer.toString(allies)));
 
+		String sets = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.GearSet.active(hero);
+		if (!sets.isEmpty()) s.append("\n").append(t("sets")).append("\n").append(sets);
 		if (com.shatteredpixel.shatteredpixeldungeon.fork.living.Masteries.on()) s.append("\n").append(t("masteries")).append("\n").append(com.shatteredpixel.shatteredpixeldungeon.fork.living.Masteries.summary());
 		if (com.shatteredpixel.shatteredpixeldungeon.fork.living.Factions.on()) s.append("\n").append(t("factions")).append("\n").append(com.shatteredpixel.shatteredpixeldungeon.fork.living.Factions.summary());
 

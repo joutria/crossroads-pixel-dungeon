@@ -71,6 +71,19 @@ public class ForkHooks {
 			enchants.add(Stunning.class);
 			enchants.add(Blinding.class);
 		}
+		if (ForkSettings.on(ForkSettings.Feature.RENEWED_ENCHANTS)){
+			enchants.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons.Culling.class);
+			enchants.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons.Initializing.class);
+			enchants.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons.Binding.class);
+		}
+	}
+
+	//Armor.Glyph.randomUncommon
+	public static void addUncommonGlyphs( List<Class<?>> glyphs ){
+		if (ForkSettings.on(ForkSettings.Feature.RENEWED_ENCHANTS)){
+			glyphs.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons.Melding.class);
+			glyphs.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons.Charging.class);
+		}
 	}
 
 	//MagicWellRoom.paint: sometimes swaps the well for a Well of Transmutation
@@ -88,11 +101,15 @@ public class ForkHooks {
 		hero.viewDistance = DayNight.heroSight(hero);
 		Oaths.levelSwitched();
 		com.shatteredpixel.shatteredpixeldungeon.fork.allies.PetFlight.comeBack();
+		com.shatteredpixel.shatteredpixeldungeon.fork.quests.StartGift.check(hero);
+		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame.check(hero);
 	}
 
 	//GameScene, first visit to a floor: announce the fork's floor feelings
 	public static void floorEntered(){
 		ForkFeelings.announce();
+		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.slippedIn(Dungeon.hero, true);
+		com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModClasses.floorEntered(Dungeon.hero);
 		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Heirloom.announce();
 		com.shatteredpixel.shatteredpixeldungeon.fork.living.Living.floorEntered();
 	}
@@ -130,6 +147,9 @@ public class ForkHooks {
 	public static void mobDied( Mob mob, Object cause ){
 		com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyProgress.mobDied(mob, cause);
 		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.mobDied(mob, cause);
+		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.mobDied(mob, cause);
+		com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.mobDied(mob, cause);
+		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame.mobDied(mob);
 		Relic.onMobDeath(mob, cause);
 		com.shatteredpixel.shatteredpixeldungeon.fork.mobs.SoulEater.soulReleased(mob);
 		gemDrop(mob, cause);
@@ -176,7 +196,8 @@ public class ForkHooks {
 
 	//Weapon.info and Armor.info: a line for a set gem
 	public static String itemInfo( Item item ){
-		return com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.info(item);
+		return com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons.ThrownMelee.info(item)
+				+ com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.info(item);
 	}
 
 	//Char.stealth: terrain, darkness and lanterns change how easily the hero is noticed
@@ -197,9 +218,11 @@ public class ForkHooks {
 	//Hero.attackProc: the third blessing makes weapons holy
 	public static int heroAttackProc( Hero hero, Char enemy, int damage ){
 		damage = Relic.holyBonus(hero, enemy, damage);
+		damage = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.attackProc(hero, enemy, damage);
 		damage = com.shatteredpixel.shatteredpixeldungeon.fork.living.Masteries.attackProc(hero, enemy, damage);
 		damage = Oaths.riposte(hero, damage);
 		damage = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.attackProc(hero, enemy, damage);
+		damage = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.attackProc(hero, enemy, damage);
 		damage = com.shatteredpixel.shatteredpixeldungeon.fork.fate.Uniques.attackProc(hero, enemy, damage);
 		return com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.attackProc(hero, enemy, damage);
 	}
@@ -208,8 +231,10 @@ public class ForkHooks {
 	public static int heroIncomingDamage( Hero hero, int dmg, Object src ){
 		Oaths.beforeHit(hero);
 		dmg = Oaths.incomingDamage(hero, dmg, src);
+		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.incomingDamage(hero, dmg, src);
 		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.living.Masteries.incomingDamage(hero, dmg, src);
 		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.incomingDamage(hero, dmg, src);
+		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.incomingDamage(hero, dmg);
 		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.fate.Uniques.incomingDamage(hero, dmg, src);
 		return com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.incomingDamage(hero, dmg, src);
 	}
@@ -228,6 +253,8 @@ public class ForkHooks {
 
 	public static void scrollRead( Item scroll ){
 		Oaths.readScroll();
+		if (Dungeon.hero != null) com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModClasses.scrollRead(Dungeon.hero);
+		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.scrollRead(scroll);
 	}
 
 	public static void wandZapped( Item wand ){

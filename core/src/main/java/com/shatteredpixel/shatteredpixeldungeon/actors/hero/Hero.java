@@ -265,6 +265,7 @@ public class Hero extends Char {
 		
 		HT = 20 + 5*(lvl-1) + HTBoost;
 		float multiplier = RingOfMight.HTMultiplier(this);
+		multiplier *= com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame.healthMulti(this); //fork: fame
 		HT = Math.round(multiplier * HT);
 		
 		if (buff(ElixirOfMight.HTBoost.class) != null){
@@ -377,7 +378,7 @@ public class Hero extends Char {
 				if (f == talent) return tier.get(f);
 			}
 		}
-		return 0;
+		return com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.RatKing.points(this, talent); //fork: 0 for everyone else
 	}
 
 	public void upgradeTalent( Talent talent ){
@@ -492,7 +493,7 @@ public class Hero extends Char {
 			Buff.affect( this, Combo.class ).hit( enemy );
 		}
 
-		if (hit && heroClass == HeroClass.DUELIST && wasEnemy){
+		if (hit && heroClass.is(HeroClass.DUELIST) && wasEnemy){
 			Buff.affect( this, Sai.ComboStrikeTracker.class).addHit( attackTarget );
 		}
 
@@ -531,7 +532,7 @@ public class Hero extends Char {
 					&& belongings.abilityWeapon != wep && buff(MonkEnergy.MonkAbility.UnarmedAbilityTracker.class) == null){
 
 				//non-duelist benefit for precise assault, can stack with liquid agility
-				if (heroClass != HeroClass.DUELIST) {
+				if (!heroClass.is(HeroClass.DUELIST)) {
 					//persistent +10%/20%/30% ACC for other heroes
 					accuracy *= 1f + 0.1f * pointsInTalent(Talent.PRECISE_ASSAULT);
 				}
@@ -592,6 +593,7 @@ public class Hero extends Char {
 		
 		evasion *= RingOfEvasion.evasionMultiplier( this );
 		evasion *= ForkHooks.heroCombatMulti( this ); //fork: pressure
+		evasion *= com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.evasionMulti( this ); //fork: shields and sets
 		evasion *= com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.evasionMulti( this ); //fork: borrowed classes
 
 		if (buff(Talent.LiquidAgilEVATracker.class) != null){
@@ -675,7 +677,7 @@ public class Hero extends Char {
 			dr += buff(HoldFast.class).armorBonus();
 		}
 		
-		return dr;
+		return com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.armorBonus(this, dr); //fork: helmet and shield
 	}
 	
 	@Override
@@ -708,7 +710,7 @@ public class Hero extends Char {
 			Sample.INSTANCE.play(Assets.Sounds.HIT_STRONG, 0.75f, 1.2f);
 		}
 
-		if (heroClass != HeroClass.DUELIST
+		if (!heroClass.is(HeroClass.DUELIST)
 				&& hasTalent(Talent.WEAPON_RECHARGING)
 				&& (buff(Recharging.class) != null || buff(ArtifactRecharge.class) != null)){
 			dmg = Math.round(dmg * (1.025f + .025f*pointsInTalent(Talent.WEAPON_RECHARGING)));
@@ -734,6 +736,7 @@ public class Hero extends Char {
 
 		speed *= RingOfHaste.speedMultiplier(this);
 		speed *= com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.speedMulti(this); //fork: scout
+		speed *= com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.speedMulti(this); //fork: sets
 		
 		if (belongings.armor() != null) {
 			speed = belongings.armor().speedFactor(this, speed);
@@ -1027,7 +1030,7 @@ public class Hero extends Char {
 				//standing in high grass
 				(Dungeon.level.map[pos] == Terrain.HIGH_GRASS ||
 				//standing in furrowed grass and not huntress
-				(heroClass != HeroClass.HUNTRESS && heroClass != HeroClass.ELF && Dungeon.level.map[pos] == Terrain.FURROWED_GRASS) || //fork: elf too
+				(!heroClass.is(HeroClass.HUNTRESS) && heroClass != HeroClass.ELF && Dungeon.level.map[pos] == Terrain.FURROWED_GRASS) || //fork: elf too
 				//standing on a plant
 				Dungeon.level.plants.get(pos) != null);
 	}
@@ -1488,7 +1491,7 @@ public class Hero extends Char {
 
 		if (attackTarget.isAlive() && canAttack(attackTarget) && attackTarget.invisible == 0) {
 
-			if (heroClass != HeroClass.DUELIST
+			if (!heroClass.is(HeroClass.DUELIST)
 					&& hasTalent(Talent.AGGRESSIVE_BARRIER)
 					&& buff(Talent.AggressiveBarrierCooldown.class) == null
 					&& (HP / (float)HT) <= 0.5f){
@@ -1527,7 +1530,7 @@ public class Hero extends Char {
 		spendAndNextConstant( TIME_TO_REST );
 		ForkHooks.heroRested(this); //fork: patience perk
 		if (hasTalent(Talent.HOLD_FAST)){
-			if (heroClass != HeroClass.WARRIOR || buff(BrokenSeal.WarriorShield.class) != null) {
+			if (!heroClass.is(HeroClass.WARRIOR) || buff(BrokenSeal.WarriorShield.class) != null) {
 				Buff.affect(this, HoldFast.class).pos = pos;
 			}
 		}
@@ -2406,7 +2409,7 @@ public class Hero extends Char {
 			Buff.affect( this, Combo.class ).hit(attackTarget);
 		}
 
-		if (hit && heroClass == HeroClass.DUELIST && wasEnemy){
+		if (hit && heroClass.is(HeroClass.DUELIST) && wasEnemy){
 			Buff.affect( this, Sai.ComboStrikeTracker.class).addHit( attackTarget );
 		}
 
@@ -2528,7 +2531,7 @@ public class Hero extends Char {
 		boolean smthFound = false;
 
 		boolean circular = pointsInTalent(Talent.WIDE_SEARCH) == 1;
-		int distance = heroClass == HeroClass.ROGUE ? 2 : 1;
+		int distance = heroClass.is(HeroClass.ROGUE) ? 2 : 1;
 		if (hasTalent(Talent.WIDE_SEARCH)) distance++;
 		
 		boolean foresight = buff(Foresight.class) != null;

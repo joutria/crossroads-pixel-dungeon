@@ -52,6 +52,8 @@ public class ForkFloor {
 				&& com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.current() != null){
 			ForkWorld.decorate(level);
 		}
+		if (level instanceof RegularLevel) com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.place(level);
+
 		if (!(level instanceof RegularLevel) || Dungeon.branch != 0){
 			com.shatteredpixel.shatteredpixeldungeon.fork.living.Living.decorate(level); //the new regions; it skips side areas by itself
 			return;
@@ -60,6 +62,7 @@ public class ForkFloor {
 		ForkFeelings.apply(level);
 		ForkMobsSpawner.populate(level);
 		ForkWorld.decorate(level);
+		com.shatteredpixel.shatteredpixeldungeon.fork.quests.Recruiter.place(level);
 
 		//a shackled prisoner to free, now and then (Brogue's captives)
 		com.shatteredpixel.shatteredpixeldungeon.fork.allies.Captive.place(level);

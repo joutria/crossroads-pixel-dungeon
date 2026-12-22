@@ -37,10 +37,10 @@ public class Masteries {
 	static {
 		put(Family.SWORDS, "WornShortsword", "Shortsword", "Rapier", "Sword", "Scimitar", "Longsword", "Katana",
 				"RunicBlade", "Greatsword", "Cutlass", "Falx");
-		put(Family.DAGGERS, "Dagger", "Dirk", "AssassinsBlade", "ElvenDagger");
-		put(Family.AXES, "HandAxe", "BattleAxe", "Greataxe", "Pickaxe", "DwarvenAxe");
+		put(Family.DAGGERS, "Dagger", "Dirk", "AssassinsBlade", "ElvenDagger", "BoneSaw");
+		put(Family.AXES, "HandAxe", "BattleAxe", "Greataxe", "Pickaxe", "DwarvenAxe", "Tomahawk");
 		put(Family.MACES, "Cudgel", "Mace", "WarHammer", "Quarterstaff", "MagesStaff", "Flail", "Club", "SorceressStaff",
-				"SummonStaff");
+				"SummonStaff", "PilgrimStaff");
 		put(Family.POLEARMS, "Spear", "ShortSpear", "Glaive", "Sickle", "WarScythe", "Brandistock", "Guandao");
 		put(Family.FISTS, "Gloves", "Sai", "Gauntlet", "SpikedKnuckles");
 		put(Family.SHIELDS, "RoundShield", "Greatshield");

@@ -77,6 +77,7 @@ public class WndHeroInfo extends WndTabbed {
 				tabIcon = new ItemSprite(ItemSpriteSheet.ARTIFACT_TOME, null);
 				break;
 			case SORCERESS: case EXILE: case NECROMANCER: case ELF:
+			case GNOLL: case DOCTOR: case HIGH_PRIEST: case CONJURER: case RAT_KING:
 				tabIcon = new ItemSprite(com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.classIcon(cl), null);
 				break;
 		}
@@ -211,6 +212,7 @@ public class WndHeroInfo extends WndTabbed {
 							new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
 					break;
 				case SORCERESS: case EXILE: case NECROMANCER: case ELF: //fork classes
+				case GNOLL: case DOCTOR: case HIGH_PRIEST: case CONJURER: case RAT_KING:
 					icons = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.infoIcons(cls);
 					break;
 			}

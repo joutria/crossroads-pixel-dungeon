@@ -2,6 +2,7 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.regions;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
+import com.shatteredpixel.shatteredpixeldungeon.fork.abyss.Abyss;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
 
@@ -81,6 +82,7 @@ public class ForkRegions {
 
 	//LevelTransition: the default stairs are rewired through the new regions while a level is made
 	public static void remap( LevelTransition t ){
+		Abyss.remap(t);
 		if (!on() || t.type == null) return;
 		int d = Dungeon.depth;
 		int b = Dungeon.branch;
@@ -128,6 +130,7 @@ public class ForkRegions {
 
 	private static int shown( boolean on, int depth, int branch ){
 		if (!on) return depth;
+		if (Abyss.is(branch)) return 5*REGIONS + depth;
 		if (isRegionBranch(branch)){
 			int k = regionOf(branch);
 			return 10*k - 5 + floorOf(depth);
@@ -143,10 +146,10 @@ public class ForkRegions {
 	}
 
 	private static int deepestShown( boolean on, int deepest, Iterable<Integer> generated ){
-		if (!on) return deepest;
-		int best = shown(true, deepest, 0);
+		int best = shown(on, deepest, 0);
 		for (int g : generated){
-			if (isRegionBranch(g / 1000)) best = Math.max(best, shown(true, g % 1000, g / 1000));
+			int b = g / 1000;
+			if ((on && isRegionBranch(b)) || Abyss.is(b)) best = Math.max(best, shown(on, g % 1000, b));
 		}
 		return best;
 	}
@@ -163,7 +166,7 @@ public class ForkRegions {
 
 	//journal notes only remember a depth, and the new regions share theirs with SPD's floors
 	public static int noteDepth( int depth, int branch ){
-		return isRegionBranch(branch) ? 1000*branch + depth : depth;
+		return isRegionBranch(branch) || Abyss.is(branch) ? 1000*branch + depth : depth;
 	}
 
 	public static int noteDepth(){
@@ -172,8 +175,10 @@ public class ForkRegions {
 
 	//the other way round, for the dev menu: {depth, branch} of a shown floor number
 	public static int[] fromDisplay( int shown ){
+		int last = on() ? 51 : 26;
+		if (shown > last) return new int[]{26 + shown - last, Abyss.BRANCH};
 		if (!on() || shown <= 5) return new int[]{shown, 0};
-		if (shown >= 51) return new int[]{26, 0};
+		if (shown == 51) return new int[]{26, 0};
 		int region10 = (shown - 1) / 10;       //0-4: which pair of regions
 		int inPair = (shown - 1) % 10 + 1;     //1-10
 		if (inPair >= 6){
@@ -190,6 +195,7 @@ public class ForkRegions {
 
 	//visual depth for tile sheets: the last region borrows the Halls' tiles, so it reads as 21-25
 	public static int visualDepth(){
+		if (Abyss.in()) return Abyss.visualDepth();
 		if (Dungeon.branch == branchOf(5)) return Dungeon.depth - 5;
 		return Dungeon.depth;
 	}

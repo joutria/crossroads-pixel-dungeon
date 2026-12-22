@@ -55,7 +55,7 @@ public class WndDevDepth extends Window {
 
 		float top = title.bottom() + 4;
 		float btnWidth = (WIDTH - (COLS - 1) * GAP) / (float)COLS;
-		final int maxDepth = ForkRegions.on() ? 51 : 26;
+		final int maxDepth = (ForkRegions.on() ? 51 : 26) + (com.shatteredpixel.shatteredpixeldungeon.fork.abyss.Abyss.on() ? 15 : 0);
 		for (int d = 1; d <= maxDepth; d++){
 			final int[] where = ForkRegions.fromDisplay(d);
 			RedButton btn = new RedButton( Integer.toString(d), 8 ){

@@ -66,6 +66,12 @@ public class ClassTrait extends Buff {
 			res.add(CorrosiveGas.class);
 			res.add(Corrosion.class);
 		}
+		if (hero != null && hero.heroClass == HeroClass.DOCTOR){
+			res.add(ToxicGas.class);
+			res.add(CorrosiveGas.class);
+			res.add(Corrosion.class);
+			res.add(com.shatteredpixel.shatteredpixeldungeon.actors.blobs.ParalyticGas.class);
+		}
 		return res;
 	}
 
@@ -76,6 +82,9 @@ public class ClassTrait extends Buff {
 		if (hero != null && hero.subClass == HeroSubClass.LICH){
 			imm.add(Poison.class);
 			imm.add(ToxicGas.class);
+		}
+		if (hero != null && hero.subClass == HeroSubClass.PLAGUE_DOCTOR){
+			imm.addAll(new com.shatteredpixel.shatteredpixeldungeon.actors.buffs.BlobImmunity().immunities());
 		}
 		return imm;
 	}

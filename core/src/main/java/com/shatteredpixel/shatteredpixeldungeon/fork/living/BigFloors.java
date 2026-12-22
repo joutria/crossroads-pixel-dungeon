@@ -18,7 +18,7 @@ public class BigFloors {
 
 	public static boolean on(){
 		return ForkSettings.on(ForkSettings.Feature.BIG_FLOORS)
-				&& (Dungeon.branch == 0 || ForkRegions.inRegion())
+				&& (Dungeon.branch == 0 || com.shatteredpixel.shatteredpixeldungeon.fork.ForkWorld.onDescent())
 				&& !Dungeon.bossLevel() && !ForkRegions.bossFloor();
 	}
 

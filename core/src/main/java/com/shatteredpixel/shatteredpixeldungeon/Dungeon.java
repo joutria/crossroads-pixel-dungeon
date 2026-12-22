@@ -442,6 +442,7 @@ public class Dungeon {
 		//fork: the new regions have a shop on their first floor
 		if (com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.isRegionBranch(branch))
 			return com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.floorOf(depth) == 1;
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.abyss.Abyss.is(branch)) return com.shatteredpixel.shatteredpixeldungeon.fork.abyss.Abyss.shop(depth); //fork
 		if (branch != 0) return false;
 		return depth == 6 || depth == 11 || depth == 16;
 	}
@@ -467,7 +468,7 @@ public class Dungeon {
 
 	public static boolean interfloorTeleportAllowed(){
 		if (Dungeon.level.locked
-				|| com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.inRegion() //fork: no skipping floors out of the new regions
+				|| com.shatteredpixel.shatteredpixeldungeon.fork.abyss.Abyss.in() || com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.inRegion() //fork: no skipping floors out of the new regions
 				|| Dungeon.level instanceof MiningLevel || Dungeon.level instanceof VaultLevel
 				|| (Dungeon.hero != null && Dungeon.hero.belongings.getItem(Amulet.class) != null)){
 			return false;

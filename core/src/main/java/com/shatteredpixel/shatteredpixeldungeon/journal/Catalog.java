@@ -194,6 +194,7 @@ public enum Catalog {
 		MELEE_WEAPONS.addItems(Generator.Category.WEP_T5.classes);
 
 		ARMOR.addItems(Generator.Category.ARMOR.classes);
+		ARMOR.addItems(com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.all()); //fork: helmets and shields
 
 		THROWN_WEAPONS.addItems(Generator.Category.MIS_T1.classes);
 		THROWN_WEAPONS.addItems(Generator.Category.MIS_T2.classes);
@@ -242,6 +243,7 @@ public enum Catalog {
 
 		BOMBS.addItems( Bomb.class, FrostBomb.class, Firebomb.class, SmokeBomb.class, RegrowthBomb.class,
 				WoollyBomb.class, Noisemaker.class, FlashBangBomb.class, HolyBomb.class, ArcaneBomb.class, ShrapnelBomb.class);
+		BOMBS.addItems(com.shatteredpixel.shatteredpixeldungeon.fork.ForkLoot.modBombs()); //fork: bombs from other mods
 
 		TIPPED_DARTS.addItems(TippedDart.types.values().toArray(new Class[0]));
 

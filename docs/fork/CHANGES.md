@@ -322,6 +322,26 @@ one-line hooks marked `//fork:`.
 - `QuestNPC.onlyIf`: options you cannot pay for are shown disabled.
 - The pressure bar has a larger touch area, and gem descriptions are shorter.
 
+## Content from other Pixel Dungeon mods (asked by Jose 2026-12-21, "de fácil a difícil")
+All switches are in the group MODS (fame and mercenaries in FATE). Sources are GPL-3.0; their sheets are in
+`assets/custom/mods/`.
+- Renewed PD: seven weapons (`fork/items/weapons`), three enchantments and two glyphs, thrown melee weapons that
+  attack, starting gift (`START_GIFT`, also given to saved runs), third subclasses (`fork/classes/ThirdSubs`).
+- Summoning PD: five wands (`fork/items/wands`), four bombs (`fork/items/bombs`), fifteen summoning staffs
+  (`fork/items/staffs`), the Conjurer and the Abyss.
+- Remixed: Gnoll, Doctor and High Priest. RKPD2: Rat King. All in `fork/classes/mods`.
+- `HeroClass.is(cls)`: the Rat King counts as the six original classes, so SPD checks like
+  `heroClass == HeroClass.MAGE` now read `heroClass.is(HeroClass.MAGE)`. **When merging a new SPD version, change any
+  new check of that kind too.**
+- Hero selection has up to three rows; its layout is computed from the number of classes.
+- Helmet and shield slots (`fork/items/gear`, `Belongings.helmet/shield`) and equipment sets (`GearSet`).
+- Fame ranks (`fork/fate/Fame`) and mercenaries (`fork/fate/Mercenary`, `fork/quests/Recruiter`).
+- The infinite Abyss (`fork/abyss`): branch 20, depth 27 and on. `Abyss.openStairs` adds the way in on the Amulet's
+  floor, new or loaded. `Abyss.mult` (+4% per floor) goes through `AscensionChallenge.statModifier`, so health,
+  damage, armor, accuracy and evasion grow together and nothing has a hard limit.
+- `ForkWorld.onDescent`: the five new regions and the Abyss get the food, upgrades, strength potions and styli of a
+  normal floor (hook in `Level.create`). Until now only SPD's own floors did.
+
 ## Living dungeon, weapon families and bigger floors (ideas from Soulash and similar games, approved by Jose 2026-12-22)
 Ideas only: no art, text or code comes from those games. Code in `fork/living/`, switches in the group "Living dungeon"
 (`ForkSettings.Group.LIVING`), guide pages LIVING and MASTERY. Applies to runs in progress, except to floors already made.

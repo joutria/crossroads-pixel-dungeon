@@ -26,7 +26,10 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.items.wands;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vulnerable;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
@@ -50,6 +53,17 @@ public class ForkWands {
 		effectTypes.put(WandOfTeleportation.class,  MagicMissile.WARD_CONE);
 		effectTypes.put(WandOfAvalanche.class,      MagicMissile.EARTH_CONE);
 
+		effectTypes.put(WandOfStars.class, MagicMissile.RAINBOW_CONE);
+		effectTypes.put(WandOfConjuration.class, MagicMissile.WARD_CONE);
+		effectTypes.put(WandOfReflection.class, MagicMissile.PURPLE_CONE);
+		effectTypes.put(WandOfCrystal.class, MagicMissile.MAGIC_MISS_CONE);
+		effectTypes.put(WandOfStench.class, MagicMissile.POISON_CONE);
+
+		damageFactors.put(WandOfStars.class, 1f);
+		damageFactors.put(WandOfConjuration.class, 0.5f);
+		damageFactors.put(WandOfReflection.class, 0.8f);
+		damageFactors.put(WandOfCrystal.class, 1f);
+		damageFactors.put(WandOfStench.class, 0.5f);
 		damageFactors.put(WandOfBlink.class,         0.5f);
 		damageFactors.put(WandOfFlock.class,         0f);
 		damageFactors.put(WandOfTeleportation.class, 0f);
@@ -67,6 +81,12 @@ public class ForkWands {
 		} else if (wandCls == WandOfAvalanche.class){
 			CellEmitter.get( ch.pos ).start( Speck.factory( Speck.ROCK ), 0.07f, 3 );
 			Paralysis.prolong(ch, Paralysis.class, 2f*effectMulti);
+		} else if (wandCls == WandOfReflection.class){
+			Buff.prolong(ch, Vulnerable.class, 5f*effectMulti);
+		} else if (wandCls == WandOfStench.class){
+			Buff.prolong(ch, Cripple.class, 5f*effectMulti);
+		} else if (wandCls == WandOfConjuration.class){
+			if (Random.Float() < 0.34f*effectMulti) WandOfConjuration.conjure(ch.pos, 2);
 		} else if (wandCls == WandOfFlock.class){
 			if (Random.Float() < 0.5f*effectMulti){
 				WandOfFlock.spawnSheep(ch.pos, 2, 6);

@@ -341,6 +341,7 @@ abstract public class ClassArmor extends Armor {
 			if (Regeneration.regenOn()) {
 				float chargeGain = 100 / 500f; //500 turns to full charge
 				chargeGain *= RingOfEnergy.rechargeSpeedMultiplier(target);
+				com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.RatKingAbilities.RoyalWhim.check(((com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero) target), charge); //fork
 				charge += chargeGain;
 				updateQuickslot();
 				if (charge > 100) {

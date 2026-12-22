@@ -461,6 +461,7 @@ public abstract class Char extends Actor {
 
 			dmg *= AscensionChallenge.statModifier(this);
 			dmg *= com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyProgress.damageMulti(this); //fork: ally levels and gear
+			if (alignment == Alignment.ALLY) dmg *= com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.allyDamage(); //fork: dwarven crown
 			dmg = com.shatteredpixel.shatteredpixeldungeon.fork.living.LootBearer.damage(this, dmg); //fork: enemies that use a weapon they found
 			dmg *= com.shatteredpixel.shatteredpixeldungeon.fork.living.Living.damageMulti(this, enemy); //fork: light and winter
 
@@ -665,7 +666,7 @@ public abstract class Char extends Actor {
 			acuRoll *= buff.evasionAndAccuracyFactor();
 		}
 		acuRoll *= AscensionChallenge.statModifier(attacker);
-		if (Dungeon.hero.heroClass != HeroClass.CLERIC
+		if (!Dungeon.hero.heroClass.is(HeroClass.CLERIC)
 				&& Dungeon.hero.hasTalent(Talent.BLESS)
 				&& attacker.alignment == Alignment.ALLY){
 			// + 3%/5%
@@ -681,7 +682,7 @@ public abstract class Char extends Actor {
 			defRoll *= buff.evasionAndAccuracyFactor();
 		}
 		defRoll *= AscensionChallenge.statModifier(defender);
-		if (Dungeon.hero.heroClass != HeroClass.CLERIC
+		if (!Dungeon.hero.heroClass.is(HeroClass.CLERIC)
 				&& Dungeon.hero.hasTalent(Talent.BLESS)
 				&& defender.alignment == Alignment.ALLY){
 			// + 3%/5%
@@ -747,7 +748,7 @@ public abstract class Char extends Actor {
 			damage -= Random.NormalIntRange(min, 2*min);
 			damage = Math.max(damage, 0);
 		} else if (this == Dungeon.hero
-				&& Dungeon.hero.heroClass != HeroClass.CLERIC
+				&& !Dungeon.hero.heroClass.is(HeroClass.CLERIC)
 				&& Dungeon.hero.hasTalent(Talent.SHIELD_OF_LIGHT)
 				&& TargetHealthIndicator.instance.target() == enemy){
 			//33/50%
@@ -853,6 +854,7 @@ public abstract class Char extends Actor {
 		}
 
 		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyProgress.incomingDamage(this, dmg, src); //fork: ally levels and gear
+		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.allyIncoming(this, dmg); //fork: summoner set
 		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.living.LootBearer.armor(this, dmg, src); //fork: enemies that wear an armor they found
 
 		if (!(src instanceof LifeLink || src instanceof Hunger) && buff(LifeLink.class) != null){

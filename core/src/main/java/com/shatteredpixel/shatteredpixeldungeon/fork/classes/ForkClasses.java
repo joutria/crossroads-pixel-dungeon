@@ -53,6 +53,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SparkParticle;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
+import com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModClasses;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.KindOfWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.ClassArmor;
@@ -93,8 +94,13 @@ public class ForkClasses {
 		return ForkSettings.on(ForkSettings.Feature.FORK_CLASSES);
 	}
 
+	//each group of classes has its own switch
+	public static boolean on( HeroClass cls ){
+		return ModClasses.is(cls) ? ModClasses.on() : on();
+	}
+
 	public static boolean isForkClass( HeroClass cls ){
-		return cls == HeroClass.SORCERESS || cls == HeroClass.EXILE
+		return ModClasses.is(cls) || cls == HeroClass.SORCERESS || cls == HeroClass.EXILE
 				|| cls == HeroClass.NECROMANCER || cls == HeroClass.ELF;
 	}
 
@@ -146,12 +152,14 @@ public class ForkClasses {
 				break;
 			}
 			default:
-				return;
+				if (!ModClasses.is(hero.heroClass)) return;
+				ModClasses.initHero(hero);
 		}
 		Buff.affect(hero, ClassTrait.class);
 	}
 
 	public static int classIcon( HeroClass cls ){
+		if (ModClasses.is(cls)) return ModClasses.classIcon(cls);
 		switch (cls){
 			case SORCERESS: default: return ItemSpriteSheet.FORK_FLASK;
 			case EXILE:              return ItemSpriteSheet.FORK_GOURD;
@@ -162,6 +170,7 @@ public class ForkClasses {
 
 	//one icon per paragraph of the class description (4 paragraphs)
 	public static Image[] infoIcons( HeroClass cls ){
+		if (ModClasses.is(cls)) return ModClasses.infoIcons(cls);
 		switch (cls){
 			case SORCERESS: default:
 				return new Image[]{ new ItemSprite(ItemSpriteSheet.FORK_FLASK),
@@ -187,6 +196,7 @@ public class ForkClasses {
 	}
 
 	public static ClassArmor classArmor( HeroClass cls ){
+		if (ModClasses.is(cls)) return ModClasses.classArmor(cls);
 		switch (cls){
 			case SORCERESS: default: return new SorceressArmor();
 			case EXILE:              return new ExileArmor();
@@ -197,6 +207,7 @@ public class ForkClasses {
 
 	//the vault mirror shows a stronger version of the class's starting item
 	public static Item mirrorReward( HeroClass cls ){
+		if (ModClasses.is(cls)) return ModClasses.mirrorReward(cls);
 		switch (cls){
 			case SORCERESS: default:
 				ExtractionFlask flask = new ExtractionFlask();
@@ -233,7 +244,7 @@ public class ForkClasses {
 
 	//Hero.attackSkill
 	public static float accuracyMulti( Hero hero, Char target, KindOfWeapon wep ){
-		float multi = 1f;
+		float multi = ModClasses.accuracyMulti(hero);
 		if (hero.buff(com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.LastDrink.FirmStance.class) != null){
 			multi *= 100f; //firm stance: never misses
 		}
@@ -255,7 +266,7 @@ public class ForkClasses {
 
 	//Hero.defenseSkill
 	public static float evasionMulti( Hero hero ){
-		float multi = 1f;
+		float multi = ModClasses.evasionMulti(hero);
 		if (hero.hasTalent(Talent.ELF_FOREST_GRACE) && onGrass(hero)){
 			multi *= 1f + 0.15f*hero.pointsInTalent(Talent.ELF_FOREST_GRACE);
 		}
@@ -277,12 +288,13 @@ public class ForkClasses {
 				&& hero.visibleEnemies() == 0){
 			return 1f + 0.1f*hero.pointsInTalent(Talent.SCOUT_TRAILBLAZER);
 		}
-		return 1f;
+		return ThirdSubs.speedMulti(hero) * ModClasses.speedMulti(hero);
 	}
 
 	//Hero.attackProc (through ForkHooks)
 	public static int attackProc( Hero hero, Char enemy, int damage ){
 		if (!isForkClass(hero.heroClass) && hero.metamorphedTalents.isEmpty()) return damage;
+		damage = ModClasses.attackProc(hero, enemy, damage);
 		KindOfWeapon wep = hero.belongings.attackingWeapon();
 		boolean melee = !(wep instanceof MissileWeapon);
 
@@ -445,7 +457,9 @@ public class ForkClasses {
 
 	//Hero.damage before anything is applied (through ForkHooks)
 	public static int incomingDamage( Hero hero, int dmg, Object src ){
-		if (dmg <= 0 || !isForkClass(hero.heroClass)) return dmg;
+		if (dmg <= 0 || (!isForkClass(hero.heroClass) && hero.metamorphedTalents.isEmpty())) return dmg;
+		dmg = ModClasses.incomingDamage(hero, dmg, src);
+		if (dmg <= 0) return dmg;
 		if (hero.buff(com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.LastDrink.StoneDrunk.class) != null){
 			dmg = Math.round(dmg * 0.5f);
 		}
@@ -487,6 +501,7 @@ public class ForkClasses {
 	//Mob.die (through ForkHooks): souls feed the grimoire
 	public static void mobDied( Mob mob, Object cause ){
 		Hero hero = Dungeon.hero;
+		ModClasses.mobDied(mob, cause);
 		if (hero != null && Dungeon.level != null){
 			com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.Malediction.Mark mark = mob.buff(com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.Malediction.Mark.class);
 			if (mark != null) mark.onDeath(hero);
@@ -528,6 +543,7 @@ public class ForkClasses {
 
 	//Hunger.satisfy (through ForkHooks)
 	public static void ate( Hero hero ){
+		ModClasses.ate(hero);
 		if (hero.hasTalent(Talent.SORC_HERBAL_MEAL)){
 			ExtractionFlask flask = hero.belongings.getItem(ExtractionFlask.class);
 			if (flask != null) flask.directCharge(0.5f*hero.pointsInTalent(Talent.SORC_HERBAL_MEAL));
@@ -576,6 +592,7 @@ public class ForkClasses {
 
 	//Talent.onPotionUsed: drinking or throwing a potion coats the next melee hits in poison
 	public static void potionUsed( Hero hero ){
+		ModClasses.potionUsed(hero);
 		if (hero.hasTalent(Talent.SORC_VENOM_RESIDUE)){
 			Buff.affect(hero, VenomResidue.class).set(hero.pointsInTalent(Talent.SORC_VENOM_RESIDUE));
 		}
@@ -592,6 +609,7 @@ public class ForkClasses {
 	//Char.stealth (through ForkHooks)
 	public static float stealthBonus( Hero hero ){
 		float bonus = hero.pointsInTalent(Talent.NECRO_GRAVE_SILENCE);
+		bonus += ThirdSubs.stealthBonus(hero);
 		if (onGrass(hero.pos)) bonus += hero.pointsInTalent(Talent.ELF_SYLVAN_VEIL);
 		return bonus;
 	}
@@ -604,6 +622,7 @@ public class ForkClasses {
 
 	//ClassTrait.act, once per turn: the elf heals slowly while standing on grass
 	public static void natureTouch( Hero hero ){
+		ModClasses.everyTurn(hero);
 		if (hero.hasTalent(Talent.ELF_NATURE_TOUCH) && hero.HP < hero.HT && onGrass(hero.pos)
 				&& Random.Float() < 0.1f*hero.pointsInTalent(Talent.ELF_NATURE_TOUCH)){
 			heal(hero, 1);
@@ -655,6 +674,7 @@ public class ForkClasses {
 
 	//Talent.onItemCollected
 	public static void itemCollected( Hero hero, Item item ){
+		ModClasses.itemCollected(hero, item);
 		if (item instanceof Potion && !item.isIdentified() && hero.hasTalent(Talent.SORC_ALCHEMIST_EYE)
 				&& Random.Float() < 0.33f*hero.pointsInTalent(Talent.SORC_ALCHEMIST_EYE)){
 			((Potion) item).identify();
@@ -663,6 +683,7 @@ public class ForkClasses {
 
 	//RemainsItem.get: what a fallen hero of a borrowed class leaves in its bones
 	public static com.shatteredpixel.shatteredpixeldungeon.items.remains.RemainsItem remains( HeroClass cls ){
+		if (ModClasses.is(cls)) return ModClasses.remains(cls);
 		switch (cls){
 			case SORCERESS: return new CrackedFlask();
 			case EXILE:     return new CrackedGourd();
@@ -675,7 +696,7 @@ public class ForkClasses {
 	//ScrollOfMetamorphosis: borrowed classes only offer talents while the switch is on, and never
 	//talents that only work with their own class item
 	public static boolean metamorphClass( HeroClass cls ){
-		return !isForkClass(cls) || on();
+		return cls != HeroClass.RAT_KING && (!isForkClass(cls) || on(cls));
 	}
 
 	public static boolean metamorphTalent( Hero hero, Talent talent ){
@@ -690,7 +711,7 @@ public class ForkClasses {
 			case ELF_KEEN_EYES: case ELF_FIRST_SHOT: case ELF_FOOTWORK: case ELF_THORN_ARROW:
 				return hero.heroClass == HeroClass.ELF || hero.heroClass == HeroClass.HUNTRESS;
 			default:
-				return true;
+				return ModClasses.metamorphTalent(hero, talent);
 		}
 	}
 

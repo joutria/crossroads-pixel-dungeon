@@ -393,7 +393,7 @@ abstract public class Weapon extends KindOfWeapon {
 				if (Random.Int(3) == 0) enchant(null);
 
 			//otherwise chance to lose enchant is 10/20/40/80/100% when upgrading from +4/5/6/7/8
-			} else if (level() >= 4 && Random.Float(10) < Math.pow(2, level()-4)){
+			} else if (!com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.keepsRunes() && level() >= 4 && Random.Float(10) < Math.pow(2, level()-4)){
 				enchant(null);
 			}
 
@@ -576,6 +576,7 @@ abstract public class Weapon extends KindOfWeapon {
 				multi += 0.2f;
 			}
 
+			multi *= com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.procMulti(attacker); //fork: scribe
 			return multi;
 		}
 

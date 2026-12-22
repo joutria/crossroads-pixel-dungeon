@@ -141,6 +141,14 @@ public class WndDevMobs extends Window {
 					com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoDM300.class,
 					com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoKing.class,
 					com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoYog.class },
+			//the Abyss and its guardian
+			{ com.shatteredpixel.shatteredpixeldungeon.fork.abyss.AbyssMobs.SpectralRat.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.abyss.AbyssMobs.Phantom.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.abyss.AbyssMobs.DarkElf.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.abyss.AbyssMobs.Blinker.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.abyss.AbyssMobs.Drake.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.abyss.AbyssSpawner.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.abyss.AbyssNightmare.class },
 			//quest NPCs
 			{ com.shatteredpixel.shatteredpixeldungeon.fork.quests.SisterAsh.class,
 					com.shatteredpixel.shatteredpixeldungeon.fork.quests.Hunter.class,
@@ -155,12 +163,14 @@ public class WndDevMobs extends Window {
 					com.shatteredpixel.shatteredpixeldungeon.fork.quests.Tamer.class,
 					com.shatteredpixel.shatteredpixeldungeon.fork.quests.Bard.class,
 					com.shatteredpixel.shatteredpixeldungeon.fork.quests.RelicTrader.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.quests.Recruiter.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.fate.Mercenary.class,
 					com.shatteredpixel.shatteredpixeldungeon.fork.fate.Pet.class,
 					com.shatteredpixel.shatteredpixeldungeon.fork.allies.Captive.DevSample.class }
 	};
 
 	private static final String[] GROUP_KEYS = new String[]{
-			"mobs_sewers", "mobs_prison", "mobs_caves", "mobs_city", "mobs_halls", "mobs_other", "mobs_fork", "mobs_variants", "mobs_regional", "mobs_new_zones", "mobs_zones", "mobs_npcs"
+			"mobs_sewers", "mobs_prison", "mobs_caves", "mobs_city", "mobs_halls", "mobs_other", "mobs_fork", "mobs_variants", "mobs_regional", "mobs_new_zones", "mobs_zones", "mobs_abyss", "mobs_npcs"
 	};
 
 	public WndDevMobs(){

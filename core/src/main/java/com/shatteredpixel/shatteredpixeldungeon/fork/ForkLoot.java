@@ -39,6 +39,16 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.WandOfAvalanche
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.WandOfBlink;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.WandOfFlock;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.WandOfTeleportation;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs.DemolitionBomb;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs.DizzyBomb;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs.ShockBomb;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs.WebBomb;
+import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.items.bombs.Bomb;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfLevitation;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfParalyticGas;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRetribution;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTerror;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.AntiMagic;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CapeOfThorns;
@@ -73,6 +83,20 @@ public class ForkLoot {
 		add(Generator.Category.WAND, WandOfTeleportation.class, 3, ForkSettings.Feature.RESTORED_WANDS);
 		add(Generator.Category.WAND, WandOfAvalanche.class,     3, ForkSettings.Feature.RESTORED_WANDS);
 
+		//wands from Summoning PD
+		for (Class<?> cls : new Class<?>[]{ com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.WandOfStars.class, com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.WandOfConjuration.class, com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.WandOfReflection.class, com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.WandOfCrystal.class, com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.WandOfStench.class }){
+			add(Generator.Category.WAND, cls, 2, ForkSettings.Feature.SUMMONING_WANDS);
+		}
+
+		//weapons from Renewed PD
+		add(Generator.Category.WEP_T2, com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons.SpikedKnuckles.class, 1, ForkSettings.Feature.RENEWED_WEAPONS);
+		add(Generator.Category.WEP_T2, com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons.Cutlass.class, 1, ForkSettings.Feature.RENEWED_WEAPONS);
+		add(Generator.Category.WEP_T2, com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons.Brandistock.class, 1, ForkSettings.Feature.RENEWED_WEAPONS);
+		add(Generator.Category.WEP_T3, com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons.Club.class, 1, ForkSettings.Feature.RENEWED_WEAPONS);
+		add(Generator.Category.WEP_T4, com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons.DwarvenAxe.class, 1, ForkSettings.Feature.RENEWED_WEAPONS);
+		add(Generator.Category.WEP_T4, com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons.Falx.class, 1, ForkSettings.Feature.RENEWED_WEAPONS);
+		add(Generator.Category.WEP_T5, com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons.Guandao.class, 1, ForkSettings.Feature.RENEWED_WEAPONS);
+
 		add(Generator.Category.ARTIFACT, FloorBeacon.class,     1, ForkSettings.Feature.RESTORED_ARTIFACTS);
 		add(Generator.Category.ARTIFACT, CapeOfThorns.class,    1, ForkSettings.Feature.RESTORED_ARTIFACTS);
 
@@ -82,6 +106,27 @@ public class ForkLoot {
 				HeartOfSatan.class, ManifoldShield.class, HandOfMidas.class }){
 			add(Generator.Category.ARTIFACT, cls, 0.5f, ForkSettings.Feature.DARKEST_ARTIFACTS);
 		}
+	}
+
+	/** Hooks from Bomb.EnhanceBomb's static setup. */
+	public static void registerBombs( java.util.Map<Class<? extends Item>, Class<? extends Bomb>> recipes ){
+		if (!ForkSettings.on(ForkSettings.Feature.MOD_BOMBS)) return;
+		recipes.put(ScrollOfTerror.class,          WebBomb.class);
+		recipes.put(PotionOfLevitation.class,      DizzyBomb.class);
+		recipes.put(PotionOfParalyticGas.class,    ShockBomb.class);
+		recipes.put(ScrollOfRetribution.class,     DemolitionBomb.class);
+	}
+
+	public static void registerBombCosts( java.util.Map<Class<? extends Bomb>, Integer> costs ){
+		costs.put(WebBomb.class,        1);
+		costs.put(DizzyBomb.class,      1);
+		costs.put(ShockBomb.class,      2);
+		costs.put(DemolitionBomb.class, 4);
+	}
+
+	/** Hook from Catalog's static setup. */
+	public static Class<?>[] modBombs(){
+		return new Class<?>[]{ WebBomb.class, DizzyBomb.class, ShockBomb.class, DemolitionBomb.class };
 	}
 
 	private static void add( Generator.Category cat, Class<?> cls, float prob, ForkSettings.Feature feature ){
@@ -123,5 +168,10 @@ public class ForkLoot {
 		}
 		//damaging fork wands are resisted by the Anti-Magic glyph like SPD's own
 		AntiMagic.RESISTS.add(WandOfAvalanche.class);
+		AntiMagic.RESISTS.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.WandOfStars.class);
+		AntiMagic.RESISTS.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.ConjuredBlade.class);
+		AntiMagic.RESISTS.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.WandOfReflection.class);
+		AntiMagic.RESISTS.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.WandOfCrystal.class);
+
 	}
 }

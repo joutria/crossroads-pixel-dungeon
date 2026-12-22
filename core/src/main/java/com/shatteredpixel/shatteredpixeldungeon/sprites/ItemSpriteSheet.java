@@ -1011,6 +1011,45 @@ public class ItemSpriteSheet {
 		assignItemRect(FORK_ALLY_CHARM, 9, 13);
 	}
 
+	//fork: items from Renewed PD and Summoning PD, rows 7 and 8 of custom/items_custom.png
+	private static final int FORK_MODS            = CUSTOM_THRESHOLD+112;
+	public static final int FORK_FALX = FORK_MODS+0;
+	public static final int FORK_CUTLASS = FORK_MODS+1;
+	public static final int FORK_BRANDISTOCK = FORK_MODS+2;
+	public static final int FORK_BRANDISTOCK_RETRACTED = FORK_MODS+3;
+	public static final int FORK_SPIKED_KNUCKLES = FORK_MODS+4;
+	public static final int FORK_DWARVEN_AXE = FORK_MODS+5;
+	public static final int FORK_CLUB = FORK_MODS+6;
+	public static final int FORK_GUANDAO = FORK_MODS+7;
+	public static final int FORK_WAND_STARS = FORK_MODS+8;
+	public static final int FORK_WAND_CONJURATION = FORK_MODS+9;
+	public static final int FORK_WAND_REFLECTION = FORK_MODS+10;
+	public static final int FORK_WAND_CRYSTAL = FORK_MODS+11;
+	public static final int FORK_WAND_STENCH = FORK_MODS+12;
+	public static final int FORK_BOMB_WEB = FORK_MODS+13;
+	public static final int FORK_BOMB_SHOCK = FORK_MODS+14;
+	public static final int FORK_BOMB_DIZZY = FORK_MODS+15;
+	public static final int FORK_BOMB_DEMOLITION = FORK_MODS+16;
+	static {
+		assignItemRect(FORK_FALX, 10, 14);
+		assignItemRect(FORK_CUTLASS, 14, 16);
+		assignItemRect(FORK_BRANDISTOCK, 15, 14);
+		assignItemRect(FORK_BRANDISTOCK_RETRACTED, 15, 14);
+		assignItemRect(FORK_SPIKED_KNUCKLES, 15, 11);
+		assignItemRect(FORK_DWARVEN_AXE, 15, 15);
+		assignItemRect(FORK_CLUB, 14, 14);
+		assignItemRect(FORK_GUANDAO, 16, 16);
+		assignItemRect(FORK_WAND_STARS, 14, 14);
+		assignItemRect(FORK_WAND_CONJURATION, 14, 14);
+		assignItemRect(FORK_WAND_REFLECTION, 14, 14);
+		assignItemRect(FORK_WAND_CRYSTAL, 14, 14);
+		assignItemRect(FORK_WAND_STENCH, 14, 14);
+		assignItemRect(FORK_BOMB_WEB, 14, 15);
+		assignItemRect(FORK_BOMB_SHOCK, 9, 15);
+		assignItemRect(FORK_BOMB_DIZZY, 11, 15);
+		assignItemRect(FORK_BOMB_DEMOLITION, 9, 15);
+	}
+
 	//for smaller 8x8 icons that often accompany an item sprite
 	public static class Icons {
 

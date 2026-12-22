@@ -71,6 +71,19 @@ public class ForkHooks {
 			enchants.add(Stunning.class);
 			enchants.add(Blinding.class);
 		}
+		if (ForkSettings.on(ForkSettings.Feature.RENEWED_ENCHANTS)){
+			enchants.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons.Culling.class);
+			enchants.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons.Initializing.class);
+			enchants.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons.Binding.class);
+		}
+	}
+
+	//Armor.Glyph.randomUncommon
+	public static void addUncommonGlyphs( List<Class<?>> glyphs ){
+		if (ForkSettings.on(ForkSettings.Feature.RENEWED_ENCHANTS)){
+			glyphs.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons.Melding.class);
+			glyphs.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons.Charging.class);
+		}
 	}
 
 	//MagicWellRoom.paint: sometimes swaps the well for a Well of Transmutation
@@ -161,7 +174,8 @@ public class ForkHooks {
 
 	//Weapon.info and Armor.info: a line for a set gem
 	public static String itemInfo( Item item ){
-		return com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.info(item);
+		return com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons.ThrownMelee.info(item)
+				+ com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.info(item);
 	}
 
 	//Char.stealth: terrain, darkness and lanterns change how easily the hero is noticed

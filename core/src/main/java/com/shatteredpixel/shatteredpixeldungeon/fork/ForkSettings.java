@@ -45,7 +45,9 @@ public class ForkSettings extends GameSettings {
 		ZONES       ( "group_zones" ),
 		FATE        ( "group_fate" ),
 		CLASSES     ( "group_classes" ),
-		ALLIES      ( "group_allies" );
+		ALLIES      ( "group_allies" ),
+		//things borrowed from other Pixel Dungeon mods
+		MODS        ( "group_mods" );
 
 		public final String key;
 		Group( String key ){ this.key = key; }
@@ -168,7 +170,18 @@ public class ForkSettings extends GameSettings {
 		ALLY_PROGRESS   ( "ally_progress",  true, Group.ALLIES ),
 
 		//enemies you have outgrown (hero level well past theirs) get tougher
-		OVERLEVEL_MOBS  ( "overlevel_mobs", true, Group.WORLD );
+		OVERLEVEL_MOBS  ( "overlevel_mobs", true, Group.WORLD ),
+
+		//seven weapons from Renewed PD
+		RENEWED_WEAPONS ( "renewed_weapons", true, Group.MODS ),
+		//culling, initializing and binding weapons; melding and charging armor
+		RENEWED_ENCHANTS ( "renewed_enchants", true, Group.MODS ),
+		//melee weapons deal damage when thrown
+		THROWN_MELEE    ( "thrown_melee",   true, Group.MODS ),
+		//five wands from Summoning PD
+		SUMMONING_WANDS ( "summoning_wands", true, Group.MODS ),
+		//web, shock, dizzy and demolition bombs
+		MOD_BOMBS       ( "mod_bombs",      true, Group.MODS );
 
 		public final String key;
 		public final boolean defaultOn;

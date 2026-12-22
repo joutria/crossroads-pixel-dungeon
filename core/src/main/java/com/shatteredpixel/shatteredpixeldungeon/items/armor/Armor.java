@@ -893,6 +893,7 @@ public class Armor extends EquipableItem {
 		@SuppressWarnings("unchecked")
 		public static Glyph randomUncommon( Class<? extends Glyph> ... toIgnore ){
 			ArrayList<Class<?>> glyphs = new ArrayList<>(Arrays.asList(uncommon));
+			com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.addUncommonGlyphs(glyphs); //fork: glyphs from Renewed PD
 			glyphs.removeAll(Arrays.asList(toIgnore));
 			if (glyphs.isEmpty()) {
 				return random();

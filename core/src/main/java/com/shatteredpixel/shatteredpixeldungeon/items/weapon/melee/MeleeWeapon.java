@@ -92,6 +92,13 @@ public class MeleeWeapon extends Weapon {
 		return actions;
 	}
 
+	//fork: thrown melee weapons deal damage
+	@Override
+	protected void onThrow( int cell ) {
+		com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons.ThrownMelee.strike(this, Dungeon.hero, cell);
+		super.onThrow(cell);
+	}
+
 	@Override
 	public String actionName(String action, Hero hero) {
 		if (action.equals(AC_ABILITY)){

@@ -135,6 +135,12 @@ public class WndDevItems extends Window {
 				Ankh.class, Honeypot.class, TengusMask.class, KingsCrown.class, Torch.class,
 				Stylus.class, ArcaneResin.class, LiquidMetal.class, EnergyCrystal.class)));
 
+		addGroup(grid, "cat_mod_bombs", new ArrayList<Class<?>>(Arrays.asList(
+				com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs.WebBomb.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs.DizzyBomb.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs.ShockBomb.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs.DemolitionBomb.class)));
+
 		addGroup(grid, "cat_fork", new ArrayList<Class<?>>(Arrays.asList(
 				EyesOfElder.class, PotionOfMight.class, ScrollOfMagicalInfusion.class, Relic.class,
 				Lantern.class, CeremonialDagger.class,

@@ -15,10 +15,10 @@
 </p>
 
 <p align="center">
-  <img src="docs/guia/pantallas/title.png" alt="Menú principal" width="24%">
-  <img src="docs/guia/pantallas/select.png" alt="Selección de héroe, con la Hechicera elegida" width="24%">
-  <img src="docs/guia/pantallas/play.png" alt="Una partida en el Nido de arañas, con dos mascotas" width="24%">
-  <img src="docs/guia/pantallas/bag.png" alt="La mochila, con casco, escudo, gemas y bastones" width="24%">
+  <img src="docs/guia/pantallas/title.png" alt="Menú principal" width="23%">
+  <img src="docs/guia/pantallas/select.png" alt="Selección de héroe, con la Hechicera elegida" width="23%">
+  <img src="docs/guia/pantallas/play.png" alt="Una partida en el Nido de arañas, con dos mascotas" width="23%">
+  <img src="docs/guia/pantallas/bag.png" alt="La mochila, con casco, escudo, gemas y bastones" width="23%">
 </p>
 
 Bajas a una mazmorra que cambia en cada partida, buscas el Amuleto de Yendor en el piso 51 y, si mueres, empiezas
@@ -39,7 +39,7 @@ principal.
 
 # Guía del juego
 
-| | |
+| Sección | Qué cuenta |
 |---|---|
 | [Primeros pasos](#primeros-pasos) | Controles y consejos para no morir en el piso 3 |
 | [Héroes](#héroes) | Los 15 héroes y sus subclases |
@@ -75,16 +75,16 @@ talentos y tres habilidades de armadura. La subclase se elige tras vencer al jef
 
 <table>
 <tr>
-<td width="96" align="center"><img src="docs/guia/heroes/warrior.gif" alt="Guerrero" width="80"></td><td width="50%" valign="top"><b>Guerrero</b><br>Aguanta más que nadie: su sello roto le da un escudo cuando la vida baja de la mitad.<br><img src="docs/guia/objetos/SUB_BERSERKER.png" alt="" width="18"> Frenético &nbsp;<img src="docs/guia/objetos/SUB_GLADIATOR.png" alt="" width="18"> Gladiador &nbsp;<img src="docs/guia/objetos/SUB_KNIGHT.png" alt="" width="18"> Caballero</td>
-<td width="96" align="center"><img src="docs/guia/heroes/mage.gif" alt="Mago" width="80"></td><td width="50%" valign="top"><b>Mago</b><br>Lleva un bastón al que puede pasarle el poder de cualquier varita.<br><img src="docs/guia/objetos/SUB_BATTLEMAGE.png" alt="" width="18"> Mago de batalla &nbsp;<img src="docs/guia/objetos/SUB_WARLOCK.png" alt="" width="18"> Brujo &nbsp;<img src="docs/guia/objetos/SUB_SCRIBE.png" alt="" width="18"> Escriba</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/heroes/warrior.gif" alt="Guerrero" width="80"><b>Guerrero</b><br>Aguanta más que nadie: su sello roto le da un escudo cuando la vida baja de la mitad.<br><img src="docs/guia/objetos/SUB_BERSERKER.png" alt="" width="18"> Frenético &nbsp;<img src="docs/guia/objetos/SUB_GLADIATOR.png" alt="" width="18"> Gladiador &nbsp;<img src="docs/guia/objetos/SUB_KNIGHT.png" alt="" width="18"> Caballero</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/heroes/mage.gif" alt="Mago" width="80"><b>Mago</b><br>Lleva un bastón al que puede pasarle el poder de cualquier varita.<br><img src="docs/guia/objetos/SUB_BATTLEMAGE.png" alt="" width="18"> Mago de batalla &nbsp;<img src="docs/guia/objetos/SUB_WARLOCK.png" alt="" width="18"> Brujo &nbsp;<img src="docs/guia/objetos/SUB_SCRIBE.png" alt="" width="18"> Escriba</td>
 </tr>
 <tr>
-<td width="96" align="center"><img src="docs/guia/heroes/rogue.gif" alt="Pícaro" width="80"></td><td width="50%" valign="top"><b>Pícaro</b><br>Se vuelve invisible con su manto de sombras y descubre trampas desde más lejos.<br><img src="docs/guia/objetos/SUB_ASSASSIN.png" alt="" width="18"> Asesino &nbsp;<img src="docs/guia/objetos/SUB_FREERUNNER.png" alt="" width="18"> Acróbata &nbsp;<img src="docs/guia/objetos/SUB_CRAWLER.png" alt="" width="18"> Furtivo</td>
-<td width="96" align="center"><img src="docs/guia/heroes/huntress.gif" alt="Cazadora" width="80"></td><td width="50%" valign="top"><b>Cazadora</b><br>Dispara un arco de flechas infinitas y cruza la hierba sin pisarla.<br><img src="docs/guia/objetos/SUB_SNIPER.png" alt="" width="18"> Francotiradora &nbsp;<img src="docs/guia/objetos/SUB_WARDEN.png" alt="" width="18"> Guardabosques &nbsp;<img src="docs/guia/objetos/SUB_CHASER.png" alt="" width="18"> Perseguidora</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/heroes/rogue.gif" alt="Pícaro" width="80"><b>Pícaro</b><br>Se vuelve invisible con su manto de sombras y descubre trampas desde más lejos.<br><img src="docs/guia/objetos/SUB_ASSASSIN.png" alt="" width="18"> Asesino &nbsp;<img src="docs/guia/objetos/SUB_FREERUNNER.png" alt="" width="18"> Acróbata &nbsp;<img src="docs/guia/objetos/SUB_CRAWLER.png" alt="" width="18"> Furtivo</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/heroes/huntress.gif" alt="Cazadora" width="80"><b>Cazadora</b><br>Dispara un arco de flechas infinitas y cruza la hierba sin pisarla.<br><img src="docs/guia/objetos/SUB_SNIPER.png" alt="" width="18"> Francotiradora &nbsp;<img src="docs/guia/objetos/SUB_WARDEN.png" alt="" width="18"> Guardabosques &nbsp;<img src="docs/guia/objetos/SUB_CHASER.png" alt="" width="18"> Perseguidora</td>
 </tr>
 <tr>
-<td width="96" align="center"><img src="docs/guia/heroes/duelist.gif" alt="Duelista" width="80"></td><td width="50%" valign="top"><b>Duelista</b><br>Saca una habilidad especial distinta de cada arma del juego.<br><img src="docs/guia/objetos/SUB_CHAMPION.png" alt="" width="18"> Campeona &nbsp;<img src="docs/guia/objetos/SUB_MONK.png" alt="" width="18"> Monje</td>
-<td width="96" align="center"><img src="docs/guia/heroes/cleric.gif" alt="Clérigo" width="80"></td><td width="50%" valign="top"><b>Clérigo</b><br>Lanza hechizos con su tomo sagrado y aprende más con sus talentos.<br><img src="docs/guia/objetos/SUB_PRIEST.png" alt="" width="18"> Sacerdote &nbsp;<img src="docs/guia/objetos/SUB_PALADIN.png" alt="" width="18"> Paladín</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/heroes/duelist.gif" alt="Duelista" width="80"><b>Duelista</b><br>Saca una habilidad especial distinta de cada arma del juego.<br><img src="docs/guia/objetos/SUB_CHAMPION.png" alt="" width="18"> Campeona &nbsp;<img src="docs/guia/objetos/SUB_MONK.png" alt="" width="18"> Monje</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/heroes/cleric.gif" alt="Clérigo" width="80"><b>Clérigo</b><br>Lanza hechizos con su tomo sagrado y aprende más con sus talentos.<br><img src="docs/guia/objetos/SUB_PRIEST.png" alt="" width="18"> Sacerdote &nbsp;<img src="docs/guia/objetos/SUB_PALADIN.png" alt="" width="18"> Paladín</td>
 </tr>
 </table>
 
@@ -92,23 +92,23 @@ talentos y tres habilidades de armadura. La subclase se elige tras vencer al jef
 
 <table>
 <tr>
-<td width="96" align="center"><img src="docs/guia/heroes/sorceress.gif" alt="Hechicera" width="80"></td><td width="50%" valign="top"><b>Hechicera</b><br>Destila semillas en pociones con su matraz y envenena con su bastón. <i>Darkest PD.</i><br><img src="docs/guia/objetos/SUB_ASTROLOGER.png" alt="" width="18"> Astróloga &nbsp;<img src="docs/guia/objetos/SUB_WITCH.png" alt="" width="18"> Bruja</td>
-<td width="96" align="center"><img src="docs/guia/heroes/exile.gif" alt="Exiliado" width="80"></td><td width="50%" valign="top"><b>Exiliado</b><br>Lucha con lanza a dos casillas. Su calabaza cura y emborracha: pega más fuerte, apunta peor. <i>Darkest PD.</i><br><img src="docs/guia/objetos/SUB_LANCER.png" alt="" width="18"> Lancero &nbsp;<img src="docs/guia/objetos/SUB_DRUNKARD.png" alt="" width="18"> Borracho</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/heroes/sorceress.gif" alt="Hechicera" width="80"><b>Hechicera</b><br>Destila semillas en pociones con su matraz y envenena con su bastón. <i>Darkest PD.</i><br><img src="docs/guia/objetos/SUB_ASTROLOGER.png" alt="" width="18"> Astróloga &nbsp;<img src="docs/guia/objetos/SUB_WITCH.png" alt="" width="18"> Bruja</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/heroes/exile.gif" alt="Exiliado" width="80"><b>Exiliado</b><br>Lucha con lanza a dos casillas. Su calabaza cura y emborracha: pega más fuerte, apunta peor. <i>Darkest PD.</i><br><img src="docs/guia/objetos/SUB_LANCER.png" alt="" width="18"> Lancero &nbsp;<img src="docs/guia/objetos/SUB_DRUNKARD.png" alt="" width="18"> Borracho</td>
 </tr>
 <tr>
-<td width="96" align="center"><img src="docs/guia/heroes/necromancer.gif" alt="Nigromante" width="80"></td><td width="50%" valign="top"><b>Nigromante</b><br>Levanta esqueletos con su grimorio, que se recarga con cada muerte. <i>Remixed.</i><br><img src="docs/guia/objetos/SUB_LICH.png" alt="" width="18"> Liche &nbsp;<img src="docs/guia/objetos/SUB_BONELORD.png" alt="" width="18"> Señor de los huesos</td>
-<td width="96" align="center"><img src="docs/guia/heroes/elf.gif" alt="Elfo" width="80"></td><td width="50%" valign="top"><b>Elfo</b><br>Arco élfico, puntería y paso libre entre la hierba. <i>Remixed.</i><br><img src="docs/guia/objetos/SUB_SCOUT.png" alt="" width="18"> Explorador &nbsp;<img src="docs/guia/objetos/SUB_SHAMAN.png" alt="" width="18"> Chamán</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/heroes/necromancer.gif" alt="Nigromante" width="80"><b>Nigromante</b><br>Levanta esqueletos con su grimorio, que se recarga con cada muerte. <i>Remixed.</i><br><img src="docs/guia/objetos/SUB_LICH.png" alt="" width="18"> Liche &nbsp;<img src="docs/guia/objetos/SUB_BONELORD.png" alt="" width="18"> Señor de los huesos</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/heroes/elf.gif" alt="Elfo" width="80"><b>Elfo</b><br>Arco élfico, puntería y paso libre entre la hierba. <i>Remixed.</i><br><img src="docs/guia/objetos/SUB_SCOUT.png" alt="" width="18"> Explorador &nbsp;<img src="docs/guia/objetos/SUB_SHAMAN.png" alt="" width="18"> Chamán</td>
 </tr>
 <tr>
-<td width="96" align="center"><img src="docs/guia/heroes/gnoll.gif" alt="Gnoll" width="80"></td><td width="50%" valign="top"><b>Gnoll</b><br>Sin armadura: piel gruesa, un tomahawk y un cuerno que asusta y enfurece. <i>Remixed.</i><br><img src="docs/guia/objetos/SUB_GUARDIAN.png" alt="" width="18"> Guardián &nbsp;<img src="docs/guia/objetos/SUB_WITCHDOCTOR.png" alt="" width="18"> Chamán gnoll</td>
-<td width="96" align="center"><img src="docs/guia/heroes/doctor.gif" alt="Doctor" width="80"></td><td width="50%" valign="top"><b>Doctor</b><br>Con su maletín cura, quita venenos o duerme a un enemigo. <i>Remixed.</i><br><img src="docs/guia/objetos/SUB_SURGEON.png" alt="" width="18"> Cirujano &nbsp;<img src="docs/guia/objetos/SUB_PLAGUE_DOCTOR.png" alt="" width="18"> Doctor de la peste</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/heroes/gnoll.gif" alt="Gnoll" width="80"><b>Gnoll</b><br>Sin armadura: piel gruesa, un tomahawk y un cuerno que asusta y enfurece. <i>Remixed.</i><br><img src="docs/guia/objetos/SUB_GUARDIAN.png" alt="" width="18"> Guardián &nbsp;<img src="docs/guia/objetos/SUB_WITCHDOCTOR.png" alt="" width="18"> Chamán gnoll</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/heroes/doctor.gif" alt="Doctor" width="80"><b>Doctor</b><br>Con su maletín cura, quita venenos o duerme a un enemigo. <i>Remixed.</i><br><img src="docs/guia/objetos/SUB_SURGEON.png" alt="" width="18"> Cirujano &nbsp;<img src="docs/guia/objetos/SUB_PLAGUE_DOCTOR.png" alt="" width="18"> Doctor de la peste</td>
 </tr>
 <tr>
-<td width="96" align="center"><img src="docs/guia/heroes/high_priest.gif" alt="Sacerdote" width="80"></td><td width="50%" valign="top"><b>Sacerdote</b><br>Su relicario lo bendice y quema a muertos vivientes y demonios. <i>Remixed.</i><br><img src="docs/guia/objetos/SUB_EXORCIST.png" alt="" width="18"> Exorcista &nbsp;<img src="docs/guia/objetos/SUB_ORACLE.png" alt="" width="18"> Oráculo</td>
-<td width="96" align="center"><img src="docs/guia/heroes/conjurer.gif" alt="Conjurador" width="80"></td><td width="50%" valign="top"><b>Conjurador</b><br>Deja que peleen otros: más invocaciones y mejores bastones para llamarlas. <i>Summoning PD.</i><br><img src="docs/guia/objetos/SUB_REAVER.png" alt="" width="18"> Saqueador de almas &nbsp;<img src="docs/guia/objetos/SUB_OCCULTIST.png" alt="" width="18"> Ocultista</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/heroes/high_priest.gif" alt="Sacerdote" width="80"><b>Sacerdote</b><br>Su relicario lo bendice y quema a muertos vivientes y demonios. <i>Remixed.</i><br><img src="docs/guia/objetos/SUB_EXORCIST.png" alt="" width="18"> Exorcista &nbsp;<img src="docs/guia/objetos/SUB_ORACLE.png" alt="" width="18"> Oráculo</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/heroes/conjurer.gif" alt="Conjurador" width="80"><b>Conjurador</b><br>Deja que peleen otros: más invocaciones y mejores bastones para llamarlas. <i>Summoning PD.</i><br><img src="docs/guia/objetos/SUB_REAVER.png" alt="" width="18"> Saqueador de almas &nbsp;<img src="docs/guia/objetos/SUB_OCCULTIST.png" alt="" width="18"> Ocultista</td>
 </tr>
 <tr>
-<td width="96" align="center"><img src="docs/guia/heroes/rat_king.gif" alt="Rey Rata" width="80"></td><td width="50%" valign="top"><b>Rey Rata</b><br>El modo fácil: juega con las seis clases originales a la vez. <i>RKPD2.</i><br><img src="docs/guia/objetos/SUB_KING.png" alt="" width="18"> Corona</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/heroes/rat_king.gif" alt="Rey Rata" width="80"><b>Rey Rata</b><br>El modo fácil: juega con las seis clases originales a la vez. <i>RKPD2.</i><br><img src="docs/guia/objetos/SUB_KING.png" alt="" width="18"> Corona</td>
 </tr>
 </table>
 
@@ -120,20 +120,20 @@ Son 51 pisos. Entre cada región de SPD hay una nueva, con sus enemigos, su tien
 nuevas no cierran la sala: puedes esquivarlos y bajar corriendo, pero te pierdes su premio, que es elegir una varita, un
 anillo o un artefacto.
 
-| Pisos | Región | | Jefe | Vida |
-|:---:|---|:---:|---|:---:|
-| 1-5 | [Alcantarillas](#alcantarillas) | <img src="docs/guia/enemigos/Goo.gif" alt="Gú" width="48"> | Gú | 100 |
-| 6-10 | [Nido de arañas](#nido-de-arañas) · <b>nueva</b> | <img src="docs/guia/enemigos/SpiderQueen.gif" alt="Reina Araña" width="48"> | Reina Araña | 240 |
-| 11-15 | [Prisión](#prisión) | <img src="docs/guia/enemigos/Tengu.gif" alt="Tengu" width="48"> | Tengu | 200 |
-| 16-20 | [Profundidades de tierra](#profundidades-de-tierra) · <b>nueva</b> | <img src="docs/guia/enemigos/PrimalGolem.gif" alt="Gólem Primordial" width="48"> | Gólem Primordial | 420 |
-| 21-25 | [Cuevas](#cuevas) | <img src="docs/guia/enemigos/DM300.gif" alt="DM-300" width="48"> | DM-300 | 300 |
-| 26-30 | [Ruinas heladas](#ruinas-heladas) · <b>nueva</b> | <img src="docs/guia/enemigos/IceGuardian.gif" alt="Guardián de Hielo" width="48"> | Guardián de Hielo | 620 |
-| 31-35 | [Ciudad enana](#ciudad-enana) | <img src="docs/guia/enemigos/DwarfKing.gif" alt="Rey de los Enanos" width="48"> | Rey de los Enanos | 300 |
-| 36-40 | [Necrópolis](#necrópolis) · <b>nueva</b> | <img src="docs/guia/enemigos/Lich.gif" alt="Liche" width="48"> | Liche | 760 |
-| 41-45 | [Salas demoníacas](#salas-demoníacas) | <img src="docs/guia/enemigos/YogDzewa.gif" alt="Yog-Dzewa" width="48"> | Yog-Dzewa | 1000 |
-| 46-50 | [Entrañas de Yog](#entrañas-de-yog) · <b>nueva</b> | <img src="docs/guia/enemigos/YogsHeart.gif" alt="Corazón de Yog" width="48"> | Corazón de Yog | 1500 |
-| 51 | El Amuleto de Yendor | <img src="docs/guia/objetos/Amulet.png" alt="Amuleto" width="48"> | | |
-| 52 en adelante | [El Abismo](#el-abismo) · <b>nueva</b> | <img src="docs/guia/enemigos/AbyssNightmare.gif" alt="Pesadilla abisal" width="48"> | Pesadilla abisal, cada 5 pisos | 520 o más |
+| Pisos | Región | Jefe | Vida |
+|:---:|---|---|:---:|
+| 1-5 | [Alcantarillas](#alcantarillas) | <img src="docs/guia/enemigos/Goo.gif" alt="Gú" width="48"> Gú | 100 |
+| 6-10 | [Nido de arañas](#nido-de-arañas) · <b>nueva</b> | <img src="docs/guia/enemigos/SpiderQueen.gif" alt="Reina Araña" width="48"> Reina Araña | 240 |
+| 11-15 | [Prisión](#prisión) | <img src="docs/guia/enemigos/Tengu.gif" alt="Tengu" width="48"> Tengu | 200 |
+| 16-20 | [Profundidades de tierra](#profundidades-de-tierra) · <b>nueva</b> | <img src="docs/guia/enemigos/PrimalGolem.gif" alt="Gólem Primordial" width="48"> Gólem Primordial | 420 |
+| 21-25 | [Cuevas](#cuevas) | <img src="docs/guia/enemigos/DM300.gif" alt="DM-300" width="48"> DM-300 | 300 |
+| 26-30 | [Ruinas heladas](#ruinas-heladas) · <b>nueva</b> | <img src="docs/guia/enemigos/IceGuardian.gif" alt="Guardián de Hielo" width="48"> Guardián de Hielo | 620 |
+| 31-35 | [Ciudad enana](#ciudad-enana) | <img src="docs/guia/enemigos/DwarfKing.gif" alt="Rey de los Enanos" width="48"> Rey de los Enanos | 300 |
+| 36-40 | [Necrópolis](#necrópolis) · <b>nueva</b> | <img src="docs/guia/enemigos/Lich.gif" alt="Liche" width="48"> Liche | 760 |
+| 41-45 | [Salas demoníacas](#salas-demoníacas) | <img src="docs/guia/enemigos/YogDzewa.gif" alt="Yog-Dzewa" width="48"> Yog-Dzewa | 1000 |
+| 46-50 | [Entrañas de Yog](#entrañas-de-yog) · <b>nueva</b> | <img src="docs/guia/enemigos/YogsHeart.gif" alt="Corazón de Yog" width="48"> Corazón de Yog | 1500 |
+| 51 | El Amuleto de Yendor | <img src="docs/guia/objetos/Amulet.png" alt="Amuleto" width="48"> | |
+| 52 en adelante | [El Abismo](#el-abismo) · <b>nueva</b> | <img src="docs/guia/enemigos/AbyssNightmare.gif" alt="Pesadilla abisal" width="48"> Pesadilla abisal, cada 5 pisos | 520 o más |
 
 No hay tope de nivel, pero los enemigos que se te quedan pequeños se endurecen, hasta un 60 %. Las partidas empezadas
 antes de que existieran las regiones nuevas siguen con los 26 pisos de SPD.
@@ -152,24 +152,24 @@ Agua, hierba y bichos que todavía perdonan errores. Buen sitio para conocer a l
 
 <table>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/Rat.gif" alt="Rata marsupial" width="72"></td><td width="50%" valign="top"><b>Rata marsupial</b> · 8 de vida<br>Débil sola, molesta en grupo.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/Snake.gif" alt="Serpiente" width="72"></td><td width="50%" valign="top"><b>Serpiente</b> · 4 de vida<br>Esquiva casi todo. Atácala por sorpresa o con magia. Débil al frío.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Rat.gif" alt="Rata marsupial" width="72"><b>Rata marsupial</b> · 8 de vida<br>Débil sola, molesta en grupo.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Snake.gif" alt="Serpiente" width="72"><b>Serpiente</b> · 4 de vida<br>Esquiva casi todo. Atácala por sorpresa o con magia. Débil al frío.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/Gnoll.gif" alt="Gnoll explorador" width="72"></td><td width="50%" valign="top"><b>Gnoll explorador</b> · 12 de vida<br>El soldado raso de la tribu.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/Swarm.gif" alt="Enjambre de moscas" width="72"></td><td width="50%" valign="top"><b>Enjambre de moscas</b> · 50 de vida<br>Se divide con cada golpe. Pelea en un pasillo o quémalo.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Gnoll.gif" alt="Gnoll explorador" width="72"><b>Gnoll explorador</b> · 12 de vida<br>El soldado raso de la tribu.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Swarm.gif" alt="Enjambre de moscas" width="72"><b>Enjambre de moscas</b> · 50 de vida<br>Se divide con cada golpe. Pelea en un pasillo o quémalo.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/Crab.gif" alt="Cangrejo" width="72"></td><td width="50%" valign="top"><b>Cangrejo</b> · 15 de vida<br>Rápido y con caparazón duro. Débil a la electricidad.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/Slime.gif" alt="Slime" width="72"></td><td width="50%" valign="top"><b>Slime</b> · 20 de vida<br>Los golpes muy fuertes le hacen poco. Débil al fuego.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Crab.gif" alt="Cangrejo" width="72"><b>Cangrejo</b> · 15 de vida<br>Rápido y con caparazón duro. Débil a la electricidad.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Slime.gif" alt="Slime" width="72"><b>Slime</b> · 20 de vida<br>Los golpes muy fuertes le hacen poco. Débil al fuego.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/MudSlug.gif" alt="Babosa de lodo" width="72"></td><td width="50%" valign="top"><b>Babosa de lodo</b> · 16 de vida<br>Deja un rastro de lodo que te frena. Débil al fuego.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/Leech.gif" alt="Sanguijuela" width="72"></td><td width="50%" valign="top"><b>Sanguijuela</b> · 12 de vida<br>Si te muerde en el agua, se queda pegada. Sal del agua.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/MudSlug.gif" alt="Babosa de lodo" width="72"><b>Babosa de lodo</b> · 16 de vida<br>Deja un rastro de lodo que te frena. Débil al fuego.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Leech.gif" alt="Sanguijuela" width="72"><b>Sanguijuela</b> · 12 de vida<br>Si te muerde en el agua, se queda pegada. Sal del agua.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/GnollSlinger.gif" alt="Gnoll hondero" width="72"></td><td width="50%" valign="top"><b>Gnoll hondero</b> · 12 de vida<br>Lanza piedras desde lejos. Acércate mientras recarga.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/Goo.gif" alt="Gú" width="72"></td><td width="50%" valign="top"><b>Gú</b> · 100 de vida<br>Cuando se hincha, aléjate: el golpe siguiente es enorme. Se cura en el agua. Débil al fuego.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/GnollSlinger.gif" alt="Gnoll hondero" width="72"><b>Gnoll hondero</b> · 12 de vida<br>Lanza piedras desde lejos. Acércate mientras recarga.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Goo.gif" alt="Gú" width="72"><b>Gú</b> · 100 de vida<br>Cuando se hincha, aléjate: el golpe siguiente es enorme. Se cura en el agua. Débil al fuego.</td>
 </tr>
 </table>
 
@@ -189,19 +189,19 @@ Todo es veneno y telaraña. Las telas se queman, y las arañas no se quedan pega
 
 <table>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/SpiderServant.gif" alt="Araña del nido" width="72"></td><td width="50%" valign="top"><b>Araña del nido</b> · 24 de vida<br>Rápida, y su mordisco puede envenenar.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/SpiderEgg.gif" alt="Saco de huevos" width="72"></td><td width="50%" valign="top"><b>Saco de huevos</b> · 14 de vida<br>Rómpelo pronto: van naciendo arañas mientras estés cerca.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/SpiderServant.gif" alt="Araña del nido" width="72"><b>Araña del nido</b> · 24 de vida<br>Rápida, y su mordisco puede envenenar.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/SpiderEgg.gif" alt="Saco de huevos" width="72"><b>Saco de huevos</b> · 14 de vida<br>Rómpelo pronto: van naciendo arañas mientras estés cerca.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/SpiderGuard.gif" alt="Guardiana del nido" width="72"></td><td width="50%" valign="top"><b>Guardiana del nido</b> · 34 de vida<br>Como la obrera, con más caparazón.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/SpiderBomber.gif" alt="Araña hinchada" width="72"></td><td width="50%" valign="top"><b>Araña hinchada</b> · 8 de vida<br>Corre hacia ti y revienta en veneno. Mátala de lejos.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/SpiderGuard.gif" alt="Guardiana del nido" width="72"><b>Guardiana del nido</b> · 34 de vida<br>Como la obrera, con más caparazón.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/SpiderBomber.gif" alt="Araña hinchada" width="72"><b>Araña hinchada</b> · 8 de vida<br>Corre hacia ti y revienta en veneno. Mátala de lejos.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/SpiderMind.gif" alt="Tejedora" width="72"></td><td width="50%" valign="top"><b>Tejedora</b> · 16 de vida<br>Guarda distancia y escupe telas que te inmovilizan.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/SpiderElite.gif" alt="Cazadora roja" width="72"></td><td width="50%" valign="top"><b>Cazadora roja</b> · 75 de vida<br>Poco común y muy peligrosa: tela, y luego veneno fuerte.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/SpiderMind.gif" alt="Tejedora" width="72"><b>Tejedora</b> · 16 de vida<br>Guarda distancia y escupe telas que te inmovilizan.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/SpiderElite.gif" alt="Cazadora roja" width="72"><b>Cazadora roja</b> · 75 de vida<br>Poco común y muy peligrosa: tela, y luego veneno fuerte.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/SpiderQueen.gif" alt="Reina Araña" width="72"></td><td width="50%" valign="top"><b>Reina Araña</b> · 240 de vida<br>Pone huevos sin parar. Rompe los sacos o la sala se llena.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/SpiderQueen.gif" alt="Reina Araña" width="72"><b>Reina Araña</b> · 240 de vida<br>Pone huevos sin parar. Rompe los sacos o la sala se llena.</td>
 </tr>
 </table>
 
@@ -221,23 +221,23 @@ Presos, guardias y experimentos. Aquí empiezan los ataques a distancia.
 
 <table>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/Skeleton.gif" alt="Esqueleto" width="72"></td><td width="50%" valign="top"><b>Esqueleto</b> · 25 de vida<br>Sus huesos estallan al morir. No lo remates con poca vida.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/Thief.gif" alt="Ladrón loco" width="72"></td><td width="50%" valign="top"><b>Ladrón loco</b> · 20 de vida<br>Te roba y huye. Córtale el paso.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Skeleton.gif" alt="Esqueleto" width="72"><b>Esqueleto</b> · 25 de vida<br>Sus huesos estallan al morir. No lo remates con poca vida.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Thief.gif" alt="Ladrón loco" width="72"><b>Ladrón loco</b> · 20 de vida<br>Te roba y huye. Córtale el paso.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/DM100.gif" alt="DM-100" width="72"></td><td width="50%" valign="top"><b>DM-100</b> · 20 de vida<br>Dispara rayos. No lo esperes metido en el agua.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/Guard.gif" alt="Guardia de prisión" width="72"></td><td width="50%" valign="top"><b>Guardia de prisión</b> · 40 de vida<br>Te atrae con cadenas. Débil a la electricidad.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/DM100.gif" alt="DM-100" width="72"><b>DM-100</b> · 20 de vida<br>Dispara rayos. No lo esperes metido en el agua.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Guard.gif" alt="Guardia de prisión" width="72"><b>Guardia de prisión</b> · 40 de vida<br>Te atrae con cadenas. Débil a la electricidad.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/Necromancer.gif" alt="Nigromante" width="72"></td><td width="50%" valign="top"><b>Nigromante</b> · 40 de vida<br>Mata al mago y su esqueleto cae con él.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/MadAlchemist.gif" alt="Alquimista loco" width="72"></td><td width="50%" valign="top"><b>Alquimista loco</b> · 30 de vida<br>Lanza frascos de gas. El fuego hace estallar los que lleva.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Necromancer.gif" alt="Nigromante" width="72"><b>Nigromante</b> · 40 de vida<br>Mata al mago y su esqueleto cae con él.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/MadAlchemist.gif" alt="Alquimista loco" width="72"><b>Alquimista loco</b> · 30 de vida<br>Lanza frascos de gas. El fuego hace estallar los que lleva.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/GuardDog.gif" alt="Perro guardián" width="72"></td><td width="50%" valign="top"><b>Perro guardián</b> · 30 de vida<br>Sigue tu olor y su ladrido despierta a todos. Débil al gas.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/SkeletonArcher.gif" alt="Esqueleto arquero" width="72"></td><td width="50%" valign="top"><b>Esqueleto arquero</b> · 25 de vida<br>Dispara cada cuatro turnos y espera quieto entre flechas.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/GuardDog.gif" alt="Perro guardián" width="72"><b>Perro guardián</b> · 30 de vida<br>Sigue tu olor y su ladrido despierta a todos. Débil al gas.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/SkeletonArcher.gif" alt="Esqueleto arquero" width="72"><b>Esqueleto arquero</b> · 25 de vida<br>Dispara cada cuatro turnos y espera quieto entre flechas.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/Tengu.gif" alt="Tengu" width="72"></td><td width="50%" valign="top"><b>Tengu</b> · 200 de vida<br>Se teletransporta y llena la sala de trampas. Muévete siempre.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Tengu.gif" alt="Tengu" width="72"><b>Tengu</b> · 200 de vida<br>Se teletransporta y llena la sala de trampas. Muévete siempre.</td>
 </tr>
 </table>
 
@@ -257,19 +257,19 @@ Roca viva, lenta y muy dura. Casi todo aquí aguanta mucho y corre poco.
 
 <table>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/RockSnail.gif" alt="Caracol de roca" width="72"></td><td width="50%" valign="top"><b>Caracol de roca</b> · 34 de vida<br>Cuesta herirlo, pero puedes irte andando.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/EarthSpirit.gif" alt="Espíritu de tierra" width="72"></td><td width="50%" valign="top"><b>Espíritu de tierra</b> · 42 de vida<br>Sus golpes pueden dejarte lisiado.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/RockSnail.gif" alt="Caracol de roca" width="72"><b>Caracol de roca</b> · 34 de vida<br>Cuesta herirlo, pero puedes irte andando.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/EarthSpirit.gif" alt="Espíritu de tierra" width="72"><b>Espíritu de tierra</b> · 42 de vida<br>Sus golpes pueden dejarte lisiado.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/DeepSnail.gif" alt="Caracol profundo" width="72"></td><td width="50%" valign="top"><b>Caracol profundo</b> · 40 de vida<br>Otra concha durísima, con mordisco que lisia.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/CrystalSentry.gif" alt="Centinela de cristal" width="72"></td><td width="50%" valign="top"><b>Centinela de cristal</b> · 22 de vida<br>No se mueve, pero dispara a todo lo que ve. Rodéala.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/DeepSnail.gif" alt="Caracol profundo" width="72"><b>Caracol profundo</b> · 40 de vida<br>Otra concha durísima, con mordisco que lisia.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/CrystalSentry.gif" alt="Centinela de cristal" width="72"><b>Centinela de cristal</b> · 22 de vida<br>No se mueve, pero dispara a todo lo que ve. Rodéala.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/BurrowWorm.gif" alt="Gusano excavador" width="72"></td><td width="50%" valign="top"><b>Gusano excavador</b> · 48 de vida<br>Si te alejas, sale del suelo a tu lado.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/MagmaElemental.gif" alt="Elemental de magma" width="72"></td><td width="50%" valign="top"><b>Elemental de magma</b> · 110 de vida<br>Poco común. Te prende fuego y estalla en llamas al morir.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/BurrowWorm.gif" alt="Gusano excavador" width="72"><b>Gusano excavador</b> · 48 de vida<br>Si te alejas, sale del suelo a tu lado.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/MagmaElemental.gif" alt="Elemental de magma" width="72"><b>Elemental de magma</b> · 110 de vida<br>Poco común. Te prende fuego y estalla en llamas al morir.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/PrimalGolem.gif" alt="Gólem Primordial" width="72"></td><td width="50%" valign="top"><b>Gólem Primordial</b> · 420 de vida<br>Lento y acorazado. Su pisotón lisia, y herido llama refuerzos.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/PrimalGolem.gif" alt="Gólem Primordial" width="72"><b>Gólem Primordial</b> · 420 de vida<br>Lento y acorazado. Su pisotón lisia, y herido llama refuerzos.</td>
 </tr>
 </table>
 
@@ -289,20 +289,20 @@ Gnolls, máquinas enanas y abismos. El herrero troll trabaja por aquí.
 
 <table>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/Bat.gif" alt="Murciélago vampiro" width="72"></td><td width="50%" valign="top"><b>Murciélago vampiro</b> · 30 de vida<br>Rápido, y se cura con cada mordisco.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/Brute.gif" alt="Gnoll fiero" width="72"></td><td width="50%" valign="top"><b>Gnoll fiero</b> · 40 de vida<br>Al borde de la muerte entra en furia. Aléjate y espera.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Bat.gif" alt="Murciélago vampiro" width="72"><b>Murciélago vampiro</b> · 30 de vida<br>Rápido, y se cura con cada mordisco.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Brute.gif" alt="Gnoll fiero" width="72"><b>Gnoll fiero</b> · 40 de vida<br>Al borde de la muerte entra en furia. Aléjate y espera.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/Shaman_RedShaman.gif" alt="Gnoll chamán" width="72"></td><td width="50%" valign="top"><b>Gnoll chamán</b> · 35 de vida<br>El color de la máscara dice qué maldición lanza.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/Spinner.gif" alt="Rueda cuevas" width="72"></td><td width="50%" valign="top"><b>Rueda cuevas</b> · 50 de vida<br>Te atrapa con telaraña y espera a que el veneno trabaje. Débil al fuego.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Shaman_RedShaman.gif" alt="Gnoll chamán" width="72"><b>Gnoll chamán</b> · 35 de vida<br>El color de la máscara dice qué maldición lanza.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Spinner.gif" alt="Rueda cuevas" width="72"><b>Rueda cuevas</b> · 50 de vida<br>Te atrapa con telaraña y espera a que el veneno trabaje. Débil al fuego.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/DM200.gif" alt="DM-200" width="72"></td><td width="50%" valign="top"><b>DM-200</b> · 80 de vida<br>Lento y pesado, suelta gas tóxico. Débil a la electricidad.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/MinerMole.gif" alt="Topo minero" width="72"></td><td width="50%" valign="top"><b>Topo minero</b> · 42 de vida<br>Cava a través de la roca. Débil al gas.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/DM200.gif" alt="DM-200" width="72"><b>DM-200</b> · 80 de vida<br>Lento y pesado, suelta gas tóxico. Débil a la electricidad.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/MinerMole.gif" alt="Topo minero" width="72"><b>Topo minero</b> · 42 de vida<br>Cava a través de la roca. Débil al gas.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/BruteThrower.gif" alt="Bruto con boleadoras" width="72"></td><td width="50%" valign="top"><b>Bruto con boleadoras</b> · 40 de vida<br>Te enreda las piernas desde lejos y luego carga.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/DM300.gif" alt="DM-300" width="72"></td><td width="50%" valign="top"><b>DM-300</b> · 300 de vida<br>Suelta gas y derrumba el techo. Débil a la electricidad.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/BruteThrower.gif" alt="Bruto con boleadoras" width="72"><b>Bruto con boleadoras</b> · 40 de vida<br>Te enreda las piernas desde lejos y luego carga.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/DM300.gif" alt="DM-300" width="72"><b>DM-300</b> · 300 de vida<br>Suelta gas y derrumba el techo. Débil a la electricidad.</td>
 </tr>
 </table>
 
@@ -322,16 +322,16 @@ El frío te hace lento y el hielo te hace resbalar. Lleva fuego.
 
 <table>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/FrostKobold.gif" alt="Kóbold de escarcha" width="72"></td><td width="50%" valign="top"><b>Kóbold de escarcha</b> · 68 de vida<br>Su lanza te enfría con cada golpe.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/ColdSpirit.gif" alt="Espíritu del frío" width="72"></td><td width="50%" valign="top"><b>Espíritu del frío</b> · 50 de vida<br>Vuela y es rápido. El fuego lo destroza.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/FrostKobold.gif" alt="Kóbold de escarcha" width="72"><b>Kóbold de escarcha</b> · 68 de vida<br>Su lanza te enfría con cada golpe.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/ColdSpirit.gif" alt="Espíritu del frío" width="72"><b>Espíritu del frío</b> · 50 de vida<br>Vuela y es rápido. El fuego lo destroza.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/BlizzardSpirit.gif" alt="Espíritu de ventisca" width="72"></td><td width="50%" valign="top"><b>Espíritu de ventisca</b> · 40 de vida<br>Te empuja hacia atrás y te enfría. Cae pronto.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/KoboldIcemancer.gif" alt="Kóbold criomante" width="72"></td><td width="50%" valign="top"><b>Kóbold criomante</b> · 55 de vida<br>Lanza esquirlas de hielo. Rompe la línea de visión.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/BlizzardSpirit.gif" alt="Espíritu de ventisca" width="72"><b>Espíritu de ventisca</b> · 40 de vida<br>Te empuja hacia atrás y te enfría. Cae pronto.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/KoboldIcemancer.gif" alt="Kóbold criomante" width="72"><b>Kóbold criomante</b> · 55 de vida<br>Lanza esquirlas de hielo. Rompe la línea de visión.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/IceElemental.gif" alt="Elemental de hielo" width="72"></td><td width="50%" valign="top"><b>Elemental de hielo</b> · 95 de vida<br>Pega fuerte y puede congelarte del todo.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/IceGuardian.gif" alt="Guardián de Hielo" width="72"></td><td width="50%" valign="top"><b>Guardián de Hielo</b> · 620 de vida<br>Lanza oleadas de escarcha y alza elementales al debilitarse.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/IceElemental.gif" alt="Elemental de hielo" width="72"><b>Elemental de hielo</b> · 95 de vida<br>Pega fuerte y puede congelarte del todo.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/IceGuardian.gif" alt="Guardián de Hielo" width="72"><b>Guardián de Hielo</b> · 620 de vida<br>Lanza oleadas de escarcha y alza elementales al debilitarse.</td>
 </tr>
 </table>
 
@@ -351,23 +351,23 @@ Magia enana en cada esquina. Hay enemigos que parecen estatuas y estatuas que so
 
 <table>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/Ghoul.gif" alt="Enano necrófago" width="72"></td><td width="50%" valign="top"><b>Enano necrófago</b> · 45 de vida<br>Van en parejas: si dejas uno en pie, levanta al otro.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/Elemental_FireElemental.gif" alt="Elemental de fuego" width="72"></td><td width="50%" valign="top"><b>Elemental de fuego</b> · 60 de vida<br>Te prende fuego. Débil al frío; el agua te salva.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Ghoul.gif" alt="Enano necrófago" width="72"><b>Enano necrófago</b> · 45 de vida<br>Van en parejas: si dejas uno en pie, levanta al otro.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Elemental_FireElemental.gif" alt="Elemental de fuego" width="72"><b>Elemental de fuego</b> · 60 de vida<br>Te prende fuego. Débil al frío; el agua te salva.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/Warlock.gif" alt="Enano brujo" width="72"></td><td width="50%" valign="top"><b>Enano brujo</b> · 70 de vida<br>Sus rayos degradan tu equipo un rato.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/Monk.gif" alt="Enano monje" width="72"></td><td width="50%" valign="top"><b>Enano monje</b> · 70 de vida<br>Golpea muy rápido y a veces para todos tus golpes.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Warlock.gif" alt="Enano brujo" width="72"><b>Enano brujo</b> · 70 de vida<br>Sus rayos degradan tu equipo un rato.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Monk.gif" alt="Enano monje" width="72"><b>Enano monje</b> · 70 de vida<br>Golpea muy rápido y a veces para todos tus golpes.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/Golem.gif" alt="Golem" width="72"></td><td width="50%" valign="top"><b>Golem</b> · 120 de vida<br>Duro como un jefe pequeño. Débil a la electricidad.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/Gargoyle.gif" alt="Gárgola" width="72"></td><td width="50%" valign="top"><b>Gárgola</b> · 75 de vida<br>Es piedra hasta que te acercas, y vuelve a serlo para curarse.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Golem.gif" alt="Golem" width="72"><b>Golem</b> · 120 de vida<br>Duro como un jefe pequeño. Débil a la electricidad.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Gargoyle.gif" alt="Gárgola" width="72"><b>Gárgola</b> · 75 de vida<br>Es piedra hasta que te acercas, y vuelve a serlo para curarse.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/CourtMage.gif" alt="Mago de la corte" width="72"></td><td width="50%" valign="top"><b>Mago de la corte</b> · 60 de vida<br>Protege a los demás con escudos. Ve primero a por él.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/MonkShuriken.gif" alt="Monje de shuriken" width="72"></td><td width="50%" valign="top"><b>Monje de shuriken</b> · 70 de vida<br>Lanza estrellas mientras se acerca.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/CourtMage.gif" alt="Mago de la corte" width="72"><b>Mago de la corte</b> · 60 de vida<br>Protege a los demás con escudos. Ve primero a por él.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/MonkShuriken.gif" alt="Monje de shuriken" width="72"><b>Monje de shuriken</b> · 70 de vida<br>Lanza estrellas mientras se acerca.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/DwarfKing.gif" alt="Rey de los Enanos" width="72"></td><td width="50%" valign="top"><b>Rey de los Enanos</b> · 300 de vida<br>Pelea por fases y llama a su ejército desde los pedestales.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/DwarfKing.gif" alt="Rey de los Enanos" width="72"><b>Rey de los Enanos</b> · 300 de vida<br>Pelea por fases y llama a su ejército desde los pedestales.</td>
 </tr>
 </table>
 
@@ -387,23 +387,23 @@ Los muertos no se quedan muertos. El fuego sí los detiene.
 
 <table>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/Zombie.gif" alt="Enano zombi" width="72"></td><td width="50%" valign="top"><b>Enano zombi</b> · 90 de vida<br>Se levanta una vez más si no lo quemas.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/EnslavedSoul.gif" alt="Alma atada" width="72"></td><td width="50%" valign="top"><b>Alma atada</b> · 60 de vida<br>Su contacto te maldice.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Zombie.gif" alt="Enano zombi" width="72"><b>Enano zombi</b> · 90 de vida<br>Se levanta una vez más si no lo quemas.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/EnslavedSoul.gif" alt="Alma atada" width="72"><b>Alma atada</b> · 60 de vida<br>Su contacto te maldice.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/SkeletonWarrior.gif" alt="Guerrero esqueleto" width="72"></td><td width="50%" valign="top"><b>Guerrero esqueleto</b> · 80 de vida<br>Pega fuerte y cuesta romperlo.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/Deathling.gif" alt="Almita" width="72"></td><td width="50%" valign="top"><b>Almita</b> · 30 de vida<br>Débil y rápida. Nunca viene sola.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/SkeletonWarrior.gif" alt="Guerrero esqueleto" width="72"><b>Guerrero esqueleto</b> · 80 de vida<br>Pega fuerte y cuesta romperlo.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Deathling.gif" alt="Almita" width="72"><b>Almita</b> · 30 de vida<br>Débil y rápida. Nunca viene sola.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/ExplodingSkull.gif" alt="Calavera maldita" width="72"></td><td width="50%" valign="top"><b>Calavera maldita</b> · 20 de vida<br>Vuela hacia ti y revienta.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/DeathKnight.gif" alt="Caballero de la muerte" width="72"></td><td width="50%" valign="top"><b>Caballero de la muerte</b> · 105 de vida<br>Se cura con las heridas que te hace.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/ExplodingSkull.gif" alt="Calavera maldita" width="72"><b>Calavera maldita</b> · 20 de vida<br>Vuela hacia ti y revienta.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/DeathKnight.gif" alt="Caballero de la muerte" width="72"><b>Caballero de la muerte</b> · 105 de vida<br>Se cura con las heridas que te hace.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/ZombieGnoll.gif" alt="Gnoll putrefacto" width="72"></td><td width="50%" valign="top"><b>Gnoll putrefacto</b> · 125 de vida<br>Te debilita, y también se levanta si no lo quemas.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/Lich.gif" alt="Liche" width="72"></td><td width="50%" valign="top"><b>Liche</b> · 760 de vida<br>No muere mientras su Vasija de Almas siga en pie.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/ZombieGnoll.gif" alt="Gnoll putrefacto" width="72"><b>Gnoll putrefacto</b> · 125 de vida<br>Te debilita, y también se levanta si no lo quemas.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Lich.gif" alt="Liche" width="72"><b>Liche</b> · 760 de vida<br>No muere mientras su Vasija de Almas siga en pie.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/JarOfSouls.gif" alt="Vasija de Almas" width="72"></td><td width="50%" valign="top"><b>Vasija de Almas</b> · 140 de vida<br>Escondida en el mismo piso. Rómpela antes de pelear con el Liche.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/JarOfSouls.gif" alt="Vasija de Almas" width="72"><b>Vasija de Almas</b> · 140 de vida<br>Escondida en el mismo piso. Rómpela antes de pelear con el Liche.</td>
 </tr>
 </table>
 
@@ -423,16 +423,16 @@ Lava, hongos y demonios. Prepárate antes de entrar: hay poca comida y todo pega
 
 <table>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/Succubus.gif" alt="Súcubo" width="72"></td><td width="50%" valign="top"><b>Súcubo</b> · 80 de vida<br>Te encanta para que no puedas atacarla.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/Eye.gif" alt="Ojo del mal" width="72"></td><td width="50%" valign="top"><b>Ojo del mal</b> · 100 de vida<br>Carga un rayo mortal. Sal de su línea cuando brille.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Succubus.gif" alt="Súcubo" width="72"><b>Súcubo</b> · 80 de vida<br>Te encanta para que no puedas atacarla.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Eye.gif" alt="Ojo del mal" width="72"><b>Ojo del mal</b> · 100 de vida<br>Carga un rayo mortal. Sal de su línea cuando brille.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/Scorpio.gif" alt="Escorpión" width="72"></td><td width="50%" valign="top"><b>Escorpión</b> · 110 de vida<br>Dispara desde muy lejos. Acércate por esquinas. Débil al frío.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/RipperDemon.gif" alt="Demonio destripador" width="72"></td><td width="50%" valign="top"><b>Demonio destripador</b> · 60 de vida<br>Salta sobre ti desde lejos y golpea rápido.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Scorpio.gif" alt="Escorpión" width="72"><b>Escorpión</b> · 110 de vida<br>Dispara desde muy lejos. Acércate por esquinas. Débil al frío.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/RipperDemon.gif" alt="Demonio destripador" width="72"><b>Demonio destripador</b> · 60 de vida<br>Salta sobre ti desde lejos y golpea rápido.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/SoulEater.gif" alt="Devorador de almas" width="72"></td><td width="50%" valign="top"><b>Devorador de almas</b> · 70 de vida<br>Se traga objetos y almas, y crece con cada una.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/YogDzewa.gif" alt="Yog-Dzewa" width="72"></td><td width="50%" valign="top"><b>Yog-Dzewa</b> · 1000 de vida<br>Un dios antiguo. No recibe daño mientras vivan sus puños.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/SoulEater.gif" alt="Devorador de almas" width="72"><b>Devorador de almas</b> · 70 de vida<br>Se traga objetos y almas, y crece con cada una.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/YogDzewa.gif" alt="Yog-Dzewa" width="72"><b>Yog-Dzewa</b> · 1000 de vida<br>Un dios antiguo. No recibe daño mientras vivan sus puños.</td>
 </tr>
 </table>
 
@@ -452,24 +452,24 @@ Has matado al dios, pero sigues dentro de él.
 
 <table>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/YogsTeeth.gif" alt="Fauces voraces" width="72"></td><td width="50%" valign="top"><b>Fauces voraces</b> · 160 de vida<br>Sus mordiscos te hacen sangrar.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/Nightmare.gif" alt="Pesadilla" width="72"></td><td width="50%" valign="top"><b>Pesadilla</b> · 135 de vida<br>A veces su golpe te llena de terror.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/YogsTeeth.gif" alt="Fauces voraces" width="72"><b>Fauces voraces</b> · 160 de vida<br>Sus mordiscos te hacen sangrar.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/Nightmare.gif" alt="Pesadilla" width="72"><b>Pesadilla</b> · 135 de vida<br>A veces su golpe te llena de terror.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/SpiritOfPain.gif" alt="Espíritu del dolor" width="72"></td><td width="50%" valign="top"><b>Espíritu del dolor</b> · 95 de vida<br>Se cura con cada golpe que acierta.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/GutWraith.gif" alt="Espectro devorado" width="72"></td><td width="50%" valign="top"><b>Espectro devorado</b> · 70 de vida<br>Parpadea y es muy difícil de golpear.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/SpiritOfPain.gif" alt="Espíritu del dolor" width="72"><b>Espíritu del dolor</b> · 95 de vida<br>Se cura con cada golpe que acierta.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/GutWraith.gif" alt="Espectro devorado" width="72"><b>Espectro devorado</b> · 70 de vida<br>Parpadea y es muy difícil de golpear.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/DreadKnight.gif" alt="Caballero del terror" width="72"></td><td width="50%" valign="top"><b>Caballero del terror</b> · 150 de vida<br>Rompe tu defensa a golpes.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/YogsBrain.gif" alt="Cerebro flotante" width="72"></td><td width="50%" valign="top"><b>Cerebro flotante</b> · 110 de vida<br>Sus descargas te aturden.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/DreadKnight.gif" alt="Caballero del terror" width="72"><b>Caballero del terror</b> · 150 de vida<br>Rompe tu defensa a golpes.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/YogsBrain.gif" alt="Cerebro flotante" width="72"><b>Cerebro flotante</b> · 110 de vida<br>Sus descargas te aturden.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/YogsEye.gif" alt="Ojo de carne" width="72"></td><td width="50%" valign="top"><b>Ojo de carne</b> · 120 de vida<br>No se mueve, pero quema desde lejos.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/RottingFist.gif" alt="Puño podrido" width="72"></td><td width="50%" valign="top"><b>Puño podrido</b> · 260 de vida<br>Poco común. Se cura deprisa y te cubre de limo cáustico.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/YogsEye.gif" alt="Ojo de carne" width="72"><b>Ojo de carne</b> · 120 de vida<br>No se mueve, pero quema desde lejos.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/RottingFist.gif" alt="Puño podrido" width="72"><b>Puño podrido</b> · 260 de vida<br>Poco común. Se cura deprisa y te cubre de limo cáustico.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/BurningFist.gif" alt="Puño ardiente" width="72"></td><td width="50%" valign="top"><b>Puño ardiente</b> · 220 de vida<br>Poco común. Lanza fuego desde lejos.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/YogsHeart.gif" alt="Corazón de Yog" width="72"></td><td width="50%" valign="top"><b>Corazón de Yog</b> · 1500 de vida<br>No se mueve, pero cada latido daña lo que tiene cerca.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/BurningFist.gif" alt="Puño ardiente" width="72"><b>Puño ardiente</b> · 220 de vida<br>Poco común. Lanza fuego desde lejos.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/YogsHeart.gif" alt="Corazón de Yog" width="72"><b>Corazón de Yog</b> · 1500 de vida<br>No se mueve, pero cada latido daña lo que tiene cerca.</td>
 </tr>
 </table>
 
@@ -506,19 +506,19 @@ volver a subir cuando quieras y terminar la aventura.
 
 <table>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/AbyssMobs_SpectralRat.gif" alt="Rata espectral" width="72"></td><td width="50%" valign="top"><b>Rata espectral</b> · 110 de vida<br>Muy rápida. Su mordisco te debilita.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/AbyssMobs_Phantom.gif" alt="Fantasma del abismo" width="72"></td><td width="50%" valign="top"><b>Fantasma del abismo</b> · 95 de vida<br>Uno de cada cuatro golpes lo atraviesa sin tocarlo.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/AbyssMobs_SpectralRat.gif" alt="Rata espectral" width="72"><b>Rata espectral</b> · 110 de vida<br>Muy rápida. Su mordisco te debilita.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/AbyssMobs_Phantom.gif" alt="Fantasma del abismo" width="72"><b>Fantasma del abismo</b> · 95 de vida<br>Uno de cada cuatro golpes lo atraviesa sin tocarlo.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/AbyssMobs_DarkElf.gif" alt="Elfo oscuro" width="72"></td><td width="50%" valign="top"><b>Elfo oscuro</b> · 120 de vida<br>Sus rayos embrujan, ralentizan o te dejan vulnerable.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/AbyssMobs_Blinker.gif" alt="Asesino parpadeante" width="72"></td><td width="50%" valign="top"><b>Asesino parpadeante</b> · 90 de vida<br>Lanza cuchillas y desaparece cuando te acercas.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/AbyssMobs_DarkElf.gif" alt="Elfo oscuro" width="72"><b>Elfo oscuro</b> · 120 de vida<br>Sus rayos embrujan, ralentizan o te dejan vulnerable.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/AbyssMobs_Blinker.gif" alt="Asesino parpadeante" width="72"><b>Asesino parpadeante</b> · 90 de vida<br>Lanza cuchillas y desaparece cuando te acercas.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/AbyssMobs_Drake.gif" alt="Draco abisal" width="72"></td><td width="50%" valign="top"><b>Draco abisal</b> · 170 de vida<br>Su aliento atraviesa a todos los que estén en línea.</td>
-<td width="88" align="center"><img src="docs/guia/enemigos/AbyssSpawner.gif" alt="Grieta de sombras" width="72"></td><td width="50%" valign="top"><b>Grieta de sombras</b> · 220 de vida<br>Suelta sombras hasta que la cierras.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/AbyssMobs_Drake.gif" alt="Draco abisal" width="72"><b>Draco abisal</b> · 170 de vida<br>Su aliento atraviesa a todos los que estén en línea.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/AbyssSpawner.gif" alt="Grieta de sombras" width="72"><b>Grieta de sombras</b> · 220 de vida<br>Suelta sombras hasta que la cierras.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/enemigos/AbyssNightmare.gif" alt="Pesadilla abisal" width="72"></td><td width="50%" valign="top"><b>Pesadilla abisal</b> · 520 de vida<br>Se cura en la oscuridad. Lleva una antorcha encendida.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/enemigos/AbyssNightmare.gif" alt="Pesadilla abisal" width="72"><b>Pesadilla abisal</b> · 520 de vida<br>Se cura en la oscuridad. Lleva una antorcha encendida.</td>
 </tr>
 </table>
 
@@ -534,12 +534,12 @@ Las armas y armaduras tienen huecos para gemas: **1** en los tier 1 y 2, **2** e
 Engarzar no quita ni el encantamiento ni las mejoras.
 
 <table>
-<tr><th></th><th align="left">Gema</th><th align="left">En un arma</th><th align="left">En una armadura</th></tr>
-<tr><td><img src="docs/guia/objetos/Ruby.png" alt="Rubí" width="40"></td><td><b>Rubí</b></td><td>Prende fuego</td><td>Menos daño de fuego</td></tr>
-<tr><td><img src="docs/guia/objetos/Sapphire.png" alt="Zafiro" width="40"></td><td><b>Zafiro</b></td><td>Enfría</td><td>Menos daño de frío</td></tr>
-<tr><td><img src="docs/guia/objetos/Emerald.png" alt="Esmeralda" width="40"></td><td><b>Esmeralda</b></td><td>Envenena</td><td>Menos daño de gas y veneno</td></tr>
-<tr><td><img src="docs/guia/objetos/Topaz.png" alt="Topacio" width="40"></td><td><b>Topacio</b></td><td>Descarga eléctrica</td><td>Menos daño eléctrico</td></tr>
-<tr><td><img src="docs/guia/objetos/Amethyst.png" alt="Amatista" width="40"></td><td><b>Amatista</b></td><td>Te cura</td><td>Cada golpe duele un poco menos</td></tr>
+<tr><th align="left">Gema</th><th align="left">En un arma</th><th align="left">En una armadura</th></tr>
+<tr><td><img src="docs/guia/objetos/Ruby.png" alt="Rubí" width="40"> <b>Rubí</b></td><td>Prende fuego</td><td>Menos daño de fuego</td></tr>
+<tr><td><img src="docs/guia/objetos/Sapphire.png" alt="Zafiro" width="40"> <b>Zafiro</b></td><td>Enfría</td><td>Menos daño de frío</td></tr>
+<tr><td><img src="docs/guia/objetos/Emerald.png" alt="Esmeralda" width="40"> <b>Esmeralda</b></td><td>Envenena</td><td>Menos daño de gas y veneno</td></tr>
+<tr><td><img src="docs/guia/objetos/Topaz.png" alt="Topacio" width="40"> <b>Topacio</b></td><td>Descarga eléctrica</td><td>Menos daño eléctrico</td></tr>
+<tr><td><img src="docs/guia/objetos/Amethyst.png" alt="Amatista" width="40"> <b>Amatista</b></td><td>Te cura</td><td>Cada golpe duele un poco menos</td></tr>
 </table>
 
 - **Resonancia:** dos o más gemas iguales en la misma pieza refuerzan su efecto.
@@ -555,31 +555,31 @@ conjunto con ventajas a las 2, 3 y 4 piezas.
 
 <table>
 <tr>
-<td width="64" align="center"><img src="docs/guia/objetos/GuardHelm.png" alt="Yelmo de guardia" width="48"></td><td width="50%" valign="top"><b>Yelmo de guardia</b><br>Absorbe más daño que otros cascos.</td>
-<td width="64" align="center"><img src="docs/guia/objetos/RoyalShield.png" alt="Escudo real" width="48"></td><td width="50%" valign="top"><b>Escudo real</b><br>Bloquea más a menudo, y cada bloqueo te protege.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/GuardHelm.png" alt="Yelmo de guardia" width="48"><b>Yelmo de guardia</b><br>Absorbe más daño que otros cascos.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/RoyalShield.png" alt="Escudo real" width="48"><b>Escudo real</b><br>Bloquea más a menudo, y cada bloqueo te protege.</td>
 </tr>
 <tr>
-<td width="64" align="center"><img src="docs/guia/objetos/HornedHelm.png" alt="Yelmo con cuernos" width="48"></td><td width="50%" valign="top"><b>Yelmo con cuernos</b><br>Más daño con menos de la mitad de la vida.</td>
-<td width="64" align="center"><img src="docs/guia/objetos/BracedShield.png" alt="Escudo reforzado" width="48"></td><td width="50%" valign="top"><b>Escudo reforzado</b><br>El que más daño absorbe.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/HornedHelm.png" alt="Yelmo con cuernos" width="48"><b>Yelmo con cuernos</b><br>Más daño con menos de la mitad de la vida.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/BracedShield.png" alt="Escudo reforzado" width="48"><b>Escudo reforzado</b><br>El que más daño absorbe.</td>
 </tr>
 <tr>
-<td width="64" align="center"><img src="docs/guia/objetos/HunterHood.png" alt="Capucha de cazador" width="48"></td><td width="50%" valign="top"><b>Capucha de cazador</b><br>Más daño con flechas y armas arrojadizas.</td>
-<td width="64" align="center"><img src="docs/guia/objetos/RuneShield.png" alt="Escudo rúnico" width="48"></td><td width="50%" valign="top"><b>Escudo rúnico</b><br>Bloquea magia y recarga tus varitas.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/HunterHood.png" alt="Capucha de cazador" width="48"><b>Capucha de cazador</b><br>Más daño con flechas y armas arrojadizas.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/RuneShield.png" alt="Escudo rúnico" width="48"><b>Escudo rúnico</b><br>Bloquea magia y recarga tus varitas.</td>
 </tr>
 <tr>
-<td width="64" align="center"><img src="docs/guia/objetos/SageHat.png" alt="Sombrero de sabio" width="48"></td><td width="50%" valign="top"><b>Sombrero de sabio</b><br>Tus varitas se recargan más rápido.</td>
-<td width="64" align="center"><img src="docs/guia/objetos/ChaosShield.png" alt="Escudo del caos" width="48"></td><td width="50%" valign="top"><b>Escudo del caos</b><br>Cada bloqueo puede quemar, enfriar, cegar o lisiar.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/SageHat.png" alt="Sombrero de sabio" width="48"><b>Sombrero de sabio</b><br>Tus varitas se recargan más rápido.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/ChaosShield.png" alt="Escudo del caos" width="48"><b>Escudo del caos</b><br>Cada bloqueo puede quemar, enfriar, cegar o lisiar.</td>
 </tr>
 <tr>
-<td width="64" align="center"><img src="docs/guia/objetos/FeatherHeaddress.png" alt="Tocado de plumas" width="48"></td><td width="50%" valign="top"><b>Tocado de plumas</b><br>Te cura poco a poco si no pasas hambre.</td>
-<td width="64" align="center"><img src="docs/guia/objetos/Buckler.png" alt="Rodela" width="48"></td><td width="50%" valign="top"><b>Rodela</b><br>Ligera: da evasión.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/FeatherHeaddress.png" alt="Tocado de plumas" width="48"><b>Tocado de plumas</b><br>Te cura poco a poco si no pasas hambre.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/Buckler.png" alt="Rodela" width="48"><b>Rodela</b><br>Ligera: da evasión.</td>
 </tr>
 <tr>
-<td width="64" align="center"><img src="docs/guia/objetos/EmeraldCirclet.png" alt="Diadema de esmeralda" width="48"></td><td width="50%" valign="top"><b>Diadema de esmeralda</b><br>Menos daño de la magia.</td>
-<td width="64" align="center"><img src="docs/guia/objetos/HolyCoif.png" alt="Cofia sagrada" width="48"></td><td width="50%" valign="top"><b>Cofia sagrada</b><br>Menos daño de muertos vivientes y demonios.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/EmeraldCirclet.png" alt="Diadema de esmeralda" width="48"><b>Diadema de esmeralda</b><br>Menos daño de la magia.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/HolyCoif.png" alt="Cofia sagrada" width="48"><b>Cofia sagrada</b><br>Menos daño de muertos vivientes y demonios.</td>
 </tr>
 <tr>
-<td width="64" align="center"><img src="docs/guia/objetos/DwarvenCrown.png" alt="Corona enana" width="48"></td><td width="50%" valign="top"><b>Corona enana</b><br>Tus aliados hacen más daño.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/DwarvenCrown.png" alt="Corona enana" width="48"><b>Corona enana</b><br>Tus aliados hacen más daño.</td>
 </tr>
 </table>
 
@@ -599,28 +599,28 @@ minijefe.
 
 <table>
 <tr>
-<td width="64" align="center"><img src="docs/guia/objetos/RatFang.png" alt="Colmillo del Rey Rata" width="48"></td><td width="50%" valign="top"><b>Colmillo del Rey Rata</b><br>Te cura un 15 % del daño que haces.</td>
-<td width="64" align="center"><img src="docs/guia/objetos/WinterSpear.png" alt="Lanza del Invierno" width="48"></td><td width="50%" valign="top"><b>Lanza del Invierno</b><br>+50 % de daño a enemigos con menos del 30 % de vida.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/RatFang.png" alt="Colmillo del Rey Rata" width="48"><b>Colmillo del Rey Rata</b><br>Te cura un 15 % del daño que haces.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/WinterSpear.png" alt="Lanza del Invierno" width="48"><b>Lanza del Invierno</b><br>+50 % de daño a enemigos con menos del 30 % de vida.</td>
 </tr>
 <tr>
-<td width="64" align="center"><img src="docs/guia/objetos/DawnBlade.png" alt="Hoja del Alba" width="48"></td><td width="50%" valign="top"><b>Hoja del Alba</b><br>+30 % de daño a jefes y minijefes.</td>
-<td width="64" align="center"><img src="docs/guia/objetos/Bonebreaker.png" alt="Rompehuesos" width="48"></td><td width="50%" valign="top"><b>Rompehuesos</b><br>Hasta +40 % de daño cuanta menos vida te queda.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/DawnBlade.png" alt="Hoja del Alba" width="48"><b>Hoja del Alba</b><br>+30 % de daño a jefes y minijefes.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/Bonebreaker.png" alt="Rompehuesos" width="48"><b>Rompehuesos</b><br>Hasta +40 % de daño cuanta menos vida te queda.</td>
 </tr>
 <tr>
-<td width="64" align="center"><img src="docs/guia/objetos/Whisper.png" alt="Susurro" width="48"></td><td width="50%" valign="top"><b>Susurro</b><br>Te cura un 15 % del daño que haces.</td>
-<td width="64" align="center"><img src="docs/guia/objetos/Reaper.png" alt="La Segadora" width="48"></td><td width="50%" valign="top"><b>La Segadora</b><br>+50 % de daño a enemigos con menos del 30 % de vida.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/Whisper.png" alt="Susurro" width="48"><b>Susurro</b><br>Te cura un 15 % del daño que haces.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/Reaper.png" alt="La Segadora" width="48"><b>La Segadora</b><br>+50 % de daño a enemigos con menos del 30 % de vida.</td>
 </tr>
 <tr>
-<td width="64" align="center"><img src="docs/guia/objetos/KingsHammer.png" alt="Martillo del Rey Enano" width="48"></td><td width="50%" valign="top"><b>Martillo del Rey Enano</b><br>+30 % de daño a jefes y minijefes.</td>
-<td width="64" align="center"><img src="docs/guia/objetos/YogsEdge.png" alt="Filo de Yog" width="48"></td><td width="50%" valign="top"><b>Filo de Yog</b><br>Hasta +40 % de daño cuanta menos vida te queda.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/KingsHammer.png" alt="Martillo del Rey Enano" width="48"><b>Martillo del Rey Enano</b><br>+30 % de daño a jefes y minijefes.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/YogsEdge.png" alt="Filo de Yog" width="48"><b>Filo de Yog</b><br>Hasta +40 % de daño cuanta menos vida te queda.</td>
 </tr>
 <tr>
-<td width="64" align="center"><img src="docs/guia/objetos/ThiefCloak.png" alt="Capa del Ladrón" width="48"></td><td width="50%" valign="top"><b>Capa del Ladrón</b><br>Cada golpe que recibes hace 2 de daño menos.</td>
-<td width="64" align="center"><img src="docs/guia/objetos/ThornMail.png" alt="Malla de espinas" width="48"></td><td width="50%" valign="top"><b>Malla de espinas</b><br>Devuelve un 25 % del daño cuerpo a cuerpo.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/ThiefCloak.png" alt="Capa del Ladrón" width="48"><b>Capa del Ladrón</b><br>Cada golpe que recibes hace 2 de daño menos.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/ThornMail.png" alt="Malla de espinas" width="48"><b>Malla de espinas</b><br>Devuelve un 25 % del daño cuerpo a cuerpo.</td>
 </tr>
 <tr>
-<td width="64" align="center"><img src="docs/guia/objetos/DragonScales.png" alt="Escamas de dragón" width="48"></td><td width="50%" valign="top"><b>Escamas de dragón</b><br>25 % menos de daño con menos de media vida.</td>
-<td width="64" align="center"><img src="docs/guia/objetos/DwarvenWall.png" alt="Muralla enana" width="48"></td><td width="50%" valign="top"><b>Muralla enana</b><br>Cada golpe que recibes hace 2 de daño menos.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/DragonScales.png" alt="Escamas de dragón" width="48"><b>Escamas de dragón</b><br>25 % menos de daño con menos de media vida.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/DwarvenWall.png" alt="Muralla enana" width="48"><b>Muralla enana</b><br>Cada golpe que recibes hace 2 de daño menos.</td>
 </tr>
 </table>
 
@@ -650,31 +650,31 @@ Se empuñan como un arma y gastan cargas para llamar a una criatura que lucha po
 
 <table>
 <tr>
-<td width="64" align="center"><img src="docs/guia/objetos/WandOfBlink.png" alt="Parpadeo" width="48"></td><td width="50%" valign="top"><b>Parpadeo</b> · recuperada<br>Te teletransporta en la dirección en que apuntes.</td>
-<td width="64" align="center"><img src="docs/guia/objetos/WandOfFlock.png" alt="Rebaño" width="48"></td><td width="50%" valign="top"><b>Rebaño</b> · recuperada<br>Ovejas mágicas que cortan el paso.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/WandOfBlink.png" alt="Parpadeo" width="48"><b>Parpadeo</b> · recuperada<br>Te teletransporta en la dirección en que apuntes.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/WandOfFlock.png" alt="Rebaño" width="48"><b>Rebaño</b> · recuperada<br>Ovejas mágicas que cortan el paso.</td>
 </tr>
 <tr>
-<td width="64" align="center"><img src="docs/guia/objetos/WandOfTeleportation.png" alt="Teletransporte" width="48"></td><td width="50%" valign="top"><b>Teletransporte</b> · recuperada<br>Manda al enemigo a otro lugar del piso.</td>
-<td width="64" align="center"><img src="docs/guia/objetos/WandOfAvalanche.png" alt="Avalancha" width="48"></td><td width="50%" valign="top"><b>Avalancha</b> · recuperada<br>Rocas que dañan y aturden en área.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/WandOfTeleportation.png" alt="Teletransporte" width="48"><b>Teletransporte</b> · recuperada<br>Manda al enemigo a otro lugar del piso.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/WandOfAvalanche.png" alt="Avalancha" width="48"><b>Avalancha</b> · recuperada<br>Rocas que dañan y aturden en área.</td>
 </tr>
 <tr>
-<td width="64" align="center"><img src="docs/guia/objetos/WandOfStars.png" alt="Estrellas" width="48"></td><td width="50%" valign="top"><b>Estrellas</b><br>Cuelga estrellas en el aire. Dispara a una y estallan todas.</td>
-<td width="64" align="center"><img src="docs/guia/objetos/WandOfConjuration.png" alt="Conjuración" width="48"></td><td width="50%" valign="top"><b>Conjuración</b><br>Conjura espadas voladoras que luchan por ti.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/WandOfStars.png" alt="Estrellas" width="48"><b>Estrellas</b><br>Cuelga estrellas en el aire. Dispara a una y estallan todas.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/WandOfConjuration.png" alt="Conjuración" width="48"><b>Conjuración</b><br>Conjura espadas voladoras que luchan por ti.</td>
 </tr>
 <tr>
-<td width="64" align="center"><img src="docs/guia/objetos/WandOfReflection.png" alt="Rayos rebotantes" width="48"></td><td width="50%" valign="top"><b>Rayos rebotantes</b><br>Un rayo que atraviesa enemigos y rebota en las paredes.</td>
-<td width="64" align="center"><img src="docs/guia/objetos/WandOfCrystal.png" alt="Cristal" width="48"></td><td width="50%" valign="top"><b>Cristal</b><br>El cristal se rompe y sus esquirlas buscan más enemigos.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/WandOfReflection.png" alt="Rayos rebotantes" width="48"><b>Rayos rebotantes</b><br>Un rayo que atraviesa enemigos y rebota en las paredes.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/WandOfCrystal.png" alt="Cristal" width="48"><b>Cristal</b><br>El cristal se rompe y sus esquirlas buscan más enemigos.</td>
 </tr>
 <tr>
-<td width="64" align="center"><img src="docs/guia/objetos/WandOfStench.png" alt="Hedor" width="48"></td><td width="50%" valign="top"><b>Hedor</b><br>Una nube que daña y lisia solo a tus enemigos.</td>
-<td width="64" align="center"><img src="docs/guia/objetos/WebBomb.png" alt="Bomba de telaraña" width="48"></td><td width="50%" valign="top"><b>Bomba de telaraña</b><br>No hace daño: lo llena todo de telarañas.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/WandOfStench.png" alt="Hedor" width="48"><b>Hedor</b><br>Una nube que daña y lisia solo a tus enemigos.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/WebBomb.png" alt="Bomba de telaraña" width="48"><b>Bomba de telaraña</b><br>No hace daño: lo llena todo de telarañas.</td>
 </tr>
 <tr>
-<td width="64" align="center"><img src="docs/guia/objetos/DizzyBomb.png" alt="Bomba de mareo" width="48"></td><td width="50%" valign="top"><b>Bomba de mareo</b><br>Explota y suelta gas de confusión.</td>
-<td width="64" align="center"><img src="docs/guia/objetos/ShockBomb.png" alt="Bomba eléctrica" width="48"></td><td width="50%" valign="top"><b>Bomba eléctrica</b><br>Explota y deja el suelo electrificado.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/DizzyBomb.png" alt="Bomba de mareo" width="48"><b>Bomba de mareo</b><br>Explota y suelta gas de confusión.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/ShockBomb.png" alt="Bomba eléctrica" width="48"><b>Bomba eléctrica</b><br>Explota y deja el suelo electrificado.</td>
 </tr>
 <tr>
-<td width="64" align="center"><img src="docs/guia/objetos/DemolitionBomb.png" alt="Bomba de demolición" width="48"></td><td width="50%" valign="top"><b>Bomba de demolición</b><br>La más fuerte: golpea dos veces a lo más cercano.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/objetos/DemolitionBomb.png" alt="Bomba de demolición" width="48"><b>Bomba de demolición</b><br>La más fuerte: golpea dos veces a lo más cercano.</td>
 </tr>
 </table>
 
@@ -718,10 +718,10 @@ hasta tres veces por objeto. Cuestan 1, 2 y 3 reliquias.
 ## Mascotas y aliados
 
 <p align="center">
-  <img src="docs/guia/pantallas/petshop.png" alt="La tienda de mascotas de la Domadora" width="24%">
-  <img src="docs/guia/pantallas/orders.png" alt="Las órdenes que puedes dar a una mascota" width="24%">
-  <img src="docs/guia/pantallas/tree.png" alt="El árbol de habilidades de una mascota" width="24%">
-  <img src="docs/guia/pantallas/recruiter.png" alt="El reclutador y sus mercenarios" width="24%">
+  <img src="docs/guia/pantallas/petshop.png" alt="La tienda de mascotas de la Domadora" width="23%">
+  <img src="docs/guia/pantallas/orders.png" alt="Las órdenes que puedes dar a una mascota" width="23%">
+  <img src="docs/guia/pantallas/tree.png" alt="El árbol de habilidades de una mascota" width="23%">
+  <img src="docs/guia/pantallas/recruiter.png" alt="El reclutador y sus mercenarios" width="23%">
 </p>
 
 La Domadora, en los pisos 2 a 4, te regala una rata y vende otros animales. Puedes llevar dos. Van vestidos y con un aro
@@ -729,16 +729,16 @@ azul en el suelo para que no los confundas con los salvajes.
 
 <table>
 <tr>
-<td width="88" align="center"><img src="docs/guia/personajes/PetSprites_Rat.gif" alt="Rata" width="72"></td><td width="50%" valign="top"><b>Rata</b><br>La primera, y es gratis.</td>
-<td width="88" align="center"><img src="docs/guia/personajes/PetSprites_Crab.gif" alt="Cangrejo" width="72"></td><td width="50%" valign="top"><b>Cangrejo</b><br>Más vida y mucha más armadura.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/personajes/PetSprites_Rat.gif" alt="Rata" width="72"><b>Rata</b><br>La primera, y es gratis.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/personajes/PetSprites_Crab.gif" alt="Cangrejo" width="72"><b>Cangrejo</b><br>Más vida y mucha más armadura.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/personajes/PetSprites_Bat.gif" alt="Murciélago" width="72"></td><td width="50%" valign="top"><b>Murciélago</b><br>Vuela, es muy rápido y se cura al morder.</td>
-<td width="88" align="center"><img src="docs/guia/personajes/PetSprites_Spider.gif" alt="Araña" width="72"></td><td width="50%" valign="top"><b>Araña</b><br>Sus mordiscos dejan lisiado.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/personajes/PetSprites_Bat.gif" alt="Murciélago" width="72"><b>Murciélago</b><br>Vuela, es muy rápido y se cura al morder.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/personajes/PetSprites_Spider.gif" alt="Araña" width="72"><b>Araña</b><br>Sus mordiscos dejan lisiado.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/personajes/PetSprites_Snake.gif" alt="Serpiente" width="72"></td><td width="50%" valign="top"><b>Serpiente</b><br>Muy difícil de golpear, y envenena.</td>
-<td width="88" align="center"><img src="docs/guia/personajes/PetSprites_Salamander.gif" alt="Salamandra" width="72"></td><td width="50%" valign="top"><b>Salamandra</b><br>Inmune al fuego, y lo reparte.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/personajes/PetSprites_Snake.gif" alt="Serpiente" width="72"><b>Serpiente</b><br>Muy difícil de golpear, y envenena.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/personajes/PetSprites_Salamander.gif" alt="Salamandra" width="72"><b>Salamandra</b><br>Inmune al fuego, y lo reparte.</td>
 </tr>
 </table>
 
@@ -758,35 +758,35 @@ No salen todos en cada partida.
 
 <table>
 <tr>
-<td width="88" align="center"><img src="docs/guia/personajes/Tamer.gif" alt="Domadora" width="72"></td><td width="50%" valign="top"><b>Domadora</b><br>Regala una mascota, y vende animales y peces.</td>
-<td width="88" align="center"><img src="docs/guia/personajes/SisterAsh.gif" alt="Hermana Ceniza" width="72"></td><td width="50%" valign="top"><b>Hermana Ceniza</b><br>Bendice tu equipo a cambio de reliquias.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/personajes/Tamer.gif" alt="Domadora" width="72"><b>Domadora</b><br>Regala una mascota, y vende animales y peces.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/personajes/SisterAsh.gif" alt="Hermana Ceniza" width="72"><b>Hermana Ceniza</b><br>Bendice tu equipo a cambio de reliquias.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/personajes/Hunter.gif" alt="El Cazador" width="72"></td><td width="50%" valign="top"><b>El Cazador</b><br>Paga por matar al campeón que marque.</td>
-<td width="88" align="center"><img src="docs/guia/personajes/Chronicler.gif" alt="El Cronista" width="72"></td><td width="50%" valign="top"><b>El Cronista</b><br>Abre portales a los jefes antiguos. Con sus cinco fragmentos hay un gran premio.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/personajes/Hunter.gif" alt="El Cazador" width="72"><b>El Cazador</b><br>Paga por matar al campeón que marque.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/personajes/Chronicler.gif" alt="El Cronista" width="72"><b>El Cronista</b><br>Abre portales a los jefes antiguos. Con sus cinco fragmentos hay un gran premio.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/personajes/Cartographer.gif" alt="Cartógrafa" width="72"></td><td width="50%" valign="top"><b>Cartógrafa</b><br>Vende mapas y sabe dónde se abren los caminos alternos.</td>
-<td width="88" align="center"><img src="docs/guia/personajes/Bard.gif" alt="Bardo" width="72"></td><td width="50%" valign="top"><b>Bardo</b><br>Tres canciones por partida. La primera es gratis.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/personajes/Cartographer.gif" alt="Cartógrafa" width="72"><b>Cartógrafa</b><br>Vende mapas y sabe dónde se abren los caminos alternos.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/personajes/Bard.gif" alt="Bardo" width="72"><b>Bardo</b><br>Tres canciones por partida. La primera es gratis.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/personajes/WanderingAlchemist.gif" alt="Alquimista errante" width="72"></td><td width="50%" valign="top"><b>Alquimista errante</b><br>Brebajes por reliquias, y recetas que la mazmorra olvidó.</td>
-<td width="88" align="center"><img src="docs/guia/personajes/RelicTrader.gif" alt="Mercader de reliquias" width="72"></td><td width="50%" valign="top"><b>Mercader de reliquias</b><br>Cambia reliquias por oro, gemas, varitas o artefactos.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/personajes/WanderingAlchemist.gif" alt="Alquimista errante" width="72"><b>Alquimista errante</b><br>Brebajes por reliquias, y recetas que la mazmorra olvidó.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/personajes/RelicTrader.gif" alt="Mercader de reliquias" width="72"><b>Mercader de reliquias</b><br>Cambia reliquias por oro, gemas, varitas o artefactos.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/personajes/Prisoner.gif" alt="Prisionero encadenado" width="72"></td><td width="50%" valign="top"><b>Prisionero encadenado</b><br>Vence a sus guardias y peleará a tu lado.</td>
-<td width="88" align="center"><img src="docs/guia/personajes/LostAdventurer.gif" alt="Aventurero perdido" width="72"></td><td width="50%" valign="top"><b>Aventurero perdido</b><br>Llévalo vivo hasta la escalera.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/personajes/Prisoner.gif" alt="Prisionero encadenado" width="72"><b>Prisionero encadenado</b><br>Vence a sus guardias y peleará a tu lado.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/personajes/LostAdventurer.gif" alt="Aventurero perdido" width="72"><b>Aventurero perdido</b><br>Llévalo vivo hasta la escalera.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/personajes/Rival.gif" alt="Tu rival" width="72"></td><td width="50%" valign="top"><b>Tu rival</b><br>Baja a la vez que tú. Cómprale, contrátalo o pelea con él.</td>
-<td width="88" align="center"><img src="docs/guia/personajes/FallenEcho.gif" alt="Eco de un héroe caído" width="72"></td><td width="50%" valign="top"><b>Eco de un héroe caído</b><br>Tu héroe anterior pide venganza.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/personajes/Rival.gif" alt="Tu rival" width="72"><b>Tu rival</b><br>Baja a la vez que tú. Cómprale, contrátalo o pelea con él.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/personajes/FallenEcho.gif" alt="Eco de un héroe caído" width="72"><b>Eco de un héroe caído</b><br>Tu héroe anterior pide venganza.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/personajes/Recruiter.gif" alt="Reclutador" width="72"></td><td width="50%" valign="top"><b>Reclutador</b><br>Mercenarios a cambio de oro.</td>
-<td width="88" align="center"><img src="docs/guia/personajes/TwinAltar.gif" alt="Altares gemelos" width="72"></td><td width="50%" valign="top"><b>Altares gemelos</b><br>Intercambian las mejoras de dos objetos, una vez.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/personajes/Recruiter.gif" alt="Reclutador" width="72"><b>Reclutador</b><br>Mercenarios a cambio de oro.</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/personajes/TwinAltar.gif" alt="Altares gemelos" width="72"><b>Altares gemelos</b><br>Intercambian las mejoras de dos objetos, una vez.</td>
 </tr>
 <tr>
-<td width="88" align="center"><img src="docs/guia/personajes/Gambler.gif" alt="Apostador" width="72"></td><td width="50%" valign="top"><b>Apostador</b><br>Dados y bolsas misteriosas. Viene apagado: actívalo en "Contenido nuevo".</td>
+<td width="50%" valign="top"><img align="left" src="docs/guia/personajes/Gambler.gif" alt="Apostador" width="72"><b>Apostador</b><br>Dados y bolsas misteriosas. Viene apagado: actívalo en "Contenido nuevo".</td>
 </tr>
 </table>
 
@@ -798,10 +798,10 @@ Si mueres, tu siguiente héroe encuentra en el piso 1 el mejor objeto del anteri
 ## Una mazmorra viva
 
 <p align="center">
-  <img src="docs/guia/pantallas/oath.png" alt="Un altar de juramento con tres opciones" width="24%">
-  <img src="docs/guia/pantallas/legacy.png" alt="Elegir cómo cambia la región siguiente" width="24%">
-  <img src="docs/guia/pantallas/details.png" alt="Los detalles del héroe: fama, combate y conjuntos" width="24%">
-  <img src="docs/guia/pantallas/guide.png" alt="La guía dentro del diario" width="24%">
+  <img src="docs/guia/pantallas/oath.png" alt="Un altar de juramento con tres opciones" width="23%">
+  <img src="docs/guia/pantallas/legacy.png" alt="Elegir cómo cambia la región siguiente" width="23%">
+  <img src="docs/guia/pantallas/details.png" alt="Los detalles del héroe: fama, combate y conjuntos" width="23%">
+  <img src="docs/guia/pantallas/guide.png" alt="La guía dentro del diario" width="23%">
 </p>
 
 ### Los elementos se combinan

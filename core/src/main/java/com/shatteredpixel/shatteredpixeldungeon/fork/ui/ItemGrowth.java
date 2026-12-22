@@ -4,6 +4,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.fork.classes.ClassArtifact;
+import com.shatteredpixel.shatteredpixeldungeon.fork.fate.UniqueGrowth;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.DarkestArtifact;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.GoldPlatedStatue;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.HeartOfSatan;
@@ -63,13 +64,14 @@ public class ItemGrowth {
 		if (item instanceof SpiritBow)         return bow((SpiritBow) item);
 		if (item instanceof SummonStaff
 				|| item instanceof WandOfConjuration) return withHero(item);
+		if (UniqueGrowth.grows(item))          return unique((Weapon) item);
 		if (item instanceof Weapon)            return mastery(item);
 		return null;
 	}
 
 	//the bar on the slot, -1 for none. Cheaper than of(): slots refresh often
 	public static float slotFill( Item item ){
-		if (!(item instanceof Artifact || item instanceof SpiritBow)) return -1;
+		if (!(item instanceof Artifact || item instanceof SpiritBow || UniqueGrowth.grows(item))) return -1;
 		ItemGrowth g = of(item);
 		return g == null || !g.onSlot ? -1 : g.fill;
 	}
@@ -126,6 +128,21 @@ public class ItemGrowth {
 		Hero hero = Dungeon.hero;
 		return new ItemGrowth(txt("with_hero", hero.lvl), txt("unit_xp", hero.exp, hero.maxExp()),
 				hero.exp / (float) hero.maxExp(), how(item), false);
+	}
+
+	//each unique weapon has its own count; its family's mastery goes in the small line
+	private static ItemGrowth unique( Weapon w ){
+		int rank = UniqueGrowth.rank(w), top = UniqueGrowth.MILESTONES.length;
+		String how = rank < top ? txt("how_unique") : null;
+		ItemGrowth m = mastery(w);
+		if (m != null){
+			String line = m.progress.isEmpty() ? m.level : m.level + " (" + m.progress + ")";
+			how = how == null ? line : how + "\n" + line;
+		}
+		String title = txt("own_level", rank, top);
+		if (rank >= top) return new ItemGrowth(title, "", 1, how, false);
+		int need = UniqueGrowth.MILESTONES[rank];
+		return new ItemGrowth(title, txt("unit_kills", w.forkKills, need), w.forkKills / (float) need, how, true);
 	}
 
 	private static ItemGrowth mastery( Item weapon ){

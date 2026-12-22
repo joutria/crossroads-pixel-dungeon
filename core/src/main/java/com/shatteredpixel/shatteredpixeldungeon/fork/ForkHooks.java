@@ -180,6 +180,7 @@ public class ForkHooks {
 
 	//Mob.destroy: also runs for enemies that leave without dying; both do nothing the second time
 	public static void mobGone( Mob mob ){
+		com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyProgress.gone(mob);
 		QuestMark mark = mob.buff(QuestMark.class);
 		if (mark != null) mark.onDeath();
 		com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates.KeyBearer bearer

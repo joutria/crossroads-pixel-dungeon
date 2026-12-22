@@ -45,6 +45,8 @@ public class PetFlight {
 			if (b.type == Buff.buffType.NEGATIVE) b.detach();
 		}
 		p.HP = Math.max(1, p.HT / 2);
+		//it runs with its gear on, but what it was carrying is yours
+		AllySenses.handBack(p, AllyProgress.data(p).unload());
 
 		if (p.sprite != null){
 			if (p.sprite.parent != null) CellEmitter.get(p.pos).burst(Speck.factory(Speck.WOOL), 6);

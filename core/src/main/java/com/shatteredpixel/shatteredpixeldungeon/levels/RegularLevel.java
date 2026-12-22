@@ -132,6 +132,7 @@ public abstract class RegularLevel extends Level {
 		if (feeling == Feeling.LARGE){
 			standards = (int)Math.ceil(standards * 1.5f);
 		}
+		standards = com.shatteredpixel.shatteredpixeldungeon.fork.living.BigFloors.rooms(standards, feeling); //fork: bigger floors
 		for (int i = 0; i < standards; i++) {
 			StandardRoom s;
 			do {
@@ -220,7 +221,7 @@ public abstract class RegularLevel extends Level {
 		if (feeling == Feeling.LARGE){
 			mobs = (int)Math.ceil(mobs * 1.33f);
 		}
-		return mobs;
+		return com.shatteredpixel.shatteredpixeldungeon.fork.living.BigFloors.mobs(mobs); //fork: bigger floors
 	}
 	
 	@Override
@@ -393,6 +394,7 @@ public abstract class RegularLevel extends Level {
 		if (feeling == Feeling.LARGE){
 			nItems += 2;
 		}
+		nItems = com.shatteredpixel.shatteredpixeldungeon.fork.living.BigFloors.items(nItems); //fork: bigger floors
 		
 		for (int i=0; i < nItems; i++) {
 

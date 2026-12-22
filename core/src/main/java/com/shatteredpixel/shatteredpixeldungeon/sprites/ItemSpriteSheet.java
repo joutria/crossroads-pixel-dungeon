@@ -1149,6 +1149,35 @@ public class ItemSpriteSheet {
 		assignItemRect(FORK_ARMOR_RAT_KING, 12, 6);
 	}
 
+	//fork: weapons for the families that had few, row 14 of custom/items_custom.png: SPD's own art in other colors
+	private static final int FORK_WEAPONS         = CUSTOM_THRESHOLD+208;
+	public static final int FORK_BUCKLER          = FORK_WEAPONS+0;
+	public static final int FORK_KITE_SHIELD      = FORK_WEAPONS+1;
+	public static final int FORK_STILETTO         = FORK_WEAPONS+2;
+	public static final int FORK_RITUAL_DAGGER    = FORK_WEAPONS+3;
+	public static final int FORK_BEARDED_AXE      = FORK_WEAPONS+4;
+	public static final int FORK_PIKE             = FORK_WEAPONS+5;
+	public static final int FORK_HALBERD          = FORK_WEAPONS+6;
+	public static final int FORK_CLAWS            = FORK_WEAPONS+7;
+	public static final int FORK_CHAIN            = FORK_WEAPONS+8;
+	public static final int FORK_BARBED_WHIP      = FORK_WEAPONS+9;
+	public static final int FORK_HAND_CROSSBOW    = FORK_WEAPONS+10;
+	public static final int FORK_ARBALEST         = FORK_WEAPONS+11;
+	static {
+		assignItemRect(FORK_BUCKLER, 16, 16);
+		assignItemRect(FORK_KITE_SHIELD, 16, 16);
+		assignItemRect(FORK_STILETTO, 13, 14);
+		assignItemRect(FORK_RITUAL_DAGGER, 14, 15);
+		assignItemRect(FORK_BEARDED_AXE, 16, 16);
+		assignItemRect(FORK_PIKE, 16, 16);
+		assignItemRect(FORK_HALBERD, 16, 16);
+		assignItemRect(FORK_CLAWS, 16, 16);
+		assignItemRect(FORK_CHAIN, 14, 14);
+		assignItemRect(FORK_BARBED_WHIP, 14, 14);
+		assignItemRect(FORK_HAND_CROSSBOW, 15, 15);
+		assignItemRect(FORK_ARBALEST, 15, 15);
+	}
+
 	//for smaller 8x8 icons that often accompany an item sprite
 	public static class Icons {
 

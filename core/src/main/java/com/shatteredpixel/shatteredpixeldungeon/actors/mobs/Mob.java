@@ -313,6 +313,24 @@ public abstract class Mob extends Char {
 			spend( 1 / speed() );
 			return moveSprite( oldPos, pos );
 		}
+		//fork: hungry beasts go for the bait you threw
+		int bait = com.shatteredpixel.shatteredpixeldungeon.fork.living.BeastBait.step(this);
+		if (bait != com.shatteredpixel.shatteredpixeldungeon.fork.living.BeastBait.NONE){
+			enemySeen = false;
+			if (bait == com.shatteredpixel.shatteredpixeldungeon.fork.living.BeastBait.EATING){
+				spend( TICK );
+				return true;
+			}
+			int oldPos = pos;
+			move( bait );
+			spend( 1 / speed() );
+			return moveSprite( oldPos, pos );
+		}
+		//fork: an enemy that picked up a wand zaps it
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.living.LootBearer.tryZap(this)){
+			spend( TICK );
+			return true;
+		}
 		//fork: clever enemies use the terrain against the hero
 		if (TerrainTactics.tryAct(this)){
 			spend( TICK );
@@ -989,6 +1007,7 @@ public abstract class Mob extends Char {
 		
 		super.damage( dmg, src );
 		BeastCall.afterDamage(this); //fork: cunning beasts call for help when badly hurt
+		com.shatteredpixel.shatteredpixeldungeon.fork.living.Living.mobDamaged(this, src); //fork: peaceful enemies fight back
 	}
 	
 	

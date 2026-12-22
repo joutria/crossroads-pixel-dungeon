@@ -42,6 +42,7 @@ public class ForkMobInfo {
 		for (String note : ElementWeakness.notes(mob)){
 			append(sb, note);
 		}
+		append(sb, com.shatteredpixel.shatteredpixeldungeon.fork.living.LootBearer.note(mob));
 		float over = com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkOverlevel.mult(mob);
 		if (over > 1f){
 			append(sb, Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkOverlevel.class,

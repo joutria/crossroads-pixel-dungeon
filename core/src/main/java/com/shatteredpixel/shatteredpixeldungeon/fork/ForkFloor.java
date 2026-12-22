@@ -54,7 +54,10 @@ public class ForkFloor {
 		}
 		if (level instanceof RegularLevel) com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.place(level);
 
-		if (!(level instanceof RegularLevel) || Dungeon.branch != 0) return;
+		if (!(level instanceof RegularLevel) || Dungeon.branch != 0){
+			com.shatteredpixel.shatteredpixeldungeon.fork.living.Living.decorate(level); //the new regions; it skips side areas by itself
+			return;
+		}
 
 		ForkFeelings.apply(level);
 		ForkMobsSpawner.populate(level);
@@ -63,6 +66,8 @@ public class ForkFloor {
 
 		//a shackled prisoner to free, now and then (Brogue's captives)
 		com.shatteredpixel.shatteredpixeldungeon.fork.allies.Captive.place(level);
+
+		com.shatteredpixel.shatteredpixeldungeon.fork.living.Living.decorate(level);
 
 		//the last dead hero's heirloom, on the first floor
 		if (Dungeon.depth == 1) com.shatteredpixel.shatteredpixeldungeon.fork.fate.Heirloom.place(level);

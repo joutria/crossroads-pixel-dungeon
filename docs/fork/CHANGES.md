@@ -341,3 +341,19 @@ All switches are in the group MODS (fame and mercenaries in FATE). Sources are G
   damage, armor, accuracy and evasion grow together and nothing has a hard limit.
 - `ForkWorld.onDescent`: the five new regions and the Abyss get the food, upgrades, strength potions and styli of a
   normal floor (hook in `Level.create`). Until now only SPD's own floors did.
+
+## Living dungeon, weapon families and bigger floors (ideas from Soulash and similar games, approved by Jose 2026-12-22)
+Ideas only: no art, text or code comes from those games. Code in `fork/living/`, switches in the group "Living dungeon"
+(`ForkSettings.Group.LIVING`), guide pages LIVING and MASTERY. Applies to runs in progress, except to floors already made.
+- `BigFloors`: standard rooms x1.9 and larger room sizes give about 45% more walkable cells, x1.3 enemies, one more
+  item. Hunger runs at 0.7. Switches BIG_FLOORS and SLOW_HUNGER.
+- `Masteries`: nine weapon families, ranks at 8/25/50 kills. A new weapon needs its line in the names map.
+- `weapons/`: twelve weapons (tiers 2 to 5) so that every family has several. Recolored sprites, row 14 of
+  `items_custom.png`; they enter the loot through `ForkLoot`.
+- `FloorWeather`, `LightSpots` (torches and sunbeams), `FloorEvents` (herd, plague nest, shop raid; at most one per
+  region), `TwinAltar` (once per run), `BossLegacy` (choice after each boss, for the next region).
+- `LootBearer` (enemies using floor loot), `BeastBait`, `FriendlyFire` (cunning enemies spare their own side),
+  `Factions` (reputation and truces), `Rival` (trade, hire or fight).
+- Oath PENANCE and perks WILDFIRE, RIPOSTE and SHOCKWAVE; the heirloom tells its owner's story; the fallen echo marks
+  the species that killed the last hero.
+- Dev menu: `DevLiving` has a button for each of the events and characters.

@@ -43,6 +43,7 @@ public class Heirloom {
 			}
 		}
 		if (best == null) return;
+		addOwner(best, hero);
 		Bundle b = new Bundle();
 		b.put(ITEM, best);
 		b.put(DEPTH, com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth());
@@ -78,6 +79,55 @@ public class Heirloom {
 		HEIR_DEPTH = depth;
 		ForkFloor.dropSomewhere(level, item);
 		pending = item.name();
+	}
+
+	//---- the item's story: one line per hero who carried it, oldest first ----
+
+	private static final java.util.WeakHashMap<Item, String[]> OWNERS = new java.util.WeakHashMap<>();
+	private static final String STORY = "fork_heirloom_owners";
+	private static final int MAX_OWNERS = 6;
+	private static final int NAMES = 8;
+
+	//kept as data, not as text, so it reads well in any language
+	private static void addOwner( Item item, Hero hero ){
+		int floor = com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth();
+		String line = hero.heroClass.name() + "|" + floor + "|" + (floor - 1) / 5;
+		String[] old = OWNERS.get(item);
+		int keep = old == null ? 0 : Math.min(old.length, MAX_OWNERS - 1);
+		String[] all = new String[keep + 1];
+		if (keep > 0) System.arraycopy(old, old.length - keep, all, 0, keep);
+		all[keep] = line;
+		OWNERS.put(item, all);
+	}
+
+	public static void store( Item item, Bundle bundle ){
+		String[] owners = OWNERS.get(item);
+		if (owners != null) bundle.put(STORY, owners);
+	}
+
+	public static void restore( Item item, Bundle bundle ){
+		if (bundle.contains(STORY)) OWNERS.put(item, bundle.getStringArray(STORY));
+	}
+
+	//WndInfoItem
+	public static String story( Item item ){
+		String[] owners = OWNERS.get(item);
+		if (owners == null || owners.length == 0) return "";
+		StringBuilder s = new StringBuilder("\n\n");
+		s.append(Messages.get(Heirloom.class, "story",
+				Messages.get(Heirloom.class, "name_" + Math.abs(owners[0].hashCode() % NAMES))));
+		for (String o : owners){
+			String[] d = o.split("\\|");
+			if (d.length < 3) continue;
+			String hero;
+			try {
+				hero = Messages.titleCase(com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass.valueOf(d[0]).title());
+			} catch (IllegalArgumentException e){
+				hero = "?"; //a class this version doesn't know
+			}
+			s.append("\n").append(Messages.get(Heirloom.class, d[2].equals("0") ? "owner" : "owner_bosses", hero, d[1], d[2]));
+		}
+		return s.toString();
 	}
 
 	private static String pending = null;

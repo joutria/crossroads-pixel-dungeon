@@ -65,6 +65,7 @@ public class ForkChanges {
 		add(changes, new ItemSprite(ItemSpriteSheet.WAND_BLINK), "items");
 		add(changes, new ItemSprite(ItemSpriteSheet.FORK_GEM_RUBY), "gems");
 		add(changes, Icons.SKULL.get(), "enemies");
+		add(changes, Icons.COMPASS.get(), "living");
 		add(changes, new ItemSprite(ItemSpriteSheet.FORK_FISHING_ROD), "fate");
 		add(changes, Icons.DISPLAY_PORT.get(), "interface");
 

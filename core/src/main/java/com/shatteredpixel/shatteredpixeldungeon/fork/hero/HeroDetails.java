@@ -125,6 +125,8 @@ public class HeroDetails extends Component {
 
 		String sets = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.GearSet.active(hero);
 		if (!sets.isEmpty()) s.append("\n").append(t("sets")).append("\n").append(sets);
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.living.Masteries.on()) s.append("\n").append(t("masteries")).append("\n").append(com.shatteredpixel.shatteredpixeldungeon.fork.living.Masteries.summary());
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.living.Factions.on()) s.append("\n").append(t("factions")).append("\n").append(com.shatteredpixel.shatteredpixeldungeon.fork.living.Factions.summary());
 
 		s.append("\n").append(t("resistances")).append("\n");
 		s.append(line(t("res_fire"), res(hero, Burning.class)));

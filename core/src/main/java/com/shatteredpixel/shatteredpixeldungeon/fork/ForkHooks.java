@@ -111,10 +111,12 @@ public class ForkHooks {
 		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.slippedIn(Dungeon.hero, true);
 		com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModClasses.floorEntered(Dungeon.hero);
 		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Heirloom.announce();
+		com.shatteredpixel.shatteredpixeldungeon.fork.living.Living.floorEntered();
 	}
 
 	//Hero.damage, after damage is applied
 	public static void heroDamaged( Hero hero, int damage, Object src ){
+		Oaths.shieldHit(hero);
 		if (damage <= 0) return;
 		Oaths.heroDamaged(damage);
 		Oaths.afterDamage(hero);
@@ -160,6 +162,8 @@ public class ForkHooks {
 				= mob.buff(com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates.KeyBearer.class);
 		if (bearer != null) bearer.onDeath(cause == com.shatteredpixel.shatteredpixeldungeon.levels.features.Chasm.class);
 		Oaths.bossKilled(mob);
+		Oaths.mobKilled(mob);
+		com.shatteredpixel.shatteredpixeldungeon.fork.living.Living.mobDied(mob, cause);
 		if (mob.alignment == Char.Alignment.ENEMY && Oaths.bestiaryBonus() > 0){
 			com.shatteredpixel.shatteredpixeldungeon.journal.Bestiary.countEncounter(mob.getClass());
 		}
@@ -199,11 +203,12 @@ public class ForkHooks {
 	//Char.stealth: terrain, darkness and lanterns change how easily the hero is noticed
 	public static float stealth( Char ch, float stealth ){
 		if (ch instanceof Hero) stealth += com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.stealthBonus((Hero) ch);
-		if (!(ch instanceof Hero) || !ForkSettings.on(ForkSettings.Feature.STEALTH_LANTERN)) return stealth;
-		if (Dungeon.level == null || ch.pos < 0) return stealth;
+		if (!(ch instanceof Hero) || Dungeon.level == null || ch.pos < 0) return stealth;
+		stealth += com.shatteredpixel.shatteredpixeldungeon.fork.living.FloorWeather.stealth() + com.shatteredpixel.shatteredpixeldungeon.fork.living.LightSpots.stealth(ch);
+		if (!ForkSettings.on(ForkSettings.Feature.STEALTH_LANTERN)) return stealth;
 		int t = Dungeon.level.map[ch.pos];
 		if (t == Terrain.HIGH_GRASS || t == Terrain.FURROWED_GRASS) stealth += 2;
-		boolean lit = Lantern.lit(ch) || ch.buff(Light.class) != null;
+		boolean lit = Lantern.lit(ch) || ch.buff(Light.class) != null || com.shatteredpixel.shatteredpixeldungeon.fork.living.LightSpots.lit(ch);
 		if (Lantern.lit(ch)) stealth -= 3;
 		else if (!lit && DayNight.isNight()) stealth += 1;
 		stealth += Oaths.stealth(lit);
@@ -214,6 +219,8 @@ public class ForkHooks {
 	public static int heroAttackProc( Hero hero, Char enemy, int damage ){
 		damage = Relic.holyBonus(hero, enemy, damage);
 		damage = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.attackProc(hero, enemy, damage);
+		damage = com.shatteredpixel.shatteredpixeldungeon.fork.living.Masteries.attackProc(hero, enemy, damage);
+		damage = Oaths.riposte(hero, damage);
 		damage = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.attackProc(hero, enemy, damage);
 		damage = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.attackProc(hero, enemy, damage);
 		damage = com.shatteredpixel.shatteredpixeldungeon.fork.fate.Uniques.attackProc(hero, enemy, damage);
@@ -222,8 +229,10 @@ public class ForkHooks {
 
 	//Hero.damage, before anything is applied: perks that soften damage
 	public static int heroIncomingDamage( Hero hero, int dmg, Object src ){
+		Oaths.beforeHit(hero);
 		dmg = Oaths.incomingDamage(hero, dmg, src);
 		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.incomingDamage(hero, dmg, src);
+		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.living.Masteries.incomingDamage(hero, dmg, src);
 		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.incomingDamage(hero, dmg, src);
 		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.incomingDamage(hero, dmg);
 		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.fate.Uniques.incomingDamage(hero, dmg, src);
@@ -256,11 +265,13 @@ public class ForkHooks {
 	public static void storeItem( Item item, Bundle bundle ){
 		Relic.store(item, bundle);
 		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.store(item, bundle);
+		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Heirloom.store(item, bundle);
 	}
 
 	public static void restoreItem( Item item, Bundle bundle ){
 		Relic.restore(item, bundle);
 		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.restore(item, bundle);
+		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Heirloom.restore(item, bundle);
 	}
 
 	//MeleeWeapon/Armor actions and execute: take a gem out by hand

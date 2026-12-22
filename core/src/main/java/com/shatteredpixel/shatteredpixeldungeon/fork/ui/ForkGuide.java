@@ -31,6 +31,8 @@ public class ForkGuide {
 		GEAR     ( ForkSettings.Feature.GEAR_SLOTS ),
 		STAFFS   ( ForkSettings.Feature.SUMMON_STAFFS ),
 		FAME     ( ForkSettings.Feature.FAME ),
+		LIVING   ( null ),
+		MASTERY  ( ForkSettings.Feature.MASTERIES ),
 		PATHS    ( null ),
 		ABYSS    ( ForkSettings.Feature.ABYSS );
 
@@ -54,6 +56,8 @@ public class ForkGuide {
 				case STAFFS:        return new ItemSprite(ItemSpriteSheet.FORK_STAFF_SKELETON);
 				case FAME:          return new ItemSprite(ItemSpriteSheet.GOLD);
 				case ABYSS:         return Icons.get(Icons.STAIRS_CHASM);
+				case LIVING:        return Icons.get(Icons.COMPASS);
+				case MASTERY:       return new ItemSprite(ItemSpriteSheet.FORK_HALBERD);
 				case PATHS: default: return Icons.get(Icons.STAIRS);
 			}
 		}

@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.living.weapons.*;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.FloorBeacon;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.CloakOfSheep;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.CrackedCoin;
@@ -112,6 +113,21 @@ public class ForkLoot {
 				HeartOfSatan.class, ManifoldShield.class, HandOfMidas.class }){
 			add(Generator.Category.ARTIFACT, cls, 0.5f, ForkSettings.Feature.DARKEST_ARTIFACTS);
 		}
+
+		//weapons for the families that had few, as likely as SPD's own of their tier
+		ForkSettings.Feature weapons = ForkSettings.Feature.FORK_WEAPONS;
+		add(Generator.Category.WEP_T2, Buckler.class,      2, weapons);
+		add(Generator.Category.WEP_T2, Chain.class,        2, weapons);
+		add(Generator.Category.WEP_T3, Stiletto.class,     2, weapons);
+		add(Generator.Category.WEP_T3, BeardedAxe.class,   2, weapons);
+		add(Generator.Category.WEP_T3, Pike.class,         2, weapons);
+		add(Generator.Category.WEP_T3, HandCrossbow.class, 2, weapons);
+		add(Generator.Category.WEP_T4, KiteShield.class,   2, weapons);
+		add(Generator.Category.WEP_T4, Halberd.class,      2, weapons);
+		add(Generator.Category.WEP_T4, Claws.class,        2, weapons);
+		add(Generator.Category.WEP_T5, RitualDagger.class, 2, weapons);
+		add(Generator.Category.WEP_T5, BarbedWhip.class,   2, weapons);
+		add(Generator.Category.WEP_T5, Arbalest.class,     2, weapons);
 	}
 
 	/** Hooks from Bomb.EnhanceBomb's static setup. */

@@ -171,6 +171,12 @@ public class WndDevMenu extends Window {
 		confirmButton("perk", new Runnable() { public void run() {
 			DevMenu.offerPerk();
 		}});
+		for (final com.shatteredpixel.shatteredpixeldungeon.fork.living.DevLiving d
+				: com.shatteredpixel.shatteredpixeldungeon.fork.living.DevLiving.values()){
+			confirmButton("living_" + d.name().toLowerCase(java.util.Locale.ENGLISH), new Runnable() { public void run() {
+				d.run();
+			}});
+		}
 		flush();
 
 		resize( WIDTH, (int)pos );

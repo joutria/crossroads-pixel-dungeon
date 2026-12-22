@@ -1,5 +1,10 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.quests;
 
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.watabou.utils.FileUtils;
+import com.watabou.utils.Reflection;
+import java.io.IOException;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Bless;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -29,7 +34,8 @@ public class FallenEcho extends QuestNPC {
 		int q = ForkQuests.get("echo");
 		if (q <= 1){
 			if (!marked){
-				if (QuestMark.markTarget("echo", pos, true) == null){
+				Class<? extends Mob> killer = killer();
+				if (QuestMark.markTarget("echo", pos, true, killer) == null){
 					say("calm");
 					return;
 				}
@@ -37,7 +43,10 @@ public class FallenEcho extends QuestNPC {
 				ForkQuests.set("echo", 1);
 				ForkQuests.log("echo", Dungeon.depth);
 			}
-			say("avenge");
+			Mob target = QuestMark.target("echo");
+			Class<? extends Mob> killer = killer();
+			if (target != null && killer != null && target.getClass() == killer) say("avenge_killer", target.name());
+			else say("avenge");
 		} else if (q == 2){
 			ForkQuests.set("echo", 3);
 			ForkQuests.finish("echo");
@@ -45,6 +54,38 @@ public class FallenEcho extends QuestNPC {
 			Buff.prolong(Dungeon.hero, Bless.class, 100f);
 			yell(Messages.get(FallenEcho.class, "farewell"));
 			leave();
+		}
+	}
+
+	//---- what killed your last hero, in a small file of its own ----
+
+	private static final String FILE = "fork_last_death.dat";
+
+	//Hero.reallyDie
+	public static void heroDied( Object cause ){
+		Bundle b = new Bundle();
+		if (cause instanceof Mob && ((Mob) cause).EXP > 0 && !Char.hasProp((Mob) cause, Char.Property.BOSS)
+				&& !Char.hasProp((Mob) cause, Char.Property.MINIBOSS) && !Char.hasProp((Mob) cause, Char.Property.IMMOVABLE)
+				&& !cause.getClass().isAnonymousClass()){
+			b.put("killer", cause.getClass().getName());
+		}
+		try {
+			FileUtils.bundleToFile(FILE, b);
+		} catch (IOException e){
+			//the echo will mark any enemy, as before
+		}
+	}
+
+	@SuppressWarnings("unchecked")
+	private static Class<? extends Mob> killer(){
+		try {
+			if (!FileUtils.fileExists(FILE)) return null;
+			Bundle b = FileUtils.bundleFromFile(FILE);
+			if (!b.contains("killer")) return null;
+			Class<?> c = Reflection.forName(b.getString("killer"));
+			return c != null && Mob.class.isAssignableFrom(c) ? (Class<? extends Mob>) c : null;
+		} catch (Exception e){
+			return null;
 		}
 	}
 

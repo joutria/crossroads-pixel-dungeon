@@ -166,6 +166,8 @@ public class AllyProgress {
 				}
 				if (lvl == FORAGE_LEVEL) GLog.p(Messages.get(AllyProgress.class, "forages", m.name()));
 				if (lvl == PACK_LEVEL) GLog.p(Messages.get(AllyProgress.class, "carries", m.name()));
+				if (lvl == PetFlight.FLEE_LEVEL && m instanceof com.shatteredpixel.shatteredpixeldungeon.fork.fate.Pet)
+					GLog.p(Messages.get(PetFlight.class, "learned", m.name()));
 			}
 			if (lvl >= MAX_LEVEL) xp = 0;
 		}
@@ -238,9 +240,64 @@ public class AllyProgress {
 	// ---- gear ----
 
 	public static abstract class AllyGear extends Item {
+
+		public static final String AC_PUT_ON = "PUT_ON";
+
 		{
 			levelKnown = true;
 			cursedKnown = true;
+			defaultAction = AC_PUT_ON;
+		}
+
+		@Override
+		public ArrayList<String> actions( Hero hero ) {
+			ArrayList<String> actions = super.actions(hero);
+			actions.add(0, AC_PUT_ON);
+			return actions;
+		}
+
+		@Override
+		public String actionName( String action, Hero hero ) {
+			if (action.equals(AC_PUT_ON)) return Messages.get(AllyProgress.class, "ac_put_on");
+			return super.actionName(action, hero);
+		}
+
+		@Override
+		public void execute( Hero hero, String action ) {
+			super.execute(hero, action);
+			if (!action.equals(AC_PUT_ON)) return;
+			ArrayList<Mob> allies = AllyOrders.allies();
+			if (allies.isEmpty()){
+				GLog.w(Messages.get(AllyProgress.class, "no_ally_here"));
+			} else if (allies.size() == 1){
+				putOn(hero, allies.get(0));
+			} else {
+				//more than one ally: you pick who wears it
+				final Hero h = hero;
+				GameScene.selectCell(new com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector.Listener() {
+					@Override
+					public void onSelect( Integer cell ) {
+						if (cell == null) return;
+						com.shatteredpixel.shatteredpixeldungeon.actors.Char ch = com.shatteredpixel.shatteredpixeldungeon.actors.Actor.findChar(cell);
+						if (AllyOrders.commandable(ch)){
+							if (h.belongings.backpack.contains(AllyGear.this)) putOn(h, (Mob) ch);
+						} else {
+							GLog.w(Messages.get(AllyProgress.class, "not_an_ally"));
+						}
+					}
+					@Override
+					public String prompt() {
+						return Messages.get(AllyProgress.class, "which_ally");
+					}
+				});
+			}
+		}
+
+		//puts this on the ally; whatever it wore in that slot comes back to your bag
+		public void putOn( Hero hero, Mob ally ){
+			equip(hero, ally, this);
+			hero.sprite.operate(ally.pos);
+			hero.spendAndNext(1f);
 		}
 
 		public abstract int slot();
@@ -264,6 +321,29 @@ public class AllyProgress {
 		public String info() {
 			return super.info() + "\n\n" + Messages.get(AllyProgress.class, "gear_how");
 		}
+	}
+
+	//moves gear from your bag onto the ally; what it wore in that slot comes back to you
+	public static void equip( Hero hero, Mob ally, AllyGear g ){
+		AllyData d = data(ally);
+		AllyGear worn = d.slot(g.slot());
+		g.detach(hero.belongings.backpack);
+		d.slot(g.slot(), g);
+		if (worn != null){
+			if (!worn.collect()) drop(worn, hero.pos);
+			GLog.i(Messages.get(AllyProgress.class, "took_off", worn.name()));
+		}
+		GLog.i(Messages.get(AllyProgress.class, "put_on", g.name(), ally.name()));
+	}
+
+	//takes the gear in that slot back into your bag
+	public static void takeOff( Hero hero, Mob ally, int slot ){
+		AllyData d = data(ally);
+		AllyGear worn = d.slot(slot);
+		if (worn == null) return;
+		d.slot(slot, null);
+		if (!worn.collect()) drop(worn, hero.pos);
+		GLog.i(Messages.get(AllyProgress.class, "took_off", worn.name()));
 	}
 
 	public static class Collar extends AllyGear {
@@ -305,6 +385,10 @@ public class AllyProgress {
 			if (d.lvl >= FORAGE_LEVEL) s += "\n" + Messages.get(AllyProgress.class, "perk_forage");
 			s += "\n" + (packSize(d.lvl) > 0 ? Messages.get(AllyProgress.class, "perk_pack", packSize(d.lvl))
 					: Messages.get(AllyProgress.class, "perk_pack_locked", PACK_LEVEL));
+			if (m instanceof com.shatteredpixel.shatteredpixeldungeon.fork.fate.Pet){
+				s += "\n" + (d.lvl >= PetFlight.FLEE_LEVEL ? Messages.get(PetFlight.class, "perk")
+						: Messages.get(PetFlight.class, "perk_locked", PetFlight.FLEE_LEVEL));
+			}
 			return s;
 		}
 
@@ -336,9 +420,7 @@ public class AllyProgress {
 			if (index < SLOTS){
 				AllyGear worn = d.slot(index);
 				if (worn != null){
-					d.slot(index, null);
-					if (!worn.collect()) drop(worn, hero.pos);
-					GLog.i(Messages.get(AllyProgress.class, "took_off", worn.name()));
+					takeOff(hero, ally, index);
 					GameScene.show(new WndAllyGear(ally));
 					return;
 				}
@@ -354,9 +436,7 @@ public class AllyProgress {
 					@Override
 					public void onSelect( Item item ) {
 						if (!(item instanceof AllyGear) || !ally.isAlive()) return;
-						item.detach(hero.belongings.backpack);
-						d.slot(index, (AllyGear) item);
-						GLog.i(Messages.get(AllyProgress.class, "put_on", item.name(), ally.name()));
+						equip(hero, ally, (AllyGear) item);
 						GameScene.show(new WndAllyGear(ally));
 					}
 				});

@@ -235,3 +235,12 @@ one-line hooks marked `//fork:`.
   (250). Reforge moves the destroyed item's gems and extra socket to the kept item (`WndBlacksmith`).
 - Scroll/Water of Transmutation: gems follow the weapon (`ScrollOfTransmutation.changeItem`), and gems themselves
   can be transmuted into another kind of the same grade. Class armor keeps the armor's gems (`ClassArmor.upgrade`).
+
+## Pets that flee, choosing who gets what, companion tabs (asked by Jose 2026-12-22)
+- `fork/allies/PetFlight`: a pet at ally level 5+ runs away instead of dying (`Pet.die`), and finds you on the next
+  floor you reach at half health, with its level, gear and pack. Saved in the game file (`ForkQuests` store/restore),
+  so it works in games in progress; a fled pet still counts toward the 2-pet limit.
+- `Fish`: with two pets on the floor, tap the one that gets the fish.
+- Ally gear (`AllyProgress.AllyGear`): "Put on ally" button; with several allies, tap the one that gets it.
+- `fork/allies/WndAllyInventory`: inventory tabs, one per ally on the floor (up to 3, nearest first), showing gear and
+  pack; one-line hook in `WndBag` (only when browsing, not when picking an item).

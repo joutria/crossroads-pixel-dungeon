@@ -86,6 +86,7 @@ public class ForkHooks {
 		if (hero.buff(Pressure.class) == null) Buff.affect(hero, Pressure.class);
 		if (hero.buff(DayNight.class) == null) Buff.affect(hero, DayNight.class);
 		hero.viewDistance = DayNight.heroSight(hero);
+		com.shatteredpixel.shatteredpixeldungeon.fork.allies.PetFlight.comeBack();
 	}
 
 	//GameScene, first visit to a floor: announce the fork's floor feelings

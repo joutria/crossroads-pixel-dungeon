@@ -294,7 +294,7 @@ public class WndTradeItem extends WndInfoItem {
 		Item item = heap.pickUp();
 		if (item == null) return;
 		
-		int price = Shopkeeper.sellPrice( item );
+		int price = com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets.price( Shopkeeper.sellPrice( item ) ); //fork: lucky glove
 		Dungeon.gold -= price;
 		Catalog.countUses(Gold.class, price);
 		

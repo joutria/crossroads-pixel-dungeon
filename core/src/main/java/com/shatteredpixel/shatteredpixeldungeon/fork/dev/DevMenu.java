@@ -398,6 +398,37 @@ public class DevMenu {
 		com.shatteredpixel.shatteredpixeldungeon.fork.ForkWorld.openEchoPortal(Dungeon.level, cell, bossDepth, true);
 	}
 
+	//stairs to a puzzle temple on this floor
+	public static void openTempleHere(){
+		if (Dungeon.branch != 0 || Dungeon.depth % 5 == 0){
+			com.shatteredpixel.shatteredpixeldungeon.utils.GLog.w(Messages.get(DevMenu.class, "main_path_only"));
+			return;
+		}
+		com.shatteredpixel.shatteredpixeldungeon.levels.Level level = Dungeon.level;
+		int cell = com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestNPC.freeNeighbour(level, Dungeon.hero.pos);
+		if (cell < 0) return;
+		com.shatteredpixel.shatteredpixeldungeon.fork.temple.Temple.openAt(level, cell);
+		com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.updateMap(cell);
+		com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.add(
+				level.blobs.get(com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkPortal.Temple.class));
+	}
+
+	//the way into the den of this region's rival, or the next one that has a rival
+	public static void openRivalHere(){
+		if (Dungeon.branch != 0){
+			com.shatteredpixel.shatteredpixeldungeon.utils.GLog.w(Messages.get(DevMenu.class, "main_path_only"));
+			return;
+		}
+		com.shatteredpixel.shatteredpixeldungeon.levels.Level level = Dungeon.level;
+		int boss = Math.min(25, ((Dungeon.depth - 1) / 5 + 1) * 5);
+		if (boss == 10) boss = 15;
+		int cell = com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestNPC.freeNeighbour(level, Dungeon.hero.pos);
+		if (!com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RivalBoss.open(level, cell, boss)) return;
+		com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.updateMap(cell);
+		com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.add(
+				level.blobs.get(com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkPortal.Rival.class));
+	}
+
 	public static void offerPerk(){
 		com.shatteredpixel.shatteredpixeldungeon.fork.oaths.Oaths.offerPerks();
 	}

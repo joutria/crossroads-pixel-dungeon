@@ -4,6 +4,17 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Pushing;
+import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Lucky;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.BattleAxe;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Glaive;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Greataxe;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Longsword;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Sai;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.restored.Stunning;
@@ -58,7 +69,12 @@ public class Uniques {
 		SLAYER,     //+30% damage to bosses and mini bosses
 		REFLECT,    //returns 25% of melee damage to the attacker
 		BULWARK,    //-25% damage taken while under half health
-		DAMPEN      //-2 damage from every hit
+		DAMPEN,     //-2 damage from every hit
+		CRITICAL,   //one hit in five deals double damage
+		WRATH,      //every blow you take adds 10% to your next hit, up to +100%
+		PYRE,       //+30% damage to burning enemies
+		TIDE,       //+35% damage to enemies standing in water, and leaves water-lovers no refuge
+		DRAW_IN     //every fifth hit pulls nearby enemies next to you
 	}
 
 	public interface Unique {
@@ -106,6 +122,24 @@ public class Uniques {
 				return damage;
 			case EXECUTE:
 				return enemy.HP < enemy.HT * 0.3f ? Math.round(damage * 1.5f) : damage;
+			case CRITICAL:
+				if (Random.Int(5) != 0) return damage;
+				if (hero.sprite != null) hero.sprite.showStatus(CharSprite.POSITIVE, Messages.get(Uniques.class, "critical"));
+				return damage * 2;
+			case WRATH:
+				float add = 0.1f * wrath;
+				wrath = 0;
+				return Math.round(damage * (1f + add));
+			case PYRE:
+				return enemy.buff(Burning.class) != null ? Math.round(damage * 1.3f) : damage;
+			case TIDE:
+				return Dungeon.level.water[enemy.pos] ? Math.round(damage * 1.35f) : damage;
+			case DRAW_IN:
+				if (++draws >= 5){
+					draws = 0;
+					drawIn(hero, enemy);
+				}
+				return damage;
 			case BERSERK:
 				float missing = 1f - hero.HP / (float) hero.HT;
 				return Math.round(damage * (1f + 0.4f * missing));
@@ -117,7 +151,29 @@ public class Uniques {
 		}
 	}
 
+	//both start over with the game; they are only small tallies
+	private static int wrath = 0, draws = 0;
+
+	private static void drawIn( Hero hero, Char struck ){
+		for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])){
+			if (m == struck || m.alignment != Char.Alignment.ENEMY || !m.isAlive() || Char.hasProp(m, Char.Property.IMMOVABLE)
+					|| Char.hasProp(m, Char.Property.BOSS) || !Dungeon.level.heroFOV[m.pos]) continue;
+			int d = Dungeon.level.distance(hero.pos, m.pos);
+			if (d < 2 || d > 4) continue;
+			Ballistica path = new Ballistica(hero.pos, m.pos, Ballistica.PROJECTILE);
+			if (path.collisionPos != m.pos || path.dist < 2) continue;
+			int to = path.path.get(1);
+			if (Actor.findChar(to) != null || Dungeon.level.solid[to] || Dungeon.level.pit[to]
+					|| Char.hasProp(m, Char.Property.LARGE) && !Dungeon.level.openSpace[to]) continue;
+			int from = m.pos;
+			m.pos = to;
+			if (m.sprite != null && m.sprite.parent != null) Actor.add(new Pushing(m, from, to));
+			Dungeon.level.occupyCell(m);
+		}
+	}
+
 	public static int incomingDamage( Hero hero, int dmg, Object src ){
+		if (dmg > 0 && weaponPower(hero) == Power.WRATH && src instanceof Char && src != hero) wrath = Math.min(10, wrath + 1);
 		Power p = armorPower(hero);
 		if (p == null || dmg <= 0) return dmg;
 		switch (p){
@@ -146,7 +202,8 @@ public class Uniques {
 	public static Class<?>[] ALL = new Class<?>[]{
 			RatFang.class, WinterSpear.class, DawnBlade.class, Bonebreaker.class,
 			Whisper.class, Reaper.class, KingsHammer.class, YogsEdge.class,
-			ThiefCloak.class, ThornMail.class, DragonScales.class, DwarvenWall.class
+			ThiefCloak.class, ThornMail.class, DragonScales.class, DwarvenWall.class,
+			ThonothsAxe.class, LorsionsGreataxe.class, MaracarsBlades.class, NeptunesTrident.class, NahusSword.class
 	};
 
 	public static void mobDied( Mob mob ){
@@ -263,6 +320,52 @@ public class Uniques {
 		public YogsEdge(){ super(); prepare(this, 3); enchant(new Eldritch()); }
 		public Power power(){ return Power.BERSERK; }
 		public int tier(){ return 5; }
+		@Override public String name(){ return uniqueName(this); }
+		@Override public String desc(){ return uniqueDesc(this, power()); }
+	}
+
+	// weapons from Cursed Pixel Dungeon
+	public static class ThonothsAxe extends BattleAxe implements Unique {
+		{ image = ItemSpriteSheet.FORK_UNIQUE_THONOTH; }
+		public ThonothsAxe(){ super(); prepare(this, 2); enchant(new Vorpal()); }
+		public Power power(){ return Power.CRITICAL; }
+		public int tier(){ return 4; }
+		@Override public String name(){ return uniqueName(this); }
+		@Override public String desc(){ return uniqueDesc(this, power()); }
+	}
+
+	public static class LorsionsGreataxe extends Greataxe implements Unique {
+		{ image = ItemSpriteSheet.FORK_UNIQUE_LORSION; }
+		public LorsionsGreataxe(){ super(); prepare(this, 3); enchant(new Grim()); }
+		public Power power(){ return Power.WRATH; }
+		public int tier(){ return 5; }
+		@Override public String name(){ return uniqueName(this); }
+		@Override public String desc(){ return uniqueDesc(this, power()); }
+	}
+
+	public static class MaracarsBlades extends Sai implements Unique {
+		{ image = ItemSpriteSheet.FORK_UNIQUE_MARACAR; }
+		public MaracarsBlades(){ super(); prepare(this, 2); enchant(new Blazing()); }
+		public Power power(){ return Power.PYRE; }
+		public int tier(){ return 3; }
+		@Override public String name(){ return uniqueName(this); }
+		@Override public String desc(){ return uniqueDesc(this, power()); }
+	}
+
+	public static class NeptunesTrident extends Glaive implements Unique {
+		{ image = ItemSpriteSheet.FORK_UNIQUE_NEPTUNE; }
+		public NeptunesTrident(){ super(); prepare(this, 3); enchant(new Shocking()); }
+		public Power power(){ return Power.TIDE; }
+		public int tier(){ return 5; }
+		@Override public String name(){ return uniqueName(this); }
+		@Override public String desc(){ return uniqueDesc(this, power()); }
+	}
+
+	public static class NahusSword extends Longsword implements Unique {
+		{ image = ItemSpriteSheet.FORK_UNIQUE_NAHU; }
+		public NahusSword(){ super(); prepare(this, 2); enchant(new Lucky()); }
+		public Power power(){ return Power.DRAW_IN; }
+		public int tier(){ return 4; }
 		@Override public String name(){ return uniqueName(this); }
 		@Override public String desc(){ return uniqueDesc(this, power()); }
 	}

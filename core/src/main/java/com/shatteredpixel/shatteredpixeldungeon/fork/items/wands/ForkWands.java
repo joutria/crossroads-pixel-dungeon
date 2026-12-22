@@ -59,6 +59,20 @@ public class ForkWands {
 		effectTypes.put(WandOfCrystal.class, MagicMissile.MAGIC_MISS_CONE);
 		effectTypes.put(WandOfStench.class, MagicMissile.POISON_CONE);
 
+		//from Cursed PD
+		effectTypes.put(CursedWands.WandOfAcid.class, MagicMissile.CORROSION_CONE);
+		effectTypes.put(CursedWands.WandOfLifeDrain.class, MagicMissile.BLOOD_CONE);
+		effectTypes.put(CursedWands.WandOfBonds.class, MagicMissile.BLOOD_CONE);
+		effectTypes.put(CursedWands.WandOfVoltage.class, MagicMissile.SPARK_CONE);
+		effectTypes.put(CursedWands.WandOfThornvine.class, MagicMissile.FOLIAGE_CONE);
+		effectTypes.put(CursedWands.WandOfChaos.class, MagicMissile.RAINBOW_CONE);
+		damageFactors.put(CursedWands.WandOfAcid.class, 0.8f);
+		damageFactors.put(CursedWands.WandOfLifeDrain.class, 0.8f);
+		damageFactors.put(CursedWands.WandOfBonds.class, 0.67f);
+		damageFactors.put(CursedWands.WandOfVoltage.class, 1f);
+		damageFactors.put(CursedWands.WandOfThornvine.class, 0.5f);
+		damageFactors.put(CursedWands.WandOfChaos.class, 1f);
+
 		damageFactors.put(WandOfStars.class, 1f);
 		damageFactors.put(WandOfConjuration.class, 0.5f);
 		damageFactors.put(WandOfReflection.class, 0.8f);
@@ -84,6 +98,12 @@ public class ForkWands {
 		} else if (wandCls == WandOfReflection.class){
 			Buff.prolong(ch, Vulnerable.class, 5f*effectMulti);
 		} else if (wandCls == WandOfStench.class){
+			Buff.prolong(ch, Cripple.class, 5f*effectMulti);
+		} else if (wandCls == CursedWands.WandOfAcid.class){
+			CursedWands.AcidPool.pour(ch.pos, 1 + Dungeon.scalingDepth()/5);
+		} else if (wandCls == CursedWands.WandOfVoltage.class){
+			Buff.prolong(ch, CursedWands.Charged.class, CursedWands.Charged.DURATION*effectMulti);
+		} else if (wandCls == CursedWands.WandOfThornvine.class){
 			Buff.prolong(ch, Cripple.class, 5f*effectMulti);
 		} else if (wandCls == WandOfConjuration.class){
 			if (Random.Float() < 0.34f*effectMulti) WandOfConjuration.conjure(ch.pos, 2);

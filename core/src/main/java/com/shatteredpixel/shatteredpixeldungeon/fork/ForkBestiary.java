@@ -68,7 +68,11 @@ public class ForkBestiary {
 	}
 
 	public static Class<?>[] bosses(){
-		return new Class<?>[]{ EchoGoo.class, EchoTengu.class, EchoDM300.class, EchoKing.class, EchoYog.class };
+		return new Class<?>[]{ EchoGoo.class, EchoTengu.class, EchoDM300.class, EchoKing.class, EchoYog.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.rivals.CrivusFruit.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.rivals.DiamondKnight.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.rivals.DwarfGeneral.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.rivals.Cerberus.class };
 	}
 
 	public static Class<?>[] neutral(){

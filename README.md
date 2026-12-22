@@ -44,10 +44,10 @@ principal.
 | [Primeros pasos](#primeros-pasos) | Controles y consejos para no morir en el piso 3 |
 | [Héroes](#héroes) | Los 15 héroes y sus subclases |
 | [El descenso](#el-descenso) | Las 11 regiones, sus enemigos y sus jefes |
-| [Caminos alternos](#caminos-alternos) | Cinco zonas opcionales y cómo abrirlas |
+| [Caminos alternos](#caminos-alternos) | Cinco zonas opcionales y cómo abrirlas, el templo de acertijos, los rivales y el reto de jefes |
 | [El Abismo](#el-abismo) | Lo que hay detrás del Amuleto |
-| [Equipo y objetos](#equipo-y-objetos) | Mochila, gemas, cascos, escudos, bastones, varitas, objetos únicos y recetas de alquimia |
-| [Mascotas y aliados](#mascotas-y-aliados) | Órdenes, habilidades y mercenarios |
+| [Equipo y objetos](#equipo-y-objetos) | Mochila, gemas, cascos, escudos, libros, bastones, varitas, objetos únicos y recetas de alquimia |
+| [Mascotas y aliados](#mascotas-y-aliados) | Órdenes, habilidades, dragones y mercenarios |
 | [Personajes](#personajes) | A quién encontrarás y qué quiere |
 | [Una mazmorra viva](#una-mazmorra-viva) | Elementos, clima, presión, juramentos y maestrías |
 
@@ -492,6 +492,43 @@ seguir por el camino normal.
 <tr><td width="52%"><img src="docs/guia/caminos/veil.png" alt="El Velo" width="100%"></td><td valign="top"><b>El Velo</b><br><b>Entrada:</b> Piso 42. Un altar pide un objeto maldito o tres reliquias.<br><b>Dentro:</b> Casi a oscuras. Los braseros son lo único que te protege.<br><img src="docs/guia/enemigos/ShadowLord.gif" alt="Señor de las sombras" width="48"> <b>Señor de las sombras</b>, 320 de vida</td></tr>
 </table>
 
+### Templo de acertijos
+
+<img src="docs/guia/pantallas/temple1.png" alt="Una cámara del templo de acertijos" width="200" align="right">
+
+Dos veces por partida, unas escaleras de piedra blanca bajan a un templo opcional con seis cámaras, elegidas entre trece:
+laberintos, minas, centinelas, pirañas, tormentas, bloques de piedra y más. Al final eliges una recompensa. **Nunca te
+quedas encerrado**: el hilo del templo te lleva a la entrada cuando quieras.
+
+- En las minas, el suelo quemado es seguro.
+- En la tormenta, espera sobre una losa seca cuando salten chispas.
+- Los centinelas vuelven a cargar si te escondes tras una estatua.
+- Si un bloque se atasca, tira del hilo y volverán todos a su sitio.
+
+<br clear="both">
+
+### Rivales
+
+En el piso anterior a cuatro de los jefes de SPD hay una grieta oscura hacia la guarida de un rival. Es opcional y da una
+recompensa a elegir. Las casillas rojas avisan de sus ataques fuertes: apártate ese turno.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/CrivusFruit.gif" alt="Fruto Crivus" width="72"><b>Fruto Crivus</b> · 100 de vida<br>Nada atraviesa su cáscara. Corta sus tentáculos, mejor con fuego.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/DiamondKnight.gif" alt="Caballero Diamante" width="72"><b>Caballero Diamante</b> · 300 de vida<br>Rompe los cristales que lo curan y, al final, su portal.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/DwarfGeneral.gif" alt="General Enano" width="72"><b>General Enano</b> · 350 de vida<br>Mientras su estandarte siga en pie, nada lo hiere. Derríbalo.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/Cerberus.gif" alt="Cerbero" width="72"><b>Cerbero</b> · 500 de vida<br>Más rápido que tú. El agua te salva de su fuego.</td>
+</tr>
+</table>
+
+### Reto de jefes
+
+El botón de la calavera, en la pantalla de héroes, empieza una partida aparte con solo jefes: diecinueve, uno tras otro. Antes
+de cada combate hay un campamento con un pozo que cura, una olla y botín, y al ganar eliges una recompensa. Después del
+último vuelven más fuertes, hasta que caigas.
+
 ### Mapa de rutas
 
 Toca el número de piso, junto al diario, para ver el camino que has tomado, los caminos alternos y los pisos que te
@@ -615,6 +652,28 @@ conjunto con ventajas a las 2, 3 y 4 piezas.
 </tr>
 </table>
 
+**Parar:** los escudos tienen un botón para levantarlos justo antes de un golpe. Si aciertas el turno, detienes tres cuartos del
+daño y respondes con otro golpe. Después el brazo descansa cinco turnos. Hay ocho escudos más, pensados para jugar así:
+
+<table>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/ThornShield.png" alt="Escudo de zarzas" width="48"><b>Escudo de zarzas</b><br>Quien te golpea sangra.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/MidasShield.png" alt="Escudo de Midas" width="48"><b>Escudo de Midas</b><br>Los enemigos vencidos pueden dejar oro.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/MirrorShield.png" alt="Escudo espejo" width="48"><b>Escudo espejo</b><br>Detiene la magia y la devuelve.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/PlagueShield.png" alt="Escudo pestilente" width="48"><b>Escudo pestilente</b><br>Envenena al bloquear.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/SorcererShield.png" alt="Escudo de hechicero" width="48"><b>Escudo de hechicero</b><br>Recarga tus varitas al bloquear.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/PanicShield.png" alt="Escudo del pánico" width="48"><b>Escudo del pánico</b><br>Detiene un golpe que casi te mataría.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/TitanShield.png" alt="Escudo de titán" width="48"><b>Escudo de titán</b><br>Bloquea mucho, pero caminas más despacio.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/ParryingDagger.png" alt="Daga de parada" width="48"><b>Daga de parada</b><br>Paras más a menudo y respondes más fuerte.</td>
+</tr>
+</table>
+
 | Conjunto | Piezas | Con las cuatro |
 |---|---|---|
 | **Centinela** | Yelmo de guardia, escudo real o reforzado, armadura pesada, espada o arma de escudo | Más armadura y bloqueo, y 10 % menos de daño de todo |
@@ -626,7 +685,7 @@ conjunto con ventajas a las 2, 3 y 4 piezas.
 
 ### Objetos únicos
 
-Doce armas y armaduras con nombre propio. Cada una sale como mucho una vez por partida, casi siempre de un jefe o
+Diecisiete armas y armaduras con nombre propio. Cada una sale como mucho una vez por partida, casi siempre de un jefe o
 minijefe.
 
 <table>
@@ -653,6 +712,37 @@ minijefe.
 <tr>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/DragonScales.png" alt="Escamas de dragón" width="48"><b>Escamas de dragón</b><br>25 % menos de daño con menos de media vida.</td>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/DwarvenWall.png" alt="Muralla enana" width="48"><b>Muralla enana</b><br>Cada golpe que recibes hace 2 de daño menos.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/ThonothsAxe.png" alt="Hacha de Thonoth" width="48"><b>Hacha de Thonoth</b><br>Uno de cada cinco golpes hace el doble de daño.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/LorsionsGreataxe.png" alt="Gran hacha de Lorsion" width="48"><b>Gran hacha de Lorsion</b><br>Cada golpe que recibes hace más fuerte el siguiente tuyo.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/MaracarsBlades.png" alt="Hojas de Maracar" width="48"><b>Hojas de Maracar</b><br>+30 % de daño a enemigos en llamas.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NeptunesTrident.png" alt="Tridente de Neptuno" width="48"><b>Tridente de Neptuno</b><br>+35 % de daño a enemigos en el agua.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NahusSword.png" alt="Espada de Nahu" width="48"><b>Espada de Nahu</b><br>Cada cinco golpes atrae a los enemigos cercanos.</td>
+</tr>
+</table>
+
+### Libros de hechizos y otros artilugios
+
+<table>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/SpellBook.png" alt="Libros de hechizos" width="48"><b>Libros de hechizos</b><br>Trece, uno por varita. No se gastan, pero cada lectura tiene un precio (vida, fuerza, defensa o comida) y tu mente descansa 100 turnos antes de la siguiente.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/VineRope.png" alt="Cuerda de liana" width="48"><b>Cuerda de liana</b><br>Te lleva junto a una pared o trae a un enemigo hasta ti.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/MagicalCompass.png" alt="Quince ornamentos más" width="48"><b>Quince ornamentos más</b><br>Los ofrece el catalizador mágico, como esta brújula que señala las escaleras.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/GemNecklace.png" alt="Collar engarzado" width="48"><b>Collar engarzado</b><br>Guarda un anillo y te da su efecto sin ocupar un hueco.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/CupOfSuffering.png" alt="Copa del sufrimiento" width="48"><b>Copa del sufrimiento</b><br>Se llena con el daño que haces y te cura al beberla.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/GarbOfRetribution.png" alt="Manto de venganza" width="48"><b>Manto de venganza</b><br>Guarda los golpes que recibes y los devuelve todos a la vez.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/TomeOfGreed.png" alt="Tomo de la avaricia" width="48"><b>Tomo de la avaricia</b><br>Pone precio a un enemigo, que suelta oro al caer.</td>
 </tr>
 </table>
 
@@ -707,6 +797,18 @@ Se empuñan como un arma y gastan cargas para llamar a una criatura que lucha po
 </tr>
 <tr>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/DemolitionBomb.png" alt="Bomba de demolición" width="48"><b>Bomba de demolición</b><br>La más fuerte: golpea dos veces a lo más cercano.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/WandOfAcid.png" alt="Ácido" width="48"><b>Ácido</b><br>Deja charcos que queman y vuelven vulnerable.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/WandOfLifeDrain.png" alt="Drenar vida" width="48"><b>Drenar vida</b><br>Te cura parte del daño.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/WandOfBonds.png" alt="Vínculos" width="48"><b>Vínculos</b><br>Tu enemigo recibe la mitad de lo que te hagan.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/WandOfVoltage.png" alt="Voltaje" width="48"><b>Voltaje</b><br>El rayo salta entre los enemigos cargados.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/WandOfThornvine.png" alt="Zarza" width="48"><b>Zarza</b><br>Planta una zarza que lucha por ti.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/WandOfChaos.png" alt="Caos" width="48"><b>Caos</b><br>Cada disparo es de una varita distinta.</td>
 </tr>
 </table>
 
@@ -828,6 +930,25 @@ azul en el suelo para que no los confundas con los salvajes.
   mejores solo siguen a héroes con fama.
 
 <br clear="right">
+
+### Dragones
+
+Cinco colgantes llaman a un pequeño dragón que crece contigo, obedece órdenes y tiene su propio árbol de habilidades. Aparecen
+desde el piso 5, y a veces los guarda un jefe. Si el dragón cae, su colgante lo llama de nuevo tras 250 turnos.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/DragonFire.gif" alt="Dragón de fuego" width="72"><b>Dragón de fuego</b><br>Prende fuego a cuatro casillas.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/DragonWater.gif" alt="Dragón de agua" width="72"><b>Dragón de agua</b><br>Empuja, frena y apaga llamas.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/DragonPoison.gif" alt="Dragón venenoso" width="72"><b>Dragón venenoso</b><br>Envenena de lejos.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/DragonIce.gif" alt="Dragón de hielo" width="72"><b>Dragón de hielo</b><br>Enfría y frena.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/DragonShadow.gif" alt="Dragón de sombra" width="72"><b>Dragón de sombra</b><br>Ciega y debilita.</td>
+</tr>
+</table>
 
 ## Personajes
 
@@ -996,5 +1117,8 @@ Viene activado en las versiones de prueba (debug) y desactivado en las versiones
   Skillful Pixel Dungeon, Remixed Dungeon), reescritas para la base actual de SPD.
 - Sprites de [Darkest Pixel Dungeon](https://github.com/egoal/darkest-pixel-dungeon) y
   [Remixed Dungeon](https://github.com/NYRDS/remixed-dungeon) (ambos GPL-3.0).
+- Ideas y sprites de [Re-ARranged Pixel Dungeon](https://github.com/Hoto-Mocha/Re-ARranged-Pixel-Dungeon),
+  [Cursed Pixel Dungeon](https://github.com/Smujb/cursed-pixel-dungeon) y
+  [Magic Ling Pixel Dungeon](https://github.com/LingASDJ/Magic_Ling_Pixel_Dungeon) (los tres GPL-3.0).
 
 Licencia GPL-3.0, igual que SPD. Ver [LICENSE.txt](LICENSE.txt).

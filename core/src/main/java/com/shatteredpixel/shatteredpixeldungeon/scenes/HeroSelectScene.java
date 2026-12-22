@@ -819,6 +819,12 @@ public class HeroSelectScene extends PixelScene {
 			add(dailyButton);
 			buttons.add(dailyButton);
 
+			if (com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RivalBoss.on()){ //fork: the boss rush
+				StyledButton rushButton = new com.shatteredpixel.shatteredpixeldungeon.fork.rush.RushButton();
+				add(rushButton);
+				buttons.add(rushButton);
+			}
+
 			challengeButton = new StyledButton(Chrome.Type.BLANK, Messages.get(WndChallenges.class, "title"), 6){
 				@Override
 				protected void onClick() {

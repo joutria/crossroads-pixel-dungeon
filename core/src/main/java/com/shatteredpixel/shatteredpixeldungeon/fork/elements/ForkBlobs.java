@@ -28,6 +28,7 @@ public class ForkBlobs {
 	//puddles, mud and ice are drawn under creatures and items instead of over them
 	public static boolean onFloor( Blob b ){
 		return b instanceof Oil || b instanceof Ice || b instanceof Mud
+				|| b instanceof com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.CursedWands.AcidPool
 				|| b instanceof com.shatteredpixel.shatteredpixeldungeon.fork.zones.SlipperyIce;
 	}
 }

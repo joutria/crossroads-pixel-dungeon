@@ -104,6 +104,19 @@ public class ForkLoot {
 			add(tiers[i / 4], com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.Staffs.ALL[i], 0.5f, ForkSettings.Feature.SUMMON_STAFFS);
 		}
 
+		//from Cursed PD
+		for (Class<?> cls : com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.CursedWands.ALL){
+			add(Generator.Category.WAND, cls, 2, ForkSettings.Feature.CURSED_WANDS);
+		}
+		for (Class<?> cls : new Class<?>[]{ com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.cursed.CupOfSuffering.class, com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.cursed.GarbOfRetribution.class, com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.cursed.TomeOfGreed.class }){
+			add(Generator.Category.ARTIFACT, cls, 0.5f, ForkSettings.Feature.CURSED_ARTIFACTS);
+		}
+
+		//trinkets, as likely as SPD's own
+		for (Class<?> cls : com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets.ALL){
+			add(Generator.Category.TRINKET, cls, 1, ForkSettings.Feature.MOD_TRINKETS);
+		}
+
 		add(Generator.Category.ARTIFACT, FloorBeacon.class,     1, ForkSettings.Feature.RESTORED_ARTIFACTS);
 		add(Generator.Category.ARTIFACT, CapeOfThorns.class,    1, ForkSettings.Feature.RESTORED_ARTIFACTS);
 
@@ -128,6 +141,18 @@ public class ForkLoot {
 		add(Generator.Category.WEP_T5, RitualDagger.class, 2, weapons);
 		add(Generator.Category.WEP_T5, BarbedWhip.class,   2, weapons);
 		add(Generator.Category.WEP_T5, Arbalest.class,     2, weapons);
+	}
+
+	/**
+	 * Generator.restoreFromBundle: a save from before the last artifacts were added keeps what it had already dropped.
+	 * False for saves older than the fork's artifacts, which SPD converts by itself.
+	 */
+	public static boolean olderArtifacts( float[] saved, float[] now ){
+		int own = now.length;
+		for (Entry e : entries) if (e.cat == Generator.Category.ARTIFACT) own = Math.min(own, e.index);
+		if (saved.length < own || saved.length > now.length) return false;
+		System.arraycopy(saved, 0, now, 0, saved.length);
+		return true;
 	}
 
 	/** Hooks from Bomb.EnhanceBomb's static setup. */
@@ -194,6 +219,7 @@ public class ForkLoot {
 		AntiMagic.RESISTS.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.ConjuredBlade.class);
 		AntiMagic.RESISTS.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.WandOfReflection.class);
 		AntiMagic.RESISTS.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.WandOfCrystal.class);
+		for (Class<?> cls : com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.CursedWands.ALL) AntiMagic.RESISTS.add(cls);
 
 	}
 }

@@ -31,12 +31,17 @@ public class ForkGuide {
 		RELICS   ( ForkSettings.Feature.RELICS_BLESSING ),
 		OATHS    ( ForkSettings.Feature.OATHS ),
 		ALLIES   ( ForkSettings.Feature.ALLY_ORDERS ),
+		DRAGONS  ( ForkSettings.Feature.DRAGONS ),
 		GEAR     ( ForkSettings.Feature.GEAR_SLOTS ),
+		PARRY    ( ForkSettings.Feature.PARRY ),
+		BOOKS    ( ForkSettings.Feature.SPELL_BOOKS ),
 		STAFFS   ( ForkSettings.Feature.SUMMON_STAFFS ),
 		FAME     ( ForkSettings.Feature.FAME ),
 		LIVING   ( null ),
 		MASTERY  ( ForkSettings.Feature.MASTERIES ),
 		PATHS    ( null ),
+		TEMPLE   ( ForkSettings.Feature.TEMPLE ),
+		RIVALS   ( ForkSettings.Feature.RIVAL_BOSSES ),
 		ABYSS    ( ForkSettings.Feature.ABYSS );
 
 		final ForkSettings.Feature feature;
@@ -59,6 +64,11 @@ public class ForkGuide {
 				case OATHS:         return QuestIcons.icon("oath");
 				case ALLIES:        return new ItemSprite(ItemSpriteSheet.FORK_WHISTLE);
 				case GEAR:          return new ItemSprite(ItemSpriteSheet.FORK_SHIELD_ROYAL);
+				case DRAGONS:       return new ItemSprite(ItemSpriteSheet.FORK_PENDANT_FIRE);
+				case PARRY:         return new ItemSprite(ItemSpriteSheet.FORK_PARRYING_DAGGER);
+				case BOOKS:         return new ItemSprite(ItemSpriteSheet.FORK_BOOK_FIRE);
+				case TEMPLE:        return Icons.get(Icons.STAIRS_GRASS);
+				case RIVALS:        return Icons.get(Icons.SKULL);
 				case STAFFS:        return new ItemSprite(ItemSpriteSheet.FORK_STAFF_SKELETON);
 				case FAME:          return new ItemSprite(ItemSpriteSheet.GOLD);
 				case ABYSS:         return Icons.get(Icons.STAIRS_CHASM);

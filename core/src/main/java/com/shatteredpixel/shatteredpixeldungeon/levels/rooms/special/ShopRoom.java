@@ -317,6 +317,7 @@ public class ShopRoom extends SpecialRoom {
 		//fork: themed extra stock in the new regions' shops
 		itemsToSpawn.addAll( com.shatteredpixel.shatteredpixeldungeon.fork.regions.RegionShop.themedStock() );
 		com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.stock( itemsToSpawn ); //fork: a helmet or shield
+		com.shatteredpixel.shatteredpixeldungeon.fork.items.Extras.stock( itemsToSpawn ); //fork: a spellbook or some rope
 
 		TimekeepersHourglass hourglass = Dungeon.hero.belongings.getItem(TimekeepersHourglass.class);
 		//fork: sand bags only in the SPD shops, so the new regions' shops don't drain them early

@@ -2610,6 +2610,8 @@ public class Hero extends Char {
 							chance = 0.2f - (Dungeon.depth / 100f);
 						}
 
+						if (!intentional && !foresight && !cursed && chance > 0) chance = com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets.findChance(chance, trap == null); //fork: broken magnifying glass
+
 						//don't want to let the player search though hidden doors in tutorial
 						if (SPDSettings.intro()){
 							chance = 0;

@@ -103,6 +103,24 @@ public abstract class ForkPortal extends Blob {
 		}
 	}
 
+	//stairs into the temple of riddles
+	public static class Temple extends ForkPortal {
+		@Override
+		public void use( BlobEmitter emitter ) {
+			super.use(emitter);
+			emitter.pour(com.shatteredpixel.shatteredpixeldungeon.effects.particles.LeafParticle.GENERAL, 0.4f);
+		}
+	}
+
+	//a dark rift into a rival's den
+	public static class Rival extends ForkPortal {
+		@Override
+		public void use( BlobEmitter emitter ) {
+			super.use(emitter);
+			emitter.pour(com.shatteredpixel.shatteredpixeldungeon.effects.particles.BloodParticle.FACTORY, 0.15f);
+		}
+	}
+
 	public static class Echo extends ForkPortal {
 		@Override
 		public void use( BlobEmitter emitter ) {

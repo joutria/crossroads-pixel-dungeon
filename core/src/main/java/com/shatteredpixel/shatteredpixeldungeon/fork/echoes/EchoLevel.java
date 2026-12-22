@@ -131,6 +131,16 @@ public class EchoLevel extends Level {
 		}
 	}
 
+	//the boss rush: the same fists, added to a floor in play
+	public static void fists( int bossCell, int width ){
+		EchoYog.Fist burning = new EchoYog.BurningFist();
+		burning.pos = bossCell + 3 + 2*width;
+		com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.add(burning, 1f);
+		EchoYog.Fist rotting = new EchoYog.RottingFist();
+		rotting.pos = bossCell - 3 + 2*width;
+		com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.add(rotting, 1f);
+	}
+
 	@Override
 	protected void createItems() {
 	}

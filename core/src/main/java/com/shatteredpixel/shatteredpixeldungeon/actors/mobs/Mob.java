@@ -956,7 +956,7 @@ public abstract class Mob extends Char {
 
 	public boolean surprisedBy( Char enemy, boolean attacking ){
 		return enemy == Dungeon.hero
-				&& (enemy.invisible > 0 || !enemySeen || (fieldOfView != null && fieldOfView.length == Dungeon.level.length() && !fieldOfView[enemy.pos]))
+				&& (enemy.invisible > 0 || com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets.surprise() /*fork: killer eye*/ || !enemySeen || (fieldOfView != null && fieldOfView.length == Dungeon.level.length() && !fieldOfView[enemy.pos]))
 				&& (!attacking || enemy.canSurpriseAttack());
 	}
 
@@ -1141,7 +1141,7 @@ public abstract class Mob extends Char {
 
 		dropBonus += ShardOfOblivion.lootChanceMultiplier()-1f;
 
-		return lootChance * dropBonus;
+		return lootChance * dropBonus * com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets.lootMulti(); //fork: pink gem
 	}
 	
 	public void rollToDropLoot(){

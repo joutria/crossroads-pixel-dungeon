@@ -688,6 +688,7 @@ public class AlchemyScene extends PixelScene {
 			}
 			Catalog.countUses(EnergyCrystal.class, cost);
 			Dungeon.energy -= cost;
+			Dungeon.energy += com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets.savedEnergy(cost); //fork: fine recipe
 
 			String energyText = Messages.get(AlchemyScene.class, "energy") + " " + Dungeon.energy;
 			if (toolkit != null){

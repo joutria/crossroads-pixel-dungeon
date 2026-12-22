@@ -125,6 +125,7 @@ public class ForkRegions {
 
 	//the floor number shown to the player: every floor of the descent counts, 1-51
 	public static int displayDepth( int depth, int branch ){
+		if (branch == com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush.BRANCH) return com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush.stage(depth); //the boss rush counts bosses
 		return shown(on(), depth, branch);
 	}
 

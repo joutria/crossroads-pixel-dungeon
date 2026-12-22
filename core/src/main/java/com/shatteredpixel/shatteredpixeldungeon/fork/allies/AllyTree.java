@@ -122,6 +122,11 @@ public class AllyTree {
 		species("salamander", Skill.FIRE_BREATH, Perk.BURNING_HIDE, Perk.FEROCITY);
 		species("spider",     Skill.WEB,         Perk.CRIPPLING,    Perk.VENOM_FANG);
 		species("snake",      Skill.VENOM,       Perk.VENOM_FANG,   Perk.CRIPPLING);
+		species("dragon_fire",   Skill.FIRE_BREATH, Perk.BURNING_HIDE, Perk.FEROCITY);
+		species("dragon_water",  Skill.SHELL,       Perk.THICK_HIDE,   Perk.LIFESTEAL);
+		species("dragon_poison", Skill.VENOM,       Perk.VENOM_FANG,   Perk.PLAGUE);
+		species("dragon_ice",    Skill.WEB,         Perk.CRIPPLING,    Perk.HARD_SHELL);
+		species("dragon_shadow", Skill.SWOOP,       Perk.LIFESTEAL,    Perk.FRENZY);
 		species("bones",      Skill.BONE_BURST,  Perk.HARD_SHELL,   Perk.RENDING);
 	}
 
@@ -129,6 +134,7 @@ public class AllyTree {
 	public static String speciesKey( Mob m ){
 		if (m instanceof Pet) return ((Pet) m).form().name().toLowerCase();
 		if (m instanceof BoneMinion) return "bones";
+		if (m instanceof Dragon) return "dragon_" + ((Dragon) m).kind().key();
 		return null;
 	}
 

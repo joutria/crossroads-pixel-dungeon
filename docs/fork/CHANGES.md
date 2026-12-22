@@ -429,3 +429,15 @@ Switch GAS_CONTROL (Zones). Every floor with endless gas (`GasVent` in the Quara
 - `GasControlRoom` is the room for new floors. Hooks: `RegularLevel.initRooms`, `QuarantineLevel.initRooms`.
 - `GasKeeper` scales with `Dungeon.scalingDepth()`; `GasPanel` works once no hostile keeper is left on the floor.
   Sprites: SPD's guard recoloured (`custom/fork_gas_keeper.png`) and SPD's pylon.
+
+## Books, parries, relics, dragons, temple and rivals (Jose, 2026-12-22: "Todo menos los héroes")
+From ARranged, Cursed and Magic Ling Pixel Dungeon (GPL-3.0), rewritten for this base; sprites in `custom/mods/` and slots 256-314 of
+`items_custom.png` (now 256x512: `CUST_TX_HEIGHT` in `ItemSpriteSheet`). Loot, floors and deaths go through `fork/items/Extras`.
+- `fork/items/books` (SPELL_BOOKS): one shared rest of 100 turns (`SpellBook.Rest`) and a `price()` per book (Jose: books need a
+  downside). Prices in health never kill. `Books.power()` grows three times slower past level 30.
+- `VineRope`, `trinkets/ForkTrinkets` (15), `spells/` (Barricade, XRay, WeaponEvolution).
+- `gear/Parry`: button on every shield; stops 75% (50% with a slow or long weapon) and strikes back; 5 turns of rest. 8 shields.
+- `wands/CursedWands` (6), `artifacts/cursed` (3), 5 more `fate/Uniques`, `DragonPendant` + `allies/Dragon` (uses AllyData).
+- `fork/temple`: `TempleLevel` (branch 8), floors 7-9 and 17-19 or the next new one; `Chambers` has 13 kinds; `TempleThread` always leads out.
+- `fork/rivals`: `RivalBoss` warns with red cells before strong blows; `RivalArena` is branch 8 at depths 5, 15, 20 and 25.
+- `fork/rush` (branch 9, picked with `RushButton`): 19 stages, then endless with `Rush.mult`. A new boss is one line in `STAGES`.

@@ -343,6 +343,7 @@ abstract public class Weapon extends KindOfWeapon {
 		if (owner instanceof Hero && owner.buff(AscendedForm.AscendBuff.class) != null){
 			reach += 2;
 		}
+		reach += com.shatteredpixel.shatteredpixeldungeon.fork.items.books.Books.LongReach.bonus(owner); //fork: Book of Disintegration
 		if (hasEnchant(Projecting.class, owner)){
 			return reach + Math.round(Enchantment.genericProcChanceMultiplier(owner));
 		} else {

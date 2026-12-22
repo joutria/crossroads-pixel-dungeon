@@ -16,3 +16,4 @@ include ':services'
     //news
     include ':services:news:debugNews'
     include ':services:news:shatteredNews'
+    include ':services:news:forkNews' //fork: news from the fork's GitHub Releases

@@ -74,6 +74,7 @@ public class DesktopCrashHandler implements Thread.UncaughtExceptionHandler {
 			try {
 				Manifest manifest = ((JarURLConnection) clsResource.openConnection()).getManifest();
 				devMailAddress = manifest.getMainAttributes().getValue("Developer-Email");
+				if (devMailAddress == null) devMailAddress = ""; //fork: no address, the player picks who gets it
 			} catch (Exception e){
 				devMailAddress = "???";
 			}
@@ -88,10 +89,10 @@ public class DesktopCrashHandler implements Thread.UncaughtExceptionHandler {
 		if (error.getMessage().contains("Couldn’t create window")){
 			fullMessage = appName + " was not able to initialize its graphics display, sorry about that!\n\n" +
 					"This usually happens when your graphics card has misconfigured drivers or does not support openGL 2.0+.\n\n" +
-					"If you are certain the game should work on your computer, please message the developer (" + devMailAddress + "):";
+					"If you are certain the game should work on your computer, please send this error message to whoever gave you the game:";
 		} else {
 			fullMessage = appName + " has run into an error it cannot recover from and has crashed, sorry about that!\n\n" +
-					"If you could, please email this error message to the developer (" + devMailAddress + "):";
+					"If you could, please send this error message to whoever gave you the game:";
 		}
 
 		String gameProperties = "Package: " + vendor;
@@ -132,7 +133,7 @@ public class DesktopCrashHandler implements Thread.UncaughtExceptionHandler {
 			}
 		}
 
-		fullMessage += "\n\n" + "This error info has been copied to your clipboard, would you like to start writing an email to the developer now?";
+		fullMessage += "\n\n" + "This error info has been copied to your clipboard. Would you like to start writing an email with it now?";
 
 		//replace ' and " with similar equivalents as tinyfd hates them for some reason
 		fullMessage = fullMessage.replace('\'', '’');

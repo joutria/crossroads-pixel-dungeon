@@ -2,7 +2,11 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.regions;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Placement;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestNPC;
+import com.shatteredpixel.shatteredpixeldungeon.fork.regions.mobs.RegionMob;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.SlipperyIce;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneHelper;
 import com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel;
@@ -131,6 +135,13 @@ public class RegionLevel extends RegularLevel {
 		decorateRegion();
 		if (floor() == 1) ShopRescue.setup(this, region());
 		super.createMobs();
+		//enemies that never move must not plug a corridor
+		for (Mob m : mobs.toArray(new Mob[0])){
+			if (!(m instanceof RegionMob) || !Char.hasProp(m, Char.Property.IMMOVABLE) || Placement.leavesWayOpen(this, m.pos)) continue;
+			int cell = QuestNPC.freeCell(this, entrance(), 8);
+			if (cell >= 0 && Placement.leavesWayOpen(this, cell)) m.pos = cell;
+			else mobs.remove(m);
+		}
 	}
 
 	//a touch of the region's element on the floor

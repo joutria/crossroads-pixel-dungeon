@@ -228,9 +228,9 @@ public class BeaconOfReturning extends Spell {
 		if (Dungeon.hero != null) {
 			BeaconTracker tracker = Dungeon.hero.buff(BeaconTracker.class);
 			if (tracker != null){
-				desc += "\n\n" + Messages.get(this, "desc_set", tracker.returnDepth);
+				desc += "\n\n" + Messages.get(this, "desc_set", com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth(tracker.returnDepth, tracker.returnBranch));
 			} else if (returnDepth != -1) {
-				desc += "\n\n" + Messages.get(this, "desc_set", returnDepth);
+				desc += "\n\n" + Messages.get(this, "desc_set", com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth(returnDepth, returnBranch));
 			}
 		}
 		return desc;

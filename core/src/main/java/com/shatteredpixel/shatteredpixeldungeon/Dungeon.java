@@ -497,6 +497,7 @@ public class Dungeon {
 		hero.pos = pos;
 
 		com.shatteredpixel.shatteredpixeldungeon.fork.regions.ShopRepair.onSwitch(level); //fork: shops missed by older saves
+		com.shatteredpixel.shatteredpixeldungeon.fork.quests.Placement.onSwitch(level); //fork: characters in the way and locks without a solution, in older saves
 
 		if (hero.buff(AscensionChallenge.class) != null){
 			hero.buff(AscensionChallenge.class).onLevelSwitch();
@@ -891,6 +892,7 @@ public class Dungeon {
 
 		Hero.preview( info, bundle.getBundle( HERO ) );
 		Statistics.preview( info, bundle );
+		com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.preview( info, bundle, bundle.getInt( BRANCH ), bundle.getIntArray( GENERATED_LEVELS ) ); //fork: floors counted with the new regions
 	}
 	
 	public static void fail( Object cause ) {

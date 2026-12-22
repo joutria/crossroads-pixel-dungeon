@@ -36,6 +36,7 @@ public class LostAdventurer extends DirectableAlly {
 
 	public boolean escorting = false;
 	private boolean rewarded = false;
+	private boolean paying = false; //not saved: the reward is on its way
 
 	@Override
 	public float speed() {
@@ -48,8 +49,11 @@ public class LostAdventurer extends DirectableAlly {
 			spend(TICK);
 			return true;
 		}
+		//an older save could have closed the reward window: they still owe you
+		if (rewarded && !paying && !ForkQuests.finished("adventurer")) rewarded = false;
 		if (!rewarded && Dungeon.level.exit() >= 0 && Dungeon.level.distance(pos, Dungeon.level.exit()) <= 1){
 			rewarded = true;
+			paying = true;
 			Game.runOnRenderThread(new Callback() {
 				@Override
 				public void call() {
@@ -108,18 +112,12 @@ public class LostAdventurer extends DirectableAlly {
 		rewards.add(Generator.random(Generator.Category.WAND));
 		rewards.add(Generator.random(Generator.Category.POTION));
 		for (Item i : rewards) if (i != null) i.cursed = false;
-		GameScene.show(new WndChooseReward(sprite(), Messages.titleCase(name()),
-				Messages.get(LostAdventurer.class, "thanks"), rewards, new WndChooseReward.Listener() {
-			@Override
-			public void onChosen( Item item ) {
-				WndChooseReward.grant(item);
-				ForkQuests.set("adventurer", 3);
-				ForkQuests.finish("adventurer");
-				yell(Messages.get(LostAdventurer.class, "farewell"));
-				destroy();
-				sprite.die();
-			}
-		}));
+		ForkQuests.set("adventurer", 3);
+		ForkQuests.finish("adventurer");
+		RewardParcel.offer(sprite(), Messages.titleCase(name()), Messages.get(LostAdventurer.class, "thanks"), rewards);
+		yell(Messages.get(LostAdventurer.class, "farewell"));
+		destroy();
+		sprite.die();
 	}
 
 	@Override

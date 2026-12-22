@@ -46,6 +46,10 @@ public class FloorBeacon extends LloydsBeacon {
 		return Dungeon.bossLevel() || (Dungeon.level != null && Dungeon.level.locked);
 	}
 
+	private int shownFloor(){
+		return com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth(returnDepth, returnBranch);
+	}
+
 	private boolean markOnThisFloor(){
 		return returnDepth == Dungeon.depth && returnBranch == Dungeon.branch;
 	}
@@ -62,7 +66,7 @@ public class FloorBeacon extends LloydsBeacon {
 		}
 
 		if (action.equals(AC_RETURN) && !markOnThisFloor()) {
-			GLog.w(Messages.get(this, "other_floor", returnDepth));
+			GLog.w(Messages.get(this, "other_floor", shownFloor()));
 			return;
 		}
 
@@ -77,7 +81,7 @@ public class FloorBeacon extends LloydsBeacon {
 	public String desc() {
 		String desc = Messages.get(this, "desc");
 		if (returnDepth != -1){
-			desc += "\n\n" + Messages.get(this, markOnThisFloor() ? "desc_set_here" : "desc_set_elsewhere", returnDepth);
+			desc += "\n\n" + Messages.get(this, markOnThisFloor() ? "desc_set_here" : "desc_set_elsewhere", shownFloor());
 		}
 		return desc;
 	}

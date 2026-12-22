@@ -49,7 +49,13 @@ public class QuestMark extends Buff {
 		return Messages.get(this, "desc");
 	}
 
+	private boolean counted = false;
+
+	//called when the target dies, and also when it leaves the floor for good in some other way
+	//(turned into a sheep, scared away by dread...), so the quest never waits for something that is gone
 	public void onDeath(){
+		if (counted) return;
+		counted = true;
 		if (ForkQuests.get(questKey) == 1){
 			ForkQuests.set(questKey, 2);
 			GLog.p(Messages.get(QuestMark.class, "killed"));
@@ -70,6 +76,18 @@ public class QuestMark extends Buff {
 	public void restoreFromBundle( Bundle bundle ) {
 		super.restoreFromBundle(bundle);
 		questKey = bundle.getString(KEY);
+	}
+
+	//the quest givers ask this when you talk to them: if the target is no longer on the floor (or fights
+	//for you now), the quest counts as done. Also rescues quests stuck in older saves.
+	public static void checkLost( String questKey ){
+		if (ForkQuests.get(questKey) != 1 || Dungeon.level == null) return;
+		for (Mob m : Dungeon.level.mobs){
+			QuestMark mark = m.buff(QuestMark.class);
+			if (mark != null && mark.questKey.equals(questKey) && m.isAlive()
+					&& m.alignment != Char.Alignment.ALLY) return;
+		}
+		ForkQuests.set(questKey, 2);
 	}
 
 	//picks an enemy on this floor (or makes one), turns it into a champion and marks it

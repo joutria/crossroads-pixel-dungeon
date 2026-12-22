@@ -46,7 +46,7 @@ principal.
 | [El descenso](#el-descenso) | Las 11 regiones, sus enemigos y sus jefes |
 | [Caminos alternos](#caminos-alternos) | Cinco zonas opcionales y cómo abrirlas, el templo de acertijos, los rivales y el reto de jefes |
 | [El Abismo](#el-abismo) | Lo que hay detrás del Amuleto |
-| [Equipo y objetos](#equipo-y-objetos) | Mochila, gemas, cascos, escudos, libros, bastones, varitas, objetos únicos y recetas de alquimia |
+| [Equipo y objetos](#equipo-y-objetos) | Mochila, gemas, cascos, escudos, libros, bastones, varitas, objetos únicos, guiños a juegos famosos y recetas de alquimia |
 | [Mascotas y aliados](#mascotas-y-aliados) | Órdenes, habilidades, dragones y mercenarios |
 | [Personajes](#personajes) | A quién encontrarás y qué quiere |
 | [Una mazmorra viva](#una-mazmorra-viva) | Elementos, clima, presión, juramentos y maestrías |
@@ -743,6 +743,91 @@ minijefe.
 </tr>
 <tr>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/TomeOfGreed.png" alt="Tomo de la avaricia" width="48"><b>Tomo de la avaricia</b><br>Pone precio a un enemigo, que suelta oro al caer.</td>
+</tr>
+</table>
+
+### Guiños a juegos famosos
+
+Veintiséis objetos que te sonarán de algo. Cada uno tiene su propio reto, y cuanto mejor es el premio, más difícil es
+ganarlo. En cada partida salen ocho de los cuatro primeros grupos y siempre las cuatro leyendas. Al llegar a su piso, un
+mensaje te da una pista, y el diario guarda lo que debes hacer. Puedes irte de cualquier reto cuando quieras.
+
+**Fáciles**
+
+<table>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodMushroom.png" alt="Champiñón Colorado" width="48"><b>Champiñón Colorado</b><br>Creces 30 turnos: 20% más de daño y un escudo, pero es más fácil darte. Golpea los tres bloques curiosos de un piso.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodWallChicken.png" alt="Pollo de pared" width="48"><b>Pollo de pared</b><br>Cura el 30% de tu salud y quita hambre. Está tras un muro agrietado: una bomba, un arma de nivel 4 o 16 de fuerza lo abren de una vez.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodCola.png" alt="Nuca-Cola" width="48"><b>Nuca-Cola</b><br>Alimenta, te acelera 10 turnos y brillas. Cuesta tres chapas en las máquinas junto a las tiendas; las chapas salen de los barriles explosivos.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodMonsterBall.png" alt="Bola de Bolsimonstruo" width="48"><b>Bola de Bolsimonstruo</b><br>Atrapa a un enemigo con menos del 25% de su salud, que pelea por ti en ese piso. La venden las tiendas.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodKneeArrow.png" alt="Flecha para la rodilla" width="48"><b>Flecha para la rodilla</b><br>Lisia durante 15 turnos. Un guardia retirado cambia tres por algo de comer.</td>
+</tr>
+</table>
+
+**Medios**
+
+<table>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodCardboardBox.png" alt="Caja de cartón sólido" width="48"><b>Caja de cartón sólido</b><br>Nadie te ve mientras no te muevas ni ataques. Está al fondo de una sala con dos vigías dormidos: no los despiertes.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodCrowbar.png" alt="Palanca del doctor Frijman" width="48"><b>Palanca del doctor Frijman</b><br>Golpea rápido y una vez por piso abre una barricada o un cofre cerrado. La deja el último de tres cangrejos que respiran gas.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodLongPiece.png" alt="Pieza larga" width="48"><b>Pieza larga</b><br>Tres usos: cae sobre toda una fila, golpea y aturde. Empuja los bloques naranjas a los huecos de la última fila.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodDotPill.png" alt="Píldora comecocos" width="48"><b>Píldora comecocos</b><br>Por 12 turnos los enemigos huyen y te comes a los más débiles. Recoge las cuatro bolitas de un laberinto con fantasmas.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodCompanionCube.png" alt="Cubo de compañía-ñía" width="48"><b>Cubo de compañía-ñía</b><br>Los enemigos lo golpean a él, y en la mochila se repara solo. Resuelve la sala de bloques del templo de acertijos sin usar el hilo.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodImpostorPass.png" alt="Pase de impostor" width="48"><b>Pase de impostor</b><br>Una vez por piso, los enemigos te toman por uno de los suyos 15 turnos. Descubre cuál de tres viajeros miente.</td>
+</tr>
+</table>
+
+**Difíciles**
+
+<table>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodFlask.png" alt="Frasco de Estás" width="48"><b>Frasco de Estás</b><br>Tres tragos que curan 20% cada uno y se rellenan en una hoguera por región. La primera la guarda un caballero hueco.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodHoneyCake.png" alt="Pastel de mantecaramelo" width="48"><b>Pastel de mantecaramelo</b><br>Cura toda tu salud, quita los males y llena. Explora el 80% del piso de la señora cabra sin que muera nadie.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodDiamondPick.png" alt="Pico de Diamantino" width="48"><b>Pico de Diamantino</b><br>Un arma que también cava cinco muros por piso. Saca tres vetas azules mientras te persiguen siseadores que explotan.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodWarCry.png" alt="Grito Fus Ro Ya" width="48"><b>Grito Fus Ro Ya</b><br>Empuja y aturde a los enemigos que tengas delante. Lee tres palabras en tres pisos, cada una con su guardián.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodVampireWhip.png" alt="Látigo vampicida" width="48"><b>Látigo vampicida</b><br>Alcanza a 3 casillas y hace 40% más de daño a muertos vivientes y demonios. Lo guarda el conde Dráculo, que odia las antorchas.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodRabbitHat.png" alt="Gorro de Rabanón" width="48"><b>Gorro de Rabanón</b><br>Un casco que da 25% más de daño a tus varitas. Lo lleva un mago al que casi solo le duele la magia.</td>
+</tr>
+</table>
+
+**Muy difíciles**
+
+<table>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodDongfus.png" alt="Dongfus esmeralda" width="48"><b>Dongfus esmeralda</b><br>12% más de salud y un escudo por cada enemigo que tengas al lado. Lo cuida uno de los cerdos dragón: hay uno por región.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodAlmostSword.png" alt="Espada casi maestra" width="48"><b>Espada casi maestra</b><br>Con toda la salud, su filo es un rayo que alcanza a 5 casillas. Sacarla de la piedra cuesta media vida y despierta a dos guardianes.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodBusterSword.png" alt="Espadón del exsoldado" width="48"><b>Espadón del exsoldado</b><br>Tiene lugar para cinco gemas. Se lo quitas a un exsoldado que alcanza a dos casillas.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodCannon.png" alt="Cañón Megamango" width="48"><b>Cañón Megamango</b><br>Tres disparos mágicos que se recargan solos y copian el truco del último jefe caído. Vence a dos rivales en sus guaridas.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodGfb.png" alt="GFB de 9 Mil" width="48"><b>GFB de 9 Mil</b><br>Golpea muy fuerte a todos los enemigos que veas; se recarga con 25 enemigos derrotados. Aguanta tres oleadas en un sello rojo.</td>
+</tr>
+</table>
+
+**Leyendas (en todas las partidas)**
+
+<table>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodRope.png" alt="Tricuerda" width="48"><b>Tricuerda</b><br>Tres cuerdas, una por virtud: vence a un rival sin curarte, completa el templo y termina un camino alterno.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodCacao.png" alt="Esmeraldas del cacao" width="48"><b>Esmeraldas del cacao</b><br>Siete carreras contra el reloj de arena. Juntas dan una forma dorada: el doble de velocidad y 90% menos de daño.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodOchre.png" alt="Dongfus ocre" width="48"><b>Dongfus ocre</b><br>Una de cada seis acciones no te cuesta tiempo. Derrota a decenas de especies distintas en la misma partida.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodZenith.png" alt="Espada senil" width="48"><b>Espada senil</b><br>Cada golpe lanza copias de las tres armas únicas que fundes en la olla para forjarla.</td>
 </tr>
 </table>
 

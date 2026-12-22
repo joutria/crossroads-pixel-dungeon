@@ -12,6 +12,7 @@ import com.watabou.noosa.Image;
 public class QuestIcons {
 
 	public static Image icon( String questKey ){
+		if (questKey.startsWith("nod_")) return com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.icon(questKey);
 		CharSprite s;
 		if (questKey.startsWith("zq_"))             s = com.watabou.utils.Reflection.newInstance(
 				com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneQuestGiver.spriteFor(questKey.substring(3)));

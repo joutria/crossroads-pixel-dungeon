@@ -230,6 +230,7 @@ public class ZoneGates {
 
 	//Bomb.explode: an explosion next to a cracked wall counts towards breaking it
 	public static void explosion( int cell ){
+		com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.explosion(cell);
 		if (Dungeon.branch != 0 || Dungeon.level == null) return;
 		for (Zone z : Zone.values()){
 			if (z.lock != Lock.BLAST || ForkQuests.get(z.id + "_door") != Dungeon.depth) continue;

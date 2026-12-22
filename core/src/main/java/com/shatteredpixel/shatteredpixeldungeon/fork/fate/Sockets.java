@@ -73,6 +73,7 @@ public class Sockets {
 
 	public static int baseSockets( Item item ){
 		int tier;
+		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodGear.BusterSword) return com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodGear.BusterSword.SOCKETS;
 		if (item instanceof MeleeWeapon)  tier = ((MeleeWeapon) item).tier;
 		else if (item instanceof Armor)   tier = ((Armor) item).tier;
 		else return 0;

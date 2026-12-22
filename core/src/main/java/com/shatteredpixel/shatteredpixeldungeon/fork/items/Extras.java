@@ -40,6 +40,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.items.books.Books;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.books.SpellBook;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods;
 import com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush;
 import com.shatteredpixel.shatteredpixeldungeon.fork.temple.Temple;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
@@ -56,6 +57,7 @@ public class Extras {
 
 	//ForkFloor.decorate, any new floor with rooms
 	public static void place( Level level ){
+		Nods.place(level);
 		if (SpellBook.on() && (Dungeon.depth == 4 && Dungeon.branch == 0 || Random.Float() < 0.12f)) ForkFloor.dropSomewhere(level, Books.random());
 		if (VineRope.on() && Random.Float() < 0.2f) ForkFloor.dropSomewhere(level, new VineRope().random());
 		if (DragonPendant.on() && Dungeon.depth >= 5 && Random.Float() < 0.04f){
@@ -68,12 +70,14 @@ public class Extras {
 	public static void stock( ArrayList<Item> items ){
 		if (SpellBook.on() && Random.Int(2) == 0) items.add(Books.random());
 		else if (VineRope.on()) items.add(new VineRope().random());
+		Nods.stock(items);
 	}
 
 	//ForkHooks.levelSwitched: also when a saved game is loaded
 	public static void levelSwitched( Hero hero ){
 		if (hero.buff(Ticker.class) == null) Buff.affect(hero, Ticker.class);
 		Temple.levelSwitched(hero);
+		Nods.levelSwitched(hero);
 	}
 
 	//ForkHooks.floorEntered: the first visit to a floor
@@ -81,6 +85,7 @@ public class Extras {
 		if (Dungeon.hero != null) ForkTrinkets.newFloor(Dungeon.hero);
 		Temple.announce();
 		Rush.floorEntered();
+		Nods.floorEntered();
 	}
 
 	//Mob.die
@@ -88,6 +93,7 @@ public class Extras {
 		if (mob.alignment == Char.Alignment.ENEMY && cause != Chasm.class && Dungeon.level != null){
 			ForkTrinkets.mobDied(mob);
 			Rush.mobDied(mob);
+			Nods.mobDied(mob, cause);
 			TomeOfGreed.Price.pay(mob);
 			//a tough enemy may have been guarding a dragon's pendant
 			if (DragonPendant.on() && (Char.hasProp(mob, Char.Property.BOSS) || Char.hasProp(mob, Char.Property.MINIBOSS)) && Random.Int(8) == 0){
@@ -101,6 +107,7 @@ public class Extras {
 	public static int attackProc( Hero hero, Char enemy, int damage ){
 		Books.ThunderImbue.proc(hero, enemy);
 		damage = ForkTrinkets.attackProc(hero, enemy, damage);
+		damage = Nods.attackProc(hero, enemy, damage);
 		CupOfSuffering.wounded(hero, enemy, damage);
 		return damage;
 	}
@@ -108,6 +115,7 @@ public class Extras {
 	//Hero.damage, before it is applied
 	public static int incomingDamage( Hero hero, int dmg, Object src ){
 		dmg = CursedWands.Bond.share(hero, ForkTrinkets.incomingDamage(hero, dmg, src), src);
+		dmg = Nods.incomingDamage(hero, dmg, src);
 		GarbOfRetribution.hurt(hero, dmg, src);
 		return dmg;
 	}
@@ -132,6 +140,7 @@ public class Extras {
 			if (target instanceof Hero && target.isAlive()){
 				Hero hero = (Hero) target;
 				ForkTrinkets.turn(hero);
+				Nods.turn(hero);
 				if (++turns >= 10){
 					DragonPendant.pass(hero, turns);
 					turns = 0;

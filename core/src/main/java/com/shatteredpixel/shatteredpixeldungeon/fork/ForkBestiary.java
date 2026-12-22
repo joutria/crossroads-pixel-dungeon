@@ -64,7 +64,20 @@ public class ForkBestiary {
 				com.shatteredpixel.shatteredpixeldungeon.fork.zones.FrostWraith.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.zones.FrostGuardian.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.zones.VeilStalker.class,
-				com.shatteredpixel.shatteredpixeldungeon.fork.zones.ShadowLord.class };
+				com.shatteredpixel.shatteredpixeldungeon.fork.zones.ShadowLord.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodMobs.HollowKnight.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodMobs.Sleeper.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodMobs.Vampire.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodMobs.HatMage.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodMobs.DragonPig.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodMobs.ExSoldier.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodMobs.StoneGuard.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodMobs.Impostor.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodMobs.Watchman.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodMobs.LabBeast.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodMobs.Fizzler.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodMobs.MazeGhost.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodMobs.SmallBat.class };
 	}
 
 	public static Class<?>[] bosses(){
@@ -83,7 +96,10 @@ public class ForkBestiary {
 				com.shatteredpixel.shatteredpixeldungeon.fork.quests.Tamer.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.quests.Bard.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.quests.RelicTrader.class,
-				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Pet.class };
+				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Pet.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodProps.RetiredGuard.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodProps.GoatLady.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodProps.Suspect.class };
 	}
 
 	//WndJournal: extra lines for an enemy entry, by how many of them you have killed

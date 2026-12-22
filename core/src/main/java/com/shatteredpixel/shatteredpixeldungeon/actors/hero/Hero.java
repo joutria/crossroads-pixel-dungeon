@@ -266,6 +266,7 @@ public class Hero extends Char {
 		HT = 20 + 5*(lvl-1) + HTBoost;
 		float multiplier = RingOfMight.HTMultiplier(this);
 		multiplier *= com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame.healthMulti(this); //fork: fame
+		multiplier *= com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.healthMulti(this); //fork: the emerald Dongfus
 		HT = Math.round(multiplier * HT);
 		
 		if (buff(ElixirOfMight.HTBoost.class) != null){
@@ -595,6 +596,7 @@ public class Hero extends Char {
 		evasion *= ForkHooks.heroCombatMulti( this ); //fork: pressure
 		evasion *= com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.evasionMulti( this ); //fork: shields and sets
 		evasion *= com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.evasionMulti( this ); //fork: full backpack
+		evasion *= com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.evasionMulti( this ); //fork: a mushroom makes you bigger
 		evasion *= com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.evasionMulti( this ); //fork: borrowed classes
 
 		if (buff(Talent.LiquidAgilEVATracker.class) != null){
@@ -739,6 +741,7 @@ public class Hero extends Char {
 		speed *= com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.speedMulti(this); //fork: scout
 		speed *= com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.speedMulti(this); //fork: sets
 		speed *= com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.speedMulti(this); //fork: full backpack
+		speed *= com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.speedMulti(this); //fork: pieces of cacao
 		
 		if (belongings.armor() != null) {
 			speed = belongings.armor().speedFactor(this, speed);
@@ -836,6 +839,7 @@ public class Hero extends Char {
 
 	@Override
 	public void spend( float time ) {
+		time = com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.spend(this, time); //fork: the ochre Dongfus
 		super.spend(time);
 	}
 

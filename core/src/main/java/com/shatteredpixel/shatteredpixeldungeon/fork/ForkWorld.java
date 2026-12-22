@@ -133,6 +133,7 @@ public class ForkWorld {
 			}
 			if (z != null && transition.type == LevelTransition.Type.REGULAR_EXIT && z.isLastFloor()){
 				//an alternate path comes out on the region's boss floor, by its tinted stairs back up
+				com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.pathFinished();
 				go(Dungeon.depth + 1, 0, -3);
 				return true;
 			}

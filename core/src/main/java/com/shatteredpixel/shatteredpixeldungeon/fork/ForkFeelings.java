@@ -75,7 +75,7 @@ public class ForkFeelings {
 			case HAUNTED:
 				for (int i = 0; i < 3; i++){
 					int cell = level.randomRespawnCell(null);
-					if (cell == -1) continue;
+					if (cell == -1 || level.findMob(cell) != null) continue;
 					Wraith w = new Wraith();
 					w.adjustStats(Dungeon.depth);
 					w.pos = cell;
@@ -92,7 +92,7 @@ public class ForkFeelings {
 		int seeds = Math.max(3, (int)(level.length() * share / 40));
 		for (int s = 0; s < seeds; s++){
 			int cell = level.randomRespawnCell(null);
-			if (cell == -1) continue;
+			if (cell == -1 || level.findMob(cell) != null) continue;
 			for (int i = 0; i < 12; i++){
 				if (isPlain(level, cell) && cell != level.entrance() && cell != level.exit()){
 					Level.set(cell, terrain, level);

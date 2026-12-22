@@ -100,6 +100,8 @@ public class ExplosiveBarrel extends Mob {
 		if (!exploded){
 			exploded = true;
 			ElementReactions.explode(pos, 1, this);
+			com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.barrelBlown(pos);
+			com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.explosion(pos);
 			//spill the rest of the oil around, already burning
 			for (int n : PathFinder.NEIGHBOURS8){
 				int c = pos + n;

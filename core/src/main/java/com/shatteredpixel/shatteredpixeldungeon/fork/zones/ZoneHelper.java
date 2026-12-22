@@ -63,17 +63,30 @@ public class ZoneHelper {
 		});
 	}
 
-	//keys only work on the main path (branch 0): a branch floor gets plain chests and no keys
-	public static void removeKeys( com.shatteredpixel.shatteredpixeldungeon.levels.Level level ){
+	//keys only work on the main path (Hero.actUnlock refuses them on any other branch), so floors
+	//off it get no keys, plain chests, and open doors where SPD's rooms would put locked ones
+	public static boolean removeKeys( com.shatteredpixel.shatteredpixeldungeon.levels.Level level ){
+		boolean changed = false;
+		for (int i = 0; i < level.length(); i++){
+			int t = level.map[i];
+			if (t == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.LOCKED_DOOR
+					|| t == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.CRYSTAL_DOOR){
+				level.map[i] = com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.DOOR;
+				changed = true;
+			}
+		}
+		if (changed) level.buildFlagMaps();
 		for (com.shatteredpixel.shatteredpixeldungeon.items.Heap heap : level.heaps.valueList()){
 			if (heap.type == com.shatteredpixel.shatteredpixeldungeon.items.Heap.Type.LOCKED_CHEST
 					|| heap.type == com.shatteredpixel.shatteredpixeldungeon.items.Heap.Type.CRYSTAL_CHEST){
 				heap.type = com.shatteredpixel.shatteredpixeldungeon.items.Heap.Type.CHEST;
+				changed = true;
 			}
 			for (com.shatteredpixel.shatteredpixeldungeon.items.Item item : heap.items.toArray(new com.shatteredpixel.shatteredpixeldungeon.items.Item[0])){
-				if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.keys.Key) heap.items.remove(item);
+				if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.keys.Key){ heap.items.remove(item); changed = true; }
 			}
 			if (heap.items.isEmpty()) level.heaps.remove(heap.pos);
 		}
+		return changed;
 	}
 }

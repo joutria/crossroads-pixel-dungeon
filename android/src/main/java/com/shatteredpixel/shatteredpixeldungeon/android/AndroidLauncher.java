@@ -41,6 +41,7 @@ import com.badlogic.gdx.graphics.g2d.freetype.FreeType;
 import com.badlogic.gdx.utils.GdxNativesLoader;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.report.BugReport;
 import com.shatteredpixel.shatteredpixeldungeon.services.news.News;
 import com.shatteredpixel.shatteredpixeldungeon.services.news.NewsImpl;
 import com.shatteredpixel.shatteredpixeldungeon.services.updates.UpdateImpl;
@@ -103,6 +104,7 @@ public class AndroidLauncher extends AndroidApplication {
 			}
 
 			Gdx.app = this;
+			BugReport.device = Build.MANUFACTURER + " " + Build.MODEL + ", Android " + Build.VERSION.RELEASE; //fork
 
 			//if we were installed by Google Play, then crash normally for automated reports
 			if (!installer.equals("com.android.vending")){
@@ -112,6 +114,11 @@ public class AndroidLauncher extends AndroidApplication {
 						Intent intent = new Intent(AndroidLauncher.this, AndroidCrashHandler.class);
 						intent.putExtra(AndroidCrashHandler.EXCEPTION, e);
 						intent.putExtra(AndroidCrashHandler.TYPE, AndroidCrashHandler.TYPE_CRASH);
+						//fork: the crash screen runs in a new process, so the report is written here while the run is still in memory
+						String report = BugReport.crashed(e);
+						intent.putExtra(AndroidCrashHandler.REPORT, report);
+						intent.putExtra(AndroidCrashHandler.REPORT_URL, BugReport.crashUrl(report));
+						intent.putExtra(AndroidCrashHandler.REPORT_LABEL, BugReport.text("crash_button", "Report on GitHub"));
 						startActivity(intent);
 						finish();
 						android.os.Process.killProcess(android.os.Process.myPid());

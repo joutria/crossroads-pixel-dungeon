@@ -68,6 +68,7 @@ public class MenuPane extends Component {
 	private NinePatch versionOverflowBG;
 
 	private DangerIndicator danger;
+	private com.shatteredpixel.shatteredpixeldungeon.fork.dev.DevTag devTag; //fork: opens the dev menu in one tap
 
 	public static final int WIDTH = 31;
 
@@ -150,6 +151,8 @@ public class MenuPane extends Component {
 		danger = new DangerIndicator();
 		add( danger );
 
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.dev.DevMenu.enabled()) add( devTag = new com.shatteredpixel.shatteredpixeldungeon.fork.dev.DevTag() ); //fork
+
 		add( pickedUp = new Toolbar.PickedUpItem());
 	}
 
@@ -209,6 +212,8 @@ public class MenuPane extends Component {
 
 		danger.setPos( x + WIDTH - danger.width(), y + bg.height + 1 );
 		danger.setSize( camera.width - danger.width(), danger.height());
+
+		if (devTag != null) devTag.setPos( x + WIDTH - devTag.width(), danger.bottom() + 1 ); //fork
 	}
 
 	public void pickup(Item item, int cell) {

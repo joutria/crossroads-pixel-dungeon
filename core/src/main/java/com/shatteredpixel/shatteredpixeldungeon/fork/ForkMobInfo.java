@@ -47,6 +47,11 @@ public class ForkMobInfo {
 			append(sb, Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkOverlevel.class,
 					"note", Math.round((over - 1f) * 100)));
 		}
+		float abyss = com.shatteredpixel.shatteredpixeldungeon.fork.abyss.Abyss.mult(mob);
+		if (abyss > 1f){
+			append(sb, Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.abyss.Abyss.class,
+					"note", Math.round((abyss - 1f) * 100)));
+		}
 		return sb.toString();
 	}
 

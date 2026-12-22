@@ -47,7 +47,8 @@ public class ForkSettings extends GameSettings {
 		CLASSES     ( "group_classes" ),
 		ALLIES      ( "group_allies" ),
 		//things borrowed from other Pixel Dungeon mods
-		MODS        ( "group_mods" );
+		MODS        ( "group_mods" ),
+		INTERFACE   ( "group_interface" );
 
 		public final String key;
 		Group( String key ){ this.key = key; }
@@ -194,10 +195,16 @@ public class ForkSettings extends GameSettings {
 		GEAR_SETS       ( "gear_sets",      true, Group.MODS ),
 		//one of three class-themed items at the start of a run
 		START_GIFT      ( "start_gift",     true, Group.MODS ),
+		//stairs behind the Amulet that go down forever, from Summoning PD
+		ABYSS           ( "abyss",          true, Group.MODS ),
 		//fame ranks from bosses, champions, quests and floors
 		FAME            ( "fame",           true, Group.FATE ),
 		//hired fighters
-		MERCENARIES     ( "mercenaries",    true, Group.FATE );
+		MERCENARIES     ( "mercenaries",    true, Group.FATE ),
+		//a blue ring on the floor under allies
+		ALLY_MARKS      ( "ally_marks",     true, Group.INTERFACE ),
+		//larger numbers on the health, pressure and experience bars
+		BIG_NUMBERS     ( "big_numbers",    false, Group.INTERFACE );
 
 		public final String key;
 		public final boolean defaultOn;
@@ -224,6 +231,16 @@ public class ForkSettings extends GameSettings {
 	public static void set( Feature f, boolean value ){
 		cache[f.ordinal()] = value;
 		put( PREFIX + f.key, value );
+	}
+
+	//loot tables are fixed when a game starts (ForkLoot.applySettings), so these only matter to new games
+	public static boolean newGamesOnly( Feature f ){
+		return f == Feature.RESTORED_WANDS || f == Feature.RESTORED_ARTIFACTS || f == Feature.DARKEST_ARTIFACTS;
+	}
+
+	//every feature back to how the fork ships; the dev menu switch is left alone
+	public static void reset(){
+		for (Feature f : Feature.values()) set( f, f.defaultOn );
 	}
 
 	//the in-game dev menu: on by default in debug (INDEV) builds, off in release builds

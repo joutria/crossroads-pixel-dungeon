@@ -34,6 +34,7 @@ public class Cartographer extends QuestNPC {
 			ForkQuests.set("cartographer", 1);
 			ForkQuests.log("cartographer", Dungeon.depth);
 		}
+		onlyIf(Dungeon.gold >= mapPrice(), Dungeon.gold >= scrollPrice());
 		ask(txt("hello") + "\n\n" + txt("gold", Dungeon.gold), new OptionHandler() {
 			@Override
 			public void onPick( int index ) {

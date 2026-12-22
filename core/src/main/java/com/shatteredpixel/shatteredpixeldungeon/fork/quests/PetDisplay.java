@@ -44,6 +44,7 @@ public class PetDisplay extends QuestNPC {
 		String text = Messages.get(Pet.class, "desc_" + form().name().toLowerCase()) + "\n\n"
 				+ Messages.get(Tamer.class, "skill", Tamer.skillName(form())) + "\n\n"
 				+ Messages.get(Tamer.class, "gold", Dungeon.gold);
+		onlyIf(Dungeon.gold >= Tamer.petPrice(species) && Pet.count() < 2);
 		ask(text, new OptionHandler() {
 			@Override
 			public void onPick( int index ) {

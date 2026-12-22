@@ -259,6 +259,30 @@ one-line hooks marked `//fork:`.
 - `fork/allies/WndAllyInventory`: inventory tabs, one per ally on the floor (up to 3, nearest first), showing gear and
   pack; one-line hook in `WndBag` (only when browsing, not when picking an item).
 
+## Ally skill trees (asked by Jose 2026-12-22)
+- `fork/allies/AllyTree`: three branches for every ally (Ferocity, Guard, Instinct) plus a species branch first
+  (each pet shape, necromancer skeletons). Root = active skill known from the start (what allies already had);
+  tiers 2-3 need ally level 3/6 and a point (one every 2 levels). 13 passive perks via `AllyProgress` damage
+  hooks and one line in `Char.attack` (`AllyTree.onHit`). New creature: `species(key, ...)` + `speciesKey`.
+- Allies use their active skills on their own when it makes sense (`AllyTree.auto`, from `AllyData.act`);
+  passive stance only uses defensive ones; a checkbox per ally turns it off. Doesn't add orders, so unordered
+  allies keep vanilla behaviour. Cooldowns moved to `AllyData` (old ones in `OrderBuff` still read).
+- `WndSkillTree` (opened as `AllySkills.WndAllySkills`): one column per branch, tap a node to read/learn/use;
+  tighter layout without legend on short (landscape) screens.
+- Saves: learned nodes in `AllyData` ("branch:tier"); older allies keep their roots and get their points.
+## Bug reports and quick dev menu (asked by Jose 2026-12-22)
+- `fork/report/BugReport`: writes the report (version, device, screen, hero, floor, seed, changed switches, last
+  messages, crash) and the address of a pre-filled GitHub issue (`ForkLinks.NEW_ISSUE`). There is no GitHub token in the
+  game: the player publishes the issue from their browser. Issues must be enabled in the repository settings. The home
+  folder is removed from the text, and the address is kept short enough for GitHub.
+- `fork/report/WndBugReport`: shows the report before opening it, or copies it. Opened from the in-game menu (`WndGame`)
+  and the title screen (`TitleScene`, bottom left).
+- Crashes: `AndroidLauncher` and `DesktopCrashHandler` call `BugReport.crashed` while the run is still in memory; it is
+  kept in `fork_last_crash.txt` until reported. `AndroidCrashHandler` has a "Report on GitHub" button, and the PC crash
+  dialog opens the issue instead of an email.
+- `fork/dev/DevTag`: purple tag under the enemy counter that opens the dev menu; hook in `MenuPane`. Only while the dev
+  menu switch is on.
+
 ## Design review: nothing blocked, nothing lost (asked by Jose 2026-12-22)
 - `fork/quests/Placement`: characters that never move only stand where the hero can walk to (no key, secret door
   or fire needed) and never plug a corridor, a door or the stairs. `QuestNPC.freeCell` tries this first; also used by
@@ -280,3 +304,20 @@ one-line hooks marked `//fork:`.
   quarter of the particles.
 - To add an NPC: one line in `ForkQuests.Npc`, a floor in `pickExtra`, a switch in `ForkSettings` and its texts.
   `ForkWorld` places it and the journal lists it.
+
+## Interface and accessibility pass (from the audit Jose approved 2026-12-22)
+- `fork/ui/WindowScroll`: any window taller than the screen scrolls (drag or mouse wheel) instead of being cut off.
+  Hooks in `Window` (resize, update, destroy) and `Button.releasePressed`. Windows that fit are untouched, and
+  `WndTabbed` keeps its own layout. `WndOptions` buttons grow with their text.
+- Pets wear clothes (asked by Jose): `fork/fate/PetSprites` and `custom/pet_*.png`, the animals' own sheets with a few
+  pixels changed (rat neckerchief, crab boots and headscarf, bat bandana, salamander collar, spider vest, snake scarf).
+- `fork/allies/AllyMark`: blue ring under every ally (hook in `CharSprite.draw`). Switch ALLY_MARKS.
+- Oil and ice are drawn as covered tiles (`PuddleParticle`); oil, ice and mud now lie under creatures and items
+  (`ForkBlobs.onFloor`, hook in `GameScene.addBlobSprite`).
+- `SocketMarks`: one shape per gem kind (`custom/gem_marks.png`), white dots for the grade.
+- `fork/ui/ForkGuide`: guide pages for the fork's systems in the journal's guide tab (hook in `WndJournal.GuideTab`).
+  Not part of `Document`, so they need no finding and do not change badges.
+- "New content" window (`WndForkSettings`): entry in the in-game menu, "Restore defaults", and * on what only
+  affects new games. New group "Interface" with ALLY_MARKS and BIG_NUMBERS (`fork/ui/HudText`, off by default).
+- `QuestNPC.onlyIf`: options you cannot pay for are shown disabled.
+- The pressure bar has a larger touch area, and gem descriptions are shorter.

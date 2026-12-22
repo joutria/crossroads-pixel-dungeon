@@ -96,23 +96,27 @@ public class WndOptions extends Window {
 			btn.multiline = true;
 			add( btn );
 
+			//fork: buttons grow with their text
+			btn.setRect(0, pos, hasInfo(i) ? width - BUTTON_HEIGHT : width, BUTTON_HEIGHT);
+			int btnHeight = Math.max(BUTTON_HEIGHT, (int)Math.ceil(btn.reqHeight()));
+
 			if (!hasInfo(i)) {
-				btn.setRect(0, pos, width, BUTTON_HEIGHT);
+				btn.setRect(0, pos, width, btnHeight);
 			} else {
-				btn.setRect(0, pos, width - BUTTON_HEIGHT, BUTTON_HEIGHT);
+				btn.setRect(0, pos, width - BUTTON_HEIGHT, btnHeight);
 				IconButton info = new IconButton(Icons.get(Icons.INFO)){
 					@Override
 					protected void onClick() {
 						onInfo( index );
 					}
 				};
-				info.setRect(width-BUTTON_HEIGHT, pos, BUTTON_HEIGHT, BUTTON_HEIGHT);
+				info.setRect(width-BUTTON_HEIGHT, pos, BUTTON_HEIGHT, btnHeight);
 				add(info);
 			}
 
 			btn.enable(enabled(i));
 
-			pos += BUTTON_HEIGHT + MARGIN;
+			pos += btnHeight + MARGIN;
 		}
 
 		resize( width, (int)(pos - MARGIN) );

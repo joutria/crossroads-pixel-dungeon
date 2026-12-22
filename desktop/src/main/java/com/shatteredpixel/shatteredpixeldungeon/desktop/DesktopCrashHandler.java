@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.desktop;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.report.BugReport;
 import com.watabou.noosa.Game;
 import org.lwjgl.util.tinyfd.TinyFileDialogs;
 
@@ -29,10 +30,6 @@ import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.StringSelection;
 import java.io.PrintWriter;
 import java.io.StringWriter;
-import java.net.JarURLConnection;
-import java.net.URI;
-import java.net.URL;
-import java.util.jar.Manifest;
 
 public class DesktopCrashHandler implements Thread.UncaughtExceptionHandler {
 
@@ -65,28 +62,13 @@ public class DesktopCrashHandler implements Thread.UncaughtExceptionHandler {
 			vendor = System.getProperty("Implementation-Title");
 		}
 
-		//fetching the email is a bit awkward as it's a non-standard property
-		String devMailAddress;
-		URL clsResource = DesktopLauncher.class.getResource(DesktopLauncher.class.getSimpleName() + ".class");
-		if (clsResource == null || !clsResource.toString().startsWith("jar")) {
-			devMailAddress = System.getProperty("Developer-Email");
-		} else {
-			try {
-				Manifest manifest = ((JarURLConnection) clsResource.openConnection()).getManifest();
-				devMailAddress = manifest.getMainAttributes().getValue("Developer-Email");
-				if (devMailAddress == null) devMailAddress = ""; //fork: no address, the player picks who gets it
-			} catch (Exception e){
-				devMailAddress = "???";
-			}
-		}
-
 		Game.reportException(error);
 
 		// *** Set up String messages used in report ***
 
 		String fullMessage;
 
-		if (error.getMessage().contains("Couldn’t create window")){
+		if (String.valueOf(error.getMessage()).contains("Couldn’t create window")){
 			fullMessage = appName + " was not able to initialize its graphics display, sorry about that!\n\n" +
 					"This usually happens when your graphics card has misconfigured drivers or does not support openGL 2.0+.\n\n" +
 					"If you are certain the game should work on your computer, please send this error message to whoever gave you the game:";
@@ -133,7 +115,7 @@ public class DesktopCrashHandler implements Thread.UncaughtExceptionHandler {
 			}
 		}
 
-		fullMessage += "\n\n" + "This error info has been copied to your clipboard. Would you like to start writing an email with it now?";
+		fullMessage += "\n\n" + "This error info has been copied to your clipboard. Would you like to report it on GitHub? You can read it before publishing it.";
 
 		//replace ' and " with similar equivalents as tinyfd hates them for some reason
 		fullMessage = fullMessage.replace('\'', '’');
@@ -141,39 +123,24 @@ public class DesktopCrashHandler implements Thread.UncaughtExceptionHandler {
 
 		// *** Actual Crash UI ***
 
-		String emailInfo = gameProperties + "\n---------------------\n" + exceptionMsg;
-		StringSelection selection = new StringSelection(emailInfo);
+		String report = BugReport.crashed(error); //fork: also says where in the run it happened
+		StringSelection selection = new StringSelection(report);
 		Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
 		clipboard.setContents(selection, selection);
 
 		if (TinyFileDialogs.tinyfd_messageBox(appName + " Has Crashed!", fullMessage, "yesno", "error", false)){
 
-			if (devMailAddress.equals("???")){
-				TinyFileDialogs.tinyfd_messageBox("Error", "Dev email isn’t valid!", "ok", "error", false);
+			//fork: opens a new GitHub issue already filled in, it used to write an email to SPD's developer
+			boolean opened = false;
+			try {
+				opened = Game.platform.openURI(BugReport.crashUrl(report));
+			} catch (Throwable t) {
+				//handled below, the report is in the clipboard anyway
+			}
+			if (opened) {
+				BugReport.forgetCrash();
 			} else {
-				String subject = "Error report for " + appName;
-				String body = "(Add a message describing the error here)\n\nError Info:\n" + emailInfo;
-
-				//we have to change up a bunch of formatting to make it a valid URI. yuck.
-				//this one specifically is done to body only because we DO want : signs initially
-				body = body.replace(":", "%3A");
-
-				String emailURI = "mailto:" + devMailAddress + "?subject=" + subject + "&body=" + body;
-
-				emailURI = emailURI.replace(" ", "%20");
-				emailURI = emailURI.replace("\r\n", "%0D%0A");
-				emailURI = emailURI.replace("\n", "%0D%0A");
-				emailURI = emailURI.replace("!", "%21");
-				emailURI = emailURI.replace("$", "%24");
-				emailURI = emailURI.replace("(", "%28");
-				emailURI = emailURI.replace(")", "%29");
-				emailURI = emailURI.replace("<", "%3C");
-				emailURI = emailURI.replace(">", "%3E");
-				try {
-					Desktop.getDesktop().mail(new URI(emailURI));
-				} catch (Exception e) {
-					TinyFileDialogs.tinyfd_messageBox("Error", "Couldn’t open your email application!", "ok", "error", false);
-				}
+				TinyFileDialogs.tinyfd_messageBox("Error", "Couldn’t open your browser!", "ok", "error", false);
 			}
 		}
 		System.exit(1);

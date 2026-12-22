@@ -174,6 +174,16 @@ public class GameLog extends Component implements Signal.Listener<String> {
 		}
 	}
 
+	//fork: the messages on screen, for bug reports
+	public static String recent() {
+		StringBuilder sb = new StringBuilder();
+		synchronized (textsToAdd) {
+			for (Entry e : entries) sb.append("  ").append(e.text.trim()).append('\n');
+			for (String t : textsToAdd) sb.append("  ").append(t.trim()).append('\n');
+		}
+		return sb.toString();
+	}
+
 	public static void wipe() {
 		synchronized (textsToAdd) {
 			entries.clear();

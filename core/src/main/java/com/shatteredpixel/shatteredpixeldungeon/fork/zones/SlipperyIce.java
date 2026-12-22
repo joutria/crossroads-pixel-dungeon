@@ -7,7 +7,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Fire;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Frost;
 import com.shatteredpixel.shatteredpixeldungeon.effects.BlobEmitter;
-import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SnowParticle;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
@@ -90,7 +89,8 @@ public class SlipperyIce extends Blob {
 	@Override
 	public void use( BlobEmitter emitter ) {
 		super.use(emitter);
-		emitter.pour(SnowParticle.FACTORY, 0.15f);
+		emitter.pour(com.shatteredpixel.shatteredpixeldungeon.fork.elements.PuddleParticle.ICE_FACTORY,
+				com.shatteredpixel.shatteredpixeldungeon.fork.elements.PuddleParticle.POUR);
 	}
 
 	@Override

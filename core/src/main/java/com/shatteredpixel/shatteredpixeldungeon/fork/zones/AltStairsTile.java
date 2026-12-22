@@ -20,7 +20,14 @@ public class AltStairsTile extends CustomTilemap {
 
 	public int row = 0, col = 0;
 
+	//the Abyss's way in, after the zones' rows
+	public static final int ABYSS_ROW = 5;
+
 	public static AltStairsTile add( Level level, ForkZones.Zone zone, int cell ){
+		return add(level, rowOf(zone), cell);
+	}
+
+	public static AltStairsTile add( Level level, int row, int cell ){
 		int t = level.map[cell];
 		int col;
 		if (t == Terrain.ENTRANCE) col = 0;
@@ -28,7 +35,7 @@ public class AltStairsTile extends CustomTilemap {
 		else if (t == Terrain.ENTRANCE_SP) col = 2;
 		else return null;
 		AltStairsTile tile = new AltStairsTile();
-		tile.row = rowOf(zone);
+		tile.row = row;
 		tile.col = col;
 		tile.pos(cell, level);
 		level.customTiles.add(tile);
@@ -55,6 +62,7 @@ public class AltStairsTile extends CustomTilemap {
 	@Override
 	public String desc( int tileX, int tileY ) {
 		//on a normal floor these are the stairs back up to the alternate path
+		if (row == ABYSS_ROW) return com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(this, "abyss_desc");
 		if (com.shatteredpixel.shatteredpixeldungeon.Dungeon.branch == 0){
 			return com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(this, "link_desc");
 		}

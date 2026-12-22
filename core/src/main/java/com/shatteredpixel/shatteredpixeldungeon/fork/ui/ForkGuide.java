@@ -1,0 +1,75 @@
+package com.shatteredpixel.shatteredpixeldungeon.fork.ui;
+
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestIcons;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
+import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
+import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollingListPane;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndStory;
+import com.watabou.noosa.Image;
+import com.watabou.noosa.audio.Sample;
+
+/**
+ * Guide pages for the fork's own systems, listed under the Adventurer's Guide in the journal.
+ * They need no finding, so games already in progress have them too. They are not part of
+ * Document, whose pages are saved and count towards badges. A page is hidden while its system is off.
+ */
+public class ForkGuide {
+
+	private enum Page {
+		PRESSURE ( ForkSettings.Feature.PRESSURE ),
+		NIGHT    ( ForkSettings.Feature.DAY_NIGHT ),
+		ELEMENTS ( ForkSettings.Feature.ELEMENT_COMBOS ),
+		GEMS     ( ForkSettings.Feature.GEMS ),
+		RELICS   ( ForkSettings.Feature.RELICS_BLESSING ),
+		OATHS    ( ForkSettings.Feature.OATHS ),
+		ALLIES   ( ForkSettings.Feature.ALLY_ORDERS ),
+		PATHS    ( null );
+
+		final ForkSettings.Feature feature;
+		Page( ForkSettings.Feature feature ){ this.feature = feature; }
+
+		boolean shown(){
+			return feature == null || ForkSettings.on(feature);
+		}
+
+		Image icon(){
+			switch (this){
+				case PRESSURE:      return Icons.get(Icons.WARNING);
+				case NIGHT:         return new ItemSprite(ItemSpriteSheet.TORCH);
+				case ELEMENTS:      return new ItemSprite(ItemSpriteSheet.POTION_CRIMSON);
+				case GEMS:          return new ItemSprite(ItemSpriteSheet.FORK_GEM_RUBY);
+				case RELICS:        return new ItemSprite(ItemSpriteSheet.FORK_RELIC);
+				case OATHS:         return QuestIcons.icon("oath");
+				case ALLIES:        return new ItemSprite(ItemSpriteSheet.FORK_WHISTLE);
+				case PATHS: default: return Icons.get(Icons.STAIRS);
+			}
+		}
+
+		String text( String part ){
+			return Messages.get(ForkGuide.class, name().toLowerCase(java.util.Locale.ENGLISH) + part);
+		}
+	}
+
+	//WndJournal.GuideTab, after SPD's own pages
+	public static void addTo( ScrollingListPane list ){
+		list.addTitle(Messages.get(ForkGuide.class, "title"));
+		for (final Page p : Page.values()){
+			if (!p.shown()) continue;
+			final String title = p.text("_title");
+			list.addItem(new ScrollingListPane.ListItem(p.icon(), null, title){
+				@Override
+				public boolean onClick( float x, float y ) {
+					if (!inside(x, y)) return false;
+					Sample.INSTANCE.play(Assets.Sounds.CLICK);
+					ShatteredPixelDungeon.scene().addToFront(new WndStory(p.icon(), title, p.text("_body")));
+					return true;
+				}
+			});
+		}
+	}
+}

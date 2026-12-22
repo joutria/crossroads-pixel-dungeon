@@ -4,6 +4,8 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.fork.abyss.Abyss;
+import com.shatteredpixel.shatteredpixeldungeon.fork.abyss.AbyssLevel;
 import com.shatteredpixel.shatteredpixeldungeon.fork.echoes.Chronicler;
 import com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoLevel;
 import com.shatteredpixel.shatteredpixeldungeon.fork.oaths.OathAltar;
@@ -46,6 +48,7 @@ public class ForkWorld {
 	//Dungeon.newLevel: levels for the fork's branches
 	public static Level branchLevel( int depth, int branch ){
 		if (branch == EchoLevel.BRANCH) return new EchoLevel();
+		if (Abyss.is(branch)) return new AbyssLevel(); //no bottom
 		Level region = ForkRegions.newLevel(depth, branch); //the new regions on the way down
 		if (region != null) return region;
 		Zone z = ForkZones.ofBranch(branch);
@@ -57,6 +60,7 @@ public class ForkWorld {
 	public static boolean activate( Hero hero, LevelTransition transition ){
 		//the new regions are part of the way down: their stairs work like SPD's own
 		if (ForkRegions.isRegionBranch(transition.destBranch) || ForkRegions.inRegion()) return false;
+		if (Abyss.is(transition.destBranch) || Abyss.in()) return false; //and so do the Abyss's
 		if (Dungeon.branch == 0 && transition.destBranch >= 2){
 			Zone z = ForkZones.ofBranch(transition.destBranch);
 			if (z != null && transition.type == LevelTransition.Type.BRANCH_ENTRANCE){
@@ -244,6 +248,7 @@ public class ForkWorld {
 	//so floors generated before this existed get these stairs too. It only adds what is missing.
 	public static void retrofit( Level level ){
 		if (level == null) return;
+		Abyss.openStairs(level);
 		if (Dungeon.branch == 0){
 			Zone z = ForkZones.forRegion(Dungeon.depth);
 			if (z == null || !z.on()) return;

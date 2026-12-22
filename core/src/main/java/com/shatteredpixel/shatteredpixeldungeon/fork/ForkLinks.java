@@ -33,6 +33,7 @@ public class ForkLinks {
 	// before and after a rename
 	public static final String REPO     = "https://github.com/joutria/shattered-pixel-dungeon";
 	public static final String RELEASES = REPO + "/releases";
+	public static final String NEW_ISSUE = REPO + "/issues/new";
 
 	//cuts a title at a word so it fits a news button's two lines without touching its date
 	public static String shorten( String title ){

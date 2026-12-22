@@ -50,6 +50,8 @@ public class Window extends Group implements Signal.Listener<KeyEvent> {
 	protected ShadowBox shadow;
 	protected NinePatch chrome;
 
+	private com.shatteredpixel.shatteredpixeldungeon.fork.ui.WindowScroll scroll; //fork: only when taller than the screen
+
 	public static final int WHITE = 0xFFFFFF;
 	public static final int TITLE_COLOR = 0xFFFF44;
 	public static final int SHPX_COLOR = 0x33BB33;
@@ -128,6 +130,7 @@ public class Window extends Group implements Signal.Listener<KeyEvent> {
 			height + chrome.marginVer() );
 		
 		camera.resize( (int)chrome.width, (int)chrome.height );
+		scroll = com.shatteredpixel.shatteredpixeldungeon.fork.ui.WindowScroll.fit( scroll, this, chrome.y, chrome.height ); //fork
 
 		RectF insets = Game.platform.getSafeInsets(PlatformSupport.INSET_BLK);
 		int screenW = (int)(Game.width - insets.left - insets.right);
@@ -141,7 +144,13 @@ public class Window extends Group implements Signal.Listener<KeyEvent> {
 		camera.y += insets.top;
 		camera.y += yOffset * camera.zoom;
 
-		shadow.boxRect( camera.x / camera.zoom, camera.y / camera.zoom, chrome.width(), chrome.height );
+		shadow.boxRect( camera.x / camera.zoom, camera.y / camera.zoom, chrome.width(), camera.height ); //fork: camera's height, for scrolling windows
+	}
+
+	@Override
+	public synchronized void update() {
+		super.update();
+		if (scroll != null) scroll.update(); //fork
 	}
 
 	public Point getOffset(){
@@ -203,6 +212,7 @@ public class Window extends Group implements Signal.Listener<KeyEvent> {
 	@Override
 	public void destroy() {
 		super.destroy();
+		if (scroll != null) scroll.destroy(); //fork
 		
 		Camera.remove( camera );
 		KeyEvent.removeKeyListener( this );

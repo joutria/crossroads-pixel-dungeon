@@ -172,7 +172,7 @@ public class StatusPane extends Component {
 		add( Dot );
 
 		hpText = new BitmapText(PixelScene.pixelFont);
-		hpText.alpha(0.6f);
+		hpText.alpha(com.shatteredpixel.shatteredpixeldungeon.fork.ui.HudText.alpha());
 		add(hpText);
 
 		heroInfoOnBar = new Button(){
@@ -203,7 +203,7 @@ public class StatusPane extends Component {
 
 		expText = new BitmapText(PixelScene.pixelFont);
 		expText.hardlight( 0xFFFFAA );
-		expText.alpha(0.6f);
+		expText.alpha(com.shatteredpixel.shatteredpixeldungeon.fork.ui.HudText.alpha());
 		add(expText);
 
 		level = new BitmapText( PixelScene.pixelFont);
@@ -296,13 +296,13 @@ public class StatusPane extends Component {
 			hp.x = shieldHP.x = Dot.x = hpleft;
 			hp.y = shieldHP.y = Dot.y = y + 2;
 
-			hpText.scale.set(PixelScene.align(0.5f));
+			hpText.scale.set(PixelScene.align(com.shatteredpixel.shatteredpixeldungeon.fork.ui.HudText.scale()));
 			hpText.x = hp.x + 1;
 			hpText.y = hp.y + (hp.height - (hpText.baseLine()+hpText.scale.y))/2f;
 			hpText.y -= 0.001f; //prefer to be slightly higher
 			PixelScene.align(hpText);
 
-			expText.scale.set(PixelScene.align(0.5f));
+			expText.scale.set(PixelScene.align(com.shatteredpixel.shatteredpixeldungeon.fork.ui.HudText.scale()));
 			expText.x = exp.x + 1;
 			expText.y = exp.y + (exp.height - (expText.baseLine()+expText.scale.y))/2f;
 			expText.y -= 0.001f; //prefer to be slightly higher
@@ -440,9 +440,9 @@ public class StatusPane extends Component {
 		avatar.alpha(value);
 		shieldHP.alpha(value);
 		hp.alpha(value);
-		hpText.alpha(0.6f*value);
+		hpText.alpha(com.shatteredpixel.shatteredpixeldungeon.fork.ui.HudText.alpha()*value);
 		exp.alpha(value);
-		if (expText != null) expText.alpha(0.6f*value);
+		if (expText != null) expText.alpha(com.shatteredpixel.shatteredpixeldungeon.fork.ui.HudText.alpha()*value);
 		level.alpha(value);
 		compass.alpha(value);
 		busy.alpha(value);

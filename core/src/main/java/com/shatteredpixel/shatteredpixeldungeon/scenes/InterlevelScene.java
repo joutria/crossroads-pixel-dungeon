@@ -164,7 +164,7 @@ public class InterlevelScene extends PixelScene {
 		}
 
 		//flush the texture cache whenever moving between regions, helps reduce memory load
-		int region = (int)Math.ceil(loadingDepth / 5f);
+		int region = Math.min(6, (int)Math.ceil(loadingDepth / 5f)); //fork: the Abyss goes on and on
 		if (region != lastRegion){
 			TextureCache.clear();
 			TitleBackground.reset();

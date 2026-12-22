@@ -63,6 +63,8 @@ public class BeastCall {
 	public static boolean isBeast( Mob mob ){
 		//water-bound, disguised or object-like enemies can't bring friends in from the corridor
 		if (mob instanceof Piranha || mob instanceof Mimic || mob instanceof Statue) return false;
+		//a transmogrified enemy is only a rat on the outside: another one with nobody inside would break the game
+		if (mob instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.Ratmogrify.TransmogRat) return false;
 		if (Char.hasProp(mob, Char.Property.IMMOVABLE) || Char.hasProp(mob, Char.Property.STATIC)) return false;
 		return MobTraits.isCunning(mob) && !TerrainTactics.canShoot(mob)
 				&& !Char.hasProp(mob, Char.Property.BOSS) && !Char.hasProp(mob, Char.Property.MINIBOSS);

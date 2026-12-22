@@ -2,6 +2,10 @@
 # == yyyy-mm-dd starts a day (newest first), then one line per change:
 # ICON or ITEM name | título | texto | title | text
 
+== 2026-12-22
+ICON NEWS | Reportar un bug | El menú de la partida y el menú principal tienen un botón para reportar errores. Abre GitHub con el informe ya escrito: versión, dispositivo, piso, héroe y el último cierre si lo hubo. Lo ves entero antes de publicarlo, y también puedes copiarlo. La pantalla de error tiene el mismo botón. | Report a bug | The in-game menu and the main menu have a button to report bugs. It opens GitHub with the report already written: version, device, floor, hero and the last crash if there was one. You see all of it before publishing, and you can also copy it. The crash screen has the same button.
+ICON PREFS | Menú de desarrollo a un toque | Con el menú de desarrollo encendido, una pestaña morada en el borde derecho lo abre directamente. También en partidas ya empezadas. | Dev menu in one tap | While the dev menu is on, a purple tab on the right edge opens it directly. In runs already in progress too.
+
 == 2026-12-21
 ITEM CHEST | Premios que no se pierden | Los premios en los que eliges uno se guardan ahora en un cofre en tu mochila. Si cierras la ventana, ábrelo cuando quieras. Las ventajas de los juramentos que quedaron sin elegir se vuelven a ofrecer. | Rewards you can't lose | Rewards where you pick one now wait in a chest in your pack. If you close the window, open it whenever you like. Oath perks left unpicked are offered again.
 ICON STAIRS_CHASM | Entradas siempre posibles | Todo camino alterno se puede abrir: si falta la llave, el fuego o la segunda bomba, aparece a tu lado, _también en partidas empezadas_. En el altar de ofrendas eliges qué objeto maldito entregas. | Ways in that always open | Every alternate path can be opened: a missing key, fire or second bomb appears next to you, _also in runs already in progress_. At the altar of offerings you choose which cursed item to give.

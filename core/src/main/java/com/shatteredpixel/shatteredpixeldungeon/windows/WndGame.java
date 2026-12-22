@@ -99,6 +99,7 @@ public class WndGame extends Window {
 		}
 
 		if (DevMenu.enabled()) addButton( DevMenu.button(this) ); //fork: dev menu
+		addButton( com.shatteredpixel.shatteredpixeldungeon.fork.report.WndBugReport.button(this) ); //fork: bug report
 		if (com.shatteredpixel.shatteredpixeldungeon.fork.update.ForkUpdateBar.ready()) addButton( com.shatteredpixel.shatteredpixeldungeon.fork.update.ForkUpdateBar.menuButton(this) ); //fork: install downloaded update
 
 		// Main menu

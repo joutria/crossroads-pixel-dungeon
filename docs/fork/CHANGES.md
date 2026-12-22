@@ -259,6 +259,19 @@ one-line hooks marked `//fork:`.
 - `fork/allies/WndAllyInventory`: inventory tabs, one per ally on the floor (up to 3, nearest first), showing gear and
   pack; one-line hook in `WndBag` (only when browsing, not when picking an item).
 
+## Bug reports and quick dev menu (asked by Jose 2026-12-22)
+- `fork/report/BugReport`: writes the report (version, device, screen, hero, floor, seed, changed switches, last
+  messages, crash) and the address of a pre-filled GitHub issue (`ForkLinks.NEW_ISSUE`). There is no GitHub token in the
+  game: the player publishes the issue from their browser. Issues must be enabled in the repository settings. The home
+  folder is removed from the text, and the address is kept short enough for GitHub.
+- `fork/report/WndBugReport`: shows the report before opening it, or copies it. Opened from the in-game menu (`WndGame`)
+  and the title screen (`TitleScene`, bottom left).
+- Crashes: `AndroidLauncher` and `DesktopCrashHandler` call `BugReport.crashed` while the run is still in memory; it is
+  kept in `fork_last_crash.txt` until reported. `AndroidCrashHandler` has a "Report on GitHub" button, and the PC crash
+  dialog opens the issue instead of an email.
+- `fork/dev/DevTag`: purple tag under the enemy counter that opens the dev menu; hook in `MenuPane`. Only while the dev
+  menu switch is on.
+
 ## Design review: nothing blocked, nothing lost (asked by Jose 2026-12-22)
 - `fork/quests/Placement`: characters that never move only stand where the hero can walk to (no key, secret door
   or fire needed) and never plug a corridor, a door or the stairs. `QuestNPC.freeCell` tries this first; also used by

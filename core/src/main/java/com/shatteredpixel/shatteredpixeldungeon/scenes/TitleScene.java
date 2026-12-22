@@ -78,6 +78,7 @@ public class TitleScene extends PixelScene {
 	private StyledButton btnChanges;
 	private StyledButton btnSettings;
 	private StyledButton btnAbout;
+	private StyledButton btnReport; //fork
 
 	private BitmapText version;
 	private IconButton btnFade;
@@ -251,6 +252,17 @@ public class TitleScene extends PixelScene {
 		version.y = insets.top + h - version.height() - (DeviceCompat.isDesktop() ? 2 : 4);
 		add( version );
 
+		//fork: bug report, in the free corner opposite the version
+		btnReport = new StyledButton(GREY_TR, Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.report.WndBugReport.class, "button"), 6){
+			@Override
+			protected void onClick() {
+				ShatteredPixelDungeon.scene().add(new com.shatteredpixel.shatteredpixeldungeon.fork.report.WndBugReport());
+			}
+		};
+		btnReport.setRect(insets.left + 2, insets.top + h - 16, btnReport.reqWidth() + 4, 14);
+		align(btnReport);
+		add(btnReport);
+
 		btnFade = new IconButton(Icons.CHEVRON.get()){
 			@Override
 			protected void onClick() {
@@ -324,6 +336,7 @@ public class TitleScene extends PixelScene {
 		btnChanges.enable(alpha != 0);
 		btnSettings.enable(alpha != 0);
 		btnAbout.enable(alpha != 0);
+		btnReport.enable(alpha != 0); //fork
 
 		btnPlay.alpha(alpha);
 		btnSupport.alpha(alpha);
@@ -333,6 +346,7 @@ public class TitleScene extends PixelScene {
 		btnChanges.alpha(alpha);
 		btnSettings.alpha(alpha);
 		btnAbout.alpha(alpha);
+		btnReport.alpha(alpha); //fork
 
 		version.alpha(alpha);
 		btnFade.icon().alpha(alpha);

@@ -15,8 +15,8 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Hunter;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.LostAdventurer;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Prisoner;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestNPC;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.PetShopRoom;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.SisterAsh;
-import com.shatteredpixel.shatteredpixeldungeon.fork.quests.WanderingAlchemist;
 import com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.Salamander;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkPortal;
@@ -25,11 +25,6 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneQuestGiver;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.AltStairsTile;
-import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Bard;
-import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Cartographer;
-import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Gambler;
-import com.shatteredpixel.shatteredpixeldungeon.fork.quests.RelicTrader;
-import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Tamer;
 import com.shatteredpixel.shatteredpixeldungeon.levels.DeadEndLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel;
@@ -39,6 +34,7 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene;
 import com.watabou.noosa.Game;
 import com.watabou.utils.Random;
+import com.watabou.utils.Reflection;
 
 /**
  * Where the fork's NPCs, oath altars, the Volcanic Rifts and the Echoes of the past
@@ -169,78 +165,61 @@ public class ForkWorld {
 			place(level, new OathAltar(), cell);
 		}
 
+		seenBefore();
+		late = 0;
 		if (ForkQuests.present(Npc.ASH)){
 			for (int v = 1; v <= 3; v++){
-				if (depth == ForkQuests.get("floor_ash_" + v)){
+				if (due("floor_ash_" + v, v < 3, null)){
 					SisterAsh a = new SisterAsh();
 					a.visit = v;
-					place(level, a, QuestNPC.freeCell(level, entrance, 6));
+					placed("floor_ash_" + v, place(level, a, QuestNPC.freeCell(level, entrance, 6)));
 				}
 			}
 		}
 		if (ForkQuests.present(Npc.HUNTER)){
 			for (int v = 1; v <= 5; v++){
-				if (depth == ForkQuests.get("floor_hunter_" + v)){
+				if (due("floor_hunter_" + v, true, null)){
 					Hunter h = new Hunter();
 					h.visit = v;
-					place(level, h, QuestNPC.freeCell(level, entrance, 6));
+					placed("floor_hunter_" + v, place(level, h, QuestNPC.freeCell(level, entrance, 6)));
 				}
 			}
 		}
-		if (ForkQuests.present(Npc.PRISONER) && depth == ForkQuests.get("floor_prisoner")){
-			Prisoner.place(level);
+		if (ForkQuests.present(Npc.PRISONER) && due("floor_prisoner", false, "prisoner")){
+			placed("floor_prisoner", Prisoner.place(level));
 		}
-		if (ForkQuests.present(Npc.ADVENTURER) && depth == ForkQuests.get("floor_adventurer")){
+		if (ForkQuests.present(Npc.ADVENTURER) && due("floor_adventurer", false, "adventurer")){
 			LostAdventurer a = new LostAdventurer();
 			a.HP = a.HT = 30 + 2*depth;
 			//far from the stairs down, so the escort means something
-			int cell = -1;
-			for (int tries = 0; tries < 100; tries++){
-				int c = QuestNPC.freeCell(level, level.exit(), 12);
-				if (c >= 0){ cell = c; break; }
-			}
-			place(level, a, cell >= 0 ? cell : QuestNPC.freeCell(level, entrance, 4));
-		}
-		if (ForkQuests.present(Npc.ALCHEMIST) && depth == ForkQuests.get("floor_alchemist")){
-			place(level, new WanderingAlchemist(), QuestNPC.freeCell(level, entrance, 5));
-		}
-		if (ForkQuests.present(Npc.CHRONICLER) && depth == ForkQuests.get("floor_chronicler")){
-			place(level, new Chronicler(), QuestNPC.freeCell(level, entrance, 5));
+			int cell = QuestNPC.freeCell(level, level.exit(), 12);
+			placed("floor_adventurer", place(level, a, cell >= 0 ? cell : QuestNPC.freeCell(level, entrance, 4)));
 		}
 		if (ForkQuests.present(Npc.ECHO)){
 			FallenEcho.placeIfBones(level);
 		}
-
 		//each region's alternate path: a locked way in on the region's second floor
 		Zone zone = ForkZones.forDepth(depth);
 		if (main && zone != null && zone.on() && ForkQuests.get(zone.id + "_door") == 0){
 			ZoneGates.place(level, zone, false);
 		}
 
-		//the newer NPCs
-		if (ForkQuests.present(Npc.GAMBLER) && depth == ForkQuests.get("floor_gambler")){
-			place(level, new Gambler(), QuestNPC.freeCell(level, entrance, 5));
-		}
-		if (ForkQuests.present(Npc.CARTOGRAPHER) && depth == ForkQuests.get("floor_cartographer")){
-			place(level, new Cartographer(), QuestNPC.freeCell(level, entrance, 3));
-		}
-		//the Tamer stands in her own room, if the floor has one (see PetShopRoom)
-		if (ForkQuests.present(Npc.TAMER) && depth == ForkQuests.get("floor_tamer")
-				&& !com.shatteredpixel.shatteredpixeldungeon.fork.quests.PetShopRoom.onLevel(level)){
-			place(level, new Tamer(), QuestNPC.freeCell(level, entrance, 4));
-		}
-		if (ForkQuests.present(Npc.BARD) && depth == ForkQuests.get("floor_bard")){
-			place(level, new Bard(), QuestNPC.freeCell(level, entrance, 4));
-		}
-		if (ForkQuests.present(Npc.RELIC_TRADER) && depth == ForkQuests.get("floor_relic_trader")){
-			place(level, new RelicTrader(), QuestNPC.freeCell(level, entrance, 5));
+		//the Tamer stands in her own room, if the floor has one
+		if (PetShopRoom.onLevel(level)) placed("floor_tamer", true);
+		//everybody else just stands somewhere on their floor
+		for (Npc n : Npc.values()){
+			if (n.cls != null && ForkQuests.present(n) && due("floor_" + n.id, false, n.id)){
+				placed("floor_" + n.id, place(level, Reflection.newInstance(n.cls), QuestNPC.freeCell(level, entrance, n.distance)));
+			}
 		}
 
-		//echo portals for the regions after the prison, once the Chronicler's quest is on
+		//echo portals for the regions after the prison, once the Chronicler's quest is on;
+		//any region passed without one opens its portal here, or the five shards could never be found
 		if (main && ForkQuests.get("chronicler") >= 1 && depth > 10){
-			int bossDepth = ((depth - 1) / 5 + 1) * 5;
-			if (ForkQuests.get("echo_portal_" + bossDepth) == 0){
-				openEchoPortal(level, QuestNPC.freeCell(level, entrance, 6), bossDepth, false);
+			for (int bossDepth = 15; bossDepth <= bossOf(depth); bossDepth += 5){
+				if (ForkQuests.get("echo_portal_" + bossDepth) == 0){
+					openEchoPortal(level, QuestNPC.freeCell(level, entrance, 6), bossDepth, false);
+				}
 			}
 		}
 
@@ -385,10 +364,48 @@ public class ForkWorld {
 		return best;
 	}
 
-	private static void place( Level level, Mob npc, int cell ){
-		if (cell < 0) return;
+	private static boolean place( Level level, Mob npc, int cell ){
+		if (cell < 0) return false;
 		npc.pos = cell;
 		level.mobs.add(npc);
+		return true;
+	}
+
+	//boss floor of the region a floor belongs to
+	public static int bossOf( int depth ){
+		return ((depth - 1) / 5 + 1) * 5;
+	}
+
+	//how many characters this floor got because their own floor was missed
+	private static int late = 0;
+
+	//is this character's floor here? If you went past it without them ever appearing (an alternate path
+	//around it, a run saved before they existed, no room for them), they wait on the next new floor,
+	//one per floor. Those who come back in every region only catch up inside theirs.
+	private static boolean due( String floorKey, boolean sameRegion, String quest ){
+		int floor = ForkQuests.get(floorKey);
+		if (floor <= 0 || ForkQuests.get("placed_" + floorKey) > 0) return false;
+		if (quest != null && ForkQuests.get("log_" + quest) > 0) return false; //already met
+		if (Dungeon.depth == floor) return true;
+		if (Dungeon.depth < floor || late > 0) return false;
+		if (sameRegion && bossOf(Dungeon.depth) != bossOf(floor)) return false;
+		late++;
+		return true;
+	}
+
+	private static void placed( String floorKey, boolean done ){
+		if (done) ForkQuests.set("placed_" + floorKey, 1);
+	}
+
+	//runs from before "placed" was noted down: the regulars were already on the floors made so far
+	private static void seenBefore(){
+		if (ForkQuests.get("placed_known") > 0) return;
+		ForkQuests.set("placed_known", 1);
+		for (String key : new String[]{ "floor_ash_1", "floor_ash_2", "floor_ash_3", "floor_hunter_1",
+				"floor_hunter_2", "floor_hunter_3", "floor_hunter_4", "floor_hunter_5" }){
+			int floor = ForkQuests.get(key);
+			if (floor != Dungeon.depth && Dungeon.levelHasBeenGenerated(floor, 0)) placed(key, true);
+		}
 	}
 
 	//a shadowy portal into the echo of the region whose boss lives at bossDepth

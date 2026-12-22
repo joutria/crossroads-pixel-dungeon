@@ -553,7 +553,7 @@ public class Notes {
 	}
 
 	public static boolean add( Landmark landmark ) {
-		return add( landmark, Dungeon.depth );
+		return add( landmark, com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.noteDepth() ); //fork: the new regions share depths with SPD's floors
 	}
 	
 	public static boolean add( Landmark landmark, int depth ) {
@@ -567,7 +567,7 @@ public class Notes {
 	}
 
 	public static boolean contains( Landmark landmark ){
-		return contains( landmark, Dungeon.depth );
+		return contains( landmark, com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.noteDepth() ); //fork: the new regions share depths with SPD's floors
 	}
 
 	public static boolean contains( Landmark landmark, int depth ){
@@ -575,7 +575,7 @@ public class Notes {
 	}
 
 	public static boolean remove( Landmark landmark ) {
-		return remove( landmark, Dungeon.depth );
+		return remove( landmark, com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.noteDepth() ); //fork: the new regions share depths with SPD's floors
 	}
 
 	public static boolean remove( Landmark landmark, int depth ) {

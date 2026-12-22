@@ -49,7 +49,7 @@ public class WornKey extends Key {
 
 	@Override
 	public boolean doPickUp(Hero hero, int pos) {
-		if(!SPDSettings.supportNagged()){
+		if(false && !SPDSettings.supportNagged()){ //fork: no prompt to fund SPD's developer for this fork
 			try {
 				Dungeon.saveAll();
 				Game.runOnRenderThread(new Callback() {

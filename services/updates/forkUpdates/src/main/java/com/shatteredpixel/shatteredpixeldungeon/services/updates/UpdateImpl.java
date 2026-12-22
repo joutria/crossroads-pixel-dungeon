@@ -22,7 +22,7 @@ package com.shatteredpixel.shatteredpixeldungeon.services.updates;
 
 import com.watabou.noosa.Game;
 
-//fork: update service for the fork's own APK builds (GitHub Releases of joutria/shattered-pixel-dungeon)
+//fork: update service for the fork's own APK builds (GitHub Releases)
 public class UpdateImpl {
 
 	private static UpdateService updateChecker = new ForkUpdates();

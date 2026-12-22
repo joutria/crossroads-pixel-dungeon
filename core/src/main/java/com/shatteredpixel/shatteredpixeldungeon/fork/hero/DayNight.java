@@ -92,6 +92,7 @@ public class DayNight extends Buff {
 
 	@Override
 	public boolean act() {
+		if (target == Dungeon.hero) com.shatteredpixel.shatteredpixeldungeon.fork.oaths.Oaths.offerOwed();
 		Phase p = phase();
 		if (active() && lastPhase != null && p != lastPhase && target == Dungeon.hero){
 			GLog.i( Messages.get(this, "now_" + p.name().toLowerCase()) );

@@ -1,4 +1,4 @@
-# Changes from Shattered Pixel Dungeon
+# Crossroads Pixel Dungeon: changes from Shattered Pixel Dungeon
 
 Base: SPD v4.0.4
 
@@ -6,11 +6,25 @@ Base: SPD v4.0.4
 - GitHub Actions workflow that builds a debug APK on every push (`.github/workflows/build-apk.yml`).
 - PC test build (`.github/workflows/build-desktop.yml`): self-contained Windows and Linux apps on every push.
   `-Pindev` in `desktop/build.gradle` makes an INDEV desktop build like the debug APK (title
-  "Shattered Pixel Dungeon INDEV", so a separate save folder; debug update/news services).
+  "Crossroads Pixel Dungeon INDEV"; saves stay in the old "Shattered Pixel Dungeon INDEV" folder; no update checks).
 - `tools/sync-upstream.sh` and `docs/fork/UPDATING.md` for merging new SPD releases.
 
+## Name, logo and main menu
+- The game is "Crossroads Pixel Dungeon" (`appName` in `build.gradle`). What must **not** change: the Android
+  package (`com.shatteredpixel.shatteredpixeldungeon.indev`), the signing key and the desktop save folder
+  (`DesktopLauncher.saveTitle`), or players lose their saves and updates. The game finds its repository by
+  GitHub id (`ForkUpdates`, `ForkNews`), so renaming the repository is safe.
+- `Messages.getFromBundle` replaces "Shattered" with "Crossroads" in every language's texts, except keys that
+  start with `fork.` and the two that really are about SPD. SPD's changelogs and credits are untouched.
+- Title: `custom/title_crossroads.png` (hook in `BannerSprites`), built from SPD's own title letters. Icons:
+  two crossing stairs in the colours of SPD's chest, `custom/icon_crossroads.png` in the menus.
+- Main menu: "New content" (`fork/ForkMenuButton`) replaces the Patreon button, News lists the fork's GitHub
+  Releases (`services/news/forkNews`), Changes opens on our patch notes ([PATCH_NOTES.md](PATCH_NOTES.md),
+  `fork/ForkChanges`), About starts with this game and keeps every original credit. The Patreon prompts after
+  the first boss and after winning are off. Crash reports are no longer addressed to SPD's developer.
+
 ## Gameplay
-Every feature can be switched off from the button in the top-left corner of the title screen
+Every feature can be switched off with the "New content" button of the main menu
 (`fork/ForkSettings.java`). Fork code lives in `core/.../shatteredpixeldungeon/fork/`; SPD files only get
 one-line hooks marked `//fork:`.
 
@@ -187,8 +201,8 @@ one-line hooks marked `//fork:`.
 
 ## APK self-updater
 - Every push to master publishes a GitHub Release `build-N` (N = Actions run number) with
-  `shattered-pixel-dungeon-fork.apk` (`.github/workflows/build-apk.yml`, keeps the 10 newest). Latest APK:
-  `https://github.com/joutria/shattered-pixel-dungeon/releases/latest/download/shattered-pixel-dungeon-fork.apk`.
+  `crossroads-pixel-dungeon.apk` (and a copy under its old name, `shattered-pixel-dungeon-fork.apk`; `.github/workflows/build-apk.yml`, keeps the 10 newest). Latest APK:
+  `https://github.com/joutria/crossroads-pixel-dungeon/releases/latest/download/crossroads-pixel-dungeon.apk`.
 - Debug (INDEV) APKs use `services/updates/forkUpdates` instead of `debugUpdates`: from the title screen and
   on entering a floor (once an hour, Wi-Fi only unless changed in Settings > Data) it reads the latest
   release; if its build is newer than `BuildConfig.FORK_BUILD`, the APK starts downloading in the background
@@ -245,6 +259,41 @@ one-line hooks marked `//fork:`.
 - `fork/allies/WndAllyInventory`: inventory tabs, one per ally on the floor (up to 3, nearest first), showing gear and
   pack; one-line hook in `WndBag` (only when browsing, not when picking an item).
 
+## Bug reports and quick dev menu (asked by Jose 2026-12-22)
+- `fork/report/BugReport`: writes the report (version, device, screen, hero, floor, seed, changed switches, last
+  messages, crash) and the address of a pre-filled GitHub issue (`ForkLinks.NEW_ISSUE`). There is no GitHub token in the
+  game: the player publishes the issue from their browser. Issues must be enabled in the repository settings. The home
+  folder is removed from the text, and the address is kept short enough for GitHub.
+- `fork/report/WndBugReport`: shows the report before opening it, or copies it. Opened from the in-game menu (`WndGame`)
+  and the title screen (`TitleScene`, bottom left).
+- Crashes: `AndroidLauncher` and `DesktopCrashHandler` call `BugReport.crashed` while the run is still in memory; it is
+  kept in `fork_last_crash.txt` until reported. `AndroidCrashHandler` has a "Report on GitHub" button, and the PC crash
+  dialog opens the issue instead of an email.
+- `fork/dev/DevTag`: purple tag under the enemy counter that opens the dev menu; hook in `MenuPane`. Only while the dev
+  menu switch is on.
+
+## Design review: nothing blocked, nothing lost (asked by Jose 2026-12-22)
+- `fork/quests/Placement`: characters that never move only stand where the hero can walk to (no key, secret door
+  or fire needed) and never plug a corridor, a door or the stairs. `QuestNPC.freeCell` tries this first; also used by
+  captives, Wand Guards, the captured shopkeeper and the regions' stationary enemies. `Placement.onSwitch`
+  (`Dungeon.switchLevel`) moves badly placed characters next to the hero on floors from older saves.
+- `fork/quests/RewardParcel`: "pick one" rewards are an item in the pack; closing the window no longer loses them.
+  Region, zone and colossus prizes, relic trader, alchemist, echo shards, lost adventurer. Oath perks not picked yet
+  are kept in the run (`perks_owed`) and offered again.
+- `ZoneGates.repair`: on every main floor entered, a missing or unreachable gate is placed again, and a lost key,
+  fire potion or second bomb is left next to the hero (once per run). New gates always come with what opens them.
+- Quest targets that vanish without dying count as done (`Mob.destroy` hook, `QuestMark.checkLost`).
+- Characters whose floor was passed without them appearing wait on the next new floor, one per floor
+  (`ForkWorld.due`). Echo portals of skipped regions open later, so the five shards can always be found.
+- The offering altar lets the player choose which cursed item to give. The Hunter's offer is no longer re-rolled.
+- Journal: progress of each quest, oath and perks earned; traders listed apart. Floor numbers shown everywhere count
+  the new regions (saved games, rankings, hero window, journal notes, beacons, heirloom).
+- All fork texts have a Spanish version.
+- Performance: fork switches are read from the preferences once, not several times per enemy and turn; mud draws a
+  quarter of the particles.
+- To add an NPC: one line in `ForkQuests.Npc`, a floor in `pickExtra`, a switch in `ForkSettings` and its texts.
+  `ForkWorld` places it and the journal lists it.
+
 ## Interface and accessibility pass (from the audit Jose approved 2026-12-22)
 - `fork/ui/WindowScroll`: any window taller than the screen scrolls (drag or mouse wheel) instead of being cut off.
   Hooks in `Window` (resize, update, destroy) and `Button.releasePressed`. Windows that fit are untouched, and
@@ -257,7 +306,7 @@ one-line hooks marked `//fork:`.
 - `SocketMarks`: one shape per gem kind (`custom/gem_marks.png`), white dots for the grade.
 - `fork/ui/ForkGuide`: guide pages for the fork's systems in the journal's guide tab (hook in `WndJournal.GuideTab`).
   Not part of `Document`, so they need no finding and do not change badges.
-- Fork settings: named button on the title screen, entry in the in-game menu, "Restore defaults", and * on what only
+- "New content" window (`WndForkSettings`): entry in the in-game menu, "Restore defaults", and * on what only
   affects new games. New group "Interface" with ALLY_MARKS and BIG_NUMBERS (`fork/ui/HudText`, off by default).
 - `QuestNPC.onlyIf`: options you cannot pay for are shown disabled.
 - The pressure bar has a larger touch area, and gem descriptions are shorter.

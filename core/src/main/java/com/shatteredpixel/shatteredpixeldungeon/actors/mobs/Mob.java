@@ -995,6 +995,7 @@ public abstract class Mob extends Char {
 	@Override
 	public void destroy() {
 		
+		ForkHooks.mobGone(this); //fork: quest targets and key bearers that vanish without dying
 		super.destroy();
 		
 		Dungeon.level.mobs.remove( this );

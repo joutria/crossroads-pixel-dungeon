@@ -151,12 +151,20 @@ public class Messages {
 		}
 	}
 
+	private static final String SPD_BIRTHDAY = "items.food.pasty.shattered_desc";
+	private static final String SPD_UPDATE = "scenes.welcomescene.update_msg";
+
 	private static String getFromBundle(String key){
 		String result;
 		for (I18NBundle b : bundles){
 			result = b.get(key);
 			//if it isn't the return string for no key found, return it
 			if (result.length() != key.length()+6 || !result.contains(key)){
+				//fork: the game's new name in every language. Credits and changelogs aren't message files
+				if (result.contains("Shattered") && !key.startsWith("fork.")
+						&& !key.equals(SPD_BIRTHDAY) && !key.equals(SPD_UPDATE)) {
+					result = result.replace("Shattered", "Crossroads");
+				}
 				return result;
 			}
 		}

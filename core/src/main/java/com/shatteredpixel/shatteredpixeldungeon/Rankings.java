@@ -113,7 +113,7 @@ public enum Rankings {
 		rec.armorTier	= Dungeon.hero.tier();
 		rec.herolevel	= Dungeon.hero.lvl;
 		if (Statistics.highestAscent == 0){
-			rec.depth = com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth(Statistics.deepestFloor, 0); //fork: floors counted with the new regions
+			rec.depth = com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.deepestShown(); //fork: floors counted with the new regions
 			rec.ascending = false;
 		} else {
 			rec.depth = Statistics.highestAscent;

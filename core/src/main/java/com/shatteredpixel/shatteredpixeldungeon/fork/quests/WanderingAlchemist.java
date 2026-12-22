@@ -64,15 +64,9 @@ public class WanderingAlchemist extends QuestNPC {
 					rewards.add(new PotionOfMight());
 					rewards.add(new ScrollOfMagicalInfusion());
 					rewards.add(Generator.random(Generator.Category.POTION).quantity(2));
-					GameScene.show(new WndChooseReward(sprite(), Messages.titleCase(name()), txt("reward"), rewards,
-							new WndChooseReward.Listener() {
-								@Override
-								public void onChosen( Item item ) {
-									WndChooseReward.grant(item);
-									ForkQuests.set("alchemist", 3);
-									ForkQuests.finish("alchemist");
-								}
-							}));
+					ForkQuests.set("alchemist", 3);
+					ForkQuests.finish("alchemist");
+					RewardParcel.offer(sprite(), Messages.titleCase(name()), txt("reward"), rewards);
 				}
 			}
 		}, options);

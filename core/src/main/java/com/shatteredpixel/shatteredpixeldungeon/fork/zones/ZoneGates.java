@@ -2,6 +2,7 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.zones;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
@@ -12,12 +13,16 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.Relic;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.NpcSprites;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Placement;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestNPC;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Lock;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone;
+import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.bombs.Bomb;
 import com.shatteredpixel.shatteredpixeldungeon.items.keys.WornKey;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfLiquidFlame;
+import com.shatteredpixel.shatteredpixeldungeon.journal.Notes;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
@@ -26,6 +31,7 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndBag;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.PathFinder;
@@ -62,12 +68,14 @@ public class ZoneGates {
 				break;
 			case BURN:
 				Level.set(wall, Terrain.BARRICADE, level);
+				if (!live) supply(level, zone, QuestNPC.freeCell(level, wall, 6));
 				break;
 			case BLAST:
 				Level.set(wall, Terrain.LOCKED_EXIT, level);
-				//one bomb on the floor; the second explosion is up to you
+				//both bombs are somewhere on the floor
 				int b = QuestNPC.freeCell(level, wall, 6);
 				if (b >= 0 && !live) level.drop(new Bomb(), b);
+				if (!live) supply(level, zone, QuestNPC.freeCell(level, wall, 6));
 				break;
 			case BLOOD: case OFFERING:
 				Level.set(wall, Terrain.LOCKED_EXIT, level);
@@ -84,6 +92,73 @@ public class ZoneGates {
 			GameScene.add(level.blobs.get(zone.portal));
 		}
 		return true;
+	}
+
+	//what the lock needs, so there is always a way to open it: something to burn the planks with, or the
+	//second bomb. Once per run.
+	private static boolean supply( Level level, Zone zone, int cell ){
+		if (cell < 0 || ForkQuests.get(zone.id + "_supply") > 0) return false;
+		Item item;
+		if (zone.lock == Lock.BURN) item = new PotionOfLiquidFlame();
+		else if (zone.lock == Lock.BLAST) item = new Bomb();
+		else return false;
+		ForkQuests.set(zone.id + "_supply", 1);
+		level.drop(item, cell);
+		return true;
+	}
+
+	//Placement.onSwitch, when the hero comes to a floor of the normal path. Floors made by older versions
+	//can be missing their gate, have it where nobody can get to it, or have lost what opens it.
+	public static void repair( Level level ){
+		Zone zone = ForkZones.forDepth(Dungeon.depth);
+		if (zone == null || !zone.on()) return;
+		int door = ForkQuests.get(zone.id + "_door");
+		if (door == 0){
+			//entered from an older version's crack, or never placed
+			if (ForkQuests.get(zone.id + "_depth") > 0 || zone.taken()) return;
+			if (place(level, zone, false)) GLog.i(Messages.get(ZoneGates.class, "moved", Messages.get(ForkZones.class, "name_" + zone.id)));
+			return;
+		}
+		int lock = ForkQuests.get(zone.id + "_lock");
+		if (door != Dungeon.depth || lock <= 0 || lock >= level.length() || QuestNPC.onTransition(level, lock)) return;
+
+		boolean reachable = false;
+		for (int n : PathFinder.NEIGHBOURS4){
+			if (level.insideMap(lock + n) && Placement.reachable(level)[lock + n]) reachable = true;
+		}
+		if (!reachable && findSpot(level) != null){
+			Level.set(lock, Terrain.WALL, level);
+			Blob mark = level.blobs.get(zone.portal);
+			if (mark != null && mark.cur != null) mark.clear(lock);
+			for (Mob m : level.mobs.toArray(new Mob[0])){
+				if (m instanceof Altar && ((Altar) m).zoneId.equals(zone.id)) level.mobs.remove(m);
+				Buff bearer = m.buff(KeyBearer.class);
+				if (bearer != null) bearer.detach();
+			}
+			if (place(level, zone, false)) GLog.i(Messages.get(ZoneGates.class, "moved", Messages.get(ForkZones.class, "name_" + zone.id)));
+		}
+
+		if (zone.lock == Lock.KEY && !keyAround(level)){
+			level.drop(new WornKey(Dungeon.depth), Placement.inFrontOfHero(level));
+			GLog.p(Messages.get(ZoneGates.class, "supplied"));
+		} else if (supply(level, zone, Placement.inFrontOfHero(level))){
+			GLog.p(Messages.get(ZoneGates.class, "supplied"));
+		}
+	}
+
+	//is the gate's key still with an enemy, on the floor, or already picked up?
+	private static boolean keyAround( Level level ){
+		if (Notes.keyCount(new WornKey(Dungeon.depth)) > 0) return true;
+		for (Heap h : level.heaps.valueList()){
+			for (Item i : h.items) if (i instanceof WornKey) return true;
+		}
+		for (Mob m : level.mobs){
+			KeyBearer b = m.buff(KeyBearer.class);
+			if (b == null) continue;
+			if (m.alignment != Char.Alignment.ALLY) return true;
+			b.detach(); //it fights for you now: no need to kill it for the key
+		}
+		return false;
 	}
 
 	//a wall cell right above a roomy floor cell (walls to its sides and above), away from the stairs,
@@ -229,8 +304,11 @@ public class ZoneGates {
 			return Messages.get(this, "desc");
 		}
 
+		private boolean dropped = false;
+
 		public void onDeath( boolean fell ){
-			if (Dungeon.level == null) return;
+			if (Dungeon.level == null || dropped) return;
+			dropped = true;
 			int cell = target.pos;
 			if (fell || Dungeon.level.pit[cell] || !Dungeon.level.passable[cell]){
 				//it fell or vanished: the key turns up by the grate
@@ -327,40 +405,62 @@ public class ZoneGates {
 			spriteClass = OfferingAltarSprite.class;
 		}
 
+		private static boolean offerable( Item i ){
+			return i.cursed && i.cursedKnown && !i.unique && !i.isEquipped(Dungeon.hero);
+		}
+
+		private void accept(){
+			Item.updateQuickslot();
+			CellEmitter.get(pos).burst(ShadowParticle.UP, 12);
+			GLog.w(txt("paid"));
+			paid();
+		}
+
+		//which cursed item to give up is the player's choice
+		private final WndBag.ItemSelector selector = new WndBag.ItemSelector() {
+			@Override
+			public String textPrompt() {
+				return Messages.get(OfferingAltar.class, "prompt");
+			}
+
+			@Override
+			public boolean itemSelectable( Item item ) {
+				return offerable(item);
+			}
+
+			@Override
+			public void onSelect( Item item ) {
+				if (item == null || !offerable(item)) return;
+				item.detachAll(Dungeon.hero.belongings.backpack);
+				accept();
+			}
+		};
+
 		@Override
 		protected void talk() {
 			final Hero hero = Dungeon.hero;
-			final ArrayList<Item> cursed = new ArrayList<>();
-			for (Item i : hero.belongings.backpack.items){
-				if (i.cursed && i.cursedKnown && !i.unique) cursed.add(i);
-			}
-			final Relic relics = hero.belongings.getItem(Relic.class);
-			final boolean canRelics = relics != null && relics.quantity() >= RELICS_NEEDED;
-
-			final ArrayList<String> options = new ArrayList<>();
-			final Item first = cursed.isEmpty() ? null : cursed.get(0);
-			if (first != null) options.add(txt("opt_cursed", first.name()));
-			if (canRelics) options.add(txt("opt_relics", RELICS_NEEDED));
-			options.add(txt("opt_leave"));
-
-			if (first == null && !canRelics){
+			boolean cursed = false;
+			for (Item i : hero.belongings) if (offerable(i)) cursed = true;
+			final boolean hasCursed = cursed;
+			final boolean canRelics = Relic.carried(hero) >= RELICS_NEEDED;
+			if (!hasCursed && !canRelics){
 				say("nothing", zoneName(), RELICS_NEEDED);
 				return;
 			}
+			final ArrayList<String> options = new ArrayList<>();
+			if (hasCursed) options.add(txt("opt_cursed"));
+			if (canRelics) options.add(txt("opt_relics", RELICS_NEEDED));
+			options.add(txt("opt_leave"));
+
 			ask(txt("intro", zoneName(), RELICS_NEEDED), new OptionHandler() {
 				@Override
 				public void onPick( int index ) {
 					if (index < 0 || index >= options.size() - 1) return;
-					if (first != null && index == 0){
-						first.detachAll(hero.belongings.backpack);
-					} else {
-						if (relics.quantity() <= RELICS_NEEDED) relics.detachAll(hero.belongings.backpack);
-						else relics.quantity(relics.quantity() - RELICS_NEEDED);
+					if (hasCursed && index == 0){
+						GameScene.selectItem(selector);
+					} else if (Relic.spend(hero, RELICS_NEEDED)){
+						accept();
 					}
-					Item.updateQuickslot();
-					CellEmitter.get(pos).burst(ShadowParticle.UP, 12);
-					GLog.w(txt("paid"));
-					paid();
 				}
 			}, options.toArray(new String[0]));
 		}

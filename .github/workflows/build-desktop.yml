@@ -39,18 +39,18 @@ jobs:
       - name: Pack (Linux)
         if: runner.os == 'Linux'
         working-directory: desktop/build/jpackage
-        run: tar -czf spd-fork-${{ matrix.name }}.tar.gz "Shattered Pixel Dungeon"
+        run: tar -czf crossroads-${{ matrix.name }}.tar.gz "Crossroads Pixel Dungeon"
 
       - uses: actions/upload-artifact@v7
         if: runner.os == 'Linux'
         with:
-          name: spd-fork-${{ matrix.name }}-${{ github.sha }}
-          path: desktop/build/jpackage/spd-fork-${{ matrix.name }}.tar.gz
+          name: crossroads-${{ matrix.name }}-${{ github.sha }}
+          path: desktop/build/jpackage/crossroads-${{ matrix.name }}.tar.gz
           if-no-files-found: error
 
       - uses: actions/upload-artifact@v7
         if: runner.os == 'Windows'
         with:
-          name: spd-fork-${{ matrix.name }}-${{ github.sha }}
+          name: crossroads-${{ matrix.name }}-${{ github.sha }}
           path: desktop/build/jpackage/
           if-no-files-found: error

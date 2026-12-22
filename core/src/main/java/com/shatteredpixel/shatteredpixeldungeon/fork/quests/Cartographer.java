@@ -99,6 +99,6 @@ public class Cartographer extends QuestNPC {
 			return;
 		}
 		String zoneName = Messages.get(ForkZones.class, "name_" + z.id);
-		say("zone_at", zoneName, z.doorDepth, Messages.get(ForkZones.class, "hint_" + z.lock.name().toLowerCase(java.util.Locale.ROOT)));
+		say("zone_at", zoneName, com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth(z.doorDepth, 0), Messages.get(ForkZones.class, "hint_" + z.lock.name().toLowerCase(java.util.Locale.ROOT)));
 	}
 }

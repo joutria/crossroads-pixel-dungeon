@@ -24,8 +24,8 @@ because `master` often holds unfinished beta work.
 One-time setup on a computer:
 
 ```
-git clone https://github.com/joutria/shattered-pixel-dungeon.git
-cd shattered-pixel-dungeon
+git clone https://github.com/joutria/crossroads-pixel-dungeon.git
+cd crossroads-pixel-dungeon
 git remote add upstream https://github.com/00-Evan/shattered-pixel-dungeon.git
 ```
 
@@ -57,6 +57,8 @@ Conflicts only happen where we and SPD edit the same lines. To keep them rare:
 - **Restored/removed SPD content:** copy the old class back in from an older tag
   (for example `git show v0.9.4:core/src/.../Foo.java`) into a new file, rather than
   reverting SPD commits.
+- **Patch notes:** a change players can notice adds a line to the in-game notes, see
+  [PATCH_NOTES.md](PATCH_NOTES.md).
 - **One feature per branch/PR**, merged into `master` when it works. Smaller changes,
   easier conflicts.
 - **Merge each SPD release soon after it ships.** Small, frequent merges are much easier

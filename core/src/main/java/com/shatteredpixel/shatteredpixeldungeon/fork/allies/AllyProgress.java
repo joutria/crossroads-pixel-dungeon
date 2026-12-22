@@ -65,6 +65,8 @@ public class AllyProgress {
 	public static final int FORAGE_LEVEL = 3;
 	public static final int PACK_LEVEL = 5;
 	public static final float GEAR_CHANCE = 0.03f;
+	//AllyData.cooldowns: one per skill, then the tree's Last Stand
+	public static final int LAST_STAND_CD = AllySkills.Skill.values().length;
 
 	public static boolean on(){
 		return ForkSettings.on(ForkSettings.Feature.ALLY_PROGRESS);
@@ -91,7 +93,7 @@ public class AllyProgress {
 		if (d == null) return 1f;
 		float m = 1f + 0.06f * (d.lvl - 1);
 		if (d.collar != null) m *= 1.15f + 0.05f * d.collar.buffedLvl();
-		return m;
+		return m * AllyTree.damageMulti(ch);
 	}
 
 	public static int incomingDamage( Char ch, int dmg, Object src ){
@@ -102,7 +104,7 @@ public class AllyProgress {
 		if (d.barding != null && src instanceof Char){
 			taken -= Random.NormalIntRange(0, 2 + 2 * d.barding.buffedLvl());
 		}
-		return Math.max(dmg > 0 ? 1 : 0, Math.round(taken));
+		return AllyTree.incomingDamage(ch, Math.max(dmg > 0 ? 1 : 0, Math.round(taken)), src);
 	}
 
 	public static void mobDied( Mob mob, Object cause ){
@@ -153,6 +155,10 @@ public class AllyProgress {
 		public BondCharm charm;
 		public ArrayList<Item> pack = new ArrayList<>();
 		private int regenTick = 0;
+		//skill tree: learned nodes ("branch:tier"), whether it uses its skills on its own, cooldowns
+		public ArrayList<String> learned = new ArrayList<>();
+		public boolean autoSkills = true;
+		public int[] cooldowns = new int[LAST_STAND_CD + 1];
 
 		public void gainXp( Mob m, int amount ){
 			if (lvl >= MAX_LEVEL) return;
@@ -181,12 +187,15 @@ public class AllyProgress {
 				//foraging from level 3: slow healing away from fights; the bond charm heals faster, always
 				int every = Integer.MAX_VALUE;
 				if (lvl >= FORAGE_LEVEL && m.state != m.HUNTING) every = 10;
+				if (AllyTree.perk(m, AllyTree.Perk.FORAGER) > 0 && m.state != m.HUNTING) every = 5;
 				if (charm != null) every = Math.min(every, Math.max(2, 7 - charm.buffedLvl()));
 				if (every != Integer.MAX_VALUE && ++regenTick >= every){
 					regenTick = 0;
 					target.HP = Math.min(target.HT, target.HP + 1);
 				}
 			}
+			for (int i = 0; i < cooldowns.length; i++) if (cooldowns[i] > 0) cooldowns[i]--;
+			if (target instanceof Mob && target.alignment == Char.Alignment.ALLY) AllyTree.auto((Mob) target, this);
 			spend(TICK);
 			return true;
 		}
@@ -220,6 +229,9 @@ public class AllyProgress {
 			if (barding != null) bundle.put("barding", barding);
 			if (charm != null) bundle.put("charm", charm);
 			bundle.put("pack", pack);
+			bundle.put("learned", learned.toArray(new String[0]));
+			bundle.put("auto_skills", autoSkills);
+			bundle.put("cooldowns", cooldowns);
 		}
 
 		@Override
@@ -233,6 +245,14 @@ public class AllyProgress {
 			pack.clear();
 			if (bundle.contains("pack")){
 				for (Bundlable b : bundle.getCollection("pack")) if (b instanceof Item) pack.add((Item) b);
+			}
+			//older saves have no tree yet: the roots are free and the points wait to be spent
+			learned.clear();
+			if (bundle.contains("learned")) java.util.Collections.addAll(learned, bundle.getStringArray("learned"));
+			autoSkills = !bundle.contains("auto_skills") || bundle.getBoolean("auto_skills");
+			if (bundle.contains("cooldowns")){
+				int[] cd = bundle.getIntArray("cooldowns");
+				System.arraycopy(cd, 0, cooldowns, 0, Math.min(cd.length, cooldowns.length));
 			}
 		}
 	}

@@ -44,7 +44,6 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
-import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
@@ -89,28 +88,16 @@ public class AllySkills {
 		}
 	}
 
+	//the active skills this ally knows (its tree's roots plus what it learned), species first
 	public static ArrayList<Skill> skillsOf( Mob m ){
-		ArrayList<Skill> list = new ArrayList<>();
-		if (m instanceof Pet){
-			switch (((Pet) m).form()){
-				case RAT:        list.add(Skill.BITE); break;
-				case CRAB:       list.add(Skill.SHELL); break;
-				case BAT:        list.add(Skill.SWOOP); break;
-				case SALAMANDER: list.add(Skill.FIRE_BREATH); break;
-				case SPIDER:     list.add(Skill.WEB); break;
-				case SNAKE:      list.add(Skill.VENOM); break;
-			}
-		}
-		if (m instanceof BoneMinion) list.add(Skill.BONE_BURST);
-		list.add(Skill.TAUNT);
-		list.add(Skill.CHARGE);
-		list.add(Skill.SECOND_WIND);
-		return list;
+		return AllyTree.actives(m);
 	}
 
 	public static int cooldown( Mob m, Skill s ){
+		AllyProgress.AllyData d = m.buff(AllyProgress.AllyData.class);
 		AllyOrders.OrderBuff b = m.buff(AllyOrders.OrderBuff.class);
-		return b == null ? 0 : b.cooldowns[s.ordinal()];
+		//older saves kept cooldowns with the orders
+		return Math.max(d == null ? 0 : d.cooldowns[s.ordinal()], b == null ? 0 : b.cooldowns[s.ordinal()]);
 	}
 
 	public static void use( final Mob m, final Skill s ){
@@ -132,22 +119,29 @@ public class AllySkills {
 		}
 	}
 
-	private static void done( Mob m, Skill s ){
-		AllyOrders.orders(m).cooldowns[s.ordinal()] = s.cooldown;
+	static void done( Mob m, Skill s ){
+		AllyProgress.data(m).cooldowns[s.ordinal()] = s.cooldown;
 		if (m.isAlive()){
 			m.forkSpend(1f);
 			if (m.sprite != null && m.sprite.visible) m.sprite.showStatus(CharSprite.NEUTRAL, s.title());
 		}
 	}
 
+	//skills used by the ally on its own stay quiet when the moment passed
+	static boolean quiet = false;
+
+	private static void warn( String msg ){
+		if (!quiet) GLog.w(msg);
+	}
+
 	private static Char enemyAt( int cell, int range, Mob m ){
 		Char ch = Actor.findChar(cell);
 		if (ch == null || ch.alignment != Char.Alignment.ENEMY || !Dungeon.level.heroFOV[cell]){
-			GLog.w(Messages.get(AllySkills.class, "no_target"));
+			warn(Messages.get(AllySkills.class, "no_target"));
 			return null;
 		}
 		if (Dungeon.level.distance(m.pos, cell) > range){
-			GLog.w(Messages.get(AllySkills.class, "too_far"));
+			warn(Messages.get(AllySkills.class, "too_far"));
 			return null;
 		}
 		return ch;
@@ -172,7 +166,7 @@ public class AllySkills {
 			case SECOND_WIND: {
 				int heal = Math.min(m.HT - m.HP, Math.max(1, Math.round(m.HT * 0.35f)));
 				if (heal <= 0){
-					GLog.w(Messages.get(AllySkills.class, "full_hp"));
+					warn(Messages.get(AllySkills.class, "full_hp"));
 					return false;
 				}
 				m.HP += heal;
@@ -199,7 +193,7 @@ public class AllySkills {
 				if (e == null) return false;
 				int spot = landingSpot(m, e);
 				if (spot == -1){
-					GLog.w(Messages.get(AllySkills.class, "no_path"));
+					warn(Messages.get(AllySkills.class, "no_path"));
 					return false;
 				}
 				if (spot != m.pos){
@@ -234,7 +228,7 @@ public class AllySkills {
 			}
 			case FIRE_BREATH: {
 				if (Dungeon.level.distance(m.pos, cell) > 4 || !Dungeon.level.heroFOV[cell]){
-					GLog.w(Messages.get(AllySkills.class, "too_far"));
+					warn(Messages.get(AllySkills.class, "too_far"));
 					return false;
 				}
 				Ballistica path = new Ballistica(m.pos, cell, Ballistica.STOP_SOLID | Ballistica.STOP_TARGET);
@@ -247,7 +241,7 @@ public class AllySkills {
 			}
 			case WEB: {
 				if (Dungeon.level.distance(m.pos, cell) > 5 || !Dungeon.level.heroFOV[cell] || Dungeon.level.solid[cell]){
-					GLog.w(Messages.get(AllySkills.class, "too_far"));
+					warn(Messages.get(AllySkills.class, "too_far"));
 					return false;
 				}
 				GameScene.add(Blob.seed(cell, 20, Web.class));
@@ -279,60 +273,10 @@ public class AllySkills {
 		return bestDist <= 6 ? best : -1;
 	}
 
-	/** The skills window for one ally. */
-	public static class WndAllySkills extends WndOptions {
-
-		private Mob ally;
-		private ArrayList<Skill> skills;
-		//WndOptions builds its buttons inside its constructor, before our fields are set,
-		//so the overridden checks below read the values stashed while building the options
-		private static Mob buildingAlly;
-		private static ArrayList<Skill> buildingSkills;
-
+	/** The skill tree window for one ally (kept under this name for the windows that open it). */
+	public static class WndAllySkills extends WndSkillTree {
 		public WndAllySkills( Mob ally ){
-			this(ally, skillsOf(ally));
-		}
-
-		private WndAllySkills( Mob ally, ArrayList<Skill> skills ){
-			super(ally.sprite(), Messages.titleCase(ally.name()),
-					Messages.get(AllySkills.class, "wnd_body"), labels(ally, skills));
-			this.ally = ally;
-			this.skills = skills;
-		}
-
-		private static String[] labels( Mob m, ArrayList<Skill> skills ){
-			buildingAlly = m;
-			buildingSkills = skills;
-			String[] out = new String[skills.size()];
-			for (int i = 0; i < skills.size(); i++){
-				int cd = cooldown(m, skills.get(i));
-				out[i] = skills.get(i).title() + (cd > 0 ? " (" + Messages.get(AllySkills.class, "turns", cd) + ")" : "");
-			}
-			return out;
-		}
-
-		@Override
-		protected boolean enabled( int index ) {
-			Mob a = ally != null ? ally : buildingAlly;
-			ArrayList<Skill> s = skills != null ? skills : buildingSkills;
-			return cooldown(a, s.get(index)) <= 0;
-		}
-
-		@Override
-		protected boolean hasInfo( int index ) {
-			return true;
-		}
-
-		@Override
-		protected void onInfo( int index ) {
-			Skill s = skills.get(index);
-			String cd = s.cooldown > 0 ? "\n\n" + Messages.get(AllySkills.class, "cooldown", s.cooldown) : "";
-			GameScene.show(new WndOptions(s.title(), s.desc() + cd));
-		}
-
-		@Override
-		protected void onSelect( int index ) {
-			use(ally, skills.get(index));
+			super(ally);
 		}
 	}
 }

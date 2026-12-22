@@ -14,7 +14,7 @@ Base: SPD v4.0.4
   package (`com.shatteredpixel.shatteredpixeldungeon.indev`), the signing key and the desktop save folder
   (`DesktopLauncher.saveTitle`), or players lose their saves and updates. The game finds its repository by
   GitHub id (`ForkUpdates`, `ForkNews`), so renaming the repository is safe.
-- `Messages.getFromBundle` replaces "Shattered" with "Crossroads" in every language's texts, except keys that
+- `Messages.getFromBundle` puts the game's name in place of SPD's (also as Chinese and Korean write it), except in keys that
   start with `fork.` and the two that really are about SPD. SPD's changelogs and credits are untouched.
 - Title: `custom/title_crossroads.png` (hook in `BannerSprites`), built from SPD's own title letters. Icons:
   two crossing stairs in the colours of SPD's chest, `custom/icon_crossroads.png` in the menus.

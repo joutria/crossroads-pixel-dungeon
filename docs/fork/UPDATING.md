@@ -65,16 +65,15 @@ Conflicts only happen where we and SPD edit the same lines. To keep them rare:
   than catching up on several releases at once.
 - Keep a short list of what we changed in `docs/fork/CHANGES.md`.
 
-## Before sharing builds with friends (later)
+## Name and identity
 
-Covered by SPD's own guide, [docs/recommended-changes.md](../recommended-changes.md). In short:
-
-- Change `appName` and `appPackageName` in the root `build.gradle`, so the game has its
-  own name and installs next to official SPD (e.g. `com.joutria.<gamename>`).
-- Change `appDevEmail`, the icons in `android/src/main/res`, and the title banner.
-- Point or disable the update checker (`services/updates/githubUpdates`) and the news feed.
+- The game and the repository are called Crossroads Pixel Dungeon. New texts, links and files use that name;
+  "Shattered Pixel Dungeon" stays only where it means the original game (credits, licence headers, its own
+  patch notes, upstream merges).
+- Never change these old names, or players lose their saves or stop getting updates: the Android package
+  `com.shatteredpixel.shatteredpixeldungeon.indev`, the signing key, the desktop save folder
+  "Shattered Pixel Dungeon INDEV", the preferences name `ShatteredPixelDungeon`, and the second release file
+  `shattered-pixel-dungeon-fork.apk`.
+- Never create another repository called `shattered-pixel-dungeon`: GitHub would stop forwarding the old links.
 - Keep `appVersionCode` at SPD's value or higher; never lower it.
-- Release APKs must be signed with your own key; keep that key safe and out of git,
-  or friends will have to uninstall to update.
-- SPD is GPLv3: anyone you give the APK to is entitled to the source, which this
-  repository already covers.
+- SPD is GPLv3: anyone you give the APK to is entitled to the source, which this repository already covers.

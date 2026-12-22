@@ -1,3 +1,5 @@
-Thank you for the interest, but **this repository does not accept pull requests!** The code here is provided in hopes that others may find it useful for their own projects, not to allow community contribution.
+## Qué cambia
 
-Issue reports of all kinds (bug reports, feature requests, etc.) are welcome.
+## Cómo se ha probado
+
+- [ ] Si el jugador lo nota, lleva su línea en `core/src/main/assets/custom/patch_notes.txt` ([cómo](https://github.com/joutria/crossroads-pixel-dungeon/blob/master/docs/fork/PATCH_NOTES.md))

@@ -40,7 +40,7 @@ It is strongly recommended to use version control to manage your copy of the Sha
 
 If you are using version control, fork this repository using the 'fork' button at the top-right of this web page, so that you have your own copy of the code on GitHub. This requires a github account.
 
-If you do not wish to use version control, press the green 'code' button on [this repository's main page](https://github.com/00-Evan/shattered-pixel-dungeon), and then 'Download ZIP'. Unzip the downloaded zip to any directory on your computer you like.
+If you do not wish to use version control, press the green 'code' button on [this repository's main page](https://github.com/joutria/crossroads-pixel-dungeon), and then 'Download ZIP'. Unzip the downloaded zip to any directory on your computer you like.
 
 ## Opening the Code in Intellij
 

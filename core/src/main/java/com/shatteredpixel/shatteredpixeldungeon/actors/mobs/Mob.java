@@ -599,6 +599,7 @@ public abstract class Mob extends Char {
 	//fork: ally orders need to ask these from outside
 	public boolean canAttackFrom( Char enemy ){ return canAttack(enemy); }
 	public void forkTarget( int cell ){ target = cell; }
+	public int forkTargetCell(){ return target; }
 	public void forkSpend( float time ){ spend(time); }
 	public Char forkEnemy(){ return enemy; }
 
@@ -1872,6 +1873,7 @@ public abstract class Mob extends Char {
 
 				level.mobs.add(ally);
 				ally.state = ally.WANDERING;
+				AllyOrders.arrived(ally); //fork: cells of the last floor mean nothing here
 				
 				if (!candidatePositions.isEmpty()){
 					ally.pos = candidatePositions.remove(0);

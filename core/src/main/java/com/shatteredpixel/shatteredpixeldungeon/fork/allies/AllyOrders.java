@@ -157,6 +157,29 @@ public class AllyOrders {
 		acknowledge(m, "ack_roam");
 	}
 
+	//an ally that comes to another floor (stairs, Stasis, a pet that had fled) forgets every cell it remembers
+	//from the last one: floors have different sizes, so an old cell can be outside the new map
+	public static void arrived( Mob m ){
+		m.forkTarget(-1);
+		OrderBuff b = m.buff(OrderBuff.class);
+		if (b != null){
+			b.cell = -1;
+			if (b.order == Order.HOLD || b.order == Order.GOTO) b.order = Order.FOLLOW;
+		}
+		if (m instanceof DirectableAlly) ((DirectableAlly) m).clearDefensingPos();
+	}
+
+	//ForkHooks.levelSwitched, also when a game is loaded: saves made with a cell outside the map
+	public static void checkCells(){
+		int len = Dungeon.level.length();
+		for (Mob m : Dungeon.level.mobs){
+			if (m.alignment != Char.Alignment.ALLY) continue;
+			OrderBuff b = m.buff(OrderBuff.class);
+			if (m.forkTargetCell() >= len || b != null && b.cell >= len
+					|| m instanceof DirectableAlly && ((DirectableAlly) m).forkDefending() >= len) arrived(m);
+		}
+	}
+
 	//DirectableAlly.Wandering: where a roaming directable ally heads (otherwise the given fallback)
 	public static int roamTarget( Mob m, int fallback ){
 		if (!on()) return fallback;
@@ -164,7 +187,7 @@ public class AllyOrders {
 		if (b == null || b.order != Order.ROAM) return fallback;
 		int loot = AllySenses.target(m);
 		if (loot != -1) return loot;
-		if (b.cell == -1 || b.cell == m.pos || !Dungeon.level.passable[b.cell] || Random.Int(15) == 0){
+		if (b.cell < 0 || b.cell >= Dungeon.level.length() || b.cell == m.pos || !Dungeon.level.passable[b.cell] || Random.Int(15) == 0){
 			b.cell = Dungeon.level.randomDestination(m);
 		}
 		return b.cell == -1 ? fallback : b.cell;

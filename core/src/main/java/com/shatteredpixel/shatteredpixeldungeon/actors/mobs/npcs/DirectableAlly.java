@@ -61,6 +61,8 @@ public class DirectableAlly extends NPC {
 		com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyOrders.directed(this, com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyOrders.Order.FOLLOW, -1, null); //fork: ally orders
 	}
 
+	public int forkDefending(){ return defendingPos; } //fork
+
 	public void followHero(){
 		defendingPos = -1;
 		movingToDefendPos = false;

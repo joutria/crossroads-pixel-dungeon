@@ -30,6 +30,7 @@ No hace falta tocarla por arreglos internos, ajustes pequeños de equilibrio que
 Están en `docs/guia/`, en una carpeta por tipo. Salen del propio juego: sprites ampliados sin suavizar (GIF si se mueven)
 y capturas de pantalla en español.
 
+- En las tablas, la imagen va en la misma celda que su texto: en una celda sola, GitHub la encoge hasta que no se ve.
 - **Sprites:** PNG o GIF con fondo transparente, ampliados un número entero de veces.
 - **Pantallas:** capturas de móvil en vertical, sin el menú de desarrollo.
 - **Regiones:** GIF de una escena con sus enemigos y sin interfaz.

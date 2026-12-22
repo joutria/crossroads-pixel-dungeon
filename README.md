@@ -492,6 +492,17 @@ seguir por el camino normal.
 <tr><td width="52%"><img src="docs/guia/caminos/veil.png" alt="El Velo" width="100%"></td><td valign="top"><b>El Velo</b><br><b>Entrada:</b> Piso 42. Un altar pide un objeto maldito o tres reliquias.<br><b>Dentro:</b> Casi a oscuras. Los braseros son lo único que te protege.<br><img src="docs/guia/enemigos/ShadowLord.gif" alt="Señor de las sombras" width="48"> <b>Señor de las sombras</b>, 320 de vida</td></tr>
 </table>
 
+### Mapa de rutas
+
+Toca el número de piso, junto al diario, para ver el camino que has tomado, los caminos alternos y los pisos que te
+quedan por explorar. Si tocas un piso ya visitado, puedes viajar a él gastando un pergamino de teletransporte, un
+pergamino de pasaje o una baliza de retorno.
+
+<p align="center">
+  <img src="docs/guia/pantallas/route.png" alt="Mapa de rutas con la entrada a las Cisternas inundadas en el piso 2" width="40%">
+  <img src="docs/guia/pantallas/travel.png" alt="Elegir con qué pergamino viajar al piso 3" width="40%">
+</p>
+
 ## El Abismo
 
 <img src="docs/guia/regiones/abyss.gif" alt="Un piso del Abismo, con sus sombras" width="100%">

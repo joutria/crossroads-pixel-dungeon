@@ -28,6 +28,8 @@ import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.ui.CheckBox;
 import com.shatteredpixel.shatteredpixeldungeon.ui.IconButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
@@ -36,6 +38,7 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndMessage;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
+import com.watabou.noosa.Image;
 
 /**
  * The fork's feature switches. The main window lists the feature groups and the dev menu
@@ -45,7 +48,7 @@ import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
 public class WndForkSettings extends Window {
 
 	private static final int WIDTH_P    = 122;
-	private static final int WIDTH_L    = 210;
+	private static final int WIDTH_L    = 224;
 	private static final int TTL_HEIGHT = 16;
 	private static final int BTN_HEIGHT = 16;
 	private static final int GAP        = 1;
@@ -61,7 +64,7 @@ public class WndForkSettings extends Window {
 
 	//WndGame: the same switches without leaving the game
 	public static RedButton menuButton( final Window menu ){
-		RedButton btn = new RedButton( Messages.get(WndForkSettings.class, "title") ){
+		RedButton btn = new RedButton( Messages.get(WndForkSettings.class, "short_title") ){
 			@Override
 			protected void onClick() {
 				menu.hide();
@@ -101,13 +104,7 @@ public class WndForkSettings extends Window {
 			pos = note.bottom() + 2*GAP;
 
 			for (final ForkSettings.Group g : ForkSettings.Group.values()) {
-				RedButton btn = new RedButton( Messages.get(ForkSettings.class, g.key) ){
-					@Override
-					protected void onClick() {
-						super.onClick();
-						ShatteredPixelDungeon.scene().addToFront(new WndForkSettings(g));
-					}
-				};
+				GroupButton btn = new GroupButton(g);
 				btn.setRect((i % cols) * (colWidth + 2), pos + (i / cols) * (BTN_HEIGHT + GAP), colWidth, BTN_HEIGHT);
 				add(btn);
 				i++;
@@ -183,6 +180,75 @@ public class WndForkSettings extends Window {
 		}
 
 		resize( WIDTH, (int)pos );
+	}
+
+	//a group with its icon and how many of its switches are on
+	private static class GroupButton extends RedButton {
+
+		private final ForkSettings.Group group;
+		private final int total;
+		private int on = -1;
+		private RenderedTextBlock count;
+
+		GroupButton( ForkSettings.Group group ){
+			super( Messages.get(ForkSettings.class, group.key) );
+			this.group = group;
+			total = ForkSettings.count(group, false);
+			leftJustify = true;
+			icon(groupIcon(group));
+			count = PixelScene.renderTextBlock(6);
+			add(count);
+		}
+
+		//the group's window opens over this one, so the number changes while this is showing
+		@Override
+		public void update() {
+			super.update();
+			int now = ForkSettings.count(group, true);
+			if (now != on){
+				on = now;
+				count.text(on + "/" + total);
+				count.hardlight(on == total ? 0xAAAAAA : TITLE_COLOR);
+				layout();
+			}
+		}
+
+		@Override
+		protected void layout() {
+			super.layout();
+			if (icon != null){
+				//icons have different widths: names start at the same place
+				icon.x = x + 3 + (16 - icon.width())/2f;
+				PixelScene.align(icon);
+				text.setPos(x + 21, text.top());
+				PixelScene.align(text);
+			}
+			if (count == null) return;
+			count.setPos(right() - count.width() - 4, y + (height - count.height())/2f);
+			PixelScene.align(count);
+		}
+
+		@Override
+		protected void onClick() {
+			super.onClick();
+			ShatteredPixelDungeon.scene().addToFront(new WndForkSettings(group));
+		}
+	}
+
+	private static Image groupIcon( ForkSettings.Group g ){
+		switch (g){
+			case HEROES:    return Icons.get(Icons.TALENT);
+			case GEAR:      return new ItemSprite(ItemSpriteSheet.FORK_HALBERD);
+			case MAGIC:     return new ItemSprite(ItemSpriteSheet.FORK_BOOK_FIRE);
+			case ITEMS:     return Icons.get(Icons.BACKPACK_LRG);
+			case ALLIES:    return new ItemSprite(ItemSpriteSheet.FORK_WHISTLE);
+			case SURVIVAL:  return new ItemSprite(ItemSpriteSheet.TORCH);
+			case ENEMIES:   return Icons.get(Icons.SKULL);
+			case FLOORS:    return Icons.get(Icons.STAIRS);
+			case PATHS:     return Icons.get(Icons.STAIRS_CHASM);
+			case NPCS:      return new ItemSprite(ItemSpriteSheet.GOLD);
+			case INTERFACE: default: return Icons.get(Icons.PREFS);
+		}
 	}
 
 	private static String label( ForkSettings.Feature f ){

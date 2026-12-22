@@ -24,7 +24,7 @@
 Bajas a una mazmorra que cambia en cada partida, buscas el Amuleto de Yendor en el piso 51 y, si mueres, empiezas
 de nuevo. Crossroads parte del Shattered Pixel Dungeon (SPD) oficial, recupera objetos que SPD quitó, reúne ideas de
 otros forks y añade sistemas propios. **Casi todo lo nuevo se puede apagar** con el botón "Contenido nuevo" del menú
-principal.
+principal, donde está ordenado por temas: héroes, equipo, magia, enemigos, pisos...
 
 - **Base actual:** SPD v4.0.4
 - **Plataformas:** Android (APK) y PC de prueba (Windows y Linux)
@@ -64,7 +64,8 @@ principal.
   toda la partida.
 - **Mira la fuerza.** Cada arma y armadura pide una cantidad. Si te falta, fallas más y vas más lento.
 - **Mira el suelo.** El agua apaga el fuego, pero conduce la electricidad. El aceite y la hierba arden.
-- **La guía también está en el juego:** en el diario, en la pestaña de guía, dentro de "Sistemas de Crossroads".
+- **La guía también está en el juego:** en el diario, en la pestaña de guía. Los botones de arriba
+  separan lo básico, tu héroe y compañeros, el equipo y la mazmorra.
 
 ## Héroes
 
@@ -1147,7 +1148,8 @@ Cada versión trae sus **notas de parche** dentro del juego, en "Cambios". La li
    [crossroads-pixel-dungeon.apk](https://github.com/joutria/crossroads-pixel-dungeon/releases/latest/download/crossroads-pixel-dungeon.apk).
 2. Permite "Instalar apps desconocidas" para tu navegador o gestor de archivos y ábrela.
 
-Después el propio juego descarga las versiones nuevas y te deja elegir cuándo instalarlas.
+Después el propio juego descarga las versiones nuevas y te deja elegir cuándo instalarlas. Mientras baja una, el menú
+principal y el de la partida tienen un botón con el porcentaje; tócalo para ver el tamaño, la velocidad y lo que falta.
 
 Se instala **al lado** del SPD oficial (paquete `com.shatteredpixel.shatteredpixeldungeon.indev`), con
 partidas guardadas separadas, así que no pierdes nada del juego original.

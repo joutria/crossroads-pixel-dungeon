@@ -237,20 +237,25 @@ public class WndJournal extends WndTabbed {
 	public static class GuideTab extends Component {
 
 		private ScrollingListPane list;
+		private com.shatteredpixel.shatteredpixeldungeon.fork.ui.ForkGuide.Sections sections; //fork: buttons for the parts of the guide
 		
 		@Override
 		protected void createChildren() {
 			list = new ScrollingListPane();
 			add( list );
+			add( sections = new com.shatteredpixel.shatteredpixeldungeon.fork.ui.ForkGuide.Sections(this::updateList) ); //fork
 		}
 		
 		@Override
 		protected void layout() {
 			super.layout();
-			list.setRect( x, y, width, height);
+			sections.setRect( x, y, width, ITEM_HEIGHT ); //fork
+			list.setRect( x, y + ITEM_HEIGHT + 1, width, height - ITEM_HEIGHT - 1); //fork: was the whole tab
 		}
 		
 		public void updateList(){
+			list.clear(); //fork
+			if (sections.fill(list)) return; //fork: pages for the fork's systems
 			list.addTitle(Document.ADVENTURERS_GUIDE.title());
 
 			for (String page : Document.ADVENTURERS_GUIDE.pageNames()){
@@ -280,9 +285,8 @@ public class WndJournal extends WndTabbed {
 				}
 				list.addItem(item);
 			}
-			com.shatteredpixel.shatteredpixeldungeon.fork.ui.ForkGuide.addTo(list); //fork: pages for the fork's systems
 
-			list.setRect(x, y, width, height);
+			list.scrollTo(0, 0); //fork
 		}
 
 	}
@@ -1098,7 +1102,7 @@ public class WndJournal extends WndTabbed {
 		protected void createChildren() {
 
 			if (Dungeon.hero != null) {
-				btnLocal = new RedButton(Messages.get(this, "this_run")) {
+				btnLocal = new RedButton(Messages.get(this, "this_run"), 8) { //fork: size 8, was cut in Spanish
 					@Override
 					protected void onClick() {
 						super.onClick();
@@ -1109,7 +1113,7 @@ public class WndJournal extends WndTabbed {
 				btnLocal.icon(Icons.BADGES.get());
 				add(btnLocal);
 
-				btnGlobal = new RedButton(Messages.get(this, "overall")) {
+				btnGlobal = new RedButton(Messages.get(this, "overall"), 8) { //fork: size 8
 					@Override
 					protected void onClick() {
 						super.onClick();

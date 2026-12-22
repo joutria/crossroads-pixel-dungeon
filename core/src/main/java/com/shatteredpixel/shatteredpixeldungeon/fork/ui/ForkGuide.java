@@ -42,6 +42,7 @@ public class ForkGuide {
 		PATHS    ( null ),
 		TEMPLE   ( ForkSettings.Feature.TEMPLE ),
 		RIVALS   ( ForkSettings.Feature.RIVAL_BOSSES ),
+		NODS     ( ForkSettings.Feature.NODS ),
 		ABYSS    ( ForkSettings.Feature.ABYSS );
 
 		final ForkSettings.Feature feature;
@@ -69,6 +70,7 @@ public class ForkGuide {
 				case BOOKS:         return new ItemSprite(ItemSpriteSheet.FORK_BOOK_FIRE);
 				case TEMPLE:        return Icons.get(Icons.STAIRS_GRASS);
 				case RIVALS:        return Icons.get(Icons.SKULL);
+				case NODS:          return new ItemSprite(ItemSpriteSheet.NOD_ROPE + 2);
 				case STAFFS:        return new ItemSprite(ItemSpriteSheet.FORK_STAFF_SKELETON);
 				case FAME:          return new ItemSprite(ItemSpriteSheet.GOLD);
 				case ABYSS:         return Icons.get(Icons.STAIRS_CHASM);

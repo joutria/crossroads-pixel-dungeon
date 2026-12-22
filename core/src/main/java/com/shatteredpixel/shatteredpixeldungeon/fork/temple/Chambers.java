@@ -87,7 +87,7 @@ public class Chambers {
 		ArrayList<Kind> all = new ArrayList<>(Arrays.asList(Kind.values()));
 		Random.shuffle(all);
 		while (all.size() > n) all.remove(all.size() - 1);
-		return all;
+		return com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.chambers(all);
 	}
 
 	private int at( int x, int y ){

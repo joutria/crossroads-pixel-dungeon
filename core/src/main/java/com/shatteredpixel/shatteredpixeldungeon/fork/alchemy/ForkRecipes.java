@@ -6,6 +6,8 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyProgress;
 import com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fish;
 import com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem;
 import com.shatteredpixel.shatteredpixeldungeon.fork.fate.Sockets;
+import com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodGear;
+import com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.books.Books;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.spells.Barricade;
@@ -69,7 +71,8 @@ public class ForkRecipes {
 			new FisherStewRecipe(), new CampFeastRecipe(), new CalmTeaRecipe(), new TreatRecipe(), new BaitRecipe(),
 			new OilRecipe(), new BarrelRecipe(), new RecastGems(), new MeltStaff(), new BladeOilRecipe(),
 			new HolyWaterRecipe(), new WeatherRecipe(), new GemCollar(), new MeltGear(), new MeltPiece(),
-			new BookRecipe(), new BarricadeRecipe(), new XRayRecipe(), new EvolutionRecipe()
+			new BookRecipe(), new BarricadeRecipe(), new XRayRecipe(), new EvolutionRecipe(),
+			new ZenithRecipe()
 	};
 
 	//Recipe.findRecipes
@@ -83,7 +86,7 @@ public class ForkRecipes {
 
 	//Recipe.usableInRecipe: equipment that SPD keeps out of the pot; never what you are wearing
 	public static boolean usable( Item item ){
-		return on() && (item instanceof SummonStaff || item instanceof Gear || MeltPiece.piece(item)) && meltable(item);
+		return on() && (item instanceof SummonStaff || item instanceof Gear || MeltPiece.piece(item) || ZenithRecipe.part(item)) && meltable(item);
 	}
 
 	private static boolean meltable( Item item ){
@@ -94,7 +97,7 @@ public class ForkRecipes {
 	public static void skipWorn( ArrayList<Item> found ){
 		for (int i = found.size() - 1; i >= 0; i--){
 			Item item = found.get(i);
-			if ((item instanceof SummonStaff || item instanceof Gear || MeltPiece.piece(item)) && item.isEquipped(Dungeon.hero)) found.remove(i);
+			if ((item instanceof SummonStaff || item instanceof Gear || MeltPiece.piece(item) || ZenithRecipe.part(item)) && item.isEquipped(Dungeon.hero)) found.remove(i);
 		}
 	}
 
@@ -159,6 +162,28 @@ public class ForkRecipes {
 		//what you really get, for recipes with an uncertain result
 		Item make( ArrayList<Item> ingredients ){
 			return sampleOutput(ingredients);
+		}
+	}
+
+	/** Three named melee weapons, melted into the one that remembers them all. */
+	private static class ZenithRecipe extends Parts {
+		{ need = new int[]{ NodGear.Zenith.SWORDS }; cost = 20; features = new ForkSettings.Feature[]{ ForkSettings.Feature.NODS }; }
+
+		static boolean part( Item i ){
+			return ForkSettings.on(ForkSettings.Feature.NODS) && NodGear.Zenith.fits(i);
+		}
+
+		@Override boolean is( int part, Item i ){
+			return part(i) && meltable(i);
+		}
+
+		@Override Item make( ArrayList<Item> ingredients ){
+			Nods.zenithForged();
+			return NodGear.Zenith.of(ingredients);
+		}
+
+		@Override public Item sampleOutput( ArrayList<Item> ingredients ){
+			return NodGear.Zenith.of(ingredients);
 		}
 	}
 

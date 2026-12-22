@@ -176,6 +176,7 @@ public class Placement {
 			boolean npc = m instanceof QuestNPC && !(m instanceof PetDisplay) && !(m instanceof ZoneGates.Altar)
 					&& !(m instanceof com.shatteredpixel.shatteredpixeldungeon.fork.zones.GasPanel)
 					&& !(m instanceof CapturedShopkeeper)
+					&& !(m instanceof com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodProps.Prop)
 					&& !(m instanceof Tamer && inSpecialRoom(level, m.pos));
 			boolean lost = m instanceof LostAdventurer && !((LostAdventurer) m).escorting;
 			if (!npc && !lost || good(level, m.pos)) continue;

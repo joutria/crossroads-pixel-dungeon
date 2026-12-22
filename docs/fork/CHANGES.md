@@ -441,3 +441,16 @@ From ARranged, Cursed and Magic Ling Pixel Dungeon (GPL-3.0), rewritten for this
 - `fork/temple`: `TempleLevel` (branch 8), floors 7-9 and 17-19 or the next new one; `Chambers` has 13 kinds; `TempleThread` always leads out.
 - `fork/rivals`: `RivalBoss` warns with red cells before strong blows; `RivalArena` is branch 8 at depths 5, 15, 20 and 25.
 - `fork/rush` (branch 9, picked with `RushButton`): 19 stages, then endless with `Rush.mult`. A new boss is one line in `STAGES`.
+
+## Nods to famous games (Jose, 2026-12-22: "Perfecto" to the list of 26)
+Items that wink at famous games, with our own names and drawings (never the originals: the repository is public). All in `fork/nods`, switch NODS.
+- `Nods`: the enum of the 26, the draw (two of each level 1-4 per run; level 5 always), state in ForkQuests (`nod_<id>`: 0 out, 1 waiting,
+  2 placed, 3 won; `nodat_<id>` is the display floor it waits for) and every hook. The draw is lazy, so saved runs get theirs on the floors ahead.
+- `NodRooms` places at most one challenge per new main-path floor (`Living.mainFloor`); no room means the next floor. `Dig` lays rooms out from
+  their door and shares the digging with `GasControl.dig`.
+- `NodProps`: things you tap (they may sit in a wall cell: `Dig.faces`) and people. `Placement.onSwitch` leaves `Prop` alone.
+- `NodMobs`: `Foe` scales with `Dungeon.scalingDepth()`; `tough() >= 1` is a mini boss; `prize()` drops the first time.
+- `NodItems` (used, eaten, thrown), `NodGear` (weapons, helmet), `NodRelics` (work from the backpack; `Nods.look` reads the pack once a turn).
+- The diamond pick only digs where rock or already reachable floor lies behind (`DiamondPick.refusal`), so locked and secret rooms stay shut.
+- Sprites: slots 315-346 of `items_custom.png` and `custom/nods.png`; enemies are existing sheets recoloured in `resetColor()`.
+- To add one: a line in `Nod`, its case in `NodRooms.place` (or a hook), its texts (`hint_`, `q_nod_`), and it shows in the dev menu and journal.

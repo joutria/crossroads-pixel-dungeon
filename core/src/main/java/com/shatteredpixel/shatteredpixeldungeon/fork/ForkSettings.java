@@ -226,6 +226,8 @@ public class ForkSettings extends GameSettings {
 		TEMPLE          ( "temple",         true, Group.MODS ),
 		//four bosses from Magic Ling PD, behind their own portals
 		RIVAL_BOSSES    ( "rival_bosses",   true, Group.MODS ),
+		//items that wink at famous games, each behind its own challenge
+		NODS            ( "nods",           true, Group.MODS ),
 		//hired fighters
 		MERCENARIES     ( "mercenaries",    true, Group.FATE ),
 

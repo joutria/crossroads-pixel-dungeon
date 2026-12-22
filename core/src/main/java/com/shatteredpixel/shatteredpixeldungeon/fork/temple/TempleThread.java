@@ -61,6 +61,7 @@ public class TempleThread extends Item {
 		TempleLevel level = (TempleLevel) Dungeon.level;
 		if (ScrollOfTeleportation.teleportToLocation(hero, level.hall())){
 			level.resetBlocks();
+			com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.threadPulled();
 			hero.spendAndNext(1f);
 		}
 	}

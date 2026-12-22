@@ -105,5 +105,6 @@ public class Temple {
 
 	static void finished(){
 		GLog.p(Messages.get(Temple.class, "finished"));
+		com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.templeFinished();
 	}
 }

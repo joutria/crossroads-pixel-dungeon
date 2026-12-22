@@ -77,7 +77,10 @@ public class GasControl {
 		if (!on() || !(level instanceof RegularLevel) || Dungeon.bossLevel()) return;
 		if (!hasGas(level) || panel(level) != null) return;
 		for (int size = 7; size >= 5; size--){
-			if (dig(level, size)) return;
+			int[] room = dig(level, size);
+			if (room == null) continue;
+			furnish(level, room[0] + 1, room[1] + 1, room[0] + size - 2, room[1] + size - 2, level.cellToPoint(room[2]));
+			return;
 		}
 		//no solid rock left to dig into: the panel stands out in the open
 		int cell = QuestNPC.freeCell(level, level.entrance(), 6);
@@ -86,19 +89,11 @@ public class GasControl {
 		if (keeper >= 0) add(level, cell, keeper);
 	}
 
-	//digs a square room (size counts its walls) into solid rock, with a door onto a place the hero can walk to
-	private static boolean dig( Level level, int size ){
+	//digs a square room (size counts its walls) into solid rock, with a door onto a place the hero can walk to.
+	//Gives its left and top walls and its door, or null if there is no room for it
+	public static int[] dig( Level level, int size ){
 		int w = level.width(), h = level.height();
-		boolean[] rock = new boolean[level.length()];
-		for (int i = 0; i < rock.length; i++) rock[i] = level.map[i] == Terrain.WALL || level.map[i] == Terrain.WALL_DECO;
-		//walls that are drawn as something else stay as they are
-		ArrayList<CustomTilemap> drawn = new ArrayList<>(level.customTiles);
-		drawn.addAll(level.customWalls);
-		for (CustomTilemap t : drawn){
-			for (int y = Math.max(0, t.tileY); y < Math.min(h, t.tileY + t.tileH); y++){
-				for (int x = Math.max(0, t.tileX); x < Math.min(w, t.tileX + t.tileW); x++) rock[x + y*w] = false;
-			}
-		}
+		boolean[] rock = rock(level);
 		boolean[] reach = Placement.reachable(level);
 		ArrayList<int[]> spots = new ArrayList<>(); //left, top, door
 		for (int top = 0; top + size <= h; top++){
@@ -115,7 +110,7 @@ public class GasControl {
 				}
 			}
 		}
-		if (spots.isEmpty()) return false;
+		if (spots.isEmpty()) return null;
 		int[] spot = Random.element(spots);
 		int left = spot[0], top = spot[1];
 		for (int y = top + 1; y < top + size - 1; y++){
@@ -124,8 +119,23 @@ public class GasControl {
 		Level.set(spot[2], Terrain.DOOR, level);
 		level.buildFlagMaps();
 		level.cleanWalls();
-		furnish(level, left + 1, top + 1, left + size - 2, top + size - 2, level.cellToPoint(spot[2]));
-		return true;
+		return spot;
+	}
+
+	//plain rock: walls that are not drawn as something else
+	public static boolean[] rock( Level level ){
+		int w = level.width(), h = level.height();
+		boolean[] rock = new boolean[level.length()];
+		for (int i = 0; i < rock.length; i++) rock[i] = level.map[i] == Terrain.WALL || level.map[i] == Terrain.WALL_DECO;
+		//walls that are drawn as something else stay as they are
+		ArrayList<CustomTilemap> drawn = new ArrayList<>(level.customTiles);
+		drawn.addAll(level.customWalls);
+		for (CustomTilemap t : drawn){
+			for (int y = Math.max(0, t.tileY); y < Math.min(h, t.tileY + t.tileH); y++){
+				for (int x = Math.max(0, t.tileX); x < Math.min(w, t.tileX + t.tileW); x++) rock[x + y*w] = false;
+			}
+		}
+		return rock;
 	}
 
 	private static boolean solid( boolean[] rock, int w, int left, int top, int size ){
@@ -136,7 +146,7 @@ public class GasControl {
 	}
 
 	//plain floor the hero can walk to, outside of vaults, shops and the like
-	private static boolean opensTo( Level level, boolean[] reach, int cell ){
+	public static boolean opensTo( Level level, boolean[] reach, int cell ){
 		if (!level.insideMap(cell) || !reach[cell] || !level.passable[cell]) return false;
 		int t = level.map[cell];
 		if (t == Terrain.DOOR || t == Terrain.OPEN_DOOR || QuestNPC.onTransition(level, cell)) return false;

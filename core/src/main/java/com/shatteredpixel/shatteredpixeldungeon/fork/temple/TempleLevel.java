@@ -145,6 +145,7 @@ public class TempleLevel extends Level {
 		Sample.INSTANCE.play(Assets.Sounds.SECRET);
 		GLog.p(Messages.get(TempleLevel.class, "blocks_done"));
 		for (int i = 0; i < 2; i++) drop(Chambers.goodPrize(), blockRoom).sprite.drop();
+		com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.blocksSolved(blockRoom);
 	}
 
 	//the thread puts the blocks back, in case one ended up in a corner

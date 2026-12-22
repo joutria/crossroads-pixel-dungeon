@@ -1350,6 +1350,73 @@ public class ItemSpriteSheet {
 		assignItemRect(FORK_TOKEN_ICON, 10, 10);
 	}
 
+	//fork: the items that wink at famous games (fork/nods)
+	private static final int FORK_NODS            = CUSTOM_THRESHOLD+315;
+	public static final int NOD_MUSHROOM          = FORK_NODS+0;
+	public static final int NOD_CHICKEN           = FORK_NODS+1;
+	public static final int NOD_COLA              = FORK_NODS+2;
+	public static final int NOD_CAP               = FORK_NODS+3;
+	public static final int NOD_BALL              = FORK_NODS+4;
+	public static final int NOD_ARROW             = FORK_NODS+5;
+	public static final int NOD_BOX               = FORK_NODS+6;
+	public static final int NOD_CROWBAR           = FORK_NODS+7;
+	public static final int NOD_PIECE             = FORK_NODS+8;
+	public static final int NOD_PILL              = FORK_NODS+9;
+	public static final int NOD_CUBE              = FORK_NODS+10;
+	public static final int NOD_PASS              = FORK_NODS+11;
+	public static final int NOD_FLASK             = FORK_NODS+12;
+	public static final int NOD_FLASK_EMPTY       = FORK_NODS+13;
+	public static final int NOD_CAKE              = FORK_NODS+14;
+	public static final int NOD_PICK              = FORK_NODS+15;
+	public static final int NOD_SHOUT             = FORK_NODS+16;
+	public static final int NOD_WHIP              = FORK_NODS+17;
+	public static final int NOD_HAT               = FORK_NODS+18;
+	public static final int NOD_DONGFUS           = FORK_NODS+19;
+	public static final int NOD_SWORD             = FORK_NODS+20;
+	public static final int NOD_BUSTER            = FORK_NODS+21;
+	public static final int NOD_CANNON            = FORK_NODS+22;
+	public static final int NOD_GFB               = FORK_NODS+23;
+	public static final int NOD_ROPE              = FORK_NODS+24; //two and three strands follow
+	public static final int NOD_CACAO             = FORK_NODS+27;
+	public static final int NOD_CACAO_GOLD        = FORK_NODS+28;
+	public static final int NOD_OCHRE             = FORK_NODS+29;
+	public static final int NOD_ZENITH            = FORK_NODS+30;
+	public static final int NOD_DOT               = FORK_NODS+31;
+	static {
+		assignItemRect(FORK_NODS+0, 14, 14);
+		assignItemRect(FORK_NODS+1, 16, 15);
+		assignItemRect(FORK_NODS+2, 8, 16);
+		assignItemRect(FORK_NODS+3, 12, 11);
+		assignItemRect(FORK_NODS+4, 14, 14);
+		assignItemRect(FORK_NODS+5, 16, 16);
+		assignItemRect(FORK_NODS+6, 14, 14);
+		assignItemRect(FORK_NODS+7, 12, 16);
+		assignItemRect(FORK_NODS+8, 15, 15);
+		assignItemRect(FORK_NODS+9, 14, 12);
+		assignItemRect(FORK_NODS+10, 14, 14);
+		assignItemRect(FORK_NODS+11, 16, 12);
+		assignItemRect(FORK_NODS+12, 12, 16);
+		assignItemRect(FORK_NODS+13, 12, 16);
+		assignItemRect(FORK_NODS+14, 16, 15);
+		assignItemRect(FORK_NODS+15, 15, 16);
+		assignItemRect(FORK_NODS+16, 16, 14);
+		assignItemRect(FORK_NODS+17, 15, 15);
+		assignItemRect(FORK_NODS+18, 16, 16);
+		assignItemRect(FORK_NODS+19, 12, 16);
+		assignItemRect(FORK_NODS+20, 15, 16);
+		assignItemRect(FORK_NODS+21, 16, 16);
+		assignItemRect(FORK_NODS+22, 16, 11);
+		assignItemRect(FORK_NODS+23, 16, 14);
+		assignItemRect(FORK_NODS+24, 11, 16);
+		assignItemRect(FORK_NODS+25, 16, 16);
+		assignItemRect(FORK_NODS+26, 16, 16);
+		assignItemRect(FORK_NODS+27, 13, 16);
+		assignItemRect(FORK_NODS+28, 13, 16);
+		assignItemRect(FORK_NODS+29, 12, 16);
+		assignItemRect(FORK_NODS+30, 14, 16);
+		assignItemRect(FORK_NODS+31, 10, 10);
+	}
+
 	//for smaller 8x8 icons that often accompany an item sprite
 	public static class Icons {
 

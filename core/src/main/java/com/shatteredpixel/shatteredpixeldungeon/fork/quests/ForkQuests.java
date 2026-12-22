@@ -80,6 +80,7 @@ public class ForkQuests {
 		returnBranch = 0;
 		returnPos = -1;
 		com.shatteredpixel.shatteredpixeldungeon.fork.allies.PetFlight.reset();
+		com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.reset();
 	}
 
 	//every run gets Sister Ash, the Chronicler and the Fallen Echo, plus 2-3 of the other four
@@ -302,6 +303,7 @@ public class ForkQuests {
 	//how an open quest is going: what is left to do, or that it's time to go back
 	private static String state( String q ){
 		if (q.startsWith("oath")) return Oaths.journalText(oathRegion(q));
+		if (q.startsWith("nod_")) return com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.journal(q);
 		if (finished(q)) return "";
 		if (q.equals("chronicler")){
 			EchoShard s = Dungeon.hero == null ? null : Dungeon.hero.belongings.getItem(EchoShard.class);

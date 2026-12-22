@@ -146,6 +146,8 @@ public class WndDevItems extends Window {
 		books.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.spells.WeaponEvolution.class);
 		addGroup(grid, "cat_books", books);
 
+		addGroup(grid, "cat_nods", com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.all());
+
 		addGroup(grid, "cat_pendants", new ArrayList<Class<?>>(Arrays.asList(com.shatteredpixel.shatteredpixeldungeon.fork.items.DragonPendant.ALL)));
 
 		addGroup(grid, "cat_mod_bombs", new ArrayList<Class<?>>(Arrays.asList(

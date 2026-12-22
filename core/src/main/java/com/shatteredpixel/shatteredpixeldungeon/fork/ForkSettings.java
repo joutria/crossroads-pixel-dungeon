@@ -262,6 +262,8 @@ public class ForkSettings extends GameSettings {
 
 		//a blue ring on the floor under allies
 		ALLY_MARKS      ( "ally_marks",     true, Group.INTERFACE ),
+		//a green ring on the floor under the characters you can talk to
+		NPC_MARKS       ( "npc_marks",      true, Group.INTERFACE ),
 		//the map of floors and paths, and travelling from it with teleport items
 		ROUTE_MAP       ( "route_map",      true, Group.INTERFACE ),
 		//level and experience of the items that grow with you, in their window and on their slot

@@ -20,6 +20,11 @@ public class GasPanel extends QuestNPC {
 		spriteClass = Sprite.class;
 	}
 
+	@Override
+	public boolean isObject(){
+		return true;
+	}
+
 	public boolean shut = false;
 	public boolean told = false;
 

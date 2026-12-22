@@ -29,6 +29,11 @@ public class TwinAltar extends QuestNPC {
 		spriteClass = Sprite.class;
 	}
 
+	@Override
+	public boolean isObject(){
+		return true;
+	}
+
 	//items that can trade places: both weapons, both armor, both rings or both wands
 	static int kind( Item i ){
 		if (i == null || !i.isUpgradable() || !i.isIdentified() || i.cursed) return 0;

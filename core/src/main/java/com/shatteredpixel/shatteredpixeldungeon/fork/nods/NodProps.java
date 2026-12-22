@@ -77,6 +77,11 @@ public class NodProps {
 	/** Something you tap. It may be in a wall, so Placement leaves it where it is. */
 	public static abstract class Prop extends QuestNPC {
 
+		@Override
+		public boolean isObject(){
+			return true;
+		}
+
 		protected int frame;
 
 		{

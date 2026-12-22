@@ -333,6 +333,11 @@ public class ZoneGates {
 			spriteClass = NpcSprites.Altar.class;
 		}
 
+		@Override
+		public boolean isObject(){
+			return true;
+		}
+
 		public String zoneId = "";
 
 		protected Zone zone(){

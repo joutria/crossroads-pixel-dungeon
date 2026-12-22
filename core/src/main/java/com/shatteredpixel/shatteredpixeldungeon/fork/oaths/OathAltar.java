@@ -14,6 +14,11 @@ public class OathAltar extends QuestNPC {
 	}
 
 	@Override
+	public boolean isObject(){
+		return true;
+	}
+
+	@Override
 	protected void talk() {
 		Oaths.Oath current = Oaths.active();
 		if (current != null){

@@ -103,6 +103,7 @@ public class ForkHooks {
 		hero.viewDistance = DayNight.heroSight(hero);
 		Oaths.levelSwitched();
 		com.shatteredpixel.shatteredpixeldungeon.fork.allies.PetFlight.comeBack();
+		com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyOrders.checkCells();
 		com.shatteredpixel.shatteredpixeldungeon.fork.quests.StartGift.check(hero);
 		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame.check(hero);
 		com.shatteredpixel.shatteredpixeldungeon.fork.items.Extras.levelSwitched(hero);

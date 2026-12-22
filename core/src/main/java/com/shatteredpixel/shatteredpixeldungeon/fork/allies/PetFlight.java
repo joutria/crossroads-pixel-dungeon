@@ -78,6 +78,8 @@ public class PetFlight {
 			if (cell == -1) continue;
 			p.pos = cell;
 			p.sprite = null;
+			p.state = p.WANDERING;
+			AllyOrders.arrived(p);
 			Dungeon.level.mobs.add(p);
 			Actor.add(p);
 			fled.remove(p);

@@ -31,7 +31,7 @@ public class BlizzardSpirit extends RegionMob {
 		Ballistica trajectory = new Ballistica(pos, enemy.pos, Ballistica.STOP_TARGET);
 		trajectory = new Ballistica(trajectory.collisionPos, trajectory.path.get(Math.min(trajectory.dist + 2, trajectory.path.size() - 1)), Ballistica.MAGIC_BOLT);
 		if (enemy.isAlive()) Buff.affect(enemy, Chill.class, 3f);
-		WandOfBlastWave.throwChar(enemy, trajectory, 2, false, true, this);
+		if (!com.shatteredpixel.shatteredpixeldungeon.fork.elements.GlyphTerrain.anchored(enemy)) WandOfBlastWave.throwChar(enemy, trajectory, 2, false, true, this);
 	}
 
 	public static class Sprite extends RegionSprite {

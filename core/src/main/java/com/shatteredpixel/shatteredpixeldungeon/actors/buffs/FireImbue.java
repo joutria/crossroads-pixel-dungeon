@@ -66,6 +66,11 @@ public class FireImbue extends Buff {
 		left += duration;
 	}
 
+	//fork: turns of protection left
+	public float left() {
+		return left;
+	}
+
 	@Override
 	public boolean act() {
 		if (Dungeon.level.map[target.pos] == Terrain.GRASS) {

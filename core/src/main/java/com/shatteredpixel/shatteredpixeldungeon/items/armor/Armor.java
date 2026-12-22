@@ -852,7 +852,7 @@ public class Armor extends EquipableItem {
 		}
 
 		public String desc() {
-			return Messages.get(this, "desc");
+			return Messages.get(this, "desc") + com.shatteredpixel.shatteredpixeldungeon.fork.elements.GlyphTerrain.note(this); //fork: glyphs against terrain
 		}
 
 		public boolean curse() {

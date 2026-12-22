@@ -475,3 +475,12 @@ Items that wink at famous games, with our own names and drawings (never the orig
   `SpiritArrow.onThrow`; wands through `startZap`, `overloadLevels` and `endZap` in `Wand`.
 - A style is only spent when it hits and its condition is met. Additional blows (`extraBlow`) have weaker enchantments and don't spend empowers.
 - `StyleIndicator` is the button (key V), `WndCombatStyle` its explanation. A new class needs a line in `Style`, its case and its texts.
+
+## Terrain, immunities and glyphs (asked by Jose 2026-12-22)
+- `fork/zones/LavaWalk`: whoever fire can't hurt walks on lava, only on the hero's side. The hero's path counts how long a potion lasts
+  (`turnsLeft`), and allies leave the lava when under 10 turns of protection are left. Enemies path as before.
+- Without the Brimstone glyph in the run (`brimstoneFound`), lava pushes heaps ashore (`washAshore`) and each floor of the Rifts gives an
+  Elixir of Dragon's Blood (ForkQuests `lava_elixir_<depth>`).
+- `fork/elements/GlyphTerrain`, switch `GLYPH_TERRAIN`: Flow against ice and currents, Stone against shoves, Entanglement against mud,
+  Potential against electricity. Allies share these and the hero's immunity to blobs, burning, cold and corrosion (hook in `Char.isImmune`).
+  A new terrain should ask it before harming a char.

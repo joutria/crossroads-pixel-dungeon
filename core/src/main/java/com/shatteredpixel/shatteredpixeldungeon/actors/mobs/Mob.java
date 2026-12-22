@@ -306,6 +306,7 @@ public abstract class Mob extends Char {
 
 		//fork: special enemies step out of hazards or run for water when burning
 		int hazardStep = HazardAI.escapeStep(this);
+		if (hazardStep == -1) hazardStep = com.shatteredpixel.shatteredpixeldungeon.fork.zones.LavaWalk.escapeStep(this);
 		if (hazardStep != -1){
 			enemySeen = enemyInFOV;
 			int oldPos = pos;
@@ -621,7 +622,7 @@ public abstract class Mob extends Char {
 				if (!Dungeon.level.avoid[cell]){
 					return false;
 				}
-			} else {
+			} else if (!com.shatteredpixel.shatteredpixeldungeon.fork.zones.LavaWalk.open(this, cell)) { //fork: allies on lava
 				return false;
 			}
 		}

@@ -256,7 +256,8 @@ public abstract class Char extends Actor {
 
 		//don't allow char to swap onto hazard unless they're flying
 		//you can swap onto a hazard though, as you're not the one instigating the swap
-		if (!Dungeon.level.passable[pos] && !c.flying){
+		if (!Dungeon.level.passable[pos] && !c.flying
+				&& !com.shatteredpixel.shatteredpixeldungeon.fork.zones.LavaWalk.open(c, pos)){ //fork: lava is safe if fire can't hurt you
 			return true;
 		}
 
@@ -1415,7 +1416,7 @@ public abstract class Char extends Actor {
 				return true;
 			}
 		}
-		return false;
+		return com.shatteredpixel.shatteredpixeldungeon.fork.elements.GlyphTerrain.immune(this, effect); //fork: glyphs against terrain, shared with allies
 	}
 
 	//similar to isImmune, but only factors in damage.

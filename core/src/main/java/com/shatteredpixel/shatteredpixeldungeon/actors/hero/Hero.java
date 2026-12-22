@@ -1894,7 +1894,7 @@ public class Hero extends Char {
 					passable[i] = p[i] && (v[i] || m[i]);
 				}
 
-				PathFinder.Path newpath = com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllySwap.heroPath(this, target, passable, fieldOfView); //fork: path through allies
+				PathFinder.Path newpath = com.shatteredpixel.shatteredpixeldungeon.fork.zones.LavaWalk.heroPath(this, target, passable, fieldOfView); //fork: path through allies, and lava if immune
 				if (newpath != null && path != null && newpath.size() > 2*path.size()){
 					path = null;
 				} else {

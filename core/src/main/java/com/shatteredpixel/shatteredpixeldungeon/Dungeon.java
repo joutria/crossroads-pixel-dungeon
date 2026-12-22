@@ -1081,6 +1081,7 @@ public class Dungeon {
 
 		ch.modifyPassable(passable);
 		HazardAI.modifyPassable(ch, passable); //fork: enemies avoid harmful blobs
+		com.shatteredpixel.shatteredpixeldungeon.fork.zones.LavaWalk.modifyPassable(ch, passable); //fork: lava is no obstacle if fire can't hurt you
 
 		if (chars) {
 			for (Char c : Actor.chars()) {

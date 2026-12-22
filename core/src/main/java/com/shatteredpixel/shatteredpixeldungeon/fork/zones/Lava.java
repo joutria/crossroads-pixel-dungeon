@@ -60,7 +60,7 @@ public class Lava extends Blob {
 						cool(cell);
 						continue;
 					}
-					if (!ch.isImmune(Burning.class) && !ch.isImmune(Fire.class)){
+					if (!LavaWalk.safe(ch)){
 						ch.damage(Random.NormalIntRange(3, 6 + Dungeon.scalingDepth()/2), this);
 						if (ch == Dungeon.hero && !ch.isAlive()){
 							GLog.n(Messages.get(this, "ondeath"));
@@ -69,7 +69,7 @@ public class Lava extends Blob {
 					}
 				}
 				Heap heap = level.heaps.get(cell);
-				if (heap != null){
+				if (heap != null && (LavaWalk.brimstoneFound() || !LavaWalk.washAshore(heap, this))){
 					heap.burn();
 					//anything that doesn't burn sinks
 					if (level.heaps.get(cell) != null){
@@ -110,6 +110,6 @@ public class Lava extends Blob {
 
 	@Override
 	public String tileDesc() {
-		return Messages.get(this, "desc");
+		return Messages.get(this, LavaWalk.brimstoneFound() ? "desc" : "desc_gentle");
 	}
 }

@@ -65,7 +65,7 @@ public class Ice extends Blob {
 		HashMap<Integer, Integer> seen = new HashMap<>();
 		for (Char ch : Actor.chars()){
 			seen.put(ch.id(), ch.pos);
-			if (cur[ch.pos] <= 0 || ch.flying || ch.isImmune(Frost.class) || ch.paralysed > 0) continue;
+			if (cur[ch.pos] <= 0 || ch.flying || ch.isImmune(Frost.class) || ch.paralysed > 0 || GlyphTerrain.sureFooted(ch)) continue;
 			Integer prev = lastPos.get(ch.id());
 			if (prev != null && prev != ch.pos && Random.Float() < SLIP_CHANCE){
 				Paralysis.prolong(ch, Paralysis.class, 1f);

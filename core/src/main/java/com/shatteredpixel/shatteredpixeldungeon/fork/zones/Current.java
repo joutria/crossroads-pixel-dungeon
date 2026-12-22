@@ -41,6 +41,7 @@ public class Current extends Blob {
 			if (ch.pos < 0 || cur[ch.pos] <= 0 || ch.flying || !ch.isAlive()) continue;
 			if (ch instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Piranha
 					|| ch instanceof EelMother || ch instanceof ElectricEel) continue;
+			if (com.shatteredpixel.shatteredpixeldungeon.fork.elements.GlyphTerrain.sureFooted(ch)) continue;
 			Buff.prolong(ch, Slow.class, 1f);
 		}
 	}

@@ -33,13 +33,13 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.ForkMobSprite;
 public class Sprites {
 
 	private static abstract class ShadowSprite extends ForkMobSprite {
-		protected float tone = 0.45f;
+		protected float tone = 0.7f;
 
 		//keeps the tint after a flash
 		@Override
 		public void resetColor(){
 			super.resetColor();
-			hardlight(tone, tone, tone + 0.1f);
+			hardlight(tone, tone, tone + 0.15f);
 		}
 
 		@Override
@@ -60,7 +60,7 @@ public class Sprites {
 		public Phantom(){
 			super();
 			setup(Assets.Sprites.WRAITH, 14, 15, f(0, 1), 5, f(0, 1), f(0, 2, 3), f(0, 4, 5, 6, 7));
-			tone = 0.6f;
+			tone = 0.85f;
 			resetColor();
 		}
 	}
@@ -88,7 +88,7 @@ public class Sprites {
 			super();
 			boltType = MagicMissile.SHADOW;
 			setup("custom/mods/drake.png", 16, 16, f(0, 1), 10, f(0, 2, 3), f(4, 5, 6, 7, 0), f(8, 9, 10, 11));
-			tone = 0.9f;
+			tone = 1f;
 			resetColor();
 		}
 	}
@@ -97,7 +97,7 @@ public class Sprites {
 		public Nightmare(){
 			super();
 			setup(Assets.Sprites.WRAITH, 14, 15, f(0, 1), 5, f(0, 1), f(0, 2, 3), f(0, 4, 5, 6, 7));
-			tone = 0.3f;
+			tone = 0.55f;
 			scale.set(1.6f);
 			resetColor();
 		}
@@ -108,7 +108,7 @@ public class Sprites {
 			super();
 			setup(Assets.Sprites.SPAWNER, 16, 16, f(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15), 8, f(0), f(0), f(0));
 			perspectiveRaise = 8/16f;
-			tone = 0.5f;
+			tone = 0.75f;
 			resetColor();
 		}
 

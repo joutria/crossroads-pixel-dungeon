@@ -58,6 +58,7 @@ public class Recruiter extends QuestNPC {
 	protected void talk(){
 		final Mercenary.Kind[] kinds = Mercenary.Kind.values();
 		String[] opts = new String[kinds.length + 1];
+		final boolean[] can = new boolean[kinds.length];
 		for (int i = 0; i < kinds.length; i++){
 			String name = Messages.titleCase(Messages.get(Mercenary.class, kinds[i].key()));
 			opts[i] = kinds[i].rank > Fame.rank() && Fame.on()
@@ -65,8 +66,17 @@ public class Recruiter extends QuestNPC {
 					: txt("offer", name, Mercenary.price(kinds[i]));
 		}
 		opts[kinds.length] = txt("bye");
+		for (int i = 0; i < kinds.length; i++){
+			can[i] = (!Fame.on() || kinds[i].rank <= Fame.rank()) && Mercenary.count() < Mercenary.limit() && Dungeon.gold >= Mercenary.price(kinds[i]);
+		}
 		GameScene.show(new WndOptions(sprite(), Messages.titleCase(name()),
 				txt("intro") + "\n\n" + txt("terms", Mercenary.count(), Mercenary.limit(), Dungeon.gold), opts){
+			//called while the window is being made: may only use captured variables
+			@Override
+			protected boolean enabled( int index ){
+				return index >= can.length || can[index];
+			}
+
 			@Override
 			protected boolean hasInfo( int index ){
 				return index < Mercenary.Kind.values().length;

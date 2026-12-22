@@ -222,7 +222,8 @@ public abstract class Level implements Bundlable {
 		Random.pushGenerator( Dungeon.seedCurDepth() );
 
 		//TODO maybe just make this part of RegularLevel?
-		if (!Dungeon.bossLevel() && Dungeon.branch == 0) {
+		//fork: the new regions and the Abyss are floors of the descent too, with their own food and upgrades
+		if (!Dungeon.bossLevel() && (Dungeon.branch == 0 || com.shatteredpixel.shatteredpixeldungeon.fork.ForkWorld.onDescent())) {
 
 			addItemToSpawn(Generator.random(Generator.Category.FOOD));
 

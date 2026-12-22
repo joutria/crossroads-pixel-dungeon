@@ -238,6 +238,11 @@ public class ForkWorld {
 		}
 	}
 
+	//floors on the way down that are not SPD's own
+	public static boolean onDescent(){
+		return ForkRegions.inRegion() || Abyss.in();
+	}
+
 	//Every way down has its own way back up, and the alternate path's stairs look a bit different
 	//(tinted towards the zone's colour, with its particles on the alternate floors):
 	// - an alternate floor's own stairs: tinted, with particles;

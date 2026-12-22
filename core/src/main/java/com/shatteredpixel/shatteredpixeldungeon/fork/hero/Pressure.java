@@ -70,6 +70,7 @@ public class Pressure extends Buff {
 
 	public void add( float amount ){
 		if (!active()) return;
+		if (amount > 0 && target.buff(com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkFoods.Calm.class) != null) return;
 		boolean wasNervous = value >= NERVOUS;
 		value = Math.max(0, Math.min(BREAKING, value + amount));
 		if (!wasNervous && value >= NERVOUS && target == Dungeon.hero){

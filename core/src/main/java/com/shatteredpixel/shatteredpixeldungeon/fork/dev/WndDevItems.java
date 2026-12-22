@@ -145,6 +145,19 @@ public class WndDevItems extends Window {
 				com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs.ShockBomb.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs.DemolitionBomb.class)));
 
+		addGroup(grid, "cat_alchemy", new ArrayList<Class<?>>(Arrays.asList(
+				com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkFoods.FisherStew.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkFoods.CampFeast.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkFoods.CalmTea.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.SpeciesTreat.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.PoisonedBait.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.OilFlask.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.PortableBarrel.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.PactSap.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.BladeOil.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.HolyWater.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.WeatherBottle.class)));
+
 		addGroup(grid, "cat_fork", new ArrayList<Class<?>>(Arrays.asList(
 				EyesOfElder.class, PotionOfMight.class, ScrollOfMagicalInfusion.class, Relic.class,
 				Lantern.class, CeremonialDagger.class,

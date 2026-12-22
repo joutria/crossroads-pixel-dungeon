@@ -82,7 +82,7 @@ public class Living {
 	//Mob.damage, after the damage is dealt
 	public static void mobDamaged( Mob mob, Object src ){
 		BeastBait.Lured lured = mob.buff(BeastBait.Lured.class);
-		if (lured != null) lured.detach();
+		if (lured != null && !(lured.poisoned && src instanceof com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Poison)) lured.detach();
 		Peaceful peace = Peaceful.of(mob);
 		if (peace != null) peace.provoke();
 	}

@@ -370,3 +370,16 @@ Code in `fork/route/`, switch ROUTE_MAP (Interface). Opens from the floor number
   their floors. A new path or region must be added to `RouteMap.above` and drawn in `WndRouteMap`.
 - `MapTravel`: travel to a visited floor for one scroll of teleportation, scroll of passage or beacon of returning. Not
   from a locked floor, the mine, the vault or while carrying the Amulet, and never into quest areas or echoes.
+
+## Alchemy recipes (Jose, 2026-12-22: "Las 14 de una vez")
+Code in `fork/alchemy/`, switch ALCHEMY (Items). Works in runs already in progress. Icons: slots 224-244 of `items_custom.png`.
+- `ForkRecipes`: the 14 recipes (`ALL`) and their page in the alchemy guide (`guide()`, a tenth button in
+  `WndJournal.AlchemyTab`). It isn't a page of `Document.ALCHEMY_GUIDE`, because those drop in the dungeon and count for
+  badges. Each recipe also needs the switches of the systems it uses. SPD hooks: `Recipe.findRecipes`,
+  `Recipe.usableInRecipe`, `AlchemyScene.populate`, `QuickRecipe.getRecipes`.
+- Summoning staffs, helmets and shields can go in the pot, but never worn, cursed or possibly cursed.
+- Pact sap raises a staff to +3 (`SummonStaff.sapLevels`): it only counts in `buffedLvl`, and real upgrades replace it.
+- Blade oil acts as a grade 2 gem for 50 hits, and does nothing for a gem kind the weapon already has. It shares
+  `Sockets.proc` with weapon gems and with collars that carry a gem (`AllyProgress.attackProc`).
+- Weather bottle: `FloorWeather.brew` keeps kind, floor and end turn in `ForkQuests`, and wins over the schedule.
+- `PortableBarrel.Placed` can be picked up again, so it never blocks a corridor, and opens cracked walls like a bomb.

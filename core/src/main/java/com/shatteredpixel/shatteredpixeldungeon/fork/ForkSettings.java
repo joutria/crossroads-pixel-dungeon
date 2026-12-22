@@ -182,6 +182,8 @@ public class ForkSettings extends GameSettings {
 		THROWN_MELEE    ( "thrown_melee",   true, Group.MODS ),
 		//five wands from Summoning PD
 		SUMMONING_WANDS ( "summoning_wands", true, Group.MODS ),
+		//fourteen more recipes for the alchemy pot
+		ALCHEMY         ( "alchemy",        true, Group.ITEMS ),
 		//web, shock, dizzy and demolition bombs
 		MOD_BOMBS       ( "mod_bombs",      true, Group.MODS ),
 		//fifteen staffs that call creatures, from Summoning PD

@@ -789,6 +789,7 @@ public class AlchemyScene extends PixelScene {
 		for (Item finding : toFind){
 			int needed = finding.quantity();
 			ArrayList<Item> found = inventory.getAllSimilar(finding);
+			com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkRecipes.skipWorn(found); //fork: never melt worn gear
 			while (!found.isEmpty() && needed > 0){
 				Item detached;
 				if (finding instanceof LiquidMetal || finding instanceof MissileWeapon) {

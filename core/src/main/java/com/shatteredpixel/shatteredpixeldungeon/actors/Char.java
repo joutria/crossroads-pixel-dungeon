@@ -732,6 +732,7 @@ public abstract class Char extends Actor {
 		for (ChampionEnemy buff : buffs(ChampionEnemy.class)){
 			buff.onAttackProc( enemy );
 		}
+		damage = com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyProgress.attackProc(this, enemy, damage); //fork: collars with a gem
 		return damage;
 	}
 	

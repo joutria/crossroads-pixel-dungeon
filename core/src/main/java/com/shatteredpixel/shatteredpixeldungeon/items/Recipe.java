@@ -251,10 +251,12 @@ public abstract class Recipe {
 			}
 		}
 		
+		com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkRecipes.find(ingredients, result); //fork: our own recipes
 		return result;
 	}
 	
 	public static boolean usableInRecipe(Item item){
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkRecipes.usable(item)) return true; //fork: staffs, helmets and shields can be melted
 		//only upgradeable thrown weapons and wands allowed among equipment items
 		if (item instanceof EquipableItem){
 			return item.cursedKnown && !item.cursed &&

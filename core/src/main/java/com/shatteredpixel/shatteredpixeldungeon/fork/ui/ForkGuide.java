@@ -25,6 +25,7 @@ public class ForkGuide {
 		NIGHT    ( ForkSettings.Feature.DAY_NIGHT ),
 		ELEMENTS ( ForkSettings.Feature.ELEMENT_COMBOS ),
 		GEMS     ( ForkSettings.Feature.GEMS ),
+		ALCHEMY  ( ForkSettings.Feature.ALCHEMY ),
 		RELICS   ( ForkSettings.Feature.RELICS_BLESSING ),
 		OATHS    ( ForkSettings.Feature.OATHS ),
 		ALLIES   ( ForkSettings.Feature.ALLY_ORDERS ),
@@ -49,6 +50,7 @@ public class ForkGuide {
 				case NIGHT:         return new ItemSprite(ItemSpriteSheet.TORCH);
 				case ELEMENTS:      return new ItemSprite(ItemSpriteSheet.POTION_CRIMSON);
 				case GEMS:          return new ItemSprite(ItemSpriteSheet.FORK_GEM_RUBY);
+				case ALCHEMY:       return new ItemSprite(ItemSpriteSheet.FORK_FISHER_STEW);
 				case RELICS:        return new ItemSprite(ItemSpriteSheet.FORK_RELIC);
 				case OATHS:         return QuestIcons.icon("oath");
 				case ALLIES:        return new ItemSprite(ItemSpriteSheet.FORK_WHISTLE);

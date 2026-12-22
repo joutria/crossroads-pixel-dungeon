@@ -8,6 +8,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Chill;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Poison;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SparkParticle;
+import com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.BladeOil;
 import com.shatteredpixel.shatteredpixeldungeon.fork.elements.ElementWeakness;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
@@ -271,37 +272,44 @@ public class Sockets {
 	}
 
 	public static int attackProc( Hero hero, Char enemy, int damage ){
+		if (enemy == null) return damage;
 		Item w = hero.belongings.weapon();
-		if (!(w instanceof Weapon) || gems(w).isEmpty() || enemy == null || !enemy.isAlive()) return damage;
-		for (Gem.Kind k : Gem.Kind.values()){
-			int s = strength(w, k);
-			if (s == 0) continue;
-			if (Random.Int(100) >= procChance(s)) continue;
-			float mult = resonates(w, k) ? 2f : 1f;
-			int depthBonus = Dungeon.scalingDepth() / 3;
-			switch (k){
-				case RUBY:
-					if (!Dungeon.level.water[enemy.pos]) Buff.affect(enemy, Burning.class).reignite(enemy);
-					if (mult > 1f) enemy.damage(Random.NormalIntRange(1, 2 + depthBonus), new Burning());
-					break;
-				case SAPPHIRE:
-					Buff.prolong(enemy, Chill.class, (1 + 2 * s) * mult);
-					break;
-				case EMERALD:
-					Buff.affect(enemy, Poison.class).extend((1 + s + depthBonus) * mult);
-					break;
-				case TOPAZ:
-					damage += Math.round(Random.NormalIntRange(1, 2 + s + depthBonus) * mult);
-					if (enemy.sprite != null) enemy.sprite.centerEmitter().burst(SparkParticle.FACTORY, 4);
-					break;
-				case AMETHYST:
-					if (hero.HP < hero.HT){
-						int heal = Math.max(1, Math.round(damage * Math.min(0.5f, 0.1f * s * mult)));
-						hero.HP = Math.min(hero.HT, hero.HP + heal);
-						hero.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(heal));
-					}
-					break;
+		if (w instanceof Weapon && !gems(w).isEmpty()){
+			for (Gem.Kind k : Gem.Kind.values()){
+				int s = strength(w, k);
+				if (s > 0) damage = proc(hero, enemy, damage, k, s, resonates(w, k));
 			}
+		}
+		return BladeOil.attackProc(hero, enemy, damage);
+	}
+
+	//one gem effect's chance on a hit, for the hero's weapon, blade oils and allies' collars
+	public static int proc( Char attacker, Char enemy, int damage, Gem.Kind k, int s, boolean resonance ){
+		if (!enemy.isAlive() || Random.Int(100) >= procChance(s)) return damage;
+		float mult = resonance ? 2f : 1f;
+		int depthBonus = Dungeon.scalingDepth() / 3;
+		switch (k){
+			case RUBY:
+				if (!Dungeon.level.water[enemy.pos]) Buff.affect(enemy, Burning.class).reignite(enemy);
+				if (mult > 1f) enemy.damage(Random.NormalIntRange(1, 2 + depthBonus), new Burning());
+				break;
+			case SAPPHIRE:
+				Buff.prolong(enemy, Chill.class, (1 + 2 * s) * mult);
+				break;
+			case EMERALD:
+				Buff.affect(enemy, Poison.class).extend((1 + s + depthBonus) * mult);
+				break;
+			case TOPAZ:
+				damage += Math.round(Random.NormalIntRange(1, 2 + s + depthBonus) * mult);
+				if (enemy.sprite != null) enemy.sprite.centerEmitter().burst(SparkParticle.FACTORY, 4);
+				break;
+			case AMETHYST:
+				if (attacker.HP < attacker.HT){
+					int heal = Math.max(1, Math.round(damage * Math.min(0.5f, 0.1f * s * mult)));
+					attacker.HP = Math.min(attacker.HT, attacker.HP + heal);
+					if (attacker.sprite != null) attacker.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(heal));
+				}
+				break;
 		}
 		return damage;
 	}

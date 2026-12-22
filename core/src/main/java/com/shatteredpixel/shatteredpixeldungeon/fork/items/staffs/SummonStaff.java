@@ -68,6 +68,28 @@ public abstract class SummonStaff extends MeleeWeapon {
 
 	public abstract Summon kind();
 
+	//pact sap raises a staff up to this level; as real upgrades come in, they take the place of the sap
+	public static final int MAX_SAP = 3;
+	private int sap = 0;
+
+	public int sapLevels(){
+		return Math.min(sap, Math.max(0, MAX_SAP - level()));
+	}
+
+	public void addSap(){
+		sap = sapLevels() + 1;
+	}
+
+	//transmuting keeps it
+	public void copySap( SummonStaff from ){
+		sap = from.sap;
+	}
+
+	@Override
+	public int buffedLvl(){
+		return super.buffedLvl() + sapLevels();
+	}
+
 	@Override
 	public int min( int lvl ){
 		return tier + lvl/2;
@@ -261,6 +283,7 @@ public abstract class SummonStaff extends MeleeWeapon {
 		s.append(" ").append(Messages.get(SummonStaff.class, k.planted() ? "stays_planted" : "stays", k.lifetime()));
 		if (Dungeon.hero != null) s.append("\n\n").append(Messages.get(SummonStaff.class, "room",
 				Messages.decimalFormat("#.#", k.cost), Messages.decimalFormat("#.#", used()), Messages.decimalFormat("#.#", capacity(Dungeon.hero))));
+		if (sapLevels() > 0) s.append("\n\n").append(Messages.get(SummonStaff.class, "sap", sapLevels()));
 		return s.toString();
 	}
 
@@ -279,16 +302,19 @@ public abstract class SummonStaff extends MeleeWeapon {
 	}
 
 	private static final String CHARGE = "summon_charge";
+	private static final String SAP = "pact_sap";
 
 	@Override
 	public void storeInBundle( Bundle bundle ){
 		super.storeInBundle(bundle);
 		bundle.put(CHARGE, charge);
+		bundle.put(SAP, sap);
 	}
 
 	@Override
 	public void restoreFromBundle( Bundle bundle ){
 		super.restoreFromBundle(bundle);
 		charge = bundle.getFloat(CHARGE);
+		sap = bundle.getInt(SAP);
 	}
 }

@@ -10,7 +10,7 @@ deja vieja, el mismo PR la actualiza.
 | Héroes o subclases | "Héroes" y los números de la portada |
 | Regiones, pisos, jefes o enemigos (también su vida o su debilidad) | "El descenso", la tabla de regiones y "El Abismo" |
 | Zonas opcionales, cómo se abren o el mapa de rutas | "Caminos alternos" |
-| Gemas, equipo, conjuntos, bastones, varitas, bombas, armas o artefactos | "Equipo y objetos" |
+| Gemas, equipo, recetas de alquimia, conjuntos, bastones, varitas, bombas, armas o artefactos | "Equipo y objetos" |
 | Mascotas, órdenes, mercenarios o NPC | "Mascotas y aliados" y "Personajes" |
 | Elementos, clima, presión, juramentos, fama, maestrías o bestiario | "Una mazmorra viva" |
 | El aspecto de una pantalla que sale en la guía | Su captura en `docs/guia/pantallas/` |

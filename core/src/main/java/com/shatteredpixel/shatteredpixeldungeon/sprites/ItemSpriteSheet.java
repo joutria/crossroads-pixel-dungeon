@@ -1178,6 +1178,47 @@ public class ItemSpriteSheet {
 		assignItemRect(FORK_ARBALEST, 15, 15);
 	}
 
+	//fork: results of our alchemy recipes, rows 15 and 16 of custom/items_custom.png: SPD's own art in other colors
+	private static final int FORK_ALCHEMY         = CUSTOM_THRESHOLD+224;
+	public static final int FORK_FISHER_STEW      = FORK_ALCHEMY+0;
+	public static final int FORK_CAMP_FEAST       = FORK_ALCHEMY+1;
+	public static final int FORK_CALM_TEA         = FORK_ALCHEMY+2;
+	public static final int FORK_TREAT_CRAB       = FORK_ALCHEMY+3;
+	public static final int FORK_TREAT_BAT        = FORK_ALCHEMY+4;
+	public static final int FORK_TREAT_SALAMANDER = FORK_ALCHEMY+5;
+	public static final int FORK_TREAT_SPIDER     = FORK_ALCHEMY+6;
+	public static final int FORK_POISONED_BAIT    = FORK_ALCHEMY+7;
+	public static final int FORK_OIL_FLASK        = FORK_ALCHEMY+8;
+	public static final int FORK_PORTABLE_BARREL  = FORK_ALCHEMY+9;
+	public static final int FORK_RANDOM_GEM       = FORK_ALCHEMY+10;
+	public static final int FORK_PACT_SAP         = FORK_ALCHEMY+11;
+	public static final int FORK_BLADE_OIL        = FORK_ALCHEMY+12; //5, in the order of Gem.Kind
+	public static final int FORK_HOLY_WATER       = FORK_ALCHEMY+17;
+	public static final int FORK_WEATHER_BOTTLE   = FORK_ALCHEMY+18; //3: humid, dry, fog
+	static {
+		assignItemRect(FORK_ALCHEMY+0, 13, 7);
+		assignItemRect(FORK_ALCHEMY+1, 16, 11);
+		assignItemRect(FORK_ALCHEMY+2, 9, 11);
+		assignItemRect(FORK_ALCHEMY+3, 16, 12);
+		assignItemRect(FORK_ALCHEMY+4, 16, 12);
+		assignItemRect(FORK_ALCHEMY+5, 16, 12);
+		assignItemRect(FORK_ALCHEMY+6, 16, 12);
+		assignItemRect(FORK_ALCHEMY+7, 15, 11);
+		assignItemRect(FORK_ALCHEMY+8, 12, 14);
+		assignItemRect(FORK_ALCHEMY+9, 12, 14);
+		assignItemRect(FORK_ALCHEMY+10, 10, 10);
+		assignItemRect(FORK_ALCHEMY+11, 12, 11);
+		assignItemRect(FORK_ALCHEMY+12, 8, 15);
+		assignItemRect(FORK_ALCHEMY+13, 8, 15);
+		assignItemRect(FORK_ALCHEMY+14, 8, 15);
+		assignItemRect(FORK_ALCHEMY+15, 8, 15);
+		assignItemRect(FORK_ALCHEMY+16, 8, 15);
+		assignItemRect(FORK_ALCHEMY+17, 7, 16);
+		assignItemRect(FORK_ALCHEMY+18, 12, 14);
+		assignItemRect(FORK_ALCHEMY+19, 12, 14);
+		assignItemRect(FORK_ALCHEMY+20, 12, 14);
+	}
+
 	//for smaller 8x8 icons that often accompany an item sprite
 	public static class Icons {
 

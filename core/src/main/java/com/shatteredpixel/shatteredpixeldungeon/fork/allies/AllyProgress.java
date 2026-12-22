@@ -33,6 +33,9 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.fork.classes.BoneMinion;
+import com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem;
+import com.shatteredpixel.shatteredpixeldungeon.fork.fate.Sockets;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
@@ -93,6 +96,14 @@ public class AllyProgress {
 		float m = 1f + 0.06f * (d.lvl - 1);
 		if (d.collar != null) m *= 1.15f + 0.05f * d.collar.buffedLvl();
 		return m * AllyTree.damageMulti(ch);
+	}
+
+	//Char.attackProc
+	public static int attackProc( Char ch, Char enemy, int damage ){
+		if (ch.alignment != Char.Alignment.ALLY || !(ch instanceof Mob) || !on() || !Gem.on()) return damage;
+		AllyData d = ch.buff(AllyData.class);
+		if (d == null || d.collar == null || d.collar.gem == null) return damage;
+		return Sockets.proc(ch, enemy, damage, d.collar.gem, d.collar.grade, false);
 	}
 
 	public static int incomingDamage( Char ch, int dmg, Object src ){
@@ -414,7 +425,52 @@ public class AllyProgress {
 	public static class Collar extends AllyGear {
 		{ image = ItemSpriteSheet.FORK_ALLY_COLLAR; }
 		@Override public int slot(){ return 0; }
-		@Override public String desc() { return Messages.get(this, "desc", 15 + 5 * buffedLvl()); }
+		//a gem set in the alchemy pot gives its effect to the ally's hits
+		private Gem.Kind gem = null;
+		private int grade = 0;
+
+		public void setGem( Gem.Kind kind, int g ){
+			gem = kind;
+			grade = g;
+		}
+
+		public Gem.Kind gem(){
+			return gem;
+		}
+
+		@Override
+		public String name() {
+			return gem == null ? super.name() : Messages.get(this, "name_gem", Gem.name(gem, grade));
+		}
+
+		@Override
+		public ItemSprite.Glowing glowing() {
+			return gem == null ? super.glowing() : new ItemSprite.Glowing(Sockets.color(gem) & 0xFFFFFF, 1.5f);
+		}
+
+		@Override
+		public String desc() {
+			String s = Messages.get(this, "desc", 15 + 5 * buffedLvl());
+			if (gem == null) return s;
+			return s + "\n\n" + (gem == Gem.Kind.AMETHYST
+					? Messages.get(this, "gem_heals", Sockets.procChance(grade), 10 * grade)
+					: Messages.capitalize(Sockets.effectText(false, gem, grade, false)));
+		}
+
+		@Override
+		public void storeInBundle( Bundle bundle ) {
+			super.storeInBundle(bundle);
+			if (gem != null){
+				bundle.put("gem", gem);
+				bundle.put("gem_grade", grade);
+			}
+		}
+
+		@Override
+		public void restoreFromBundle( Bundle bundle ) {
+			super.restoreFromBundle(bundle);
+			if (bundle.contains("gem")) setGem(bundle.getEnum("gem", Gem.Kind.class), Math.max(1, bundle.getInt("gem_grade")));
+		}
 	}
 
 	public static class Barding extends AllyGear {

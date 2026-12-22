@@ -1,6 +1,11 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.fate;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hunger;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
@@ -45,20 +50,53 @@ public abstract class Fish extends Food {
 	@Override
 	public void execute( Hero hero, String action ) {
 		if (action.equals(AC_FEED)){
-			Pet pet = Pet.find();
-			if (pet == null){
+			ArrayList<Pet> pets = pets();
+			if (pets.isEmpty()){
 				GLog.w(Messages.get(Fish.class, "no_pet"));
-				return;
+			} else if (pets.size() == 1){
+				giveTo(hero, pets.get(0));
+			} else {
+				//more than one pet: you pick who gets it
+				final Hero h = hero;
+				GameScene.selectCell(new CellSelector.Listener() {
+					@Override
+					public void onSelect( Integer cell ) {
+						if (cell == null) return;
+						Char ch = Actor.findChar(cell);
+						if (ch instanceof Pet && ch.isAlive()){
+							if (h.belongings.backpack.contains(Fish.this)) giveTo(h, (Pet) ch);
+						} else {
+							GLog.w(Messages.get(Fish.class, "not_a_pet"));
+						}
+					}
+					@Override
+					public String prompt() {
+						return Messages.get(Fish.class, "which_pet");
+					}
+				});
 			}
-			detach(hero.belongings.backpack);
-			hero.sprite.operate(pet.pos);
-			hero.spend(1f);
-			hero.busy();
-			feed(pet);
-			updateQuickslot();
 			return;
 		}
 		super.execute(hero, action);
+	}
+
+	//pets on this floor
+	private static ArrayList<Pet> pets(){
+		ArrayList<Pet> list = new ArrayList<>();
+		if (Dungeon.level == null) return list;
+		for (Mob m : Dungeon.level.mobs){
+			if (m instanceof Pet && m.isAlive()) list.add((Pet) m);
+		}
+		return list;
+	}
+
+	private void giveTo( Hero hero, Pet pet ){
+		detach(hero.belongings.backpack);
+		hero.sprite.operate(pet.pos);
+		hero.spend(1f);
+		hero.busy();
+		feed(pet);
+		updateQuickslot();
 	}
 
 	protected void feed( Pet pet ){

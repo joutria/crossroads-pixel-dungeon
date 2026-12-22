@@ -290,12 +290,13 @@ public class AllyOrders {
 		}
 	}
 
-	//Mob.holdAllies: allies told to follow (or retreat) come along to the next floor if they're close
+	//Mob.holdAllies: allies told to follow, retreat or explore come along to the next floor if they're close
 	public static boolean followsHero( Mob m, int heroPos ){
 		if (!on() || m.alignment != Char.Alignment.ALLY) return false;
 		if (m.buff(com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodItems.Captured.class) != null) return false; //it belongs to its floor
 		OrderBuff b = m.buff(OrderBuff.class);
-		if (b == null || (b.order != Order.FOLLOW && b.order != Order.RETREAT && b.order != Order.ATTACK)) return false;
+		if (b == null || (b.order != Order.FOLLOW && b.order != Order.RETREAT && b.order != Order.ATTACK
+				&& b.order != Order.ROAM)) return false;
 		if (b.order == Order.ATTACK) b.set(Order.FOLLOW, -1, null);
 		return Dungeon.level.distance(heroPos, m.pos) <= 5;
 	}

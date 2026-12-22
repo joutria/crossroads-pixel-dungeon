@@ -458,6 +458,8 @@ Items that wink at famous games, with our own names and drawings (never the orig
 - `NodProps`: things you tap (they may sit in a wall cell: `Dig.faces`) and people. `Placement.onSwitch` leaves `Prop` alone.
 - `NodMobs`: `Foe` scales with `Dungeon.scalingDepth()`; `tough() >= 1` is a mini boss; `prize()` drops the first time.
 - `NodItems` (used, eaten, thrown), `NodGear` (weapons, helmet), `NodRelics` (work from the backpack; `Nods.look` reads the pack once a turn).
+- The cacao race: `NodRelics.Race` works out the way (no traps) each turn, and `RaceMark` draws it over the fog with the floating emerald
+  (`GameScene.overFog`). A lost race fills its hourglass again; a won one lets the next floor have another, up to `Cacao.due`.
 - The diamond pick only digs where rock or already reachable floor lies behind (`DiamondPick.refusal`), so locked and secret rooms stay shut.
 - Sprites: slots 315-346 of `items_custom.png` and `custom/nods.png`; enemies are existing sheets recoloured in `resetColor()`.
 - To add one: a line in `Nod`, its case in `NodRooms.place` (or a hook), its texts (`hint_`, `q_nod_`), and it shows in the dev menu and journal.

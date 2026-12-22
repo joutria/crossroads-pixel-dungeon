@@ -824,7 +824,7 @@ mensaje te da una pista, y el diario guarda lo que debes hacer. Puedes irte de c
 <table>
 <tr>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodRope.png" alt="Tricuerda" width="48"><b>Tricuerda</b><br>Tres cuerdas, una por virtud: vence a un rival sin curarte, completa el templo y termina un camino alterno.</td>
-<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodCacao.png" alt="Esmeraldas del cacao" width="48"><b>Esmeraldas del cacao</b><br>Siete carreras contra el reloj de arena. Juntas dan una forma dorada: el doble de velocidad y 90% menos de daño.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodCacao.png" alt="Esmeraldas del cacao" width="48"><b>Esmeraldas del cacao</b><br>Siete carreras contra el reloj de arena: sigue los puntos verdes hasta la esmeralda, y si fallas, vuelve a girarlo. Juntas dan una forma dorada: el doble de velocidad y 90% menos de daño.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodOchre.png" alt="Dongfus ocre" width="48"><b>Dongfus ocre</b><br>Una de cada seis acciones no te cuesta tiempo. Derrota a decenas de especies distintas en la misma partida.</td>
@@ -1006,7 +1006,8 @@ azul en el suelo para que no los confundas con los salvajes.
 - **Órdenes:** mantén pulsado a un aliado, o usa el silbato, para que te siga, espere, ataque, explore o se retire. No
   gasta turnos.
 - **Niveles:** ganan experiencia hasta el nivel 10 y eligen habilidades en un árbol. Desde el 5 cargan objetos, y las
-  mascotas huyen en vez de morir.
+  mascotas huyen en vez de morir. En el 10, si les mandas explorar, te traen el botín que encuentran. Si uno cae, lo que
+  cargaba aparece a tus pies.
 - **Equipo y carga:** cada aliado tiene su pestaña en tu mochila, con sus cosas y las tuyas en la misma ventana. Toca un
   objeto para pasarlo al otro lado.
 - **Peces:** pesca con la caña y dales de comer. Los comunes curan, los raros las transforman un tiempo y el dorado las
@@ -1129,7 +1130,8 @@ cumples la que elijas hasta que caiga el jefe, te llevas una ventaja para el res
 
 - **Fama:** la dan los jefes, los campeones, las misiones y los pisos nuevos. Cada rango suma un 2 % de vida máxima y
   baja los precios un 2 %.
-- **Maestrías:** cada tipo de arma mejora al vencer 8, 25 y 50 enemigos con ella: precisión, daño y un efecto propio.
+- **Maestrías:** cada tipo de arma mejora al vencer 8, 25 y 50 enemigos con ella: precisión, daño y un efecto propio. Cada
+  arma única tiene además su propio nivel: +1 a los 10, 25 y 50 enemigos vencidos con ella.
 - **Bestiario:** cuantos más enemigos de un tipo mates, más sabrás de él: datos a los 5, debilidades a los 15 y qué suelta
   a los 30.
 

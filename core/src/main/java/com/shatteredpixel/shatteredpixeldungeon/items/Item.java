@@ -140,6 +140,7 @@ public class Item implements Bundlable {
 		hero.spendAndNext(TIME_TO_DROP);
 		int pos = hero.pos;
 		Dungeon.level.drop(detachAll(hero.belongings.backpack), pos).sprite.drop(pos);
+		com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllySenses.left(pos); //fork: pets don't bring it back
 	}
 
 	//resets an item's properties, to ensure consistency between runs
@@ -611,6 +612,7 @@ public class Item implements Bundlable {
 		cursedKnown	= bundle.getBoolean( CURSED_KNOWN );
 		
 		int level = bundle.getInt( LEVEL );
+		this.level = 0; //fork: uniques are born with levels, which were added again on every load
 		if (level > 0) {
 			upgrade( level );
 		} else if (level < 0) {

@@ -57,6 +57,7 @@ public class DirectableAlly extends NPC {
 	public void clearDefensingPos(){
 		defendingPos = -1;
 		movingToDefendPos = false;
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyOrders.orderOf(this) == com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyOrders.Order.ROAM) return; //fork: explorers keep exploring on the next floor
 		com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyOrders.directed(this, com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyOrders.Order.FOLLOW, -1, null); //fork: ally orders
 	}
 

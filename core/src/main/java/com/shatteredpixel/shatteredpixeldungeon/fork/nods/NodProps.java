@@ -57,6 +57,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.SheepSprite;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
 
+import com.shatteredpixel.shatteredpixeldungeon.levels.traps.Trap;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.TextureFilm;
 import com.watabou.noosa.audio.Sample;
@@ -373,11 +374,19 @@ public class NodProps {
 	/** Tap it and run: somewhere on the floor there is a piece of cacao until the sand runs out. */
 	public static class Hourglass extends Prop {
 
+		//a lost race can be run again, so only a won one empties it for good
+		private boolean won = false;
+
 		{ frame = SANDS; }
+
+		void turned( boolean won ){
+			this.won = won;
+			show(won ? SANDS_OUT : SANDS);
+		}
 
 		@Override
 		protected void touch( Hero hero ){
-			if (frame == SANDS_OUT){
+			if (won || NodRelics.Cacao.due() <= 0){
 				GLog.i(txt("spent"));
 				return;
 			}
@@ -387,7 +396,7 @@ public class NodProps {
 
 		void start(){
 			Hero hero = Dungeon.hero;
-			boolean[] passable = Dungeon.level.passable.clone();
+			boolean[] passable = NodRelics.Race.ways();
 			PathFinder.buildDistanceMap(hero.pos, passable);
 			ArrayList<Integer> far = new ArrayList<>();
 			int best = 0;
@@ -410,16 +419,15 @@ public class NodProps {
 			prize.pos = goal;
 			GameScene.add(prize);
 			//a goal nobody has seen yet would be luck: the way is shown
-			for (int c = 0; c < passable.length; c++){
-				if (passable[c] && Dungeon.level.distance(c, goal) <= 1) Dungeon.level.mapped[c] = true;
-			}
 			mapWay(hero.pos, goal, passable);
-			NodRelics.Race race = Buff.affect(hero, NodRelics.Race.class);
+			NodRelics.Race race = new NodRelics.Race();
 			race.goal = goal;
+			race.glass = pos;
 			race.floor = NodRelics.Race.here();
 			race.total = race.left = Math.round(steps * 1.25f) + 6;
+			race.attachTo(hero);
+			RaceMark.look();
 			show(SANDS_OUT);
-			ForkQuests.set("cacao_glass", 0);
 			GameScene.updateFog();
 			Sample.INSTANCE.play(Assets.Sounds.ALERT);
 			GLog.w(txt("go", race.left));
@@ -429,8 +437,26 @@ public class NodProps {
 			PathFinder.Path path = PathFinder.find(from, to, passable);
 			if (path == null) return;
 			for (int c : path) for (int n : PathFinder.NEIGHBOURS9){
-				if (Dungeon.level.discoverable[c + n]) Dungeon.level.mapped[c + n] = true;
+				if (!Dungeon.level.discoverable[c + n]) continue;
+				Dungeon.level.mapped[c + n] = true;
+				//a trap ends the race, so none may hide along the way
+				Trap t = Dungeon.level.traps.get(c + n);
+				if (t != null && !t.visible) Dungeon.level.discover(c + n);
 			}
+		}
+
+		@Override
+		public void storeInBundle( Bundle bundle ){
+			super.storeInBundle(bundle);
+			bundle.put("won", won);
+		}
+
+		//glasses lost before they could be turned again come back full too: Cacao.due keeps the count
+		@Override
+		public void restoreFromBundle( Bundle bundle ){
+			super.restoreFromBundle(bundle);
+			won = bundle.getBoolean("won");
+			frame = won ? SANDS_OUT : SANDS;
 		}
 	}
 
@@ -442,12 +468,8 @@ public class NodProps {
 		@Override
 		protected void touch( Hero hero ){
 			NodRelics.Race race = hero.buff(NodRelics.Race.class);
-			if (race != null){
-				race.detach();
-				NodRelics.Cacao.piece(hero);
-				Sample.INSTANCE.play(Assets.Sounds.MASTERY);
-			}
-			leave();
+			if (race != null) race.win();
+			else leave();
 			hero.spendAndNext(1f);
 		}
 	}

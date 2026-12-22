@@ -136,6 +136,7 @@ public class Pet extends DirectableAlly {
 		formTimer = turns;
 		spriteClass = spriteFor(f);
 		scale();
+		com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyTree.reshaped(this); //fork: skill points follow the shape
 		if (sprite != null && sprite.parent != null){
 			CharSprite old = sprite;
 			old.killAndErase();
@@ -197,6 +198,8 @@ public class Pet extends DirectableAlly {
 		if (com.shatteredpixel.shatteredpixeldungeon.fork.allies.PetFlight.tryFlee(this, cause)) return; //fork: seasoned pets run away instead
 		super.die(cause);
 		GLog.n(Messages.get(Pet.class, "died"));
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyProgress.on())
+			GLog.i(Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.allies.PetFlight.class, "too_young", com.shatteredpixel.shatteredpixeldungeon.fork.allies.PetFlight.FLEE_LEVEL));
 	}
 
 	private static final String FORM = "form", TIMER = "form_timer", LVL = "lvl";

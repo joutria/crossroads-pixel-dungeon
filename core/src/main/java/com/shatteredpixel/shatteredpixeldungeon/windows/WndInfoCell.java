@@ -91,6 +91,8 @@ public class WndInfoCell extends Window {
 
 		String mirror = com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoMirrors.name(cell); //fork
 		if (mirror != null) return mirror;
+		String gate = com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates.gateName(cell); //fork
+		if (gate != null) return gate;
 
 		CustomTilemap customTile = null;
 		int x = cell % Dungeon.level.width();

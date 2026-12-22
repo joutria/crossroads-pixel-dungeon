@@ -6,7 +6,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.fork.elements.ExplosiveBarrel;
-import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
@@ -103,13 +102,6 @@ public class PortableBarrel extends Item {
 				GLog.w(Messages.get(PortableBarrel.class, "no_room"));
 			}
 			return true;
-		}
-
-		//made from a bomb, so like one it opens cracked walls
-		@Override
-		public void die( Object cause ){
-			super.die(cause);
-			ZoneGates.explosion(pos);
 		}
 	}
 }

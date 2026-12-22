@@ -4,6 +4,8 @@
 # ICON or ITEM name | título | texto | title | text      is one change
 
 = v1.8 | 2026-12-22 | Estilos de combate | Combat styles
+== v1.8.2
+ICON WARNING | Entradas que se quedaban cerradas | El rastrillo de las Grietas volcánicas decía que te faltaba una llave, pero se abre con _dos explosiones_. Ahora, al tocar la entrada de un camino alterno, el juego te dice cómo se abre. Si gastaste las bombas o el fuego en otra parte, aparecen a tu lado _cargas de derribo_ para abrirla. También cuentan los barriles explosivos. En partidas empezadas también. | Ways in that stayed shut | The Volcanic Rifts' gate said you were missing a key, but it opens with _two explosions_. Now, when you tap the way into an alternate path, the game tells you how it opens. If you spent the bombs or the fire elsewhere, _breaching charges_ to open it appear next to you. Explosive barrels count too. In runs already in progress too.
 == v1.8.1
 ICON CHANGES | Cambios por versiones | La pantalla de Cambios está ordenada por _versiones_, como la de Shattered: cada una con su número, su nombre y sus secciones de contenido nuevo, cambios y errores. Todo lo anterior sigue ahí. El resumen del juego y las notas de Shattered tienen ahora _sus propias pestañas_, y el menú principal dice qué versión tienes. | Changes by version | The Changes screen is sorted by _version_, like Shattered's: each one with its number, its name and its sections for new content, changes and fixes. Everything from before is still there. The summary of the game and Shattered's own notes now have _their own tabs_, and the main menu says which version you have.
 == new

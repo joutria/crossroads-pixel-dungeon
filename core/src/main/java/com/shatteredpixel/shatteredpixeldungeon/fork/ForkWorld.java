@@ -259,6 +259,12 @@ public class ForkWorld {
 	public static void retrofit( Level level ){
 		if (level == null) return;
 		Abyss.openStairs(level);
+		retrofitStairs(level);
+		//after the stairs, so the room never takes their place
+		com.shatteredpixel.shatteredpixeldungeon.fork.zones.GasControl.ensure(level);
+	}
+
+	private static void retrofitStairs( Level level ){
 		if (Dungeon.branch == 0){
 			Zone z = ForkZones.forRegion(Dungeon.depth);
 			if (z == null || !z.on()) return;

@@ -170,9 +170,11 @@ public class Placement {
 		unstack(level);
 		if (!(level instanceof RegularLevel) || Dungeon.bossLevel()) return;
 		if (Dungeon.branch == 0) ZoneGates.repair(level);
+		com.shatteredpixel.shatteredpixeldungeon.fork.zones.GasControl.onSwitch(level);
 		boolean moved = false;
 		for (Mob m : level.mobs.toArray(new Mob[0])){
 			boolean npc = m instanceof QuestNPC && !(m instanceof PetDisplay) && !(m instanceof ZoneGates.Altar)
+					&& !(m instanceof com.shatteredpixel.shatteredpixeldungeon.fork.zones.GasPanel)
 					&& !(m instanceof CapturedShopkeeper)
 					&& !(m instanceof Tamer && inSpecialRoom(level, m.pos));
 			boolean lost = m instanceof LostAdventurer && !((LostAdventurer) m).escorting;

@@ -137,6 +137,8 @@ public class ForkSettings extends GameSettings {
 		ZONE_CISTERNS   ( "zone_cisterns",  true, Group.ZONES ),
 		//the Quarantine Ward, off the prison
 		ZONE_QUARANTINE ( "zone_quarantine", true, Group.ZONES ),
+		//a guarded control room that shuts a floor's gas vents for good
+		GAS_CONTROL     ( "gas_control",    true, Group.ZONES ),
 		//the Cold Vaults, off the dwarven city
 		ZONE_COLD       ( "zone_cold",      true, Group.ZONES ),
 		//the Veil, off the demon halls

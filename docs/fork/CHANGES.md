@@ -399,3 +399,12 @@ Code in `fork/alchemy/`, switch ALCHEMY (Items). Works in runs already in progre
   keys, dew or the Amulet), up to 6 stacks, and bring it back; next to you, gold and energy are added and
   items go to your bag (or at your feet if full). Carried loot is saved in `AllyData.loot` and dropped if it dies.
 - Both work at once in saved games (they only read the ally's level).
+
+## Gas control rooms (asked by Jose 2026-12-22)
+Switch GAS_CONTROL (Zones). Every floor with endless gas (`GasVent` in the Quarantine Ward, SPD's `ToxicGasRoom`) gets one.
+- `fork/zones/GasControl`: `ensure` (from `ForkWorld.retrofit`) digs the room into solid rock on saved floors, or leaves the
+  panel in the open if there is no space; `shut` removes the sources, clears the gas and leaves closed grates.
+  A new kind of endless gas only has to be added to `SOURCES`.
+- `GasControlRoom` is the room for new floors. Hooks: `RegularLevel.initRooms`, `QuarantineLevel.initRooms`.
+- `GasKeeper` scales with `Dungeon.scalingDepth()`; `GasPanel` works once no hostile keeper is left on the floor.
+  Sprites: SPD's guard recoloured (`custom/fork_gas_keeper.png`) and SPD's pylon.

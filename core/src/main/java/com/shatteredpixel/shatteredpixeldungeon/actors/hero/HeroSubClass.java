@@ -91,7 +91,7 @@ public enum HeroSubClass {
 	}
 
 	public String shortDesc() {
-		return Messages.get(this, name()+"_short_desc") + com.shatteredpixel.shatteredpixeldungeon.fork.hero.DualStrike.subclassInfo(this); //fork: double strike
+		return Messages.get(this, name()+"_short_desc") + com.shatteredpixel.shatteredpixeldungeon.fork.hero.CombatStyle.subclassInfo(this); //fork: combat styles
 	}
 
 	public String desc() {
@@ -107,7 +107,7 @@ public enum HeroSubClass {
 			}
 			return desc;
 		} else {
-			return Messages.get(this, name() + "_desc") + com.shatteredpixel.shatteredpixeldungeon.fork.hero.DualStrike.subclassInfo(this); //fork: double strike
+			return Messages.get(this, name() + "_desc") + com.shatteredpixel.shatteredpixeldungeon.fork.hero.CombatStyle.subclassInfo(this); //fork: combat styles
 		}
 	}
 

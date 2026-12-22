@@ -167,7 +167,7 @@ public class WndHeroInfo extends WndTabbed {
 			title.hardlight(TITLE_COLOR);
 			add(title);
 
-			String[] desc_entries = cls.desc().split("\n\n");
+			String[] desc_entries = (cls.desc() + com.shatteredpixel.shatteredpixeldungeon.fork.hero.CombatStyle.classInfo(cls)).split("\n\n");
 
 			info = new RenderedTextBlock[desc_entries.length];
 
@@ -216,6 +216,7 @@ public class WndHeroInfo extends WndTabbed {
 					icons = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.infoIcons(cls);
 					break;
 			}
+			icons = com.shatteredpixel.shatteredpixeldungeon.fork.hero.CombatStyle.withIcon(cls, icons); //fork: combat styles
 			for (Image im : icons) {
 				add(im);
 			}

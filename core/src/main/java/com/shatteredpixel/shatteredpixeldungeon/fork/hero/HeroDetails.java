@@ -90,7 +90,7 @@ public class HeroDetails extends StatList {
 	private void build( Hero hero ){
 		header(t("combat"));
 		KindOfWeapon w = hero.belongings.attackingWeapon();
-		stat("damage", BuffIndicator.WEAPON, w != null ? w.min() + "-" + w.max() + DualStrike.damage(hero) : "1-" + Math.max(hero.STR() - 8, 1));
+		stat("damage", BuffIndicator.WEAPON, w != null ? w.min() + "-" + w.max() : "1-" + Math.max(hero.STR() - 8, 1));
 		Armor a = hero.belongings.armor();
 		stat("armor", BuffIndicator.ARMOR, a != null ? a.DRMin() + "-" + a.DRMax() : "0");
 		stat("accuracy", BuffIndicator.INVERT_MARK, safe(() -> hero.attackSkill(null)));

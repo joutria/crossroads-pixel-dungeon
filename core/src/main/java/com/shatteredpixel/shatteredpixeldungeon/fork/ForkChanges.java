@@ -59,6 +59,7 @@ public class ForkChanges {
 		add(changes, Icons.STAIRS_CHASM.get(), "zones");
 		add(changes, new ItemSprite(ItemSpriteSheet.FORK_GRIMOIRE), "classes");
 		add(changes, new ItemSprite(ItemSpriteSheet.FORK_ROYAL_CROWN), "mods");
+		add(changes, Icons.TALENT.get(), "styles");
 		add(changes, Icons.STAIRS_SECRETS.get(), "abyss");
 		add(changes, new ItemSprite(ItemSpriteSheet.FORK_WHISTLE), "allies");
 		add(changes, new ItemSprite(ItemSpriteSheet.FORK_RELIC), "npcs");

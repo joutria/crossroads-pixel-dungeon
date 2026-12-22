@@ -467,8 +467,11 @@ Items that wink at famous games, with our own names and drawings (never the orig
 - Sprites: slots 315-346 of `items_custom.png` and `custom/nods.png`; enemies are existing sheets recoloured in `resetColor()`.
 - To add one: a line in `Nod`, its case in `NodRooms.place` (or a hook), its texts (`hint_`, `q_nod_`), and it shows in the dev menu and journal.
 
-## Champion's double strike (asked by Jose 2026-12-22)
-- `fork/hero/DualStrike`, switch `DUAL_STRIKE`, on by default: with two weapons equipped, the Champion's regular attacks (not abilities)
-  also strike with the secondary weapon at 50% damage and half enchantment power. The player's choice is the `Disabled` buff.
-- The second blow runs with `belongings.abilityWeapon` set, so accuracy, reach, masteries and unique weapon experience are its own.
-- A secondary weapon slower than the primary one skips attacks (`Recovering`), so a fast primary does not speed up a heavy secondary.
+## Combat styles (asked by Jose 2026-12-22)
+- `fork/hero/CombatStyle`, switch `COMBAT_STYLES`, on by default: one special attack per class, with a price and a recharge. It replaces
+  `DualStrike`: the Champion's second weapon is now part of the Duelist's style.
+- The buff holds the state (`armed`, `cooldown`, `automatic`, and the Rat King's `chosen`). It is made on the first tap, so old saves need nothing.
+- Melee styles go through `CombatStyle.attack` in `Hero.onAttackComplete`, so abilities never use them; bows through `arrowLanded` in
+  `SpiritArrow.onThrow`; wands through `startZap`, `overloadLevels` and `endZap` in `Wand`.
+- A style is only spent when it hits and its condition is met. Additional blows (`extraBlow`) have weaker enchantments and don't spend empowers.
+- `StyleIndicator` is the button (key V), `WndCombatStyle` its explanation. A new class needs a line in `Style`, its case and its texts.

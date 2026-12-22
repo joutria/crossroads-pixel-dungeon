@@ -582,7 +582,7 @@ abstract public class Weapon extends KindOfWeapon {
 			}
 
 			multi *= com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.procMulti(attacker); //fork: scribe
-			multi *= com.shatteredpixel.shatteredpixeldungeon.fork.hero.DualStrike.procMulti(attacker); //fork: champion's secondary weapon
+			multi *= com.shatteredpixel.shatteredpixeldungeon.fork.hero.CombatStyle.procMulti(attacker); //fork: weaker additional blows
 			return multi;
 		}
 

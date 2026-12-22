@@ -98,7 +98,7 @@ public class Masteries {
 		if (rank > before) GLog.p(Messages.get(Masteries.class, "reached", name(f), rank, bonus(f, rank)));
 	}
 
-	private static String bonus( Family f, int rank ){
+	public static String bonus( Family f, int rank ){
 		return Messages.get(Masteries.class, rank == 1 ? "rank_1" : rank == 2 ? "rank_2" : f.name().toLowerCase() + "_3");
 	}
 

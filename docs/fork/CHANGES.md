@@ -310,6 +310,14 @@ one-line hooks marked `//fork:`.
 - To add an NPC: one line in `ForkQuests.Npc`, a floor in `pickExtra`, a switch in `ForkSettings` and its texts.
   `ForkWorld` places it and the journal lists it.
 
+## Fewer taps, and items that grow (second interface review, asked by Jose 2026-12-22)
+- `fork/ui/ItemGrowth`: level, experience and what makes each item grow. Artifacts, Spirit Bow, summoning staffs, wand of
+  conjuration and weapon masteries. A new artifact needs its threshold there and a `how_<class>` text, unless it extends
+  `ClassArtifact` or `DarkestArtifact`. Hooks: `Artifact` (exp, levelCap, upgrade), `Hero.earnExp`, `ItemSlot`. Switch ITEM_GROWTH.
+- `fork/ui/ItemPanel` (hook in `WndInfoItem`): the above plus `ItemCompare`, one line against the worn weapon or armor. Switch ITEM_COMPARE.
+- `Gem.socketInto`: "Socket gem" on weapons and armor with a free socket.
+- `WndAllyOrders` and the whistle's window rebuilt as button grids; the level and gear window is gone, its texts are in the info button.
+
 ## Interface and accessibility pass (from the audit Jose approved 2026-12-22)
 - `fork/ui/WindowScroll`: any window taller than the screen scrolls (drag or mouse wheel) instead of being cut off.
   Hooks in `Window` (resize, update, destroy) and `Button.releasePressed`. Windows that fit are untouched, and

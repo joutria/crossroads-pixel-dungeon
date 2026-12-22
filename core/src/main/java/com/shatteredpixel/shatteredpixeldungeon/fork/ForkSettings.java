@@ -238,6 +238,10 @@ public class ForkSettings extends GameSettings {
 		ALLY_MARKS      ( "ally_marks",     true, Group.INTERFACE ),
 		//the map of floors and paths, and travelling from it with teleport items
 		ROUTE_MAP       ( "route_map",      true, Group.INTERFACE ),
+		//level and experience of the items that grow with you, in their window and on their slot
+		ITEM_GROWTH     ( "item_growth",    true, Group.INTERFACE ),
+		//weapons and armor are compared with the ones you wear
+		ITEM_COMPARE    ( "item_compare",   true, Group.INTERFACE ),
 		//larger numbers on the health, pressure and experience bars
 		BIG_NUMBERS     ( "big_numbers",    false, Group.INTERFACE );
 

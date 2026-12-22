@@ -28,85 +28,195 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ui.GrowthBar;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
+import com.shatteredpixel.shatteredpixeldungeon.ui.IconButton;
+import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
+import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
+import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
+import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.shatteredpixel.shatteredpixeldungeon.windows.IconTitle;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoMob;
-import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndTitledMessage;
 
 import java.util.ArrayList;
 
 /**
  * Orders for one ally: opens when you examine (long-press / right-click) an ally,
- * or when you pick it in the command whistle's list.
+ * or when you pick it in the command whistle's list. Everything about the ally is one tap from here:
+ * orders and stances (the current ones in yellow), its level, skills, inventory and details.
  */
-public class WndAllyOrders extends WndOptions {
+public class WndAllyOrders extends Window {
 
-	private static final int FOLLOW = 0, HOLD = 1, GOTO = 2, ROAM = 3, RETREAT = 4, STANCE = 5, SKILLS = 6, GEAR = 7, DETAILS = 8;
+	static final int WIDTH = 124, GAP = 2, BTN = 18;
+	private static final int PLAIN = 0xFFFFFF, DIM = 0xBBBBBB;
+
+	private static final String[] ORDER_KEYS = {"follow", "hold", "goto", "roam", "retreat"};
 
 	private final Mob ally;
+	private final RedButton[] orders = new RedButton[ORDER_KEYS.length];
+	private final RedButton[] stances = new RedButton[AllyOrders.Stance.values().length];
 
 	public WndAllyOrders( Mob ally ){
-		super(ally.sprite(),
-				Messages.titleCase(ally.name()) + " (" + ally.HP + "/" + ally.HT + ")"
-						+ (AllyProgress.on() ? " " + Messages.get(WndAllyOrders.class, "lvl", AllyProgress.data(ally).lvl) : ""),
-				Messages.get(WndAllyOrders.class, "status", AllyOrders.orderName(ally),
-						AllyOrders.stanceName(AllyOrders.stanceOf(ally))),
-				Messages.get(WndAllyOrders.class, "follow"),
-				Messages.get(WndAllyOrders.class, "hold"),
-				Messages.get(WndAllyOrders.class, "goto"),
-				Messages.get(WndAllyOrders.class, "roam"),
-				Messages.get(WndAllyOrders.class, "retreat"),
-				Messages.get(WndAllyOrders.class, "stance", AllyOrders.stanceName(next(AllyOrders.stanceOf(ally)))),
-				Messages.get(WndAllyOrders.class, "skills"),
-				Messages.get(WndAllyOrders.class, "gear"),
-				Messages.get(WndAllyOrders.class, "details"));
+		super();
 		this.ally = ally;
-	}
 
-	static AllyOrders.Stance next( AllyOrders.Stance s ){
-		AllyOrders.Stance[] all = AllyOrders.Stance.values();
-		return all[(s.ordinal() + 1) % all.length];
-	}
+		IconButton info = new IconButton(Icons.get(Icons.INFO)){
+			@Override
+			protected void onClick() {
+				GameScene.show(new WndTitledMessage(Icons.get(Icons.INFO), txt("help"), helpText()));
+			}
+			@Override
+			protected String hoverText() {
+				return txt("help");
+			}
+		};
+		info.setRect(WIDTH - 16, 0, 16, 16);
+		add(info);
 
-	@Override
-	protected boolean hasInfo( int index ) {
-		return index <= STANCE;
-	}
+		IconTitle title = new IconTitle(ally.sprite(), Messages.titleCase(ally.name()));
+		title.setRect(0, 0, WIDTH - 18, 0);
+		add(title);
+		float pos = title.bottom() + GAP;
 
-	@Override
-	protected void onInfo( int index ) {
-		String[] keys = {"follow_info", "hold_info", "goto_info", "roam_info", "retreat_info", "stance_info"};
-		String title = index == STANCE ? Messages.get(WndAllyOrders.class, "stance_title")
-				: Messages.get(WndAllyOrders.class, keys[index].replace("_info", ""));
-		GameScene.show(new WndOptions(title, Messages.get(WndAllyOrders.class, keys[index])));
-	}
-
-	@Override
-	protected boolean enabled( int index ) {
-		return index != GEAR || AllyProgress.on();
-	}
-
-	@Override
-	protected void onSelect( int index ) {
-		if (!ally.isAlive()) return;
-		ArrayList<Mob> one = new ArrayList<>();
-		one.add(ally);
-		switch (index){
-			case FOLLOW:  AllyOrders.follow(ally); break;
-			case HOLD:    AllyOrders.hold(ally); break;
-			case GOTO:    pickCell(one); break;
-			case ROAM:    AllyOrders.roam(ally); break;
-			case RETREAT: AllyOrders.retreat(ally); break;
-			case SKILLS:  GameScene.show(new AllySkills.WndAllySkills(ally)); break;
-			case GEAR:    GameScene.show(new AllyProgress.WndAllyGear(ally)); break;
-			case STANCE:
-				AllyOrders.stance(ally, next(AllyOrders.stanceOf(ally)));
-				GameScene.show(new WndAllyOrders(ally));
-				break;
-			case DETAILS: GameScene.show(new WndInfoMob(ally)); break;
+		if (AllyProgress.on()){
+			AllyProgress.AllyData d = AllyProgress.data(ally);
+			boolean top = d.lvl >= AllyProgress.MAX_LEVEL;
+			RenderedTextBlock lvl = small(txt(top ? "level_top" : "level", d.lvl), TITLE_COLOR);
+			lvl.setPos(0, pos);
+			RenderedTextBlock xp = small(txt("health", ally.HP, ally.HT)
+					+ (top ? "" : "   " + txt("xp", d.xp, AllyProgress.xpToNext(d.lvl))), PLAIN);
+			xp.setPos(WIDTH - xp.width(), pos);
+			PixelScene.align(xp);
+			GrowthBar bar = new GrowthBar();
+			bar.setRect(0, lvl.bottom() + 2, WIDTH, 2);
+			bar.value(top ? 1 : d.xp / (float) AllyProgress.xpToNext(d.lvl));
+			add(bar);
+			pos = bar.bottom() + GAP + 1;
 		}
+
+		ArrayList<RedButton> grid = new ArrayList<>();
+		for (int i = 0; i < orders.length; i++){
+			final int order = i;
+			orders[i] = new RedButton(txt(ORDER_KEYS[i]), 7){
+				@Override
+				protected void onClick() {
+					hide();
+					if (WndAllyOrders.this.ally.isAlive()) give(order);
+				}
+			};
+			grid.add(orders[i]);
+		}
+		grid.add(new RedButton(txt("details"), 7){
+			@Override
+			protected void onClick() {
+				GameScene.show(new WndInfoMob(WndAllyOrders.this.ally));
+			}
+		});
+		pos = grid(this, grid, 2, pos);
+
+		RenderedTextBlock stance = small(txt("stance_title"), DIM);
+		stance.setPos(0, pos + 1);
+		pos = stance.bottom() + GAP;
+		grid = new ArrayList<>();
+		for (final AllyOrders.Stance s : AllyOrders.Stance.values()){
+			//the window stays: a stance usually goes with an order
+			stances[s.ordinal()] = new RedButton(Messages.capitalize(AllyOrders.stanceName(s)), 7){
+				@Override
+				protected void onClick() {
+					if (!WndAllyOrders.this.ally.isAlive()) return;
+					AllyOrders.stance(WndAllyOrders.this.ally, s);
+					highlight();
+				}
+			};
+			grid.add(stances[s.ordinal()]);
+		}
+		pos = grid(this, grid, 3, pos) + GAP;
+
+		grid = new ArrayList<>();
+		int points = AllyTree.pointsLeft(ally);
+		RedButton skills = new RedButton(points > 0 ? txt("skills_points", points) : txt("skills"), 7){
+			@Override
+			protected void onClick() {
+				hide();
+				if (WndAllyOrders.this.ally.isAlive()) GameScene.show(new AllySkills.WndAllySkills(WndAllyOrders.this.ally));
+			}
+		};
+		if (points > 0) skills.textColor(TITLE_COLOR);
+		grid.add(skills);
+		if (AllyProgress.on()) grid.add(new RedButton(txt("gear"), 7){
+			@Override
+			protected void onClick() {
+				hide();
+				if (WndAllyOrders.this.ally.isAlive()) GameScene.show(new WndAllyInventory(WndAllyOrders.this.ally));
+			}
+		});
+		pos = grid(this, grid, grid.size(), pos);
+
+		highlight();
+		resize(WIDTH, (int) Math.ceil(pos) - 1);
+	}
+
+	private void highlight(){
+		int now;
+		switch (AllyOrders.orderOf(ally)){
+			case HOLD:              now = 1; break;
+			case GOTO: case ATTACK: now = 2; break;
+			case ROAM:              now = 3; break;
+			case RETREAT:           now = 4; break;
+			default:                now = 0;
+		}
+		for (int i = 0; i < orders.length; i++) orders[i].textColor(i == now ? TITLE_COLOR : PLAIN);
+		int s = AllyOrders.stanceOf(ally).ordinal();
+		for (int i = 0; i < stances.length; i++) stances[i].textColor(i == s ? TITLE_COLOR : PLAIN);
+	}
+
+	private void give( int order ){
+		switch (order){
+			case 0: AllyOrders.follow(ally); break;
+			case 1: AllyOrders.hold(ally); break;
+			case 2:
+				ArrayList<Mob> one = new ArrayList<>();
+				one.add(ally);
+				pickCell(one);
+				break;
+			case 3: AllyOrders.roam(ally); break;
+			case 4: AllyOrders.retreat(ally); break;
+		}
+	}
+
+	private String helpText(){
+		StringBuilder s = new StringBuilder();
+		if (AllyProgress.on()) s.append(AllyProgress.perks(ally)).append("\n\n");
+		for (String k : ORDER_KEYS) s.append("_").append(txt(k)).append(":_ ").append(txt(k + "_info")).append("\n\n");
+		return s.append(txt("stance_info")).toString();
+	}
+
+	private RenderedTextBlock small( String text, int color ){
+		RenderedTextBlock t = PixelScene.renderTextBlock(text, 6);
+		t.hardlight(color);
+		add(t);
+		return t;
+	}
+
+	private static String txt( String key, Object... args ){
+		return Messages.get(WndAllyOrders.class, key, args);
+	}
+
+	//rows of equal buttons; returns where the next thing goes. Shared with the whistle
+	static float grid( Window w, ArrayList<RedButton> buttons, int cols, float pos ){
+		float width = (WIDTH - (cols - 1)) / (float) cols;
+		for (int i = 0; i < buttons.size(); i++){
+			RedButton b = buttons.get(i);
+			b.multiline = true;
+			b.setRect((i % cols) * (width + 1), pos + (i / cols) * (BTN + 1), width, BTN);
+			w.add(b);
+		}
+		return pos + ((buttons.size() + cols - 1) / cols) * (BTN + 1);
 	}
 
 	//shared with the whistle: send these allies to a spot

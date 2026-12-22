@@ -61,6 +61,10 @@ public abstract class ClassArtifact extends Artifact {
 		return 2 + level()/2;
 	}
 
+	public int expNeeded(){
+		return usesToLevel();
+	}
+
 	protected float rechargeBonus( Hero hero ){
 		return 1f;
 	}

@@ -45,7 +45,6 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
-import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
 import com.watabou.utils.Bundlable;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
@@ -485,33 +484,17 @@ public class AllyProgress {
 		@Override public String desc() { return Messages.get(this, "desc", Math.max(2, 7 - buffedLvl())); }
 	}
 
-	/** Level and perks of one ally, with the way to its double inventory. */
-	public static class WndAllyGear extends WndOptions {
-
-		private final Mob ally;
-
-		public WndAllyGear( Mob ally ){
-			super(ally.sprite(), Messages.titleCase(ally.name()), body(ally), Messages.get(AllyProgress.class, "open_inventory"));
-			this.ally = ally;
+	//what this ally can do at its level, and what comes next
+	public static String perks( Mob m ){
+		AllyData d = data(m);
+		String s = "";
+		if (d.lvl >= FORAGE_LEVEL) s += Messages.get(AllyProgress.class, "perk_forage") + "\n";
+		s += packSize(d.lvl) > 0 ? Messages.get(AllyProgress.class, "perk_pack", packSize(d.lvl))
+				: Messages.get(AllyProgress.class, "perk_pack_locked", PACK_LEVEL);
+		if (m instanceof com.shatteredpixel.shatteredpixeldungeon.fork.fate.Pet){
+			s += "\n" + (d.lvl >= PetFlight.FLEE_LEVEL ? Messages.get(PetFlight.class, "perk")
+					: Messages.get(PetFlight.class, "perk_locked", PetFlight.FLEE_LEVEL));
 		}
-
-		private static String body( Mob m ){
-			AllyData d = data(m);
-			String s = d.lvl >= MAX_LEVEL ? Messages.get(AllyProgress.class, "lvl_max", d.lvl)
-					: Messages.get(AllyProgress.class, "lvl", d.lvl, d.xp, xpToNext(d.lvl));
-			if (d.lvl >= FORAGE_LEVEL) s += "\n" + Messages.get(AllyProgress.class, "perk_forage");
-			s += "\n" + (packSize(d.lvl) > 0 ? Messages.get(AllyProgress.class, "perk_pack", packSize(d.lvl))
-					: Messages.get(AllyProgress.class, "perk_pack_locked", PACK_LEVEL));
-			if (m instanceof com.shatteredpixel.shatteredpixeldungeon.fork.fate.Pet){
-				s += "\n" + (d.lvl >= PetFlight.FLEE_LEVEL ? Messages.get(PetFlight.class, "perk")
-						: Messages.get(PetFlight.class, "perk_locked", PetFlight.FLEE_LEVEL));
-			}
-			return s;
-		}
-
-		@Override
-		protected void onSelect( int index ) {
-			if (ally.isAlive()) GameScene.show(new WndAllyInventory(ally));
-		}
+		return s;
 	}
 }

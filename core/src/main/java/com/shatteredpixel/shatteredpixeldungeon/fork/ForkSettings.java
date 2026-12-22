@@ -234,6 +234,8 @@ public class ForkSettings extends GameSettings {
 
 		//a blue ring on the floor under allies
 		ALLY_MARKS      ( "ally_marks",     true, Group.INTERFACE ),
+		//the map of floors and paths, and travelling from it with teleport items
+		ROUTE_MAP       ( "route_map",      true, Group.INTERFACE ),
 		//larger numbers on the health, pressure and experience bars
 		BIG_NUMBERS     ( "big_numbers",    false, Group.INTERFACE );
 

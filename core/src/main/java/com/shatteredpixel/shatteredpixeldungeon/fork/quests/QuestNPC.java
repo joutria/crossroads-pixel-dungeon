@@ -83,9 +83,23 @@ public abstract class QuestNPC extends NPC {
 		GameScene.show(new WndQuest(this, txt(key, args)));
 	}
 
+	//which options of the next ask() can be picked; options past the end always can
+	private boolean[] canPick = new boolean[0];
+
+	protected void onlyIf( boolean... can ){
+		canPick = can;
+	}
+
 	//shows a window with choices; index of the picked option goes to onPick
 	protected void ask( String text, final OptionHandler handler, String... options ){
+		final boolean[] can = canPick;
+		canPick = new boolean[0];
 		GameScene.show(new WndOptions(sprite(), Messages.titleCase(name()), text, options){
+			//called while the window is being made: may only use captured variables
+			@Override
+			protected boolean enabled( int index ) {
+				return index >= can.length || can[index];
+			}
 			@Override
 			protected void onSelect( int index ) {
 				handler.onPick(index);

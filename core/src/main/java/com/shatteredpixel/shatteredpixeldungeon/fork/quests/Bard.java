@@ -42,6 +42,8 @@ public class Bard extends QuestNPC {
 			return;
 		}
 		String priceText = price() == 0 ? txt("free") : txt("price", price());
+		boolean paid = Dungeon.gold >= price();
+		onlyIf(paid, paid, paid, paid);
 		ask(txt("hello", MAX_SONGS - played) + "\n\n" + priceText, new OptionHandler() {
 			@Override
 			public void onPick( int index ) {

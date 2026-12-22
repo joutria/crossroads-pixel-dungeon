@@ -51,6 +51,7 @@ public class WndDevMenu extends Window {
 
 	private float pos;
 	private int col;
+	private final java.util.ArrayList<RedButton> row = new java.util.ArrayList<>();
 
 	public WndDevMenu(){
 		super();
@@ -201,14 +202,13 @@ public class WndDevMenu extends Window {
 				return desc;
 			}
 		};
+		btn.multiline = true;
 		add( btn );
 		float w = (WIDTH - GAP * (COLS - 1)) / (float)COLS;
 		btn.setRect( col * (w + GAP), pos, w, BTN_HEIGHT );
+		row.add( btn );
 		col++;
-		if (col >= COLS){
-			col = 0;
-			pos += BTN_HEIGHT + GAP;
-		}
+		if (col >= COLS) flush();
 	}
 
 	//actions that change the game right away ask first, and "Back" returns to this menu
@@ -232,8 +232,13 @@ public class WndDevMenu extends Window {
 
 	private void flush(){
 		if (col > 0){
+			//a row is as tall as its tallest label
+			int h = BTN_HEIGHT;
+			for (RedButton b : row) h = Math.max( h, (int)Math.ceil(b.reqHeight()) );
+			for (RedButton b : row) b.setSize( b.width(), h );
+			row.clear();
 			col = 0;
-			pos += BTN_HEIGHT + GAP;
+			pos += h + GAP;
 		}
 	}
 }

@@ -62,7 +62,7 @@ public class Oil extends Blob {
 	@Override
 	public void use( BlobEmitter emitter ) {
 		super.use( emitter );
-		emitter.pour( OilParticle.FACTORY, 0.6f );
+		emitter.pour( PuddleParticle.OIL_FACTORY, PuddleParticle.POUR );
 	}
 
 	@Override

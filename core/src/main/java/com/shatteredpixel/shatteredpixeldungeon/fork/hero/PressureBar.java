@@ -26,6 +26,7 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.hero;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ui.HudText;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
@@ -123,7 +124,7 @@ public class PressureBar extends Component {
 		add( mark );
 
 		text = new BitmapText( PixelScene.pixelFont );
-		text.alpha( 0.6f );
+		text.alpha( HudText.alpha() );
 		add( text );
 
 		button = new Button(){
@@ -167,7 +168,8 @@ public class PressureBar extends Component {
 		mark.y = fill.y;
 
 		if (large)  button.setRect( x, fill.y - 1, 130, 9 );
-		else        button.setRect( x, y, fillWidth + 5, 8 );
+		//bigger than the bar, to be easy to touch. Buff icons below are made later, so they get their touches first
+		else        button.setRect( x - 2, y, fillWidth + 12, 16 );
 
 		layoutText();
 	}
@@ -178,7 +180,7 @@ public class PressureBar extends Component {
 			text.x = fill.x + (fillWidth - text.width()) / 2f;
 			text.y = fill.y;
 		} else {
-			text.scale.set( PixelScene.align( 0.5f ) );
+			text.scale.set( PixelScene.align( HudText.scale() ) );
 			text.x = fill.x + 1;
 			text.y = fill.y + (fill.height - (text.baseLine() + text.scale.y)) / 2f;
 			text.y -= 0.001f; //prefer to be slightly higher
@@ -218,6 +220,6 @@ public class PressureBar extends Component {
 		frame.alpha( value );
 		fill.alpha( value );
 		mark.alpha( 0.5f * value );
-		text.alpha( 0.6f * value );
+		text.alpha( HudText.alpha() * value );
 	}
 }

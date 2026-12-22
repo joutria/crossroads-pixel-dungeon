@@ -24,28 +24,25 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork;
 
+import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.ui.IconButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
+import com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton;
 
 /**
- * Small button on the title screen that opens the fork's feature switches.
+ * Button on the title screen that opens the fork's feature switches.
  */
-public class ForkTitleButton extends IconButton {
+public class ForkTitleButton extends StyledButton {
 
 	public ForkTitleButton() {
-		super(Icons.get(Icons.CHALLENGE_COLOR));
-		setSize(20, 20);
+		super(Chrome.Type.GREY_BUTTON_TR, Messages.get(WndForkSettings.class, "title"), 7);
+		icon(Icons.get(Icons.CHALLENGE_COLOR));
+		setSize(reqWidth() + 4, 20);
 	}
 
 	@Override
 	protected void onClick() {
-		ShatteredPixelDungeon.scene().add(new WndForkSettings());
-	}
-
-	@Override
-	protected String hoverText() {
-		return Messages.get(WndForkSettings.class, "title");
+		ShatteredPixelDungeon.scene().addToFront(new WndForkSettings());
 	}
 }

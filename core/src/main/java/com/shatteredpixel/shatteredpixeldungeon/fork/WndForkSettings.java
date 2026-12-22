@@ -26,6 +26,7 @@ package com.shatteredpixel.shatteredpixeldungeon.fork;
 
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.CheckBox;
 import com.shatteredpixel.shatteredpixeldungeon.ui.IconButton;
@@ -34,6 +35,7 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndMessage;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
 
 /**
  * The fork's feature switches. The main window lists the feature groups and the dev menu
@@ -42,17 +44,37 @@ import com.shatteredpixel.shatteredpixeldungeon.windows.WndMessage;
  */
 public class WndForkSettings extends Window {
 
-	private static final int WIDTH      = 120;
+	private final int WIDTH = PixelScene.landscape() ? 160 : 122;
 	private static final int TTL_HEIGHT = 16;
 	private static final int BTN_HEIGHT = 16;
 	private static final int GAP        = 1;
+
+	//a switch was changed since the main window opened: some only show once the screen is made again
+	private static boolean changed = false;
+
+	private final ForkSettings.Group group;
 
 	public WndForkSettings() {
 		this(null);
 	}
 
+	//WndGame: the same switches without leaving the game
+	public static RedButton menuButton( final Window menu ){
+		RedButton btn = new RedButton( Messages.get(WndForkSettings.class, "title") ){
+			@Override
+			protected void onClick() {
+				menu.hide();
+				GameScene.show(new WndForkSettings());
+			}
+		};
+		btn.icon(Icons.get(Icons.CHALLENGE_COLOR));
+		return btn;
+	}
+
 	public WndForkSettings( final ForkSettings.Group group ) {
 		super();
+		this.group = group;
+		if (group == null) changed = false;
 
 		String ttl = group == null ? Messages.get(this, "title") : Messages.get(ForkSettings.class, group.key);
 		RenderedTextBlock title = PixelScene.renderTextBlock( ttl, group == null ? 12 : 9 );
@@ -96,17 +118,41 @@ public class WndForkSettings extends Window {
 			dev.setRect( 0, pos + 2*GAP, WIDTH-16, BTN_HEIGHT );
 			add( dev );
 			addInfo(dev, "dev_menu_desc");
-			pos = dev.bottom() + GAP;
+			pos = dev.bottom() + 3*GAP;
+
+			RedButton reset = new RedButton( Messages.get(this, "reset") ){
+				@Override
+				protected void onClick() {
+					super.onClick();
+					ShatteredPixelDungeon.scene().addToFront(new WndOptions(
+							Messages.get(WndForkSettings.class, "reset"),
+							Messages.get(WndForkSettings.class, "reset_body"),
+							Messages.get(WndForkSettings.class, "reset_yes"),
+							Messages.get(WndForkSettings.class, "reset_no")){
+						@Override
+						protected void onSelect( int index ) {
+							if (index != 0) return;
+							ForkSettings.reset();
+							changed = true;
+						}
+					});
+				}
+			};
+			reset.setRect(0, pos, WIDTH, BTN_HEIGHT);
+			add(reset);
+			pos = reset.bottom() + GAP;
 
 		} else {
+			boolean newGames = false;
 			for (final ForkSettings.Feature f : ForkSettings.Feature.values()) {
 				if (f.group != group) continue;
 
-				CheckBox cb = new CheckBox( Messages.titleCase(Messages.get(ForkSettings.class, f.key)) ){
+				CheckBox cb = new CheckBox( label(f) ){
 					@Override
 					protected void onClick() {
 						super.onClick();
 						ForkSettings.set(f, checked());
+						changed = true;
 					}
 				};
 				cb.checked( ForkSettings.on(f) );
@@ -115,10 +161,35 @@ public class WndForkSettings extends Window {
 				addInfo(cb, f.key + "_desc");
 
 				pos = cb.bottom() + GAP;
+				newGames |= ForkSettings.newGamesOnly(f);
+			}
+
+			if (newGames){
+				RenderedTextBlock note = PixelScene.renderTextBlock( Messages.get(this, "new_games"), 6 );
+				note.maxWidth(WIDTH);
+				note.setPos(0, pos + GAP);
+				PixelScene.align(note);
+				add( note );
+				pos = note.bottom() + GAP;
 			}
 		}
 
 		resize( WIDTH, (int)pos );
+	}
+
+	private static String label( ForkSettings.Feature f ){
+		String name = Messages.titleCase(Messages.get(ForkSettings.class, f.key));
+		return ForkSettings.newGamesOnly(f) ? name + " *" : name;
+	}
+
+	@Override
+	public void hide() {
+		super.hide();
+		//bars, backpack size and such are laid out when the game screen is made
+		if (group == null && changed && ShatteredPixelDungeon.scene() instanceof GameScene){
+			changed = false;
+			ShatteredPixelDungeon.seamlessResetScene();
+		}
 	}
 
 	private void addInfo( CheckBox cb, final String descKey ){
@@ -126,7 +197,7 @@ public class WndForkSettings extends Window {
 			@Override
 			protected void onClick() {
 				super.onClick();
-				ShatteredPixelDungeon.scene().add(
+				ShatteredPixelDungeon.scene().addToFront(
 						new WndMessage(Messages.get(ForkSettings.class, descKey))
 				);
 			}

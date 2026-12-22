@@ -9,14 +9,9 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.DirectableAlly;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
-import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.ForkMobSprite;
-import com.shatteredpixel.shatteredpixeldungeon.fork.zones.Salamander;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.BatSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.CrabSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.SpinnerSprite;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
@@ -36,7 +31,7 @@ public class Pet extends DirectableAlly {
 	public static final int TRANSFORM_TIME = 250;
 
 	{
-		spriteClass = RatSprite.class;
+		spriteClass = PetSprites.Rat.class;
 		HP = HT = 20;
 		defenseSkill = 5;
 	}
@@ -153,14 +148,7 @@ public class Pet extends DirectableAlly {
 	}
 
 	public static Class<? extends CharSprite> spriteFor( Form f ){
-		switch (f){
-			case CRAB:       return CrabSprite.class;
-			case BAT:        return BatSprite.class;
-			case SALAMANDER: return Salamander.Sprite.class;
-			case SPIDER:     return SpinnerSprite.class;
-			case SNAKE:      return com.shatteredpixel.shatteredpixeldungeon.sprites.SnakeSprite.class;
-			case RAT: default: return RatSprite.class;
-		}
+		return PetSprites.of(f);
 	}
 
 	//pets on this floor (you can have up to two: the Tamer's rat and one bought from her)
@@ -239,13 +227,5 @@ public class Pet extends DirectableAlly {
 		lvl = bundle.getInt(LVL);
 		spriteClass = spriteFor(form);
 		flying = form == Form.BAT;
-	}
-
-	//Darkest Pixel Dungeon's pet rat (GPL-3.0, by egoal)
-	public static class RatSprite extends ForkMobSprite {
-		public RatSprite(){
-			super();
-			setup("custom/dpd_pet.png", 16, 16, f(0, 1, 2, 1), 3, f(3, 4, 5, 6), f(3, 4, 0), f(0));
-		}
 	}
 }

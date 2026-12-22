@@ -71,6 +71,12 @@ public class PlagueDoctor extends Caster {
 	}
 
 	@Override
+	protected boolean canZap( Char enemy ) {
+		return super.canZap(enemy)
+				&& !com.shatteredpixel.shatteredpixeldungeon.fork.living.FriendlyFire.holdsBack(this, enemy.pos, 1, ToxicGas.class);
+	}
+
+	@Override
 	protected void onZap( Char enemy ) {
 		Class<? extends Blob> gas;
 		switch (gasTurn++ % 4){

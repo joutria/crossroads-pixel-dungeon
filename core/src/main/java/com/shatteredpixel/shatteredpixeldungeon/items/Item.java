@@ -190,6 +190,7 @@ public class Item implements Bundlable {
 	
 	protected void onThrow( int cell ) {
 		Heap heap = Dungeon.level.drop( this, cell );
+		com.shatteredpixel.shatteredpixeldungeon.fork.living.Living.itemThrown( this, cell ); //fork: bait for beasts
 		if (!heap.isEmpty()) {
 			heap.sprite.drop( cell );
 		}

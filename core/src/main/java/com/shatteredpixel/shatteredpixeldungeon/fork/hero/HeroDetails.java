@@ -120,6 +120,9 @@ public class HeroDetails extends Component {
 		int allies = AllyOrders.allies().size();
 		if (allies > 0) s.append(line(t("allies"), Integer.toString(allies)));
 
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.living.Masteries.on()) s.append("\n").append(t("masteries")).append("\n").append(com.shatteredpixel.shatteredpixeldungeon.fork.living.Masteries.summary());
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.living.Factions.on()) s.append("\n").append(t("factions")).append("\n").append(com.shatteredpixel.shatteredpixeldungeon.fork.living.Factions.summary());
+
 		s.append("\n").append(t("resistances")).append("\n");
 		s.append(line(t("res_fire"), res(hero, Burning.class)));
 		s.append(line(t("res_cold"), res(hero, Frost.class, Chill.class)));

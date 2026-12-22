@@ -76,6 +76,7 @@ public class ElementReactions {
 	 * Hook from Blob.act, after the blob has evolved and swapped buffers.
 	 */
 	public static void afterTick( Blob blob ){
+		com.shatteredpixel.shatteredpixeldungeon.fork.living.FloorWeather.afterTick(blob);
 		if (!on() || Dungeon.level == null || blob.volume <= 0) return;
 
 		if (blob instanceof Fire || blob instanceof Inferno){
@@ -141,6 +142,7 @@ public class ElementReactions {
 	private static void afterFreeze( Blob freeze ){
 		Blob steam = Dungeon.level.blobs.get(Steam.class);
 		for (int cell : activeCells(freeze)){
+			com.shatteredpixel.shatteredpixeldungeon.fork.living.LightSpots.douse(cell);
 			if (Dungeon.level.water[cell] && amountAt(Ice.class, cell) < 20){
 				GameScene.add(Blob.seed(cell, 40, Ice.class));
 			}

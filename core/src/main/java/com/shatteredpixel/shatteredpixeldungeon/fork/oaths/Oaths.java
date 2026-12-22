@@ -1,5 +1,21 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.oaths;
 
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Belongings;
+import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
+import com.shatteredpixel.shatteredpixeldungeon.items.rings.Ring;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRemoveCurse;
+import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
+import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
+import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
+import com.watabou.noosa.Image;
+import com.watabou.noosa.audio.Sample;
+import com.watabou.utils.PathFinder;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -38,7 +54,8 @@ public class Oaths {
 		SILENCE,      //no reading scrolls
 		NO_WANDS,     //no zapping wands
 		ELEMENTAL,    //hit enemies' elemental weakness 15 times
-		UNTOUCHABLE   //take less than half your max health in damage during the boss fight
+		UNTOUCHABLE,  //take less than half your max health in damage during the boss fight
+		PENANCE       //wear something cursed all the way
 	}
 
 	public enum Perk {
@@ -49,7 +66,10 @@ public class Oaths {
 		SHADOW,       //+2 stealth when you are not lit
 		PATIENCE,     //resting recharges artifacts a little
 		STURDY,       //+15 max health
-		LUCKY         //+10% gold
+		LUCKY,        //+10% gold
+		WILDFIRE,     //enemies that die burning set fire to the ones around them
+		RIPOSTE,      //after dodging, your next blow hits harder
+		SHOCKWAVE     //when your shield breaks, enemies around you are pushed away
 	}
 
 	public static final int ELEMENTAL_HITS = 15;
@@ -98,6 +118,10 @@ public class Oaths {
 	}
 
 	public static void take( Oath oath ){
+		if (oath == Oath.PENANCE && !startPenance()){
+			GLog.w(Messages.get(Oaths.class, "penance_nothing"));
+			return;
+		}
 		ForkQuests.set("oath_" + region(), oath.ordinal() + 1);
 		ForkQuests.log("oath" + region(), Dungeon.depth);
 		GLog.p(Messages.get(Oaths.class, "taken", name(oath)));
@@ -170,6 +194,7 @@ public class Oaths {
 			GLog.w(Messages.get(Oaths.class, "not_met", name(o)));
 			return;
 		}
+		if (o == Oath.PENANCE) endPenance();
 		ForkQuests.set("oath_done_" + region(), 1);
 		ForkQuests.finish("oath" + region());
 		ForkQuests.add(PERKS_OWED, 1);
@@ -270,6 +295,123 @@ public class Oaths {
 				GLog.p(Messages.get(Oaths.class, "second_wind"));
 			}
 		}
+	}
+
+	//---- the oath of penance ----
+
+	private static ArrayList<Item> worn(){
+		ArrayList<Item> list = new ArrayList<>();
+		Belongings b = Dungeon.hero.belongings;
+		for (Item i : new Item[]{ b.weapon, b.armor, b.ring, b.misc }){
+			if (i instanceof Weapon || i instanceof Armor || i instanceof Ring) list.add(i);
+		}
+		return list;
+	}
+
+	private static boolean wearsCurse(){
+		for (Item i : worn()) if (i.cursed) return true;
+		return false;
+	}
+
+	//something you wear is cursed, if nothing is yet. Your own enchantments are never replaced
+	private static boolean startPenance(){
+		if (wearsCurse()) return true;
+		ArrayList<Item> worn = worn();
+		if (worn.isEmpty()) return false;
+		Item pick = null;
+		for (Item i : worn){
+			if (i instanceof Weapon && ((Weapon) i).enchantment == null || i instanceof Armor && ((Armor) i).glyph == null){
+				pick = i;
+				break;
+			}
+		}
+		if (pick instanceof Weapon) ((Weapon) pick).enchant(Weapon.Enchantment.randomCurse());
+		else if (pick instanceof Armor) ((Armor) pick).inscribe(Armor.Glyph.randomCurse());
+		else pick = worn.get(worn.size() - 1);
+		pick.cursed = pick.cursedKnown = true;
+		Item.updateQuickslot();
+		GLog.w(Messages.get(Oaths.class, "penance_cursed", pick.name()));
+		return true;
+	}
+
+	private static void endPenance(){
+		for (Item i : worn()) if (i.cursed) ScrollOfRemoveCurse.uncurse(Dungeon.hero, i);
+		Item.updateQuickslot();
+	}
+
+	//every turn: taking the curse off breaks the oath
+	public static void checkPenance( Hero hero ){
+		if (on() && active() == Oath.PENANCE && !broken() && ForkQuests.get("oath_done_" + region()) == 0
+				&& !wearsCurse()) breakIf(Oath.PENANCE);
+	}
+
+	//---- perks that set things off ----
+
+	public static class Riposte extends FlavourBuff {
+		{ type = buffType.POSITIVE; }
+
+		@Override
+		public int icon() {
+			return BuffIndicator.WEAPON;
+		}
+
+		@Override
+		public void tintIcon( Image icon ) {
+			icon.hardlight(1f, 0.6f, 0.2f);
+		}
+	}
+
+	public static final float RIPOSTE_TURNS = 4f;
+
+	//Mob.die
+	public static void mobKilled( Mob mob ){
+		if (!has(Perk.WILDFIRE) || mob.alignment != Char.Alignment.ENEMY || mob.buff(Burning.class) == null) return;
+		//only enemies catch fire: neither the floor nor your side does
+		for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])){
+			if (m != mob && m.isAlive() && m.alignment == Char.Alignment.ENEMY && Dungeon.level.adjacent(m.pos, mob.pos)
+					&& !Dungeon.level.water[m.pos] && !m.isImmune(Burning.class)){
+				Buff.affect(m, Burning.class).reignite(m, 4f);
+			}
+		}
+	}
+
+	//Hero.defenseVerb: an attack just missed
+	public static void dodged( Hero hero ){
+		if (has(Perk.RIPOSTE)) Buff.prolong(hero, Riposte.class, RIPOSTE_TURNS);
+	}
+
+	public static int riposte( Hero hero, int damage ){
+		Riposte r = hero.buff(Riposte.class);
+		if (r == null) return damage;
+		r.detach();
+		return Math.round(damage * 1.35f);
+	}
+
+	private static int shieldBefore = 0;
+
+	public static void beforeHit( Hero hero ){
+		shieldBefore = has(Perk.SHOCKWAVE) ? hero.shielding() : 0;
+	}
+
+	public static void shieldHit( Hero hero ){
+		if (shieldBefore <= 0 || hero.shielding() > 0 || !hero.isAlive() || !has(Perk.SHOCKWAVE)) return;
+		shieldBefore = 0;
+		boolean any = false;
+		for (int n : PathFinder.NEIGHBOURS8){
+			Char ch = Actor.findChar(hero.pos + n);
+			if (ch == null || ch.alignment != Char.Alignment.ENEMY || Char.hasProp(ch, Char.Property.IMMOVABLE)) continue;
+			Ballistica push = new Ballistica(ch.pos, ch.pos + n, Ballistica.MAGIC_BOLT);
+			WandOfBlastWave.throwChar(ch, push, 2, true, false, hero);
+			any = true;
+		}
+		if (any){
+			WandOfBlastWave.BlastWave.blast(hero.pos);
+			Sample.INSTANCE.play(Assets.Sounds.BLAST, 0.6f);
+		}
+	}
+
+	public static boolean offering(){
+		return offering || on() && ForkQuests.get(PERKS_OWED) > 0;
 	}
 
 	public static float relicMulti(){

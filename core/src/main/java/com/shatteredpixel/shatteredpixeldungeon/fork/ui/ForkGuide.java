@@ -28,6 +28,8 @@ public class ForkGuide {
 		RELICS   ( ForkSettings.Feature.RELICS_BLESSING ),
 		OATHS    ( ForkSettings.Feature.OATHS ),
 		ALLIES   ( ForkSettings.Feature.ALLY_ORDERS ),
+		LIVING   ( null ),
+		MASTERY  ( ForkSettings.Feature.MASTERIES ),
 		PATHS    ( null );
 
 		final ForkSettings.Feature feature;
@@ -46,6 +48,8 @@ public class ForkGuide {
 				case RELICS:        return new ItemSprite(ItemSpriteSheet.FORK_RELIC);
 				case OATHS:         return QuestIcons.icon("oath");
 				case ALLIES:        return new ItemSprite(ItemSpriteSheet.FORK_WHISTLE);
+				case LIVING:        return Icons.get(Icons.COMPASS);
+				case MASTERY:       return new ItemSprite(ItemSpriteSheet.FORK_HALBERD);
 				case PATHS: default: return Icons.get(Icons.STAIRS);
 			}
 		}

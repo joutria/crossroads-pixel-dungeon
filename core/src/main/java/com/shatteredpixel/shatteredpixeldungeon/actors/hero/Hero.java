@@ -522,6 +522,7 @@ public class Hero extends Char {
 		accuracy *= RingOfAccuracy.accuracyMultiplier( this );
 		accuracy *= ForkHooks.heroCombatMulti( this ); //fork: pressure
 		accuracy *= com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.accuracyMulti( this, target, wep ); //fork: borrowed classes
+		accuracy *= com.shatteredpixel.shatteredpixeldungeon.fork.living.Masteries.accuracyMulti( wep ); //fork: weapon masteries
 		
 		//precise assault and liquid agility
 		if (!(wep instanceof MissileWeapon)) {
@@ -623,6 +624,7 @@ public class Hero extends Char {
 
 	@Override
 	public String defenseVerb() {
+		com.shatteredpixel.shatteredpixeldungeon.fork.oaths.Oaths.dodged(this); //fork: riposte perk
 		Combo.ParryTracker parry = buff(Combo.ParryTracker.class);
 		if (parry != null){
 			parry.parried = true;
@@ -2290,6 +2292,7 @@ public class Hero extends Char {
 		
 		Bones.leave();
 		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Heirloom.heroDied(Dungeon.hero); //fork: heirlooms
+		com.shatteredpixel.shatteredpixeldungeon.fork.quests.FallenEcho.heroDied(cause); //fork: the echo remembers its killer
 		
 		Dungeon.observe();
 		GameScene.updateFog();

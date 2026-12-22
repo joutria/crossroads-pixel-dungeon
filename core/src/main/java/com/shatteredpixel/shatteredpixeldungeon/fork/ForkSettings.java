@@ -46,7 +46,8 @@ public class ForkSettings extends GameSettings {
 		FATE        ( "group_fate" ),
 		CLASSES     ( "group_classes" ),
 		ALLIES      ( "group_allies" ),
-		INTERFACE   ( "group_interface" );
+		INTERFACE   ( "group_interface" ),
+		LIVING      ( "group_living" );
 
 		public final String key;
 		Group( String key ){ this.key = key; }
@@ -170,6 +171,35 @@ public class ForkSettings extends GameSettings {
 
 		//enemies you have outgrown (hero level well past theirs) get tougher
 		OVERLEVEL_MOBS  ( "overlevel_mobs", true, Group.WORLD ),
+
+		//throw raw or mystery meat and hungry beasts go for it
+		BEAST_BAIT      ( "beast_bait",     true, Group.LIVING ),
+		//clever enemies hold back gas, fire and blasts that would hit their own side
+		FRIENDLY_FIRE   ( "friendly_fire",  true, Group.LIVING ),
+		//humid, dry and foggy spells, announced a little before
+		FLOOR_WEATHER   ( "floor_weather",  true, Group.LIVING ),
+		//migrations, plague nests and shop raids, at most one per region
+		FLOOR_EVENTS    ( "floor_events",   true, Group.LIVING ),
+		//the twin altars swap the upgrades of two items, once per run
+		TWIN_ALTARS     ( "twin_altars",    true, Group.LIVING ),
+		//after each boss, pick one of two changes for the next region
+		BOSS_LEGACY     ( "boss_legacy",    true, Group.LIVING ),
+		//one enemy per region uses a weapon, armor or wand it found
+		LOOT_BEARERS    ( "loot_bearers",   true, Group.LIVING ),
+		//torches you can put out and rays of daylight
+		LIGHT_SHADOW    ( "light_shadow",   true, Group.LIVING ),
+		//three milestones for each family of weapons
+		MASTERIES       ( "masteries",      true, Group.LIVING ),
+		//the fork's own weapons join the loot
+		FORK_WEAPONS    ( "fork_weapons",   true, Group.LIVING ),
+		//floors with about 45% more room
+		BIG_FLOORS      ( "big_floors",     true, Group.LIVING ),
+		//hunger comes 30% slower
+		SLOW_HUNGER     ( "slow_hunger",    true, Group.LIVING ),
+		//another adventurer goes down with you
+		RIVAL           ( "rival",          true, Group.LIVING ),
+		//gnolls, dwarves and undead remember what you do
+		FACTIONS        ( "factions",       true, Group.LIVING ),
 
 		//a blue ring on the floor under allies
 		ALLY_MARKS      ( "ally_marks",     true, Group.INTERFACE ),

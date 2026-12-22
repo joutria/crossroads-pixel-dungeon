@@ -498,6 +498,7 @@ public class Dungeon {
 
 		com.shatteredpixel.shatteredpixeldungeon.fork.regions.ShopRepair.onSwitch(level); //fork: shops missed by older saves
 		com.shatteredpixel.shatteredpixeldungeon.fork.quests.Placement.onSwitch(level); //fork: characters in the way and locks without a solution, in older saves
+		com.shatteredpixel.shatteredpixeldungeon.fork.living.Living.onSwitch(level); //fork: torches, daylight and frozen water
 
 		if (hero.buff(AscensionChallenge.class) != null){
 			hero.buff(AscensionChallenge.class).onLevelSwitch();

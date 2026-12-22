@@ -19,7 +19,7 @@ Base: SPD v4.0.4
 - Title: `custom/title_crossroads.png` (hook in `BannerSprites`), built from SPD's own title letters. Icons:
   two crossing stairs in the colours of SPD's chest, `custom/icon_crossroads.png` in the menus.
 - Main menu: "New content" (`fork/ForkMenuButton`) replaces the Patreon button, News lists the fork's GitHub
-  Releases (`services/news/forkNews`), Changes opens on our patch notes ([PATCH_NOTES.md](PATCH_NOTES.md),
+  Releases (`services/news/forkNews`), Changes opens on our versions ([PATCH_NOTES.md](PATCH_NOTES.md),
   `fork/ForkChanges`), About starts with this game and keeps every original credit. The Patreon prompts after
   the first boss and after winning are off. Crash reports are no longer addressed to SPD's developer.
 

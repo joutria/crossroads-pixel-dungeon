@@ -28,12 +28,15 @@ import com.badlogic.gdx.Gdx;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Languages;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.ChangesScene;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.shatteredpixel.shatteredpixeldungeon.ui.changelist.ChangeButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.changelist.ChangeInfo;
+import com.watabou.noosa.Game;
 import com.watabou.noosa.Image;
 
 import java.text.ParseException;
@@ -42,15 +45,26 @@ import java.util.ArrayList;
 import java.util.Locale;
 
 /**
- * The Crossroads tab of the changes screen: a summary of what this game adds to Shattered Pixel
- * Dungeon, then its patch notes by day.
+ * Our part of the changes screen, laid out like SPD's own notes: one header per version, then its
+ * small updates, new content, changes and fixes. A separate tab sums up what this game adds to SPD.
  */
 public class ForkChanges {
 
-	//tab index in ChangesScene, SPD's own tabs are 0 to 8
-	public static final int TAB = 100;
+	//tab indexes in ChangesScene, SPD's own tabs are 0 to 8
+	public static final int TAB = 100; //the current major version
+	public static final int TAB_OLD = 101; //v0, before the game had its own name
+	public static final int TAB_SUMMARY = 102;
 
-	public static void addAllChanges( ArrayList<ChangeInfo> changeInfos ){
+	public static boolean isForkTab( int tab ){
+		return tab >= TAB && tab <= TAB_SUMMARY;
+	}
+
+	public static void addAllChanges( ArrayList<ChangeInfo> changeInfos, int tab ){
+		if (tab == TAB_SUMMARY)     addSummary(changeInfos);
+		else                        addPatchNotes(changeInfos, tab == TAB_OLD);
+	}
+
+	private static void addSummary( ArrayList<ChangeInfo> changeInfos ){
 		ChangeInfo changes = new ChangeInfo( Messages.get(ForkChanges.class, "title"), true, Messages.get(ForkChanges.class, "intro"));
 		changes.hardlight(Window.TITLE_COLOR);
 		changeInfos.add(changes);
@@ -70,30 +84,100 @@ public class ForkChanges {
 		add(changes, Icons.COMPASS.get(), "living");
 		add(changes, new ItemSprite(ItemSpriteSheet.FORK_FISHING_ROD), "fate");
 		add(changes, Icons.DISPLAY_PORT.get(), "interface");
-
-		addPatchNotes(changeInfos);
 	}
 
 	//reads assets/custom/patch_notes.txt, format and rules in docs/fork/PATCH_NOTES.md
-	private static void addPatchNotes( ArrayList<ChangeInfo> changeInfos ){
-		int offset = Messages.lang() == Languages.SPANISH ? 1 : 3;
-		ChangeInfo day = null;
-		for (String line : Gdx.files.internal(Assets.Custom.PATCH_NOTES).readString("UTF-8").split("\\r?\\n")){
-			line = line.trim();
-			if (line.isEmpty() || line.startsWith("#")) continue;
+	private static void addPatchNotes( ArrayList<ChangeInfo> changeInfos, boolean old ){
+		int lang = Messages.lang() == Languages.SPANISH ? 0 : 1;
+		ChangeInfo section = null;
+		boolean skip = true;
+		for (String line : lines()){
 
 			if (line.startsWith("==")){
-				day = new ChangeInfo( date(line.substring(2).trim()), true, "" );
-				day.hardlight(Window.TITLE_COLOR);
-				changeInfos.add(day);
-				continue;
-			}
+				if (skip) continue;
+				section = section( line.substring(2).trim() );
+				changeInfos.add(section);
 
-			String[] parts = line.split("\\s*\\|\\s*");
-			//a badly written line is skipped, it must never break the menu
-			if (day == null || parts.length < 5) continue;
-			day.addButton( new ChangeButton( icon(parts[0]), parts[offset], parts[offset+1].replace("\\n", "\n") ));
+			} else if (line.startsWith("=")){
+				String[] parts = split(line.substring(1).trim());
+				section = null;
+				skip = parts[0].startsWith("v0.") != old;
+				if (skip) continue;
+				ChangeInfo version = new ChangeInfo( parts.length < 4 ? parts[0] : parts[0] + ": " + parts[2+lang], true,
+						parts.length < 2 ? "" : date(parts[1]) );
+				version.hardlight(Window.TITLE_COLOR);
+				version.textAsSubtitle();
+				changeInfos.add(version);
+
+			} else {
+				String[] parts = split(line);
+				//a badly written line is skipped, it must never break the menu
+				if (section == null || parts.length < 5) continue;
+				section.addButton( new ChangeButton( icon(parts[0]), parts[1+2*lang], parts[2+2*lang].replace("\\n", "\n") ));
+			}
 		}
+	}
+
+	//the same names and colors as SPD's sections, anything else is the number of a small update
+	private static ChangeInfo section( String name ){
+		String title = name;
+		int color = Window.TITLE_COLOR;
+		switch (name){
+			case "new":
+				title = Messages.get(ChangesScene.class, "new");
+				break;
+			case "changes":
+				title = Messages.get(ChangesScene.class, "changes");
+				color = CharSprite.WARNING;
+				break;
+			case "fixes":
+				title = Messages.get(ChangesScene.class, "bugfixes");
+				color = CharSprite.POSITIVE;
+				break;
+		}
+		ChangeInfo section = new ChangeInfo( title, false, null );
+		section.hardlight(color);
+		return section;
+	}
+
+	private static String label;
+
+	//what the menus show: our version and the build, such as "v1.8.1 b270"
+	public static String versionLabel(){
+		if (label == null){
+			String version = currentVersion();
+			int build = Game.version == null ? -1 : Game.version.lastIndexOf("-b");
+			if (version.isEmpty())  label = "v" + Game.version;
+			else                    label = build < 0 ? version : version + " " + Game.version.substring(build+1);
+		}
+		return label;
+	}
+
+	//the newest version in the patch notes, such as "v1.8.1", or an empty text if there is none
+	public static String currentVersion(){
+		String version = "";
+		for (String line : lines()){
+			if (line.startsWith("== v"))    return line.substring(3).trim();
+			if (line.startsWith("==") || !line.startsWith("=")){
+				if (!version.isEmpty())     return version;
+			} else {
+				version = split(line.substring(1).trim())[0];
+			}
+		}
+		return version;
+	}
+
+	private static ArrayList<String> lines(){
+		ArrayList<String> lines = new ArrayList<>();
+		for (String line : Gdx.files.internal(Assets.Custom.PATCH_NOTES).readString("UTF-8").split("\\r?\\n")){
+			line = line.trim();
+			if (!line.isEmpty() && !line.startsWith("#")) lines.add(line);
+		}
+		return lines;
+	}
+
+	private static String[] split( String line ){
+		return line.split("\\s*\\|\\s*");
 	}
 
 	private static String date( String iso ){

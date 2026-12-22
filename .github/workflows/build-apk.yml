@@ -55,9 +55,11 @@ jobs:
             echo "---"
             echo "Fork build $BUILD, commit ${GITHUB_SHA::7}."
           } > notes.md
+          # newest version in the patch notes: its small update if it has one ("== v1.8.1"), else the version ("= v1.8 | ...")
+          VERSION=$(awk '/^= /{ if (v) exit; v=$2 } /^== v/{ v=$2; exit }  /^== [^v]/{ exit } END{ print v }' core/src/main/assets/custom/patch_notes.txt)
           gh release create "build-$BUILD" crossroads-pixel-dungeon.apk shattered-pixel-dungeon-fork.apk \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "Build $BUILD" --notes-file notes.md --latest
+            --title "${VERSION:+$VERSION, }build $BUILD" --notes-file notes.md --latest
           # keep only the 10 newest builds
           gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName,createdAt \
             --jq 'map(select(.tagName | startswith("build-"))) | sort_by(.createdAt) | reverse | .[10:] | .[].tagName' |

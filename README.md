@@ -550,7 +550,7 @@ recompensa a elegir. Las casillas rojas avisan de sus ataques fuertes: apártate
 
 ### Reto de jefes
 
-El botón de la calavera, en la pantalla de héroes, empieza una partida aparte con solo jefes: diecinueve, uno tras otro. Antes
+En la pantalla de héroes, toca el engranaje y luego la calavera para empezar una partida aparte con solo jefes: diecinueve, uno tras otro. Antes
 de cada combate hay un campamento con un pozo que cura, una olla y botín, y al ganar eliges una recompensa. Después del
 último vuelven más fuertes, hasta que caigas.
 
@@ -624,7 +624,7 @@ oro oscuro y tokens de enano, que así no ocupan sitio ni pesan.
 
 <img src="docs/guia/pantallas/gems.png" alt="Una espada larga con tres gemas engarzadas" width="240" align="right">
 
-Las armas y armaduras tienen huecos para gemas: **1** en los tier 1 y 2, **2** en los tier 3 y 4, y **3** en el tier 5.
+Las armas y armaduras tienen huecos para gemas: **1** en los tier 1 y 2, **2** en los tier 3 y 4, y **3** en el tier 5. Los objetos únicos tienen uno más.
 Engarzar no quita ni el encantamiento ni las mejoras.
 
 <table>
@@ -638,7 +638,10 @@ Engarzar no quita ni el encantamiento ni las mejoras.
 
 - **Resonancia:** dos o más gemas iguales en la misma pieza refuerzan su efecto.
 - **Fundir:** tres gemas iguales del mismo grado dan una del siguiente (tallada, pulida, perfecta).
-- **Sacarlas:** a mano, la gema baja un grado o se rompe. El herrero troll las saca intactas y puede abrir un hueco más.
+- **Sacarlas:** a mano, la gema baja un grado o se rompe. El herrero troll las saca intactas y puede abrir un hueco más. Fundir
+  la pieza en la olla de alquimia también las devuelve intactas.
+- **Mover un encantamiento:** el herrero troll lo pasa de una pieza a otra del mismo tipo por 750 de favor. También vale
+  para los glifos.
 
 <br clear="right">
 
@@ -957,7 +960,7 @@ También vuelven la poción de poder, el pergamino de infusión mágica y varios
 <img src="docs/guia/objetos/Relic.png" alt="Reliquia" width="48">
 
 Los monstruos dejan una de vez en cuando. La Hermana Ceniza las usa para bendecir un arma o armadura: +1 cada vez y
-hasta tres veces por objeto. Cuestan 1, 2 y 3 reliquias.
+hasta tres veces por objeto. Cuestan 1, 2 y 3 reliquias, y nunca quitan el encantamiento ni el glifo.
 
 ### Recetas de alquimia
 
@@ -995,7 +998,9 @@ en la última página de la guía de alquimia, en el diario.
 </tr>
 </table>
 
-- **Fundir equipo:** los bastones, cascos y escudos no se pueden fundir si los llevas puestos ni si están o pueden estar malditos.
+- **Fundir equipo:** un arma o armadura te devuelve sus gemas y metal líquido, y su encantamiento o glifo queda en una runa
+  para ponérselo a otra pieza. Las mejoras se pierden. Nada se puede fundir si lo llevas puesto ni si está o puede estar
+  maldito.
 - **Clima:** la semilla decide el resultado. La de hongohielo da humedad, la de florígnea aire seco y la de ciegahierba niebla.
 
 ## Mascotas y aliados
@@ -1029,7 +1034,8 @@ azul en el suelo para que no los confundas con los salvajes.
 
 - **Órdenes:** mantén pulsado a un aliado, o usa el silbato, para que te siga, espere, ataque, explore o se retire. No
   gasta turnos.
-- **Niveles:** ganan experiencia hasta el nivel 10 y eligen habilidades en un árbol. Desde el 5 cargan objetos, y las
+- **Niveles:** ganan experiencia hasta el nivel 10 y eligen habilidades en un árbol. Desde el 3 siempre ves dónde están y
+  lo que tienen alrededor. Desde el 5 cargan objetos, y las
   mascotas huyen en vez de morir. En el 10, si les mandas explorar, te traen el botín que encuentran. Si uno cae, lo que
   cargaba aparece a tus pies.
 - **Equipo y carga:** cada aliado tiene su pestaña en tu mochila, con sus cosas y las tuyas en la misma ventana. Toca un

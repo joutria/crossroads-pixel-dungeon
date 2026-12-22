@@ -161,6 +161,12 @@ public abstract class OptionSlider extends Component {
 			title = PixelScene.renderTextBlock(6);
 			add(title);
 			title.text(titleText);
+			//fork: still over the texts at the sides
+			if (title.width() + 2*Math.max(minTxt.width(), maxTxt.width()) + 4 > width){
+				remove(title);
+				title = PixelScene.renderTextBlock(titleText, 5);
+				add(title);
+			}
 		}
 
 		title.setPos(

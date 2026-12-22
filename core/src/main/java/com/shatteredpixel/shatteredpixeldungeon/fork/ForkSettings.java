@@ -36,20 +36,19 @@ import com.watabou.utils.GameSettings;
 public class ForkSettings extends GameSettings {
 
 	//features are grouped so the settings window stays short enough for phones
+	//by what the player meets in the game, not by the mod it came from
 	public enum Group {
-		AI_ELEMENTS ( "group_ai" ),
-		ITEMS       ( "group_items" ),
-		DARKEST     ( "group_darkest" ),
-		WORLD       ( "group_world" ),
-		NPCS        ( "group_npcs" ),
-		ZONES       ( "group_zones" ),
-		FATE        ( "group_fate" ),
-		CLASSES     ( "group_classes" ),
-		ALLIES      ( "group_allies" ),
-		//things borrowed from other Pixel Dungeon mods
-		MODS        ( "group_mods" ),
-		INTERFACE   ( "group_interface" ),
-		LIVING      ( "group_living" );
+		HEROES    ( "group_heroes" ),
+		GEAR      ( "group_gear" ),
+		MAGIC     ( "group_magic" ),
+		ITEMS     ( "group_items" ),
+		ALLIES    ( "group_allies" ),
+		SURVIVAL  ( "group_survival" ),
+		ENEMIES   ( "group_enemies" ),
+		FLOORS    ( "group_floors" ),
+		PATHS     ( "group_paths" ),
+		NPCS      ( "group_npcs" ),
+		INTERFACE ( "group_interface" );
 
 		public final String key;
 		Group( String key ){ this.key = key; }
@@ -57,48 +56,48 @@ public class ForkSettings extends GameSettings {
 
 	public enum Feature {
 		//enemies that avoid harmful fire and gas when pathing
-		HAZARD_AI       ( "hazard_ai",      true, Group.AI_ELEMENTS ),
+		HAZARD_AI       ( "hazard_ai",      true, Group.ENEMIES ),
 		//burning enemies run for water, gassed enemies run for clean air
-		SMART_FLEEING   ( "smart_fleeing",  true, Group.AI_ELEMENTS ),
+		SMART_FLEEING   ( "smart_fleeing",  true, Group.ENEMIES ),
 		//ice, gas explosions, oil, steam and explosive barrels
-		ELEMENT_COMBOS  ( "element_combos", true, Group.AI_ELEMENTS ),
+		ELEMENT_COMBOS  ( "element_combos", true, Group.SURVIVAL ),
 		//per-enemy elemental weaknesses, and extra shock damage in water
-		ELEMENT_WEAKNESS ( "element_weakness", true, Group.AI_ELEMENTS ),
+		ELEMENT_WEAKNESS ( "element_weakness", true, Group.ENEMIES ),
 		//clever enemies use terrain against the hero: shock water, light grass and oil, kick barrels
-		TERRAIN_TACTICS ( "terrain_tactics", true, Group.AI_ELEMENTS ),
+		TERRAIN_TACTICS ( "terrain_tactics", true, Group.ENEMIES ),
 		//part of the above: enemies may charge up and electrify the water the hero stands in
-		WATER_SHOCK     ( "water_shock",    true, Group.AI_ELEMENTS ),
+		WATER_SHOCK     ( "water_shock",    true, Group.ENEMIES ),
 		//cunning beasts call for help once per floor when badly hurt
-		BEAST_CALL      ( "beast_call",     true, Group.AI_ELEMENTS ),
+		BEAST_CALL      ( "beast_call",     true, Group.ENEMIES ),
 		//liquid flame is weaker near water, storms stronger on it, and water douses fire
-		WATER_POTIONS   ( "water_potions",  true, Group.AI_ELEMENTS ),
+		WATER_POTIONS   ( "water_potions",  true, Group.SURVIVAL ),
 
 		//Blink, Flock, Teleportation and Avalanche wands can drop
-		RESTORED_WANDS  ( "restored_wands", true, Group.ITEMS ),
+		RESTORED_WANDS  ( "restored_wands", true, Group.MAGIC ),
 		//Lloyd's Beacon (same floor only) and Cape of Thorns join the artifact pool
-		RESTORED_ARTIFACTS ( "restored_artifacts", true, Group.ITEMS ),
+		RESTORED_ARTIFACTS ( "restored_artifacts", true, Group.MAGIC ),
 		//Potion of Might and Scroll of Magical Infusion, in the fork's own list
 		RESTORED_CONSUMABLES ( "restored_consumables", true, Group.ITEMS ),
 		//Vorpal, Venomous, Dazzling, Eldritch and Stunning weapon enchantments
-		OLD_ENCHANTMENTS ( "old_enchantments", true, Group.ITEMS ),
+		OLD_ENCHANTMENTS ( "old_enchantments", true, Group.GEAR ),
 		//rare relic drops from enemies, used to bless weapons and armor up to 3 times
-		RELICS_BLESSING ( "relics_blessing", true, Group.ITEMS ),
+		RELICS_BLESSING ( "relics_blessing", true, Group.GEAR ),
 
 		//artifacts ported from Darkest Pixel Dungeon
-		DARKEST_ARTIFACTS ( "darkest_artifacts", true, Group.DARKEST ),
+		DARKEST_ARTIFACTS ( "darkest_artifacts", true, Group.MAGIC ),
 		//a mild stress meter
-		PRESSURE        ( "pressure",       true, Group.DARKEST ),
+		PRESSURE        ( "pressure",       true, Group.SURVIVAL ),
 		//day, night and midnight change how far you see
-		DAY_NIGHT       ( "day_night",      true, Group.DARKEST ),
+		DAY_NIGHT       ( "day_night",      true, Group.SURVIVAL ),
 		//Wand Guards and night-only Glow Worms
-		DARKEST_MOBS    ( "darkest_mobs",   true, Group.DARKEST ),
+		DARKEST_MOBS    ( "darkest_mobs",   true, Group.ENEMIES ),
 
 		//flooded, haunted and overgrown floors
-		LEVEL_FEELINGS  ( "level_feelings", true, Group.WORLD ),
+		LEVEL_FEELINGS  ( "level_feelings", true, Group.FLOORS ),
 		//terrain changes stealth; a lantern lights the way but gives you away
-		STEALTH_LANTERN ( "stealth_lantern", true, Group.WORLD ),
+		STEALTH_LANTERN ( "stealth_lantern", true, Group.SURVIVAL ),
 		//the old Well of Transmutation room
-		TRANSMUTATION_WELL ( "transmutation_well", true, Group.WORLD ),
+		TRANSMUTATION_WELL ( "transmutation_well", true, Group.FLOORS ),
 
 		//the shared quest system: quest list in the journal, random NPC picks per run
 		QUESTS          ( "quests",         true, Group.NPCS ),
@@ -117,7 +116,7 @@ public class ForkSettings extends GameSettings {
 		//the Chronicler and the Echoes of the past, with the old bosses
 		NPC_CHRONICLER  ( "npc_chronicler", true, Group.NPCS ),
 		//bestiary knowledge levels from kills
-		BESTIARY_KNOWLEDGE ( "bestiary_knowledge", true, Group.NPCS ),
+		BESTIARY_KNOWLEDGE ( "bestiary_knowledge", true, Group.ENEMIES ),
 		//oath altars: keep an oath until the region boss for a perk
 		OATHS           ( "oaths",          true, Group.NPCS ),
 		//the Gambler: dice and mystery bags for gold (off unless you want it)
@@ -125,40 +124,40 @@ public class ForkSettings extends GameSettings {
 		//the Cartographer sells maps of the floor
 		NPC_CARTOGRAPHER ( "npc_cartographer", true, Group.NPCS ),
 		//the Tamer gives you a pet that fights with you
-		NPC_TAMER       ( "npc_tamer",      true, Group.NPCS ),
+		NPC_TAMER       ( "npc_tamer",      true, Group.ALLIES ),
 		//the Bard plays songs that give short boosts
 		NPC_BARD        ( "npc_bard",       true, Group.NPCS ),
 		//the Relic Trader swaps relics for items
 		NPC_RELIC_TRADER ( "npc_relic_trader", true, Group.NPCS ),
 
 		//the Volcanic Rifts, an optional 2-floor zone off the caves
-		ZONE_VOLCANIC   ( "zone_volcanic",  true, Group.ZONES ),
+		ZONE_VOLCANIC   ( "zone_volcanic",  true, Group.PATHS ),
 		//the Flooded Cisterns, off the sewers
-		ZONE_CISTERNS   ( "zone_cisterns",  true, Group.ZONES ),
+		ZONE_CISTERNS   ( "zone_cisterns",  true, Group.PATHS ),
 		//the Quarantine Ward, off the prison
-		ZONE_QUARANTINE ( "zone_quarantine", true, Group.ZONES ),
+		ZONE_QUARANTINE ( "zone_quarantine", true, Group.PATHS ),
 		//a guarded control room that shuts a floor's gas vents for good
-		GAS_CONTROL     ( "gas_control",    true, Group.ZONES ),
+		GAS_CONTROL     ( "gas_control",    true, Group.FLOORS ),
 		//the Cold Vaults, off the dwarven city
-		ZONE_COLD       ( "zone_cold",      true, Group.ZONES ),
+		ZONE_COLD       ( "zone_cold",      true, Group.PATHS ),
 		//the Veil, off the demon halls
-		ZONE_VEIL       ( "zone_veil",      true, Group.ZONES ),
+		ZONE_VEIL       ( "zone_veil",      true, Group.PATHS ),
 		//the fork's new enemies on the normal path (salamanders, mud slugs, gargoyles...)
-		ZONE_ENEMIES    ( "zone_enemies",   true, Group.ZONES ),
+		ZONE_ENEMIES    ( "zone_enemies",   true, Group.ENEMIES ),
 		//archer skeletons, slinger gnolls and other small variants with a ranged shot
-		ENEMY_VARIANTS  ( "enemy_variants", true, Group.ZONES ),
+		ENEMY_VARIANTS  ( "enemy_variants", true, Group.ENEMIES ),
 
 		//the pet eats fish and changes shape for a while (or for good)
-		PET_FISH        ( "pet_fish",       true, Group.FATE ),
+		PET_FISH        ( "pet_fish",       true, Group.ALLIES ),
 		//fish in deep water with a fishing rod
-		FISHING         ( "fishing",        true, Group.FATE ),
+		FISHING         ( "fishing",        true, Group.ITEMS ),
 		//gems you set into weapons and armor
-		GEMS            ( "gems",           true, Group.FATE ),
+		GEMS            ( "gems",           true, Group.GEAR ),
 		//when a hero dies, the next one finds an heirloom from them
-		HEIRLOOM        ( "heirloom",       true, Group.FATE ),
-		UNIQUES         ( "uniques",        true, Group.FATE ),
+		HEIRLOOM        ( "heirloom",       true, Group.HEROES ),
+		UNIQUES         ( "uniques",        true, Group.GEAR ),
 		//playable classes from other forks: Sorceress and Exile (Darkest PD), Necromancer and Elf (Remixed PD)
-		FORK_CLASSES    ( "fork_classes",   true, Group.CLASSES ),
+		FORK_CLASSES    ( "fork_classes",   true, Group.HEROES ),
 		//twice the backpack slots, with penalties past the first 25
 		BIG_BACKPACK    ( "big_backpack",   true, Group.ITEMS ),
 		//a bag for relics, gems and other tokens that every hero starts with
@@ -176,89 +175,89 @@ public class ForkSettings extends GameSettings {
 		ALLY_PROGRESS   ( "ally_progress",  true, Group.ALLIES ),
 
 		//enemies you have outgrown (hero level well past theirs) get tougher
-		OVERLEVEL_MOBS  ( "overlevel_mobs", true, Group.WORLD ),
+		OVERLEVEL_MOBS  ( "overlevel_mobs", true, Group.ENEMIES ),
 
 		//seven weapons from Renewed PD
-		RENEWED_WEAPONS ( "renewed_weapons", true, Group.MODS ),
+		RENEWED_WEAPONS ( "renewed_weapons", true, Group.GEAR ),
 		//culling, initializing and binding weapons; melding and charging armor
-		RENEWED_ENCHANTS ( "renewed_enchants", true, Group.MODS ),
+		RENEWED_ENCHANTS ( "renewed_enchants", true, Group.GEAR ),
 		//melee weapons deal damage when thrown
-		THROWN_MELEE    ( "thrown_melee",   true, Group.MODS ),
+		THROWN_MELEE    ( "thrown_melee",   true, Group.GEAR ),
 		//five wands from Summoning PD
-		SUMMONING_WANDS ( "summoning_wands", true, Group.MODS ),
+		SUMMONING_WANDS ( "summoning_wands", true, Group.MAGIC ),
 		//fourteen more recipes for the alchemy pot
 		ALCHEMY         ( "alchemy",        true, Group.ITEMS ),
 		//web, shock, dizzy and demolition bombs
-		MOD_BOMBS       ( "mod_bombs",      true, Group.MODS ),
+		MOD_BOMBS       ( "mod_bombs",      true, Group.ITEMS ),
 		//fifteen staffs that call creatures, from Summoning PD
-		SUMMON_STAFFS   ( "summon_staffs",  true, Group.MODS ),
+		SUMMON_STAFFS   ( "summon_staffs",  true, Group.MAGIC ),
 		//Gnoll, Doctor, High Priest, Conjurer and Rat King, from Remixed, Summoning and RKPD2
-		MOD_CLASSES     ( "mod_classes",    true, Group.MODS ),
+		MOD_CLASSES     ( "mod_classes",    true, Group.HEROES ),
 		//Knight, Scribe, Crawler and Chaser, from Renewed PD
-		THIRD_SUBCLASSES ( "third_subclasses", true, Group.MODS ),
+		THIRD_SUBCLASSES ( "third_subclasses", true, Group.HEROES ),
 		//helmet and shield slots, with eight helmets and five shields
-		GEAR_SLOTS      ( "gear_slots",     true, Group.MODS ),
+		GEAR_SLOTS      ( "gear_slots",     true, Group.GEAR ),
 		//bonuses for matching helmet, shield, armor and weapon
-		GEAR_SETS       ( "gear_sets",      true, Group.MODS ),
+		GEAR_SETS       ( "gear_sets",      true, Group.GEAR ),
 		//one of three class-themed items at the start of a run
-		START_GIFT      ( "start_gift",     true, Group.MODS ),
+		START_GIFT      ( "start_gift",     true, Group.HEROES ),
 		//stairs behind the Amulet that go down forever, from Summoning PD
-		ABYSS           ( "abyss",          true, Group.MODS ),
+		ABYSS           ( "abyss",          true, Group.PATHS ),
 		//fame ranks from bosses, champions, quests and floors
-		FAME            ( "fame",           true, Group.FATE ),
+		FAME            ( "fame",           true, Group.HEROES ),
 		//thirteen reusable spellbooks, from ARranged PD
-		SPELL_BOOKS     ( "spell_books",    true, Group.MODS ),
+		SPELL_BOOKS     ( "spell_books",    true, Group.MAGIC ),
 		//the vine rope, from ARranged PD
-		VINE_ROPE       ( "vine_rope",      true, Group.MODS ),
+		VINE_ROPE       ( "vine_rope",      true, Group.ITEMS ),
 		//fifteen trinkets from ARranged PD and Magic Ling PD
-		MOD_TRINKETS    ( "mod_trinkets",   true, Group.MODS ),
+		MOD_TRINKETS    ( "mod_trinkets",   true, Group.MAGIC ),
 		//barricade, x-ray and weapon evolution spells, from ARranged PD
-		MOD_SPELLS      ( "mod_spells",     true, Group.MODS ),
+		MOD_SPELLS      ( "mod_spells",     true, Group.MAGIC ),
 		//raising the shield to parry, and eight shields from Cursed PD
-		PARRY           ( "parry",          true, Group.MODS ),
+		PARRY           ( "parry",          true, Group.GEAR ),
 		//six wands from Cursed PD
-		CURSED_WANDS    ( "cursed_wands",   true, Group.MODS ),
+		CURSED_WANDS    ( "cursed_wands",   true, Group.MAGIC ),
 		//Cup of Suffering, Garb of Retribution and Tome of Greed, from Cursed PD
-		CURSED_ARTIFACTS ( "cursed_artifacts", true, Group.MODS ),
+		CURSED_ARTIFACTS ( "cursed_artifacts", true, Group.MAGIC ),
 		//pendants that call a small dragon, from Cursed PD
-		DRAGONS         ( "dragons",        true, Group.MODS ),
+		DRAGONS         ( "dragons",        true, Group.ALLIES ),
 		//the temple of riddles, an optional path from ARranged PD
-		TEMPLE          ( "temple",         true, Group.MODS ),
+		TEMPLE          ( "temple",         true, Group.PATHS ),
 		//four bosses from Magic Ling PD, behind their own portals
-		RIVAL_BOSSES    ( "rival_bosses",   true, Group.MODS ),
+		RIVAL_BOSSES    ( "rival_bosses",   true, Group.PATHS ),
 		//items that wink at famous games, each behind its own challenge
-		NODS            ( "nods",           true, Group.MODS ),
+		NODS            ( "nods",           true, Group.ITEMS ),
 		//hired fighters
-		MERCENARIES     ( "mercenaries",    true, Group.FATE ),
+		MERCENARIES     ( "mercenaries",    true, Group.ALLIES ),
 
 		//throw raw or mystery meat and hungry beasts go for it
-		BEAST_BAIT      ( "beast_bait",     true, Group.LIVING ),
+		BEAST_BAIT      ( "beast_bait",     true, Group.ENEMIES ),
 		//clever enemies hold back gas, fire and blasts that would hit their own side
-		FRIENDLY_FIRE   ( "friendly_fire",  true, Group.LIVING ),
+		FRIENDLY_FIRE   ( "friendly_fire",  true, Group.ENEMIES ),
 		//humid, dry and foggy spells, announced a little before
-		FLOOR_WEATHER   ( "floor_weather",  true, Group.LIVING ),
+		FLOOR_WEATHER   ( "floor_weather",  true, Group.SURVIVAL ),
 		//migrations, plague nests and shop raids, at most one per region
-		FLOOR_EVENTS    ( "floor_events",   true, Group.LIVING ),
+		FLOOR_EVENTS    ( "floor_events",   true, Group.FLOORS ),
 		//the twin altars swap the upgrades of two items, once per run
-		TWIN_ALTARS     ( "twin_altars",    true, Group.LIVING ),
+		TWIN_ALTARS     ( "twin_altars",    true, Group.FLOORS ),
 		//after each boss, pick one of two changes for the next region
-		BOSS_LEGACY     ( "boss_legacy",    true, Group.LIVING ),
+		BOSS_LEGACY     ( "boss_legacy",    true, Group.FLOORS ),
 		//one enemy per region uses a weapon, armor or wand it found
-		LOOT_BEARERS    ( "loot_bearers",   true, Group.LIVING ),
+		LOOT_BEARERS    ( "loot_bearers",   true, Group.ENEMIES ),
 		//torches you can put out and rays of daylight
-		LIGHT_SHADOW    ( "light_shadow",   true, Group.LIVING ),
+		LIGHT_SHADOW    ( "light_shadow",   true, Group.SURVIVAL ),
 		//three milestones for each family of weapons
-		MASTERIES       ( "masteries",      true, Group.LIVING ),
+		MASTERIES       ( "masteries",      true, Group.HEROES ),
 		//the fork's own weapons join the loot
-		FORK_WEAPONS    ( "fork_weapons",   true, Group.LIVING ),
+		FORK_WEAPONS    ( "fork_weapons",   true, Group.GEAR ),
 		//floors with about 45% more room
-		BIG_FLOORS      ( "big_floors",     true, Group.LIVING ),
+		BIG_FLOORS      ( "big_floors",     true, Group.FLOORS ),
 		//hunger comes 30% slower
-		SLOW_HUNGER     ( "slow_hunger",    true, Group.LIVING ),
+		SLOW_HUNGER     ( "slow_hunger",    true, Group.SURVIVAL ),
 		//another adventurer goes down with you
-		RIVAL           ( "rival",          true, Group.LIVING ),
+		RIVAL           ( "rival",          true, Group.NPCS ),
 		//gnolls, dwarves and undead remember what you do
-		FACTIONS        ( "factions",       true, Group.LIVING ),
+		FACTIONS        ( "factions",       true, Group.ENEMIES ),
 
 		//a blue ring on the floor under allies
 		ALLY_MARKS      ( "ally_marks",     true, Group.INTERFACE ),
@@ -298,6 +297,12 @@ public class ForkSettings extends GameSettings {
 	public static void set( Feature f, boolean value ){
 		cache[f.ordinal()] = value;
 		put( PREFIX + f.key, value );
+	}
+
+	public static int count( Group g, boolean onlyOn ){
+		int n = 0;
+		for (Feature f : Feature.values()) if (f.group == g && (!onlyOn || on(f))) n++;
+		return n;
 	}
 
 	//loot tables are fixed when a game starts (ForkLoot.applySettings), so these only matter to new games

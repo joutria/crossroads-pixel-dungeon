@@ -332,13 +332,18 @@ one-line hooks marked `//fork:`.
 - `SocketMarks`: one shape per gem kind (`custom/gem_marks.png`), white dots for the grade.
 - `fork/ui/ForkGuide`: guide pages for the fork's systems in the journal's guide tab (hook in `WndJournal.GuideTab`).
   Not part of `Document`, so they need no finding and do not change badges.
+- Menu review (2026-12-22): `ForkSettings.Group` sorts switches by what the player meets, not by the mod they came from;
+  the window shows an icon and how many are on. `ForkGuide` has sections (a new page needs a `Section`), with buttons
+  over the list (`ForkGuide.Sections`). `WndGame` puts the less used buttons in pairs.
+- Updates: `fork/update/ForkUpdateButton` (main menu) and `WndForkUpdate` (percentage, size, speed, time left).
+  `ForkUpdateHook` reads them from Android's DownloadManager; `DownloadSpeed` averages the last 5 seconds.
 - "New content" window (`WndForkSettings`): entry in the in-game menu, "Restore defaults", and * on what only
   affects new games. New group "Interface" with ALLY_MARKS and BIG_NUMBERS (`fork/ui/HudText`, off by default).
 - `QuestNPC.onlyIf`: options you cannot pay for are shown disabled.
 - The pressure bar has a larger touch area, and gem descriptions are shorter.
 
 ## Content from other Pixel Dungeon mods (asked by Jose 2026-12-21, "de fácil a difícil")
-All switches are in the group MODS (fame and mercenaries in FATE). Sources are GPL-3.0; their sheets are in
+Switches are spread over the groups of `ForkSettings` by topic. Sources are GPL-3.0; their sheets are in
 `assets/custom/mods/`.
 - Renewed PD: seven weapons (`fork/items/weapons`), three enchantments and two glyphs, thrown melee weapons that
   attack, starting gift (`START_GIFT`, also given to saved runs), third subclasses (`fork/classes/ThirdSubs`).

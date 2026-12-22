@@ -201,7 +201,9 @@ public class MenuPane extends Component {
 		depthText.y = depthIcon.y + depthIcon.height();
 		PixelScene.align(depthText);
 
-		depthButton.setRect(depthIcon.x, depthIcon.y, depthIcon.width(), depthIcon.height() + depthText.height());
+		//fork: it opens the route map now, so it reaches into the free space around it to be easier to tap
+		float left = challengeIcon != null ? depthIcon.x : depthIcon.x - 9;
+		depthButton.setRect(left, y, btnJournal.left() + 2 - left, depthText.y + depthText.height() + 6 - y);
 
 		if (challengeIcon != null){
 			challengeIcon.x = btnJournal.left() - 14 + (7 - challengeIcon.width())/2f - 0.1f;

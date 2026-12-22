@@ -20,8 +20,6 @@
  */
 package com.shatteredpixel.shatteredpixeldungeon.fork.update;
 
-import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
@@ -50,6 +48,13 @@ public class ForkUpdateBar {
 		int build();
 		//opens the system installer for the downloaded APK
 		void install();
+		//bytes downloaded so far, and in all (0 or less while unknown)
+		long done();
+		long total();
+		//bytes per second, 0 while unknown
+		long speed();
+		//what it is doing: downloading, pending, wifi, network or retry (WndForkUpdate has a text for each)
+		String state();
 	}
 
 	public static Download download = null;
@@ -68,6 +73,22 @@ public class ForkUpdateBar {
 		return download != null && download.ready();
 	}
 
+	//there is a new version: found, downloading or ready
+	public static boolean pending(){
+		return ready() || (download != null && download.downloading())
+				|| com.shatteredpixel.shatteredpixeldungeon.services.updates.Updates.updateAvailable();
+	}
+
+	//for the buttons that lead to it
+	public static String label(){
+		if (ready()) return Messages.get(ForkUpdateBar.class, "install");
+		if (download != null && download.downloading()){
+			return download.progress() < 0 ? Messages.get(ForkUpdateBar.class, "downloading")
+					: Messages.get(ForkUpdateBar.class, "percent", (int)(Math.min(1f, download.progress())*100));
+		}
+		return Messages.get(ForkUpdateBar.class, "available");
+	}
+
 	//called from PixelScene.update()
 	public static void update( Scene scene ){
 		if (!ready() || announcedBuild == download.build()) return;
@@ -83,7 +104,9 @@ public class ForkUpdateBar {
 		boolean ready = download.ready();
 		if (!ready && !download.downloading()) return;
 
-		if (track == null){
+		//a new scene clears the graphics buffers: blocks kept from the last one came out several pixels tall,
+		//over the health bar
+		if (track == null || track.camera != PixelScene.uiCamera){
 			track = new ColorBlock(1, HEIGHT, TRACK_COLOR);
 			fill = new ColorBlock(1, HEIGHT, 0xFFFFFFFF);
 		}
@@ -116,21 +139,24 @@ public class ForkUpdateBar {
 		fill.draw();
 	}
 
-	//in-game menu button, only while an update is ready to install
+	//in-game menu button, only while there is an update: installs it, or shows how the download goes
 	public static RedButton menuButton( final Window wnd ){
-		RedButton btn = new RedButton( Messages.get(ForkUpdateBar.class, "install") ) {
+		RedButton btn = new RedButton( label() ) {
+			private String shown = text();
+			@Override
+			public void update() {
+				super.update();
+				String label = label();
+				if (!label.equals(shown)) text(shown = label);
+			}
 			@Override
 			protected void onClick() {
 				wnd.hide();
-				try {
-					Dungeon.saveAll();
-				} catch (Exception e) {
-					ShatteredPixelDungeon.reportException(e);
-				}
-				download.install();
+				if (ready()) WndForkUpdate.install();
+				else GameScene.show(new WndForkUpdate());
 			}
 		};
-		btn.icon(Icons.get(Icons.CHANGES));
+		btn.icon(Icons.get(Icons.DATA));
 		btn.textColor(Window.TITLE_COLOR);
 		return btn;
 	}

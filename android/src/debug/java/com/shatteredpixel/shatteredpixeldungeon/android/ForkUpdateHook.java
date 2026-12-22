@@ -30,10 +30,12 @@ import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
+import android.os.SystemClock;
 import android.provider.Settings;
 import android.widget.Toast;
 
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
+import com.shatteredpixel.shatteredpixeldungeon.fork.update.DownloadSpeed;
 import com.shatteredpixel.shatteredpixeldungeon.fork.update.ForkUpdateBar;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.services.updates.ForkUpdates;
@@ -60,6 +62,10 @@ public class ForkUpdateHook implements ForkUpdates.ApkInstaller, ForkUpdateBar.D
 	private volatile boolean downloading = false;
 	private volatile boolean ready = false;
 	private volatile float progress = -1;
+	private volatile long doneBytes = 0;
+	private volatile long totalBytes = 0;
+	private volatile String state = "pending";
+	private final DownloadSpeed speed = new DownloadSpeed();
 
 	public static void install( Activity activity ){
 		ForkUpdates.currentBuild = BuildConfig.FORK_BUILD;
@@ -94,6 +100,7 @@ public class ForkUpdateHook implements ForkUpdates.ApkInstaller, ForkUpdateBar.D
 			build = savedBuild;
 			ready = true;
 			progress = 1;
+			readSize(id);
 		} else if (status == DownloadManager.STATUS_FAILED || status < 0){
 			try { dm.remove(id); } catch (Exception ignored){}
 			prefs.edit().clear().apply();
@@ -115,6 +122,9 @@ public class ForkUpdateHook implements ForkUpdates.ApkInstaller, ForkUpdateBar.D
 		}
 		ready = false;
 		progress = -1;
+		doneBytes = totalBytes = 0;
+		state = "pending";
+		speed.clear();
 
 		try {
 			String fileName = "crossroads-pixel-dungeon-b" + newBuild + ".apk";
@@ -164,6 +174,28 @@ public class ForkUpdateHook implements ForkUpdates.ApkInstaller, ForkUpdateBar.D
 		}
 	}
 
+	//an update downloaded in an earlier session: its size for the update window
+	private void readSize( long id ){
+		try (Cursor c = dm.query(new DownloadManager.Query().setFilterById(id))) {
+			if (c == null || !c.moveToFirst()) return;
+			doneBytes = totalBytes = c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES));
+		} catch (Exception ignored){
+		}
+	}
+
+	//a key of WndForkUpdate's texts
+	private static String describe( int status, int reason ){
+		if (status == DownloadManager.STATUS_RUNNING) return "downloading";
+		if (status == DownloadManager.STATUS_PAUSED){
+			switch (reason){
+				case DownloadManager.PAUSED_QUEUED_FOR_WIFI:     return "wifi";
+				case DownloadManager.PAUSED_WAITING_FOR_NETWORK: return "network";
+				default:                                         return "retry";
+			}
+		}
+		return "pending";
+	}
+
 	private void watch( final long id ){
 		new Thread(new Runnable() {
 			@Override
@@ -171,18 +203,24 @@ public class ForkUpdateHook implements ForkUpdates.ApkInstaller, ForkUpdateBar.D
 				try {
 					while (downloadId == id) {
 						Thread.sleep(500);
-						int status;
+						int status, reason = 0;
 						long done = 0, total = -1;
 						try (Cursor c = dm.query(new DownloadManager.Query().setFilterById(id))) {
 							if (c == null || !c.moveToFirst()) {
 								status = DownloadManager.STATUS_FAILED;
 							} else {
 								status = c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS));
+								reason = c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_REASON));
 								done = c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR));
 								total = c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES));
 							}
 						}
 						if (downloadId != id) return;
+
+						doneBytes = done;
+						totalBytes = total;
+						state = describe(status, reason);
+						speed.sample(done, SystemClock.elapsedRealtime());
 
 						if (status == DownloadManager.STATUS_SUCCESSFUL) {
 							progress = 1;
@@ -224,6 +262,27 @@ public class ForkUpdateHook implements ForkUpdates.ApkInstaller, ForkUpdateBar.D
 	@Override
 	public int build() {
 		return build;
+	}
+
+	@Override
+	public long done() {
+		return doneBytes;
+	}
+
+	@Override
+	public long total() {
+		return totalBytes;
+	}
+
+	@Override
+	public long speed() {
+		//a paused download has no speed, even if it had one a moment ago
+		return state.equals("downloading") ? speed.perSecond() : 0;
+	}
+
+	@Override
+	public String state() {
+		return state;
 	}
 
 	@Override

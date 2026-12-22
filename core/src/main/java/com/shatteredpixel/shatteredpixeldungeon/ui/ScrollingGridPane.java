@@ -85,6 +85,7 @@ public class ScrollingGridPane extends ScrollPane {
 		boolean freshRow = true; //whether the previous group is still on its first row
 		boolean lastWasSmallheader = false; //whether the last UI element was a header on its own
 		float widthThisGroup = 0; //how wide the current group is (we use a min of 3 items)
+		float headerThisGroup = 0; //fork: a long title needs its room too, or the next one covers it
 
 		for (int i = 0; i < items.size(); i++){
 			Component item = items.get(i);
@@ -95,7 +96,7 @@ public class ScrollingGridPane extends ScrollPane {
 
 					//this bit of logic exists so that multiple headers can be on one row
 					// if all of their groups have a small number of items, with a min space for 3
-					float spacing = Math.max(0, MIN_GROUP_SIZE - widthThisGroup);
+					float spacing = Math.max(0, Math.max(MIN_GROUP_SIZE, headerThisGroup) - widthThisGroup); //fork: + title
 					float spaceLeft = width() - (left + spacing);
 					int spaceReq = 0;
 					for (int j = i+1; j < items.size(); j++){
@@ -106,6 +107,7 @@ public class ScrollingGridPane extends ScrollPane {
 						}
 					}
 					spaceReq = Math.max(spaceReq, MIN_GROUP_SIZE);
+					spaceReq = Math.max(spaceReq, (int)Math.ceil(((GridHeader) item).text.width())); //fork
 					if (!((GridHeader) item).center && freshRow && spaceLeft >= spaceReq){
 						left = left + spacing;
 						top -= item.height()+1;
@@ -130,6 +132,7 @@ public class ScrollingGridPane extends ScrollPane {
 				item.setRect(left, top, width(), item.height());
 				top += item.height()+1;
 				widthThisGroup = 0;
+				headerThisGroup = ((GridHeader) item).center ? 0 : ((GridHeader) item).text.width() + 3; //fork
 
 				if (!((GridHeader) item).center){
 					lastWasSmallheader = true;
@@ -141,6 +144,7 @@ public class ScrollingGridPane extends ScrollPane {
 				if (left + ITEM_SIZE > width()) {
 					left = 0;
 					widthThisGroup = 0;
+					headerThisGroup = 0; //fork
 					top += ITEM_SIZE+1;
 					freshRow = false;
 				}

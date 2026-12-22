@@ -4,7 +4,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.NpcSprites;
-import com.shatteredpixel.shatteredpixeldungeon.fork.quests.WndChooseReward;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.RewardParcel;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
@@ -60,18 +60,14 @@ public class EchoShard extends Item {
 		a.inscribe();
 		a.upgrade(3);
 		rewards.add(a);
-		GameScene.show(new WndChooseReward(new NpcSprites.Chronicler(),
+		//the shards are spent now; the parcel keeps the same three options until one is picked
+		shards.detachAll(Dungeon.hero.belongings.backpack);
+		ForkQuests.set("chronicler", 3);
+		ForkQuests.finish("chronicler");
+		GLog.p(Messages.get(Chronicler.class, "complete"));
+		RewardParcel.offer(new NpcSprites.Chronicler(),
 				Messages.titleCase(Messages.get(Chronicler.class, "name")),
-				Messages.get(Chronicler.class, "final_reward"), rewards, new WndChooseReward.Listener() {
-			@Override
-			public void onChosen( Item item ) {
-				shards.detachAll(Dungeon.hero.belongings.backpack);
-				ForkQuests.set("chronicler", 3);
-				ForkQuests.finish("chronicler");
-				WndChooseReward.grant(item);
-				GLog.p(Messages.get(Chronicler.class, "complete"));
-			}
-		}));
+				Messages.get(Chronicler.class, "final_reward"), rewards);
 	}
 
 	@Override

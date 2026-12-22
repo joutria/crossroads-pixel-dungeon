@@ -141,7 +141,7 @@ public class GamesInProgress {
 
 		info.lastPlayed = Dungeon.lastPlayed;
 		
-		info.depth = Dungeon.depth;
+		info.depth = com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth(); //fork: floors counted with the new regions
 		info.challenges = Dungeon.challenges;
 
 		info.seed = Dungeon.seed;
@@ -161,7 +161,7 @@ public class GamesInProgress {
 		info.armorTier = Dungeon.hero.tier();
 		
 		info.goldCollected = Statistics.goldCollected;
-		info.maxDepth = Statistics.deepestFloor;
+		info.maxDepth = com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.deepestShown(); //fork
 
 		slotStates.put( slot, info );
 	}

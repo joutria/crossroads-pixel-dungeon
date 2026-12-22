@@ -82,6 +82,7 @@ public class ZoneQuestGiver extends QuestNPC {
 
 	@Override
 	protected void talk() {
+		QuestMark.checkLost(questKey());
 		final int q = ForkQuests.get(questKey());
 		if (q == 0){
 			ask(line("intro"), new OptionHandler() {

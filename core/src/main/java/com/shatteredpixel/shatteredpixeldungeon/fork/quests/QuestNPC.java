@@ -113,7 +113,16 @@ public abstract class QuestNPC extends NPC {
 	}
 
 	//finds a free cell for an NPC: passable, empty and away from the stairs
+	//and, if the floor allows it, where the hero can walk to and without getting in the way
 	public static int freeCell( Level level, int awayFrom, int minDist ){
+		for (int strict = 2; strict >= 0; strict--){
+			int cell = freeCell(level, awayFrom, minDist, strict);
+			if (cell >= 0) return cell;
+		}
+		return -1;
+	}
+
+	private static int freeCell( Level level, int awayFrom, int minDist, int strict ){
 		for (int tries = 0; tries < 500; tries++){
 			int cell = com.watabou.utils.Random.Int(level.length());
 			if (!level.passable[cell] || level.solid[cell] || level.pit[cell] || level.avoid[cell]) continue;
@@ -123,6 +132,8 @@ public abstract class QuestNPC extends NPC {
 					|| level.map[cell] == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.OPEN_DOOR) continue;
 			if (awayFrom >= 0 && level.distance(cell, awayFrom) < minDist) continue;
 			if (level.plants.get(cell) != null || level.traps.get(cell) != null) continue;
+			if (strict > 0 && !Placement.good(level, cell)) continue;
+			if (strict > 1 && Placement.inSpecialRoom(level, cell)) continue;
 			return cell;
 		}
 		return -1;

@@ -123,7 +123,11 @@ public class ForkRegions {
 
 	//the floor number shown to the player: every floor of the descent counts, 1-51
 	public static int displayDepth( int depth, int branch ){
-		if (!on()) return depth;
+		return shown(on(), depth, branch);
+	}
+
+	private static int shown( boolean on, int depth, int branch ){
+		if (!on) return depth;
 		if (isRegionBranch(branch)){
 			int k = regionOf(branch);
 			return 10*k - 5 + floorOf(depth);
@@ -131,6 +135,39 @@ public class ForkRegions {
 		//a SPD floor (or a side area beside it): add the new regions above it
 		int above = Math.min(REGIONS, Math.max(0, (depth - 1) / 5));
 		return depth + 5*above;
+	}
+
+	//the deepest floor reached, as shown to the player (SPD's own count skips the new regions)
+	public static int deepestShown(){
+		return deepestShown(on(), com.shatteredpixel.shatteredpixeldungeon.Statistics.deepestFloor, Dungeon.generatedLevels);
+	}
+
+	private static int deepestShown( boolean on, int deepest, Iterable<Integer> generated ){
+		if (!on) return deepest;
+		int best = shown(true, deepest, 0);
+		for (int g : generated){
+			if (isRegionBranch(g / 1000)) best = Math.max(best, shown(true, g % 1000, g / 1000));
+		}
+		return best;
+	}
+
+	//Dungeon.preview: the floor numbers of a saved game, for the list of games
+	public static void preview( com.shatteredpixel.shatteredpixeldungeon.GamesInProgress.Info info,
+			com.watabou.utils.Bundle bundle, int branch, int[] generated ){
+		boolean on = ForkQuests.peek(bundle.getBundle("quests"), KEY) > 0;
+		java.util.ArrayList<Integer> list = new java.util.ArrayList<>();
+		if (generated != null) for (int g : generated) list.add(g);
+		info.depth = shown(on, info.depth, branch);
+		info.maxDepth = deepestShown(on, info.maxDepth, list);
+	}
+
+	//journal notes only remember a depth, and the new regions share theirs with SPD's floors
+	public static int noteDepth( int depth, int branch ){
+		return isRegionBranch(branch) ? 1000*branch + depth : depth;
+	}
+
+	public static int noteDepth(){
+		return noteDepth(Dungeon.depth, Dungeon.branch);
 	}
 
 	//the other way round, for the dev menu: {depth, branch} of a shown floor number

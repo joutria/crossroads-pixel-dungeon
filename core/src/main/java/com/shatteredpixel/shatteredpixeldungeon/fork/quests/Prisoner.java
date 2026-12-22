@@ -58,20 +58,21 @@ public class Prisoner extends QuestNPC {
 	}
 
 	//places the prisoner and two sleeping guards on a floor
-	public static void place( Level level ){
+	public static boolean place( Level level ){
 		int cell = freeCell(level, level.entrance(), 8);
-		if (cell < 0) return;
+		if (cell < 0) return false;
 		Prisoner p = new Prisoner();
 		p.pos = cell;
 		level.mobs.add(p);
 		for (int i = 0; i < 2; i++){
 			int g = freeNeighbour(level, cell);
 			Mob guard = level.createMob();
-			if (g < 0 || guard == null) continue;
+			if (g < 0 || guard == null || !Placement.reachable(level)[g]) continue;
 			guard.pos = g;
 			guard.state = guard.SLEEPING;
 			level.mobs.add(guard);
 		}
+		return true;
 	}
 
 	public static class Ally extends DirectableAlly {

@@ -45,7 +45,7 @@ public class Heirloom {
 		if (best == null) return;
 		Bundle b = new Bundle();
 		b.put(ITEM, best);
-		b.put(DEPTH, Dungeon.depth);
+		b.put(DEPTH, com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth());
 		try {
 			FileUtils.bundleToFile(FILE, b);
 		} catch (IOException e){

@@ -526,14 +526,15 @@ public class WndJournal extends WndTabbed {
 				}
 			}
 
-			for (int i = Statistics.deepestFloor; i > 0; i--){
+			for (int i = com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.deepestShown(); i > 0; i--){ //fork: every floor of the descent, by its shown number
 
-				ArrayList<Notes.Record> recs = Notes.getRecords(i);
+				int[] floor = com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.fromDisplay(i); //fork
+				ArrayList<Notes.Record> recs = Notes.getRecords(com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.noteDepth(floor[0], floor[1])); //fork
 
-				if (i == Dungeon.depth) {
-					grid.addHeader("_" + Messages.get(this, "floor_header", com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth(i, 0)) + "_");
+				if (i == com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth()) { //fork
+					grid.addHeader("_" + Messages.get(this, "floor_header", i) + "_");
 				} else {
-					grid.addHeader(Messages.get(this, "floor_header", com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth(i, 0)));
+					grid.addHeader(Messages.get(this, "floor_header", i));
 				}
 				for( Notes.Record rec : recs){
 

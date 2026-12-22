@@ -25,6 +25,7 @@ public class Hunter extends QuestNPC {
 	}
 
 	public int visit = 1;
+	private ArrayList<Item> rewards = null;
 
 	private String questKey(){
 		return "hunter" + visit;
@@ -32,6 +33,7 @@ public class Hunter extends QuestNPC {
 
 	@Override
 	protected void talk() {
+		QuestMark.checkLost(questKey());
 		final int q = ForkQuests.get(questKey());
 		if (q == 0){
 			ask(txt(visit == 1 ? "intro" : "hello"), new OptionHandler() {
@@ -51,16 +53,20 @@ public class Hunter extends QuestNPC {
 		} else if (q == 1){
 			say("contract_reminder");
 		} else if (q == 2){
-			final ArrayList<Item> rewards = new ArrayList<>();
-			rewards.add(new Relic().quantity(2));
-			rewards.add(Generator.random(Generator.Category.POTION));
-			rewards.add(Generator.random(Generator.Category.WAND));
+			//the same offer every time you look at it
+			if (rewards == null){
+				rewards = new ArrayList<>();
+				rewards.add(new Relic().quantity(2));
+				rewards.add(Generator.random(Generator.Category.POTION));
+				rewards.add(Generator.random(Generator.Category.WAND));
+			}
 			GameScene.show(new WndChooseReward(sprite(), Messages.titleCase(name()), txt("reward"), rewards,
 					new WndChooseReward.Listener() {
 						@Override
 						public void onChosen( Item item ) {
 							ForkQuests.set(questKey(), 3);
 							ForkQuests.finish(questKey());
+							rewards = null;
 							WndChooseReward.grant(item);
 							yell(Messages.get(Hunter.class, "farewell"));
 						}
@@ -71,16 +77,22 @@ public class Hunter extends QuestNPC {
 	}
 
 	private static final String VISIT = "visit";
+	private static final String REWARDS = "rewards";
 
 	@Override
 	public void storeInBundle( Bundle bundle ) {
 		super.storeInBundle(bundle);
 		bundle.put(VISIT, visit);
+		if (rewards != null) bundle.put(REWARDS, rewards);
 	}
 
 	@Override
 	public void restoreFromBundle( Bundle bundle ) {
 		super.restoreFromBundle(bundle);
 		visit = bundle.getInt(VISIT);
+		if (bundle.contains(REWARDS)){
+			rewards = new ArrayList<>();
+			for (com.watabou.utils.Bundlable b : bundle.getCollection(REWARDS)) rewards.add((Item) b);
+		}
 	}
 }

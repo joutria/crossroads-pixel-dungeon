@@ -27,7 +27,6 @@ import android.content.ClipboardManager;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Typeface;
-import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.DisplayMetrics;
@@ -86,7 +85,6 @@ public class AndroidCrashHandler extends Activity {
 		}
 
 		String appName = this.getApplicationInfo().nonLocalizedLabel.toString();
-		String devMailAddress = com.shatteredpixel.shatteredpixeldungeon.android.BuildConfig.EMAIL;
 
 		Throwable error = (Throwable) getIntent().getSerializableExtra(EXCEPTION);
 
@@ -97,11 +95,11 @@ public class AndroidCrashHandler extends Activity {
 		String fullMessage;
 		if (type == TYPE_CRASH) {
 			fullMessage = appName + " has run into an error it cannot recover from and has crashed, sorry about that!\n\n" +
-					"If you could, please email this error message to the developer (" + devMailAddress + "):";
+					"If you could, please send this error message to whoever gave you the game:";
 		} else { //type == TYPE_NATIVES
 			fullMessage = appName + " failed to access some of its internal code and cannot start!\n\n" +
 					"Try downloading the game from an official source if you haven't already.\n" +
-					"If you're sure you have, you can email this error message to the developer (" + devMailAddress + "):";
+					"If you're sure you have, you can send this error message to whoever gave you the game:";
 		}
 
 		String gameProperties = "Package: " + getPackageName();
@@ -184,18 +182,18 @@ public class AndroidCrashHandler extends Activity {
 		email.setOnClickListener(new View.OnClickListener() {
 			@Override
 			public void onClick(View v) {
-				Intent intent = new Intent(Intent.ACTION_SENDTO);
-				intent.setData(Uri.parse("mailto:"));
-				intent.putExtra(Intent.EXTRA_EMAIL, devMailAddress);
+				//fork: any app can take the report (chat, mail...), it no longer goes to SPD's developer
+				Intent intent = new Intent(Intent.ACTION_SEND);
+				intent.setType("text/plain");
 				String subject = "Error report for " + appName;
 				intent.putExtra(Intent.EXTRA_TITLE, subject);
 				intent.putExtra(Intent.EXTRA_SUBJECT, subject);
 				intent.putExtra(Intent.EXTRA_TEXT, "<Add a message describing the error here>\n\nError Info:\n" + emailInfo);
-				startActivity(Intent.createChooser(intent, "Send log to developers with..."));
+				startActivity(Intent.createChooser(intent, "Send error report with..."));
 				finish();
 			}
 		});
-		email.setText("Start Email");
+		email.setText("Send Report");
 		email.setTextSize(20);
 		email.setTypeface(font);
 		email.setGravity(Gravity.CENTER);

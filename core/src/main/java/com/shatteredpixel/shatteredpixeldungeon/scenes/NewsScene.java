@@ -24,7 +24,7 @@ package com.shatteredpixel.shatteredpixeldungeon.scenes;
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
-import com.shatteredpixel.shatteredpixeldungeon.messages.Languages;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkLinks;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.services.news.News;
 import com.shatteredpixel.shatteredpixeldungeon.services.news.NewsArticle;
@@ -89,7 +89,7 @@ public class NewsScene extends PixelScene {
 		float top = 18 + insets.top;
 
 		displayingNoArticles = !News.articlesAvailable();
-		if (displayingNoArticles || Messages.lang() != Languages.ENGLISH) {
+		if (displayingNoArticles) { //fork: our news aren't only in English
 
 			Component newsInfo = new NewsInfo();
 			newsInfo.setRect(left, top, fullWidth, 0);
@@ -149,7 +149,7 @@ public class NewsScene extends PixelScene {
 			@Override
 			protected void onClick() {
 				super.onClick();
-				ShatteredPixelDungeon.platform.openURI("https://ShatteredPixel.com");
+				ShatteredPixelDungeon.platform.openURI(ForkLinks.RELEASES);
 			}
 		};
 		btnSite.icon(Icons.get(Icons.NEWS));
@@ -185,10 +185,6 @@ public class NewsScene extends PixelScene {
 			
 			String message = "";
 
-			if (Messages.lang() != Languages.ENGLISH){
-				message += Messages.get(this, "english_warn");
-			}
-			
 			if (!News.articlesAvailable()){
 				if (SPDSettings.news()) {
 					if (SPDSettings.WiFi() && !Game.platform.connectedToUnmeteredNetwork()) {
@@ -263,7 +259,7 @@ public class NewsScene extends PixelScene {
 		BitmapText date;
 
 		public ArticleButton(NewsArticle article) {
-			super(Chrome.Type.GREY_BUTTON_TR, article.title, 6);
+			super(Chrome.Type.GREY_BUTTON_TR, ForkLinks.shorten(article.title), 6); //fork: our titles can be long
 			this.article = article;
 
 			icon(News.parseArticleIcon(article));

@@ -30,7 +30,8 @@ import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.effects.BannerSprites;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Fireball;
-import com.shatteredpixel.shatteredpixeldungeon.fork.ForkTitleButton;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkChanges;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkMenuButton;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Languages;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.services.news.News;
@@ -172,7 +173,7 @@ public class TitleScene extends PixelScene {
 		btnPlay.icon(Icons.get(Icons.ENTER));
 		add(btnPlay);
 
-		btnSupport = new SupportButton(GREY_TR, Messages.get(this, "support"));
+		btnSupport = new ForkMenuButton(GREY_TR); //fork: was a link to SPD's Patreon
 		add(btnSupport);
 
 		btnRankings = new StyledButton(GREY_TR,Messages.get(this, "rankings")){
@@ -211,7 +212,7 @@ public class TitleScene extends PixelScene {
 				ShatteredPixelDungeon.switchScene( AboutScene.class );
 			}
 		};
-		btnAbout.icon(Icons.get(Icons.SHPX));
+		btnAbout.icon(new Image(Assets.Custom.ICON_CROSSROADS)); //fork
 		add(btnAbout);
 		
 		final int BTN_HEIGHT = 20;
@@ -295,11 +296,6 @@ public class TitleScene extends PixelScene {
 			btnExit.setPos( w - btnExit.width(), 0 );
 			add( btnExit );
 		}
-
-		//fork: button for the fork's feature switches
-		ForkTitleButton btnFork = new ForkTitleButton();
-		btnFork.setPos( insets.left, insets.top );
-		add( btnFork );
 
 		Badges.loadGlobal();
 		if (Badges.isUnlocked(Badges.Badge.VICTORY) && !SPDSettings.victoryNagged()) {
@@ -437,14 +433,14 @@ public class TitleScene extends PixelScene {
 						if (index == 0) {
 							Updates.launchUpdate(Updates.updateData());
 						} else if (index == 1){
-							ChangesScene.changesSelected = 0;
+							ChangesScene.changesSelected = ForkChanges.TAB; //fork: was 0
 							ShatteredPixelDungeon.switchNoFade( ChangesScene.class );
 						}
 					}
 				});
 
 			} else {
-				ChangesScene.changesSelected = 0;
+				ChangesScene.changesSelected = ForkChanges.TAB; //fork: was 0
 				ShatteredPixelDungeon.switchNoFade( ChangesScene.class );
 			}
 		}
@@ -478,20 +474,6 @@ public class TitleScene extends PixelScene {
 				WndSettings.last_index = 5;
 			}
 			ShatteredPixelDungeon.scene().add(new WndSettings());
-		}
-	}
-
-	private static class SupportButton extends StyledButton{
-
-		public SupportButton( Chrome.Type type, String label ){
-			super(type, label);
-			icon(Icons.get(Icons.GOLD));
-			textColor(Window.TITLE_COLOR);
-		}
-
-		@Override
-		protected void onClick() {
-			ShatteredPixelDungeon.switchNoFade(SupporterScene.class);
 		}
 	}
 }

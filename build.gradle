@@ -11,9 +11,9 @@ buildscript {
 allprojects {
 
     ext {
-        appName = 'Shattered Pixel Dungeon'
+        appName = 'Crossroads Pixel Dungeon' //fork: the package name stays, it decides where saves live
         appPackageName = 'com.shatteredpixel.shatteredpixeldungeon'
-        appDevEmail = 'Evan@ShatteredPixel.com'
+        appDevEmail = '' //fork: crash reports of this fork must not go to SPD's developer
 
         //Full releases gets +2 on version code, needed for an F-Droid quirk
         appVersionCode = 937

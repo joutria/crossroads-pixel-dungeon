@@ -24,28 +24,21 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork;
 
-import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
-import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.ui.IconButton;
-import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
-
 /**
- * Small button on the title screen that opens the fork's feature switches.
+ * Web addresses the menus open.
  */
-public class ForkTitleButton extends IconButton {
+public class ForkLinks {
 
-	public ForkTitleButton() {
-		super(Icons.get(Icons.CHALLENGE_COLOR));
-		setSize(20, 20);
-	}
+	//the repository's original name on purpose: GitHub forwards it to the current one, so it works
+	// before and after a rename
+	public static final String REPO     = "https://github.com/joutria/shattered-pixel-dungeon";
+	public static final String RELEASES = REPO + "/releases";
 
-	@Override
-	protected void onClick() {
-		ShatteredPixelDungeon.scene().add(new WndForkSettings());
-	}
-
-	@Override
-	protected String hoverText() {
-		return Messages.get(WndForkSettings.class, "title");
+	//cuts a title at a word so it fits a news button's two lines without touching its date
+	public static String shorten( String title ){
+		final int max = 37;
+		if (title.length() <= max) return title;
+		int cut = title.lastIndexOf(' ', max);
+		return title.substring(0, cut > 0 ? cut : max).replaceAll("[,;:.]$", "") + "...";
 	}
 }

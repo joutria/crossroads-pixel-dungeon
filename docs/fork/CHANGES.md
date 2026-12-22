@@ -464,3 +464,9 @@ Items that wink at famous games, with our own names and drawings (never the orig
 - The diamond pick only digs where rock or already reachable floor lies behind (`DiamondPick.refusal`), so locked and secret rooms stay shut.
 - Sprites: slots 315-346 of `items_custom.png` and `custom/nods.png`; enemies are existing sheets recoloured in `resetColor()`.
 - To add one: a line in `Nod`, its case in `NodRooms.place` (or a hook), its texts (`hint_`, `q_nod_`), and it shows in the dev menu and journal.
+
+## Champion's double strike (asked by Jose 2026-12-22)
+- `fork/hero/DualStrike`, switch `DUAL_STRIKE`, on by default: with two weapons equipped, the Champion's regular attacks (not abilities)
+  also strike with the secondary weapon at 50% damage and half enchantment power. The player's choice is the `Disabled` buff.
+- The second blow runs with `belongings.abilityWeapon` set, so accuracy, reach, masteries and unique weapon experience are its own.
+- A secondary weapon slower than the primary one skips attacks (`Recovering`), so a fast primary does not speed up a heavy secondary.

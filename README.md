@@ -84,7 +84,7 @@ talentos y tres habilidades de armadura. La subclase se elige tras vencer al jef
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/heroes/huntress.gif" alt="Cazadora" width="80"><b>Cazadora</b><br>Dispara un arco de flechas infinitas y cruza la hierba sin pisarla.<br><img src="docs/guia/objetos/SUB_SNIPER.png" alt="" width="18"> Francotiradora &nbsp;<img src="docs/guia/objetos/SUB_WARDEN.png" alt="" width="18"> Guardabosques &nbsp;<img src="docs/guia/objetos/SUB_CHASER.png" alt="" width="18"> Perseguidora</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/heroes/duelist.gif" alt="Duelista" width="80"><b>Duelista</b><br>Saca una habilidad especial distinta de cada arma del juego.<br><img src="docs/guia/objetos/SUB_CHAMPION.png" alt="" width="18"> Campeona &nbsp;<img src="docs/guia/objetos/SUB_MONK.png" alt="" width="18"> Monje</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/heroes/duelist.gif" alt="Duelista" width="80"><b>Duelista</b><br>Saca una habilidad especial distinta de cada arma del juego. La Campeona lleva dos armas y puede golpear con ambas: la segunda, al 50 % de su daño.<br><img src="docs/guia/objetos/SUB_CHAMPION.png" alt="" width="18"> Campeona &nbsp;<img src="docs/guia/objetos/SUB_MONK.png" alt="" width="18"> Monje</td>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/heroes/cleric.gif" alt="Clérigo" width="80"><b>Clérigo</b><br>Lanza hechizos con su tomo sagrado y aprende más con sus talentos.<br><img src="docs/guia/objetos/SUB_PRIEST.png" alt="" width="18"> Sacerdote &nbsp;<img src="docs/guia/objetos/SUB_PALADIN.png" alt="" width="18"> Paladín</td>
 </tr>
 </table>

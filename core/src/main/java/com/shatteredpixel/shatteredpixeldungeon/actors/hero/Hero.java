@@ -704,7 +704,7 @@ public class Hero extends Char {
 		}
 
 		PhysicalEmpower emp = buff(PhysicalEmpower.class);
-		if (emp != null){
+		if (emp != null && !com.shatteredpixel.shatteredpixeldungeon.fork.hero.DualStrike.striking()){ //fork: not spent on the half damage blow
 			dmg += emp.dmgBoost;
 			emp.left--;
 			if (emp.left <= 0) {
@@ -2405,6 +2405,7 @@ public class Hero extends Char {
 				|| (attackTarget instanceof Mimic && attackTarget.alignment == Alignment.NEUTRAL);
 
 		boolean hit = attack(attackTarget);
+		hit |= com.shatteredpixel.shatteredpixeldungeon.fork.hero.DualStrike.strike(this, attackTarget); //fork: champion's secondary weapon
 		
 		Invisibility.dispel();
 		spend( attackDelay() );

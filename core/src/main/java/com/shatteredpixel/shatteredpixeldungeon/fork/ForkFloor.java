@@ -45,6 +45,8 @@ public class ForkFloor {
 	public static void decorate( Level level ){
 		ForkLevelFeatures.decorate(level);
 
+		ForkWorld.retrofit(level); //the alternate paths' extra stairs, on every kind of floor
+
 		//the alternate paths' floors get the NPCs of the main floors they replace
 		if (level instanceof RegularLevel && Dungeon.branch != 0
 				&& com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.current() != null){

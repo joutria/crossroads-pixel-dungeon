@@ -10,6 +10,8 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.BloodParticle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
+import com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.PortableBarrel;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs.GateCharge;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.Relic;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.NpcSprites;
@@ -38,6 +40,7 @@ import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
 import java.util.ArrayList;
+import java.util.Locale;
 
 /**
  * The locked ways into the alternate paths. Each zone's way in is a gate in the top wall of a room
@@ -79,10 +82,7 @@ public class ZoneGates {
 				break;
 			case BLOOD: case OFFERING:
 				Level.set(wall, Terrain.LOCKED_EXIT, level);
-				Altar altar = zone.lock == Lock.BLOOD ? new BloodAltar() : new OfferingAltar();
-				altar.zoneId = zone.id;
-				altar.pos = floor;
-				level.mobs.add(altar);
+				Altar altar = addAltar(level, zone, floor);
 				if (live) GameScene.add(altar);
 				break;
 		}
@@ -92,6 +92,14 @@ public class ZoneGates {
 			GameScene.add(level.blobs.get(zone.portal));
 		}
 		return true;
+	}
+
+	private static Altar addAltar( Level level, Zone zone, int cell ){
+		Altar altar = zone.lock == Lock.BLOOD ? new BloodAltar() : new OfferingAltar();
+		altar.zoneId = zone.id;
+		altar.pos = cell;
+		level.mobs.add(altar);
+		return altar;
 	}
 
 	//what the lock needs, so there is always a way to open it: something to burn the planks with, or the
@@ -138,12 +146,70 @@ public class ZoneGates {
 			if (place(level, zone, false)) GLog.i(Messages.get(ZoneGates.class, "moved", Messages.get(ForkZones.class, "name_" + zone.id)));
 		}
 
-		if (zone.lock == Lock.KEY && !keyAround(level)){
-			level.drop(new WornKey(Dungeon.depth), Placement.inFrontOfHero(level));
-			GLog.p(Messages.get(ZoneGates.class, "supplied"));
-		} else if (supply(level, zone, Placement.inFrontOfHero(level))){
-			GLog.p(Messages.get(ZoneGates.class, "supplied"));
+		if (zone.lock == Lock.BLOOD || zone.lock == Lock.OFFERING){
+			boolean altar = ForkQuests.get(zone.id + "_paid") > 0;
+			for (Mob m : level.mobs) altar |= m instanceof Altar && ((Altar) m).zoneId.equals(zone.id);
+			//the gate may just have moved
+			int floor = ForkQuests.get(zone.id + "_lock") + level.width();
+			if (!altar && level.insideMap(floor) && level.passable[floor] && level.findMob(floor) == null) addAltar(level, zone, floor);
 		}
+		resupply(level, zone);
+	}
+
+	//the key was lost, or the bombs or the fire were spent elsewhere: what is missing appears in front of the hero
+	private static void resupply( Level level, Zone zone ){
+		Item item = null;
+		if (zone.lock == Lock.KEY){
+			if (!keyAround(level)) item = new WornKey(Dungeon.depth);
+		} else if (zone.lock == Lock.BLAST || zone.lock == Lock.BURN){
+			int needed = zone.lock == Lock.BLAST ? BLASTS_NEEDED - ForkQuests.get(zone.id + "_blasts") : 1;
+			int missing = needed - openersAround(level, zone);
+			if (missing > 0) item = new GateCharge().quantity(missing);
+		}
+		if (item == null) return;
+		Heap heap = level.drop(item, Placement.inFrontOfHero(level));
+		if (heap.sprite != null) heap.sprite.drop();
+		GLog.p(Messages.get(ZoneGates.class, "supplied"));
+	}
+
+	//how many bombs (or anything that burns planks) the hero carries or can walk to on this floor
+	private static int openersAround( Level level, Zone zone ){
+		int found = 0;
+		for (Item i : Dungeon.hero.belongings) found += openers(i, zone);
+		boolean[] reachable = Placement.reachable(level);
+		//the hero may be somewhere the stairs don't lead to, like a locked room
+		PathFinder.buildDistanceMap(Dungeon.hero.pos, level.passable);
+		for (Heap h : level.heaps.valueList()){
+			if (h.type == Heap.Type.FOR_SALE || !reachable[h.pos] && PathFinder.distance[h.pos] == Integer.MAX_VALUE) continue;
+			for (Item i : h.items) found += openers(i, zone);
+		}
+		return found;
+	}
+
+	private static int openers( Item i, Zone zone ){
+		if (i instanceof Bomb.DoubleBomb) return 2;
+		if (i instanceof Bomb || i instanceof PortableBarrel) return i.quantity();
+		return zone.lock == Lock.BURN && i instanceof PotionOfLiquidFlame ? i.quantity() : 0;
+	}
+
+	//Hero.actUnlock, without a key that fits: says how this gate opens, and makes sure it can be.
+	//False if the cell is not a zone's gate
+	public static boolean tapped( int cell ){
+		Zone zone = lockedAt(cell);
+		if (zone == null) return false;
+		GLog.w(hint(zone));
+		resupply(Dungeon.level, zone);
+		return true;
+	}
+
+	//WndInfoCell: "locked depth exit" says nothing about where it leads. Null if the cell is not a zone's gate
+	public static String gateName( int cell ){
+		Zone zone = lockedAt(cell);
+		return zone == null ? null : Messages.get(ZoneGates.class, "gate", Messages.get(ForkZones.class, "name_" + zone.id));
+	}
+
+	public static String hint( Zone zone ){
+		return Messages.get(ForkZones.class, "hint_" + zone.lock.name().toLowerCase(Locale.ROOT));
 	}
 
 	//is the gate's key still with an enemy, on the floor, or already picked up?
@@ -228,14 +294,22 @@ public class ZoneGates {
 		}
 	}
 
-	//Bomb.explode: an explosion next to a cracked wall counts towards breaking it
+	//Bomb.explode and explosive barrels: an explosion next to a jammed gate counts towards opening it,
+	//and blows up a boarded one
 	public static void explosion( int cell ){
 		com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.explosion(cell);
 		if (Dungeon.branch != 0 || Dungeon.level == null) return;
 		for (Zone z : Zone.values()){
-			if (z.lock != Lock.BLAST || ForkQuests.get(z.id + "_door") != Dungeon.depth) continue;
+			if (z.lock != Lock.BLAST && z.lock != Lock.BURN || ForkQuests.get(z.id + "_door") != Dungeon.depth) continue;
 			int lock = ForkQuests.get(z.id + "_lock");
 			if (QuestNPC.onTransition(Dungeon.level, lock)) continue;
+			if (z.lock == Lock.BURN){
+				if (Dungeon.level.distance(cell, lock) <= 2 && Dungeon.level.map[lock] == Terrain.BARRICADE){
+					Dungeon.level.destroy(lock);
+					GameScene.updateMap(lock);
+				}
+				continue;
+			}
 			if (Dungeon.level.distance(cell, lock) <= 2){
 				int blasts = ForkQuests.get(z.id + "_blasts") + 1;
 				ForkQuests.set(z.id + "_blasts", blasts);

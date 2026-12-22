@@ -74,7 +74,8 @@ public class ForkWorld {
 		Zone z = ForkZones.ofBranch(transition.destBranch);
 		if (z == null || z.taken()) return false;
 		com.shatteredpixel.shatteredpixeldungeon.utils.GLog.w(
-				com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(ZoneGates.class, "link_blocked"));
+				com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(ZoneGates.class, "link_blocked",
+						ForkRegions.displayDepth(ForkQuests.get(z.id + "_door"), 0)) + " " + ZoneGates.hint(z));
 		return true;
 	}
 

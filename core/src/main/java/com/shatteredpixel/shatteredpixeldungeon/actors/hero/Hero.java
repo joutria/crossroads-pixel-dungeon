@@ -1318,6 +1318,10 @@ public class Hero extends Char {
 				
 				Sample.INSTANCE.play( Assets.Sounds.UNLOCK );
 				
+			//fork: the alternate paths' gates say how they open
+			} else if (door == Terrain.LOCKED_EXIT
+					&& com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates.tapped(doorCell)) {
+				ready();
 			} else {
 				GLog.w( Messages.get(this, "locked_door") );
 				ready();

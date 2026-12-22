@@ -156,7 +156,8 @@ public class WndDevItems extends Window {
 				com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs.WebBomb.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs.DizzyBomb.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs.ShockBomb.class,
-				com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs.DemolitionBomb.class)));
+				com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs.DemolitionBomb.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs.GateCharge.class)));
 
 		addGroup(grid, "cat_alchemy", new ArrayList<Class<?>>(Arrays.asList(
 				com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkFoods.FisherStew.class,

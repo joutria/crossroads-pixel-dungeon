@@ -189,6 +189,13 @@ public class ForkQuests {
 		set(key, get(key) + amount);
 	}
 
+	//everything kept under names that start like this
+	public static java.util.ArrayList<String> keys( String start ){
+		java.util.ArrayList<String> found = new java.util.ArrayList<>();
+		for (String k : progress.keySet()) if (k.startsWith(start)) found.add(k);
+		return found;
+	}
+
 	private static final String NODE = "fork_quests";
 
 	public static void store( Bundle quests ){
@@ -293,6 +300,22 @@ public class ForkQuests {
 		}
 	}
 
+	//started quests that are finished by going back to the floor where they began, for the route map
+	public static java.util.ArrayList<String> open(){
+		java.util.ArrayList<String> open = new java.util.ArrayList<>();
+		if (!ForkSettings.on(Feature.QUESTS)) return open;
+		for (String k : keys("log_")){
+			String q = k.substring(4);
+			if (!isTrader(q) && !finished(q) && !q.startsWith("oath") && !q.startsWith("nod_")
+					&& !q.equals("rival") && !q.equals("chronicler")) open.add(q);
+		}
+		return open;
+	}
+
+	public static String title( String q ){
+		return Messages.titleCase(Messages.get(ForkQuests.class, "q_" + q.replaceAll("\\d+$", "")));
+	}
+
 	//people who sell or trade: there is nothing to complete, so they aren't listed as open quests
 	private static boolean isTrader( String q ){
 		for (Npc n : Npc.values()) if (n.trader && n.id.equals(q)) return true;
@@ -322,7 +345,7 @@ public class ForkQuests {
 		final Image icon = QuestIcons.icon(q);
 		if (done) icon.alpha(0.5f);
 		final String base = q.replaceAll("\\d+$", "");
-		final String title = Messages.titleCase(Messages.get(ForkQuests.class, "q_" + base));
+		final String title = title(q);
 		final String state = state(q);
 		final String desc = Messages.get(ForkQuests.class, "q_" + base + "_desc")
 				+ (state.isEmpty() ? "" : "\n\n" + state)

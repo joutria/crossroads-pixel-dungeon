@@ -7,6 +7,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
 import com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone;
+import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 
 import java.util.ArrayList;
 
@@ -156,7 +157,8 @@ public class RouteMap {
 	}
 
 	//Dungeon.switchLevel, on every floor change and when a run is loaded
-	public static void onSwitch(){
+	public static void onSwitch( Level level ){
+		RouteLog.workOut(level);
 		int last = ForkQuests.get(LAST), now = here();
 		if (last == 0) workOut();
 		else if (last != now && joined(last, now)) ForkQuests.set(key(last, now), 1);

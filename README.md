@@ -557,11 +557,13 @@ de cada combate hay un campamento con un pozo que cura, una olla y botín, y al 
 ### Mapa de rutas
 
 Toca el número de piso, junto al diario, para ver el camino que has tomado, los caminos alternos y los pisos que te
-quedan por explorar. Si tocas un piso ya visitado, puedes viajar a él gastando un pergamino de teletransporte, un
+quedan por explorar. Cada región tiene su color, y junto a cada piso salen los personajes que encontraste, los jefes que
+venciste (o su silueta, si siguen vivos) y las ollas de alquimia. La marca dorada avisa de una misión o una llave
+pendiente. Si tocas un piso ya visitado, puedes viajar a él gastando un pergamino de teletransporte, un
 pergamino de pasaje o una baliza de retorno.
 
 <p align="center">
-  <img src="docs/guia/pantallas/route.png" alt="Mapa de rutas con la entrada a las Cisternas inundadas en el piso 2" width="40%">
+  <img src="docs/guia/pantallas/route.png" alt="Mapa de rutas con los personajes, los jefes vencidos y el color de cada región" width="40%">
   <img src="docs/guia/pantallas/travel.png" alt="Elegir con qué pergamino viajar al piso 3" width="40%">
 </p>
 

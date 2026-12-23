@@ -384,6 +384,11 @@ Code in `fork/route/`, switch ROUTE_MAP (Interface). Opens from the floor number
 - `RouteMap`: floors visited come from `Dungeon.generatedLevels`; the stairs taken are saved in `ForkQuests` as
   `way_a_b` keys (hook at the end of `Dungeon.switchLevel`). Runs from before get them worked out once from the order of
   their floors. A new path or region must be added to `RouteMap.above` and drawn in `WndRouteMap`.
+- `RouteLog` (2026-12-23): people met, bosses beaten or left alive, alchemy pots and unfinished quests/keys of each
+  floor. Saved in `ForkQuests` as `met_<floor>_<class>`, `slain_<floor>_<class>` and `pot_<floor>` (hooks in
+  `Hero.checkVisibleMobs` and `ForkHooks.mobDied`). Older runs: `workOut` reads each saved floor once, looking for
+  characters on cells already seen. Who counts as a character: `AllyMark.isCharacter`. A new region or zone needs its
+  color in `WndRouteMap.color`, and its boss in `RouteLog.boss` if it is a zone.
 - `MapTravel`: travel to a visited floor for one scroll of teleportation, scroll of passage or beacon of returning. Not
   from a locked floor, the mine, the vault or while carrying the Amulet, and never into quest areas or echoes.
 

@@ -2,6 +2,7 @@ package com.shatteredpixel.shatteredpixeldungeon.fork;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Statue;
 import com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoDM300;
 import com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoGoo;
 import com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoKing;
@@ -25,6 +26,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.variants.GnollSlinger;
 import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.variants.MonkShuriken;
 import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.variants.SkeletonArcher;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.watabou.noosa.Game;
 import com.watabou.utils.Random;
 
 /**
@@ -102,21 +104,38 @@ public class ForkBestiary {
 				com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodProps.Suspect.class };
 	}
 
+	//lowest and highest of a sample of hits, or null if this creature's damage isn't known outside of a level.
+	// The journal's creatures are bare: statues, for one, have no weapon until a level gives them one
+	private static int[] damageRange( Mob mob ){
+		if (mob instanceof Statue && ((Statue) mob).weapon() == null) return null;
+		int min = Integer.MAX_VALUE, max = 0;
+		Random.pushGenerator(1234);
+		try {
+			for (int i = 0; i < 40; i++){
+				int d = mob.damageRoll();
+				min = Math.min(min, d);
+				max = Math.max(max, d);
+			}
+		} catch (RuntimeException e){
+			//a missing number is better than a journal that crashes
+			Game.reportException(e);
+			return null;
+		} finally {
+			Random.popGenerator();
+		}
+		return new int[]{ min, max };
+	}
+
 	//WndJournal: extra lines for an enemy entry, by how many of them you have killed
 	public static String knowledge( Mob mob, int kills ){
 		if (!ForkSettings.on(ForkSettings.Feature.BESTIARY_KNOWLEDGE) || mob == null) return "";
 		if (mob.alignment != Char.Alignment.ENEMY) return "";
 		StringBuilder sb = new StringBuilder();
 		if (kills >= STUDIED){
-			Random.pushGenerator(1234);
-			int min = Integer.MAX_VALUE, max = 0;
-			for (int i = 0; i < 40; i++){
-				int d = mob.damageRoll();
-				min = Math.min(min, d);
-				max = Math.max(max, d);
-			}
-			Random.popGenerator();
-			sb.append("\n\n").append(Messages.get(ForkBestiary.class, "stats", mob.HT, min, max, mob.defenseSkill));
+			int[] dmg = damageRange(mob);
+			sb.append("\n\n").append(dmg == null
+					? Messages.get(ForkBestiary.class, "stats_varies", mob.HT, mob.defenseSkill)
+					: Messages.get(ForkBestiary.class, "stats", mob.HT, dmg[0], dmg[1], mob.defenseSkill));
 		} else {
 			sb.append("\n\n").append(Messages.get(ForkBestiary.class, "next", STUDIED));
 			return sb.toString();

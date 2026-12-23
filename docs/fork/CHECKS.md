@@ -8,7 +8,8 @@ They need neither Android nor a screen, and take about a minute:
 ```
 
 - **FloorsTest** plays no turns. It walks whole runs by their stairs (one per hero with every switch on, two as
-  shipped, two with every switch off, the tutorial and the boss rush), with the alternate paths and side areas.
+  shipped, two with every switch off, two with each option profile, two that change profile on every floor, the tutorial
+  and the boss rush), with the alternate paths and side areas.
   Each floor is made, entered, saved to disk and loaded again. It fails on any exception, also those the game
   catches, on stairs that lead nowhere, on a floor that changes when it is loaded or is never finished, and if the way down stops
   having 51 floors.
@@ -16,7 +17,7 @@ They need neither Android nor a screen, and take about a minute:
 - **TextsTest** reads the compiled game for the text keys the code asks for, asks every item, creature, trap,
   plant and visible buff for its name and description, and compares `custom.properties` with
   `custom_es.properties` (same keys, same `%s` and `%d`). Keys built while playing can only be seen if they
-  follow a list that `textsOfLists` goes through: heroes, subclasses, talents and feature switches.
+  follow a list that `textsOfLists` goes through: heroes, subclasses, talents, feature switches and option profiles.
 
 The same code always gives the same result: seeds are fixed (`Random.fixed`), and there are no holidays. The
 "sum of the floors" in the output is the same in every pass. If it ever isn't, find what is random before

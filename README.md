@@ -26,6 +26,10 @@ de nuevo. Crossroads parte del Shattered Pixel Dungeon (SPD) oficial, recupera o
 otros forks y añade sistemas propios. **Casi todo lo nuevo se puede apagar** con el botón "Contenido nuevo" del menú
 principal, donde está ordenado por temas: héroes, equipo, magia, enemigos, pisos...
 
+Para no ir opción por opción hay cinco **perfiles**: *Completo* (tal como viene), *Sencillo* (contenido nuevo sin los
+sistemas que cuesta aprender), *Relajado* (enemigos más suaves), *Difícil* (sin las ayudas) y *Clásico* (lo más parecido
+a SPD). Sirven también en una partida empezada, y después puedes cambiar cualquier opción a mano.
+
 - **Base actual:** SPD v4.0.4
 - **Plataformas:** Android (APK) y PC de prueba (Windows y Linux)
 - **Idiomas de lo nuevo:** español e inglés

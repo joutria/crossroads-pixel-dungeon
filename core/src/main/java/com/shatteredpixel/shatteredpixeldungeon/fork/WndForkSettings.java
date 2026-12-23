@@ -54,7 +54,7 @@ public class WndForkSettings extends Window {
 	private static final int GAP        = 1;
 
 	//a switch was changed since the main window opened: some only show once the screen is made again
-	private static boolean changed = false;
+	static boolean changed = false;
 
 	private final ForkSettings.Group group;
 
@@ -102,6 +102,11 @@ public class WndForkSettings extends Window {
 			PixelScene.align(note);
 			add( note );
 			pos = note.bottom() + 2*GAP;
+
+			ProfileButton profile = new ProfileButton();
+			profile.setRect(0, pos, WIDTH, BTN_HEIGHT);
+			add(profile);
+			pos = profile.bottom() + 3*GAP;
 
 			for (final ForkSettings.Group g : ForkSettings.Group.values()) {
 				GroupButton btn = new GroupButton(g);
@@ -180,6 +185,34 @@ public class WndForkSettings extends Window {
 		}
 
 		resize( WIDTH, (int)pos );
+	}
+
+	//all the switches at once, and which set is in use
+	private static class ProfileButton extends RedButton {
+
+		private String shown;
+
+		ProfileButton(){
+			super( "" );
+			icon(Icons.get(Icons.SHUFFLE));
+		}
+
+		//profiles and groups open over this window, so the name changes while this is showing
+		@Override
+		public void update() {
+			super.update();
+			String now = WndForkProfiles.currentName();
+			if (!now.equals(shown)){
+				shown = now;
+				text(Messages.get(WndForkSettings.class, "profile", now));
+			}
+		}
+
+		@Override
+		protected void onClick() {
+			super.onClick();
+			ShatteredPixelDungeon.scene().addToFront(new WndForkProfiles());
+		}
 	}
 
 	//a group with its icon and how many of its switches are on

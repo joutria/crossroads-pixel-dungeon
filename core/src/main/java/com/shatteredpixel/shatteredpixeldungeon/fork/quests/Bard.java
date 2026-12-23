@@ -13,6 +13,8 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.audio.Sample;
 
+import java.util.ArrayList;
+
 /**
  * The Bard plays a song that boosts you for a while: courage (better aim and dodging),
  * wind (faster steps), stone (bark-like skin) or rest (healing over time).
@@ -44,12 +46,28 @@ public class Bard extends QuestNPC {
 		String priceText = price() == 0 ? txt("free") : txt("price", price());
 		boolean paid = Dungeon.gold >= price();
 		onlyIf(paid, paid, paid, paid);
-		ask(txt("hello", MAX_SONGS - played) + "\n\n" + priceText, new OptionHandler() {
+		String verse = verse(played);
+		ask(txt("hello", MAX_SONGS - played) + (verse == null ? "" : "\n\n" + txt("verse_" + verse)) + "\n\n" + priceText, new OptionHandler() {
 			@Override
 			public void onPick( int index ) {
 				if (index <= 3) play(index);
 			}
 		}, txt("opt_courage"), txt("opt_wind"), txt("opt_stone"), txt("opt_rest"), txt("opt_bye"));
+	}
+
+	//someone you helped in this run, a different one after each song; null if nobody yet
+	private static String verse( int played ){
+		ArrayList<String> known = new ArrayList<>();
+		if (done("ash1") || done("ash2") || done("ash3")) known.add("ash");
+		if (done("hunter1") || done("hunter2") || done("hunter3") || done("hunter4") || done("hunter5")) known.add("hunter");
+		if (done("adventurer")) known.add("adventurer");
+		if (done("zq_cisterns") || done("zq_quarantine") || done("zq_volcanic") || done("zq_cold") || done("zq_veil")) known.add("zone");
+		return known.isEmpty() ? null : known.get(played % known.size());
+	}
+
+	//3 = helped and thanked (4 is a lost adventurer who died)
+	private static boolean done( String quest ){
+		return ForkQuests.get(quest) == 3;
 	}
 
 	private void play( int song ){

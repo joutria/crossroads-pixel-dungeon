@@ -276,10 +276,12 @@ public class InterlevelScene extends PixelScene {
 		align(loadingText);
 		add(loadingText);
 
-		if (mode == Mode.DESCEND && lastRegion <= 5 && !DeviceCompat.isDebug()){
-			if (Dungeon.hero == null || (loadingDepth > Statistics.deepestFloor && loadingDepth % 5 == 1
+		final String forkIntro = mode == Mode.DESCEND ? com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.intro(curTransition) : null; //fork: the new regions have texts of their own
+		if (mode == Mode.DESCEND && (lastRegion <= 5 || forkIntro != null) && !DeviceCompat.isDebug()
+				&& !com.shatteredpixel.shatteredpixeldungeon.fork.farewell.Farewell.next()){ //fork: it waits until the hero goes into the dungeon
+			if (Dungeon.hero == null || forkIntro != null || (loadingDepth > Statistics.deepestFloor && loadingDepth % 5 == 1
 					&& (curTransition == null || !com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.isRegionBranch(curTransition.destBranch)))){ //fork: no SPD intro for the new regions
-					storyMessage = PixelScene.renderTextBlock(Document.INTROS.pageBody(region), 6);
+					storyMessage = PixelScene.renderTextBlock(forkIntro != null ? forkIntro : Document.INTROS.pageBody(region), 6);
 					storyMessage.maxWidth( PixelScene.landscape() ? 180 : 125);
 					storyMessage.setPos(insets.left+(w-storyMessage.width())/2f, insets.top+(h-storyMessage.height())/2f);
 
@@ -296,7 +298,7 @@ public class InterlevelScene extends PixelScene {
 							timeLeft = fadeTime;
 
 							btnContinue.enable(false);
-							Document.INTROS.readPage(region);
+							if (forkIntro == null) Document.INTROS.readPage(region);
 						}
 					};
 					btnContinue.icon(Icons.STAIRS.get());
@@ -328,7 +330,7 @@ public class InterlevelScene extends PixelScene {
 									phase = Phase.FADE_OUT;
 									timeLeft = fadeTime;
 									btnContinue.enable(false);
-									Document.INTROS.readPage(region);
+									if (forkIntro == null) Document.INTROS.readPage(region);
 								}
 								return true;
 							}
@@ -630,7 +632,7 @@ public class InterlevelScene extends PixelScene {
 			//When debugging, we may start a game at a later depth to quickly test something
 			// if this happens, the games quickly generates all prior levels on branch 0 first,
 			// which ensures levelgen consistency with a regular game that was played to that depth.
-			if (DeviceCompat.isDebug() && !com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush.in() && !com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial.in()){ //fork: nothing above the boss rush and the tutorial
+			if (DeviceCompat.isDebug() && !com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush.in() && !com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial.in() && !com.shatteredpixel.shatteredpixeldungeon.fork.farewell.Farewell.in()){ //fork: nothing above the boss rush, the tutorial and the farewell
 				int trueDepth = Dungeon.depth;
 				int trueBranch = Dungeon.branch;
 				for (int i = 1; i < trueDepth + (trueBranch == 0 ? 0 : 1); i++){

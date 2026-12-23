@@ -48,6 +48,18 @@ one-line hooks marked `//fork:`.
   the Hunter (bounties on marked champions), a chained Prisoner who becomes an ally, a Lost Adventurer to
   escort, a Wandering Alchemist, the Echo of your last fallen hero, and the Chronicler. Quests are listed in
   the journal's notes tab. Each NPC has its own switch.
+- **Who the NPCs are** (v2.0): people of the surface who followed the Amulet's dream down and stopped. Texts that change with each
+  visit are numbered keys (`sisterash.hello_1..3`, `hunter.hello_2..5`, `reward_1..5`), so a new visit needs its own text. The Bard sings
+  about the NPCs already helped (`Bard.verse`), a hired rival tells the dream of their class (`dream_<class>`), and the first walk into
+  each new region shows `intro_<region>` (`ForkRegions.intro`, called from `InterlevelScene`). Store keys: `hunter_met`, `rival_dream`.
+- **The Amulet's voice** (`fork/story/AmuletVoice.java`, v2.0): four lines per class on the way down (floors 21, 31, 41 and 46 as shown, or
+  SPD's 11, 16, 21 and 24 without the new regions), its offer in `AmuletScene`, and the two endings. `SurfaceScene` names everyone helped
+  in the run (`helped()`): a new quest NPC needs a line there and a `back_<id>` text. A new class needs `voice1..4_`, `offer_`, `use_`
+  and `home_<class>`. Store key: `amulet_voice`.
+- **Quest kinds and rumors** (v2.0): besides `QuestMark.markTarget` there is `QuestMark.markGroup` (all of them have to die; Sister Ash's
+  second shrine) and `QuestPiece.scatter` (three things to find on the floor; the Ward, the Veil, and the Hunter's 2nd and 4th bounties,
+  whose beast appears at the last one). `QuestLog.target` words the journal's step. `fork/story/Rumors.java` adds one line to a greeting:
+  the last boss beaten, or a friend of the speaker you helped. Store keys: `<quest>_left`, `<quest>_group`, `rumor_*`.
 - **Bestiary knowledge** (`fork/ForkBestiary.java`): stats at 5 kills, weaknesses and immunities at 15,
   relic drop chance at 30.
 - **Oaths** (`fork/oaths/`): an altar at the start of each region offers 3 oaths; keep one until the
@@ -563,3 +575,52 @@ Items that wink at famous games, with our own names and drawings (never the orig
   water must be added to that list. The well follows the scroll's rules (`ScrollOfTransmutation.canChange`): a set of thrown
   weapons changes whole, a mage's staff keeps its body, other stacks change one item.
 - An item a well refuses no longer bounces into the chasm around a secret well.
+
+## Farewell (asked by Jose 2026-12-23: loved ones see the hero off, once the tutorial is completed)
+- `fork/farewell/`: new runs start on branch 22, depth 1, if the badge `TUTORIAL` is unlocked. Switch `FAREWELL`.
+  `Farewell` has the ways in and out, `FarewellScene` a map drawn with letters and the people of each hero, `Guest` the people.
+- To change a place or its people, edit `FarewellScene`; texts are `fork.farewell.guest.<id>_name/_desc/_text/_again` and, for those
+  who ask for something, `_yes`. A hero without a scene just starts on floor 1.
+- It is outside the dungeon: no trackers, run log, route map or deepest floor, and its stairs only go down. SPD's introduction
+  waits until floor 1.
+- Saying yes to an errand sets `ForkQuests` `errand_<hero class>` to 1; what happens next in the dungeon is not here.
+- Beasts and the Elf's village never speak: their texts tell what they do.
+
+## Clearer magic wells (asked by Jose 2026-12-23)
+- `fork/elements/WellDecor`: each kind of well tints its water and has its own surroundings (flowers, candles, ritual circle), drawn
+  from the blob and never saved, so runs in progress get them too. It fades once the water is used. Sheet `custom/well_decor.png`,
+  made only from SPD's own art. A new kind of well needs a block there and its `welldecor.*` text.
+- `WndInfoCell` names the kind of well and says how to use it. The well of transmutation is now a landmark in the journal, and
+  stepping on it opens the backpack to choose the item.
+
+## Badges in constellations (asked by Jose 2026-12-23: like Minecraft's advancements, joined as a constellation)
+- `fork/badges/`: `SkyMap` says where each badge sits and which ones it is joined to, `BadgeSky` draws it in the journal
+  ("Overall" in a run, the whole tab from the main menu). "This run" and the rankings keep SPD's grid.
+- Links are only a guide. Nothing about how badges are earned or saved changed (`badges.dat`, same names), so players keep
+  theirs. A locked badge can be read once a star next to it shines; the first of each constellation always can.
+- **Adding a badge:** a line in `Badges.Badge` (`CUST+n`, next free slot of `badges_custom.png`: 39), its
+  `badges$badge.<name>.title/desc` texts in both languages, and a `star(...)` line in `SkyMap`: position in steps from the
+  center of its constellation (about -2.3 to 2.3) and the badges it is joined to, which must come before it. One without a
+  `star` line shows up in the corner of the unnamed stars. After an SPD update, look there for its new badges.
+- 38 new badges. `ForkBadges.earned` works out most of them every 5 turns from what the run already remembers, so runs in
+  progress get them too. Those that leave no trace call `Badges.validateStory` on the spot: gas panel, temple treasure, snap.
+- `ENDING_USED`, `ENDING_SURFACE`, `SAVED_ALL_RUN`, `SAVED_EVERYONE` and `ALL_HEROES_HOME` have a place, icon and text here, and
+  are granted by the story scenes through `Badges.validateStory`, which can be called again without harm.
+- Several at once (an old run) only show the banner of the first ones; all are named in the log.
+
+## Story scenes (asked by Jose 2026-12-23: "como en Mystery Dungeon")
+- `fork/cutscene/`: `Cutscene` is a full-screen window that plays a `Script`, a list of steps (walk, say, light, fade, pan...)
+  acted by the game's own sprites (`Role`) on places drawn with letters or taken from `FarewellScene`. It needs no level and
+  changes nothing in the run. A tap goes on; the button or going back skips the rest. Long texts are cut into pages by the box.
+- `StoryScene` lists them all, says when each has happened and plays it. `replay()` is what the journal ("Scenes" tab of the
+  adventuring notes) and the dev menu use, so runs in progress can watch the scenes of what they already did.
+- **Adding one:** a class with a `script()` like `AldoScene`, its texts under that class in both message files, an entry in
+  `StoryScene` (with `<name>_title`, `<name>_about` and the dev menu's `scene_<name>`), and `StoryScene.X.play(ending)` where it
+  happens. Give any reward before playing it, since the app can be closed halfway.
+- Texts must explain themselves: say who speaks, what happened and what they want, as if nothing else had been read.
+- `DreamScene` plays before the farewell, once per hero (setting `fork_scene_dream_<HERO>`). **A new hero** needs a
+  `FarewellScene`, who speaks (`speaker()`) and the texts `night_`, `dream_`, `said_`, `promise_` and `why_`.
+- `EndingScene` is told from a `Tale`: who was helped, who was met and left below, what waited at home. `Tale.finish` keeps the
+  last one of each ending in the settings and grants the story badges. **A new person of the story** goes in `Tale.PEOPLE`,
+  `Tale.met`, `EndingScene.zone/spot/sprite`, and needs `back_<id>` and `below_<id>`.
+- With the CUTSCENES switch off, the windows with the same outcome are shown instead.

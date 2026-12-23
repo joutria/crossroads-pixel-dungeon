@@ -71,6 +71,7 @@ public class Living {
 		FloorEvents.tick(hero);
 		BossLegacy.tick(hero);
 		com.shatteredpixel.shatteredpixeldungeon.fork.fate.UniqueGrowth.catchUp(hero);
+		com.shatteredpixel.shatteredpixeldungeon.fork.badges.ForkBadges.tick(hero);
 	}
 
 	//first visit to a floor

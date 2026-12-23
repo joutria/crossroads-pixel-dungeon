@@ -122,6 +122,8 @@ public class WndInfoCell extends Window {
 
 		if (customTile != null && customTile.name(x, y) != null){
 			return customTile.name(x, y);
+		} else if (com.shatteredpixel.shatteredpixeldungeon.fork.elements.WellDecor.name(cell) != null) { //fork: which kind of well
+			return com.shatteredpixel.shatteredpixeldungeon.fork.elements.WellDecor.name(cell);
 		} else {
 			return Dungeon.level.tileName(Dungeon.level.map[cell]);
 		}
@@ -191,6 +193,7 @@ public class WndInfoCell extends Window {
 					desc += "\n\n";
 				}
 				desc += blob.tileDesc();
+				if (blob instanceof com.shatteredpixel.shatteredpixeldungeon.actors.blobs.WellWater) desc += "\n\n" + Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.elements.WellDecor.class, blob.landmark().name()); //fork: how to use it
 			}
 		}
 		

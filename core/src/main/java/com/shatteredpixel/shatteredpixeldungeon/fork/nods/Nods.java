@@ -455,7 +455,19 @@ public class Nods {
 	//------------------------------------------------------------------
 	// journal
 
-	//ForkQuests.state
+	//the floor where a challenge waits, as RouteMap.code, or -1 if it has none of its own right now
+	public static int floor( String key ){
+		for (Nod n : Nod.values()){
+			if (!n.key().equals(key)) continue;
+			int shown = n.state() == PLACED ? ForkQuests.get("nodfloor_" + n.id()) : 0;
+			if (shown <= 0) return -1;
+			int[] f = ForkRegions.fromDisplay(shown);
+			return com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteMap.code(f[0], f[1]);
+		}
+		return -1;
+	}
+
+	//how a challenge in several parts is going, for the journal
 	public static String journal( String key ){
 		if (key.equals(Nod.ROPE.key())) return Messages.get(Nods.class, "state_rope", Integer.bitCount(NodRelics.Rope.won()));
 		if (key.equals(Nod.CACAO.key())) return Messages.get(Nods.class, "state_cacao", NodRelics.Cacao.won());

@@ -267,8 +267,14 @@ public class ForkSettings extends GameSettings {
 		BIG_FLOORS      ( "big_floors",     true, Group.FLOORS ),
 		//hunger comes 30% slower
 		SLOW_HUNGER     ( "slow_hunger",    true, Group.SURVIVAL ),
+		//the hero is seen off by their own before going in, once the tutorial is done
+		FAREWELL        ( "farewell",       true, Group.NPCS ),
 		//another adventurer goes down with you
 		RIVAL           ( "rival",          true, Group.NPCS ),
+		//short scenes acted by the characters at key moments of the story
+		CUTSCENES       ( "cutscenes",      true, Group.INTERFACE ),
+		//each hero's own mission in three chapters, and the errands of those who see them off
+		PERSONAL_MISSIONS ( "personal_missions", true, Group.HEROES ),
 		//gnolls, dwarves and undead remember what you do
 		FACTIONS        ( "factions",       true, Group.ENEMIES ),
 

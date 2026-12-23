@@ -82,6 +82,15 @@ public class Rival extends DirectableAlly {
 		return c;
 	}
 
+	//friends to the end of the run: neither dead nor a foe
+	public static boolean dead(){
+		return ForkQuests.get(STATE) == DEAD;
+	}
+
+	public static boolean befriended(){
+		return ForkQuests.get(STATE) == FRIEND;
+	}
+
 	public static void place( Level level ){
 		if (!on() || !floorHere() || ForkQuests.get(STATE) == DEAD) return;
 		int cell = QuestNPC.freeCell(level, level.entrance(), 6);
@@ -287,7 +296,10 @@ public class Rival extends DirectableAlly {
 		alignment = Alignment.ALLY;
 		hiredOn = here();
 		followHero();
-		yell(Messages.get(Rival.class, "hired"));
+		//the first time they tell you their dream, later they start to doubt it
+		String said = ForkQuests.get("rival_dream") == 0 ? "dream_" + look().name().toLowerCase(java.util.Locale.ENGLISH) : "doubt";
+		ForkQuests.set("rival_dream", 1);
+		GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndQuest(this, Messages.get(Rival.class, said)));
 	}
 
 	@Override

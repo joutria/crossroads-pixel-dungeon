@@ -125,6 +125,7 @@ public class Notes {
 		DISTANT_WELL,
 		WELL_OF_HEALTH,
 		WELL_OF_AWARENESS,
+		WELL_OF_TRANSMUTATION, //fork
 		SACRIFICIAL_FIRE,
 		STATUE,
 
@@ -149,6 +150,11 @@ public class Notes {
 		public LandmarkRecord(Landmark landmark, int depth ) {
 			this.landmark = landmark;
 			this.depth = depth;
+		}
+
+		//fork
+		public Landmark landmark(){
+			return landmark;
 		}
 
 		public Image icon(){
@@ -184,6 +190,8 @@ public class Notes {
 					return Icons.get(Icons.WELL_HEALTH);
 				case WELL_OF_AWARENESS:
 					return Icons.get(Icons.WELL_AWARENESS);
+				case WELL_OF_TRANSMUTATION: //fork
+					return new Image("custom/well_transmutation.png");
 				case SACRIFICIAL_FIRE:
 					return Icons.get(Icons.SACRIFICE_ALTAR);
 				case STATUE:
@@ -248,6 +256,7 @@ public class Notes {
 				case DISTANT_WELL:      return Messages.get(WeakFloorRoom.HiddenWell.class, "desc");
 				case WELL_OF_HEALTH:    return Messages.get(WaterOfHealth.class, "desc");
 				case WELL_OF_AWARENESS: return Messages.get(WaterOfAwareness.class, "desc");
+				case WELL_OF_TRANSMUTATION: return Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.items.restored.WaterOfTransmutation.class, "desc"); //fork
 				case SACRIFICIAL_FIRE:  return Messages.get(SacrificialFire.class, "desc");
 				case STATUE:            return Messages.get(Statue.class, "desc");
 

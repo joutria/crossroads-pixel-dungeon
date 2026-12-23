@@ -99,7 +99,7 @@ public abstract class QuestNPC extends NPC {
 	protected void ask( String text, final OptionHandler handler, String... options ){
 		final boolean[] can = canPick;
 		canPick = new boolean[0];
-		GameScene.show(new WndOptions(sprite(), Messages.titleCase(name()), text, options){
+		GameScene.show(new WndOptions(sprite(), Messages.titleCase(name()), com.shatteredpixel.shatteredpixeldungeon.fork.story.Rumors.after(this, text), options){
 			//called while the window is being made: may only use captured variables
 			@Override
 			protected boolean enabled( int index ) {

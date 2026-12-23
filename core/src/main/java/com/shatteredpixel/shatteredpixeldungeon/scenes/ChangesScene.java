@@ -158,7 +158,7 @@ public class ChangesScene extends PixelScene {
 		}
 		
 		switch (changesSelected){
-			case ForkChanges.TAB: case ForkChanges.TAB_OLD: case ForkChanges.TAB_SUMMARY: //fork
+			case ForkChanges.TAB: case ForkChanges.TAB_V1: case ForkChanges.TAB_OLD: case ForkChanges.TAB_SUMMARY: //fork
 				ForkChanges.addAllChanges(changeInfos, changesSelected);
 				break;
 			case 0: default:
@@ -252,8 +252,9 @@ public class ChangesScene extends PixelScene {
 		if (ForkChanges.isForkTab(changesSelected)){
 
 			//fork: our own versions have their own row of tabs, apart from SPD's
-			left = setupChangesSelectionButton(ForkChanges.TAB, "v1", left, list.bottom(), 24);
-			left = setupChangesSelectionButton(ForkChanges.TAB_OLD, "v0", left, list.bottom(), 24);
+			left = setupChangesSelectionButton(ForkChanges.TAB, "v2", left, list.bottom(), 16);
+			left = setupChangesSelectionButton(ForkChanges.TAB_V1, "v1", left, list.bottom(), 16);
+			left = setupChangesSelectionButton(ForkChanges.TAB_OLD, "v0", left, list.bottom(), 16);
 			left = setupChangesSelectionButton(ForkChanges.TAB_SUMMARY, Messages.get(ForkChanges.class, "tab_summary"), left, list.bottom(), 44);
 			left = setupChangesSelectionButton(0, "Shattered->", left, list.bottom(), 55);
 

@@ -143,6 +143,12 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 		}
 	}
 	
+	//fork: a sprite with no character behind it, moved by a cutscene
+	public void pose( boolean walking ) {
+		renderShadow = true;
+		play( walking && run != null ? run : idle );
+	}
+	
 	//intended to be used for placing a character in the game world
 	public void link( Char ch ) {
 		linkVisuals( ch );

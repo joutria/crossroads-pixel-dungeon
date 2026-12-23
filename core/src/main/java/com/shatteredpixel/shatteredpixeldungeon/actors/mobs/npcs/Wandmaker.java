@@ -378,6 +378,16 @@ public class Wandmaker extends NPC {
 			return rooms;
 		}
 
+		//fork: for the journal. 0 = not accepted, 1 = dust, 2 = embers, 3 = rotberry
+		public static int accepted(){
+			return spawned && given ? type : 0;
+		}
+
+		//fork
+		public static boolean completed(){
+			return spawned && given && wand1 == null && wand2 == null;
+		}
+
 		//quest is active if:
 		public static boolean active(){
 			//it is not completed

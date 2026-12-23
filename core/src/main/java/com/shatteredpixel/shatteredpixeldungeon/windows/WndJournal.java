@@ -35,6 +35,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Pylon;
 import com.shatteredpixel.shatteredpixeldungeon.items.EnergyCrystal;
 import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
+import com.shatteredpixel.shatteredpixeldungeon.fork.journal.NotesView;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.ClassArmor;
@@ -52,7 +53,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Bestiary;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Document;
-import com.shatteredpixel.shatteredpixeldungeon.journal.Notes;
 import com.shatteredpixel.shatteredpixeldungeon.levels.traps.Trap;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.plants.Plant;
@@ -64,7 +64,6 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.TerrainFeaturesTilemap;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BadgesGrid;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BadgesList;
-import com.shatteredpixel.shatteredpixeldungeon.ui.CustomNoteButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
 import com.shatteredpixel.shatteredpixeldungeon.ui.QuickRecipe;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
@@ -78,7 +77,6 @@ import com.watabou.input.KeyEvent;
 import com.watabou.noosa.BitmapText;
 import com.watabou.noosa.ColorBlock;
 import com.watabou.noosa.Image;
-import com.watabou.noosa.Visual;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.noosa.ui.Component;
 import com.watabou.utils.RectF;
@@ -498,102 +496,27 @@ public class WndJournal extends WndTabbed {
 		}
 	}
 	
+	//fork: quests, floors and own notes in lists of their own (fork/journal/NotesView)
 	private static class NotesTab extends Component {
-		
-		private ScrollingGridPane grid;
-		private CustomNoteButton custom;
-		
+
+		private NotesView view;
+
 		@Override
 		protected void createChildren() {
-			grid = new ScrollingGridPane();
-			add(grid);
+			view = new NotesView(Messages.get(this, "title"));
+			add(view);
 		}
-		
+
 		@Override
 		protected void layout() {
 			super.layout();
-			grid.setRect( x, y, width, height);
+			view.setRect(x, y, width, height);
 		}
-		
+
 		private void updateList(){
-
-			grid.addHeader("_" + Messages.get(this, "title") + "_", 9, true);
-
-			grid.addHeader(Messages.get(this, "desc"), 6, true);
-
-			com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.addToJournal(grid); //fork: quest list
-
-			ArrayList<Notes.CustomRecord> customRecs = Notes.getRecords(Notes.CustomRecord.class);
-
-			if (!customRecs.isEmpty()){
-				grid.addHeader("_" + Messages.get(this, "custom_notes") + "_ (" + customRecs.size() + "/" + Notes.customRecordLimit() + ")");
-
-				for (Notes.CustomRecord rec : customRecs){
-					ScrollingGridPane.GridItem gridItem = new ScrollingGridPane.GridItem(rec.icon()){
-						@Override
-						public boolean onClick(float x, float y) {
-							if (inside(x, y)) {
-								Sample.INSTANCE.play( Assets.Sounds.CLICK, 0.7f, 0.7f, 1.2f );
-								GameScene.show(new CustomNoteButton.CustomNoteWindow(rec, WndJournal.INSTANCE));
-								return true;
-							} else {
-								return false;
-							}
-						}
-					};
-
-					Visual secondIcon = rec.secondIcon();
-					if (secondIcon != null){
-						gridItem.addSecondIcon( secondIcon );
-					}
-
-					grid.addItem(gridItem);
-				}
-			}
-
-			for (int i = com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.deepestShown(); i > 0; i--){ //fork: every floor of the descent, by its shown number
-
-				int[] floor = com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.fromDisplay(i); //fork
-				ArrayList<Notes.Record> recs = Notes.getRecords(com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.noteDepth(floor[0], floor[1])); //fork
-
-				if (i == com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth()) { //fork
-					grid.addHeader("_" + Messages.get(this, "floor_header", i) + "_");
-				} else {
-					grid.addHeader(Messages.get(this, "floor_header", i));
-				}
-				for( Notes.Record rec : recs){
-
-					ScrollingGridPane.GridItem gridItem = new ScrollingGridPane.GridItem(rec.icon()){
-						@Override
-						public boolean onClick(float x, float y) {
-							if (inside(x, y)) {
-								GameScene.show(new WndJournalItem(rec.icon(),
-										Messages.titleCase(rec.title()),
-										rec.desc()));
-								return true;
-							} else {
-								return false;
-							}
-						}
-					};
-
-					Visual secondIcon = rec.secondIcon();
-					if (secondIcon != null){
-						gridItem.addSecondIcon( secondIcon );
-					}
-
-					grid.addItem(gridItem);
-				}
-			}
-
-			custom = new CustomNoteButton();
-			grid.content().add(custom);
-			custom.setPos(width-custom.width()-1, 0);
-
-			grid.setRect(x, y, width, height);
-
+			view.updateList();
 		}
-		
+
 	}
 	
 	public static class CatalogTab extends Component{
@@ -1108,8 +1031,6 @@ public class WndJournal extends WndTabbed {
 		private RedButton btnLocal;
 		private RedButton btnGlobal;
 
-		private RenderedTextBlock title;
-
 		private Component badgesLocal;
 		private Component badgesGlobal;
 
@@ -1147,13 +1068,9 @@ public class WndJournal extends WndTabbed {
 					badgesLocal = new BadgesGrid(false);
 				}
 				add( badgesLocal );
-			} else {
-				title = PixelScene.renderTextBlock(Messages.get(this, "title_main_menu"), 9);
-				title.hardlight(Window.TITLE_COLOR);
-				add(title);
-			}
+			} //fork: without a run the sky has its own title
 
-			badgesGlobal = new BadgesGrid(true);
+			badgesGlobal = new com.shatteredpixel.shatteredpixeldungeon.fork.badges.BadgeSky(); //fork: joined in constellations
 			add( badgesGlobal );
 		}
 
@@ -1168,9 +1085,7 @@ public class WndJournal extends WndTabbed {
 				badgesLocal.setRect(x, y + 20, width, height-20);
 				badgesGlobal.setRect( x, y + 20, width, height-20);
 			} else {
-				title.setPos( x + (width - title.width())/2, y + (12-title.height())/2);
-
-				badgesGlobal.setRect( x, y + 14, width, height-14);
+				badgesGlobal.setRect( x, y, width, height );
 			}
 		}
 

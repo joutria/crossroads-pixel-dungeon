@@ -36,23 +36,32 @@ public class WndBadge extends Window {
 	private static final int MARGIN = 4;
 	
 	public WndBadge( Badges.Badge badge, boolean unlocked ) {
+		this( badge, unlocked, null );
+	}
+
+	//fork: a badge that is still a secret. The hint says how to find out
+	public WndBadge( Badges.Badge badge, String hint ) {
+		this( badge, false, hint );
+	}
+
+	private WndBadge( Badges.Badge badge, boolean unlocked, String hint ) {
 		
 		super();
 		
 		Image icon = BadgeBanner.image( badge.image );
 		icon.scale.set( 2 );
-		if (!unlocked) icon.brightness(0.4f);
+		if (!unlocked) icon.brightness( hint == null ? 0.4f : 0f );
 		add( icon );
 
-		RenderedTextBlock title = PixelScene.renderTextBlock( badge.title(), 9 );
+		RenderedTextBlock title = PixelScene.renderTextBlock( hint == null ? badge.title() : "???", 9 );
 		title.maxWidth(MAX_WIDTH - MARGIN * 2);
 		title.align(RenderedTextBlock.CENTER_ALIGN);
 		title.hardlight(TITLE_COLOR);
 		if (!unlocked) title.hardlight( 0x888822 );
 		add(title);
 
-		String desc = badge.desc();
-		String unlock = Badges.showCompletionProgress(badge);
+		String desc = hint == null ? badge.desc() : hint;
+		String unlock = hint == null ? Badges.showCompletionProgress(badge) : null;
 
 		if (unlock != null){
 			desc += unlock;

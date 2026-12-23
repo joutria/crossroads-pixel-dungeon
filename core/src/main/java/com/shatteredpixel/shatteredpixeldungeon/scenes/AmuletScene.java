@@ -41,6 +41,7 @@ import com.watabou.noosa.Game;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.audio.Music;
 import com.watabou.noosa.tweeners.Delayer;
+import com.watabou.utils.Callback;
 import com.watabou.utils.Random;
 import com.watabou.utils.RectF;
 
@@ -68,21 +69,31 @@ public class AmuletScene extends PixelScene {
 		
 		RenderedTextBlock text = null;
 		if (!noText) {
-			text = renderTextBlock( Messages.get(this, "text"), 8 );
+			text = renderTextBlock( com.shatteredpixel.shatteredpixeldungeon.fork.story.AmuletVoice.offer(), 8 );
 			text.maxWidth( PixelScene.landscape() ? 2*WIDTH-4 : WIDTH);
 		}
 		
 		amulet = new Image( Assets.Sprites.AMULET );
 		add( amulet );
 
-		btnExit = new StyledButton(Chrome.Type.GREY_BUTTON_TR, Messages.get(this, "exit") ) {
+		btnExit = new StyledButton(Chrome.Type.GREY_BUTTON_TR, Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.story.AmuletVoice.class, "use") ) {
 			@Override
 			protected void onClick() {
+				btnExit.enable(false);
+				btnStay.enable(false);
+				//fork: the wish comes true before the run ends
+				com.shatteredpixel.shatteredpixeldungeon.fork.story.AmuletVoice.showUsed(AmuletScene.this, new Callback() {
+					@Override
+					public void call() {
+						win();
+					}
+				});
+			}
+
+			private void win() {
 				Dungeon.win( Amulet.class );
 				Dungeon.deleteGame( GamesInProgress.curSlot, true );
 				Badges.saveGlobal();
-				btnExit.enable(false);
-				btnStay.enable(false);
 
 				AmuletScene.this.add(new Delayer(0.1f){
 					@Override
@@ -109,7 +120,7 @@ public class AmuletScene extends PixelScene {
 		btnExit.setSize( WIDTH, BTN_HEIGHT );
 		add( btnExit );
 		
-		btnStay = new StyledButton(Chrome.Type.GREY_BUTTON_TR, Messages.get(this, "stay") ) {
+		btnStay = new StyledButton(Chrome.Type.GREY_BUTTON_TR, Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.story.AmuletVoice.class, "keep") ) {
 			@Override
 			protected void onClick() {
 				onBackPressed();

@@ -269,6 +269,8 @@ public class SurfaceScene extends PixelScene {
 		add( gameOver );
 		
 		fadeIn();
+
+		com.shatteredpixel.shatteredpixeldungeon.fork.story.AmuletVoice.showSurface(this); //fork: the dream ends
 	}
 
 	private float ratJumpTimer = 0.02f;

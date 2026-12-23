@@ -5,6 +5,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
 import com.shatteredpixel.shatteredpixeldungeon.fork.abyss.Abyss;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 
 /**
  * The fork's five extra regions on the main way down.
@@ -123,9 +124,17 @@ public class ForkRegions {
 		return t != null && (isRegionBranch(t.destBranch) || isRegionBranch(Dungeon.branch));
 	}
 
+	//InterlevelScene: the text shown the first time you walk into one of the new regions, or null
+	public static String intro( LevelTransition t ){
+		if (t == null || !isRegionBranch(t.destBranch) || floorOf(t.destDepth) != 1
+				|| Dungeon.levelHasBeenGenerated(t.destDepth, t.destBranch)) return null;
+		return Messages.get(ForkRegions.class, "intro_" + Region.of(regionOf(t.destBranch)).id);
+	}
+
 	//the floor number shown to the player: every floor of the descent counts, 1-51
 	public static int displayDepth( int depth, int branch ){
 		if (branch == com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush.BRANCH) return com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush.stage(depth); //the boss rush counts bosses
+		if (branch == com.shatteredpixel.shatteredpixeldungeon.fork.farewell.Farewell.BRANCH) return 0; //still outside
 		return shown(on(), depth, branch);
 	}
 

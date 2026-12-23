@@ -13,6 +13,7 @@ deja vieja, el mismo PR la actualiza.
 | Gemas, equipo, recetas de alquimia, conjuntos, bastones, varitas, bombas, armas o artefactos | "Equipo y objetos" |
 | Mascotas, órdenes, mercenarios o NPC | "Mascotas y aliados" y "Personajes" |
 | Elementos, clima, presión, juramentos, fama, maestrías o bestiario | "Una mazmorra viva" |
+| Medallas o sus constelaciones | "Medallas" |
 | El aspecto de una pantalla que sale en la guía | Su captura en `docs/guia/pantallas/` |
 | La versión base de SPD, la instalación o las descargas | "Base actual" y "El proyecto" |
 

@@ -21,6 +21,8 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoTengu;
 import com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoYog;
 import com.shatteredpixel.shatteredpixeldungeon.fork.living.Rival;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestLog;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestNote;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.LostAdventurer;
 import com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions;
 import com.shatteredpixel.shatteredpixeldungeon.fork.regions.Region;
@@ -61,7 +63,7 @@ public class RouteLog {
 
 	//Hero.checkVisibleMobs: someone in sight
 	public static void saw( Mob mob ){
-		if (mob.alignment == Char.Alignment.NEUTRAL && AllyMark.isCharacter(mob) && !Rush.in()){
+		if (mob.alignment == Char.Alignment.NEUTRAL && AllyMark.isCharacter(mob) && !Rush.in() && !com.shatteredpixel.shatteredpixeldungeon.fork.farewell.Farewell.in()){
 			note(MET, RouteMap.here(), mob.getClass().getName());
 		}
 	}
@@ -132,7 +134,7 @@ public class RouteLog {
 	}
 
 	//who guards a floor, or null
-	private static Mob boss( int floor ){
+	public static Mob boss( int floor ){
 		int d = RouteMap.depth(floor), b = RouteMap.branch(floor);
 		Zone zone = ForkZones.ofBranch(b);
 		if (zone != null){
@@ -175,19 +177,15 @@ public class RouteLog {
 
 	//what the hero left half done on a floor: quests and keys, by name
 	public static ArrayList<String> unfinished( int floor ){
+		return unfinished(floor, QuestLog.all());
+	}
+
+	//the same for many floors at once: the quests are only worked out once
+	public static ArrayList<String> unfinished( int floor, ArrayList<QuestNote> quests ){
 		ArrayList<String> all = new ArrayList<>();
 		if (!RouteMap.visited(floor)) return all;
 		int d = RouteMap.depth(floor), b = RouteMap.branch(floor);
-		if (b == 0){
-			//SPD takes these notes away once their quest is over
-			for (Notes.Landmark who : new Notes.Landmark[]{ Notes.Landmark.GHOST, Notes.Landmark.WANDMAKER,
-					Notes.Landmark.TROLL, Notes.Landmark.IMP }){
-				if (Notes.contains(who, d)) all.add(Messages.titleCase(Messages.get(Notes.Landmark.class, who.name())));
-			}
-		}
-		for (String quest : ForkQuests.open()){
-			if (floorOf(quest) == floor) all.add(ForkQuests.title(quest));
-		}
+		for (QuestNote quest : QuestLog.at(floor, quests)) all.add(quest.title);
 		for (Notes.KeyRecord key : Notes.getRecords(Notes.KeyRecord.class)){
 			if (key.isFor(d, b)) all.add(Messages.titleCase(key.title()));
 		}
@@ -196,7 +194,7 @@ public class RouteLog {
 
 	//the journal only keeps the depth of a quest: those of an alternate path belong to it,
 	//and the others to the path where the hero has been
-	private static int floorOf( String quest ){
+	public static int floorOf( String quest ){
 		int d = ForkQuests.get("log_" + quest);
 		if (d >= 1000) return d;
 		for (Zone z : Zone.values()){

@@ -69,6 +69,11 @@ public class Tutorial {
 		return Dungeon.branch == BRANCH;
 	}
 
+	//picked for the run about to be made
+	public static boolean starting(){
+		return picked != 0;
+	}
+
 	static TutorialLevel level(){
 		return in() && Dungeon.level instanceof TutorialLevel ? (TutorialLevel) Dungeon.level : null;
 	}

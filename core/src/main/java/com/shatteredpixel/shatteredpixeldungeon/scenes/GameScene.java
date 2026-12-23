@@ -619,6 +619,10 @@ public class GameScene extends PixelScene {
 		}
 		Camera.main.panTo(hero.center(), 2.5f);
 
+		if (InterlevelScene.mode == InterlevelScene.Mode.DESCEND || InterlevelScene.mode == InterlevelScene.Mode.FALL) {
+			com.shatteredpixel.shatteredpixeldungeon.fork.story.AmuletVoice.arrive(); //fork: the Amulet calls
+		}
+
 		if (InterlevelScene.mode != InterlevelScene.Mode.NONE) {
 			if (Dungeon.depth == Statistics.deepestFloor
 					&& (InterlevelScene.mode == InterlevelScene.Mode.DESCEND || InterlevelScene.mode == InterlevelScene.Mode.FALL)) {
@@ -653,7 +657,7 @@ public class GameScene extends PixelScene {
 				GLog.h(Messages.get(this, "warp"));
 			} else if (InterlevelScene.mode == InterlevelScene.Mode.RESURRECT) {
 				GLog.h(Messages.get(this, "resurrect"), com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth());
-			} else {
+			} else if (!com.shatteredpixel.shatteredpixeldungeon.fork.farewell.Farewell.in()) { //fork: not in the dungeon yet
 				GLog.h(Messages.get(this, "return"), com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth());
 			}
 
@@ -1098,6 +1102,8 @@ public class GameScene extends PixelScene {
 				floorEmitters.add( new BlobEmitter( gas ) );
 			}
 			else gases.add( new BlobEmitter( gas ) );
+			com.shatteredpixel.shatteredpixeldungeon.fork.elements.WellDecor well = com.shatteredpixel.shatteredpixeldungeon.fork.elements.WellDecor.of( gas ); //fork: each kind of well has its surroundings
+			if (well != null) floorEmitters.addToBack( well );
 		}
 	}
 	

@@ -46,6 +46,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.items.restored.Stunning;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.restored.WaterOfTransmutation;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
+import com.shatteredpixel.shatteredpixeldungeon.fork.farewell.Farewell;
 import com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
@@ -97,6 +98,10 @@ public class ForkHooks {
 
 	//Dungeon.switchLevel (also runs when a saved game is loaded): makes sure the hero has the fork's trackers
 	public static void levelSwitched( Hero hero ){
+		if (Farewell.in()){
+			Farewell.levelSwitched();
+			return;
+		}
 		com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLog.levelSwitched();
 		if (Tutorial.in()){
 			Tutorial.levelSwitched(hero);
@@ -114,6 +119,7 @@ public class ForkHooks {
 		com.shatteredpixel.shatteredpixeldungeon.fork.quests.StartGift.check(hero);
 		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame.check(hero);
 		com.shatteredpixel.shatteredpixeldungeon.fork.items.Extras.levelSwitched(hero);
+		com.shatteredpixel.shatteredpixeldungeon.fork.personal.Missions.levelSwitched(hero);
 	}
 
 	//GameScene.restoreWindows: the screen was remade (turned, resized). Windows made on the spot don't come back,
@@ -123,6 +129,7 @@ public class ForkHooks {
 		Oaths.levelSwitched();
 		com.shatteredpixel.shatteredpixeldungeon.fork.living.BossLegacy.windowLost();
 		com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.giveBack();
+		com.shatteredpixel.shatteredpixeldungeon.fork.personal.Missions.windowsRestored();
 	}
 
 	//Dungeon.saveAll, after the run and its floor are written
@@ -132,16 +139,22 @@ public class ForkHooks {
 
 	//GameScene, first visit to a floor: announce the fork's floor feelings
 	public static void floorEntered(){
+		if (Farewell.in()){
+			Farewell.floorEntered();
+			return;
+		}
 		if (Tutorial.in()){
 			Tutorial.floorEntered();
 			return;
 		}
+		com.shatteredpixel.shatteredpixeldungeon.fork.cutscene.StoryScene.floorEntered();
 		ForkFeelings.announce();
 		com.shatteredpixel.shatteredpixeldungeon.fork.items.Extras.floorEntered();
 		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.slippedIn(Dungeon.hero, true);
 		com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModClasses.floorEntered(Dungeon.hero);
 		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Heirloom.announce();
 		com.shatteredpixel.shatteredpixeldungeon.fork.living.Living.floorEntered();
+		com.shatteredpixel.shatteredpixeldungeon.fork.personal.Keepsake.floorEntered();
 	}
 
 	//Hero.damage, after damage is applied
@@ -151,6 +164,7 @@ public class ForkHooks {
 		if (damage <= 0) return;
 		Oaths.heroDamaged(damage);
 		Oaths.afterDamage(hero);
+		com.shatteredpixel.shatteredpixeldungeon.fork.personal.Keepsake.damaged(hero);
 		Pressure p = hero.buff(Pressure.class);
 		if (p == null || src instanceof Pressure || src instanceof Hunger) return;
 		float amount = src instanceof Char ? 1f : 0.5f;
@@ -169,6 +183,7 @@ public class ForkHooks {
 	//Hunger.satisfy: eating calms you down
 	public static void ateFood( Char ch, float energy ){
 		if (ch instanceof Hero && energy > 0) com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.ate((Hero) ch);
+		if (ch instanceof Hero && energy > 0) com.shatteredpixel.shatteredpixeldungeon.fork.personal.Keepsake.ate();
 		Pressure p = ch.buff(Pressure.class);
 		if (p != null && energy > 0) p.add(-Math.min(20f, energy / 15f));
 		if (ch instanceof Hero && energy > 0) Oaths.ate();
@@ -184,6 +199,7 @@ public class ForkHooks {
 		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame.mobDied(mob);
 		com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteLog.mobDied(mob);
 		com.shatteredpixel.shatteredpixeldungeon.fork.items.Extras.mobDied(mob, cause);
+		com.shatteredpixel.shatteredpixeldungeon.fork.personal.Keepsake.mobDied(mob);
 		Relic.onMobDeath(mob, cause);
 		com.shatteredpixel.shatteredpixeldungeon.fork.mobs.SoulEater.soulReleased(mob);
 		gemDrop(mob, cause);
@@ -238,6 +254,7 @@ public class ForkHooks {
 	//Char.stealth: terrain, darkness and lanterns change how easily the hero is noticed
 	public static float stealth( Char ch, float stealth ){
 		if (ch instanceof Hero) stealth += com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.stealthBonus((Hero) ch);
+		if (ch instanceof Hero) stealth += com.shatteredpixel.shatteredpixeldungeon.fork.personal.Keepsake.stealth();
 		if (!(ch instanceof Hero) || Dungeon.level == null || ch.pos < 0) return stealth;
 		stealth += com.shatteredpixel.shatteredpixeldungeon.fork.living.FloorWeather.stealth() + com.shatteredpixel.shatteredpixeldungeon.fork.living.LightSpots.stealth(ch);
 		if (!ForkSettings.on(ForkSettings.Feature.STEALTH_LANTERN)) return stealth;
@@ -260,6 +277,7 @@ public class ForkHooks {
 		damage = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.attackProc(hero, enemy, damage);
 		damage = com.shatteredpixel.shatteredpixeldungeon.fork.fate.Uniques.attackProc(hero, enemy, damage);
 		damage = com.shatteredpixel.shatteredpixeldungeon.fork.items.Extras.attackProc(hero, enemy, damage);
+		damage = com.shatteredpixel.shatteredpixeldungeon.fork.personal.Keepsake.attackProc(hero, damage);
 		return com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.attackProc(hero, enemy, damage);
 	}
 
@@ -274,6 +292,7 @@ public class ForkHooks {
 		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.incomingDamage(hero, dmg);
 		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.fate.Uniques.incomingDamage(hero, dmg, src);
 		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.items.Extras.incomingDamage(hero, dmg, src);
+		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.personal.Keepsake.incomingDamage(hero, dmg, src);
 		return com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.incomingDamage(hero, dmg, src);
 	}
 
@@ -287,12 +306,14 @@ public class ForkHooks {
 	//Potion.drink, Scroll.execute (read) and Wand.wandUsed: oaths that forbid them
 	public static void potionDrunk( Item potion ){
 		if (potion instanceof PotionOfHealing) Oaths.drankHealing();
+		com.shatteredpixel.shatteredpixeldungeon.fork.personal.Keepsake.potionDrunk();
 	}
 
 	public static void scrollRead( Item scroll ){
 		Oaths.readScroll();
 		if (Dungeon.hero != null) com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModClasses.scrollRead(Dungeon.hero);
 		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.scrollRead(scroll);
+		com.shatteredpixel.shatteredpixeldungeon.fork.personal.Keepsake.scrollRead();
 	}
 
 	public static void wandZapped( Item wand ){

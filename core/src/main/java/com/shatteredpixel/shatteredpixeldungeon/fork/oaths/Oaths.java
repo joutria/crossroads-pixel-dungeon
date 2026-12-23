@@ -89,7 +89,12 @@ public class Oaths {
 		return v <= 0 ? null : Oath.values()[v - 1];
 	}
 
-	//the oath of a region as the journal tells it: what it asks and how it is going
+	public static Oath of( int region ){
+		int v = ForkQuests.get("oath_" + region);
+		return v <= 0 ? null : Oath.values()[v - 1];
+	}
+
+	//the oath of a region as the journal tells it: how it is going
 	public static String journalText( int region ){
 		int v = ForkQuests.get("oath_" + region);
 		if (v <= 0) return "";
@@ -101,7 +106,7 @@ public class Oaths {
 		else if (o == Oath.ELEMENTAL) state = Messages.get(OathAltar.class, "state_hits",
 				ForkQuests.get("oath_hits_" + region), ELEMENTAL_HITS);
 		else state = Messages.get(OathAltar.class, "state_kept");
-		StringBuilder s = new StringBuilder("_" + name(o) + ":_ " + desc(o) + "\n" + state);
+		StringBuilder s = new StringBuilder(state);
 		//what earlier oaths have already given you
 		for (Perk p : Perk.values()) if (has(p)) s.append("\n\n_").append(name(p)).append(":_ ").append(desc(p));
 		return s.toString();

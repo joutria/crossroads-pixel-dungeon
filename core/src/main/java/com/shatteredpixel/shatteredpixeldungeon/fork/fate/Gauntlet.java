@@ -199,6 +199,7 @@ public class Gauntlet extends DarkestArtifact {
 		hero.HP -= cost;
 		if (cost > 0 && hero.sprite != null) hero.sprite.showStatus(CharSprite.NEGATIVE, Integer.toString(cost));
 
+		com.shatteredpixel.shatteredpixeldungeon.Badges.validateStory(com.shatteredpixel.shatteredpixeldungeon.Badges.Badge.GAUNTLET_SNAP);
 		GLog.p(Messages.get(this, "snap", chosen, mobs.size()));
 		for (Mob m : mobs.subList(0, chosen)){
 			if (m.sprite != null) m.sprite.emitter().burst(ShadowParticle.UP, 12);

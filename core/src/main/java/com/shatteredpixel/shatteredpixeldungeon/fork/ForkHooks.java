@@ -164,6 +164,7 @@ public class ForkHooks {
 		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.mobDied(mob, cause);
 		com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.mobDied(mob, cause);
 		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame.mobDied(mob);
+		com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteLog.mobDied(mob);
 		com.shatteredpixel.shatteredpixeldungeon.fork.items.Extras.mobDied(mob, cause);
 		Relic.onMobDeath(mob, cause);
 		com.shatteredpixel.shatteredpixeldungeon.fork.mobs.SoulEater.soulReleased(mob);

@@ -1761,6 +1761,7 @@ public class Hero extends Char {
 			if (fieldOfView[ m.pos ] && m.landmark() != null){
 				Notes.add(m.landmark());
 			}
+			if (fieldOfView[ m.pos ]) com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteLog.saw(m); //fork: the people met, for the route map
 
 			if (fieldOfView[ m.pos ] && m.alignment == Alignment.ENEMY) {
 				visible.add(m);
@@ -1805,7 +1806,7 @@ public class Hero extends Char {
 
 		//we also scan for blob landmarks here
 		for (Blob b : Dungeon.level.blobs.values().toArray(new Blob[0])){
-			if (b.volume > 0 && b.landmark() != null && !Notes.contains(b.landmark())){
+			if (b.volume > 0 && b.landmark() != null && (!Notes.contains(b.landmark()) || com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteLog.unnoted(b.landmark()) /*fork: route map*/)){
 				int cell;
 				boolean found = false;
 				//if a single cell within the blob is visible, we add the landmark
@@ -1814,6 +1815,7 @@ public class Hero extends Char {
 						cell = j + i* Dungeon.level.width();
 						if (fieldOfView[cell] && b.cur[cell] > 0) {
 							Notes.add( b.landmark() );
+							com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteLog.saw( b.landmark() ); //fork: for the route map
 							found = true;
 							break;
 						}

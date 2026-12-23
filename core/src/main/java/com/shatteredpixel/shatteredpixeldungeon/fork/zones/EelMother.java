@@ -177,6 +177,11 @@ public class EelMother extends Caster implements Smart {
 			play(idle, true);
 		}
 
+		//for still pictures: under the water she is only a shadow
+		public void surface(){
+			frame(attack.frames[attack.frames.length / 2]);
+		}
+
 		@Override
 		public void onComplete( Animation anim ) {
 			if (anim == zap) idle();

@@ -4,10 +4,12 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.fork.abyss.Abyss;
 import com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoLevel;
 import com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions;
 import com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteMap.State;
+import com.shatteredpixel.shatteredpixeldungeon.fork.zones.EelMother;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
@@ -17,6 +19,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
@@ -33,6 +36,7 @@ import com.watabou.noosa.audio.Sample;
 import com.watabou.noosa.ui.Component;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 /**
  * The route map: the normal path down the middle, the alternate paths beside it, with the stairs taken in gold.
@@ -49,7 +53,7 @@ public class WndRouteMap extends Window {
 	private static final int GOLD    = 0xFFFFD24A; //the stairs taken, and where the hero is
 	private static final int PENDING = 0xFFFF9A3C;
 	private static final int DIM     = 0xFF7B8073;
-	private static final int DONE    = 0xFF3F7D5A;
+	private static final int DONE    = 0xFF6F7A74; //the legend's box: each region fills its floors with its own color
 	private static final int DARK    = 0xFF24262B;
 
 	private static final String[] SPD_REGIONS = {"Sewers", "Prison", "Caves", "City", "Halls"};
@@ -58,6 +62,7 @@ public class WndRouteMap extends Window {
 	private Component content;
 	private float hereY = 0;
 	private float mainX, altX, sideX;
+	private int width;
 
 	//the game menu's way in
 	public static RedButton menuButton( final Window menu ){
@@ -75,7 +80,7 @@ public class WndRouteMap extends Window {
 	public WndRouteMap(){
 		super();
 
-		int width = PixelScene.landscape() ? WIDTH_L : WIDTH_P;
+		width = PixelScene.landscape() ? WIDTH_L : WIDTH_P;
 		int height = PixelScene.landscape() ? HEIGHT_L : HEIGHT_P;
 		resize(width, height);
 
@@ -83,8 +88,8 @@ public class WndRouteMap extends Window {
 		title.setRect(0, 0, width, 0);
 		add(title);
 
-		mainX = Math.round(width * 0.36f);
-		altX = Math.round(width * 0.78f);
+		mainX = Math.round(width * 0.5f);
+		altX = Math.round(width * 0.79f);
 		sideX = 14;
 
 		content = new Component();
@@ -121,7 +126,7 @@ public class WndRouteMap extends Window {
 		}
 		int amulet = RouteMap.code(26, 0);
 		if (RouteMap.visited(amulet)){
-			y = header(text("last"), null, 0, y, width);
+			y = header(text("last"), null, amulet, y, width);
 			linkUp(amulet, mainX, y);
 			node(amulet, mainX, y);
 			y += ROW;
@@ -142,7 +147,8 @@ public class WndRouteMap extends Window {
 		boolean zoneKnown = zone != null
 				&& RouteMap.state(RouteMap.code(RouteMap.first(zone), zone.branch)) != State.AHEAD;
 		y = header(Document.INTROS.pageTitle(SPD_REGIONS[r - 1]),
-				zoneKnown ? Messages.get(ForkZones.class, "name_" + zone.id) : null, 0, y, width);
+				zoneKnown ? Messages.get(ForkZones.class, "name_" + zone.id) : null, RouteMap.code(top, 0), y, width);
+		if (zoneKnown) altTitle.hardlight(light(color(RouteMap.code(top, zone.branch))));
 
 		if (zone != null) zoneLinks(zone, top, y);
 		for (int i = 0; i < 5; i++){
@@ -150,20 +156,27 @@ public class WndRouteMap extends Window {
 			float rowY = y + i*ROW;
 			linkUp(main, mainX, rowY);
 			float x = sideX;
+			ArrayList<Integer> here = new ArrayList<>();
+			here.add(main);
 			for (int b : new int[]{1, EchoLevel.BRANCH, com.shatteredpixel.shatteredpixeldungeon.fork.temple.TempleLevel.BRANCH}){
 				int side = RouteMap.code(top + i, b);
 				if (RouteMap.visited(side)){
 					line(x, rowY + NODE_H/2f, mainX, rowY + NODE_H/2f, true);
 					node(side, x, rowY);
+					here.add(side);
 					x += 6; //two side places on the same floor
 				}
 			}
 			node(main, mainX, rowY);
+			beside(here, mainX, rowY, false, x == sideX ? 0 : x - 6 + NODE_W/2f);
 		}
 		if (zone != null){
 			int row = RouteMap.first(zone) - top;
-			node(RouteMap.code(RouteMap.first(zone), zone.branch), altX, y + row*ROW);
-			node(RouteMap.code(RouteMap.first(zone) + 1, zone.branch), altX, y + (row + 1)*ROW);
+			for (int i = 0; i < 2; i++){
+				int alt = RouteMap.code(RouteMap.first(zone) + i, zone.branch);
+				node(alt, altX, y + (row + i)*ROW);
+				beside(alt, altX, y + (row + i)*ROW, true, width);
+			}
 		}
 		return y + 5*ROW;
 	}
@@ -205,10 +218,11 @@ public class WndRouteMap extends Window {
 		boolean seen = false;
 		for (int i = 0; i < 5; i++) if (RouteMap.visited(top + i)) seen = true;
 		if (!seen) return y;
-		y = header(text("region_" + k), null, 0, y, width);
+		y = header(text("region_" + k), null, top, y, width);
 		for (int i = 0; i < 5; i++){
 			linkUp(top + i, mainX, y);
 			node(top + i, mainX, y);
+			beside(top + i, mainX, y, false, 0);
 			y += ROW;
 		}
 		return y;
@@ -219,7 +233,7 @@ public class WndRouteMap extends Window {
 		int n = 0;
 		for (int g : Dungeon.generatedLevels) if (Abyss.is(RouteMap.branch(g))) n = Math.max(n, Abyss.floor(RouteMap.depth(g)));
 		if (n == 0) return y;
-		y = header(text("abyss"), null, 0, y, width);
+		y = header(text("abyss"), null, RouteMap.code(27, Abyss.BRANCH), y, width);
 		float gap = (width - 2*sideX) / 4f;
 		for (int i = 0; i < n; i++){
 			int floor = RouteMap.code(27 + i, Abyss.BRANCH);
@@ -261,15 +275,16 @@ public class WndRouteMap extends Window {
 		content.add(b);
 	}
 
-	private float header( String left, String right, float x, float y, int width ){
+	private RenderedTextBlock altTitle;
+
+	private float header( String left, String right, int floor, float y, int width ){
 		RenderedTextBlock name = PixelScene.renderTextBlock(left, 6);
-		name.hardlight(TITLE_COLOR);
+		name.hardlight(light(color(floor)));
 		//beside the path, never over it
-		name.setPos(x + 1, y + 2);
+		name.setPos(1, y + 2);
 		content.add(name);
 		if (right != null){
-			RenderedTextBlock alt = PixelScene.renderTextBlock(right, 6);
-			alt.hardlight(0x9AC8FF);
+			RenderedTextBlock alt = altTitle = PixelScene.renderTextBlock(right, 6);
 			alt.setPos(width - alt.width() - 4, y + 2);
 			content.add(alt);
 		}
@@ -280,20 +295,112 @@ public class WndRouteMap extends Window {
 		Node n = new Node(floor, cx, y);
 		nodes.add(n);
 		content.add(n);
-		if (n.here){
-			hereY = y;
-			Image hero = HeroSprite.avatar(Dungeon.hero);
-			//on the outer side, clear of the lines between both paths
-			boolean right = cx != mainX;
-			hero.x = right ? cx + NODE_W/2f + 1 : cx - NODE_W/2f - hero.width() - 1;
-			hero.y = y + (NODE_H - hero.height())/2f;
-			PixelScene.align(hero);
-			content.add(hero);
+		if (n.here) hereY = y;
+	}
+
+	private void beside( int floor, float cx, float y, boolean right, float limit ){
+		ArrayList<Integer> one = new ArrayList<>();
+		one.add(floor);
+		beside(one, cx, y, right, limit);
+	}
+
+	//the hero, bosses, people and alchemy pot of a floor, in a row on its outer side, clear of the lines between
+	//both paths. When they don't all fit there is a "+2", and tapping the floor names everyone
+	private void beside( ArrayList<Integer> floors, float cx, float y, boolean right, float limit ){
+		ArrayList<Image> row = new ArrayList<>();
+		for (int floor : floors) if (floor == RouteMap.here()) row.add(HeroSprite.avatar(Dungeon.hero));
+		int fixed = row.size();
+		for (int floor : floors){
+			for (Mob boss : RouteLog.beaten(floor)) row.add(small(picture(boss)));
+			Mob left = RouteLog.left(floor);
+			if (left != null){
+				Image shape = picture(left);
+				shape.tint(0x80867C, 1f); //still alive: only its shape, in a grey that no boss has
+				row.add(small(shape));
+			}
+		}
+		for (int floor : floors) for (Mob who : RouteLog.people(floor)) row.add(small(picture(who)));
+		for (int floor : floors) if (RouteLog.pot(floor)) row.add(small(Icons.get(Icons.ALCHEMY)));
+
+		float x = right ? cx + NODE_W/2f + 2 : cx - NODE_W/2f - 2;
+		for (int i = 0; i < row.size(); i++){
+			Image img = row.get(i);
+			float room = right ? limit - x : x - limit;
+			//the last one can use the room that the count would need
+			if (i >= fixed && room < img.width() + (i < row.size() - 1 ? 9 : 0)){
+				RenderedTextBlock more = PixelScene.renderTextBlock("+" + (row.size() - i), 5);
+				more.hardlight(0xB8BDB0);
+				more.setPos(right ? x : x - more.width(), y + (NODE_H - more.height())/2f);
+				PixelScene.align(more);
+				content.add(more);
+				return;
+			}
+			img.x = right ? x : x - img.width();
+			img.y = y + (NODE_H - img.height())/2f;
+			PixelScene.align(img);
+			content.add(img);
+			x += (img.width() + 1) * (right ? 1 : -1);
 		}
 	}
 
-	//a floor on the map. Its state shows in more than its color: visited ones are filled in,
-	//the ones left to explore have a question mark, and the ones further down are dim
+	private static Image picture( Mob mob ){
+		CharSprite s = mob.sprite();
+		s.idle();
+		if (s instanceof EelMother.Sprite) ((EelMother.Sprite) s).surface();
+		return new Image(s);
+	}
+
+	//about as tall as a floor's box, at a size where the art's pixels stay whole on the screen
+	private static Image small( Image img ){
+		float zoom = PixelScene.defaultZoom;
+		float fit = Math.min(1f, Math.min((ROW - 4) / img.height, (ROW - 2) / img.width));
+		fit = Math.min(fit, 0.75f);
+		img.scale.set(Math.max(1, (int)Math.floor(fit * zoom)) / zoom);
+		return img;
+	}
+
+	//--- the color of each region ---
+
+	private static final int[] MAIN    = {0x5FA85A, 0x7F93B0, 0xA9794A, 0xC76B8A, 0xC43C32};
+	private static final int[] REGIONS = {0xA39A62, 0x8A6250, 0x7CC4DC, 0x7FA08A, 0xD0605A};
+
+	static int color( int floor ){
+		int d = RouteMap.depth(floor), b = RouteMap.branch(floor);
+		Zone z = ForkZones.ofBranch(b);
+		if (z != null){
+			switch (z){
+				case CISTERNS:   return 0x3E9FC4;
+				case QUARANTINE: return 0x9CB23A;
+				case VOLCANIC:   return 0xE0653A;
+				case COLD:       return 0xA8DCEC;
+				case VEIL:       return 0x9A6BD0;
+			}
+		}
+		if (Abyss.is(b)) return 0x7650B8;
+		if (ForkRegions.isRegionBranch(b)) return REGIONS[ForkRegions.regionOf(b) - 1];
+		if (b == EchoLevel.BRANCH || b == com.shatteredpixel.shatteredpixeldungeon.fork.temple.TempleLevel.BRANCH) return 0x8C7FB8;
+		return d >= 26 ? 0xE8E0C0 : MAIN[(d - 1) / 5];
+	}
+
+	private static int mix( int a, int b, float part ){
+		int c = 0;
+		for (int shift = 0; shift <= 16; shift += 8){
+			c |= Math.round(((a >> shift) & 0xFF) * (1 - part) + ((b >> shift) & 0xFF) * part) << shift;
+		}
+		return c;
+	}
+
+	private static int light( int color ){
+		return mix(color, 0xFFFFFF, 0.35f);
+	}
+
+	private static int dark( int color, float part ){
+		return 0xFF000000 | mix(color, DARK & 0xFFFFFF, part);
+	}
+
+	//a floor on the map, edged in its region's color. Its state shows in more than its color: visited ones are
+	//filled in, the ones left to explore have a question mark, and the ones further down are dim.
+	//A gold mark on the corner means there is something left to do there
 	private static class Node extends Component {
 
 		final int floor;
@@ -305,22 +412,35 @@ public class WndRouteMap extends Window {
 			here = floor == RouteMap.here();
 			State state = RouteMap.state(floor);
 
-			int edge = here ? GOLD : state == State.VISITED ? 0xFF8FD0A8 : state == State.PENDING ? PENDING : DIM;
+			int region = color(floor);
+			int edge = here ? GOLD : state == State.AHEAD ? dark(region, 0.5f) : 0xFF000000 | region;
 			this.x = Math.round(cx - NODE_W/2f);
 			this.y = y;
 			this.width = NODE_W;
 			this.height = NODE_H;
 
 			block(0, NODE_W, NODE_H, edge);
-			block(here ? 2 : 1, NODE_W, NODE_H, state == State.VISITED ? DONE : DARK);
+			block(here ? 2 : 1, NODE_W, NODE_H, state == State.VISITED ? dark(region, 0.55f) : DARK);
 
 			BitmapText number = new BitmapText(RouteMap.shown(floor) + (state == State.PENDING ? "?" : ""), PixelScene.pixelFont);
 			number.measure();
-			number.hardlight(state == State.VISITED ? 0xFFFFFF : edge & 0xFFFFFF);
+			number.hardlight(state == State.VISITED ? 0xFFFFFF : (state == State.PENDING ? PENDING : DIM) & 0xFFFFFF);
 			number.x = this.x + (NODE_W - number.width())/2f;
 			number.y = this.y + (NODE_H - number.baseLine())/2f;
 			PixelScene.align(number);
 			add(number);
+
+			if (!RouteLog.unfinished(floor).isEmpty()){
+				block(NODE_W - 4, -2, 6, 6, DARK);
+				block(NODE_W - 3, -1, 4, 4, GOLD);
+			}
+		}
+
+		private void block( float left, float top, float w, float h, int color ){
+			ColorBlock b = new ColorBlock(w, h, color);
+			b.x = x + left;
+			b.y = y + top;
+			add(b);
 		}
 
 		private void block( float inset, float w, float h, int color ){
@@ -348,7 +468,8 @@ public class WndRouteMap extends Window {
 		String pending = Messages.get(RouteMap.class, "legend_pending", RouteMap.count(State.PENDING));
 		float y = tip.top() - 9;
 		float x = legendEntry(DONE, visited, 0, y);
-		legendEntry(PENDING, pending, x + 6, y);
+		x = legendEntry(PENDING, pending, x + 5, y);
+		legendEntry(GOLD, text("legend_todo"), x + 5, y);
 		return y;
 	}
 
@@ -411,6 +532,12 @@ public class WndRouteMap extends Window {
 				s.append(text("ahead"));
 		}
 
+		list(s, "boss_beaten", names(RouteLog.beaten(floor)));
+		Mob left = RouteLog.left(floor);
+		if (left != null) list(s, "boss_left", names(new ArrayList<>(Collections.singletonList(left))));
+		list(s, "met", names(RouteLog.people(floor)));
+		list(s, "unfinished", RouteLog.unfinished(floor));
+
 		if (here && Dungeon.level.feeling != Level.Feeling.NONE){
 			s.append("\n\n_").append(Messages.titleCase(Dungeon.level.feeling.title())).append("_\n").append(Dungeon.level.feeling.desc());
 		}
@@ -429,6 +556,18 @@ public class WndRouteMap extends Window {
 			if (notes.length() > 0) s.append("\n\n").append(text("notes")).append(notes);
 		}
 		return s.toString();
+	}
+
+	private static ArrayList<String> names( ArrayList<Mob> mobs ){
+		ArrayList<String> all = new ArrayList<>();
+		for (Mob m : mobs) all.add(Messages.titleCase(m.name()));
+		return all;
+	}
+
+	private static void list( StringBuilder s, String title, ArrayList<String> names ){
+		if (names.isEmpty()) return;
+		s.append("\n\n").append(text(title)).append(" ");
+		for (int i = 0; i < names.size(); i++) s.append(i > 0 ? ", " : "").append("_").append(names.get(i)).append("_");
 	}
 
 	private void details( final int floor ){

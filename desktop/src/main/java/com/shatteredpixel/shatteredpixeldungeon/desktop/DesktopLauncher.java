@@ -49,7 +49,7 @@ public class DesktopLauncher {
 			return;
 		}
 
-		Thread.setDefaultUncaughtExceptionHandler(new DesktopCrashHandler());
+		Thread.setDefaultUncaughtExceptionHandler(new ForkCrashHandler());
 
 		//detection for FreeBSD (which is equivalent to linux for us)
 		//TODO might want to merge request this to libGDX

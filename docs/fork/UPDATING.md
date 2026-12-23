@@ -39,8 +39,12 @@ tools/sync-upstream.sh          # newest release tag, or: tools/sync-upstream.sh
 git push
 ```
 
-If the script reports conflicts, fix the listed files (keep both SPD's change and ours),
-then `git add` them, `git commit`, and `git push`. `git merge --abort` cancels.
+When git finds conflicts, the script runs `tools/fork/resolve_merge.py`, which settles the harmless ones: files where
+only our version counts (README, icons, `custom/` assets and texts), and lines where SPD and we changed different
+words. **Read `build/merge-report.txt` before committing**: it shows each of those with both versions and the result.
+Fix the files it leaves listed (keep both SPD's change and ours), then `git add` them, `git commit`, and `git push`.
+`git merge --abort` cancels. To count conflicts without merging anything:
+`tools/fork/resolve_merge.py --simulate v4.1.0 v4.0.4` (the new release and the last one merged).
 After pushing, check that the Actions build is green and play a quick run.
 
 To see what a release changed before merging: `git log --oneline master..v4.1.0`.
@@ -54,6 +58,13 @@ Conflicts only happen where we and SPD edit the same lines. To keep them rare:
 - **Keep edits to SPD files small.** When we must touch an SPD file, change as few lines
   as possible and mark them with a `//fork:` comment so they are easy to find
   (`git grep "//fork"`).
+- **Leave SPD's lines as they are and correct the result afterwards.** Instead of rewriting a block of theirs, let it
+  run and add one line after it that moves, resizes or replaces what it made (`HeroSelectScene`, `AlchemyScene`,
+  `WndBag`). When we replace a whole piece, keep theirs untouched even if unused, write ours beside it and change
+  only the line that creates it (`WndHero.ForkStatsTab`, `NotesView`, `ForkCrashHandler`).
+- **Use what SPD already has** for our content before writing our own: `TargetActTriggerBuff` for effects that last
+  until the next action, `GameScene.targetedCell` to warn of an attack, `Blob.onUpdateCellFlags` and
+  `onBuildFlagMaps` for blobs that close or open cells.
 - **SPD files only call `ForkHooks` and `ForkUi`** (scenes, windows, interface), never one of our systems by its
   name. A new system that acts where another already does goes inside the existing hook, not on a second line; the
   order inside a hook matters. Only a type that an SPD file has to declare (a field such as `Belongings.helmet`)

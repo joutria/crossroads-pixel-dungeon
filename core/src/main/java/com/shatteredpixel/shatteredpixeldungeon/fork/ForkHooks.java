@@ -1198,6 +1198,11 @@ public class ForkHooks {
 
 	// *** Creatures and allies ***
 
+	//Hero: SPD's keys only work on the main path, ours open locks on the side paths and in the new regions too
+	public static boolean keysStop(){
+		return false;
+	}
+
 	//MobSpawner.getMobRotation: enemy variants and new regional enemies
 	public static void mobRotation( ArrayList<Class<? extends Mob>> rotation, int depth ){
 		ForkVariants.swap(rotation, depth);

@@ -242,9 +242,7 @@ public class HeroSelectScene extends PixelScene {
 		}
 
 		if (landscape()){
-			//fork: more classes than SPD go in smaller buttons and more rows
-			boolean many = heroBtns.size() > 12;
-			float leftArea = Math.max(many ? 126 : 100, w/3f);
+			float leftArea = Math.max(manyHeroes() ? 126 : 100, w/3f); //fork: was always 100
 			float uiHeight = Math.min(h-20, 300);
 			float uiSpacing = (uiHeight-120)/2f;
 
@@ -253,20 +251,19 @@ public class HeroSelectScene extends PixelScene {
 
 			background.x += insets.left + leftArea/6f;
 
-			float fadeLeftScale = (many ? 62 : 47) * (leftArea - background.x)/leftArea;
+			float fadeLeftScale = (manyHeroes() ? 62 : 47) * (leftArea - background.x)/leftArea;
 			fadeLeft.scale = new PointF(3 + Math.max(0, fadeLeftScale), background.height());
 
 			title.setPos(insets.left + (leftArea - title.width())/2f, (h-uiHeight)/2f);
 			align(title);
 
-			int cols = (int)Math.ceil(heroBtns.size()/(many ? 3f : 2f));
-			//fork: shrink the buttons a little when the extra classes are shown
-			int btnWidth = Math.max(HeroBtn.MIN_WIDTH, Math.min(HeroBtn.MIN_WIDTH + 15, (int)((leftArea - 4) / cols) - 1));
-			int btnHeight = many ? 20 : HeroBtn.HEIGHT;
+			int btnWidth = HeroBtn.MIN_WIDTH + 15;
+			int btnHeight = HeroBtn.HEIGHT;
 			if (uiHeight >= 180){
 				btnHeight += 6;
 			}
 
+			int cols = (int)Math.ceil(heroBtns.size()/2f);
 			float curX = insets.left + (leftArea - btnWidth * cols + (cols-1))/2f;
 			float curY = title.bottom() + uiSpacing;
 
@@ -276,16 +273,17 @@ public class HeroSelectScene extends PixelScene {
 				align(button);
 				curX += btnWidth+1;
 				count++;
-				if (count >= cols){
+				if (count >= (1+heroBtns.size())/2){
 					curX -= btnWidth*count + count;
 					curY += btnHeight+1;
-					int left = heroBtns.size() - heroBtns.indexOf(button) - 1;
-					if (left < cols){
-						curX += (cols - left) * (btnWidth+1)/2f;
+					if (heroBtns.size()%2 != 0){
+						curX += btnWidth/2f;
 					}
 					count = 0;
 				}
 			}
+
+			rowsInLandscape(leftArea, btnHeight, title.bottom() + uiSpacing); //fork
 
 			heroName = renderTextBlock(9);
 			heroName.setPos(insets.left, heroBtns.get(heroBtns.size()-1).bottom()+5);
@@ -333,31 +331,16 @@ public class HeroSelectScene extends PixelScene {
 
 			int btnWidth = HeroBtn.MIN_WIDTH;
 
-			//fork: with more than 6 classes the buttons go in as many rows as they need
-			int fit = Math.max(6, (int)(w / HeroBtn.MIN_WIDTH));
-			int rows = heroBtns.size() > 6 ? Math.max(2, (heroBtns.size() + fit - 1) / fit) : 1;
-			int perRow = (heroBtns.size() + rows - 1) / rows;
-			float curX = insets.left + (w - btnWidth * perRow) / 2f;
+			float curX = insets.left + (w - btnWidth * heroBtns.size()) / 2f;
 			if (curX > 0) {
-				btnWidth += Math.min(curX / (perRow / 2f), 15);
-				curX = insets.left + (w - btnWidth * perRow) / 2f;
+				btnWidth += Math.min(curX / (heroBtns.size() / 2f), 15);
+				curX = insets.left + (w - btnWidth * heroBtns.size()) / 2f;
 			}
-			float rowStartX = curX;
 			float curY = insets.top + h - HeroBtn.HEIGHT + 3;
-			curY -= HeroBtn.HEIGHT * (rows - 1);
 
-			int inRow = 0;
 			for (StyledButton button : heroBtns) {
-				boolean lastRow = curY >= insets.top + h - HeroBtn.HEIGHT;
-				button.setRect(curX, curY, btnWidth, HeroBtn.HEIGHT + (lastRow ? insets.bottom : 0));
+				button.setRect(curX, curY, btnWidth, HeroBtn.HEIGHT + insets.bottom);
 				curX += btnWidth;
-				inRow++;
-				if (inRow >= perRow){
-					inRow = 0;
-					curY += HeroBtn.HEIGHT;
-					int left = Math.min(perRow, heroBtns.size() - heroBtns.indexOf(button) - 1);
-					curX = rowStartX + (perRow - left) * btnWidth / 2f;
-				}
 			}
 
 			//add a darkening bar along bottom
@@ -370,10 +353,11 @@ public class HeroSelectScene extends PixelScene {
 				add(blocker);
 			}
 
-			title.setPos(insets.left + (w - title.width()) / 2f, heroBtns.get(0).top() - title.height() - 4);
+			title.setPos(insets.left + (w - title.width()) / 2f, insets.top + (h - HeroBtn.HEIGHT - title.height() - 4));
 
-			btnOptions.setRect(heroBtns.get(0).left() + 16, heroBtns.get(0).top()-16, 20, 21);
+			btnOptions.setRect(heroBtns.get(0).left() + 16, Camera.main.height-HeroBtn.HEIGHT-16, 20, 21);
 			optionsPane.setPos(heroBtns.get(0).left(), 0);
+			rowsInPortrait(w, h); //fork
 		}
 
 		btnExit = new ExitButton();
@@ -487,7 +471,8 @@ public class HeroSelectScene extends PixelScene {
 			startBtn.text(Messages.titleCase(cl.title()));
 			startBtn.setSize(startBtn.reqWidth() + 8, 21);
 
-			startBtn.setPos((Camera.main.width - startBtn.width())/2f, heroBtns.get(0).top() + 1 - startBtn.height()); //fork: above the hero rows
+			startBtn.setPos((Camera.main.width - startBtn.width())/2f, (Camera.main.height - insets.bottom - HeroBtn.HEIGHT + 2 - startBtn.height()));
+			startBtn.setPos(startBtn.left(), heroBtns.get(0).top() + 1 - startBtn.height()); //fork: above the hero rows
 			PixelScene.align(startBtn);
 
 			infoButton.visible = infoButton.active = true;
@@ -501,6 +486,71 @@ public class HeroSelectScene extends PixelScene {
 		}
 
 		updateOptionsColor();
+	}
+
+	//fork: more classes than SPD has go in smaller buttons and more rows. SPD places its buttons first, then these move them
+	private boolean manyHeroes(){
+		return heroBtns.size() > 12;
+	}
+
+	private void rowsInLandscape( float leftArea, int btnHeight, float curY ){
+		boolean many = manyHeroes();
+		int cols = (int)Math.ceil(heroBtns.size()/(many ? 3f : 2f));
+		int btnWidth = Math.max(HeroBtn.MIN_WIDTH, Math.min(HeroBtn.MIN_WIDTH + 15, (int)((leftArea - 4) / cols) - 1));
+		if (many) btnHeight -= HeroBtn.HEIGHT - 20;
+
+		float curX = insets.left + (leftArea - btnWidth * cols + (cols-1))/2f;
+		int count = 0;
+		for (int i = 0; i < heroBtns.size(); i++){
+			StyledButton button = heroBtns.get(i);
+			button.setRect(curX, curY, btnWidth, btnHeight);
+			align(button);
+			curX += btnWidth+1;
+			count++;
+			if (count >= cols){
+				curX -= btnWidth*count + count;
+				curY += btnHeight+1;
+				int left = heroBtns.size() - i - 1;
+				if (left < cols){
+					curX += (cols - left) * (btnWidth+1)/2f;
+				}
+				count = 0;
+			}
+		}
+	}
+
+	private void rowsInPortrait( float w, float h ){
+		int fit = Math.max(6, (int)(w / HeroBtn.MIN_WIDTH));
+		int rows = heroBtns.size() > 6 ? Math.max(2, (heroBtns.size() + fit - 1) / fit) : 1;
+		int perRow = (heroBtns.size() + rows - 1) / rows;
+
+		int btnWidth = HeroBtn.MIN_WIDTH;
+		float curX = insets.left + (w - btnWidth * perRow) / 2f;
+		if (curX > 0) {
+			btnWidth += Math.min(curX / (perRow / 2f), 15);
+			curX = insets.left + (w - btnWidth * perRow) / 2f;
+		}
+		float rowStartX = curX;
+		float curY = insets.top + h - HeroBtn.HEIGHT * rows + 3;
+
+		int inRow = 0;
+		for (int i = 0; i < heroBtns.size(); i++){
+			boolean lastRow = curY >= insets.top + h - HeroBtn.HEIGHT;
+			heroBtns.get(i).setRect(curX, curY, btnWidth, HeroBtn.HEIGHT + (lastRow ? insets.bottom : 0));
+			curX += btnWidth;
+			inRow++;
+			if (inRow >= perRow){
+				inRow = 0;
+				curY += HeroBtn.HEIGHT;
+				int left = Math.min(perRow, heroBtns.size() - i - 1);
+				curX = rowStartX + (perRow - left) * btnWidth / 2f;
+			}
+		}
+
+		StyledButton first = heroBtns.get(0);
+		title.setPos(insets.left + (w - title.width()) / 2f, first.top() - title.height() - 4);
+		btnOptions.setRect(first.left() + 16, first.top()-16, 20, 21);
+		optionsPane.setPos(first.left(), 0);
 	}
 
 	private float uiAlpha;
@@ -554,12 +604,11 @@ public class HeroSelectScene extends PixelScene {
 
 			background.x = insets.left + (w - background.width())/2f;
 
-			boolean many = heroBtns.size() > 12; //fork
-			float leftPortion = Math.max(many ? 126 : 100, w/3f);
+			float leftPortion = Math.max(manyHeroes() ? /*fork*/ 126 : 100, w/3f);
 
 			background.x += (leftPortion/2f)*alpha;
 
-			float fadeLeftScale = (many ? 62 : 47) * (leftPortion - (background.x - insets.left))/leftPortion;
+			float fadeLeftScale = (manyHeroes() ? 62 : 47) * (leftPortion - (background.x - insets.left))/leftPortion;
 			fadeLeft.scale.x = 3 + Math.max(fadeLeftScale, 0)*alpha;
 			fadeLeft.x = background.x-4;
 			fadeRight.x = background.x + background.width() + 4;

@@ -79,6 +79,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.ChangesScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
@@ -458,6 +459,17 @@ public class ForkUi {
 	//WndGame: notes of this run, null when they are off
 	public static RedButton runLogButton( Window menu ){
 		return ForkSettings.on(ForkSettings.Feature.RUN_LOG) ? WndRunLog.button(menu) : null;
+	}
+
+	//TitleScene: a new version has its own button, so this one always shows the changes
+	public static StyledButton titleChangesButton( Chrome.Type type, String label ){
+		return new StyledButton(type, label){
+			@Override
+			protected void onClick() {
+				ChangesScene.changesSelected = ForkChanges.TAB;
+				ShatteredPixelDungeon.switchNoFade( ChangesScene.class );
+			}
+		};
 	}
 
 	//TitleScene: bug report

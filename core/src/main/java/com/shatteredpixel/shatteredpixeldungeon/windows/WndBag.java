@@ -105,11 +105,31 @@ public class WndBag extends WndTabbed {
 		
 		lastBag = bag;
 
-		//fork: as many columns as it takes for the slots to be as big as possible on this screen
-		fitSlots();
+		slotWidth = PixelScene.landscape() ? SLOT_WIDTH_L : SLOT_WIDTH_P;
+		slotHeight = PixelScene.landscape() ? SLOT_HEIGHT_L : SLOT_HEIGHT_P;
+
+		nCols = PixelScene.landscape() ? COLS_L : COLS_P;
+		nRows = (int)Math.ceil(25/(float)nCols); //we expect to lay out 25 slots in all cases
 
 		int windowWidth = slotWidth * nCols + SLOT_MARGIN * (nCols - 1);
-		int windowHeight = gridTop() + slotHeight * nRows + SLOT_MARGIN * (nRows - 1);
+		int windowHeight = TITLE_HEIGHT + slotHeight * nRows + SLOT_MARGIN * (nRows - 1);
+
+		if (PixelScene.landscape()){
+			while (slotHeight >= 24 && (windowHeight + 20 + chrome.marginTop()) > PixelScene.uiCamera.height){
+				slotHeight--;
+				windowHeight -= nRows;
+			}
+		} else {
+			while (slotWidth >= 26 && (windowWidth + chrome.marginHor()) > PixelScene.uiCamera.width){
+				slotWidth--;
+				windowWidth -= nCols;
+			}
+		}
+
+		//fork: as many columns as it takes for the slots to be as big as possible on this screen
+		fitSlots();
+		windowWidth = slotWidth * nCols + SLOT_MARGIN * (nCols - 1);
+		windowHeight = gridTop() + slotHeight * nRows + SLOT_MARGIN * (nRows - 1);
 
 		placeTitle( bag, windowWidth );
 		ForkUi.addLoadBar(this, windowWidth, gridTop()); //fork: how loaded the hero is

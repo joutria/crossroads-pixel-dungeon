@@ -304,7 +304,19 @@ public class QuickRecipe extends Component {
 		@Override
 		protected void onClick() {
 			super.onClick();
-			fillPot();
+			
+			//find the window this is inside of and close it
+			Group parent = this.parent;
+			while (parent != null){
+				if (parent instanceof Window){
+					((Window) parent).hide();
+					break;
+				} else {
+					parent = parent.parent;
+				}
+			}
+			
+			((AlchemyScene)ShatteredPixelDungeon.scene()).fill(ingredients); //fork: says what is missing, was populate
 		}
 		
 		public void hardlightText(int color ){

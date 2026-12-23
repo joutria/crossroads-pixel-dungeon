@@ -119,7 +119,7 @@ public class NotesView extends Component {
 	}
 
 	@Override
-	protected void layout() {
+	public void layout() {
 		super.layout();
 		if (pane == null) return;
 		title.setPos(x + (width - title.width()) / 2f, y + 1);

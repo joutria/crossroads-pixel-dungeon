@@ -50,8 +50,6 @@ public class Lava extends Blob {
 				}
 
 				volume += off[cell];
-				level.avoid[cell] = true;
-				level.passable[cell] = false;
 
 				Char ch = Actor.findChar(cell);
 				if (ch != null && ch.isAlive() && !ch.flying){
@@ -80,12 +78,32 @@ public class Lava extends Blob {
 		}
 	}
 
+	//walls the way as soon as it is there: when the floor is loaded, and when a cell next to it changes
+	@Override
+	public void seed( Level level, int cell, int amount ) {
+		super.seed(level, cell, amount);
+		onUpdateCellFlags(level, cell);
+	}
+
+	@Override
+	public void onBuildFlagMaps( Level level ) {
+		if (cur == null) return;
+		for (int i = 0; i < cur.length; i++) onUpdateCellFlags(level, i);
+	}
+
+	@Override
+	public void onUpdateCellFlags( Level level, int cell ) {
+		if (cur != null && cur[cell] > 0){
+			level.avoid[cell] = true;
+			level.passable[cell] = false;
+		}
+	}
+
 	//lava touched by cold turns into rock you can walk on
 	public void cool( int cell ){
 		cur[cell] = off[cell] = 0;
 		Level level = Dungeon.level;
 		Level.set(cell, Terrain.EMPTY_DECO, level);
-		level.avoid[cell] = false;
 		GameScene.updateMap(cell);
 		CellEmitter.get(cell).burst(Speck.factory(Speck.STEAM), 4);
 		Blob.seed(cell, 6, Steam.class, level);

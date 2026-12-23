@@ -109,6 +109,12 @@ public class InventoryPane extends Component {
 		boolean gear = ForkUi.gearSlots();
 		return Math.min(Math.max(slotCount(), ForkUi.backpackSlots()), rows*COLS - (gear && rows >= 3 ? 2 : 0));
 	}
+	//puts a slot in its cell of the grid and tells which one is next
+	private int placeSlot( InventorySlot slot, int cell ){
+		while (gearSlot(cell)) cell++;
+		slot.setRect(x + 4 + (cell % COLS)*(SLOT_WIDTH+1), y + 4 + (1 + cell / COLS)*(SLOT_HEIGHT+1), SLOT_WIDTH, SLOT_HEIGHT);
+		return cell + 1;
+	}
 	private static int slotCount(){
 		return 20 + ForkHooks.extraBackpackSlots();
 	}
@@ -283,11 +289,15 @@ public class InventoryPane extends Component {
 
 		left = x+4;
 		float top = y+4+SLOT_HEIGHT+1;
-		int cell = 0;
+		int cell = 0; //fork
 		for (InventorySlot b : bagItems){
-			while (gearSlot(cell)) cell++; //fork
-			b.setRect(left + (cell % COLS)*(SLOT_WIDTH+1), top + (cell / COLS)*(SLOT_HEIGHT+1), SLOT_WIDTH, SLOT_HEIGHT);
-			cell++;
+			b.setRect(left, top, SLOT_WIDTH, SLOT_HEIGHT);
+			left = b.right()+1;
+			if (left - x > width - 17){
+				left = x+4;
+				top += SLOT_HEIGHT+1;
+			}
+			cell = placeSlot(b, cell); //fork
 		}
 
 		super.layout();

@@ -24,6 +24,8 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.ai;
 
+import com.watabou.utils.PathFinder;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -129,6 +131,10 @@ public class TerrainTactics {
 				announce(mob, "charge");
 				mob.sprite.centerEmitter().burst(SparkParticle.FACTORY, 8);
 				GLog.w(Messages.get(TerrainTactics.class, "charge_warn", Messages.capitalize(mob.name())));
+			}
+			//the water around the hero is marked until the shock comes, like the attacks of SPD's bosses
+			for (int n : PathFinder.NEIGHBOURS9){
+				if (Dungeon.level.water[hero.pos + n]) GameScene.targetedCell(hero.pos + n, Actor.TICK);
 			}
 			Dungeon.hero.interrupt();
 			return true;

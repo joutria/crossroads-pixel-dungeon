@@ -10,6 +10,7 @@ Base: SPD v4.0.4
 - Automatic checks of floors and texts (`.github/workflows/checks.yml`, `tools/checks`, see [CHECKS.md](CHECKS.md)).
   Its only hook in the game is `Random.fixed`, never set while playing.
 - `tools/sync-upstream.sh` and `docs/fork/UPDATING.md` for merging new SPD releases.
+  `tools/fork/resolve_merge.py` settles the harmless conflicts of a merge and reports what it did.
 
 ## Name, logo and main menu
 - The game is "Crossroads Pixel Dungeon" (`appName` in `build.gradle`). What must **not** change: the Android
@@ -299,7 +300,7 @@ below says that a system has a hook in an SPD file, that hook goes through one o
   folder is removed from the text, and the address is kept short enough for GitHub.
 - `fork/report/WndBugReport`: shows the report before opening it, or copies it. Opened from the in-game menu (`WndGame`)
   and the title screen (`TitleScene`, bottom left).
-- Crashes: `AndroidLauncher` and `DesktopCrashHandler` call `BugReport.crashed` while the run is still in memory; it is
+- Crashes: `AndroidLauncher` and the desktop's `ForkCrashHandler` call `BugReport.crashed` while the run is still in memory; it is
   kept in `fork_last_crash.txt` until reported. `AndroidCrashHandler` has a "Report on GitHub" button, and the PC crash
   dialog opens the issue instead of an email.
 - `fork/dev/DevTag`: purple tag under the enemy counter that opens the dev menu; hook in `MenuPane`. Only while the dev

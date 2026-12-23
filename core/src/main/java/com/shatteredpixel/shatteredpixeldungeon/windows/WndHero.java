@@ -25,6 +25,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.SPDAction;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -41,6 +42,7 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.StatusPane;
 import com.shatteredpixel.shatteredpixeldungeon.ui.TalentButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.TalentsPane;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
+import com.shatteredpixel.shatteredpixeldungeon.utils.DungeonSeed;
 import com.watabou.input.KeyBindings;
 import com.watabou.input.KeyEvent;
 import com.watabou.noosa.Gizmo;
@@ -57,7 +59,7 @@ public class WndHero extends WndTabbed {
 	private static final int WIDTH		= 120;
 	private final int HEIGHT = height(); //fork: was always 120
 	
-	private StatsTab stats;
+	private ForkStatsTab stats; //fork: was StatsTab
 	private TalentsTab talents;
 	private BuffsTab buffs;
 	private com.shatteredpixel.shatteredpixeldungeon.fork.hero.HeroDetails details; //fork
@@ -75,9 +77,9 @@ public class WndHero extends WndTabbed {
 		
 		resize( WIDTH, HEIGHT );
 		
-		stats = new StatsTab();
+		stats = new ForkStatsTab(); //fork
 		add( stats );
-		stats.initialize();
+		stats.initialize(); //fork: it needs to know its window first
 
 		talents = new TalentsTab();
 		add(talents);
@@ -158,7 +160,13 @@ public class WndHero extends WndTabbed {
 
 	private class StatsTab extends Group {
 		
-		private com.shatteredpixel.shatteredpixeldungeon.fork.hero.HeroOverview overview;
+		private static final int GAP = 6;
+		
+		private float pos;
+		
+		public StatsTab() {
+			initialize();
+		}
 
 		public void initialize(){
 
@@ -199,7 +207,112 @@ public class WndHero extends WndTabbed {
 			infoButton.setRect(title.right(), 0, 16, 16);
 			add(infoButton);
 
-			//fork: icons, bars and explanations instead of plain text
+			pos = title.bottom() + 2*GAP;
+
+			int strBonus = hero.STR() - hero.STR;
+			if (strBonus > 0)           statSlot( Messages.get(this, "str"), hero.STR + " + " + strBonus );
+			else if (strBonus < 0)      statSlot( Messages.get(this, "str"), hero.STR + " - " + -strBonus );
+			else                        statSlot( Messages.get(this, "str"), hero.STR() );
+			if (hero.shielding() > 0)   statSlot( Messages.get(this, "health"), hero.HP + "+" + hero.shielding() + "/" + hero.HT );
+			else                        statSlot( Messages.get(this, "health"), (hero.HP) + "/" + hero.HT );
+			statSlot( Messages.get(this, "exp"), hero.exp + "/" + hero.maxExp() );
+
+			pos += GAP;
+
+			statSlot( Messages.get(this, "gold"), Statistics.goldCollected );
+			statSlot( Messages.get(this, "depth"), Statistics.deepestFloor );
+			if (Dungeon.daily){
+				if (!Dungeon.dailyReplay) {
+					statSlot(Messages.get(this, "daily_for"), "_" + Dungeon.customSeedText + "_");
+				} else {
+					statSlot(Messages.get(this, "replay_for"), "_" + Dungeon.customSeedText + "_");
+				}
+			} else if (!Dungeon.customSeedText.isEmpty()){
+				statSlot( Messages.get(this, "custom_seed"), "_" + Dungeon.customSeedText + "_" );
+			} else {
+				statSlot( Messages.get(this, "dungeon_seed"), DungeonSeed.convertToCode(Dungeon.seed) );
+			}
+
+			pos += GAP;
+		}
+
+		private void statSlot( String label, String value ) {
+
+			int size = 8;
+			RenderedTextBlock txt;
+			do {
+				txt = PixelScene.renderTextBlock( label, size );
+				size--;
+			} while (txt.width() >= WIDTH * 0.55f);
+			txt.setPos(0, pos + (6 - txt.height())/2);
+			PixelScene.align(txt);
+			add( txt );
+
+			size = 8;
+			do {
+				txt = PixelScene.renderTextBlock( value, size );
+				size--;
+			} while (txt.width() >= WIDTH * 0.45f);
+			txt.setPos(WIDTH * 0.55f, pos + (6 - txt.height())/2);
+			PixelScene.align(txt);
+			add( txt );
+			
+			pos += GAP + txt.height();
+		}
+		
+		private void statSlot( String label, int value ) {
+			statSlot( label, Integer.toString( value ) );
+		}
+		
+		public float height() {
+			return pos;
+		}
+	}
+
+	//fork: icons, bars and explanations instead of SPD's plain text (StatsTab above, no longer shown)
+	private class ForkStatsTab extends Group {
+
+		private com.shatteredpixel.shatteredpixeldungeon.fork.hero.HeroOverview overview;
+
+		public void initialize(){
+
+			for (Gizmo g : members){
+				if (g != null) g.destroy();
+			}
+			clear();
+
+			Hero hero = Dungeon.hero;
+
+			IconTitle title = new IconTitle();
+			title.icon( HeroSprite.avatar(hero) );
+			if (hero.name().equals(hero.className()))
+				title.label( Messages.get(StatsTab.class, "title", hero.lvl, hero.className() ).toUpperCase( Locale.ENGLISH ) );
+			else
+				title.label((hero.name() + "\n" + Messages.get(StatsTab.class, "title", hero.lvl, hero.className())).toUpperCase(Locale.ENGLISH));
+			title.color(Window.TITLE_COLOR);
+			title.setRect( 0, 0, WIDTH-16, 0 );
+			add(title);
+
+			IconButton infoButton = new IconButton(Icons.get(Icons.INFO)){
+				@Override
+				protected void onClick() {
+					super.onClick();
+					if (ShatteredPixelDungeon.scene() instanceof GameScene){
+						GameScene.show(new WndHeroInfo(hero.heroClass));
+					} else {
+						ShatteredPixelDungeon.scene().addToFront(new WndHeroInfo(hero.heroClass));
+					}
+				}
+
+				@Override
+				protected String hoverText() {
+					return Messages.titleCase(Messages.get(WndKeyBindings.class, "hero_info"));
+				}
+
+			};
+			infoButton.setRect(title.right(), 0, 16, 16);
+			add(infoButton);
+
 			overview = new com.shatteredpixel.shatteredpixeldungeon.fork.hero.HeroOverview();
 			add(overview);
 			float top = Math.max(title.bottom(), 16) + 3;

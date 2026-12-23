@@ -55,6 +55,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Bestiary;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Document;
+import com.shatteredpixel.shatteredpixeldungeon.journal.Notes;
 import com.shatteredpixel.shatteredpixeldungeon.levels.traps.Trap;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.plants.Plant;
@@ -66,6 +67,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.TerrainFeaturesTilemap;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BadgesGrid;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BadgesList;
+import com.shatteredpixel.shatteredpixeldungeon.ui.CustomNoteButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
 import com.shatteredpixel.shatteredpixeldungeon.ui.QuickRecipe;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
@@ -79,6 +81,7 @@ import com.watabou.input.KeyEvent;
 import com.watabou.noosa.BitmapText;
 import com.watabou.noosa.ColorBlock;
 import com.watabou.noosa.Image;
+import com.watabou.noosa.Visual;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.noosa.ui.Component;
 import com.watabou.utils.RectF;
@@ -99,7 +102,7 @@ public class WndJournal extends WndTabbed {
 	
 	private GuideTab guideTab;
 	private AlchemyTab alchemyTab;
-	private NotesTab notesTab;
+	private NotesView notesTab; //fork: quests, floors and own notes in lists of their own, was NotesTab
 	private CatalogTab catalogTab;
 	private BadgesTab badgesTab;
 	
@@ -127,7 +130,7 @@ public class WndJournal extends WndTabbed {
 		add(alchemyTab);
 		alchemyTab.setRect(0, 0, width, height);
 		
-		notesTab = new NotesTab();
+		notesTab = new NotesView(Messages.get(NotesTab.class, "title")); //fork
 		add(notesTab);
 		notesTab.setRect(0, 0, width, height);
 		notesTab.updateList();
@@ -152,7 +155,7 @@ public class WndJournal extends WndTabbed {
 
 					@Override
 					protected String hoverText() {
-						return Messages.get(notesTab, "title");
+						return Messages.get(NotesTab.class, "title"); //fork: was notesTab
 					}
 				},
 				new IconTab( new ItemSprite(ItemSpriteSheet.MASTERY, null) ) {
@@ -430,8 +433,11 @@ public class WndJournal extends WndTabbed {
 
 			if (!forkPage) Document.ALCHEMY_GUIDE.readPage(currentPageIdx);
 			
-			//fork: at a pot, say that recipes can be tapped
+			ArrayList<QuickRecipe> toAdd = QuickRecipe.getRecipes(currentPageIdx);
+			
+			float left;
 			float top = body.bottom()+2;
+			//fork: at a pot, say that recipes can be tapped
 			if (ShatteredPixelDungeon.scene() instanceof AlchemyScene){
 				RenderedTextBlock hint = PixelScene.renderTextBlock(ForkUi.recipeTapHint(), 6);
 				hint.maxWidth((int)width());
@@ -440,10 +446,6 @@ public class WndJournal extends WndTabbed {
 				content.add(hint);
 				top = hint.bottom()+4;
 			}
-
-			ArrayList<QuickRecipe> toAdd = QuickRecipe.getRecipes(currentPageIdx);
-			
-			float left;
 			int w;
 			ArrayList<QuickRecipe> toAddThisRow = new ArrayList<>();
 			while (!toAdd.isEmpty()){
@@ -498,27 +500,99 @@ public class WndJournal extends WndTabbed {
 		}
 	}
 	
-	//fork: quests, floors and own notes in lists of their own (fork/journal/NotesView)
 	private static class NotesTab extends Component {
-
-		private NotesView view;
-
+		
+		private ScrollingGridPane grid;
+		private CustomNoteButton custom;
+		
 		@Override
 		protected void createChildren() {
-			view = new NotesView(Messages.get(this, "title"));
-			add(view);
+			grid = new ScrollingGridPane();
+			add(grid);
 		}
-
+		
 		@Override
 		protected void layout() {
 			super.layout();
-			view.setRect(x, y, width, height);
+			grid.setRect( x, y, width, height);
 		}
-
+		
 		private void updateList(){
-			view.updateList();
-		}
 
+			grid.addHeader("_" + Messages.get(this, "title") + "_", 9, true);
+
+			grid.addHeader(Messages.get(this, "desc"), 6, true);
+
+			ArrayList<Notes.CustomRecord> customRecs = Notes.getRecords(Notes.CustomRecord.class);
+
+			if (!customRecs.isEmpty()){
+				grid.addHeader("_" + Messages.get(this, "custom_notes") + "_ (" + customRecs.size() + "/" + Notes.customRecordLimit() + ")");
+
+				for (Notes.CustomRecord rec : customRecs){
+					ScrollingGridPane.GridItem gridItem = new ScrollingGridPane.GridItem(rec.icon()){
+						@Override
+						public boolean onClick(float x, float y) {
+							if (inside(x, y)) {
+								Sample.INSTANCE.play( Assets.Sounds.CLICK, 0.7f, 0.7f, 1.2f );
+								GameScene.show(new CustomNoteButton.CustomNoteWindow(rec, WndJournal.INSTANCE));
+								return true;
+							} else {
+								return false;
+							}
+						}
+					};
+
+					Visual secondIcon = rec.secondIcon();
+					if (secondIcon != null){
+						gridItem.addSecondIcon( secondIcon );
+					}
+
+					grid.addItem(gridItem);
+				}
+			}
+
+			for (int i = Statistics.deepestFloor; i > 0; i--){
+
+				ArrayList<Notes.Record> recs = Notes.getRecords(i);
+
+				if (i == Dungeon.depth) {
+					grid.addHeader("_" + Messages.get(this, "floor_header", i) + "_");
+				} else {
+					grid.addHeader(Messages.get(this, "floor_header", i));
+				}
+				for( Notes.Record rec : recs){
+
+					ScrollingGridPane.GridItem gridItem = new ScrollingGridPane.GridItem(rec.icon()){
+						@Override
+						public boolean onClick(float x, float y) {
+							if (inside(x, y)) {
+								GameScene.show(new WndJournalItem(rec.icon(),
+										Messages.titleCase(rec.title()),
+										rec.desc()));
+								return true;
+							} else {
+								return false;
+							}
+						}
+					};
+
+					Visual secondIcon = rec.secondIcon();
+					if (secondIcon != null){
+						gridItem.addSecondIcon( secondIcon );
+					}
+
+					grid.addItem(gridItem);
+				}
+			}
+
+			custom = new CustomNoteButton();
+			grid.content().add(custom);
+			custom.setPos(width-custom.width()-1, 0);
+
+			grid.setRect(x, y, width, height);
+
+		}
+		
 	}
 	
 	public static class CatalogTab extends Component{
@@ -1033,6 +1107,8 @@ public class WndJournal extends WndTabbed {
 		private RedButton btnLocal;
 		private RedButton btnGlobal;
 
+		private RenderedTextBlock title;
+
 		private Component badgesLocal;
 		private Component badgesGlobal;
 
@@ -1070,7 +1146,11 @@ public class WndJournal extends WndTabbed {
 					badgesLocal = new BadgesGrid(false);
 				}
 				add( badgesLocal );
-			} //fork: without a run the sky has its own title
+			} else {
+				title = PixelScene.renderTextBlock(Messages.get(this, "title_main_menu"), 9);
+				title.hardlight(Window.TITLE_COLOR);
+				add(title);
+			}
 
 			badgesGlobal = ForkUi.badgeSky(); //fork: joined in constellations
 			add( badgesGlobal );
@@ -1087,6 +1167,9 @@ public class WndJournal extends WndTabbed {
 				badgesLocal.setRect(x, y + 20, width, height-20);
 				badgesGlobal.setRect( x, y + 20, width, height-20);
 			} else {
+				title.setPos( x + (width - title.width())/2, y + (12-title.height())/2);
+
+				title.visible = false; //fork: without a run the sky has its own title
 				badgesGlobal.setRect( x, y, width, height );
 			}
 		}

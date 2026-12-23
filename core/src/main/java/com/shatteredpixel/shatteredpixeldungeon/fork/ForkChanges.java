@@ -60,6 +60,29 @@ public class ForkChanges {
 		return tab >= TAB && tab <= TAB_V1;
 	}
 
+	//how ChangesScene makes the button of a tab: gives back where the next one goes
+	public interface TabMaker {
+		float add( int tab, String text, float left, float width );
+	}
+
+	//ChangesScene: our versions have their own row of tabs, and SPD's are narrower to fit the way back to ours
+	public static void tabs( int selected, TabMaker maker, float left ){
+		if (!isForkTab(selected)){
+			left = maker.add(TAB, "<-Crossroads", left, 57);
+			left = maker.add(0, "v4", left, 16);
+			left = maker.add(1, "v3", left, 16);
+			left = maker.add(2, "v2", left, 16);
+			left = maker.add(3, "v1", left, 16);
+			maker.add(4, "v0->", left, 28);
+			return;
+		}
+		left = maker.add(TAB, "v2", left, 16);
+		left = maker.add(TAB_V1, "v1", left, 16);
+		left = maker.add(TAB_OLD, "v0", left, 16);
+		left = maker.add(TAB_SUMMARY, Messages.get(ForkChanges.class, "tab_summary"), left, 44);
+		maker.add(0, "Shattered->", left, 55);
+	}
+
 	public static void addAllChanges( ArrayList<ChangeInfo> changeInfos, int tab ){
 		if (tab == TAB_SUMMARY)     addSummary(changeInfos);
 		else                        addPatchNotes(changeInfos, tab == TAB_OLD ? "v0." : tab == TAB_V1 ? "v1." : "v2.");

@@ -4,6 +4,8 @@
 # ICON or ITEM name | título | texto | title | text      is one change
 
 = v1.10 | 2026-12-23 | Tutorial y ankhs | Tutorial and ankhs
+== v1.10.4
+ICON WARNING | Salir a la superficie con el Amuleto | Con _algunos personajes_, como el Gnoll o el Doctor, el juego se cerraba al llevar el Amuleto hasta la superficie. Ya puedes _ganar la partida_ con todos. | Reaching the surface with the Amulet | With _some characters_, like the Gnoll or the Doctor, the game closed when you carried the Amulet to the surface. You can now _win the run_ with all of them.
 == v1.10.2
 ICON WARNING | El pozo de transmutación funciona | El _pozo de transmutación_ se tragaba tu objeto y no hacía nada. Ahora lo que tires dentro _se convierte en otro del mismo tipo_: armas, varitas, anillos, artefactos, pociones, pergaminos, semillas, piedras, ornamentos y gemas. Lo que no puede cambiar rebota y sale del pozo.\nEn partidas empezadas también: si dejaste un objeto en el pozo, _pisa el pozo_ y cambiará. | The well of transmutation works | The _well of transmutation_ swallowed your item and did nothing. Now whatever you throw in _turns into another of the same kind_: weapons, wands, rings, artifacts, potions, scrolls, seeds, stones, trinkets and gems. What cannot change bounces out of the well.\nIn runs already in progress too: if you left an item in the well, _step on the well_ and it will change.
 == v1.10.1

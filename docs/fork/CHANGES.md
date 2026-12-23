@@ -522,6 +522,14 @@ Items that wink at famous games, with our own names and drawings (never the orig
   of a specific kind are never picked. Holding an item, or tapping a recipe you have nothing for, shows its description.
 - The guide next to the pot (wide screens) keeps its scroll position when the pot changes.
 
+## Stacking ankhs and the radiant ankh (asked by Jose 2026-12-23)
+- `Ankh` stacks, blessed and unblessed apart (`isSimilar`). Loose ankhs in saved games join when the bag loads. A waterskin or
+  a well of health blesses one of the stack.
+- `fork/alchemy/RadiantAnkh`, switch ALCHEMY for the recipe: two ankhs (blessed or not) and a sungrass seed, 8 energy. Like a
+  blessed ankh, but at full health and blinding visible enemies for 5 turns. It costs two lives and gives one, on purpose:
+  the game was already easy. `Ankh.reviveOrder` spends blessed ankhs first, then radiant, then unblessed.
+- Icon: slot 349 of `items_custom.png`.
+
 ## Balance patch and run log (asked by Jose 2026-12-23: "un parche de buffs y nerfs", decided with data)
 - `fork/regions/RegionStrength`: common enemies are 1.25 to 1.7 times stronger from floor 11 on, by region. It and
   `ForkOverlevel` do not add up, the larger one counts (`ForkOverlevel.withRegion`, in `AscensionChallenge.statModifier`).
@@ -531,6 +539,17 @@ Items that wink at famous games, with our own names and drawings (never the orig
 - Amethyst in a weapon heals half as much (`Sockets.healPct`, at most 25%). `SpiderElite` and, above depth 10,
   `GasKeeper` have less health and damage.
 - `fork/report/RunLog`: notes of each floor, saved with the run, last 10 finished runs in `fork_run_logs.dat`.
-  `WndRunLog` shows, copies and shares them. Switch RUN_LOG. `RunLogSender` can send them to a public form after asking
+  `WndRunLog` shows, copies and shares them. Switch RUN_LOG. `RunLogSender` can send them to a Firebase database after asking
   the player; it does nothing while its address is empty.
 - Why these numbers, the log's format and how to measure again: `docs/fork/BALANCE.md`.
+
+## Tutorial (asked by Jose 2026-12-23: one or two floors, with its own badge)
+- `fork/tutorial/`: a run of its own on branch 21, always with the Warrior. `Tutorial` has the ways in and out,
+  `TutorialLevel` the two floors, `TutorialBanner` the goal at the top of the screen (tap it to read the lesson again).
+- Each room is a constant of `TutorialLevel`; `finished()` says when its gate opens and `restock()` gives back what it
+  needs if it gets lost. Its texts are `f<floor>r<room>` plus `_text` and `_goal`. A room whose feature is switched off
+  asks for nothing.
+- `Hero.die` takes the hero back to the start of the room (`Tutorial.saved`). Leaving or finishing deletes the save, so it never
+  reaches the rankings, heirlooms or run log. It has no pressure, day and night or other trackers of a real run.
+- Offered by `WelcomeScene` on a new install and by `TutorialButton` on the hero screen; the second floor can be played alone.
+- Badge `TUTORIAL`, the first one in `custom/badges_custom.png` (`BadgeBanner` could not draw badges of that sheet).

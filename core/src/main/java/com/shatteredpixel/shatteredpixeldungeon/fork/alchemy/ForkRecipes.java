@@ -24,6 +24,7 @@ import com.shatteredpixel.shatteredpixeldungeon.plants.Earthroot;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.Relic;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.SummonStaff;
 import com.shatteredpixel.shatteredpixeldungeon.fork.living.FloorWeather;
+import com.shatteredpixel.shatteredpixeldungeon.items.Ankh;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.LiquidMetal;
 import com.shatteredpixel.shatteredpixeldungeon.items.Recipe;
@@ -72,7 +73,7 @@ public class ForkRecipes {
 	private static final ForkRecipe[] ALL = {
 			new FisherStewRecipe(), new CampFeastRecipe(), new CalmTeaRecipe(), new TreatRecipe(), new BaitRecipe(),
 			new OilRecipe(), new BarrelRecipe(), new RecastGems(), new MeltStaff(), new BladeOilRecipe(),
-			new HolyWaterRecipe(), new WeatherRecipe(), new GemCollar(), new MeltGear(), new MeltPiece(),
+			new HolyWaterRecipe(), new RadiantAnkhRecipe(), new WeatherRecipe(), new GemCollar(), new MeltGear(), new MeltPiece(),
 			new BookRecipe(), new BarricadeRecipe(), new XRayRecipe(), new EvolutionRecipe(),
 			new ZenithRecipe(), new GauntletRecipe()
 	};
@@ -317,6 +318,23 @@ public class ForkRecipes {
 
 		@Override public Item sampleOutput( ArrayList<Item> ingredients ){
 			return new HolyWater().quantity(HOLY_QUANTITY);
+		}
+	}
+
+	private static boolean plainAnkh( Item i ){
+		return i.getClass() == Ankh.class;
+	}
+
+	//blessed or not; it always costs one more life than it gives back
+	private static class RadiantAnkhRecipe extends Parts {
+		{ need = new int[]{ 2, 1 }; cost = 8; }
+
+		@Override boolean is( int part, Item i ){
+			return part == 0 ? plainAnkh(i) : i instanceof Sungrass.Seed;
+		}
+
+		@Override public Item sampleOutput( ArrayList<Item> ingredients ){
+			return new RadiantAnkh();
 		}
 	}
 
@@ -629,6 +647,7 @@ public class ForkRecipes {
 		show(list, new OilRecipe(), new MysteryMeat(), new Firebloom.Seed());
 		show(list, new BarrelRecipe(), new Bomb(), new OilFlask());
 		show(list, new HolyWaterRecipe(), new Relic(), new PotionOfPurity());
+		show(list, new RadiantAnkhRecipe(), new AnyAnkh().quantity(2), new Sungrass.Seed());
 		show(list, new WeatherRecipe(), new PotionOfStormClouds(), new Icecap.Seed());
 		show(list, new WeatherRecipe(), new PotionOfStormClouds(), new Firebloom.Seed());
 		show(list, new WeatherRecipe(), new PotionOfStormClouds(), new Blindweed.Seed());
@@ -689,6 +708,10 @@ public class ForkRecipes {
 		@Override public boolean isSimilar( Item item ){ return commonFish(item); }
 		@Override public String name(){ return Messages.get(this, "name"); }
 		@Override public String info(){ return ""; }
+	}
+
+	public static class AnyAnkh extends Ankh {
+		@Override public boolean isSimilar( Item item ){ return plainAnkh(item); }
 	}
 
 	public static class AnyRing extends Item {

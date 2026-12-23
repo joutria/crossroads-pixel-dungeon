@@ -53,6 +53,14 @@ principal, donde está ordenado por temas: héroes, equipo, magia, enemigos, pis
 
 ## Primeros pasos
 
+**¿Primera vez? Juega el tutorial.** Son dos pisos cortos en los que cada sala enseña una sola cosa. El primero, lo
+básico; el segundo, lo que solo tiene este juego: el ataque especial, las gemas, los aliados y sus órdenes, la olla y el
+terreno. Si ya conoces Pixel Dungeon puedes ir directo al segundo. Aquí no se muere de verdad: vuelves al inicio de la
+sala. No cuenta como partida, y al terminar ganas la medalla _Recién llegado_. El juego te lo ofrece la primera vez que
+lo abres, y después está en la pantalla de héroes, en el engranaje.
+
+<img src="docs/guia/pantallas/tutorial.png" alt="Sala del tutorial que enseña el ataque especial" width="30%">
+
 - **Moverte y atacar:** toca una casilla para ir, y un enemigo para atacarlo. El juego va por turnos: nadie se mueve
   si tú no te mueves.
 - **Examinar:** mantén pulsado (o usa la lupa) sobre un enemigo, un objeto o el suelo. Verás su vida, qué está haciendo
@@ -1025,7 +1033,7 @@ falta algo, te dice qué. Mantén pulsado un objeto de la receta para ver qué e
 </tr>
 <tr>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/Gauntlet.png" alt="Guantelete del infinitivo" width="48"><b>Guantelete del infinitivo</b><br><i>5 anillos.</i> Lleva una gema de cada clase y sabe <a href="#gemas-y-engarces">chasquear</a>.</td>
-<td width="50%"></td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/RadiantAnkh.png" alt="Ankh radiante" width="48"><b>Ankh radiante</b><br><i>2 ankhs + semilla de hierbasol.</i> Si vas a morir, vuelves con toda la vida y ciega a los enemigos que ves.</td>
 </tr>
 </table>
 
@@ -1213,7 +1221,8 @@ Cada versión trae sus **notas de parche** dentro del juego, en "Cambios". La li
 [docs/fork/CHANGES.md](docs/fork/CHANGES.md). ¿Un fallo? El juego tiene un botón "Reportar un bug" en el menú.
 
 El menú también tiene un "Registro de partida" con lo que te hizo daño y lo que te curó en cada piso. Compártelo si quieres
-ayudar a equilibrar el juego: no dice quién eres.
+ayudar a equilibrar el juego: no dice quién eres. También puede enviarse solo al terminar cada partida, si
+aceptas cuando el juego te lo pregunte.
 
 ## Instalar en Android
 

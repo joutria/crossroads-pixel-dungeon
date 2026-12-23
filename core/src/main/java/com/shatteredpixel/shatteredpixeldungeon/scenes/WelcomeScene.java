@@ -160,7 +160,8 @@ public class WelcomeScene extends PixelScene {
 						SPDSettings.intro(false);
 						ShatteredPixelDungeon.switchScene(TitleScene.class);
 					} else {
-						ShatteredPixelDungeon.switchScene(HeroSelectScene.class);
+						//fork: new players are asked if they want the tutorial
+						com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial.offer(() -> ShatteredPixelDungeon.switchScene(HeroSelectScene.class));
 					}
 				} else {
 					updateVersion(previousVersion);

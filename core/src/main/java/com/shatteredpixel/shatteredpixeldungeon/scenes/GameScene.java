@@ -555,6 +555,8 @@ public class GameScene extends PixelScene {
 			add(blocker);
 		}
 
+		com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.TutorialBanner.add(this, uiCamera.width/2f, uiSize > 0 ? insets.top + 24 : screentop + 42); //fork: the tutorial
+
 		layoutTags();
 
 		switch (InterlevelScene.mode) {

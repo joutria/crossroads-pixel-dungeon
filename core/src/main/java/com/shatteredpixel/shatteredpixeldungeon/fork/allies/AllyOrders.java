@@ -200,6 +200,7 @@ public class AllyOrders {
 	}
 
 	private static void acknowledge( Mob m, String key ){
+		com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial.ordered();
 		if (m.sprite != null && m.sprite.visible){
 			m.sprite.showStatus(CharSprite.NEUTRAL, Messages.get(AllyOrders.class, key));
 		}

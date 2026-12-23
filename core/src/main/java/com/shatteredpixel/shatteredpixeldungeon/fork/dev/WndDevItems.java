@@ -244,6 +244,7 @@ public class WndDevItems extends Window {
 				com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.PactSap.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.BladeOil.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.HolyWater.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.RadiantAnkh.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.WeatherBottle.class)));
 
 		add(out, "cat_fork", new ArrayList<Class<?>>(Arrays.asList(

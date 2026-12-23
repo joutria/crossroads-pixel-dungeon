@@ -1384,6 +1384,7 @@ public class ItemSpriteSheet {
 	public static final int NOD_DOT               = FORK_NODS+31;
 	public static final int FORK_PENDANT_FIVE     = FORK_NODS+32;
 	public static final int FORK_GAUNTLET         = FORK_NODS+33;
+	public static final int FORK_RADIANT_ANKH     = FORK_NODS+34;
 	static {
 		assignItemRect(FORK_NODS+0, 14, 14);
 		assignItemRect(FORK_NODS+1, 16, 15);
@@ -1419,6 +1420,7 @@ public class ItemSpriteSheet {
 		assignItemRect(FORK_NODS+31, 10, 10);
 		assignItemRect(FORK_NODS+32, 16, 16);
 		assignItemRect(FORK_GAUNTLET, 14, 16);
+		assignItemRect(FORK_RADIANT_ANKH, 14, 16);
 	}
 
 	//for smaller 8x8 icons that often accompany an item sprite

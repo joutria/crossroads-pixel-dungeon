@@ -460,7 +460,7 @@ public class FloatingText extends RenderedTextBlock {
 			blessBoost *= 1.01f + 0.02f*Dungeon.hero.pointsInTalent(Talent.BLESS);
 		}
 		if (blessBoost > 1f)                                    missReasons.put(MISS_BLS, blessBoost);
-		if (FerretTuft.evasionMultiplier() > 1)                 missReasons.put(MISS_TUFT, FerretTuft.evasionMultiplier());
+		if (FerretTuft.evasionMultiplier(defender) > 1)                 missReasons.put(MISS_TUFT, FerretTuft.evasionMultiplier(defender));
 		if (RingOfEvasion.evasionMultiplier(defender) > 1)      missReasons.put(MISS_EVA, RingOfEvasion.evasionMultiplier(defender));
 		if (defender.buff(Quarterstaff.DefensiveStance.class) != null)  missReasons.put(MISS_DEF, 3f);
 		if (arm != null && arm.evasionFactor(defender, 100) > 100) {

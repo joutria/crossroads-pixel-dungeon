@@ -64,6 +64,7 @@ public class SaltCube extends Trinket {
 	}
 
 	public static float healthRegenMultiplier(){
+		if (reforged(SaltCube.class)) return 1f; //fork
 		return healthRegenMultiplier(trinketLevel(SaltCube.class));
 	}
 

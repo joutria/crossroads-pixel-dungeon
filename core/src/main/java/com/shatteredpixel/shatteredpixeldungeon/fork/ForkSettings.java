@@ -245,6 +245,8 @@ public class ForkSettings extends GameSettings {
 		FLOOR_EVENTS    ( "floor_events",   true, Group.FLOORS ),
 		//the twin altars swap the upgrades of two items, once per run
 		TWIN_ALTARS     ( "twin_altars",    true, Group.FLOORS ),
+		//a forge deep down takes the drawback out of a +3 trinket, for part of your max health
+		TRINKET_FORGE   ( "trinket_forge",  true, Group.FLOORS ),
 		//after each boss, pick one of two changes for the next region
 		BOSS_LEGACY     ( "boss_legacy",    true, Group.FLOORS ),
 		//one enemy per region uses a weapon, armor or wand it found

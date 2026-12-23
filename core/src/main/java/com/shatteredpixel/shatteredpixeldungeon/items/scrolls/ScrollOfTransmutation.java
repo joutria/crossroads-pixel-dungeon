@@ -348,6 +348,7 @@ public class ScrollOfTransmutation extends InventoryScroll {
 		n.levelKnown = t.levelKnown;
 		n.cursedKnown = t.cursedKnown;
 		n.cursed = t.cursed;
+		n.reforged = t.reforged; //fork
 
 		return n;
 	}

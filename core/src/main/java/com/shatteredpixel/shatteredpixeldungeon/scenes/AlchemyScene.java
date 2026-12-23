@@ -83,13 +83,18 @@ import java.util.ArrayList;
 
 public class AlchemyScene extends PixelScene {
 
-	//max of 3 inputs, and 4 potential recipe outputs (currently only 3 outputs are ever used)
-	private static final int MAX_INPUTS = 3;
+	//fork: 5 inputs in two columns (SPD has 3), the first ROWS of them in the left one
+	private static final int ROWS = 3;
+	//and 4 potential recipe outputs (currently only 3 outputs are ever used)
+	private static final int MAX_INPUTS = 5;
 	private static final int MAX_OUTPUTS = 4;
 
 	private static final InputButton[] inputs = new InputButton[MAX_INPUTS];
 	private static final CombineButton[] combines = new CombineButton[MAX_OUTPUTS];
 	private static final OutputSlot[] outputs = new OutputSlot[MAX_OUTPUTS];
+
+	private RenderedTextBlock desc; //fork: also says what a recipe from the guide lacks
+	private int descBottom;
 
 	private IconButton cancel;
 	private IconButton repeat;
@@ -164,7 +169,7 @@ public class AlchemyScene extends PixelScene {
 		align(title);
 		add(title);
 		
-		int pw = Math.min(50 + w/2, 150);
+		int pw = Math.min(w, Math.max(132, Math.min(50 + w/2, 150))); //fork: room for the second column
 		int left = (int)(insets.left) + (w - pw)/2;
 
 		centerW = left + pw/2;
@@ -195,18 +200,20 @@ public class AlchemyScene extends PixelScene {
 			splitAlchGuide = false;
 		}
 		
-		RenderedTextBlock desc = PixelScene.renderTextBlock(6);
-		desc.maxWidth(pw);
+		desc = PixelScene.renderTextBlock(6);
+		desc.maxWidth(alchGuide == null ? Math.max(pw, Math.min(w - 10, 200)) : pw);
 		desc.text( Messages.get(AlchemyScene.class, "text") );
-		desc.setPos(left + (pw - desc.width())/2, pos);
+		descBottom = pos + (int)Math.ceil(desc.height());
 		add(desc);
+		showText(null);
 		
 		pos += desc.height() + 6;
 
 		NinePatch inputBG = Chrome.get(Chrome.Type.TOAST_TR);
-		inputBG.x = left + 6;
+		int edge = Math.max(0, Math.min(6, (pw - 132)/3));
+		inputBG.x = left + edge;
 		inputBG.y = pos;
-		inputBG.size(BTN_SIZE+8, 3*BTN_SIZE + 4 + 8);
+		inputBG.size(2*BTN_SIZE + 2 + 8, ROWS*BTN_SIZE + 4 + 8);
 		add(inputBG);
 
 		pos += 4;
@@ -223,10 +230,13 @@ public class AlchemyScene extends PixelScene {
 						inputs[i].item(item);
 					}
 				}
-				inputs[i].setRect(left + 10, pos, BTN_SIZE, BTN_SIZE);
+				int col = i / ROWS, row = i % ROWS;
+				//the second column has one less, so it sits half a slot lower
+				inputs[i].setRect(left + edge + 4 + col*(BTN_SIZE + 2),
+						pos + row*(BTN_SIZE + 2) + col*(BTN_SIZE + 2)/2f, BTN_SIZE, BTN_SIZE);
 				add(inputs[i]);
-				pos += BTN_SIZE + 2;
 			}
+			pos += ROWS*(BTN_SIZE + 2);
 		}
 
 		Button invSelector = new Button(){
@@ -336,7 +346,7 @@ public class AlchemyScene extends PixelScene {
 				return Messages.get(AlchemyScene.class, "cancel");
 			}
 		};
-		cancel.setRect(left + 8, pos + 2, 16, 16);
+		cancel.setRect(left + edge + 2, pos + 2, 16, 16);
 		cancel.enable(false);
 		add(cancel);
 
@@ -359,7 +369,7 @@ public class AlchemyScene extends PixelScene {
 				return Messages.get(AlchemyScene.class, "repeat");
 			}
 		};
-		repeat.setRect(left + 24, pos + 2, 16, 16);
+		repeat.setRect(left + edge + 18, pos + 2, 16, 16);
 		repeat.enable(false);
 		add(repeat);
 
@@ -375,8 +385,10 @@ public class AlchemyScene extends PixelScene {
 
 			if (i == 0){
 				//first ones are always visible
-				combines[i].setRect(left + (pw-30)/2f, inputs[1].top()+5, 30, inputs[1].height()-10);
-				outputs[i].setRect(left + pw - BTN_SIZE - 10, inputs[1].top(), BTN_SIZE, BTN_SIZE);
+				float outLeft = left + pw - BTN_SIZE - Math.min(10, edge + 1);
+				float inRight = inputBG.x + inputBG.width();
+				combines[i].setRect((inRight + outLeft - 30)/2f, inputs[1].top()+5, 30, inputs[1].height()-10);
+				outputs[i].setRect(outLeft, inputs[1].top(), BTN_SIZE, BTN_SIZE);
 			} else {
 				combines[i].visible = false;
 				outputs[i].visible = false;
@@ -513,7 +525,11 @@ public class AlchemyScene extends PixelScene {
 		};
 		btnGuide.icon(new ItemSprite(ItemSpriteSheet.ALCH_PAGE));
 		btnGuide.setSize(btnGuide.reqWidth()+4, 18);
-		btnGuide.setPos(centerW - btnGuide.width()/2f, energyAdd.top()- btnGuide.height()-2);
+		float guideX = centerW - btnGuide.width()/2f;
+		float guideY = energyAdd.top()- btnGuide.height()-2;
+		//fork: on low screens the slots reach down to here
+		if (guideY < inputBG.y + inputBG.height()) guideX = Math.max(guideX, inputBG.x + inputBG.width() + 2);
+		btnGuide.setPos(guideX, guideY);
 		align(btnGuide);
 		add(btnGuide);
 
@@ -588,7 +604,17 @@ public class AlchemyScene extends PixelScene {
 		return filtered;
 	}
 	
+	//fork: the line above the slots, null for the usual one. Longer texts grow upwards
+	private void showText( String text ){
+		desc.text(text == null ? Messages.get(AlchemyScene.class, "text") : text);
+		desc.hardlight(text == null ? 0xFFFFFF : 0xFFFF44);
+		desc.setPos(Math.max(0, (alchGuide == null ? Camera.main.width/2f : centerW) - desc.width()/2f), descBottom - desc.height());
+		align(desc);
+	}
+
 	private void updateState(){
+
+		showText(null);
 
 		repeat.enable(false);
 
@@ -624,7 +650,7 @@ public class AlchemyScene extends PixelScene {
 			}
 		}
 
-		float height = inputs[inputs.length-1].bottom() - inputs[0].top();
+		float height = inputs[ROWS-1].bottom() - inputs[0].top();
 		height -= recipes.size()*BTN_SIZE + (recipes.size()-1)*gap;
 		float top = inputs[0].top() + height/2;
 
@@ -783,15 +809,27 @@ public class AlchemyScene extends PixelScene {
 		outputs[0].item(result);
 	}
 	
+	//fork: from a recipe of the guide, with what the hero has. Says what is missing
+	public void fill(ArrayList<Item> recipe){
+		String missing = populate(recipe, Dungeon.hero.belongings, true);
+		if (!missing.isEmpty()) showText(Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkRecipes.class, "missing", missing));
+	}
+
 	public void populate(ArrayList<Item> toFind, Belongings inventory){
+		populate(toFind, inventory, false);
+	}
+
+	private String populate(ArrayList<Item> toFind, Belongings inventory, boolean fromGuide){
 		clearSlots();
 		
+		StringBuilder missing = new StringBuilder();
 		int curslot = 0;
 		for (Item finding : toFind){
 			int needed = finding.quantity();
 			ArrayList<Item> found = inventory.getAllSimilar(finding);
 			com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkRecipes.skipWorn(found); //fork: never melt worn gear
-			while (!found.isEmpty() && needed > 0){
+			if (fromGuide) com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkRecipes.choose(finding, found); //fork
+			while (!found.isEmpty() && needed > 0 && curslot < inputs.length){
 				Item detached;
 				if (finding instanceof LiquidMetal || finding instanceof MissileWeapon) {
 					detached = found.get(0).detachAll(inventory.backpack);
@@ -805,8 +843,13 @@ public class AlchemyScene extends PixelScene {
 					found.remove(0);
 				}
 			}
+			if (needed > 0){
+				if (missing.length() > 0) missing.append(", ");
+				missing.append(needed).append(" x ").append(finding.name());
+			}
 		}
 		updateState();
+		return missing.toString();
 	}
 
 	private boolean saveNeeded = false;

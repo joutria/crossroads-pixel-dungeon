@@ -60,6 +60,7 @@ public class DimensionalSundial extends Trinket {
 		if (trinketLevel(DimensionalSundial.class) != -1) {
 			Calendar cal = GregorianCalendar.getInstance();
 			if (cal.get(Calendar.HOUR_OF_DAY) >= 20 || cal.get(Calendar.HOUR_OF_DAY) <= 7) {
+				if (reforged(DimensionalSundial.class)) return 1f; //fork
 				if (!sundialWarned){
 					GLog.w(Messages.get(DimensionalSundial.class, "warning"));
 					sundialWarned = true;

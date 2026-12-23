@@ -22,9 +22,11 @@
 package com.shatteredpixel.shatteredpixeldungeon.items.trinkets;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.living.TrinketForge;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.Recipe;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.utils.Bundle;
 
@@ -59,9 +61,24 @@ public abstract class Trinket extends Item {
 		}
 	}
 
+	//fork: the trinket forge took away its drawback, see TrinketForge
+	public boolean reforged = false;
+
+	protected static boolean reforged(Class<? extends Trinket> trinketType){
+		if (Dungeon.hero == null || Dungeon.hero.belongings == null) return false;
+		Trinket trinket = Dungeon.hero.belongings.getItem(trinketType);
+		return trinket != null && trinket.reforged;
+	}
+
+	@Override
+	public ItemSprite.Glowing glowing() {
+		return reforged && TrinketForge.hasDrawback(this) ? TrinketForge.GLOW : super.glowing();
+	}
+
 	@Override
 	public String info() {
 		String info = super.info();
+		if (reforged && TrinketForge.hasDrawback(this)) return info + "\n\n" + TrinketForge.stats(this); //fork
 		info += "\n\n" + statsDesc();
 		return info;
 	}
@@ -72,9 +89,18 @@ public abstract class Trinket extends Item {
 		return 5;
 	}
 
+	private static final String REFORGED = "fork_reforged";
+
+	@Override
+	public void storeInBundle(Bundle bundle) {
+		super.storeInBundle(bundle);
+		if (reforged) bundle.put(REFORGED, true); //fork
+	}
+
 	@Override
 	public void restoreFromBundle(Bundle bundle) {
 		super.restoreFromBundle(bundle);
+		reforged = bundle.getBoolean(REFORGED); //fork
 		levelKnown = cursedKnown = true; //for pre-2.5 saves
 	}
 

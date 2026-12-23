@@ -649,7 +649,7 @@ Engarzar no quita ni el encantamiento ni las mejoras.
 Un artefacto que fabricas con cinco anillos y que lleva una gema de cada clase. Cada gema actúa a la vez en tus golpes y contra
 el daño que recibes, con la mitad de su fuerza normal (toda, si el guantelete llega a +10).
 
-- **Fabricarlo:** en la olla de alquimia, primero 3 anillos y luego otros 2. Pueden ser repetidos, pero deben estar
+- **Fabricarlo:** funde 5 anillos en la olla de alquimia. Pueden ser repetidos, pero deben estar
   identificados y sin maldición. El guantelete empieza con la suma de sus mejoras, hasta +10.
 - **Chasquear:** con las cinco gemas, cae la mitad de los enemigos que ves, elegidos al azar. Los jefes y minijefes solo pierden
   un 10 % de su vida máxima. Te cuesta la mitad de tu vida y tarda en recargarse de 600 a 300 turnos, según su nivel.
@@ -784,6 +784,15 @@ minijefe.
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/TomeOfGreed.png" alt="Tomo de la avaricia" width="48"><b>Tomo de la avaricia</b><br>Pone precio a un enemigo, que suelta oro al caer.</td>
 </tr>
 </table>
+
+### Forja de ornamentos
+
+<img align="left" hspace="8" src="docs/guia/personajes/TrinketForge.gif" alt="Forja de ornamentos" width="72">Los ornamentos del catalizador
+mágico llegan a +3, y varios traen una desventaja: el cubo de sal frena tu regeneración, el ojo de tritón te acorta la vista...
+Entre los pisos 16 y 24 de la ruta principal hay una forja que **quita esa desventaja para siempre**, si el ornamento está a +3.
+El precio es el **30% de tu vida máxima**, también para siempre. Antes de aceptar ves cómo quedará el ornamento y cuánta vida
+tendrás. Puedes repetir con otro ornamento, por el 30% de lo que te quede.
+<br clear="left">
 
 ### Guiños a juegos famosos
 
@@ -978,6 +987,9 @@ hasta tres veces por objeto. Cuestan 1, 2 y 3 reliquias, y nunca quitan el encan
 Además de las recetas de SPD, la olla de alquimia tiene otras que usan lo que ya encuentras en la mazmorra. Las tienes
 en la última página de la guía de alquimia, en el diario.
 
+La olla tiene **cinco ranuras**. Desde la olla, abre la guía y **toca una receta**: las ranuras se llenan con lo que tengas y, si
+falta algo, te dice qué. Mantén pulsado un objeto de la receta para ver qué es.
+
 <table>
 <tr>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/FisherStew.png" alt="Guiso de pescador" width="48"><b>Guiso de pescador</b><br><i>2 peces + 1 semilla.</i> Llena como una ración y baja la presión.</td>
@@ -1008,7 +1020,7 @@ en la última página de la guía de alquimia, en el diario.
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/MeltGear.png" alt="Metal líquido" width="48"><b>Metal líquido</b><br><i>Un casco o un escudo.</i> Repara tus armas arrojadizas.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/Gauntlet.png" alt="Guantelete del infinitivo" width="48"><b>Guantelete del infinitivo</b><br><i>3 anillos, y luego otros 2.</i> Lleva una gema de cada clase y sabe <a href="#gemas-y-engarces">chasquear</a>.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/Gauntlet.png" alt="Guantelete del infinitivo" width="48"><b>Guantelete del infinitivo</b><br><i>5 anillos.</i> Lleva una gema de cada clase y sabe <a href="#gemas-y-engarces">chasquear</a>.</td>
 <td width="50%"></td>
 </tr>
 </table>
@@ -1119,6 +1131,7 @@ No salen todos en cada partida. Los reconoces por el **círculo verde** bajo sus
 </tr>
 <tr>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/Gambler.gif" alt="Apostador" width="72"><b>Apostador</b><br>Dados y bolsas misteriosas. Viene apagado: actívalo en "Contenido nuevo".</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/TrinketForge.gif" alt="Forja de ornamentos" width="72"><b>Forja de ornamentos</b><br>En los últimos pisos. Le quita la <a href="#forja-de-ornamentos">desventaja</a> a un ornamento +3 a cambio del 30% de tu vida máxima.</td>
 </tr>
 </table>
 

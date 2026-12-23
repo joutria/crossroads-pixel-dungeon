@@ -58,11 +58,13 @@ public class ThirteenLeafClover extends Trinket {
 		}
 	}
 
-	private static float MAX_CHANCE = 0.6f;
+	public static final float MAX_CHANCE = 0.6f;
 
 	public static int alterDamageRoll(int min, int max){
 		if (Random.Float() < MAX_CHANCE){
 			return max;
+		} else if (reforged(ThirteenLeafClover.class)) { //fork
+			return Random.NormalIntRange(min, max);
 		} else {
 			return min;
 		}

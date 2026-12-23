@@ -25,6 +25,7 @@ public class QuestIcons {
 		else if (questKey.startsWith("echo"))       s = new NpcSprites.Echo();
 		else if (questKey.startsWith("chronicler")) s = new NpcSprites.Chronicler();
 		else if (questKey.startsWith("twins"))      s = new com.shatteredpixel.shatteredpixeldungeon.fork.living.TwinAltar.Sprite();
+		else if (questKey.startsWith("forge"))      s = new com.shatteredpixel.shatteredpixeldungeon.fork.living.TrinketForge.Sprite();
 		else if (questKey.startsWith("rival"))      s = new com.shatteredpixel.shatteredpixeldungeon.fork.living.Rival.Sprite();
 		else if (questKey.startsWith("oath"))       s = new NpcSprites.Altar();
 		else if (questKey.startsWith("volcanic"))   s = new MagmaColossus.Sprite();

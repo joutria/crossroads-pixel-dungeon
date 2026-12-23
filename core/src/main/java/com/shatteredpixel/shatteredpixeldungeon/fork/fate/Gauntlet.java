@@ -45,7 +45,6 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.audio.Sample;
-import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
 
 import java.util.ArrayList;
@@ -59,8 +58,6 @@ import java.util.ArrayList;
 public class Gauntlet extends DarkestArtifact {
 
 	public static final int RINGS = 5, MAX_LEVEL = 10;
-	//rings for the unfinished gauntlet, the pot only has room for three things
-	public static final int FIRST_RINGS = 3;
 
 	//how much of a gem's effect in a weapon or armor it gives here
 	static final float BASE_SHARE = 0.5f, SHARE_PER_LEVEL = 0.05f;
@@ -82,17 +79,8 @@ public class Gauntlet extends DarkestArtifact {
 	//the upgrades of the rings are not lost
 	static int levels( ArrayList<Item> ingredients ){
 		int sum = 0;
-		for (Item i : ingredients){
-			if (i instanceof Ring) sum += Math.max(0, i.trueLevel());
-			else if (i instanceof Half) sum += ((Half) i).levels;
-		}
+		for (Item i : ingredients) if (i instanceof Ring) sum += Math.max(0, i.trueLevel());
 		return sum;
-	}
-
-	public static Half half( ArrayList<Item> ingredients ){
-		Half h = new Half();
-		h.levels = levels(ingredients);
-		return h;
 	}
 
 	public static Gauntlet of( ArrayList<Item> ingredients ){
@@ -253,49 +241,8 @@ public class Gauntlet extends DarkestArtifact {
 		return 400 + 40 * level();
 	}
 
-	/** Three rings hammered together. It does nothing until it gets the other two. */
-	public static class Half extends Item {
-
-		int levels = 0;
-
-		{
-			image = ItemSpriteSheet.FORK_GAUNTLET_HALF;
-			unique = true;
-			bones = false;
-		}
-
-		@Override
-		public boolean isUpgradable(){
-			return false;
-		}
-
-		@Override
-		public boolean isIdentified(){
-			return true;
-		}
-
-		@Override
-		public String desc(){
-			return Messages.get(this, "desc", RINGS - FIRST_RINGS, Math.min(MAX_LEVEL, levels));
-		}
-
-		@Override
-		public int value(){
-			return 200;
-		}
-
-		private static final String LEVELS = "levels";
-
-		@Override
-		public void storeInBundle( Bundle bundle ){
-			super.storeInBundle(bundle);
-			bundle.put(LEVELS, levels);
-		}
-
-		@Override
-		public void restoreFromBundle( Bundle bundle ){
-			super.restoreFromBundle(bundle);
-			levels = bundle.getInt(LEVELS);
-		}
+	/** The result in the recipe guide: just the picture, without sockets and charge on top. */
+	public static class Shown extends Gauntlet {
+		@Override public String status(){ return null; }
 	}
 }

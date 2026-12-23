@@ -267,6 +267,7 @@ public class Hero extends Char {
 		float multiplier = RingOfMight.HTMultiplier(this);
 		multiplier *= com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame.healthMulti(this); //fork: fame
 		multiplier *= com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.healthMulti(this); //fork: the emerald Dongfus
+		multiplier *= com.shatteredpixel.shatteredpixeldungeon.fork.living.TrinketForge.healthMulti(this); //fork: health given to the trinket forge
 		HT = Math.round(multiplier * HT);
 		
 		if (buff(ElixirOfMight.HTBoost.class) != null){

@@ -40,7 +40,8 @@ public class ForkQuests {
 		TAMER        ( Feature.NPC_TAMER,        "tamer",        Tamer.class, 4, true ),
 		BARD         ( Feature.NPC_BARD,         "bard",         Bard.class, 4, true ),
 		RELIC_TRADER ( Feature.NPC_RELIC_TRADER, "relic_trader", RelicTrader.class, 5, true ),
-		TWINS        ( Feature.TWIN_ALTARS,      "twins",        com.shatteredpixel.shatteredpixeldungeon.fork.living.TwinAltar.class, 4, false );
+		TWINS        ( Feature.TWIN_ALTARS,      "twins",        com.shatteredpixel.shatteredpixeldungeon.fork.living.TwinAltar.class, 4, false ),
+		FORGE        ( Feature.TRINKET_FORGE,    "forge",        com.shatteredpixel.shatteredpixeldungeon.fork.living.TrinketForge.class, 4, true );
 
 		public final Feature feature;
 		//name of their quest in the journal, and of their floor ("floor_<id>")
@@ -161,11 +162,25 @@ public class ForkQuests {
 		Random.popGenerator();
 	}
 
+	//and for the trinket forge, on one of the last floors
+	private static void pickForge(){
+		if (progress.containsKey("picked_forge")) return;
+		progress.put("picked_forge", 1);
+		Random.pushGenerator(Dungeon.seed + 13499);
+		present[Npc.FORGE.ordinal()] = true;
+		int p;
+		int from = Math.min(24, Math.max(16, Statistics.deepestFloor + 1));
+		do { p = Random.IntRange(from, 24); } while (p % 5 == 0);
+		set("floor_forge", p);
+		Random.popGenerator();
+	}
+
 	public static boolean present( Npc npc ){
 		if (!ForkSettings.on(Feature.QUESTS)) return false;
 		pick();
 		pickExtra();
 		pickLiving();
+		pickForge();
 		return present[npc.ordinal()] && ForkSettings.on(feature(npc));
 	}
 
@@ -177,6 +192,13 @@ public class ForkQuests {
 		pick();
 		pickExtra();
 		pickLiving();
+		pickForge();
+		Integer v = progress.get(key);
+		return v == null ? 0 : v;
+	}
+
+	//get() for when the run may not be ready yet: chooses no floors
+	public static int noted( String key ){
 		Integer v = progress.get(key);
 		return v == null ? 0 : v;
 	}

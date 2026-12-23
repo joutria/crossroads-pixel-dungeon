@@ -64,6 +64,7 @@ public class TrapMechanism extends Trinket {
 	}
 
 	public static float revealHiddenTrapChance(){
+		if (reforged(TrapMechanism.class)) return 1f; //fork
 		return revealHiddenTrapChance(trinketLevel(TrapMechanism.class));
 	}
 

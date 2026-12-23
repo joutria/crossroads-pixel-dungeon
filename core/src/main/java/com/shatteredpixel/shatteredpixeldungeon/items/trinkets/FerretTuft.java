@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.trinkets;
 
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
@@ -44,6 +45,12 @@ public class FerretTuft extends Trinket {
 		} else {
 			return Messages.get(this, "typical_stats_desc", Messages.decimalFormat("#.##", 100 * (evasionMultiplier(0)-1f)));
 		}
+	}
+
+	//fork: enemies don't get it once reforged
+	public static float evasionMultiplier( Char defender ){
+		if (defender.alignment == Char.Alignment.ENEMY && reforged(FerretTuft.class)) return 1f;
+		return evasionMultiplier();
 	}
 
 	public static float evasionMultiplier(){

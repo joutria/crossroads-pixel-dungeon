@@ -49,6 +49,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.ui.QuickRecipe;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 
 /**
  * The fork's own alchemy recipes, and their page in the alchemy guide. SPD's Recipe asks here after its own lists.
@@ -73,7 +74,7 @@ public class ForkRecipes {
 			new OilRecipe(), new BarrelRecipe(), new RecastGems(), new MeltStaff(), new BladeOilRecipe(),
 			new HolyWaterRecipe(), new WeatherRecipe(), new GemCollar(), new MeltGear(), new MeltPiece(),
 			new BookRecipe(), new BarricadeRecipe(), new XRayRecipe(), new EvolutionRecipe(),
-			new ZenithRecipe(), new HalfGauntletRecipe(), new GauntletRecipe()
+			new ZenithRecipe(), new GauntletRecipe()
 	};
 
 	//Recipe.findRecipes
@@ -104,6 +105,20 @@ public class ForkRecipes {
 			Item item = found.get(i);
 			if (equipment(item) && item.isEquipped(Dungeon.hero)) found.remove(i);
 		}
+	}
+
+	//AlchemyScene.fill: what may go in the pot for one ingredient of a recipe in the guide, the least upgraded first
+	public static void choose( Item wanted, ArrayList<Item> found ){
+		for (int i = found.size() - 1; i >= 0; i--){
+			Item item = found.get(i);
+			//as in QuickRecipe: a specific item must be identified, or this would give away what it is
+			if (!Recipe.usableInRecipe(item) || item.getClass() == wanted.getClass() && !item.isIdentified()) found.remove(i);
+		}
+		Collections.sort(found, (a, b) -> Integer.compare(known(a), known(b)));
+	}
+
+	private static int known( Item item ){
+		return item.levelKnown ? item.trueLevel() : 0;
 	}
 
 	//------------------------------------------------------------------
@@ -424,32 +439,21 @@ public class ForkRecipes {
 		}
 	}
 
-	/** Five rings make a gauntlet, in two steps because the pot only holds three things. */
-	private static class HalfGauntletRecipe extends Parts {
-		{ need = new int[]{ Gauntlet.FIRST_RINGS }; cost = 10; features = new ForkSettings.Feature[]{ ForkSettings.Feature.GEMS }; }
-
-		@Override boolean is( int part, Item i ){
-			return GauntletRecipe.ring(i) && meltable(i);
-		}
-
-		@Override public Item sampleOutput( ArrayList<Item> ingredients ){
-			return Gauntlet.half(ingredients);
-		}
-	}
-
+	/** Five rings make a gauntlet. */
 	private static class GauntletRecipe extends Parts {
-		{ need = new int[]{ 1, Gauntlet.RINGS - Gauntlet.FIRST_RINGS }; cost = 15; features = new ForkSettings.Feature[]{ ForkSettings.Feature.GEMS }; }
+		{ need = new int[]{ Gauntlet.RINGS }; cost = 25; features = new ForkSettings.Feature[]{ ForkSettings.Feature.GEMS }; }
 
 		static boolean ring( Item i ){
 			return Gem.on() && Gauntlet.accepts(i);
 		}
 
 		@Override boolean is( int part, Item i ){
-			return part == 0 ? i instanceof Gauntlet.Half : ring(i) && meltable(i);
+			return ring(i) && meltable(i);
 		}
 
 		@Override public Item sampleOutput( ArrayList<Item> ingredients ){
-			return Gauntlet.of(ingredients);
+			//the guide shows what goes in, not real rings
+			return ingredients.get(0) instanceof AnyRing ? new Gauntlet.Shown() : Gauntlet.of(ingredients);
 		}
 	}
 
@@ -637,8 +641,7 @@ public class ForkRecipes {
 		show(list, new RecastGems(), differentGems());
 		show(list, new BladeOilRecipe(), carriedGem(true), new GooBlob());
 		show(list, new GemCollar(), new AllyProgress.Collar(), carriedGem(false));
-		show(list, new HalfGauntletRecipe(), new AnyRing().quantity(Gauntlet.FIRST_RINGS));
-		show(list, new GauntletRecipe(), new Gauntlet.Half(), new AnyRing().quantity(Gauntlet.RINGS - Gauntlet.FIRST_RINGS));
+		show(list, new GauntletRecipe(), new AnyRing().quantity(Gauntlet.RINGS));
 		list.add(null);
 		ForkRecipe staff = new MeltStaff(), gear = new MeltGear();
 		if (staff.enabled()) list.add(new QuickRecipe(staff, items(new AnyStaff()), new PactSap()));

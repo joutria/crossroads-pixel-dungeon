@@ -64,7 +64,7 @@ public class ItemGrowth {
 		if (item instanceof SpiritBow)         return bow((SpiritBow) item);
 		if (item instanceof SummonStaff
 				|| item instanceof WandOfConjuration) return withHero(item);
-		if (UniqueGrowth.grows(item))          return unique((Weapon) item);
+		if (UniqueGrowth.grows(item))          return unique(item);
 		if (item instanceof Weapon)            return mastery(item);
 		return null;
 	}
@@ -130,19 +130,19 @@ public class ItemGrowth {
 				hero.exp / (float) hero.maxExp(), how(item), false);
 	}
 
-	//each unique weapon has its own count; its family's mastery goes in the small line
-	private static ItemGrowth unique( Weapon w ){
-		int rank = UniqueGrowth.rank(w), top = UniqueGrowth.MILESTONES.length;
-		String how = rank < top ? txt("how_unique") : null;
-		ItemGrowth m = mastery(w);
+	//each unique weapon or armor has its own count; a weapon's family's mastery goes in the small line
+	private static ItemGrowth unique( Item item ){
+		int rank = UniqueGrowth.rank(item), top = UniqueGrowth.MILESTONES.length;
+		String how = rank < top ? txt(item instanceof Weapon ? "how_unique" : "how_unique_armor") : null;
+		ItemGrowth m = item instanceof Weapon ? mastery(item) : null;
 		if (m != null){
 			String line = m.progress.isEmpty() ? m.level : m.level + " (" + m.progress + ")";
 			how = how == null ? line : how + "\n" + line;
 		}
 		String title = txt("own_level", rank, top);
 		if (rank >= top) return new ItemGrowth(title, "", 1, how, false);
-		int need = UniqueGrowth.MILESTONES[rank];
-		return new ItemGrowth(title, txt("unit_kills", w.forkKills, need), w.forkKills / (float) need, how, true);
+		int need = UniqueGrowth.MILESTONES[rank], kills = UniqueGrowth.kills(item);
+		return new ItemGrowth(title, txt("unit_kills", kills, need), kills / (float) need, how, true);
 	}
 
 	private static ItemGrowth mastery( Item weapon ){

@@ -70,6 +70,7 @@ public class Living {
 		FloorWeather.tick(hero);
 		FloorEvents.tick(hero);
 		BossLegacy.tick(hero);
+		com.shatteredpixel.shatteredpixeldungeon.fork.fate.UniqueGrowth.catchUp(hero);
 	}
 
 	//first visit to a floor

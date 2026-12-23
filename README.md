@@ -1170,7 +1170,8 @@ cumples la que elijas hasta que caiga el jefe, te llevas una ventaja para el res
 - **Fama:** la dan los jefes, los campeones, las misiones y los pisos nuevos. Cada rango suma un 2 % de vida máxima y
   baja los precios un 2 %.
 - **Maestrías:** cada tipo de arma mejora al vencer 8, 25 y 50 enemigos con ella: precisión, daño y un efecto propio. Cada
-  arma única tiene además su propio nivel: +1 a los 10, 25 y 50 enemigos vencidos con ella.
+  arma única tiene además su propio nivel: +1 a los 10, 25 y 50 enemigos vencidos con ella. Las armaduras únicas suben
+  igual, con los enemigos que caen mientras las llevas puestas.
 - **Bestiario:** cuantos más enemigos de un tipo mates, más sabrás de él: datos a los 5, debilidades a los 15 y qué suelta
   a los 30.
 

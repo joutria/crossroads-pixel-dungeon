@@ -4,6 +4,8 @@
 # ICON or ITEM name | título | texto | title | text      is one change
 
 = v1.8 | 2026-12-22 | Estilos de combate | Combat styles
+== v1.8.8
+ICON WARNING | Las armaduras únicas suben de nivel | Solo crecían las armas. Ahora cada _armadura única_, como las _Escamas de dragón_, gana un nivel cuando caen 10, 25 y 50 enemigos mientras la llevas puesta, y su ficha te muestra cuánto falta.\nEn partidas empezadas, la que llevas puesta _ya cuenta los enemigos que venciste_ en esa partida. | Unique armor levels up | Only weapons used to grow. Now every _unique armor_, such as the _Dragon Scales_, gains a level once 10, 25 and 50 enemies have fallen while you wear it, and its window shows how far along it is.\nIn runs already in progress, the one you are wearing _already counts the enemies you defeated_ in that run.
 == v1.8.7
 ICON CHANGES | Suelos con mejor aspecto | _-_ El _hielo_, el _aceite_, el _barro_ y el _ácido_ ya no son cuadrados sueltos: son charcos con su propia textura y su borde, y se ve bien qué casillas cubren.\n_-_ Nuevas aguas en las _Profundidades de tierra_, las _Entrañas de Yog_ y el _Abismo_.\nTambién en partidas empezadas. | Better looking floors | _-_ _Ice_, _oil_, _mud_ and _acid_ are no longer loose squares: they are puddles with their own texture and edge, so you can tell which tiles they cover.\n_-_ New waters in the _Earthen Deep_, _Bowels of Yog_ and the _Abyss_.\nAlso in runs already in progress.
 == v1.8.6

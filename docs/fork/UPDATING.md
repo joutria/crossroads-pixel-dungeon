@@ -72,7 +72,7 @@ Conflicts only happen where we and SPD edit the same lines. To keep them rare:
   "Shattered Pixel Dungeon" stays only where it means the original game (credits, licence headers, its own
   patch notes, upstream merges).
 - Never change these old names, or players lose their saves or stop getting updates: the Android package
-  `com.shatteredpixel.shatteredpixeldungeon.indev`, the signing key, the desktop save folder
+  `com.shatteredpixel.shatteredpixeldungeon.indev`, the signing key of the APK on GitHub, the desktop save folder
   "Shattered Pixel Dungeon INDEV", the preferences name `ShatteredPixelDungeon`, and the second release file
   `shattered-pixel-dungeon-fork.apk`.
 - Never create another repository called `shattered-pixel-dungeon`: GitHub would stop forwarding the old links.

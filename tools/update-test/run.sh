@@ -1,7 +1,7 @@
 #!/bin/bash
 # Checks on an Android emulator that players can update without losing anything, and that the change of
 # signing key works. Uses throwaway keys, never the real one. Run by .github/workflows/test-update.yml.
-#   run.sh published.apk new.apk        (emulator of 1080x1920 already running, ANDROID_HOME set)
+#   run.sh published.apk new.apk play-unsigned.apk        (emulator of 1080x1920 already running, ANDROID_HOME set)
 set -uo pipefail
 pkg=com.shatteredpixel.shatteredpixeldungeon.indev
 here=$(cd "$(dirname "$0")" && pwd); root=$(cd "$here/../.." && pwd)
@@ -64,5 +64,13 @@ must_install "$w/changed.apk" "update with the change of key"; keeps_run
 say "== new player"
 adb uninstall $pkg > /dev/null; must_install "$w/changed.apk" "first install"; start; tester false
 must_install "$w/later.apk" "update"; start; shot new
+say "== the Google Play version next to the one from GitHub"
+seed; runs=$(sum); play=com.joutria.crossroadspixeldungeon
+"$signer" sign --ks "$w/key/crossroads.p12" --ks-type PKCS12 --ks-key-alias crossroads --ks-pass env:FORK_KEY_PASSWORD --v4-signing-enabled false --out "$w/play.apk" "$3"
+must_install "$w/play.apk" "installs next to it"
+github=$pkg; pkg=$play; data=/data/data/$play; start; tester false; seed; keeps_run; pkg=$github; data=/data/data/$github
+adb shell dumpsys package $play | grep -q REQUEST_INSTALL_PACKAGES && fail "the Google Play version can install apps" || say "ok   it can't install apps"
+[ "$runs" = "$(sum)" ] && say "ok   each keeps its own runs" || fail "the runs got mixed"
+
 [ $bad = 0 ] && say "ALL GOOD" || say "SOMETHING FAILED"
 exit $bad

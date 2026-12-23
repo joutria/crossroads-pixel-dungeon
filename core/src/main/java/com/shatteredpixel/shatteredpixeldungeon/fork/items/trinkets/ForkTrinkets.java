@@ -447,6 +447,11 @@ public class ForkTrinkets {
 	//Extras.Ticker, every turn
 	static int stem;
 
+	//ForkQuests.reset: another run, or another save
+	public static void reset(){
+		stem = 0;
+	}
+
 	public static void turn( Hero hero ){
 		int l = level(NewStem.class);
 		if (l < 0 || ++stem < NewStem.turns(l)) return;

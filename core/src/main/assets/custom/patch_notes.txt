@@ -4,6 +4,8 @@
 # ICON or ITEM name | título | texto | title | text      is one change
 
 = v2.1 | 2026-12-23 | Perfiles de opciones | Option profiles
+== v2.1.1
+ICON WARNING | Menos descargas y el Brote nuevo | El juego se descarga ahora _solo cuando hay una versión nueva_, no con cada cambio interno. Y la cuenta de turnos del _Brote nuevo_ para curarte ya no pasa de una partida a otra. | Fewer downloads and the New Stem | The game now downloads _only when there is a new version_, not with every internal change. And the _New Stem_'s count of turns to heal you no longer carries over from one run to another.
 == new
 ICON SHUFFLE | Perfiles de opciones | En _Contenido nuevo_ puedes ajustar todas las opciones de una vez con cinco perfiles: _Completo_, _Sencillo_ para tus primeras partidas, _Relajado_ con enemigos más suaves, _Difícil_ sin ayudas y _Clásico_, lo más parecido a Shattered. Antes de aplicarlo ves qué cambia. También en partidas empezadas. | Option profiles | In _New content_ you can set every option at once with five profiles: _Complete_, _Simple_ for your first runs, _Relaxed_ with gentler enemies, _Hard_ without help and _Classic_, as close to Shattered as possible. You see what changes before using it. In runs already in progress too.
 ICON WARNING | Aviso de descarga en el agua | Cuando un enemigo prepara una _descarga eléctrica_ y estás en el agua, se marcan las casillas de agua a tu alrededor. Tienes un turno para salir. También en partidas empezadas. | Warning of shocks in water | When an enemy charges an _electric shock_ and you are standing in water, the water tiles around you are marked. You have one turn to get out. In runs already in progress too.

@@ -708,7 +708,7 @@ conjunto con ventajas a las 2, 3 y 4 piezas.
 </tr>
 </table>
 
-**Parar:** los escudos tienen un botón para levantarlos justo antes de un golpe. Si aciertas el turno, detienes tres cuartos del
+**Parar:** los escudos tienen un botón para levantarlos justo antes de un golpe, y siguen en alto hasta tu siguiente acción. Si aciertas el turno, detienes tres cuartos del
 daño y respondes con otro golpe. Después el brazo descansa cinco turnos. Hay ocho escudos más, pensados para jugar así:
 
 <table>

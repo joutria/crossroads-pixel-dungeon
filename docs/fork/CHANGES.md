@@ -467,7 +467,7 @@ From ARranged, Cursed and Magic Ling Pixel Dungeon (GPL-3.0), rewritten for this
 - `fork/items/books` (SPELL_BOOKS): one shared rest of 100 turns (`SpellBook.Rest`) and a `price()` per book (Jose: books need a
   downside). Prices in health never kill. `Books.power()` grows three times slower past level 30.
 - `VineRope`, `trinkets/ForkTrinkets` (15), `spells/` (Barricade, XRay, WeaponEvolution).
-- `gear/Parry`: button on every shield; stops 75% (50% with a slow or long weapon) and strikes back; 5 turns of rest. 8 shields.
+- `gear/Parry`: button on every shield; stops 75% (50% with a slow or long weapon) and strikes back; 5 turns of rest. 8 shields. The shield stays up until the next action (`TargetActTriggerBuff`).
 - `wands/CursedWands` (6), `artifacts/cursed` (3), 5 more `fate/Uniques`, `DragonPendant` + `allies/Dragon` (uses AllyData).
   The five pendants fuse into `DragonPendant.Five` (`Dragon.Kind.FIVE`, art in `custom/mods/dragon_five.png`); each one found adds 2% to the
   chance of the next (4% per floor at first).

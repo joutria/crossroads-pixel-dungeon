@@ -3,6 +3,16 @@
 # == new, == changes, == fixes or == v1.8.1   starts a section of that version, small updates (v1.8.1) go first
 # ICON or ITEM name | título | texto | title | text      is one change
 
+= v2.1 | 2026-12-23 | Perfiles de opciones | Option profiles
+== new
+ICON SHUFFLE | Perfiles de opciones | En _Contenido nuevo_ puedes ajustar todas las opciones de una vez con cinco perfiles: _Completo_, _Sencillo_ para tus primeras partidas, _Relajado_ con enemigos más suaves, _Difícil_ sin ayudas y _Clásico_, lo más parecido a Shattered. Antes de aplicarlo ves qué cambia. También en partidas empezadas. | Option profiles | In _New content_ you can set every option at once with five profiles: _Complete_, _Simple_ for your first runs, _Relaxed_ with gentler enemies, _Hard_ without help and _Classic_, as close to Shattered as possible. You see what changes before using it. In runs already in progress too.
+ICON WARNING | Aviso de descarga en el agua | Cuando un enemigo prepara una _descarga eléctrica_ y estás en el agua, se marcan las casillas de agua a tu alrededor. Tienes un turno para salir. También en partidas empezadas. | Warning of shocks in water | When an enemy charges an _electric shock_ and you are standing in water, the water tiles around you are marked. You have one turn to get out. In runs already in progress too.
+== changes
+ITEM ROUND_SHIELD | Parar con el escudo | El escudo se queda en alto justo _hasta tu siguiente acción_, tardes lo que tardes. Antes podía bajarse antes si ibas _ralentizado_. | Parrying with a shield | The shield stays up exactly _until your next action_, however long it takes. Before, it could drop early while you were _slowed_.
+ICON SHUFFLE | Más cerca de Shattered | Por dentro, el código se parece más al de Shattered, para recibir sus versiones nuevas con menos trabajo. No cambia nada en la partida. | Closer to Shattered | Under the hood, the code is closer to Shattered's, so its new versions take less work to bring in. Nothing changes in play.
+== fixes
+ICON WARNING | Lava al llegar a un piso | En las _Grietas volcánicas_, la lava contaba como suelo normal hasta pasar un turno al entrar o cargar la partida, y se podía elegir un camino por encima. Ahora se evita desde el principio. | Lava when arriving on a floor | In the _Volcanic Rifts_, lava counted as normal ground until a turn passed after arriving or loading, so a path could go over it. Now it is avoided from the start.
+
 = v2.0 | 2026-12-23 | La voz del Amuleto | The voice of the Amulet
 == v2.0.1
 ICON WARNING | Tu rival ya no se repite | El _rival_ te seguía por las escaleras aunque no lo contrataras, y en los pisos profundos podías encontrarte _varios a la vez_. Ahora se queda en su piso, igual que el _aventurero perdido_ si aún no lo escoltas. En partidas empezadas, los repetidos desaparecen al continuar. | Your rival no longer piles up | The _rival_ followed you down the stairs even if you had not hired them, and on deep floors you could meet _several at once_. Now they stay on their floor, and so does the _lost adventurer_ until you escort them. In runs in progress, the repeated ones disappear when you continue.

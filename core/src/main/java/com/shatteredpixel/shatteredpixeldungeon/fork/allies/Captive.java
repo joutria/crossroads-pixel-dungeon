@@ -67,6 +67,9 @@ public class Captive {
 	public static final float CHANCE = 0.2f;
 	public static final float FREE_TIME = 3f;
 
+	private static final Class<?>[] TYPES = { Gnoll.class, Crab.class, Guard.class, DM100.class, Brute.class, Bat.class,
+			Monk.class, Golem.class, Scorpio.class, Succubus.class, DevSample.class };
+
 	private static Class<? extends Mob> pickType( int depth ){
 		if (depth <= 4)  return Random.oneOf(Gnoll.class, Crab.class);
 		if (depth <= 9)  return Random.oneOf(Guard.class, DM100.class);
@@ -149,7 +152,7 @@ public class Captive {
 	public static void free( Mob m ){
 		Shackles s = m.buff(Shackles.class);
 		if (s != null) s.detach();
-		m.alignment = Char.Alignment.ALLY;
+		Buff.affect(m, Freed.class);
 		m.state = m.WANDERING;
 		AllyOrders.orders(m).set(AllyOrders.Order.FOLLOW, -1, null);
 		if (m.sprite != null){
@@ -157,6 +160,37 @@ public class Captive {
 			m.sprite.showStatus(CharSprite.POSITIVE, Messages.get(Captive.class, "thanks"));
 		}
 		GLog.p(Messages.get(Captive.class, "freed", m.name()));
+	}
+
+	//ForkHooks.levelSwitched: captives freed before Freed existed turned on the hero when the game was loaded.
+	//Only allies are ever given orders, so those that carry some were friends
+	public static void checkFreed(){
+		for (Mob m : Dungeon.level.mobs){
+			if (m.alignment == Char.Alignment.ENEMY && m.buff(AllyOrders.OrderBuff.class) != null && m.buff(Shackles.class) == null && canBeCaptive(m)){
+				Buff.affect(m, Freed.class);
+				m.state = m.WANDERING;
+			}
+		}
+	}
+
+	private static boolean canBeCaptive( Mob m ){
+		for (Class<?> c : TYPES) if (m.getClass() == c) return true;
+		return false;
+	}
+
+	/** A freed captive is a friend for good: mobs don't save their side, so this sets it again on loading. */
+	public static class Freed extends Buff {
+
+		{
+			revivePersists = true;
+		}
+
+		@Override
+		public boolean attachTo( Char target ){
+			if (!super.attachTo(target)) return false;
+			target.alignment = Char.Alignment.ALLY;
+			return true;
+		}
 	}
 
 	/** The chains: keeps the captive still, neutral and passive. */

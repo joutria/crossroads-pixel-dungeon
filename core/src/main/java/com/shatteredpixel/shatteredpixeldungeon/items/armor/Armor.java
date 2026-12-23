@@ -123,6 +123,8 @@ public class Armor extends EquipableItem {
 	
 	public int tier;
 	
+	public int forkKills = 0; //fork: enemies defeated while wearing this unique armor (UniqueGrowth)
+
 	private static final int USES_TO_ID = 10;
 	private float usesLeftToID = USES_TO_ID;
 	private float availableUsesToID = USES_TO_ID/2f;
@@ -151,6 +153,7 @@ public class Armor extends EquipableItem {
 		bundle.put( MASTERY_POTION_BONUS, masteryPotionBonus );
 		bundle.put( SEAL, seal);
 		bundle.put( AUGMENT, augment);
+		if (forkKills > 0) bundle.put( "fork_kills", forkKills ); //fork
 	}
 
 	@Override
@@ -165,6 +168,7 @@ public class Armor extends EquipableItem {
 		seal = (BrokenSeal)bundle.get(SEAL);
 		
 		augment = bundle.getEnum(AUGMENT, Augment.class);
+		forkKills = bundle.getInt( "fork_kills" ); //fork
 	}
 
 	@Override

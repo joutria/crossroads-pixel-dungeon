@@ -4,6 +4,8 @@
 # ICON or ITEM name | título | texto | title | text      is one change
 
 = v1.10 | 2026-12-23 | Tutorial y ankhs | Tutorial and ankhs
+== v1.10.5
+ICON CHANGES | Versión final en vez de versión de pruebas | El juego que se descarga ya no es una _versión de pruebas_: es más seguro y ocupa un poco menos. Tus _partidas_, medallas y ajustes siguen igual, y si ya jugabas conservas el _menú dev_ y todos los héroes. En instalaciones nuevas el menú dev viene _apagado_; se activa en _Contenido nuevo_, en el menú principal. | Final build instead of a test build | The game you download is no longer a _test build_: it is safer and a bit smaller. Your _runs_, badges and settings stay the same, and if you were already playing you keep the _dev menu_ and every hero. In new installs the dev menu is _off_; turn it on in _New content_, in the main menu.
 == v1.10.4
 ICON WARNING | Salir a la superficie con el Amuleto | Con _algunos personajes_, como el Gnoll o el Doctor, el juego se cerraba al llevar el Amuleto hasta la superficie. Ya puedes _ganar la partida_ con todos. | Reaching the surface with the Amulet | With _some characters_, like the Gnoll or the Doctor, the game closed when you carried the Amulet to the surface. You can now _win the run_ with all of them.
 == v1.10.3

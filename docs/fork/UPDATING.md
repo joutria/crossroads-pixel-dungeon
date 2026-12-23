@@ -6,13 +6,14 @@ Our own changes live on `master`, and each official SPD release is merged in on 
 
 ## Getting an APK
 
-Every push builds a debug APK on GitHub Actions.
+Every push builds a release APK on GitHub Actions. The published one is in the repository's Releases;
+this is how to try the one of a branch (see [SIGNING.md](SIGNING.md) for when it installs over the game):
 
 1. Open the **Actions** tab, pick the latest **Build Android APK** run.
-2. Download the `debug-apk-...` artifact (a zip), unzip it, and copy the `.apk` to the phone.
+2. Download the `apk-...` artifact (a zip), unzip it, and copy the `.apk` to the phone.
 3. On the phone, allow "Install unknown apps" for your file manager, then tap the APK.
 
-The debug build uses the package `com.shatteredpixel.shatteredpixeldungeon.indev`, so it
+The APK uses the package `com.shatteredpixel.shatteredpixeldungeon.indev`, so it
 installs **next to** the official game and keeps its own saves.
 You can also start a build by hand: Actions > Build Android APK > Run workflow.
 

@@ -24,12 +24,12 @@ seed(){ #a player with two runs in progress
   adb shell am force-stop $pkg; adb shell "rm -rf /data/local/tmp/save"; adb push "$here/save" /data/local/tmp/save > /dev/null; adb push "$here/settings.xml" /data/local/tmp/save/ > /dev/null
   adb shell "u=\$(stat -c %u $data); mkdir -p $data/files $data/shared_prefs; cp -r /data/local/tmp/save/game1 /data/local/tmp/save/game2 /data/local/tmp/save/journal.dat $data/files/
     cp /data/local/tmp/save/settings.xml $data/shared_prefs/ShatteredPixelDungeon.xml; chown -R \$u:\$u $data/files $data/shared_prefs; restorecon -R $data"; }
-sum(){ adb shell "md5sum $data/files/game1/game.dat" | cut -c1-32; }
-keeps_run(){ #opens the first run and leaves the game, which saves it again: only a run that loaded well is written
+sum(){ adb shell "md5sum $data/files/game2/game.dat" | cut -c1-32; }
+keeps_run(){ #opens the first run of the list (game2) and leaves the game, which saves it again: only a run that loaded well is written
   local before; before=$(sum); start; shot title
   adb shell input tap ${TAP_PLAY:-540 1010}; sleep 3; shot runs
-  adb shell input tap ${TAP_RUN:-540 700}; sleep 3; shot window
-  adb shell input tap ${TAP_CONTINUE:-330 1080}; sleep 10; shot game
+  adb shell input tap ${TAP_RUN:-540 750}; sleep 3; shot window
+  adb shell input tap ${TAP_CONTINUE:-325 1350}; sleep 10; shot game
   adb shell input keyevent HOME; sleep 4
   [ -n "$before" ] && [ "$before" != "$(sum)" ] && [ "$(adb shell "ls $data/files" | grep -c '^game[12]')" = 2 ] &&
     say "ok   the run is still there and loads" || fail "the run was lost or does not load"

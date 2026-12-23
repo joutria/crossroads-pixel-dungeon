@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.ui;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
@@ -233,7 +234,7 @@ public class ItemSlot extends Button {
 
 	//fork: experience of items that level up
 	private void updateGrowth(){
-		float fill = com.shatteredpixel.shatteredpixeldungeon.fork.ui.ItemGrowth.slotFill(item);
+		float fill = ForkUi.growthFill(item);
 		if (fill >= 0 && growth == null){
 			growth = new com.shatteredpixel.shatteredpixeldungeon.fork.ui.GrowthBar();
 			add(growth);

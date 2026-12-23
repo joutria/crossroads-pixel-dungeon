@@ -9,6 +9,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkProfile;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
@@ -200,6 +201,10 @@ public class TextsTest {
 		for (ForkSettings.Feature f : ForkSettings.Feature.values()){
 			text("switch " + f, Messages.get(ForkSettings.class, f.key));
 			text("switch " + f, Messages.get(ForkSettings.class, f.key + "_desc"));
+		}
+		for (ForkProfile p : ForkProfile.values()){
+			text("profile " + p, Messages.get(ForkProfile.class, p.key));
+			text("profile " + p, Messages.get(ForkProfile.class, p.key + "_desc"));
 		}
 		finish("texts missing");
 	}

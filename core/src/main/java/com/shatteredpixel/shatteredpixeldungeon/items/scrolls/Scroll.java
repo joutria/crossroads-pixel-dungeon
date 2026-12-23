@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.items.scrolls;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
@@ -187,7 +188,7 @@ public abstract class Scroll extends Item {
 					&& !(this instanceof ScrollOfRemoveCurse || this instanceof ScrollOfAntiMagic)){
 				GLog.n( Messages.get(this, "cursed") );
 			} else {
-				com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.scrollRead(this); //fork: oaths
+				ForkHooks.scrollRead(this); //fork: oaths
 				doRead();
 			}
 			

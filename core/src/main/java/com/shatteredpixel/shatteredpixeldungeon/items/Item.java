@@ -20,8 +20,8 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.items;
-
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
+
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -140,7 +140,7 @@ public class Item implements Bundlable {
 		hero.spendAndNext(TIME_TO_DROP);
 		int pos = hero.pos;
 		Dungeon.level.drop(detachAll(hero.belongings.backpack), pos).sprite.drop(pos);
-		com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllySenses.left(pos); //fork: pets don't bring it back
+		ForkHooks.itemLeft(pos); //fork: pets don't bring it back
 	}
 
 	//resets an item's properties, to ensure consistency between runs
@@ -191,7 +191,7 @@ public class Item implements Bundlable {
 	
 	protected void onThrow( int cell ) {
 		Heap heap = Dungeon.level.drop( this, cell );
-		com.shatteredpixel.shatteredpixeldungeon.fork.living.Living.itemThrown( this, cell ); //fork: bait for beasts
+		ForkHooks.itemThrown( this, cell ); //fork: bait for beasts
 		if (!heap.isEmpty()) {
 			heap.sprite.drop( cell );
 		}

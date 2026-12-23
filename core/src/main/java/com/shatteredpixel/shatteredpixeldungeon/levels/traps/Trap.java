@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.levels.traps;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -100,7 +101,7 @@ public abstract class Trap implements Bundlable {
 			Dungeon.level.discover(pos);
 			Bestiary.setSeen(getClass());
 			Bestiary.countEncounter(getClass());
-			com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.trapTriggered(pos); //fork: the cacao race
+			ForkHooks.trapTriggered(pos); //fork: the cacao race
 			activate();
 		}
 	}

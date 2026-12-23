@@ -22,12 +22,16 @@ echo "Merging upstream release $TAG into $(git rev-parse --abbrev-ref HEAD)..."
 
 if git merge --no-ff -m "Merge upstream Shattered Pixel Dungeon $TAG" "$TAG"; then
   echo "Done. Build and test, then: git push"
+elif [ -z "$(git ls-files -u)" ]; then
+  echo "The merge did not start or stopped for another reason; see git's message above." >&2
+  exit 1
+elif python3 tools/fork/resolve_merge.py; then
+  echo "Every conflict was settled. Read build/merge-report.txt, build and test, then: git commit && git push"
+  echo "To give up on this merge: git merge --abort"
 else
   echo
-  echo "Merge has conflicts. Files to fix:"
-  git diff --name-only --diff-filter=U
-  echo
-  echo "Fix them, then: git add <files> && git commit && git push"
+  echo "Fix the files listed above, then: git add <files> && git commit && git push"
+  echo "Read build/merge-report.txt too: it holds what was settled without you."
   echo "To give up on this merge: git merge --abort"
   exit 1
 fi

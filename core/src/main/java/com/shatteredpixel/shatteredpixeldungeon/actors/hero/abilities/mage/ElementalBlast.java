@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.mage;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
@@ -52,7 +53,6 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.effects.SpellSprite;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
-import com.shatteredpixel.shatteredpixeldungeon.fork.items.wands.ForkWands;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.ClassArmor;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfMagicMapping;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
@@ -125,7 +125,7 @@ public class ElementalBlast extends ArmorAbility {
 	}
 
 	static {
-		ForkWands.registerElementalBlast(effectTypes, damageFactors); //fork: restored wands
+		ForkHooks.registerElementalBlast(effectTypes, damageFactors); //fork: restored wands
 	}
 
 	{
@@ -283,7 +283,7 @@ public class ElementalBlast extends ArmorAbility {
 							}
 
 							//### Other Char Effects ###
-							ForkWands.elementalBlastOnChar(finalWandCls, mob, effectMulti); //fork: restored wands
+							ForkHooks.elementalBlastOnChar(finalWandCls, mob, effectMulti); //fork: restored wands
 							if (mob != null && mob != hero){
 								//*** Wand of Lightning ***
 								if (finalWandCls == WandOfLightning.class){

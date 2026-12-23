@@ -29,6 +29,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.TargetActTriggerBuff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -68,7 +69,7 @@ public class Parry {
 			return;
 		}
 		//covers everything that happens until the hero can act again
-		Buff.affect(hero, Guard.class, Math.max(1f, hero.cooldown() + 1f));
+		Buff.affect(hero, Guard.class);
 		Buff.affect(hero, ArmRest.class, shield.parryRest() + 1f);
 		Sample.INSTANCE.play(Assets.Sounds.HIT_PARRY, 0.5f, 1.4f);
 		if (hero.sprite != null) hero.sprite.showStatus(CharSprite.NEUTRAL, Messages.get(Parry.class, "raised"));
@@ -100,12 +101,10 @@ public class Parry {
 	}
 
 	/** The shield is up. */
-	public static class Guard extends FlavourBuff {
+	public static class Guard extends TargetActTriggerBuff {
 		{
 			type = buffType.POSITIVE;
 			announced = true;
-			//lasts until the enemies have had their turn
-			actPriority = HERO_PRIO + 1;
 		}
 
 		@Override

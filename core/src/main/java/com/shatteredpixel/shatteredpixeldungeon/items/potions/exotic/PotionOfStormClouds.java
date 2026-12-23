@@ -20,8 +20,8 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.items.potions.exotic;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
-import com.shatteredpixel.shatteredpixeldungeon.fork.elements.WaterPotions;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
@@ -48,7 +48,7 @@ public class PotionOfStormClouds extends ExoticPotion {
 			Sample.INSTANCE.play( Assets.Sounds.GAS );
 		}
 
-		WaterPotions.stormShatter( cell ); //fork: storms electrify water
+		ForkHooks.stormShatter( cell ); //fork: storms electrify water
 		int centerVolume = 120;
 		for (int i : PathFinder.NEIGHBOURS8){
 			if (!Dungeon.level.solid[cell+i]){

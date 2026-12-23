@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.scenes;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
@@ -69,20 +70,20 @@ public class AmuletScene extends PixelScene {
 		
 		RenderedTextBlock text = null;
 		if (!noText) {
-			text = renderTextBlock( com.shatteredpixel.shatteredpixeldungeon.fork.story.AmuletVoice.offer(), 8 );
+			text = renderTextBlock( ForkUi.amuletOffer(), 8 );
 			text.maxWidth( PixelScene.landscape() ? 2*WIDTH-4 : WIDTH);
 		}
 		
 		amulet = new Image( Assets.Sprites.AMULET );
 		add( amulet );
 
-		btnExit = new StyledButton(Chrome.Type.GREY_BUTTON_TR, Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.story.AmuletVoice.class, "use") ) {
+		btnExit = new StyledButton(Chrome.Type.GREY_BUTTON_TR, ForkUi.amuletUse() ) {
 			@Override
 			protected void onClick() {
 				btnExit.enable(false);
 				btnStay.enable(false);
 				//fork: the wish comes true before the run ends
-				com.shatteredpixel.shatteredpixeldungeon.fork.story.AmuletVoice.showUsed(AmuletScene.this, new Callback() {
+				ForkUi.amuletUsed(AmuletScene.this, new Callback() {
 					@Override
 					public void call() {
 						win();
@@ -120,7 +121,7 @@ public class AmuletScene extends PixelScene {
 		btnExit.setSize( WIDTH, BTN_HEIGHT );
 		add( btnExit );
 		
-		btnStay = new StyledButton(Chrome.Type.GREY_BUTTON_TR, Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.story.AmuletVoice.class, "keep") ) {
+		btnStay = new StyledButton(Chrome.Type.GREY_BUTTON_TR, ForkUi.amuletKeep() ) {
 			@Override
 			protected void onClick() {
 				onBackPressed();

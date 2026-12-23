@@ -20,8 +20,8 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.actors;
-
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
+
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -101,7 +101,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.PrismaticImage;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Splash;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
-import com.shatteredpixel.shatteredpixeldungeon.fork.elements.ElementWeakness;
 import com.shatteredpixel.shatteredpixeldungeon.items.BrokenSeal;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
@@ -251,13 +250,12 @@ public abstract class Char extends Actor {
 	
 	//swaps places by default
 	public boolean interact(Char c){
-		if (com.shatteredpixel.shatteredpixeldungeon.fork.allies.Captive.interact(this, c)) return true; //fork: captives
-		if (com.shatteredpixel.shatteredpixeldungeon.fork.living.Peaceful.interact(this, c)) return true; //fork: herds and truces
+		if (ForkHooks.interacted(this, c)) return true; //fork: captives, herds and truces
 
 		//don't allow char to swap onto hazard unless they're flying
 		//you can swap onto a hazard though, as you're not the one instigating the swap
 		if (!Dungeon.level.passable[pos] && !c.flying
-				&& !com.shatteredpixel.shatteredpixeldungeon.fork.zones.LavaWalk.open(c, pos)){ //fork: lava is safe if fire can't hurt you
+				&& !ForkHooks.canCrossLava(c, pos)){ //fork: lava is safe if fire can't hurt you
 			return true;
 		}
 
@@ -397,7 +395,7 @@ public abstract class Char extends Actor {
 
 		} else if (hit( this, enemy, accMulti, false )) {
 			
-			int dr = com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets.armorLeft(Math.round(enemy.drRoll() * AscensionChallenge.statModifier(enemy))); //fork: grindstone
+			int dr = ForkHooks.armorLeft(Math.round(enemy.drRoll() * AscensionChallenge.statModifier(enemy))); //fork: grindstone
 			
 			if (this instanceof Hero){
 				Hero h = (Hero)this;
@@ -461,10 +459,7 @@ public abstract class Char extends Actor {
 			}
 
 			dmg *= AscensionChallenge.statModifier(this);
-			dmg *= com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyProgress.damageMulti(this); //fork: ally levels and gear
-			if (alignment == Alignment.ALLY) dmg *= com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.allyDamage(); //fork: dwarven crown
-			dmg = com.shatteredpixel.shatteredpixeldungeon.fork.living.LootBearer.damage(this, dmg); //fork: enemies that use a weapon they found
-			dmg *= com.shatteredpixel.shatteredpixeldungeon.fork.living.Living.damageMulti(this, enemy); //fork: light and winter
+			dmg = ForkHooks.attackDamage(this, enemy, dmg); //fork: ally levels and gear, weapons enemies found, light
 
 			//friendly endure
 			Endure.EndureTracker endure = buff(Endure.EndureTracker.class);
@@ -511,7 +506,7 @@ public abstract class Char extends Actor {
 				}
 
 				effectiveDamage = attackProc(enemy, effectiveDamage);
-				effectiveDamage = com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyTree.onHit(this, enemy, effectiveDamage); //fork: ally skill tree perks
+				effectiveDamage = ForkHooks.attackLanded(this, enemy, effectiveDamage); //fork: ally skill tree perks
 			}
 			if (visibleFight) {
 				if (effectiveDamage > 0 || !enemy.blockSound(Random.Float(0.96f, 1.05f))) {
@@ -570,7 +565,7 @@ public abstract class Char extends Actor {
 				combinedLethality.detach();
 			}
 
-			com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets.attacked(this); //fork: killer eye
+			ForkHooks.attacked(this); //fork: killer eye
 			if (enemy.sprite != null) {
 				enemy.sprite.bloodBurstA(sprite.center(), effectiveDamage);
 				enemy.sprite.flash();
@@ -617,7 +612,7 @@ public abstract class Char extends Actor {
 				//TODO enemy.defenseSound? currently miss plays for monks/crab even when they parry
 				Sample.INSTANCE.play(Assets.Sounds.MISS);
 			}
-			com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets.dodged(this, enemy); //fork: stabbing sword
+			ForkHooks.attackDodged(this, enemy); //fork: stabbing sword
 			
 			return false;
 			
@@ -735,7 +730,7 @@ public abstract class Char extends Actor {
 		for (ChampionEnemy buff : buffs(ChampionEnemy.class)){
 			buff.onAttackProc( enemy );
 		}
-		damage = com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyProgress.attackProc(this, enemy, damage); //fork: collars with a gem
+		damage = ForkHooks.charAttackProc(this, enemy, damage); //fork: collars with a gem
 		return damage;
 	}
 	
@@ -857,9 +852,7 @@ public abstract class Char extends Actor {
 			return;
 		}
 
-		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyProgress.incomingDamage(this, dmg, src); //fork: ally levels and gear
-		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.allyIncoming(this, dmg); //fork: summoner set
-		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.living.LootBearer.armor(this, dmg, src); //fork: enemies that wear an armor they found
+		dmg = ForkHooks.charIncomingDamage(this, dmg, src); //fork: ally levels and gear, armor enemies found
 
 		if (!(src instanceof LifeLink || src instanceof Hunger) && buff(LifeLink.class) != null){
 			HashSet<LifeLink> links = buffs(LifeLink.class);
@@ -955,8 +948,7 @@ public abstract class Char extends Actor {
 		} else {
 			damage *= resist( srcClass );
 		}
-		damage *= ElementWeakness.multiplier( this, src ); //fork: elemental weaknesses
-		damage *= com.shatteredpixel.shatteredpixeldungeon.fork.living.Living.takenMulti( this, src ); //fork: daylight hurts the undead
+		damage = ForkHooks.resistedDamage( this, src, damage ); //fork: elemental weaknesses, and daylight hurts the undead
 
 		dmg = Math.round(damage);
 
@@ -1416,7 +1408,7 @@ public abstract class Char extends Actor {
 				return true;
 			}
 		}
-		return com.shatteredpixel.shatteredpixeldungeon.fork.elements.GlyphTerrain.immune(this, effect); //fork: glyphs against terrain, shared with allies
+		return ForkHooks.isImmune(this, effect); //fork: glyphs against terrain, shared with allies
 	}
 
 	//similar to isImmune, but only factors in damage.

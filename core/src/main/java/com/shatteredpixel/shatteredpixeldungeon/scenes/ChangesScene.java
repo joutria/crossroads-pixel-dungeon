@@ -249,24 +249,18 @@ public class ChangesScene extends PixelScene {
 
 		float left = list.left()-4f;
 
-		if (ForkChanges.isForkTab(changesSelected)){
+		if (ForkChanges.isForkTab(changesSelected) || changesSelected <= 3){
 
-			//fork: our own versions have their own row of tabs, apart from SPD's
-			left = setupChangesSelectionButton(ForkChanges.TAB, "v2", left, list.bottom(), 16);
-			left = setupChangesSelectionButton(ForkChanges.TAB_V1, "v1", left, list.bottom(), 16);
-			left = setupChangesSelectionButton(ForkChanges.TAB_OLD, "v0", left, list.bottom(), 16);
-			left = setupChangesSelectionButton(ForkChanges.TAB_SUMMARY, Messages.get(ForkChanges.class, "tab_summary"), left, list.bottom(), 44);
-			left = setupChangesSelectionButton(0, "Shattered->", left, list.bottom(), 55);
+			//fork: our versions have a row of tabs of their own, and SPD's row a way back to it. SPD's own is below, unused
+			ForkChanges.tabs(changesSelected, (tab, text, x, width) -> setupChangesSelectionButton(tab, text, x, list.bottom(), width), left);
 
 		} else if (changesSelected <= 3){
 
-			//fork: SPD's are narrower to make room for the way back to ours
-			left = setupChangesSelectionButton(ForkChanges.TAB, "<-Crossroads", left, list.bottom(), 57);
-			left = setupChangesSelectionButton(0, "v4", left, list.bottom(), 16);
-			left = setupChangesSelectionButton(1, "v3", left, list.bottom(), 16);
-			left = setupChangesSelectionButton(2, "v2", left, list.bottom(), 16);
-			left = setupChangesSelectionButton(3, "v1", left, list.bottom(), 16);
-			left = setupChangesSelectionButton(4, "v0->", left, list.bottom(), 28);
+			left = setupChangesSelectionButton(0, "v4.X", left, list.bottom(), 24);
+			left = setupChangesSelectionButton(1, "v3.X", left, list.bottom(), 24);
+			left = setupChangesSelectionButton(2, "v2.X", left, list.bottom(), 24);
+			left = setupChangesSelectionButton(3, "v1.X", left, list.bottom(), 24);
+			left = setupChangesSelectionButton(4, "PreRelease->", left, list.bottom(), 53);
 
 		} else {
 

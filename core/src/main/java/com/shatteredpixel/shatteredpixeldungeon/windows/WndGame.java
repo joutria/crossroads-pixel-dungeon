@@ -20,12 +20,12 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.windows;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
-import com.shatteredpixel.shatteredpixeldungeon.fork.dev.DevMenu;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene;
@@ -53,8 +53,7 @@ public class WndGame extends Window {
 
 		//fork: ordered by use, with the less used buttons in pairs so that the menu stays short
 		RedButton curBtn;
-		if (com.shatteredpixel.shatteredpixeldungeon.fork.update.ForkUpdateBar.pending()) addButton( com.shatteredpixel.shatteredpixeldungeon.fork.update.ForkUpdateBar.menuButton(this) ); //fork: new version
-		if (Dungeon.hero != null && com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteMap.on()) addButton( com.shatteredpixel.shatteredpixeldungeon.fork.route.WndRouteMap.menuButton(this) ); //fork: route map
+		for (RedButton btn : ForkUi.menuTopButtons(this)) addButton( btn ); //fork: new version, route map
 
 		//settings
 		RedButton settings = new RedButton( Messages.get(this, "settings") ) {
@@ -65,7 +64,7 @@ public class WndGame extends Window {
 			}
 		};
 		settings.icon(Icons.get(Icons.PREFS));
-		addButtons( settings, com.shatteredpixel.shatteredpixeldungeon.fork.WndForkSettings.menuButton(this) ); //fork: feature switches
+		addButtons( settings, ForkUi.settingsButton(this) ); //fork: feature switches
 
 		// Challenges window
 		if (Dungeon.challenges > 0) {
@@ -104,17 +103,13 @@ public class WndGame extends Window {
 		}
 
 		//fork: dev menu and bug report
-		RedButton report = com.shatteredpixel.shatteredpixeldungeon.fork.report.WndBugReport.button(this);
-		if (DevMenu.enabled()){
-			report.text( Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.report.WndBugReport.class, "short_button") );
-			addButtons( DevMenu.button(this), report );
-		} else {
-			addButton( report );
-		}
+		RedButton dev = ForkUi.devButton(this);
+		RedButton report = ForkUi.reportButton(this, dev != null);
+		if (dev != null)    addButtons( dev, report );
+		else                addButton( report );
 
-		if (com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings.on(com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings.Feature.RUN_LOG)){
-			addButton( com.shatteredpixel.shatteredpixeldungeon.fork.report.WndRunLog.button(this) ); //fork: notes of this run
-		}
+		RedButton runLog = ForkUi.runLogButton(this); //fork: notes of this run
+		if (runLog != null) addButton( runLog );
 
 		// Main menu
 		addButton(curBtn = new RedButton(Messages.get(this, "menu")) {

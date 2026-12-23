@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
@@ -200,7 +201,7 @@ public class Shopkeeper extends NPC {
 	//shopkeepers are greedy!
 	public static int sellPrice(Item item){
 		//fork: cheaper for famous heroes, and in a region shop whose keeper you freed
-		return com.shatteredpixel.shatteredpixeldungeon.fork.regions.ShopRescue.price(com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame.price(item.value() * 5 * (Dungeon.depth / 5 + 1)));
+		return ForkHooks.shopPrice(item.value() * 5 * (Dungeon.depth / 5 + 1));
 	}
 	
 	public static WndBag sell() {

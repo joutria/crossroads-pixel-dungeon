@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -88,14 +89,14 @@ public class MeleeWeapon extends Weapon {
 		if (isEquipped(hero) && hero.heroClass.is(HeroClass.DUELIST) && hasAbility()){ //fork: rat king
 			actions.add(AC_ABILITY);
 		}
-		com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.socketActions(hero, this, actions); //fork: gems
+		ForkHooks.socketActions(hero, this, actions); //fork: gems
 		return actions;
 	}
 
 	//fork: thrown melee weapons deal damage
 	@Override
 	protected void onThrow( int cell ) {
-		com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons.ThrownMelee.strike(this, Dungeon.hero, cell);
+		ForkHooks.meleeThrown(this, Dungeon.hero, cell);
 		super.onThrow(cell);
 	}
 
@@ -111,7 +112,7 @@ public class MeleeWeapon extends Weapon {
 	@Override
 	public void execute(Hero hero, String action) {
 		super.execute(hero, action);
-		com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.socketExecute(hero, this, action); //fork: gems
+		ForkHooks.socketExecute(hero, this, action); //fork: gems
 
 		if (action.equals(AC_ABILITY)){
 			usesTargeting = false;
@@ -375,7 +376,7 @@ public class MeleeWeapon extends Weapon {
 			info += "\n\n" + abilityInfo();
 		}
 		
-		info += com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.itemInfo(this); //fork: gems
+		info += ForkHooks.itemInfo(this); //fork: gems
 		return info;
 	}
 	

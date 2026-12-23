@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.ui;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
@@ -199,7 +200,7 @@ public class BuffIndicator extends Component {
 		ArrayList<Buff> newBuffs = new ArrayList<>();
 		for (Buff buff : ch.buffs()) {
 			if (buff.icon() != NONE
-					&& !com.shatteredpixel.shatteredpixeldungeon.fork.hero.Pressure.hiddenInBuffBar(buff)) { //fork: has its own meter
+					&& !ForkUi.hiddenBuff(buff)) { //fork: has its own meter
 				newBuffs.add(buff);
 			}
 		}

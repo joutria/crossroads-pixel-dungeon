@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.items;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
@@ -99,7 +100,7 @@ public class TengusMask extends Item {
 		curUser.spend( Actor.TICK );
 		curUser.busy();
 		
-		curUser.subClass = com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.RatKing.firstCrown(way); //fork: rat king
+		curUser.subClass = ForkHooks.firstCrown(way); //fork: rat king
 		Talent.initSubclassTalents(curUser);
 
 		if (way == HeroSubClass.ASSASSIN && curUser.invisible > 0){

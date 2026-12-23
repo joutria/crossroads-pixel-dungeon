@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.hero.spells;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -166,7 +167,7 @@ public class Stasis extends ClericSpell {
 			if (stasisAlly instanceof DirectableAlly){
 				((DirectableAlly) stasisAlly).clearDefensingPos();
 			}
-			com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyOrders.arrived(stasisAlly); //fork: it may come out on another floor
+			ForkHooks.allyArrived(stasisAlly); //fork: it may come out on another floor
 
 			if (stasisAlly.buff(LifeLink.class) != null){
 				Buff.prolong(Dungeon.hero, LifeLink.class, stasisAlly.buff(LifeLink.class).cooldown()).object = stasisAlly.id();

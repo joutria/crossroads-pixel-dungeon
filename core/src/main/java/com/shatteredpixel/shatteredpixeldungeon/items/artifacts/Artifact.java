@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.items.artifacts;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -150,7 +151,7 @@ public class Artifact extends KindofMisc {
 	@Override
 	public Item upgrade() {
 		super.upgrade();
-		com.shatteredpixel.shatteredpixeldungeon.fork.ui.ItemGrowth.leveledUp(this); //fork: tell the player
+		ForkHooks.itemLeveled(this); //fork: tell the player
 		return this;
 	}
 

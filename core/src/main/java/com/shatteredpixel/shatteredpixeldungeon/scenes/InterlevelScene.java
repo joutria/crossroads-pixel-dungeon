@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.scenes;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
@@ -276,11 +277,11 @@ public class InterlevelScene extends PixelScene {
 		align(loadingText);
 		add(loadingText);
 
-		final String forkIntro = mode == Mode.DESCEND ? com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.intro(curTransition) : null; //fork: the new regions have texts of their own
+		final String forkIntro = mode == Mode.DESCEND ? ForkHooks.regionIntro(curTransition) : null; //fork: the new regions have texts of their own
 		if (mode == Mode.DESCEND && (lastRegion <= 5 || forkIntro != null) && !DeviceCompat.isDebug()
-				&& !com.shatteredpixel.shatteredpixeldungeon.fork.farewell.Farewell.next()){ //fork: it waits until the hero goes into the dungeon
+				&& !ForkHooks.farewellNext()){ //fork: it waits until the hero goes into the dungeon
 			if (Dungeon.hero == null || forkIntro != null || (loadingDepth > Statistics.deepestFloor && loadingDepth % 5 == 1
-					&& (curTransition == null || !com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.isRegionBranch(curTransition.destBranch)))){ //fork: no SPD intro for the new regions
+					&& (curTransition == null || !ForkHooks.regionBranch(curTransition.destBranch)))){ //fork: no SPD intro for the new regions
 					storyMessage = PixelScene.renderTextBlock(forkIntro != null ? forkIntro : Document.INTROS.pageBody(region), 6);
 					storyMessage.maxWidth( PixelScene.landscape() ? 180 : 125);
 					storyMessage.setPos(insets.left+(w-storyMessage.width())/2f, insets.top+(h-storyMessage.height())/2f);
@@ -632,7 +633,7 @@ public class InterlevelScene extends PixelScene {
 			//When debugging, we may start a game at a later depth to quickly test something
 			// if this happens, the games quickly generates all prior levels on branch 0 first,
 			// which ensures levelgen consistency with a regular game that was played to that depth.
-			if (DeviceCompat.isDebug() && !com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush.in() && !com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial.in() && !com.shatteredpixel.shatteredpixeldungeon.fork.farewell.Farewell.in()){ //fork: nothing above the boss rush, the tutorial and the farewell
+			if (DeviceCompat.isDebug() && !ForkHooks.ownStart()){ //fork: nothing above the boss rush, the tutorial and the farewell
 				int trueDepth = Dungeon.depth;
 				int trueBranch = Dungeon.branch;
 				for (int i = 1; i < trueDepth + (trueBranch == 0 ? 0 : 1); i++){
@@ -651,8 +652,7 @@ public class InterlevelScene extends PixelScene {
 			Dungeon.switchLevel( level, -1 );
 		} else {
 			if (curTransition.destBranch != Dungeon.branch && Dungeon.depth >= 16 && Dungeon.depth <= 20
-				&& !com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.isRegionTrip(curTransition)
-				&& !com.shatteredpixel.shatteredpixeldungeon.fork.ForkWorld.zoneTrip(curTransition)) { //fork: allies follow you through the new regions and alternate paths
+				&& !ForkHooks.forkTrip(curTransition)) { //fork: allies follow you through the new regions and alternate paths
 				//FIXME avoids holding allies when entering city quest area, this is very sloppy though
 				// perhaps holding allies could be a property of the transition?
 			} else {
@@ -683,12 +683,11 @@ public class InterlevelScene extends PixelScene {
 		Mob.holdAllies( Dungeon.level );
 		
 		Buff.affect( Dungeon.hero, Chasm.Falling.class );
-		int fallBranch = com.shatteredpixel.shatteredpixeldungeon.fork.ForkWorld.fallBranch(); //fork: alternate paths
+		int fallBranch = ForkHooks.fallBranch(); //fork: alternate paths
 		Dungeon.saveAll();
 
 		Level level;
-		int fallDepth = com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.fallTarget(Dungeon.depth, Dungeon.branch); //fork: new regions
-		if (com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.isRegionBranch(Dungeon.branch) && com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.floorOf(Dungeon.depth) == 5) fallBranch = 0;
+		int fallDepth = ForkHooks.fallTarget(Dungeon.depth, Dungeon.branch); //fork: new regions
 		Dungeon.branch = fallBranch;
 		Dungeon.depth = fallDepth;
 		if (Dungeon.levelHasBeenGenerated(Dungeon.depth, Dungeon.branch)) {
@@ -701,8 +700,7 @@ public class InterlevelScene extends PixelScene {
 
 	private void ascend() throws IOException {
 		if (curTransition.destBranch != Dungeon.branch && Dungeon.depth >= 16 && Dungeon.depth <= 20
-				&& !com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.isRegionTrip(curTransition)
-				&& !com.shatteredpixel.shatteredpixeldungeon.fork.ForkWorld.zoneTrip(curTransition)) { //fork: allies follow you through the new regions and alternate paths
+				&& !ForkHooks.forkTrip(curTransition)) { //fork: allies follow you through the new regions and alternate paths
 			//FIXME avoids holding allies when entering city quest area, this is very sloppy though
 			// perhaps holding allies could be a property of the transition?
 		} else {

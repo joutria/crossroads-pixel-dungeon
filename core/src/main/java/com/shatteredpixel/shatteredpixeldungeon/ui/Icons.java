@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.ui;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -495,7 +496,7 @@ public enum Icons {
 			case CLERIC:
 				return new ItemSprite(ItemSpriteSheet.ARTIFACT_TOME);
 			default:
-				return new ItemSprite(com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.classIcon(cl)); //fork classes
+				return new ItemSprite(ForkUi.classIcon(cl)); //fork classes
 		}
 	}
 

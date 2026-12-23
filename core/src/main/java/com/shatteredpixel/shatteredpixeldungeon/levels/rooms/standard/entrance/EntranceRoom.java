@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.entrance;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
@@ -182,7 +183,7 @@ public class EntranceRoom extends StandardRoom {
 	}
 
 	public static StandardRoom createEntrance(){
-		return Reflection.newInstance(rooms.get(Random.chances(chances[com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.visualDepth()]))); //fork: the last new region uses the Halls' rooms
+		return Reflection.newInstance(rooms.get(Random.chances(chances[ForkHooks.visualDepth()]))); //fork: the last new region uses the Halls' rooms
 	}
 
 }

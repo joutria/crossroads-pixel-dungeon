@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.items.rings;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -370,7 +371,7 @@ public class Ring extends KindofMisc {
 				&& spiritForm.ring().buffClass == type){
 			bonus += spiritForm.ring().soloBonus();
 		}
-		bonus += com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets.ringBonus(target, type); //fork: gem necklace
+		bonus += ForkHooks.ringBonus(target, type); //fork: gem necklace
 		return bonus;
 	}
 
@@ -386,7 +387,7 @@ public class Ring extends KindofMisc {
 				&& target.buff(SpiritForm.SpiritFormBuff.class).ring().buffClass == type){
 			bonus += target.buff(SpiritForm.SpiritFormBuff.class).ring().soloBuffedBonus();
 		}
-		bonus += com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets.ringBonus(target, type); //fork: gem necklace
+		bonus += ForkHooks.ringBonus(target, type); //fork: gem necklace
 		return bonus;
 	}
 

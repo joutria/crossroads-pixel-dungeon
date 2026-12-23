@@ -20,6 +20,8 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.ui;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
@@ -82,14 +84,14 @@ public class MenuPane extends Component {
 		versionOverflowBG = new NinePatch(bg.texture, 1, 22, 6, 8, 3, 0, 2, 0);
 		add(versionOverflowBG);
 
-		version = new BitmapText( com.shatteredpixel.shatteredpixeldungeon.fork.ForkChanges.versionLabel(), PixelScene.pixelFont); //fork: was "v" + Game.version
+		version = new BitmapText( ForkUi.versionLabel(), PixelScene.pixelFont); //fork: was "v" + Game.version
 		version.hardlight( 0xCACFC2 );
 		add(version);
 
 		depthIcon = Icons.get(Dungeon.level.feeling);
 		add(depthIcon);
 
-		depthText = new BitmapText( Integer.toString( com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth() ), PixelScene.pixelFont);
+		depthText = new BitmapText( Integer.toString( ForkHooks.displayDepth() ), PixelScene.pixelFont);
 		depthText.hardlight( 0xCACFC2 );
 		depthText.measure();
 		add( depthText );
@@ -109,10 +111,7 @@ public class MenuPane extends Component {
 				super.onClick();
 
 				//fork: the floor number opens the route map; its current floor describes the feeling
-				if (com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteMap.on() && !com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush.in() && !com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial.in() && !com.shatteredpixel.shatteredpixeldungeon.fork.farewell.Farewell.in()){
-					GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.fork.route.WndRouteMap());
-					return;
-				}
+				if (ForkUi.openRouteMap()) return;
 
 				if (Dungeon.level.feeling == Level.Feeling.NONE){
 					GameScene.show(new WndJournal());
@@ -157,7 +156,7 @@ public class MenuPane extends Component {
 		danger = new DangerIndicator();
 		add( danger );
 
-		if (com.shatteredpixel.shatteredpixeldungeon.fork.dev.DevMenu.enabled()) add( devTag = new com.shatteredpixel.shatteredpixeldungeon.fork.dev.DevTag() ); //fork
+		if ((devTag = ForkUi.devTag()) != null) add( devTag ); //fork
 
 		add( pickedUp = new Toolbar.PickedUpItem());
 	}

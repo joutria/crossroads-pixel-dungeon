@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.tiles;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -46,7 +47,7 @@ public class RaisedTerrainTilemap extends DungeonTilemap {
 			return -1;
 		}
 
-		int region = (com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.visualDepth()-1)/5;
+		int region = (ForkHooks.visualDepth()-1)/5;
 		int regionOffset = region*8;
 
 		if (tile == Terrain.HIGH_GRASS){

@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.ui;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.SPDAction;
@@ -130,7 +131,7 @@ public class Window extends Group implements Signal.Listener<KeyEvent> {
 			height + chrome.marginVer() );
 		
 		camera.resize( (int)chrome.width, (int)chrome.height );
-		scroll = com.shatteredpixel.shatteredpixeldungeon.fork.ui.WindowScroll.fit( scroll, this, chrome.y, chrome.height ); //fork
+		scroll = ForkUi.fitScroll( scroll, this, chrome.y, chrome.height ); //fork
 
 		RectF insets = Game.platform.getSafeInsets(PlatformSupport.INSET_BLK);
 		int screenW = (int)(Game.width - insets.left - insets.right);

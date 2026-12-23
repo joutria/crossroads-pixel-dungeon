@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.journal;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.cleric.PowerOfMany;
@@ -259,11 +260,11 @@ public enum Bestiary {
 				GeyserTrap.class, ExplosiveTrap.class, RockfallTrap.class, PitfallTrap.class,
 				DistortionTrap.class, DisarmingTrap.class, GrimTrap.class);
 
-		REGIONAL.addEntities(com.shatteredpixel.shatteredpixeldungeon.fork.ForkBestiary.regional()); //fork: fork creatures
-		RARE.addEntities(com.shatteredpixel.shatteredpixeldungeon.fork.ForkBestiary.rare()); //fork:
-		QUEST.addEntities(com.shatteredpixel.shatteredpixeldungeon.fork.ForkBestiary.quest()); //fork:
-		BOSSES.addEntities(com.shatteredpixel.shatteredpixeldungeon.fork.ForkBestiary.bosses()); //fork:
-		NEUTRAL.addEntities(com.shatteredpixel.shatteredpixeldungeon.fork.ForkBestiary.neutral()); //fork:
+		REGIONAL.addEntities(ForkHooks.regionalCreatures()); //fork: fork creatures
+		RARE.addEntities(ForkHooks.rareCreatures()); //fork:
+		QUEST.addEntities(ForkHooks.questCreatures()); //fork:
+		BOSSES.addEntities(ForkHooks.bossCreatures()); //fork:
+		NEUTRAL.addEntities(ForkHooks.neutralCreatures()); //fork:
 
 		PLANT.addEntities(Rotberry.class, Sungrass.class, Fadeleaf.class, Icecap.class,
 				Firebloom.class, Sorrowmoss.class, Swiftthistle.class, Blindweed.class,

@@ -20,8 +20,9 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.scenes;
-
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
+
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
@@ -293,7 +294,7 @@ public class GameScene extends PixelScene {
 			addHeapSprite( heap );
 		}
 
-		add( new com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoMirrors() ); //fork: the ways into the old bosses
+		add( ForkUi.mirrors() ); //fork: the ways into the old bosses
 
 		emitters = new Group();
 		effects = new Group();
@@ -392,9 +393,9 @@ public class GameScene extends PixelScene {
 		float[] buffBarRowAdjusts = new float[9];
 
 		//fork: the pressure meter sits between the health bar and the buffs
-		com.shatteredpixel.shatteredpixeldungeon.fork.hero.PressureBar.setup( uiSize > 0,
+		int pressureShift = ForkUi.setupPressure( uiSize > 0,
 				largeInsetTop == 0 && insets.top > 0 ? Game.platform.getDisplayCutout().scale(1f / defaultZoom) : null );
-		int pressureShift = uiSize > 0 ? 0 : com.shatteredpixel.shatteredpixeldungeon.fork.hero.PressureBar.shift(false);
+		
 
 		if (largeInsetTop == 0 && insets.top > 0){
 				//smaller non-notch cutouts are of varying size and may obstruct various UI elements
@@ -512,9 +513,7 @@ public class GameScene extends PixelScene {
 		loot.camera = uiCamera;
 		add( loot );
 
-		com.shatteredpixel.shatteredpixeldungeon.fork.hero.StyleIndicator style = new com.shatteredpixel.shatteredpixeldungeon.fork.hero.StyleIndicator(); //fork: combat styles
-		style.camera = uiCamera;
-		add( style );
+		ForkUi.addStyleTag( this, uiCamera ); //fork: combat styles
 
 		attack = new AttackIndicator();
 		attack.camera = uiCamera;
@@ -555,7 +554,7 @@ public class GameScene extends PixelScene {
 			add(blocker);
 		}
 
-		com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.TutorialBanner.add(this, uiCamera.width/2f, uiSize > 0 ? insets.top + 24 : screentop + 42); //fork: the tutorial
+		ForkUi.addTutorialBanner(this, uiCamera.width/2f, uiSize > 0 ? insets.top + 24 : screentop + 42); //fork: the tutorial
 
 		layoutTags();
 
@@ -620,13 +619,13 @@ public class GameScene extends PixelScene {
 		Camera.main.panTo(hero.center(), 2.5f);
 
 		if (InterlevelScene.mode == InterlevelScene.Mode.DESCEND || InterlevelScene.mode == InterlevelScene.Mode.FALL) {
-			com.shatteredpixel.shatteredpixeldungeon.fork.story.AmuletVoice.arrive(); //fork: the Amulet calls
+			ForkUi.floorShown(); //fork: the Amulet calls
 		}
 
 		if (InterlevelScene.mode != InterlevelScene.Mode.NONE) {
 			if (Dungeon.depth == Statistics.deepestFloor
 					&& (InterlevelScene.mode == InterlevelScene.Mode.DESCEND || InterlevelScene.mode == InterlevelScene.Mode.FALL)) {
-				GLog.h(Messages.get(this, "descend"), com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth());
+				GLog.h(Messages.get(this, "descend"), ForkHooks.displayDepth());
 				Sample.INSTANCE.play(Assets.Sounds.DESCEND);
 				
 				for (Char ch : Actor.chars()){
@@ -656,9 +655,9 @@ public class GameScene extends PixelScene {
 			} else if (InterlevelScene.mode == InterlevelScene.Mode.RESET) {
 				GLog.h(Messages.get(this, "warp"));
 			} else if (InterlevelScene.mode == InterlevelScene.Mode.RESURRECT) {
-				GLog.h(Messages.get(this, "resurrect"), com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth());
-			} else if (!com.shatteredpixel.shatteredpixeldungeon.fork.farewell.Farewell.in()) { //fork: not in the dungeon yet
-				GLog.h(Messages.get(this, "return"), com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth());
+				GLog.h(Messages.get(this, "resurrect"), ForkHooks.displayDepth());
+			} else if (!ForkUi.beforeDungeon()) { //fork: not in the dungeon yet
+				GLog.h(Messages.get(this, "return"), ForkHooks.displayDepth());
 			}
 
 			if (Dungeon.hero.hasTalent(Talent.ROGUES_FORESIGHT)
@@ -1008,7 +1007,7 @@ public class GameScene extends PixelScene {
 		float tagLeft = tagsOnLeft ? 0 : uiCamera.width - tagWidth;
 
 		float y = SPDSettings.interfaceSize() == 0 ? scene.toolbar.top()-2 : scene.status.top()-2
-				- com.shatteredpixel.shatteredpixeldungeon.fork.hero.PressureBar.shift(true); //fork: the meter raises the large pane
+				- ForkUi.pressureShift(true); //fork: the meter raises the large pane
 		if (SPDSettings.interfaceSize() == 0){
 			if (tagsOnLeft) {
 				scene.log.setRect(tagWidth, y, uiCamera.width - tagWidth - insets.right, 0);
@@ -1025,10 +1024,10 @@ public class GameScene extends PixelScene {
 
 		float pos = scene.toolbar.top();
 		if (tagsOnLeft && SPDSettings.interfaceSize() > 0){
-			pos = scene.status.top() - com.shatteredpixel.shatteredpixeldungeon.fork.hero.PressureBar.shift(true); //fork
+			pos = scene.status.top() - ForkUi.pressureShift(true); //fork
 		}
 
-		pos = com.shatteredpixel.shatteredpixeldungeon.fork.hero.StyleIndicator.place(tagLeft, pos, tagWidth, tagsOnLeft); //fork: combat styles
+		pos = ForkUi.placeStyleTag(tagLeft, pos, tagWidth, tagsOnLeft); //fork: combat styles
 
 		if (scene.tagAttack){
 			scene.attack.setRect( tagLeft, pos - Tag.SIZE, tagWidth, Tag.SIZE );
@@ -1095,15 +1094,10 @@ public class GameScene extends PixelScene {
 	
 	private void addBlobSprite( final Blob gas ) {
 		if (gas.emitter == null) {
-			//fork: puddles and ice lie on the floor, under creatures and items
-			if (com.shatteredpixel.shatteredpixeldungeon.fork.elements.ForkBlobs.onFloor( gas )) {
-				com.shatteredpixel.shatteredpixeldungeon.fork.elements.PuddleTiles puddle = com.shatteredpixel.shatteredpixeldungeon.fork.elements.PuddleTiles.of( gas );
-				if (puddle != null) floorEmitters.addToBack( puddle );
-				floorEmitters.add( new BlobEmitter( gas ) );
-			}
-			else gases.add( new BlobEmitter( gas ) );
-			com.shatteredpixel.shatteredpixeldungeon.fork.elements.WellDecor well = com.shatteredpixel.shatteredpixeldungeon.fork.elements.WellDecor.of( gas ); //fork: each kind of well has its surroundings
-			if (well != null) floorEmitters.addToBack( well );
+			//fork: puddles and ice lie on the floor, under creatures and items. SPD's line keeps its indentation
+			if (!ForkUi.addFloorBlob( gas, floorEmitters ))
+			gases.add( new BlobEmitter( gas ) );
+			ForkUi.addWellDecor( gas, floorEmitters ); //fork: each kind of well has its surroundings
 		}
 	}
 	
@@ -1736,7 +1730,7 @@ public class GameScene extends PixelScene {
 			}
 			savedSelector = null;
 		}
-		com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.windowsRestored(this); //fork: choices whose window could not come back
+		ForkHooks.windowsRestored(this); //fork: choices whose window could not come back
 	}
 
 	public static boolean cancel() {
@@ -1845,7 +1839,7 @@ public class GameScene extends PixelScene {
 		if (o == Dungeon.hero){
 			GameScene.show( new WndHero() );
 		} else if ( o instanceof Mob && ((Mob) o).isActive() ){
-			if (com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyOrders.examine(o)) return; //fork: ally orders
+			if (ForkUi.examine(o)) return; //fork: ally orders
 			GameScene.show(new WndInfoMob((Mob) o));
 			if (o instanceof Snake && !Document.ADVENTURERS_GUIDE.isPageRead(Document.GUIDE_SURPRISE_ATKS)){
 				GameScene.flashForDocument(Document.ADVENTURERS_GUIDE, Document.GUIDE_SURPRISE_ATKS);

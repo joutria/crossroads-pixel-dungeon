@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.items.scrolls;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
@@ -41,11 +42,11 @@ public abstract class InventoryScroll extends Scroll {
 		if (!isKnown()) {
 			identify();
 			curItem = detach( curUser.belongings.backpack );
-			com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.hold(curItem); //fork: not lost if the game closes before the choice
+			ForkHooks.holdChoice(curItem); //fork: not lost if the game closes before the choice
 			identifiedByUse = true;
 		} else {
 			identifiedByUse = false;
-			if (anonymous) com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.hold(this); //fork: cast by a spell or a book
+			if (anonymous) ForkHooks.holdChoice(this); //fork: cast by a spell or a book
 		}
 		
 		GameScene.selectItem( itemSelector );
@@ -60,7 +61,7 @@ public abstract class InventoryScroll extends Scroll {
 		public WndConfirmCancel(){
 			super(new ItemSprite(InventoryScroll.this),
 					Messages.titleCase(name()),
-					anonymous ? com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.warning() : Messages.get(InventoryScroll.this, "warning"), //fork
+					anonymous ? ForkHooks.choiceWarning() : Messages.get(InventoryScroll.this, "warning"), //fork
 					Messages.get(InventoryScroll.this, "yes"),
 					Messages.get(InventoryScroll.this, "no") );
 		}

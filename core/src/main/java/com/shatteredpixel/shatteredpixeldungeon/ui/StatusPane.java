@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.ui;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -172,7 +173,7 @@ public class StatusPane extends Component {
 		add( Dot );
 
 		hpText = new BitmapText(PixelScene.pixelFont);
-		hpText.alpha(com.shatteredpixel.shatteredpixeldungeon.fork.ui.HudText.alpha());
+		hpText.alpha(ForkUi.hudTextAlpha());
 		add(hpText);
 
 		heroInfoOnBar = new Button(){
@@ -203,7 +204,7 @@ public class StatusPane extends Component {
 
 		expText = new BitmapText(PixelScene.pixelFont);
 		expText.hardlight( 0xFFFFAA );
-		expText.alpha(com.shatteredpixel.shatteredpixeldungeon.fork.ui.HudText.alpha());
+		expText.alpha(ForkUi.hudTextAlpha());
 		add(expText);
 
 		level = new BitmapText( PixelScene.pixelFont);
@@ -225,7 +226,7 @@ public class StatusPane extends Component {
 	protected void layout() {
 
 		height = large ? 39 : 38;
-		int shift = pressure == null ? 0 : PressureBar.shift(large); //fork: room for the pressure meter
+		int shift = pressure == null ? 0 : ForkUi.pressureShift(large); //fork: room for the pressure meter
 
 		float heroPaneWidth = 30 + heroPaneExtraWidth;
 
@@ -296,13 +297,13 @@ public class StatusPane extends Component {
 			hp.x = shieldHP.x = Dot.x = hpleft;
 			hp.y = shieldHP.y = Dot.y = y + 2;
 
-			hpText.scale.set(PixelScene.align(com.shatteredpixel.shatteredpixeldungeon.fork.ui.HudText.scale()));
+			hpText.scale.set(PixelScene.align(ForkUi.hudTextScale()));
 			hpText.x = hp.x + 1;
 			hpText.y = hp.y + (hp.height - (hpText.baseLine()+hpText.scale.y))/2f;
 			hpText.y -= 0.001f; //prefer to be slightly higher
 			PixelScene.align(hpText);
 
-			expText.scale.set(PixelScene.align(com.shatteredpixel.shatteredpixeldungeon.fork.ui.HudText.scale()));
+			expText.scale.set(PixelScene.align(ForkUi.hudTextScale()));
 			expText.x = exp.x + 1;
 			expText.y = exp.y + (exp.height - (expText.baseLine()+expText.scale.y))/2f;
 			expText.y -= 0.001f; //prefer to be slightly higher
@@ -440,9 +441,9 @@ public class StatusPane extends Component {
 		avatar.alpha(value);
 		shieldHP.alpha(value);
 		hp.alpha(value);
-		hpText.alpha(com.shatteredpixel.shatteredpixeldungeon.fork.ui.HudText.alpha()*value);
+		hpText.alpha(ForkUi.hudTextAlpha()*value);
 		exp.alpha(value);
-		if (expText != null) expText.alpha(com.shatteredpixel.shatteredpixeldungeon.fork.ui.HudText.alpha()*value);
+		if (expText != null) expText.alpha(ForkUi.hudTextAlpha()*value);
 		level.alpha(value);
 		compass.alpha(value);
 		busy.alpha(value);

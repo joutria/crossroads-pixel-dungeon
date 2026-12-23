@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.items.wands;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -105,7 +106,7 @@ public class WandOfMagicMissile extends DamageWand {
 		private Wand wandJustApplied; //we don't bundle this as it's only used right as the buff is applied
 
 		public void setup(Wand wand){
-			int lvl = com.shatteredpixel.shatteredpixeldungeon.fork.hero.CombatStyle.plainLevel(wand); //fork: combat styles
+			int lvl = ForkHooks.wandPlainLevel(wand); //fork: combat styles
 			if (level < lvl){
 				this.level = lvl;
 				this.wandJustApplied = wand;

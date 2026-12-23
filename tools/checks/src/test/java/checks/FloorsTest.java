@@ -4,6 +4,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkProfile;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings.Feature;
 import com.shatteredpixel.shatteredpixeldungeon.fork.abyss.Abyss;
@@ -56,6 +57,7 @@ public class FloorsTest {
 	private String run;
 	private int floors;
 	private long digest;
+	private boolean switching;
 
 	private static String property( String key, String otherwise ){
 		String value = System.getProperty(key, "");
@@ -82,6 +84,35 @@ public class FloorsTest {
 	@Test
 	public void everythingOff() throws Exception {
 		for (int i = 0; i < 2; i++) wholeRun("everything off", i, false);
+		finish();
+	}
+
+	@Test
+	public void profiles() throws Exception {
+		for (ForkProfile p : ForkProfile.values()){
+			features(p.ordinal() % 2 == 0); //whatever was there before must not matter
+			ForkSettings.set(Feature.RUN_LOG, false);
+			p.use();
+			Assert.assertEquals("two profiles are the same, or one is not fully set", p, ForkProfile.current());
+			Assert.assertFalse(p + " touched the run log, which is for the player to allow", ForkSettings.on(Feature.RUN_LOG));
+			//other heroes for each
+			for (int i = 0; i < 2; i++) walk("profile " + p, p.ordinal() + i * ForkProfile.values().length);
+		}
+		finish();
+	}
+
+	//a run that goes from one profile to another on every floor, also while it is saved
+	@Test
+	public void profileChangedMidRun() throws Exception {
+		for (int i = 0; i < 2; i++){
+			features(null);
+			switching = true;
+			try {
+				walk("changing profile", i);
+			} finally {
+				switching = false;
+			}
+		}
 		finish();
 	}
 
@@ -132,6 +163,11 @@ public class FloorsTest {
 
 	private void wholeRun( String name, int i, Boolean on ) throws Exception {
 		features(on);
+		walk(name, i);
+	}
+
+	//a whole run with the switches as they are
+	private void walk( String name, int i ) throws Exception {
 		newRun(name, i);
 
 		int[] floor = {1, 0};
@@ -202,11 +238,13 @@ public class FloorsTest {
 
 			String before = describe(level);
 			digest = digest * 31 + before.hashCode();
+			if (switching) ForkProfile.values()[floors % ForkProfile.values().length].use();
 			Dungeon.loadGame(GamesInProgress.curSlot);
 			if (Dungeon.depth != depth || Dungeon.branch != branch) fault("the save is on another floor", where);
 			Level loaded = Dungeon.loadLevel(GamesInProgress.curSlot);
 			String after = describe(loaded);
-			if (!before.equals(after)) fault(kind + " changed when saved and loaded", where + "\n    saved  " + before + "\n    loaded " + after);
+			//a profile that turns something on may dig its room into the saved floor: there only what breaks counts
+			if (!switching && !before.equals(after)) fault(kind + " changed when saved and loaded", where + "\n    saved  " + before + "\n    loaded " + after);
 			Dungeon.switchLevel(loaded, Dungeon.hero.pos);
 			reported(where);
 			return stairs;

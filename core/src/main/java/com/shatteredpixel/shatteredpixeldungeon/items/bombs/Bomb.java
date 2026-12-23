@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.items.bombs;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
@@ -143,7 +144,7 @@ public class Bomb extends Item {
 		}
 
 		Sample.INSTANCE.play( Assets.Sounds.BLAST );
-		com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates.explosion(cell); //fork: cracked walls
+		ForkHooks.explosion(cell); //fork: cracked walls
 
 		if (explodesDestructively()) {
 
@@ -370,7 +371,7 @@ public class Bomb extends Item {
 			
 			validIngredients.put(GooBlob.class,                 ArcaneBomb.class);
 			validIngredients.put(MetalShard.class,              ShrapnelBomb.class);
-			com.shatteredpixel.shatteredpixeldungeon.fork.ForkLoot.registerBombs(validIngredients); //fork: bombs from other mods
+			ForkHooks.registerBombs(validIngredients); //fork: bombs from other mods
 		}
 		
 		private static final HashMap<Class<?extends Bomb>, Integer> bombCosts = new HashMap<>();
@@ -389,7 +390,7 @@ public class Bomb extends Item {
 			
 			bombCosts.put(ArcaneBomb.class,     6);
 			bombCosts.put(ShrapnelBomb.class,   6);
-			com.shatteredpixel.shatteredpixeldungeon.fork.ForkLoot.registerBombCosts(bombCosts); //fork: bombs from other mods
+			ForkHooks.registerBombCosts(bombCosts); //fork: bombs from other mods
 		}
 		
 		@Override

@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -88,7 +89,7 @@ public class Regeneration extends Buff {
 
 				if (partialRegen >= 1) {
 					target.HP += (int)partialRegen;
-					com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLog.healed( target, "rest", (int)partialRegen ); //fork: run log
+					ForkHooks.healed( target, "rest", (int)partialRegen ); //fork: run log
 					partialRegen -= (int)partialRegen;
 					if (target.HP >= regencap()) {
 						target.HP = regencap();

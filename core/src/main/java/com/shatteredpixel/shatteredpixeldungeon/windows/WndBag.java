@@ -20,6 +20,8 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.windows;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.SPDAction;
@@ -103,18 +105,34 @@ public class WndBag extends WndTabbed {
 		
 		lastBag = bag;
 
-		//fork: as many columns as it takes for the slots to be as big as possible on this screen
-		fitSlots();
+		slotWidth = PixelScene.landscape() ? SLOT_WIDTH_L : SLOT_WIDTH_P;
+		slotHeight = PixelScene.landscape() ? SLOT_HEIGHT_L : SLOT_HEIGHT_P;
+
+		nCols = PixelScene.landscape() ? COLS_L : COLS_P;
+		nRows = (int)Math.ceil(25/(float)nCols); //we expect to lay out 25 slots in all cases
 
 		int windowWidth = slotWidth * nCols + SLOT_MARGIN * (nCols - 1);
-		int windowHeight = gridTop() + slotHeight * nRows + SLOT_MARGIN * (nRows - 1);
+		int windowHeight = TITLE_HEIGHT + slotHeight * nRows + SLOT_MARGIN * (nRows - 1);
+
+		if (PixelScene.landscape()){
+			while (slotHeight >= 24 && (windowHeight + 20 + chrome.marginTop()) > PixelScene.uiCamera.height){
+				slotHeight--;
+				windowHeight -= nRows;
+			}
+		} else {
+			while (slotWidth >= 26 && (windowWidth + chrome.marginHor()) > PixelScene.uiCamera.width){
+				slotWidth--;
+				windowWidth -= nCols;
+			}
+		}
+
+		//fork: as many columns as it takes for the slots to be as big as possible on this screen
+		fitSlots();
+		windowWidth = slotWidth * nCols + SLOT_MARGIN * (nCols - 1);
+		windowHeight = gridTop() + slotHeight * nRows + SLOT_MARGIN * (nRows - 1);
 
 		placeTitle( bag, windowWidth );
-		if (com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.on()){ //fork: how loaded the hero is
-			com.shatteredpixel.shatteredpixeldungeon.fork.ui.BurdenBar load = new com.shatteredpixel.shatteredpixeldungeon.fork.ui.BurdenBar();
-			load.setRect(0, 0, windowWidth, gridTop());
-			add(load);
-		}
+		ForkUi.addLoadBar(this, windowWidth, gridTop()); //fork: how loaded the hero is
 		
 		placeItems( bag );
 
@@ -138,16 +156,16 @@ public class WndBag extends WndTabbed {
 
 	//fork: room for the load bar, under the title
 	private static int gridTop(){
-		return TITLE_HEIGHT + (com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.on() ? com.shatteredpixel.shatteredpixeldungeon.fork.ui.BurdenBar.HEIGHT : 0);
+		return TITLE_HEIGHT + ForkUi.loadBarHeight();
 	}
 
 	//fork: picks columns, rows and slot size. The same for every bag, so that the window doesn't change between tabs
 	private void fitSlots(){
 		boolean land = PixelScene.landscape();
-		boolean gear = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.on();
+		boolean gear = ForkUi.gearSlots();
 		//more items than slots happen when the bigger backpack is switched off during a run
-		int slots = 5 + (gear ? 2 : 0) + Math.max(20 + com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.extraBackpackSlots(),
-				com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.slots(Dungeon.hero));
+		int slots = 5 + (gear ? 2 : 0) + Math.max(20 + ForkHooks.extraBackpackSlots(),
+				ForkUi.backpackSlots());
 		int maxWidth = land ? SLOT_WIDTH_L : SLOT_WIDTH_P;
 		int maxHeight = land ? SLOT_HEIGHT_L : SLOT_HEIGHT_P;
 		//a wide screen fits all the worn items in one row
@@ -277,7 +295,7 @@ public class WndBag extends WndTabbed {
 
 		int equipped = 5;
 
-		if (com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.on()){ //fork: helmet and shield slots
+		if (ForkUi.gearSlots()){ //fork: helmet and shield slots
 			placeItem( stuff.helmet != null ? stuff.helmet : new Placeholder( ItemSpriteSheet.FORK_HELMET_HOLDER ) );
 			placeItem( stuff.shield != null ? stuff.shield : new Placeholder( ItemSpriteSheet.FORK_SHIELD_HOLDER ) );
 			equipped += 2;
@@ -383,7 +401,7 @@ public class WndBag extends WndTabbed {
 			}
 		};
 		slot.setRect( x, y, slotWidth, slotHeight );
-		if (bagIndex >= 0) slot.burden(com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.slotTier(bagIndex++)); //fork
+		if (bagIndex >= 0) slot.burden(ForkUi.slotLoad(bagIndex++)); //fork
 		add(slot);
 
 		if (item == null || (selector != null && !selector.itemSelectable(item))){
@@ -440,7 +458,7 @@ public class WndBag extends WndTabbed {
 	}
 	
 	private Image icon( Bag bag ) {
-		if (bag instanceof com.shatteredpixel.shatteredpixeldungeon.fork.items.bags.TokenPouch) return com.shatteredpixel.shatteredpixeldungeon.fork.items.bags.TokenPouch.icon(); //fork
+		if (ForkUi.hasBagIcon(bag)) return ForkUi.bagIcon(bag); //fork
 		if (bag instanceof VelvetPouch) {
 			return Icons.get( Icons.SEED_POUCH );
 		} else if (bag instanceof ScrollHolder) {

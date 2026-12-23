@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
@@ -66,7 +67,7 @@ public class TrapsRoom extends SpecialRoom {
 				trapClass = null;
 				break;
 			default:
-				trapClass = Random.oneOf(levelTraps[Math.min(levelTraps.length-1, com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.visualDepth()/5)]);
+				trapClass = Random.oneOf(levelTraps[Math.min(levelTraps.length-1, ForkHooks.visualDepth()/5)]);
 				break;
 		}
 

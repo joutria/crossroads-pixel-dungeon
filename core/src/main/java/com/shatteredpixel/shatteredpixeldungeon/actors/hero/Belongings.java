@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.hero;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -56,7 +57,7 @@ public class Belongings implements Iterable<Item> {
 			image = ItemSpriteSheet.BACKPACK;
 		}
 		public int capacity(){
-			int cap = super.capacity() + com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.extraBackpackSlots(); //fork
+			int cap = super.capacity() + ForkHooks.extraBackpackSlots(); //fork
 			for (Item item : items){
 				if (item instanceof Bag){
 					cap++;
@@ -270,13 +271,7 @@ public class Belongings implements Iterable<Item> {
 				result.add((Bag)i);
 			}
 		}
-		//fork: ours goes last, so that the others keep their place and their key
-		for (int i = 1; i < result.size() - 1; i++){
-			if (result.get(i) instanceof com.shatteredpixel.shatteredpixeldungeon.fork.items.bags.TokenPouch){
-				result.add(result.remove(i));
-				break;
-			}
-		}
+		ForkHooks.sortBags(result); //fork: ours goes last
 
 		return result;
 	}

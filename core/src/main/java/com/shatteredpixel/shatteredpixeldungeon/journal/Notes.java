@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.journal;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Foliage;
@@ -256,7 +257,7 @@ public class Notes {
 				case DISTANT_WELL:      return Messages.get(WeakFloorRoom.HiddenWell.class, "desc");
 				case WELL_OF_HEALTH:    return Messages.get(WaterOfHealth.class, "desc");
 				case WELL_OF_AWARENESS: return Messages.get(WaterOfAwareness.class, "desc");
-				case WELL_OF_TRANSMUTATION: return Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.items.restored.WaterOfTransmutation.class, "desc"); //fork
+				case WELL_OF_TRANSMUTATION: return ForkHooks.transmutationWellDesc(); //fork
 				case SACRIFICIAL_FIRE:  return Messages.get(SacrificialFire.class, "desc");
 				case STATUE:            return Messages.get(Statue.class, "desc");
 
@@ -569,7 +570,7 @@ public class Notes {
 	}
 
 	public static boolean add( Landmark landmark ) {
-		return add( landmark, com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.noteDepth() ); //fork: the new regions share depths with SPD's floors
+		return add( landmark, ForkHooks.noteDepth() ); //fork: the new regions share depths with SPD's floors
 	}
 	
 	public static boolean add( Landmark landmark, int depth ) {
@@ -583,7 +584,7 @@ public class Notes {
 	}
 
 	public static boolean contains( Landmark landmark ){
-		return contains( landmark, com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.noteDepth() ); //fork: the new regions share depths with SPD's floors
+		return contains( landmark, ForkHooks.noteDepth() ); //fork: the new regions share depths with SPD's floors
 	}
 
 	public static boolean contains( Landmark landmark, int depth ){
@@ -591,7 +592,7 @@ public class Notes {
 	}
 
 	public static boolean remove( Landmark landmark ) {
-		return remove( landmark, com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.noteDepth() ); //fork: the new regions share depths with SPD's floors
+		return remove( landmark, ForkHooks.noteDepth() ); //fork: the new regions share depths with SPD's floors
 	}
 
 	public static boolean remove( Landmark landmark, int depth ) {

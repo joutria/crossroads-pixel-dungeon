@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.blobs;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -112,8 +113,7 @@ public abstract class WellWater extends Blob {
 	
 	public static void affectCell( int cell ) {
 		
-		Class<?>[] waters = {WaterOfHealth.class, WaterOfAwareness.class,
-				com.shatteredpixel.shatteredpixeldungeon.fork.items.restored.WaterOfTransmutation.class}; //fork: it was missing, so that well did nothing
+		Class<?>[] waters = ForkHooks.wells(WaterOfHealth.class, WaterOfAwareness.class); //fork: transmutation too
 		
 		for (Class<?>waterClass : waters) {
 			WellWater water = (WellWater)Dungeon.level.blobs.get( waterClass );

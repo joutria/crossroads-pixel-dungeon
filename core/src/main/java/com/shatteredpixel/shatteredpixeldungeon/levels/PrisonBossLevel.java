@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.levels;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Bones;
@@ -556,7 +557,7 @@ public class PrisonBossLevel extends Level {
 				Sample.INSTANCE.play(Assets.Sounds.BLAST);
 				
 				state = State.WON;
-				com.shatteredpixel.shatteredpixeldungeon.fork.ForkWorld.retrofit(this); //fork: stairs back up to the alternate path
+				ForkHooks.retrofit(this); //fork: stairs back up to the alternate path
 				Game.runOnRenderThread(new Callback() {
 					@Override
 					public void call() {

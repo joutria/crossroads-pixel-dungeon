@@ -10,6 +10,7 @@ Base: SPD v4.0.4
 - Automatic checks of floors and texts (`.github/workflows/checks.yml`, `tools/checks`, see [CHECKS.md](CHECKS.md)).
   Its only hook in the game is `Random.fixed`, never set while playing.
 - `tools/sync-upstream.sh` and `docs/fork/UPDATING.md` for merging new SPD releases.
+  `tools/fork/resolve_merge.py` settles the harmless conflicts of a merge and reports what it did.
 
 ## Name, logo and main menu
 - The game is "Crossroads Pixel Dungeon" (`appName` in `build.gradle`). What must **not** change: the Android
@@ -28,7 +29,8 @@ Base: SPD v4.0.4
 ## Gameplay
 Every feature can be switched off with the "New content" button of the main menu
 (`fork/ForkSettings.java`). Fork code lives in `core/.../shatteredpixeldungeon/fork/`; SPD files only get
-one-line hooks marked `//fork:`.
+one-line hooks marked `//fork:`, which call `fork/ForkHooks` or, from scenes and windows, `fork/ForkUi`. Where a line
+below says that a system has a hook in an SPD file, that hook goes through one of those two classes.
 
 - **Enemies avoid hazards**: clever enemies (casters, thieves, golems, DMs, elementals, bosses, champions,
   allies) and ~20% "cunning" regular enemies won't path through harmful fire, gas, frost or electricity.
@@ -298,7 +300,7 @@ one-line hooks marked `//fork:`.
   folder is removed from the text, and the address is kept short enough for GitHub.
 - `fork/report/WndBugReport`: shows the report before opening it, or copies it. Opened from the in-game menu (`WndGame`)
   and the title screen (`TitleScene`, bottom left).
-- Crashes: `AndroidLauncher` and `DesktopCrashHandler` call `BugReport.crashed` while the run is still in memory; it is
+- Crashes: `AndroidLauncher` and the desktop's `ForkCrashHandler` call `BugReport.crashed` while the run is still in memory; it is
   kept in `fork_last_crash.txt` until reported. `AndroidCrashHandler` has a "Report on GitHub" button, and the PC crash
   dialog opens the issue instead of an email.
 - `fork/dev/DevTag`: purple tag under the enemy counter that opens the dev menu; hook in `MenuPane`. Only while the dev
@@ -465,7 +467,7 @@ From ARranged, Cursed and Magic Ling Pixel Dungeon (GPL-3.0), rewritten for this
 - `fork/items/books` (SPELL_BOOKS): one shared rest of 100 turns (`SpellBook.Rest`) and a `price()` per book (Jose: books need a
   downside). Prices in health never kill. `Books.power()` grows three times slower past level 30.
 - `VineRope`, `trinkets/ForkTrinkets` (15), `spells/` (Barricade, XRay, WeaponEvolution).
-- `gear/Parry`: button on every shield; stops 75% (50% with a slow or long weapon) and strikes back; 5 turns of rest. 8 shields.
+- `gear/Parry`: button on every shield; stops 75% (50% with a slow or long weapon) and strikes back; 5 turns of rest. 8 shields. The shield stays up until the next action (`TargetActTriggerBuff`).
 - `wands/CursedWands` (6), `artifacts/cursed` (3), 5 more `fate/Uniques`, `DragonPendant` + `allies/Dragon` (uses AllyData).
   The five pendants fuse into `DragonPendant.Five` (`Dragon.Kind.FIVE`, art in `custom/mods/dragon_five.png`); each one found adds 2% to the
   chance of the next (4% per floor at first).

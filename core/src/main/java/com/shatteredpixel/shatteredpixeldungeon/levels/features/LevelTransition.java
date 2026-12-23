@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.levels.features;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
@@ -84,7 +85,7 @@ public class LevelTransition extends Rect implements Bundlable {
 				destType = null;
 				break;
 		}
-		com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.remap(this); //fork: stairs through the new regions
+		ForkHooks.remapTransition(this); //fork: stairs through the new regions
 	}
 
 	//note that the center cell isn't always the actual center.

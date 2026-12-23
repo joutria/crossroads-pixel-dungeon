@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.scenes;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
@@ -30,11 +31,12 @@ import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.effects.BannerSprites;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Fireball;
-import com.shatteredpixel.shatteredpixeldungeon.fork.ForkChanges;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkMenuButton;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Languages;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.services.news.News;
+import com.shatteredpixel.shatteredpixeldungeon.services.updates.AvailableUpdateData;
+import com.shatteredpixel.shatteredpixeldungeon.services.updates.Updates;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ExitButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.IconButton;
@@ -199,7 +201,7 @@ public class TitleScene extends PixelScene {
 		btnNews.icon(Icons.get(Icons.NEWS));
 		add(btnNews);
 
-		btnChanges = new ChangesButton(GREY_TR, Messages.get(this, "changes"));
+		btnChanges = ForkUi.titleChangesButton(GREY_TR, Messages.get(this, "changes")); //fork: a new version has its own button, was ChangesButton
 		btnChanges.icon(Icons.get(Icons.CHANGES));
 		add(btnChanges);
 
@@ -244,7 +246,7 @@ public class TitleScene extends PixelScene {
 			btnAbout.setRect(btnSettings.right()+2, btnSettings.top(), btnSettings.width(), BTN_HEIGHT);
 		}
 
-		version = new BitmapText( ForkChanges.versionLabel(), pixelFont); //fork: was "v" + Game.version
+		version = new BitmapText( ForkUi.versionLabel(), pixelFont); //fork: was "v" + Game.version
 		version.measure();
 		version.hardlight( 0x888888 );
 		version.x = insets.left + w - version.width() - (DeviceCompat.isDesktop() ? 4 : 8);
@@ -252,18 +254,13 @@ public class TitleScene extends PixelScene {
 		add( version );
 
 		//fork: bug report, in the free corner opposite the version
-		btnReport = new StyledButton(GREY_TR, Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.report.WndBugReport.class, "button"), 6){
-			@Override
-			protected void onClick() {
-				ShatteredPixelDungeon.scene().add(new com.shatteredpixel.shatteredpixeldungeon.fork.report.WndBugReport());
-			}
-		};
+		btnReport = ForkUi.titleReportButton(GREY_TR);
 		btnReport.setRect(insets.left + 2, insets.top + h - 16, btnReport.reqWidth() + 4, 14);
 		align(btnReport);
 		add(btnReport);
 
 		//fork: new version, between the title and the buttons. Only seen while there is one
-		btnUpdate = new com.shatteredpixel.shatteredpixeldungeon.fork.update.ForkUpdateButton(GREY_TR);
+		btnUpdate = ForkUi.titleUpdateButton(GREY_TR);
 		btnUpdate.setRect(insets.left + (w - 110) / 2f, btnPlay.top() - 18, 110, 16);
 		align(btnUpdate);
 		add(btnUpdate);
@@ -320,7 +317,7 @@ public class TitleScene extends PixelScene {
 			add(new WndVictoryCongrats());
 		}
 
-		com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLogSender.atTitle(this); //fork: anonymous run logs
+		ForkUi.titleShown(this); //fork: anonymous run logs
 
 		fadeIn();
 	}
@@ -420,13 +417,53 @@ public class TitleScene extends PixelScene {
 
 		public ChangesButton( Chrome.Type type, String label ){
 			super(type, label);
+			if (SPDSettings.updates()) Updates.checkForUpdate();
+		}
+
+		boolean updateShown = false;
+
+		@Override
+		public void update() {
+			super.update();
+
+			if (!updateShown && Updates.updateAvailable()){
+				updateShown = true;
+				text(Messages.get(TitleScene.class, "update"));
+			}
+
+			if (updateShown){
+				textColor(ColorMath.interpolate( 0xFFFFFF, Window.SHPX_COLOR, 0.5f + (float)Math.sin(Game.timeTotal*5)/2f));
+			}
 		}
 
 		//fork: a new version has its own button (ForkUpdateButton), this one always shows the changes
 		@Override
 		protected void onClick() {
-			ChangesScene.changesSelected = ForkChanges.TAB; //fork: was 0
-			ShatteredPixelDungeon.switchNoFade( ChangesScene.class );
+			if (Updates.updateAvailable()){
+				AvailableUpdateData update = Updates.updateData();
+
+				ShatteredPixelDungeon.scene().addToFront( new WndOptions(
+						Icons.get(Icons.CHANGES),
+						update.versionName == null ? Messages.get(this,"title") : Messages.get(this,"versioned_title", update.versionName),
+						update.desc == null ? Messages.get(this,"desc") : update.desc,
+						Messages.get(this,"update"),
+						Messages.get(this,"changes")
+				) {
+					@Override
+					protected void onSelect(int index) {
+						if (index == 0) {
+							Updates.launchUpdate(Updates.updateData());
+						} else if (index == 1){
+							ChangesScene.changesSelected = 0;
+							ShatteredPixelDungeon.switchNoFade( ChangesScene.class );
+						}
+					}
+				});
+
+			} else {
+				ChangesScene.changesSelected = 0;
+				ShatteredPixelDungeon.switchNoFade( ChangesScene.class );
+			}
 		}
 
 	}
@@ -458,6 +495,20 @@ public class TitleScene extends PixelScene {
 				WndSettings.last_index = 5;
 			}
 			ShatteredPixelDungeon.scene().add(new WndSettings());
+		}
+	}
+
+	private static class SupportButton extends StyledButton{
+
+		public SupportButton( Chrome.Type type, String label ){
+			super(type, label);
+			icon(Icons.get(Icons.GOLD));
+			textColor(Window.TITLE_COLOR);
+		}
+
+		@Override
+		protected void onClick() {
+			ShatteredPixelDungeon.switchNoFade(SupporterScene.class);
 		}
 	}
 }

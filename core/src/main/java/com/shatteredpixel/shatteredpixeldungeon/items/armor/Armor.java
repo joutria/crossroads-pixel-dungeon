@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.items.armor;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
@@ -184,7 +185,7 @@ public class Armor extends EquipableItem {
 	public ArrayList<String> actions(Hero hero) {
 		ArrayList<String> actions = super.actions(hero);
 		if (seal != null) actions.add(AC_DETACH);
-		com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.socketActions(hero, this, actions); //fork: gems
+		ForkHooks.socketActions(hero, this, actions); //fork: gems
 		return actions;
 	}
 
@@ -192,7 +193,7 @@ public class Armor extends EquipableItem {
 	public void execute(Hero hero, String action) {
 
 		super.execute(hero, action);
-		com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.socketExecute(hero, this, action); //fork: gems
+		ForkHooks.socketExecute(hero, this, action); //fork: gems
 
 		if (action.equals(AC_DETACH) && seal != null){
 			BrokenSeal detaching = detachSeal();
@@ -488,7 +489,7 @@ public class Armor extends EquipableItem {
 					lossChanceStart += 1+Dungeon.hero.pointsInTalent(Talent.RUNIC_TRANSFERENCE);
 				}
 
-				if (!com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.keepsRunes() && level() >= lossChanceStart && Random.Float(10) < Math.pow(2, level()-4)) {
+				if (!ForkHooks.keepsRunes() && level() >= lossChanceStart && Random.Float(10) < Math.pow(2, level()-4)) {
 					inscribe(null);
 				}
 			}
@@ -644,7 +645,7 @@ public class Armor extends EquipableItem {
 			info += "\n\n" + Messages.get(Armor.class, "seal_attached", seal.maxShield(tier, level()));
 		}
 		
-		info += com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.itemInfo(this); //fork: gems
+		info += ForkHooks.itemInfo(this); //fork: gems
 		return info;
 	}
 
@@ -840,7 +841,7 @@ public class Armor extends EquipableItem {
 				multi += 0.25f + 0.25f*Dungeon.hero.pointsInTalent(Talent.AURA_OF_PROTECTION);
 			}
 
-			multi *= com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.procMulti(defender); //fork: scribe
+			multi *= ForkHooks.glyphMulti(defender); //fork: scribe
 			return multi;
 		}
 		
@@ -856,7 +857,7 @@ public class Armor extends EquipableItem {
 		}
 
 		public String desc() {
-			return Messages.get(this, "desc") + com.shatteredpixel.shatteredpixeldungeon.fork.elements.GlyphTerrain.note(this); //fork: glyphs against terrain
+			return Messages.get(this, "desc") + ForkHooks.glyphNote(this); //fork: glyphs against terrain
 		}
 
 		public boolean curse() {
@@ -899,7 +900,7 @@ public class Armor extends EquipableItem {
 		@SuppressWarnings("unchecked")
 		public static Glyph randomUncommon( Class<? extends Glyph> ... toIgnore ){
 			ArrayList<Class<?>> glyphs = new ArrayList<>(Arrays.asList(uncommon));
-			com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.addUncommonGlyphs(glyphs); //fork: glyphs from Renewed PD
+			ForkHooks.addUncommonGlyphs(glyphs); //fork: glyphs from Renewed PD
 			glyphs.removeAll(Arrays.asList(toIgnore));
 			if (glyphs.isEmpty()) {
 				return random();

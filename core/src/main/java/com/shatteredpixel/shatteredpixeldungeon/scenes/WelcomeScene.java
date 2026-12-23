@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.scenes;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
@@ -161,7 +162,7 @@ public class WelcomeScene extends PixelScene {
 						ShatteredPixelDungeon.switchScene(TitleScene.class);
 					} else {
 						//fork: new players are asked if they want the tutorial
-						com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial.offer(() -> ShatteredPixelDungeon.switchScene(HeroSelectScene.class));
+						ForkUi.offerTutorial(() -> ShatteredPixelDungeon.switchScene(HeroSelectScene.class));
 					}
 				} else {
 					updateVersion(previousVersion);

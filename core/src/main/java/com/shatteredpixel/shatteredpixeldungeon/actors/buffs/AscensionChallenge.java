@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -104,7 +105,7 @@ public class AscensionChallenge extends Buff {
 
 	public static float statModifier(Char ch){
 		//fork: enemies you have outgrown get tougher, and so do those of deeper regions (ForkOverlevel, RegionStrength)
-		return com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkOverlevel.withRegion(ch) * com.shatteredpixel.shatteredpixeldungeon.fork.abyss.Abyss.mult(ch) * com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush.mult(ch) * ascensionModifier(ch);
+		return ForkHooks.statMulti(ch) * ascensionModifier(ch);
 	}
 
 	private static float ascensionModifier(Char ch){

@@ -20,8 +20,8 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon;
-
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
+
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Amok;
@@ -44,10 +44,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ghost;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Imp;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Wandmaker;
-import com.shatteredpixel.shatteredpixeldungeon.fork.ai.HazardAI;
-import com.shatteredpixel.shatteredpixeldungeon.fork.ForkFloor;
-import com.shatteredpixel.shatteredpixeldungeon.fork.ForkWorld;
-import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
 import com.shatteredpixel.shatteredpixeldungeon.items.Amulet;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
@@ -282,8 +278,7 @@ public class Dungeon {
 		Wandmaker.Quest.reset();
 		Blacksmith.Quest.reset();
 		Imp.Quest.reset();
-		ForkQuests.reset(); //fork: fork quests
-		com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.newRun(); //fork: the new regions are on for every new run
+		ForkHooks.resetRun(); //fork: fork quests, and the new regions are on for every new run
 
 		hero = new Hero();
 		hero.live();
@@ -291,9 +286,7 @@ public class Dungeon {
 		Badges.reset();
 		
 		GamesInProgress.selectedClass.initHero( hero );
-		com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial.newRun(); //fork: the tutorial has its own floors
-		com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush.newRun(); //fork: the boss rush starts on its own floors
-		com.shatteredpixel.shatteredpixeldungeon.fork.farewell.Farewell.newRun(); //fork: the hero is seen off before going in
+		ForkHooks.runStarted(); //fork: the farewell, the tutorial and the boss rush have their own floors
 	}
 
 	public static boolean isChallenged( int mask ) {
@@ -381,7 +374,7 @@ public class Dungeon {
 					level = new DeadEndLevel();
 			}
 		} else {
-			level = ForkWorld.branchLevel(depth, branch); //fork: volcanic rifts and echoes
+			level = ForkHooks.branchLevel(depth, branch); //fork: volcanic rifts and echoes
 		}
 
 		//dead end levels get cleared, don't count as generated
@@ -406,7 +399,7 @@ public class Dungeon {
 		Statistics.qualifiedForBossRemainsBadge = false;
 		
 		level.create();
-		ForkFloor.decorate(level); //fork: barrels, oil, floor feelings, fork mobs and loot
+		ForkHooks.decorate(level); //fork: barrels, oil, floor feelings, fork mobs and loot
 		
 		if (branch == 0) Statistics.qualifiedForNoKilling = !bossLevel();
 		Statistics.qualifiedForBossChallengeBadge = false;
@@ -442,16 +435,12 @@ public class Dungeon {
 	}
 	
 	public static boolean shopOnLevel() {
-		//fork: the new regions have a shop on their first floor
-		if (com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.isRegionBranch(branch))
-			return com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.floorOf(depth) == 1;
-		if (com.shatteredpixel.shatteredpixeldungeon.fork.abyss.Abyss.is(branch)) return com.shatteredpixel.shatteredpixeldungeon.fork.abyss.Abyss.shop(depth); //fork
-		if (branch != 0) return false;
+		if (branch != 0) return ForkHooks.shopOnBranch(depth, branch); //fork: shops of the new regions and the Abyss
 		return depth == 6 || depth == 11 || depth == 16;
 	}
 	
 	public static boolean bossLevel() {
-		if (com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.isRegionBranch(branch)) return false; //fork: the new regions' bosses don't seal their floor
+		if (ForkHooks.regionBranch(branch)) return false; //fork: the new regions' bosses don't seal their floor
 		return bossLevel( depth );
 	}
 	
@@ -471,7 +460,7 @@ public class Dungeon {
 
 	public static boolean interfloorTeleportAllowed(){
 		if (Dungeon.level.locked
-				|| com.shatteredpixel.shatteredpixeldungeon.fork.abyss.Abyss.in() || com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.inRegion() //fork: no skipping floors out of the new regions
+				|| ForkHooks.noTeleport() //fork: no skipping floors out of the new regions
 				|| Dungeon.level instanceof MiningLevel || Dungeon.level instanceof VaultLevel
 				|| (Dungeon.hero != null && Dungeon.hero.belongings.getItem(Amulet.class) != null)){
 			return false;
@@ -481,7 +470,7 @@ public class Dungeon {
 	
 	public static void switchLevel( final Level level, int pos ) {
 
-		if (pos == -3) pos = com.shatteredpixel.shatteredpixeldungeon.fork.ForkWorld.linkCell(level); //fork: alternate path's stairs back up
+		if (pos == -3) pos = ForkHooks.linkCell(level); //fork: alternate path's stairs back up
 
 		//Position of -2 specifically means trying to place the hero the exit
 		if (pos == -2){
@@ -500,10 +489,7 @@ public class Dungeon {
 		Dungeon.level = level;
 		hero.pos = pos;
 
-		com.shatteredpixel.shatteredpixeldungeon.fork.regions.ShopRepair.onSwitch(level); //fork: shops missed by older saves
-		com.shatteredpixel.shatteredpixeldungeon.fork.quests.Placement.onSwitch(level); //fork: characters in the way and locks without a solution, in older saves
-		com.shatteredpixel.shatteredpixeldungeon.fork.living.Living.onSwitch(level); //fork: torches, daylight and frozen water
-		com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteMap.onSwitch(level); //fork: the stairs taken and older saves, for the route map
+		ForkHooks.floorSwitched(level); //fork: repairs of older saves, light and water, route map
 
 		if (hero.buff(AscensionChallenge.class) != null){
 			hero.buff(AscensionChallenge.class).onLevelSwitch();
@@ -555,10 +541,10 @@ public class Dungeon {
 	public static boolean posNeeded() {
 		//fork: every region, old or new, is a floor set of its own (ForkRegions.dropDepth)
 		//2 POS each floor set
-		int posLeftThisSet = 2 - (LimitedDrops.STRENGTH_POTIONS.count - (com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.dropDepth() / 5) * 2);
+		int posLeftThisSet = 2 - (LimitedDrops.STRENGTH_POTIONS.count - (ForkHooks.dropDepth() / 5) * 2);
 		if (posLeftThisSet <= 0) return false;
 
-		int floorThisSet = (com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.dropDepth() % 5);
+		int floorThisSet = (ForkHooks.dropDepth() % 5);
 
 		//pos drops every two floors, (numbers 1-2, and 3-4) with a 50% chance for the earlier one each time.
 		int targetPOSLeft = 2 - floorThisSet/2;
@@ -572,20 +558,20 @@ public class Dungeon {
 	public static boolean souNeeded() {
 		int souLeftThisSet;
 		//3 SOU each floor set
-		souLeftThisSet = 3 - (LimitedDrops.UPGRADE_SCROLLS.count - (com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.dropDepth() / 5) * 3);
+		souLeftThisSet = 3 - (LimitedDrops.UPGRADE_SCROLLS.count - (ForkHooks.dropDepth() / 5) * 3);
 		if (souLeftThisSet <= 0) return false;
 
-		int floorThisSet = (com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.dropDepth() % 5);
+		int floorThisSet = (ForkHooks.dropDepth() % 5);
 		//chance is floors left / scrolls left
 		return Random.Int(5 - floorThisSet) < souLeftThisSet;
 	}
 	
 	public static boolean asNeeded() {
 		//1 AS each floor set
-		int asLeftThisSet = 1 - (LimitedDrops.ARCANE_STYLI.count - (com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.dropDepth() / 5));
+		int asLeftThisSet = 1 - (LimitedDrops.ARCANE_STYLI.count - (ForkHooks.dropDepth() / 5));
 		if (asLeftThisSet <= 0) return false;
 
-		int floorThisSet = (com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.dropDepth() % 5);
+		int floorThisSet = (ForkHooks.dropDepth() % 5);
 		//chance is floors left / scrolls left
 		return Random.Int(5 - floorThisSet) < asLeftThisSet;
 	}
@@ -690,7 +676,7 @@ public class Dungeon {
 			Wandmaker	.Quest.storeInBundle( quests );
 			Blacksmith	.Quest.storeInBundle( quests );
 			Imp			.Quest.storeInBundle( quests );
-			ForkQuests.store( quests ); //fork: fork quests
+			ForkHooks.storeQuests( quests ); //fork: fork quests
 			bundle.put( QUESTS, quests );
 			
 			SpecialRoom.storeRoomsInBundle( bundle );
@@ -798,13 +784,13 @@ public class Dungeon {
 				Wandmaker.Quest.restoreFromBundle( quests );
 				Blacksmith.Quest.restoreFromBundle( quests );
 				Imp.Quest.restoreFromBundle( quests );
-				ForkQuests.restore( quests ); //fork: fork quests
+				ForkHooks.restoreQuests( quests ); //fork: fork quests
 			} else {
 				Ghost.Quest.reset();
 				Wandmaker.Quest.reset();
 				Blacksmith.Quest.reset();
 				Imp.Quest.reset();
-				ForkQuests.reset(); //fork: fork quests
+				ForkHooks.resetQuests(); //fork: fork quests
 			}
 			
 			SpecialRoom.restoreRoomsFromBundle(bundle);
@@ -842,7 +828,7 @@ public class Dungeon {
 		
 		hero = null;
 		hero = (Hero)bundle.get( HERO );
-		if (fullLoad) com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.giveBack(); //fork: a scroll or potion whose choice was never made
+		if (fullLoad) ForkHooks.heroLoaded(); //fork: a scroll or potion whose choice was never made
 		
 		depth = bundle.getInt( DEPTH );
 		branch = bundle.getInt( BRANCH );
@@ -867,7 +853,7 @@ public class Dungeon {
 		if (level == null){
 			throw new IOException();
 		} else {
-			com.shatteredpixel.shatteredpixeldungeon.fork.ForkWorld.retrofit(level); //fork: newer stairs on saved floors
+			ForkHooks.retrofit(level); //fork: newer stairs on saved floors
 			return level;
 		}
 	}
@@ -900,7 +886,7 @@ public class Dungeon {
 
 		Hero.preview( info, bundle.getBundle( HERO ) );
 		Statistics.preview( info, bundle );
-		com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.preview( info, bundle, bundle.getInt( BRANCH ), bundle.getIntArray( GENERATED_LEVELS ) ); //fork: floors counted with the new regions
+		ForkHooks.previewRun( info, bundle, bundle.getInt( BRANCH ), bundle.getIntArray( GENERATED_LEVELS ) ); //fork: floors counted with the new regions
 	}
 	
 	public static void fail( Object cause ) {
@@ -908,7 +894,7 @@ public class Dungeon {
 			updateLevelExplored();
 			Statistics.gameWon = false;
 			Rankings.INSTANCE.submit( false, cause );
-			com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLog.finished( false, cause ); //fork: run log
+			ForkHooks.runFinished( false, cause ); //fork: run log
 		}
 	}
 	
@@ -920,7 +906,7 @@ public class Dungeon {
 		hero.belongings.identify();
 
 		Rankings.INSTANCE.submit( true, cause );
-		com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLog.finished( true, cause ); //fork: run log
+		ForkHooks.runFinished( true, cause ); //fork: run log
 	}
 
 	public static void updateLevelExplored(){
@@ -992,7 +978,7 @@ public class Dungeon {
 			}
 		}
 
-		com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllySenses.observe(level); //fork: you always see seasoned allies
+		ForkHooks.observe(level); //fork: you always see seasoned allies
 
 		if (hero.buff(Awareness.class) != null){
 			for (Heap h : level.heaps.valueList()){
@@ -1086,8 +1072,7 @@ public class Dungeon {
 		}
 
 		ch.modifyPassable(passable);
-		HazardAI.modifyPassable(ch, passable); //fork: enemies avoid harmful blobs
-		com.shatteredpixel.shatteredpixeldungeon.fork.zones.LavaWalk.modifyPassable(ch, passable); //fork: lava is no obstacle if fire can't hurt you
+		ForkHooks.modifyPassable(ch, passable); //fork: harmful blobs, and lava if fire can't hurt you
 
 		if (chars) {
 			for (Char c : Actor.chars()) {

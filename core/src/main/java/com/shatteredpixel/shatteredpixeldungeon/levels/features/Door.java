@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.levels.features;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -41,10 +42,7 @@ public class Door {
 			Sample.INSTANCE.play( Assets.Sounds.OPEN );
 		}
 
-		//fork: the crawler slips out of sight
-		if (Dungeon.hero != null && Dungeon.hero.pos == pos){
-			com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.slippedIn( Dungeon.hero, false );
-		}
+		ForkHooks.doorEntered( pos ); //fork: the crawler slips out of sight
 	}
 
 	public static void leave( int pos ) {

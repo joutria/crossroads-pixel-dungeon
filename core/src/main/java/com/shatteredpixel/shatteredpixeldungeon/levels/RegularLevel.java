@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.levels;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Bones;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
@@ -132,7 +133,7 @@ public abstract class RegularLevel extends Level {
 		if (feeling == Feeling.LARGE){
 			standards = (int)Math.ceil(standards * 1.5f);
 		}
-		standards = com.shatteredpixel.shatteredpixeldungeon.fork.living.BigFloors.rooms(standards, feeling); //fork: bigger floors
+		standards = ForkHooks.bigFloorRooms(standards, feeling); //fork: bigger floors
 		for (int i = 0; i < standards; i++) {
 			StandardRoom s;
 			do {
@@ -145,11 +146,7 @@ public abstract class RegularLevel extends Level {
 		if (Dungeon.shopOnLevel())
 			initRooms.add(new ShopRoom());
 
-		//fork: the Tamer's pet shop, on her floor of the main path
-		if (Dungeon.branch == 0
-				&& com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.present(com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.Npc.TAMER)
-				&& Dungeon.depth == com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests.get("floor_tamer"))
-			initRooms.add(new com.shatteredpixel.shatteredpixeldungeon.fork.quests.PetShopRoom());
+		ForkHooks.addPetShop(initRooms); //fork: the Tamer's pet shop
 
 		//force max special rooms and add one more for large levels
 		int specials = specialRooms(feeling == Feeling.LARGE);
@@ -161,13 +158,10 @@ public abstract class RegularLevel extends Level {
 			SpecialRoom s = SpecialRoom.createRoom();
 			if (s instanceof PitRoom) specials++;
 			initRooms.add(s);
-			//fork: a floor with a toxic gas room also has the controls that shut it off
-			if (s instanceof com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.ToxicGasRoom
-					&& com.shatteredpixel.shatteredpixeldungeon.fork.zones.GasControl.on())
-				initRooms.add(new com.shatteredpixel.shatteredpixeldungeon.fork.zones.GasControlRoom());
+			ForkHooks.specialRoomAdded(s, initRooms); //fork: the controls of a toxic gas room
 		}
 		
-		int secrets = SecretRoom.secretsForFloor(com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.visualDepth()); //fork: new regions
+		int secrets = SecretRoom.secretsForFloor(ForkHooks.visualDepth()); //fork: new regions
 		//one additional secret for secret levels
 		if (feeling == Feeling.SECRETS) secrets++;
 		for (int i = 0; i < secrets; i++) {
@@ -225,7 +219,7 @@ public abstract class RegularLevel extends Level {
 		if (feeling == Feeling.LARGE){
 			mobs = (int)Math.ceil(mobs * 1.33f);
 		}
-		return com.shatteredpixel.shatteredpixeldungeon.fork.living.BigFloors.mobs(mobs); //fork: bigger floors
+		return ForkHooks.bigFloorMobs(mobs); //fork: bigger floors
 	}
 	
 	@Override
@@ -398,7 +392,7 @@ public abstract class RegularLevel extends Level {
 		if (feeling == Feeling.LARGE){
 			nItems += 2;
 		}
-		nItems = com.shatteredpixel.shatteredpixeldungeon.fork.living.BigFloors.items(nItems); //fork: bigger floors
+		nItems = ForkHooks.bigFloorItems(nItems); //fork: bigger floors
 		
 		for (int i=0; i < nItems; i++) {
 

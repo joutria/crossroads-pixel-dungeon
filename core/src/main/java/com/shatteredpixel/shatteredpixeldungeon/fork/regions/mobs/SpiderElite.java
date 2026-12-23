@@ -15,10 +15,10 @@ public class SpiderElite extends RegionMob {
 
 	{
 		spriteClass = Sprite.class;
-		HP = HT = 75;
+		HP = HT = 50;
 		defenseSkill = 14;
 		acc = 18;
-		dmgMin = 6; dmgMax = 13;
+		dmgMin = 5; dmgMax = 11;
 		armor = 6;
 		EXP = 15;
 		maxLvl = 14;
@@ -31,7 +31,7 @@ public class SpiderElite extends RegionMob {
 	@Override
 	public int attackProc( Char enemy, int damage ) {
 		damage = super.attackProc(enemy, damage);
-		if (Random.Int(2) == 0) Buff.affect(enemy, Poison.class).extend(4);
+		if (Random.Int(2) == 0) Buff.affect(enemy, Poison.class).extend(3);
 		return damage;
 	}
 

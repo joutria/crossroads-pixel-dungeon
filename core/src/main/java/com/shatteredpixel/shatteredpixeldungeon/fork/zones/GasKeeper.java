@@ -52,7 +52,7 @@ public class GasKeeper extends Mob {
 	}
 
 	private void scale(){
-		HT = 20 + 6*depth;
+		HT = depth < 10 ? 10 + 5*depth : 20 + 6*depth; //gentler while the hero has little gear
 		defenseSkill = 4 + 4*depth/5;
 		EXP = 4 + depth/2;
 		maxLvl = depth + 6;
@@ -60,6 +60,7 @@ public class GasKeeper extends Mob {
 
 	@Override
 	public int damageRoll() {
+		if (depth < 10) return Random.NormalIntRange(1 + depth/3, 3 + depth);
 		return Random.NormalIntRange(1 + depth/2, 5 + depth);
 	}
 

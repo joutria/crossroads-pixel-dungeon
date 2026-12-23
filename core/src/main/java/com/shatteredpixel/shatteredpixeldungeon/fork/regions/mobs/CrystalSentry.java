@@ -27,7 +27,7 @@ public class CrystalSentry extends RegionMob {
 
 	@Override
 	protected void onZap( Char enemy ) {
-		int dmg = Random.NormalIntRange(5, 11);
+		int dmg = zapDamage(5, 11);
 		enemy.damage(dmg, this);
 		if (enemy == Dungeon.hero && !enemy.isAlive()){
 			Dungeon.fail(this);

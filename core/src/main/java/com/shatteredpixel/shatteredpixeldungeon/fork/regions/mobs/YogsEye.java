@@ -27,7 +27,7 @@ public class YogsEye extends RegionMob {
 
 	@Override
 	protected void onZap( Char enemy ) {
-		int dmg = Random.NormalIntRange(22, 34);
+		int dmg = zapDamage(22, 34);
 		enemy.damage(dmg, this);
 		if (enemy == Dungeon.hero && !enemy.isAlive()){
 			Dungeon.fail(this);

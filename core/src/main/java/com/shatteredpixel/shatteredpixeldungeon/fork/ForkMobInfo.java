@@ -44,7 +44,11 @@ public class ForkMobInfo {
 		}
 		append(sb, com.shatteredpixel.shatteredpixeldungeon.fork.living.LootBearer.note(mob));
 		float over = com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkOverlevel.mult(mob);
-		if (over > 1f){
+		float region = com.shatteredpixel.shatteredpixeldungeon.fork.regions.RegionStrength.mult(mob);
+		if (region > 1f && region >= over){
+			append(sb, Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.regions.RegionStrength.class,
+					"note", Math.round((region - 1f) * 100)));
+		} else if (over > 1f){
 			append(sb, Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkOverlevel.class,
 					"note", Math.round((over - 1f) * 100)));
 		}

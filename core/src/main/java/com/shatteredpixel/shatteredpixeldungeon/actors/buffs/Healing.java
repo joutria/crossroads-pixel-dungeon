@@ -51,7 +51,9 @@ public class Healing extends Buff {
 	public boolean act(){
 
 		if (target.HP < target.HT) {
+			int healed = target.HP; //fork: run log
 			target.HP = Math.min(target.HT, target.HP + healingThisTick());
+			com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLog.healed( target, "healing", target.HP - healed ); //fork: run log
 
 			if (target.HP == target.HT && target instanceof Hero) {
 				((Hero) target).resting = false;

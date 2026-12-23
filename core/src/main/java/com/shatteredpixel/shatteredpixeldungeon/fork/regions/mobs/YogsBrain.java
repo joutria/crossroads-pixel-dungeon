@@ -28,7 +28,7 @@ public class YogsBrain extends RegionMob {
 
 	@Override
 	protected void onZap( Char enemy ) {
-		int dmg = Random.NormalIntRange(20, 30);
+		int dmg = zapDamage(20, 30);
 		enemy.damage(dmg, this);
 		if (enemy.isAlive()) Buff.prolong(enemy, Vertigo.class, 3f);
 		if (enemy == Dungeon.hero && !enemy.isAlive()){

@@ -9,6 +9,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Poison;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SparkParticle;
 import com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.BladeOil;
+import com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLog;
 import com.shatteredpixel.shatteredpixeldungeon.fork.elements.ElementWeakness;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
@@ -275,6 +276,11 @@ public class Sockets {
 		return Math.min(80, 10 * strength + 5 + (resonance ? 15 : 0));
 	}
 
+	//weapon: how much of the damage an amethyst gives back when it triggers
+	public static int healPct( int strength, boolean resonance ){
+		return Math.min(25, 5 * strength * (resonance ? 2 : 1));
+	}
+
 	public static int attackProc( Hero hero, Char enemy, int damage ){
 		if (enemy == null) return damage;
 		Item w = hero.belongings.weapon();
@@ -314,8 +320,10 @@ public class Sockets {
 				break;
 			case AMETHYST:
 				if (attacker.HP < attacker.HT){
-					int heal = Math.max(1, Math.round(damage * Math.min(0.5f, 0.1f * s * mult)));
+					int heal = Math.max(1, Math.round(damage * healPct(s, resonance) / 100f));
+					int before = attacker.HP;
 					attacker.HP = Math.min(attacker.HT, attacker.HP + heal);
+					RunLog.healed(attacker, "amethyst", attacker.HP - before);
 					if (attacker.sprite != null) attacker.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(heal));
 				}
 				break;
@@ -380,7 +388,7 @@ public class Sockets {
 		int chance = Math.round(procChance(s) * share);
 		switch (k){
 			case SAPPHIRE: return Messages.get(Sockets.class, key, chance, (1 + 2 * s) * mult);
-			case AMETHYST: return Messages.get(Sockets.class, key, chance, Math.round(Math.min(50, 10 * s * mult)));
+			case AMETHYST: return Messages.get(Sockets.class, key, chance, healPct(s, res));
 			//resonance adds something of its own to these, told only when it applies
 			default:       return Messages.get(Sockets.class, res ? key + "_res" : key, chance);
 		}

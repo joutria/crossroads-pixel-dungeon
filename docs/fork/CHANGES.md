@@ -521,3 +521,16 @@ Items that wink at famous games, with our own names and drawings (never the orig
   the least upgraded items first (`ForkRecipes.choose`), and the line above the slots says what is missing. Unidentified items
   of a specific kind are never picked. Holding an item, or tapping a recipe you have nothing for, shows its description.
 - The guide next to the pot (wide screens) keeps its scroll position when the pot changes.
+
+## Balance patch and run log (asked by Jose 2026-12-23: "un parche de buffs y nerfs", decided with data)
+- `fork/regions/RegionStrength`: common enemies are 1.25 to 1.7 times stronger from floor 11 on, by region. It and
+  `ForkOverlevel` do not add up, the larger one counts (`ForkOverlevel.withRegion`, in `AscensionChallenge.statModifier`).
+  Not for bosses, mini-bosses, the boss rush or the ascent; half for the new regions' mid-tier enemies. Enemies already on
+  saved floors get their health when loaded (`Mob` bundle key `fork_region_strength`). Switch REGION_STRENGTH.
+- The new regions' casters (`RegionMob.zapDamage`) follow the modifier too, like SPD's.
+- Amethyst in a weapon heals half as much (`Sockets.healPct`, at most 25%). `SpiderElite` and, above depth 10,
+  `GasKeeper` have less health and damage.
+- `fork/report/RunLog`: notes of each floor, saved with the run, last 10 finished runs in `fork_run_logs.dat`.
+  `WndRunLog` shows, copies and shares them. Switch RUN_LOG. `RunLogSender` can send them to a public form after asking
+  the player; it does nothing while its address is empty.
+- Why these numbers, the log's format and how to measure again: `docs/fork/BALANCE.md`.

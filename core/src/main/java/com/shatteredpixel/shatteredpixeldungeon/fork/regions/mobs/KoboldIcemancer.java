@@ -30,7 +30,7 @@ public class KoboldIcemancer extends RegionMob {
 
 	@Override
 	protected void onZap( Char enemy ) {
-		int dmg = Random.NormalIntRange(10, 18);
+		int dmg = zapDamage(10, 18);
 		enemy.damage(dmg, this);
 		if (enemy.isAlive()) Buff.affect(enemy, Chill.class, 4f);
 		if (enemy == Dungeon.hero && !enemy.isAlive()){

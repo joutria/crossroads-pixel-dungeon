@@ -112,6 +112,10 @@ public class WndGame extends Window {
 			addButton( report );
 		}
 
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings.on(com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings.Feature.RUN_LOG)){
+			addButton( com.shatteredpixel.shatteredpixeldungeon.fork.report.WndRunLog.button(this) ); //fork: notes of this run
+		}
+
 		// Main menu
 		addButton(curBtn = new RedButton(Messages.get(this, "menu")) {
 			@Override

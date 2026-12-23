@@ -193,6 +193,7 @@ public abstract class Mob extends Char {
 		bundle.put( SEEN, enemySeen );
 		bundle.put( TARGET, target );
 		bundle.put( MAX_LVL, maxLvl );
+		com.shatteredpixel.shatteredpixeldungeon.fork.regions.RegionStrength.store( bundle ); //fork: stronger regions
 
 		if (enemy != null) {
 			bundle.put(ENEMY_ID, enemy.id() );
@@ -245,6 +246,7 @@ public abstract class Mob extends Char {
 		target = bundle.getInt( TARGET );
 
 		maxLvl = bundle.getInt(MAX_LVL);
+		com.shatteredpixel.shatteredpixeldungeon.fork.regions.RegionStrength.restore( this, bundle ); //fork: stronger regions
 
 		if (bundle.contains(ENEMY_ID)) {
 			enemyID = bundle.getInt(ENEMY_ID);

@@ -88,6 +88,7 @@ public class Regeneration extends Buff {
 
 				if (partialRegen >= 1) {
 					target.HP += (int)partialRegen;
+					com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLog.healed( target, "rest", (int)partialRegen ); //fork: run log
 					partialRegen -= (int)partialRegen;
 					if (target.HP >= regencap()) {
 						target.HP = regencap();

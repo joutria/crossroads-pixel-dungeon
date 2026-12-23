@@ -320,6 +320,8 @@ public class TitleScene extends PixelScene {
 			add(new WndVictoryCongrats());
 		}
 
+		com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLogSender.atTitle(this); //fork: anonymous run logs
+
 		fadeIn();
 	}
 

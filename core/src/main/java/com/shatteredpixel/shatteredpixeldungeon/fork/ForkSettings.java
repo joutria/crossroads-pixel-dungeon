@@ -180,6 +180,11 @@ public class ForkSettings extends GameSettings {
 		//enemies you have outgrown (hero level well past theirs) get tougher
 		OVERLEVEL_MOBS  ( "overlevel_mobs", true, Group.ENEMIES ),
 
+		//enemies from floor 11 on are stronger, to match what the extra regions give the hero
+		REGION_STRENGTH ( "region_strength", true, Group.ENEMIES ),
+		//notes on every floor of the run, kept on the device, to balance the game with
+		RUN_LOG         ( "run_log",        true, Group.INTERFACE ),
+
 		//seven weapons from Renewed PD
 		RENEWED_WEAPONS ( "renewed_weapons", true, Group.GEAR ),
 		//culling, initializing and binding weapons; melding and charging armor

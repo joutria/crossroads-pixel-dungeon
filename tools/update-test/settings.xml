@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="version" value="937" />
+    <boolean name="intro" value="false" />
+    <boolean name="music" value="false" />
+</map>

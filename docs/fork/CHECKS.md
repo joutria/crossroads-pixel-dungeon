@@ -12,6 +12,7 @@ They need neither Android nor a screen, and take about a minute:
   Each floor is made, entered, saved to disk and loaded again. It fails on any exception, also those the game
   catches, on stairs that lead nowhere, on a floor that changes when it is loaded or is never finished, and if the way down stops
   having 51 floors.
+- **StraysTest** checks who comes down the stairs with the hero, and that the rivals piled up in older saves go away.
 - **TextsTest** reads the compiled game for the text keys the code asks for, asks every item, creature, trap,
   plant and visible buff for its name and description, and compares `custom.properties` with
   `custom_es.properties` (same keys, same `%s` and `%d`). Keys built while playing can only be seen if they

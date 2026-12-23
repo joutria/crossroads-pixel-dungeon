@@ -57,6 +57,7 @@ public class Rival extends DirectableAlly {
 	private Item taken;      //what they got before you
 	private Item sale;       //what they offer
 	private int hiredOn = 0;    //the floor they were hired for
+	private int home = 0;       //the floor they were made on, 0 in saves up to v2.0
 
 	private static boolean on(){
 		return ForkSettings.on(ForkSettings.Feature.RIVAL) && ForkSettings.on(ForkSettings.Feature.QUESTS);
@@ -103,9 +104,45 @@ public class Rival extends DirectableAlly {
 		level.mobs.add(r);
 	}
 
+	private static int healthAt( int depth ){
+		return 25 + 8 * depth;
+	}
+
+	/**
+	 * Up to v2.0 rivals followed the hero down the stairs without being hired, and piled up. Leaves only the one
+	 * who belongs to this floor, and nobody once the rival is dead. Runs before those who come along arrive.
+	 */
+	static void sendStraysAway( Level level ){
+		Rival stays = null;
+		for (Mob m : level.mobs.toArray(new Mob[0])){
+			if (!(m instanceof Rival)) continue;
+			Rival r = (Rival) m;
+			if (r.alignment == Alignment.ALLY && r.hiredOn != here()) continue; //says goodbye on their first turn
+			if (r.alignment != Alignment.ALLY && !r.belongsHere()) level.mobs.remove(r);
+			else if (stays == null) stays = r;
+			else if (r.closerToHome(stays)){
+				level.mobs.remove(stays);
+				stays = r;
+			} else level.mobs.remove(r);
+		}
+		if (stays != null && stays.home == 0) stays.home = here();
+	}
+
+	private boolean belongsHere(){
+		if (ForkQuests.get(STATE) == DEAD) return false;
+		return home == 0 ? floorHere() : home == here();
+	}
+
+	//somebody hired goes first; in older saves only their health tells on which floor they were made
+	private boolean closerToHome( Rival other ){
+		if ((alignment == Alignment.ALLY) != (other.alignment == Alignment.ALLY)) return alignment == Alignment.ALLY;
+		return Math.abs(HT - healthAt(Dungeon.depth)) < Math.abs(other.HT - healthAt(Dungeon.depth));
+	}
+
 	public void setup(){
 		int d = Dungeon.scalingDepth();
-		HP = HT = 25 + 8 * d;
+		home = here();
+		HP = HT = healthAt(d);
 		defenseSkill = 5 + d;
 		do {
 			sale = Generator.random(Random.oneOf(Generator.Category.WEAPON, Generator.Category.ARMOR,
@@ -320,6 +357,7 @@ public class Rival extends DirectableAlly {
 		b.put("taken", taken);
 		b.put("sale", sale);
 		b.put("hired_on", hiredOn);
+		b.put("home", home);
 		b.put("side", alignment.name());
 		b.put("defense", defenseSkill);
 	}
@@ -330,6 +368,7 @@ public class Rival extends DirectableAlly {
 		taken = (Item) b.get("taken");
 		sale = (Item) b.get("sale");
 		hiredOn = b.getInt("hired_on");
+		home = b.getInt("home");
 		if (b.contains("side")) alignment = Alignment.valueOf(b.getString("side"));
 		defenseSkill = b.getInt("defense");
 	}

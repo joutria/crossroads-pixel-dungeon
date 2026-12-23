@@ -58,6 +58,7 @@ public class Living {
 
 	//Dungeon.switchLevel, before the floor's actors start: new floors and floors from older saves
 	public static void onSwitch( Level level ){
+		Rival.sendStraysAway(level); //on any floor, they also followed into side areas
 		if (!mainFloor(level)) return;
 		LightSpots.place(level);
 		BossLegacy.freeze(level);

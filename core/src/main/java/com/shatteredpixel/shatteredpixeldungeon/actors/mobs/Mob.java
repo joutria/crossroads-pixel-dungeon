@@ -1804,7 +1804,8 @@ public abstract class Mob extends Char {
 		heldAllies.clear();
 		for (Mob mob : level.mobs.toArray( new Mob[0] )) {
 			//preserve directable allies or empowered intelligent allies no matter where they are
-			if (mob instanceof DirectableAlly
+			//fork: only while they are allies, a rival or a lost adventurer nobody hired stays on their floor
+			if ((mob instanceof DirectableAlly && mob.alignment == Alignment.ALLY)
 				|| (mob.intelligentAlly && PowerOfMany.getPoweredAlly() == mob)) {
 				if (mob instanceof DirectableAlly) {
 					((DirectableAlly) mob).clearDefensingPos();

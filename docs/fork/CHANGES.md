@@ -389,7 +389,8 @@ Ideas only: no art, text or code comes from those games. Code in `fork/living/`,
 - `FloorWeather`, `LightSpots` (torches and sunbeams), `FloorEvents` (herd, plague nest, shop raid; at most one per
   region), `TwinAltar` (once per run), `BossLegacy` (choice after each boss, for the next region).
 - `LootBearer` (enemies using floor loot), `BeastBait`, `FriendlyFire` (cunning enemies spare their own side),
-  `Factions` (reputation and truces), `Rival` (trade, hire or fight).
+  `Factions` (reputation and truces), `Rival` (trade, hire or fight; stays on its floor unless
+  hired, `sendStraysAway` clears the ones that piled up in saves up to v2.0).
 - Oath PENANCE and perks WILDFIRE, RIPOSTE and SHOCKWAVE; the heirloom tells its owner's story; the fallen echo marks
   the species that killed the last hero.
 - Dev menu: `DevLiving` has a button for each of the events and characters.

@@ -37,6 +37,8 @@ jobs:
           mkdir apks
           cp android/build/outputs/apk/release/*.apk apks/new.apk
           gh release download --repo "$GITHUB_REPOSITORY" --pattern crossroads-pixel-dungeon.apk --output apks/published.apk
+          ./gradlew --no-daemon android:assembleRelease -Pplay -PforkBuild=${{ github.run_number }}
+          cp android/build/outputs/apk/release/*unsigned.apk apks/play.apk
           ls -l apks
       - uses: actions/upload-artifact@v7
         with:
@@ -71,4 +73,4 @@ jobs:
           profile: pixel_2
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
-          script: SHOTS=1 bash tools/update-test/run.sh apks/published.apk apks/new.apk
+          script: SHOTS=1 bash tools/update-test/run.sh apks/published.apk apks/new.apk apks/play.apk

@@ -1330,7 +1330,7 @@ apagado: se activa en "Contenido nuevo", en el menú principal.
   enganches de una línea marcados con `//fork:`, para que las actualizaciones de SPD den pocos conflictos.
   Los interruptores de cada función están en `fork/ForkSettings.java`, los textos en
   `core/src/main/assets/messages/custom/` y los sprites en `core/src/main/assets/custom/`.
-- **Firma del APK:** qué clave se usa y cómo se cambia, en [docs/fork/SIGNING.md](docs/fork/SIGNING.md).
+- **Firma del APK:** la versión de GitHub y la de Google Play, y la clave de cada una, en [docs/fork/SIGNING.md](docs/fork/SIGNING.md).
 - **Actualizar a una nueva versión de SPD:** se fusionan las etiquetas de versión oficiales (`v4.1.0`, ...)
   con `tools/sync-upstream.sh`. Pasos en [docs/fork/UPDATING.md](docs/fork/UPDATING.md).
 - **Compilar:** cada push genera un APK y la versión de PC con GitHub Actions (`.github/workflows/build-apk.yml`

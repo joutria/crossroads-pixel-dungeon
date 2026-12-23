@@ -3,7 +3,7 @@
 #   sign-apk.sh in.apk out.apk private.p12
 # The password of private.p12 is read from FORK_KEY_PASSWORD. Needs the Android build tools (ANDROID_HOME).
 # Android 9 and newer check the private key. Android 5 to 8 don't know about key changes: they get the old signature.
-# See docs/fork/SIGNING.md.
+# Not used for the published APK, only by the test of a possible change of key. See docs/fork/SIGNING.md.
 set -euo pipefail
 in=$1 out=$2 key=$3
 root=$(cd "$(dirname "$0")/../.." && pwd)

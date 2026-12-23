@@ -17,9 +17,11 @@ android {
     //fork: build number of the CI run (-PforkBuild=N), used by the self-updater. 0 for local builds.
     def forkBuild = (project.findProperty('forkBuild') ?: '0').toString().toInteger()
 
-    //fork: the first key of the fork. It is public, so it protects nothing by itself: the published APK is
-    // signed again with the private key by tools/signing/sign-apk.sh, see docs/fork/SIGNING.md.
-    // Keep this one: phones that have a build signed with it need it to accept the change of key.
+    //fork: -Pplay makes the version for Google Play: another package, no self-updater, and not signed here
+    // because it uses the private key, see docs/fork/SIGNING.md.
+    def play = project.hasProperty('play')
+
+    //fork: the key of the APK on GitHub. It is public, but it can't change: phones only accept updates signed with it.
     signingConfigs {
         fork {
             storeFile file('fork-signing.keystore')
@@ -30,9 +32,10 @@ android {
     }
     defaultConfig {
         manifestPlaceholders = [appName:appName]
-        applicationId appPackageName
+        applicationId play ? appPlayPackageName : appPackageName //fork: play
 
-        versionCode appVersionCode
+        //fork: Google Play wants a higher number in every upload, the game itself keeps using SPD's
+        versionCode play ? appVersionCode * 100000 + forkBuild : appVersionCode
         versionName appVersionName
 
         minSdkVersion appAndroidMinSDK
@@ -40,6 +43,8 @@ android {
 
         buildConfigField "String", "EMAIL", '"' + appDevEmail + '"'
         buildConfigField "int", "FORK_BUILD", forkBuild.toString() //fork
+        buildConfigField "boolean", "PLAY", play.toString() //fork
+        buildConfigField "int", "GAME_VERSION_CODE", appVersionCode.toString() //fork
     }
 
     buildTypes {
@@ -53,9 +58,9 @@ android {
             }
         }
         release {
-            applicationIdSuffix ".indev" //fork: the package every player already has, another one would lose their saves
+            if (!play) applicationIdSuffix ".indev" //fork: the package every player already has, another one would lose their saves
             versionNameSuffix forkBuild > 0 ? "-b" + forkBuild : "" //fork: show build number
-            signingConfig signingConfigs.fork //fork
+            signingConfig play ? null : signingConfigs.fork //fork
 
             //These lines enable R8, which is a code shrinker/optimizer/obfuscator.
             //This makes release APKs smaller and more efficient, but also makes debugging trickier
@@ -76,6 +81,7 @@ android {
         main {
             jniLibs.srcDirs = ['libs']
         }
+        if (play) release.manifest.srcFile 'src/play/AndroidManifest.xml' //fork
     }
 }
 

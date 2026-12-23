@@ -92,6 +92,8 @@ public class AndroidLauncher extends AndroidApplication {
 				Game.versionCode = 0;
 			}
 
+			if (BuildConfig.PLAY) Game.versionCode = BuildConfig.GAME_VERSION_CODE; //fork: saves compare it with SPD's
+
 			String installer;
 			try {
 				if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R){
@@ -129,7 +131,7 @@ public class AndroidLauncher extends AndroidApplication {
 			}
 
 			//if we were installed by a known 3rd party appstore that auto-updates, disable update checking
-			if (UpdateImpl.supportsUpdates()
+			if (UpdateImpl.supportsUpdates() && !BuildConfig.PLAY //fork: Google Play brings its own updates
 					&& !installer.contains("fdroid") && !installer.contains("com.looker.droidify") && !installer.contains("com.uptodown")) {
 				Updates.service = UpdateImpl.getUpdateService();
 				ForkUpdateHook.install(this); //fork: self-updater for the fork's APK builds

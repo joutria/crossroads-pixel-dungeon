@@ -1320,7 +1320,8 @@ Guarda las partidas en una carpeta propia ("Shattered Pixel Dungeon INDEV", el n
 Un botón "Dev menu" en el menú de partida para probar cosas: crear objetos y enemigos, colocar gases y
 elementos, modo dios, curar, subir de nivel, revelar el mapa, teletransportarse y saltar a cualquier piso.
 Su buscador encuentra cualquier cosa por nombre, tema o tipo: "contra veneno", "varita hielo", "enemigos inmunes al fuego".
-Viene activado en las versiones de prueba (debug) y desactivado en las versiones finales (release).
+Viene activado en la versión de PC y para quien ya jugaba en Android antes de la v1.10.8. En instalaciones nuevas está
+apagado: se activa en "Contenido nuevo", en el menú principal.
 
 ### El código
 
@@ -1329,6 +1330,7 @@ Viene activado en las versiones de prueba (debug) y desactivado en las versiones
   enganches de una línea marcados con `//fork:`, para que las actualizaciones de SPD den pocos conflictos.
   Los interruptores de cada función están en `fork/ForkSettings.java`, los textos en
   `core/src/main/assets/messages/custom/` y los sprites en `core/src/main/assets/custom/`.
+- **Firma del APK:** qué clave se usa y cómo se cambia, en [docs/fork/SIGNING.md](docs/fork/SIGNING.md).
 - **Actualizar a una nueva versión de SPD:** se fusionan las etiquetas de versión oficiales (`v4.1.0`, ...)
   con `tools/sync-upstream.sh`. Pasos en [docs/fork/UPDATING.md](docs/fork/UPDATING.md).
 - **Compilar:** cada push genera un APK y la versión de PC con GitHub Actions (`.github/workflows/build-apk.yml`

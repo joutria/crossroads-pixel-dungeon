@@ -1,4 +1,4 @@
-# Builds a debug APK on every push and pull request, and on demand.
+# Builds the release APK on every push and pull request, and on demand.
 # Download it from the run's "Artifacts" section in the Actions tab.
 #
 # fork: every push to master is also published as a GitHub Release tagged "build-N"
@@ -6,6 +6,7 @@
 # the latest release from the title screen and offers to download and install it.
 # Stable link for friends:
 #   https://github.com/joutria/crossroads-pixel-dungeon/releases/latest/download/crossroads-pixel-dungeon.apk
+# The published APK is signed with the private key kept in this repository's secrets, see docs/fork/SIGNING.md.
 # The APK is also attached under its old name, so links shared before the rename keep working.
 name: Build Android APK
 
@@ -15,7 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
@@ -31,23 +32,61 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
-      - name: Build debug APK
-        run: ./gradlew --no-daemon android:assembleDebug -PforkBuild=${{ github.run_number }}
+      - name: Build release APK
+        run: ./gradlew --no-daemon android:assembleRelease -PforkBuild=${{ github.run_number }}
 
       - uses: actions/upload-artifact@v7
         with:
-          name: debug-apk-${{ github.sha }}
-          path: android/build/outputs/apk/debug/*.apk
+          name: apk-${{ github.sha }}
+          path: android/build/outputs/apk/release/*.apk
           if-no-files-found: error
 
+      # turns the line numbers of a crash report back into the real ones
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mapping-${{ github.run_number }}
+          path: android/build/outputs/mapping/release/mapping.txt
+
+  # apart from the build, so that nothing but the signing script runs next to the private key
+  publish:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: apk-${{ github.sha }}
+          path: apk
+
+      # Until android/private-key.sha256 exists, builds go out with the first key. Once it does, a build that is
+      # not signed with exactly that key is never published: phones would refuse it.
+      - name: Sign
+        env:
+          FORK_KEY_P12: ${{ secrets.FORK_KEY_P12 }}
+          FORK_KEY_PASSWORD: ${{ secrets.FORK_KEY_PASSWORD }}
+        run: |
+          set -o pipefail
+          if [ ! -f android/private-key.sha256 ]; then
+            cp apk/*.apk crossroads-pixel-dungeon.apk
+            exit 0
+          fi
+          key="$RUNNER_TEMP/private.p12"
+          trap 'rm -f "$key"' EXIT
+          (umask 077; printf '%s' "$FORK_KEY_P12" | base64 -d > "$key")
+          tools/signing/sign-apk.sh apk/*.apk crossroads-pixel-dungeon.apk "$key" | tee certs.txt
+          grep -qi "certificate SHA-256 digest: $(tr -d '[:space:]' < android/private-key.sha256)" certs.txt
+
       - name: Publish release for the in-game updater
-        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
         env:
           GH_TOKEN: ${{ github.token }}
           BUILD: ${{ github.run_number }}
           COMMIT_MSG: ${{ github.event.head_commit.message }}
         run: |
-          cp android/build/outputs/apk/debug/*.apk crossroads-pixel-dungeon.apk
           cp crossroads-pixel-dungeon.apk shattered-pixel-dungeon-fork.apk
           {
             printf '%s\n' "$COMMIT_MSG" | head -n 1

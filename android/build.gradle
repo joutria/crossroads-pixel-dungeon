@@ -17,8 +17,9 @@ android {
     //fork: build number of the CI run (-PforkBuild=N), used by the self-updater. 0 for local builds.
     def forkBuild = (project.findProperty('forkBuild') ?: '0').toString().toInteger()
 
-    //fork: every APK is signed with the same committed key, so new builds install over old ones
-    // (the default debug key is regenerated on each CI runner, which made updates impossible).
+    //fork: the first key of the fork. It is public, so it protects nothing by itself: the published APK is
+    // signed again with the private key by tools/signing/sign-apk.sh, see docs/fork/SIGNING.md.
+    // Keep this one: phones that have a build signed with it need it to accept the change of key.
     signingConfigs {
         fork {
             storeFile file('fork-signing.keystore')
@@ -52,6 +53,9 @@ android {
             }
         }
         release {
+            applicationIdSuffix ".indev" //fork: the package every player already has, another one would lose their saves
+            versionNameSuffix forkBuild > 0 ? "-b" + forkBuild : "" //fork: show build number
+            signingConfig signingConfigs.fork //fork
 
             //These lines enable R8, which is a code shrinker/optimizer/obfuscator.
             //This makes release APKs smaller and more efficient, but also makes debugging trickier
@@ -62,7 +66,7 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
 
             dependencies {
-                releaseImplementation project(':services:updates:githubUpdates')
+                releaseImplementation project(':services:updates:forkUpdates') //fork: was githubUpdates
                 releaseImplementation project(':services:news:forkNews') //fork: was shatteredNews
             }
         }

@@ -42,7 +42,7 @@ import com.shatteredpixel.shatteredpixeldungeon.services.updates.ForkUpdates;
 
 import java.io.File;
 
-//fork: wires the fork's self-updater into debug (INDEV) builds.
+//fork: wires the fork's self-updater into the fork's APK.
 // A new build is downloaded in the background with the system DownloadManager while the player keeps
 // playing (ForkUpdateBar draws the progress); the system installer opens only when the player chooses.
 // The download id is kept in SharedPreferences so a finished download survives restarting the game.

@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork;
 
+import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.watabou.utils.DeviceCompat;
 import com.watabou.utils.GameSettings;
 
@@ -334,7 +335,17 @@ public class ForkSettings extends GameSettings {
 		for (Feature f : Feature.values()) set( f, f.defaultOn );
 	}
 
-	//the in-game dev menu: on by default in debug (INDEV) builds, off in release builds
+	//Until v1.10.4 every published APK was a debug build. Whoever played one of those keeps what it had (dev menu,
+	// every hero unlocked) after updating to the release builds; games installed later start without it.
+	private static final String TESTER = PREFIX + "tester";
+
+	//call once at launch, before the welcome screen stores the version for the first time
+	public static void keepTester(){
+		if (!contains( TESTER )) put( TESTER, SPDSettings.version() != 0 );
+		DeviceCompat.tester = getBoolean( TESTER, false );
+	}
+
+	//the in-game dev menu: on by default in debug (INDEV) builds and for testers, off for everybody else
 	private static final String DEV_MENU = PREFIX + "dev_menu";
 
 	public static boolean devMenu(){

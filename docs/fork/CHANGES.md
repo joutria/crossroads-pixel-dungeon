@@ -591,3 +591,18 @@ Items that wink at famous games, with our own names and drawings (never the orig
   made only from SPD's own art. A new kind of well needs a block there and its `welldecor.*` text.
 - `WndInfoCell` names the kind of well and says how to use it. The well of transmutation is now a landmark in the journal, and
   stepping on it opens the backpack to choose the item.
+
+## Badges in constellations (asked by Jose 2026-12-23: like Minecraft's advancements, joined as a constellation)
+- `fork/badges/`: `SkyMap` says where each badge sits and which ones it is joined to, `BadgeSky` draws it in the journal
+  ("Overall" in a run, the whole tab from the main menu). "This run" and the rankings keep SPD's grid.
+- Links are only a guide. Nothing about how badges are earned or saved changed (`badges.dat`, same names), so players keep
+  theirs. A locked badge can be read once a star next to it shines; the first of each constellation always can.
+- **Adding a badge:** a line in `Badges.Badge` (`CUST+n`, next free slot of `badges_custom.png`: 39), its
+  `badges$badge.<name>.title/desc` texts in both languages, and a `star(...)` line in `SkyMap`: position in steps from the
+  center of its constellation (about -2.3 to 2.3) and the badges it is joined to, which must come before it. One without a
+  `star` line shows up in the corner of the unnamed stars. After an SPD update, look there for its new badges.
+- 38 new badges. `ForkBadges.earned` works out most of them every 5 turns from what the run already remembers, so runs in
+  progress get them too. Those that leave no trace call `Badges.validateStory` on the spot: gas panel, temple treasure, snap.
+- `ENDING_USED`, `ENDING_SURFACE`, `SAVED_ALL_RUN`, `SAVED_EVERYONE` and `ALL_HEROES_HOME` have a place, icon and text here, and
+  are granted by the story scenes through `Badges.validateStory`, which can be called again without harm.
+- Several at once (an old run) only show the banner of the first ones; all are named in the log.

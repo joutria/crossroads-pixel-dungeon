@@ -1031,8 +1031,6 @@ public class WndJournal extends WndTabbed {
 		private RedButton btnLocal;
 		private RedButton btnGlobal;
 
-		private RenderedTextBlock title;
-
 		private Component badgesLocal;
 		private Component badgesGlobal;
 
@@ -1070,13 +1068,9 @@ public class WndJournal extends WndTabbed {
 					badgesLocal = new BadgesGrid(false);
 				}
 				add( badgesLocal );
-			} else {
-				title = PixelScene.renderTextBlock(Messages.get(this, "title_main_menu"), 9);
-				title.hardlight(Window.TITLE_COLOR);
-				add(title);
-			}
+			} //fork: without a run the sky has its own title
 
-			badgesGlobal = new BadgesGrid(true);
+			badgesGlobal = new com.shatteredpixel.shatteredpixeldungeon.fork.badges.BadgeSky(); //fork: joined in constellations
 			add( badgesGlobal );
 		}
 
@@ -1091,9 +1085,7 @@ public class WndJournal extends WndTabbed {
 				badgesLocal.setRect(x, y + 20, width, height-20);
 				badgesGlobal.setRect( x, y + 20, width, height-20);
 			} else {
-				title.setPos( x + (width - title.width())/2, y + (12-title.height())/2);
-
-				badgesGlobal.setRect( x, y + 14, width, height-14);
+				badgesGlobal.setRect( x, y, width, height );
 			}
 		}
 

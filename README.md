@@ -1195,6 +1195,20 @@ tocarla ves todos sus pasos y un botón para encontrarla en el mapa de rutas.
   <img src="docs/guia/pantallas/notes.png" alt="La lista de misiones del diario, con lo que toca hacer en cada una" width="30%">
 </p>
 
+### Medallas
+
+<p align="center">
+  <img src="docs/guia/pantallas/badges.png" alt="Todas las constelaciones de medallas" width="30%">
+  <img src="docs/guia/pantallas/badges-sword.png" alt="La constelación de la Espada, con cuatro medallas ganadas" width="30%">
+</p>
+
+En el diario, tus medallas forman un cielo de **14 constelaciones**: la Espada para el combate, la Corona para los jefes,
+el Lobo para los aliados, la Encrucijada para los caminos alternos, el Corazón para la gente y la historia... Cada medalla
+enciende su estrella y te enseña qué piden las de alrededor. Las uniones son una guía: puedes ganarlas en cualquier orden.
+
+Arrastra para moverte, pellizca para acercarte o alejarte y toca la **lupa** para ver el cielo entero. Las flechas pasan de
+una constelación a otra.
+
 ## Una mazmorra viva
 
 <p align="center">

@@ -114,7 +114,7 @@ public class AmuletVoice {
 	}
 
 	//everyone whose errand was done in this run and is still alive, as the ends of the "back_" keys
-	static ArrayList<String> helped(){
+	public static ArrayList<String> helped(){
 		ArrayList<String> who = new ArrayList<>();
 		if (finishedAny("ash1", "ash2", "ash3")) who.add("ash");
 		if (finishedAny("hunter1", "hunter2", "hunter3", "hunter4", "hunter5")) who.add("hunter");

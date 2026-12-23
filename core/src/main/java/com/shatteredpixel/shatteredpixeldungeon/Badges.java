@@ -116,6 +116,16 @@ public class Badges {
 		GAMES_PLAYED_1              ( 23, BadgeType.GLOBAL ),
 		HIGH_SCORE_1                ( 24 ),
 
+		//fork
+		ZONE_FOUND                  ( CUST+1 ),
+		GAS_SHUT                    ( CUST+2 ),
+		REGION_FOUND                ( CUST+3 ),
+		ALLY_1                      ( CUST+4 ),
+		CAPTIVE_FREED               ( CUST+5 ),
+		GEM_SOCKETED                ( CUST+6 ),
+		PEOPLE_1                    ( CUST+7 ),
+		ERRAND_DONE                 ( CUST+8 ),
+
 		//silver
 		NO_MONSTERS_SLAIN           ( 32 ),
 		BOSS_SLAIN_REMAINS          ( 33 ),
@@ -150,6 +160,20 @@ public class Badges {
 		GAMES_PLAYED_2              ( 56, BadgeType.GLOBAL ),
 		HIGH_SCORE_2                ( 57 ),
 
+		//fork
+		ZONE_BOSS                   ( CUST+9 ),
+		REGION_BOSS                 ( CUST+10 ),
+		TEMPLE_CLEARED              ( CUST+11 ),
+		ABYSS_1                     ( CUST+12 ),
+		ALLY_2                      ( CUST+13 ),
+		ALLY_GEARED                 ( CUST+14 ),
+		ALLY_PACK                   ( CUST+15 ),
+		MERCENARY_HIRED             ( CUST+16 ),
+		GEM_RESONANCE               ( CUST+17 ),
+		UNIQUE_FOUND                ( CUST+18 ),
+		PEOPLE_2                    ( CUST+19 ),
+		OATH_KEPT                   ( CUST+20 ),
+
 		//gold
 		ENEMY_HAZARDS               ( 64 ),
 		PIRANHAS                    ( 65 ),
@@ -179,6 +203,29 @@ public class Badges {
 		RESEARCHER_3                ( 85, BadgeType.JOURNAL ),
 		GAMES_PLAYED_3              ( 86, BadgeType.GLOBAL ),
 		HIGH_SCORE_3                ( 87 ),
+
+		//fork
+		ZONE_FOUND_CISTERNS,
+		ZONE_FOUND_QUARANTINE,
+		ZONE_FOUND_VOLCANIC,
+		ZONE_FOUND_COLD,
+		ZONE_FOUND_VEIL,
+		ALL_ZONES                   ( CUST+21, BadgeType.GLOBAL ),
+		REGION_FOUND_SPIDERS,
+		REGION_FOUND_EARTH,
+		REGION_FOUND_ICE,
+		REGION_FOUND_NECRO,
+		REGION_FOUND_GUTS,
+		ALL_REGIONS                 ( CUST+22, BadgeType.GLOBAL ),
+		RIVAL_BOSS_SLAIN            ( CUST+23 ),
+		ECHO_BOSS_SLAIN             ( CUST+24 ),
+		ABYSS_2                     ( CUST+25 ),
+		ALLY_3                      ( CUST+26 ),
+		DRAGON_ALLY                 ( CUST+27 ),
+		GAUNTLET_FORGED             ( CUST+28 ),
+		UNIQUE_GROWN                ( CUST+29 ),
+		TRINKET_REFORGED            ( CUST+30 ),
+		MISSION_DONE                ( CUST+31 ),
 
 		//platinum
 		MANY_BUFFS                  ( 96 ),
@@ -217,6 +264,13 @@ public class Badges {
 		HIGH_SCORE_4                ( 110 ),
 		CHAMPION_1                  ( 111 ),
 
+		//fork. The endings and those saved are granted by the story, see validateStory
+		ABYSS_3                     ( CUST+32 ),
+		GAUNTLET_SNAP               ( CUST+33 ),
+		ENDING_USED                 ( CUST+34 ),
+		ENDING_SURFACE              ( CUST+35 ),
+		SAVED_ALL_RUN               ( CUST+36 ),
+
 		//diamond
 		PACIFIST_ASCENT             ( 120 ),
 		TAKING_THE_MICK             ( 121 ), //This might be the most obscure game reference I've made
@@ -225,7 +279,10 @@ public class Badges {
 		GAMES_PLAYED_5              ( 124, BadgeType.GLOBAL ),
 		HIGH_SCORE_5                ( 125 ),
 		CHAMPION_2                  ( 126 ),
-		CHAMPION_3                  ( 127 );
+		CHAMPION_3                  ( 127 ),
+		//fork
+		SAVED_EVERYONE              ( CUST+37, BadgeType.GLOBAL ),
+		ALL_HEROES_HOME             ( CUST+38, BadgeType.GLOBAL );
 
 		public boolean meta;
 
@@ -992,6 +1049,35 @@ public class Badges {
 		displayBadge(Badge.TUTORIAL);
 	}
 
+	//fork: badges of the story, granted once however often it is called
+	public static void validateStory( Badge badge ){
+		validateFork(java.util.EnumSet.of(badge));
+	}
+
+	//fork: grants those that are still missing. When a run from before they existed brings many at once,
+	//only the first few get their banner
+	public static void validateFork( java.util.Set<Badge> earned ){
+		int banners = 0;
+		boolean places = false;
+		for (Badge badge : earned){
+			if (badge.type == BadgeType.HIDDEN){
+				places |= !isUnlocked(badge);
+				unlock(badge);
+			} else if (badge.type == BadgeType.LOCAL ? local.add(badge) : !isUnlocked(badge)){
+				if (!isUnlocked(badge) && ++banners > 2) announce(badge);
+				else displayBadge(badge);
+			}
+		}
+		if (!places) return;
+		for (Badge all : new Badge[]{ Badge.ALL_ZONES, Badge.ALL_REGIONS }){
+			boolean complete = true;
+			for (String part : com.shatteredpixel.shatteredpixeldungeon.fork.badges.ForkBadges.parts(all)){
+				complete &= isUnlocked(Badge.valueOf(part));
+			}
+			if (complete) displayBadge(all);
+		}
+	}
+
 	public static void validateRatmogrify(){
 		unlock(Badge.FOUND_RATMOGRIFY);
 	}
@@ -1215,12 +1301,19 @@ public class Badges {
 			
 		} else {
 			
-			unlock(badge);
-			
-			GLog.h( Messages.get(Badges.class, "new", badge.title() + " (" + badge.desc() + ")") );
-			GLog.newLine();
+			announce(badge);
 			PixelScene.showBadge( badge );
 		}
+	}
+
+	//fork: split from displayBadge
+	private static void announce( Badge badge ){
+		if (badge.type != BadgeType.JOURNAL && !Dungeon.customSeedText.isEmpty()) return;
+		unlock(badge);
+		com.shatteredpixel.shatteredpixeldungeon.fork.badges.BadgeSky.earned(badge);
+
+		GLog.h( Messages.get(Badges.class, "new", badge.title() + " (" + badge.desc() + ")") );
+		GLog.newLine();
 	}
 	
 	public static boolean isUnlocked( Badge badge ) {
@@ -1276,7 +1369,11 @@ public class Badges {
 			{Badge.RESEARCHER_1, Badge.RESEARCHER_2, Badge.RESEARCHER_3, Badge.RESEARCHER_4, Badge.RESEARCHER_5},
 			{Badge.HIGH_SCORE_1, Badge.HIGH_SCORE_2, Badge.HIGH_SCORE_3, Badge.HIGH_SCORE_4, Badge.HIGH_SCORE_5},
 			{Badge.GAMES_PLAYED_1, Badge.GAMES_PLAYED_2, Badge.GAMES_PLAYED_3, Badge.GAMES_PLAYED_4, Badge.GAMES_PLAYED_5},
-			{Badge.CHAMPION_1, Badge.CHAMPION_2, Badge.CHAMPION_3}
+			{Badge.CHAMPION_1, Badge.CHAMPION_2, Badge.CHAMPION_3},
+			//fork
+			{Badge.ALLY_1, Badge.ALLY_2, Badge.ALLY_3},
+			{Badge.PEOPLE_1, Badge.PEOPLE_2},
+			{Badge.ABYSS_1, Badge.ABYSS_2, Badge.ABYSS_3}
 	};
 
 	//don't show the later badge if the earlier one isn't unlocked
@@ -1415,6 +1512,17 @@ public class Badges {
 				else                                                result += Messages.titleCase(cls.title()) ;
 			}
 
+			return result;
+		}
+
+		//fork
+		String[] parts = com.shatteredpixel.shatteredpixeldungeon.fork.badges.ForkBadges.parts(badge);
+		if (parts != null){
+			for (int i = 0; i < parts.length; i++){
+				//places the player hasn't been to keep their secret
+				result += isUnlocked(Badge.valueOf(parts[i]))
+						? "\n_" + com.shatteredpixel.shatteredpixeldungeon.fork.badges.ForkBadges.partName(badge, i) + "_" : "\n???";
+			}
 			return result;
 		}
 

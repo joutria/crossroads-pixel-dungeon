@@ -68,7 +68,7 @@ public class WndDevElements extends Window {
 		list.setRect(0, 0, WIDTH, height);
 	}
 
-	private static void pickCell( final DevMenu.Element e ){
+	static void pickCell( final DevMenu.Element e ){
 		GameScene.selectCell(new CellSelector.Listener() {
 			@Override
 			public void onSelect( Integer cell ) {

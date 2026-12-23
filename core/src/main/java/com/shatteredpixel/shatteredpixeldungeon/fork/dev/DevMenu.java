@@ -117,7 +117,10 @@ public class DevMenu {
 
 	public static void giveItem( Class<? extends Item> cls ){
 		Item item = Reflection.newInstance(cls);
-		if (item == null) return;
+		if (item != null) giveItem(item);
+	}
+
+	public static void giveItem( Item item ){
 		item.identify();
 		Hero hero = Dungeon.hero;
 		if (item instanceof Gold){

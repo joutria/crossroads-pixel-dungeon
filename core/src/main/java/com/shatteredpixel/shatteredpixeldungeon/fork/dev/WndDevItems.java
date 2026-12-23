@@ -54,7 +54,36 @@ import com.shatteredpixel.shatteredpixeldungeon.items.bombs.RegrowthBomb;
 import com.shatteredpixel.shatteredpixeldungeon.items.bombs.ShrapnelBomb;
 import com.shatteredpixel.shatteredpixeldungeon.items.bombs.SmokeBomb;
 import com.shatteredpixel.shatteredpixeldungeon.items.bombs.WoollyBomb;
+import com.shatteredpixel.shatteredpixeldungeon.items.food.Berry;
+import com.shatteredpixel.shatteredpixeldungeon.items.food.Blandfruit;
+import com.shatteredpixel.shatteredpixeldungeon.items.food.ChargrilledMeat;
+import com.shatteredpixel.shatteredpixeldungeon.items.food.FrozenCarpaccio;
+import com.shatteredpixel.shatteredpixeldungeon.items.food.MeatPie;
+import com.shatteredpixel.shatteredpixeldungeon.items.food.PhantomMeat;
+import com.shatteredpixel.shatteredpixeldungeon.items.food.SmallRation;
+import com.shatteredpixel.shatteredpixeldungeon.items.food.StewedMeat;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.brews.AquaBrew;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.brews.BlizzardBrew;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.brews.CausticBrew;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.brews.InfernalBrew;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.brews.ShockingBrew;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.brews.UnstableBrew;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.ElixirOfAquaticRejuvenation;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.ElixirOfArcaneArmor;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.ElixirOfDragonsBlood;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.ElixirOfFeatherFall;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.ElixirOfHoneyedHealing;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.ElixirOfIcyTouch;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.ElixirOfMight;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.ElixirOfToxicEssence;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.exotic.ExoticPotion;
+import com.shatteredpixel.shatteredpixeldungeon.items.quest.CeremonialCandle;
+import com.shatteredpixel.shatteredpixeldungeon.items.quest.CorpseDust;
+import com.shatteredpixel.shatteredpixeldungeon.items.quest.DarkGold;
+import com.shatteredpixel.shatteredpixeldungeon.items.quest.DwarfToken;
+import com.shatteredpixel.shatteredpixeldungeon.items.quest.Embers;
+import com.shatteredpixel.shatteredpixeldungeon.items.quest.GooBlob;
+import com.shatteredpixel.shatteredpixeldungeon.items.quest.MetalShard;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ExoticScroll;
 import com.shatteredpixel.shatteredpixeldungeon.items.spells.Alchemize;
 import com.shatteredpixel.shatteredpixeldungeon.items.spells.BeaconOfReturning;
@@ -67,6 +96,18 @@ import com.shatteredpixel.shatteredpixeldungeon.items.spells.SummonElemental;
 import com.shatteredpixel.shatteredpixeldungeon.items.spells.TelekineticGrab;
 import com.shatteredpixel.shatteredpixeldungeon.items.spells.UnstableSpell;
 import com.shatteredpixel.shatteredpixeldungeon.items.spells.WildEnergy;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.darts.AdrenalineDart;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.darts.BlindingDart;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.darts.ChillingDart;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.darts.CleansingDart;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.darts.DisplacingDart;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.darts.HealingDart;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.darts.HolyDart;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.darts.IncendiaryDart;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.darts.ParalyticDart;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.darts.PoisonDart;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.darts.RotDart;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.darts.ShockingDart;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
@@ -77,6 +118,8 @@ import com.watabou.utils.Reflection;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Dev menu: every item in the game, grouped by type. Tap an item to get it, identified.
@@ -99,67 +142,95 @@ public class WndDevItems extends Window {
 		grid.addHeader("_" + Messages.get(DevMenu.class, "items_title") + "_", 9, true);
 		grid.addHeader(Messages.get(DevMenu.class, "items_hint"), 6, true);
 
-		addGroup(grid, "cat_weapons", join(Generator.Category.WEP_T1, Generator.Category.WEP_T2,
+		for (Map.Entry<String, ArrayList<Class<?>>> group : groups().entrySet()){
+			addGroup(grid, group.getKey(), group.getValue());
+		}
+
+		grid.setRect(0, 0, width, height);
+	}
+
+	/** Every item the dev menu can give, by category (message key), in display order. */
+	static LinkedHashMap<String, ArrayList<Class<?>>> groups(){
+		LinkedHashMap<String, ArrayList<Class<?>>> out = new LinkedHashMap<>();
+
+		add(out, "cat_weapons", join(Generator.Category.WEP_T1, Generator.Category.WEP_T2,
 				Generator.Category.WEP_T3, Generator.Category.WEP_T4, Generator.Category.WEP_T5));
-		addGroup(grid, "cat_armor", join(Generator.Category.ARMOR));
-		addGroup(grid, "cat_missiles", join(Generator.Category.MIS_T1, Generator.Category.MIS_T2,
+		add(out, "cat_armor", join(Generator.Category.ARMOR));
+		add(out, "cat_missiles", join(Generator.Category.MIS_T1, Generator.Category.MIS_T2,
 				Generator.Category.MIS_T3, Generator.Category.MIS_T4, Generator.Category.MIS_T5));
-		addGroup(grid, "cat_wands", join(Generator.Category.WAND));
-		addGroup(grid, "cat_rings", join(Generator.Category.RING));
-		addGroup(grid, "cat_artifacts", join(Generator.Category.ARTIFACT));
-		addGroup(grid, "cat_trinkets", join(Generator.Category.TRINKET));
+		add(out, "cat_darts", new ArrayList<Class<?>>(Arrays.asList(
+				AdrenalineDart.class, BlindingDart.class, ChillingDart.class, CleansingDart.class,
+				DisplacingDart.class, HealingDart.class, HolyDart.class, IncendiaryDart.class,
+				ParalyticDart.class, PoisonDart.class, RotDart.class, ShockingDart.class)));
+		add(out, "cat_wands", join(Generator.Category.WAND));
+		add(out, "cat_rings", join(Generator.Category.RING));
+		add(out, "cat_artifacts", join(Generator.Category.ARTIFACT));
+		add(out, "cat_trinkets", join(Generator.Category.TRINKET));
 
 		ArrayList<Class<?>> potions = join(Generator.Category.POTION);
 		potions.addAll(ExoticPotion.regToExo.values());
-		addGroup(grid, "cat_potions", potions);
+		add(out, "cat_potions", potions);
+
+		add(out, "cat_elixirs", new ArrayList<Class<?>>(Arrays.asList(
+				ElixirOfHoneyedHealing.class, ElixirOfAquaticRejuvenation.class, ElixirOfArcaneArmor.class,
+				ElixirOfDragonsBlood.class, ElixirOfIcyTouch.class, ElixirOfToxicEssence.class,
+				ElixirOfFeatherFall.class, ElixirOfMight.class, UnstableBrew.class, CausticBrew.class,
+				BlizzardBrew.class, ShockingBrew.class, InfernalBrew.class, AquaBrew.class)));
 
 		ArrayList<Class<?>> scrolls = join(Generator.Category.SCROLL);
 		scrolls.addAll(ExoticScroll.regToExo.values());
-		addGroup(grid, "cat_scrolls", scrolls);
+		add(out, "cat_scrolls", scrolls);
 
-		addGroup(grid, "cat_stones", join(Generator.Category.STONE));
-		addGroup(grid, "cat_seeds", join(Generator.Category.SEED));
-		addGroup(grid, "cat_food", join(Generator.Category.FOOD));
+		add(out, "cat_stones", join(Generator.Category.STONE));
+		add(out, "cat_seeds", join(Generator.Category.SEED));
+		ArrayList<Class<?>> food = join(Generator.Category.FOOD);
+		food.addAll(Arrays.<Class<?>>asList(SmallRation.class, MeatPie.class, StewedMeat.class, ChargrilledMeat.class,
+				FrozenCarpaccio.class, PhantomMeat.class, Berry.class, Blandfruit.class));
+		add(out, "cat_food", food);
 
-		addGroup(grid, "cat_bombs", new ArrayList<Class<?>>(Arrays.asList(
+		add(out, "cat_quest", new ArrayList<Class<?>>(Arrays.asList(
+				CorpseDust.class, Embers.class, CeremonialCandle.class, DarkGold.class, MetalShard.class,
+				DwarfToken.class, GooBlob.class)));
+
+		add(out, "cat_bombs", new ArrayList<Class<?>>(Arrays.asList(
 				Bomb.class, Firebomb.class, FrostBomb.class, FlashBangBomb.class, HolyBomb.class,
 				Noisemaker.class, RegrowthBomb.class, ShrapnelBomb.class, SmokeBomb.class,
 				WoollyBomb.class, ArcaneBomb.class)));
 
-		addGroup(grid, "cat_spells", new ArrayList<Class<?>>(Arrays.asList(
+		add(out, "cat_spells", new ArrayList<Class<?>>(Arrays.asList(
 				PhaseShift.class, TelekineticGrab.class, WildEnergy.class, BeaconOfReturning.class,
 				SummonElemental.class, MagicalInfusion.class, CurseInfusion.class, Alchemize.class,
 				Recycle.class, ReclaimTrap.class, UnstableSpell.class)));
 
-		addGroup(grid, "cat_misc", new ArrayList<Class<?>>(Arrays.asList(
+		add(out, "cat_misc", new ArrayList<Class<?>>(Arrays.asList(
 				Ankh.class, Honeypot.class, TengusMask.class, KingsCrown.class, Torch.class,
 				Stylus.class, ArcaneResin.class, LiquidMetal.class, EnergyCrystal.class)));
 
-		addGroup(grid, "cat_staffs", new ArrayList<Class<?>>(Arrays.asList(com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.Staffs.ALL)));
+		add(out, "cat_staffs", new ArrayList<Class<?>>(Arrays.asList(com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.Staffs.ALL)));
 
-		addGroup(grid, "cat_gear", new ArrayList<Class<?>>(Arrays.asList(com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.all())));
+		add(out, "cat_gear", new ArrayList<Class<?>>(Arrays.asList(com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.all())));
 
 		ArrayList<Class<?>> books = new ArrayList<Class<?>>(Arrays.asList(com.shatteredpixel.shatteredpixeldungeon.fork.items.books.Books.ALL));
 		books.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.VineRope.class);
 		books.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.spells.Barricade.class);
 		books.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.spells.XRay.class);
 		books.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.spells.WeaponEvolution.class);
-		addGroup(grid, "cat_books", books);
+		add(out, "cat_books", books);
 
-		addGroup(grid, "cat_nods", com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.all());
+		add(out, "cat_nods", com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.all());
 
 		ArrayList<Class<?>> pendants = new ArrayList<Class<?>>(Arrays.asList(com.shatteredpixel.shatteredpixeldungeon.fork.items.DragonPendant.ALL));
 		pendants.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.DragonPendant.Five.class);
-		addGroup(grid, "cat_pendants", pendants);
+		add(out, "cat_pendants", pendants);
 
-		addGroup(grid, "cat_mod_bombs", new ArrayList<Class<?>>(Arrays.asList(
+		add(out, "cat_mod_bombs", new ArrayList<Class<?>>(Arrays.asList(
 				com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs.WebBomb.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs.DizzyBomb.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs.ShockBomb.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs.DemolitionBomb.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs.GateCharge.class)));
 
-		addGroup(grid, "cat_alchemy", new ArrayList<Class<?>>(Arrays.asList(
+		add(out, "cat_alchemy", new ArrayList<Class<?>>(Arrays.asList(
 				com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkFoods.FisherStew.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkFoods.CampFeast.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkFoods.CalmTea.class,
@@ -172,12 +243,12 @@ public class WndDevItems extends Window {
 				com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.HolyWater.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.WeatherBottle.class)));
 
-		addGroup(grid, "cat_fork", new ArrayList<Class<?>>(Arrays.asList(
+		add(out, "cat_fork", new ArrayList<Class<?>>(Arrays.asList(
 				EyesOfElder.class, PotionOfMight.class, ScrollOfMagicalInfusion.class, Relic.class,
 				Lantern.class, CeremonialDagger.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoShard.class)));
 
-		addGroup(grid, "cat_fate", new ArrayList<Class<?>>(Arrays.asList(
+		add(out, "cat_fate", new ArrayList<Class<?>>(Arrays.asList(
 				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.Ruby.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.Sapphire.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.Emerald.class,
@@ -195,11 +266,11 @@ public class WndDevItems extends Window {
 				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fish.Cave.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fish.Golden.class)));
 
-		addGroup(grid, "cat_uniques", new ArrayList<Class<?>>(Arrays.asList(
+		add(out, "cat_uniques", new ArrayList<Class<?>>(Arrays.asList(
 				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Uniques.ALL)));
 
 		//fork: items of the borrowed classes, plus Tengu's mask and the crown to pick subclasses and abilities
-		addGroup(grid, "cat_classes", new ArrayList<Class<?>>(Arrays.asList(
+		add(out, "cat_classes", new ArrayList<Class<?>>(Arrays.asList(
 				com.shatteredpixel.shatteredpixeldungeon.items.TengusMask.class,
 				com.shatteredpixel.shatteredpixeldungeon.items.KingsCrown.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.WarHorn.class,
@@ -229,7 +300,11 @@ public class WndDevItems extends Window {
 				com.shatteredpixel.shatteredpixeldungeon.fork.classes.ElvenBow.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.classes.ElvenDagger.class)));
 
-		grid.setRect(0, 0, width, height);
+		return out;
+	}
+
+	private static void add( LinkedHashMap<String, ArrayList<Class<?>>> out, String key, ArrayList<Class<?>> classes ){
+		out.put(key, classes);
 	}
 
 	private static ArrayList<Class<?>> join( Generator.Category... cats ){
@@ -242,19 +317,37 @@ public class WndDevItems extends Window {
 		return out;
 	}
 
+	//unknown potions, scrolls and rings show their real name here without being identified
+	static String name( Item item ){
+		return item.isIdentified() ? item.name() : Messages.get(item, "name");
+	}
+
+	static String info( Item item ){
+		return item.isIdentified() ? item.info() : Messages.get(item, "desc");
+	}
+
+	//says what it is first; taking it is a separate tap
 	@SuppressWarnings("unchecked")
+	static void pick( final Class<?> cls ){
+		Item shown = (Item) Reflection.newInstance(cls);
+		WndDevPick.show(new ItemSprite(shown), name(shown), info(shown),
+				Messages.get(DevMenu.class, "take"), new Runnable() {
+					@Override
+					public void run() {
+						Sample.INSTANCE.play(Assets.Sounds.ITEM);
+						DevMenu.giveItem((Class<? extends Item>) cls);
+					}
+				}, null);
+	}
+
 	private void addGroup( ScrollingGridPane grid, String key, ArrayList<Class<?>> classes ){
 		grid.addHeader("_" + Messages.get(DevMenu.class, key) + ":_");
 		for (final Class<?> cls : classes){
 			if (!Item.class.isAssignableFrom(cls)) continue;
 			Item sample = (Item) Reflection.newInstance(cls);
 			if (sample == null) continue;
-			final Item shown = sample;
-			//unknown potions, scrolls and rings show their real name here without being identified
-			final String name = shown.isIdentified() ? shown.name() : Messages.get(cls, "name");
-			final String info = shown.isIdentified() ? shown.info() : Messages.get(cls, "desc");
 			grid.addItem(new ScrollingGridPane.GridItem(new ItemSprite(sample)){
-				private final DevHover hover = new DevHover(Messages.titleCase(name));
+				private final DevHover hover = new DevHover(Messages.titleCase(name(sample)));
 				{ add(hover); }
 
 				@Override
@@ -266,15 +359,7 @@ public class WndDevItems extends Window {
 				@Override
 				public boolean onClick( float x, float y ) {
 					if (inside(x, y)) {
-						//say what it is first; taking it is a separate tap
-						WndDevPick.show(new ItemSprite(shown), name, info,
-								Messages.get(DevMenu.class, "take"), new Runnable() {
-									@Override
-									public void run() {
-										Sample.INSTANCE.play(Assets.Sounds.ITEM);
-										DevMenu.giveItem((Class<? extends Item>) cls);
-									}
-								}, null);
+						pick(cls);
 						return true;
 					}
 					return false;

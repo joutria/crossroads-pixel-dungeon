@@ -309,20 +309,25 @@ public class RunLog {
 	public static void finished( boolean win, Object cause ){
 		if (!on() || !any()) return;
 		try {
-			ArrayList<String> runs = runs(), sent = sent();
-			String text = text(win ? "won" : "killed by " + name(cause));
-			runs.add(0, text);
-			while (runs.size() > KEEP_RUNS) runs.remove(runs.size() - 1);
-			save(runs, sent);
-			RunLogSender.send();
+			keep(text(win ? "won" : "killed by " + name(cause)));
+			RunLogSender.send(); //never while holding this class' lock: send() takes its own first, then this one
 		} catch (Throwable t){
 			//a run must end well even if its notes can't be written
 			Game.reportException(t);
 		}
 	}
 
+	//The file is also read and written from the network thread, when a run arrives: whoever changes it reads and
+	//saves in one go under this lock, or a run could be lost or sent twice
+	private static synchronized void keep( String text ) throws java.io.IOException {
+		ArrayList<String> runs = runs(), sent = sent();
+		runs.add(0, text);
+		while (runs.size() > KEEP_RUNS) runs.remove(runs.size() - 1);
+		save(runs, sent);
+	}
+
 	//texts, newest first
-	public static ArrayList<String> runs(){
+	public static synchronized ArrayList<String> runs(){
 		return read("runs");
 	}
 

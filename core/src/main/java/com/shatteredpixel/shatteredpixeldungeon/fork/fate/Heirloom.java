@@ -1,6 +1,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.fate;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkFloor;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
@@ -49,6 +50,7 @@ public class Heirloom {
 		b.put(DEPTH, com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth());
 		try {
 			FileUtils.bundleToFile(FILE, b);
+			placed = false; //this one is for the next run
 		} catch (IOException e){
 			//no heirloom this time
 		}
@@ -67,8 +69,10 @@ public class Heirloom {
 			FileUtils.deleteFile(FILE);
 			return;
 		}
-		FileUtils.deleteFile(FILE);
-		if (item == null) return;
+		if (item == null){
+			FileUtils.deleteFile(FILE);
+			return;
+		}
 		if (item.level() > MAX_LEVEL) item.level(MAX_LEVEL);
 		item.cursed = false;
 		if (item instanceof Armor) ((Armor) item).glyph = ((Armor) item).glyph != null && ((Armor) item).glyph.curse() ? null : ((Armor) item).glyph;
@@ -79,6 +83,23 @@ public class Heirloom {
 		HEIR_DEPTH = depth;
 		ForkFloor.dropSomewhere(level, item);
 		pending = item.name();
+		placed = true;
+	}
+
+	//The heirloom lies on a floor that isn't saved yet. Its file stays until it is: if the game closes before,
+	//the next run finds it
+	private static boolean placed = false;
+
+	//ForkQuests.reset: another run, or another save
+	public static void reset(){
+		placed = false;
+	}
+
+	//Dungeon.saveAll, once the run and its floor are written
+	public static void saved(){
+		if (!placed || !FileUtils.fileExists(GamesInProgress.gameFile(GamesInProgress.curSlot))) return;
+		placed = false;
+		FileUtils.deleteFile(FILE);
 	}
 
 	//---- the item's story: one line per hero who carried it, oldest first ----

@@ -6,6 +6,8 @@
 = v1.10 | 2026-12-23 | Tutorial y ankhs | Tutorial and ankhs
 == v1.10.6
 ICON WARNING | Envío de partidas protegido | El _registro anónimo_ de partidas ahora tiene un tope por hora, para que nadie pueda llenarlo de datos falsos. Si está ocupado, tu partida _espera en el teléfono_ y se envía otro día. Sigue sin incluir nada tuyo. | Run logs protected | The _anonymous run logs_ now have an hourly limit, so that nobody can flood them with made-up data. If it is busy, your run _waits on your phone_ and is sent another day. It still includes nothing about you.
+== v1.10.5
+ICON WARNING | Reliquias y partidas que se perdían | _-_ Si el juego se cerraba antes de guardar el primer piso, la _reliquia_ de tu héroe anterior desaparecía. Ahora te espera en la siguiente partida.\n_-_ La fuerza acumulada de algunas _armas únicas_ y objetos especiales ya no pasa de una partida a otra.\n_-_ El _registro de partida_ ya no puede perder una partida ni enviarla dos veces. | Heirlooms and runs that got lost | _-_ If the game closed before the first floor was saved, your last hero's _heirloom_ disappeared. Now it waits for you in the next run.\n_-_ The power built up by some _unique weapons_ and special items no longer carries over from one run to another.\n_-_ The _run log_ can no longer lose a run or send it twice.
 == v1.10.4
 ICON WARNING | Salir a la superficie con el Amuleto | Con _algunos personajes_, como el Gnoll o el Doctor, el juego se cerraba al llevar el Amuleto hasta la superficie. Ya puedes _ganar la partida_ con todos. | Reaching the surface with the Amulet | With _some characters_, like the Gnoll or the Doctor, the game closed when you carried the Amulet to the surface. You can now _win the run_ with all of them.
 == v1.10.3

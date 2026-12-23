@@ -4,6 +4,8 @@
 # ICON or ITEM name | título | texto | title | text      is one change
 
 = v1.9 | 2026-12-23 | El guantelete del infinitivo | The infinitive gauntlet
+== v1.9.2
+ICON WARNING | Repaso de menús | _-_ El _mapa de rutas_ cerraba el juego si habías visto las _mascotas en venta_ de la Domadora. También queda arreglado en partidas empezadas.\n_-_ El efecto _Contragolpe_, de los Juramentos, ya muestra bien su texto y cuánto daño suma.\n_-_ En el _menú dev_, las _Sandalias de la naturaleza_, los _Ojos del anciano_ y los botones que abren un templo o la guarida del rival ya explican lo que hacen. | Menu check | _-_ The _route map_ crashed the game if you had seen the _pets for sale_ at the Tamer's. Fixed in runs already in progress too.\n_-_ The _Riposte_ effect, from the Oaths, now shows its text and its extra damage properly.\n_-_ In the _dev menu_, the _Sandals of Nature_, the _Eyes of the Elder_ and the buttons that open a temple or the rival's den now explain what they do.
 == v1.9.1
 ICON WARNING | El diario ya no se cierra | El juego se cerraba al abrir las _criaturas_ del diario si habías vencido a varias _estatuas_. Ahora su ficha explica que su daño depende del arma que llevan. | The journal no longer crashes | The game crashed when opening the _creatures_ of the journal if you had beaten several _statues_. Now their entry explains that their damage depends on the weapon they carry.
 == new

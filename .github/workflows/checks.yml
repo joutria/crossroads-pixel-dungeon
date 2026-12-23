@@ -1,0 +1,37 @@
+# Checks the game's code on every pull request and on master, without a phone or a screen:
+#  - floors: whole runs by their stairs; every floor is made, entered, saved and loaded again;
+#  - texts: no text the game asks for is missing, and the fork's texts are in English and Spanish.
+# The tests are in tools/checks. By hand: ./gradlew -p tools/checks test
+name: Check floors and texts
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Floors and texts
+        run: ./gradlew --no-daemon -p tools/checks test
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: checks-report
+          path: tools/checks/build/reports/tests/test

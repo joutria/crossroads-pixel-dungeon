@@ -7,6 +7,8 @@ Base: SPD v4.0.4
 - PC test build (`.github/workflows/build-desktop.yml`): self-contained Windows and Linux apps on every push.
   `-Pindev` in `desktop/build.gradle` makes an INDEV desktop build (title
   "Crossroads Pixel Dungeon INDEV"; saves stay in the old "Shattered Pixel Dungeon INDEV" folder; no update checks).
+- Automatic checks of floors and texts (`.github/workflows/checks.yml`, `tools/checks`, see [CHECKS.md](CHECKS.md)).
+  Its only hook in the game is `Random.fixed`, never set while playing.
 - `tools/sync-upstream.sh` and `docs/fork/UPDATING.md` for merging new SPD releases.
 
 ## Name, logo and main menu
@@ -196,7 +198,7 @@ one-line hooks marked `//fork:`.
   upgrade/identify items, reveal the map, teleport and jump to any floor. Items and enemies show what they
   are before you take or place them, actions that change the game ask first, and on desktop every button,
   item and enemy has a tooltip. On by default in debug builds and
-  for whoever played on Android before v1.10.7 (`ForkSettings.keepTester`), off for new installs; the "Dev menu" checkbox in the title-screen fork window overrides that.
+  for whoever played on Android before v1.10.8 (`ForkSettings.keepTester`), off for new installs; the "Dev menu" checkbox in the title-screen fork window overrides that.
   Hooks: `windows/WndGame.java` (button) and `actors/hero/Hero.java` (god mode). Spanish texts in
   `messages/custom/custom_es.properties`.
 

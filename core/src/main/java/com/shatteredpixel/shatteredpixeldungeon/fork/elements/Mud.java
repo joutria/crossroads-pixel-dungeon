@@ -7,7 +7,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Fire;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple;
-import com.shatteredpixel.shatteredpixeldungeon.effects.BlobEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.MudSlug;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -42,14 +41,6 @@ public class Mud extends Blob {
 				}
 			}
 		}
-	}
-
-	@Override
-	public void use( BlobEmitter emitter ) {
-		super.use(emitter);
-		//a lasting brown puddle so the mud is easy to see on the floor
-		//each particle is a draw call: a few large ones per tile instead of forty small ones
-		emitter.pour(MudParticle.FACTORY, 0.16f);
 	}
 
 	@Override

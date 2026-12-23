@@ -88,7 +88,7 @@ public class WndDevMobs extends Window {
 	private static boolean forceCunning = false;
 
 	@SuppressWarnings("unchecked")
-	private static final Class<? extends Mob>[][] GROUPS = new Class[][]{
+	static final Class<? extends Mob>[][] GROUPS = new Class[][]{
 			//sewers
 			{ Rat.class, Albino.class, Snake.class, Gnoll.class, GnollExile.class, Swarm.class,
 					Crab.class, HermitCrab.class, Slime.class, CausticSlime.class },
@@ -189,8 +189,8 @@ public class WndDevMobs extends Window {
 					com.shatteredpixel.shatteredpixeldungeon.fork.rivals.Cerberus.class }
 	};
 
-	private static final String[] GROUP_KEYS = new String[]{
-			"mobs_sewers", "mobs_prison", "mobs_caves", "mobs_city", "mobs_halls", "mobs_other", "mobs_fork", "mobs_variants", "mobs_regional", "mobs_new_zones", "mobs_zones", "mobs_abyss", "mobs_npcs", "mobs_rivals"
+	static final String[] GROUP_KEYS = new String[]{
+			"mobs_sewers", "mobs_prison", "mobs_caves", "mobs_city", "mobs_halls", "mobs_other", "mobs_fork", "mobs_variants", "mobs_regional", "mobs_new_zones", "mobs_zones", "mobs_abyss", "mobs_nods", "mobs_npcs", "mobs_rivals"
 	};
 
 	public WndDevMobs(){
@@ -234,15 +234,12 @@ public class WndDevMobs extends Window {
 					@Override
 					public boolean onClick( float x, float y ) {
 						if (inside(x, y)) {
-							//describe it first; placing it (and picking the tile) can still be cancelled
-							WndDevPick.show(shown.sprite(), shown.name(), shown.description(),
-									Messages.get(DevMenu.class, "place"), new Runnable() {
-										@Override
-										public void run() {
-											hide();
-											pickCell(cls);
-										}
-									}, null);
+							pick(shown, new Runnable() {
+								@Override
+								public void run() {
+									hide();
+								}
+							});
 							return true;
 						}
 						return false;
@@ -260,7 +257,19 @@ public class WndDevMobs extends Window {
 		return dot > 0 && dot < 140 ? s.substring(0, dot + 1) : (s.length() > 140 ? s.substring(0, 140) + "..." : s);
 	}
 
-	private static void pickCell( final Class<? extends Mob> cls ){
+	//describes it first; placing it (and picking the tile) can still be cancelled
+	static void pick( final Mob shown, final Runnable closeList ){
+		WndDevPick.show(shown.sprite(), shown.name(), shown.description(),
+				Messages.get(DevMenu.class, "place"), new Runnable() {
+					@Override
+					public void run() {
+						closeList.run();
+						pickCell(shown.getClass());
+					}
+				}, null);
+	}
+
+	static void pickCell( final Class<? extends Mob> cls ){
 		GameScene.selectCell(new CellSelector.Listener() {
 			@Override
 			public void onSelect( Integer cell ) {

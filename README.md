@@ -1208,6 +1208,7 @@ Guarda las partidas en una carpeta propia ("Shattered Pixel Dungeon INDEV", el n
 ### Menú de desarrollo
 Un botón "Dev menu" en el menú de partida para probar cosas: crear objetos y enemigos, colocar gases y
 elementos, modo dios, curar, subir de nivel, revelar el mapa, teletransportarse y saltar a cualquier piso.
+Su buscador encuentra cualquier cosa por nombre, tema o tipo: "contra veneno", "varita hielo", "enemigos inmunes al fuego".
 Viene activado en las versiones de prueba (debug) y desactivado en las versiones finales (release).
 
 ### El código

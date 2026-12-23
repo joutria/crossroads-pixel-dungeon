@@ -32,11 +32,14 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
+import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndBag;
+
+import java.util.ArrayList;
 
 /**
  * Main dev menu window, opened from the in-game menu.
@@ -51,7 +54,7 @@ public class WndDevMenu extends Window {
 
 	private float pos;
 	private int col;
-	private final java.util.ArrayList<RedButton> row = new java.util.ArrayList<>();
+	private final ArrayList<RedButton> row = new ArrayList<>();
 
 	public WndDevMenu(){
 		super();
@@ -63,40 +66,90 @@ public class WndDevMenu extends Window {
 		add( title );
 		pos = title.bottom() + 2;
 
-		header("sec_spawn");
-		button("items", new Runnable() { public void run() {
+		searchButton();
+
+		for (Entry e : entries()){
+			if (e.action == null) header(e.key);
+			else button(e);
+		}
+		flush();
+
+		resize( WIDTH, (int)pos );
+	}
+
+	/** One button of this menu, or a section title if it has no action. */
+	static class Entry {
+		final String key;
+		final Runnable action;
+		final boolean confirm; //asks before acting
+
+		Entry( String key, Runnable action, boolean confirm ){
+			this.key = key;
+			this.action = action;
+			this.confirm = confirm;
+		}
+
+		String title(){
+			return Messages.get(DevMenu.class, key);
+		}
+
+		//god mode's two labels share one description
+		String desc(){
+			return Messages.get(DevMenu.class, (key.startsWith("god_mode") ? "god_mode" : key) + "_desc");
+		}
+	}
+
+	private static void header( ArrayList<Entry> out, String key ){
+		out.add(new Entry(key, null, false));
+	}
+
+	private static void button( ArrayList<Entry> out, String key, Runnable action ){
+		out.add(new Entry(key, action, false));
+	}
+
+	//for actions that change the game right away
+	private static void confirmButton( ArrayList<Entry> out, String key, Runnable action ){
+		out.add(new Entry(key, action, true));
+	}
+
+	/** Everything in this menu, in display order. The search window lists it too. */
+	static ArrayList<Entry> entries(){
+		ArrayList<Entry> out = new ArrayList<>();
+
+		header(out, "sec_spawn");
+		button(out, "items", new Runnable() { public void run() {
 			GameScene.show(new WndDevItems());
 		}});
-		button("mobs", new Runnable() { public void run() {
+		button(out, "mobs", new Runnable() { public void run() {
 			GameScene.show(new WndDevMobs());
 		}});
-		button("elements", new Runnable() { public void run() {
+		button(out, "elements", new Runnable() { public void run() {
 			GameScene.show(new WndDevElements());
 		}});
-		confirmButton("kill_all", new Runnable() { public void run() {
+		confirmButton(out, "kill_all", new Runnable() { public void run() {
 			DevMenu.killAllEnemies();
 		}});
 
-		header("sec_hero");
-		button(DevMenu.godMode(Dungeon.hero) ? "god_mode_on" : "god_mode_off", new Runnable() { public void run() {
+		header(out, "sec_hero");
+		button(out, DevMenu.godMode(Dungeon.hero) ? "god_mode_on" : "god_mode_off", new Runnable() { public void run() {
 			DevMenu.toggleGodMode();
 		}});
-		confirmButton("heal", new Runnable() { public void run() {
+		confirmButton(out, "heal", new Runnable() { public void run() {
 			DevMenu.heal();
 		}});
-		confirmButton("level_up", new Runnable() { public void run() {
+		confirmButton(out, "level_up", new Runnable() { public void run() {
 			DevMenu.levelUp(1);
 		}});
-		confirmButton("level_up_5", new Runnable() { public void run() {
+		confirmButton(out, "level_up_5", new Runnable() { public void run() {
 			DevMenu.levelUp(5);
 		}});
-		confirmButton("strength", new Runnable() { public void run() {
+		confirmButton(out, "strength", new Runnable() { public void run() {
 			DevMenu.addStrength();
 		}});
-		confirmButton("gold", new Runnable() { public void run() {
+		confirmButton(out, "gold", new Runnable() { public void run() {
 			DevMenu.giveItem(Gold.class);
 		}});
-		button("upgrade", new Runnable() { public void run() {
+		button(out, "upgrade", new Runnable() { public void run() {
 			GameScene.selectItem(new WndBag.ItemSelector() {
 				@Override
 				public String textPrompt() {
@@ -117,15 +170,15 @@ public class WndDevMenu extends Window {
 				}
 			});
 		}});
-		confirmButton("identify", new Runnable() { public void run() {
+		confirmButton(out, "identify", new Runnable() { public void run() {
 			DevMenu.identifyAll();
 		}});
 
-		header("sec_map");
-		confirmButton("reveal", new Runnable() { public void run() {
+		header(out, "sec_map");
+		confirmButton(out, "reveal", new Runnable() { public void run() {
 			DevMenu.revealMap();
 		}});
-		button("teleport", new Runnable() { public void run() {
+		button(out, "teleport", new Runnable() { public void run() {
 			GameScene.selectCell(new CellSelector.Listener() {
 				@Override
 				public void onSelect( Integer cell ) {
@@ -137,55 +190,53 @@ public class WndDevMenu extends Window {
 				}
 			});
 		}});
-		button("depth", new Runnable() { public void run() {
+		button(out, "depth", new Runnable() { public void run() {
 			GameScene.show(new WndDevDepth());
 		}});
-		flush();
 
-		header("sec_fork");
-		confirmButton("time_night", new Runnable() { public void run() {
+		header(out, "sec_fork");
+		confirmButton(out, "time_night", new Runnable() { public void run() {
 			DevMenu.skipTo(true);
 		}});
-		confirmButton("time_day", new Runnable() { public void run() {
+		confirmButton(out, "time_day", new Runnable() { public void run() {
 			DevMenu.skipTo(false);
 		}});
-		confirmButton("pressure_up", new Runnable() { public void run() {
+		confirmButton(out, "pressure_up", new Runnable() { public void run() {
 			DevMenu.addPressure(30);
 		}});
-		confirmButton("pressure_reset", new Runnable() { public void run() {
+		confirmButton(out, "pressure_reset", new Runnable() { public void run() {
 			DevMenu.addPressure(-100);
 		}});
 		for (final com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone z
 				: com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone.values()){
-			confirmButton(z == com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone.VOLCANIC ? "go_rifts" : "go_" + z.id,
+			confirmButton(out, z == com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone.VOLCANIC ? "go_rifts" : "go_" + z.id,
 					new Runnable() { public void run() {
 				DevMenu.goToZone(z);
 			}});
 		}
-		confirmButton("alt_door_here", new Runnable() { public void run() {
+		confirmButton(out, "alt_door_here", new Runnable() { public void run() {
 			DevMenu.altDoorHere();
 		}});
-		confirmButton("echo_here", new Runnable() { public void run() {
+		confirmButton(out, "echo_here", new Runnable() { public void run() {
 			DevMenu.openEchoHere();
 		}});
-		confirmButton("temple_here", new Runnable() { public void run() {
+		confirmButton(out, "temple_here", new Runnable() { public void run() {
 			DevMenu.openTempleHere();
 		}});
-		confirmButton("rival_here", new Runnable() { public void run() {
+		confirmButton(out, "rival_here", new Runnable() { public void run() {
 			DevMenu.openRivalHere();
 		}});
-		confirmButton("perk", new Runnable() { public void run() {
+		confirmButton(out, "perk", new Runnable() { public void run() {
 			DevMenu.offerPerk();
 		}});
 		for (final com.shatteredpixel.shatteredpixeldungeon.fork.living.DevLiving d
 				: com.shatteredpixel.shatteredpixeldungeon.fork.living.DevLiving.values()){
-			confirmButton("living_" + d.name().toLowerCase(java.util.Locale.ENGLISH), new Runnable() { public void run() {
+			confirmButton(out, "living_" + d.name().toLowerCase(java.util.Locale.ENGLISH), new Runnable() { public void run() {
 				d.run();
 			}});
 		}
-		flush();
 
-		resize( WIDTH, (int)pos );
+		return out;
 	}
 
 	private void header( String key ){
@@ -198,20 +249,41 @@ public class WndDevMenu extends Window {
 		pos = txt.bottom() + GAP;
 	}
 
-	//buttons are laid out COLS per row; each one closes this window and runs its action.
-	//On desktop, resting the mouse on a button says what it does.
-	private void button( final String key, final Runnable action ){
-		final String label = Messages.get(DevMenu.class, key);
-		final String desc = Messages.get(DevMenu.class, descKey(key));
-		RedButton btn = new RedButton( label, 7 ){
+	private void searchButton(){
+		RedButton btn = new RedButton( Messages.get(DevMenu.class, "search"), 8 ){
 			@Override
 			protected void onClick() {
 				hide();
-				action.run();
+				GameScene.show(new WndDevSearch());
 			}
 			@Override
 			protected String hoverText() {
-				return desc;
+				return Messages.get(DevMenu.class, "search_desc");
+			}
+		};
+		btn.icon(Icons.MAGNIFY.get());
+		add( btn );
+		btn.setRect( 0, pos + GAP, WIDTH, BTN_HEIGHT + 2 );
+		pos = btn.bottom() + GAP;
+	}
+
+	//buttons are laid out COLS per row; each one closes this window and runs its action.
+	//On desktop, resting the mouse on a button says what it does.
+	private void button( final Entry e ){
+		RedButton btn = new RedButton( e.title(), 7 ){
+			@Override
+			protected void onClick() {
+				hide();
+				run(e, new Runnable() {
+					@Override
+					public void run() {
+						GameScene.show(new WndDevMenu());
+					}
+				});
+			}
+			@Override
+			protected String hoverText() {
+				return e.desc();
 			}
 		};
 		btn.multiline = true;
@@ -223,23 +295,10 @@ public class WndDevMenu extends Window {
 		if (col >= COLS) flush();
 	}
 
-	//actions that change the game right away ask first, and "Back" returns to this menu
-	private void confirmButton( final String key, final Runnable action ){
-		button(key, new Runnable() { public void run() {
-			WndDevPick.show(null, Messages.get(DevMenu.class, key), Messages.get(DevMenu.class, descKey(key)),
-					Messages.get(DevMenu.class, "do_it"), action, new Runnable() {
-						@Override
-						public void run() {
-							GameScene.show(new WndDevMenu());
-						}
-					});
-		}});
-	}
-
-	//god mode's two labels share one description
-	private static String descKey( String key ){
-		if (key.startsWith("god_mode")) return "god_mode_desc";
-		return key + "_desc";
+	//actions that change the game right away ask first, and "Back" returns to where they were picked
+	static void run( Entry e, Runnable onBack ){
+		if (e.confirm) WndDevPick.show(null, e.title(), e.desc(), Messages.get(DevMenu.class, "do_it"), e.action, onBack);
+		else e.action.run();
 	}
 
 	private void flush(){

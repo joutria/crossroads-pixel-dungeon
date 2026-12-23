@@ -125,6 +125,11 @@ public class ForkHooks {
 		com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.giveBack();
 	}
 
+	//Dungeon.saveAll, after the run and its floor are written
+	public static void saved(){
+		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Heirloom.saved();
+	}
+
 	//GameScene, first visit to a floor: announce the fork's floor feelings
 	public static void floorEntered(){
 		if (Tutorial.in()){

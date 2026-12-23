@@ -1254,7 +1254,7 @@ Guarda las partidas en una carpeta propia ("Shattered Pixel Dungeon INDEV", el n
 Un botón "Dev menu" en el menú de partida para probar cosas: crear objetos y enemigos, colocar gases y
 elementos, modo dios, curar, subir de nivel, revelar el mapa, teletransportarse y saltar a cualquier piso.
 Su buscador encuentra cualquier cosa por nombre, tema o tipo: "contra veneno", "varita hielo", "enemigos inmunes al fuego".
-Viene activado en la versión de PC y para quien ya jugaba en Android antes de la v1.10.5. En instalaciones nuevas está
+Viene activado en la versión de PC y para quien ya jugaba en Android antes de la v1.10.7. En instalaciones nuevas está
 apagado: se activa en "Contenido nuevo", en el menú principal.
 
 ### El código

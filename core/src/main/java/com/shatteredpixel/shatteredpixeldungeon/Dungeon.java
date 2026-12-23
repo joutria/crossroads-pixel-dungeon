@@ -737,6 +737,7 @@ public class Dungeon {
 			updateLevelExplored();
 			saveGame( GamesInProgress.curSlot );
 			saveLevel( GamesInProgress.curSlot );
+			ForkHooks.saved(); //fork: heirlooms
 
 			GamesInProgress.set( GamesInProgress.curSlot );
 

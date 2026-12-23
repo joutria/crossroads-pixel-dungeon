@@ -16,7 +16,7 @@ shot(){ #a small picture of the screen, written in the log because it's the only
   n=$((n+1)); adb exec-out screencap -p > "$w/s.png"
   python3 -c "from PIL import Image; Image.open('$w/s.png').convert('RGB').resize((360,640)).save('$w/s.jpg',quality=45)" &&
     echo "SHOT $api-$n-$1 $(base64 -w0 "$w/s.jpg")"; }
-install(){ adb install -r "$1" 2>&1 | tail -1; }
+install(){ timeout 60 adb install -r "$1" 2>&1 | tail -1 | grep . || { echo retry >&2; adb kill-server; adb wait-for-device; timeout 60 adb install -r "$1" 2>&1 | tail -1; }; } #adb hangs now and then
 must_install(){ local r; r=$(install "$1"); [ "$r" = Success ] && say "ok   $2" || fail "$2: $r"; }
 start(){ adb shell am force-stop $pkg; adb logcat -c; adb shell am start -W -n $pkg/com.shatteredpixel.shatteredpixeldungeon.android.AndroidLauncher > /dev/null; sleep "${1:-12}"
   adb shell pidof $pkg > /dev/null && ! adb logcat -d | grep -q "AndroidCrashHandler" && say "ok   starts" || fail "does not start"; }

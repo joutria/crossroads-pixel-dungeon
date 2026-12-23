@@ -196,7 +196,7 @@ one-line hooks marked `//fork:`.
   upgrade/identify items, reveal the map, teleport and jump to any floor. Items and enemies show what they
   are before you take or place them, actions that change the game ask first, and on desktop every button,
   item and enemy has a tooltip. On by default in debug builds and
-  for whoever played on Android before v1.10.5 (`ForkSettings.keepTester`), off for new installs; the "Dev menu" checkbox in the title-screen fork window overrides that.
+  for whoever played on Android before v1.10.7 (`ForkSettings.keepTester`), off for new installs; the "Dev menu" checkbox in the title-screen fork window overrides that.
   Hooks: `windows/WndGame.java` (button) and `actors/hero/Hero.java` (god mode). Spanish texts in
   `messages/custom/custom_es.properties`.
 
@@ -542,6 +542,7 @@ Items that wink at famous games, with our own names and drawings (never the orig
 - `fork/report/RunLog`: notes of each floor, saved with the run, last 10 finished runs in `fork_run_logs.dat`.
   `WndRunLog` shows, copies and shares them. Switch RUN_LOG. `RunLogSender` can send them to a Firebase database after asking
   the player; it does nothing while its address is empty.
+- The database's rules let in 10 runs an hour at most, through `gates` (`tools/fork/runlog-rules/`, `BALANCE.md`).
 - Why these numbers, the log's format and how to measure again: `docs/fork/BALANCE.md`.
 
 ## Tutorial (asked by Jose 2026-12-23: one or two floors, with its own badge)

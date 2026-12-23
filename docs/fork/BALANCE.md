@@ -47,24 +47,20 @@ Nothing personal goes in the log: no names, device, seed or dates. Keep it that 
 
 ## Where sent logs arrive
 
-A Firebase Realtime Database on the free plan. The game posts to `/runs.json` through its REST interface, so it needs no
-Firebase library and no key. These rules let anyone add a run and nobody read, change or delete one; the owner reads them in
-the Firebase console, where the menu of the Data tab exports everything as JSON.
+A Firebase Realtime Database on the free plan. The game writes through its REST interface, so it needs no Firebase library
+and no key. The rules (`tools/fork/runlog-rules/rules.json`) let anyone add a run and nobody read, change or delete one; the
+owner reads them in the Firebase console, where the menu of the Data tab exports everything as JSON.
 
-```json
-{
-  "rules": {
-    ".read": false,
-    ".write": false,
-    "runs": {
-      "$run": {
-        ".write": "!data.exists() && newData.exists()",
-        ".validate": "newData.hasChildren(['log', 'at'])",
-        "log": { ".validate": "newData.isString() && newData.val().length <= 40000 && newData.val().beginsWith('CPD-LOG ')" },
-        "at": { ".validate": "newData.val() == now" },
-        "$other": { ".validate": false }
-      }
-    }
-  }
-}
-```
+Nobody can tell a run sent by the game from one made up by a person, so the rules limit how much gets in. A run only goes in
+together with a gate, `g0` to `g9`, that names it, and each gate lets one run in per hour. That makes 240 runs a day at most,
+whoever sends them. With 15000 characters per run it would take about three months of nonstop abuse to fill the free 1 GB. A run
+that finds its gates closed stays on the phone and is sent another time.
+
+- What is left: someone could fill the gates with made-up runs, which delays the real ones and dirties the data. Look for
+  many runs at an even pace before trusting a set, and delete them in the console.
+- `GATES` and `MAX_LENGTH` in `RunLogSender` must match the rules.
+- Changing the rules: they are published by hand in the console. `try.sh`, next to them, tries them first with Firebase's
+  emulator.
+- Why not App Check (looked up 2026-12-23): it is free and can work outside Google Play, but it has no provider for desktop,
+  leaves out phones without Google services, and needs Google's libraries in the game. Why not a Cloud Function: it needs
+  the plan with a card.

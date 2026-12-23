@@ -82,6 +82,8 @@ public class ForkQuests {
 		returnPos = -1;
 		com.shatteredpixel.shatteredpixeldungeon.fork.allies.PetFlight.reset();
 		com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.reset();
+		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Uniques.reset();
+		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Heirloom.reset();
 		PendingUse.used();
 		com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLog.reset();
 	}

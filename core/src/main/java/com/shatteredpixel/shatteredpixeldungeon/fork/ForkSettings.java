@@ -270,6 +270,8 @@ public class ForkSettings extends GameSettings {
 		FAREWELL        ( "farewell",       true, Group.NPCS ),
 		//another adventurer goes down with you
 		RIVAL           ( "rival",          true, Group.NPCS ),
+		//short scenes acted by the characters at key moments of the story
+		CUTSCENES       ( "cutscenes",      true, Group.INTERFACE ),
 		//each hero's own mission in three chapters, and the errands of those who see them off
 		PERSONAL_MISSIONS ( "personal_missions", true, Group.HEROES ),
 		//gnolls, dwarves and undead remember what you do

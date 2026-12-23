@@ -1167,7 +1167,7 @@ encuentras: hablan de ello, y lo que dicen cambia en cada visita, según a quié
   <img src="docs/guia/pantallas/farewell.png" alt="Los suyos despiden al Exiliado en una cueva" width="23%">
   <img src="docs/guia/pantallas/mission.png" alt="Los pasos de una misión personal en el diario" width="23%">
   <img src="docs/guia/pantallas/dream.png" alt="Elegir si aceptar o rechazar el sueño del Amuleto" width="23%">
-  <img src="docs/guia/pantallas/ending.png" alt="El final, que depende de la misión y del encargo" width="23%">
+  <img src="docs/guia/pantallas/scene.png" alt="Una escena: la gente a la que ayudaste sale contigo a la superficie" width="23%">
 </p>
 
 - **La despedida:** con el tutorial completado, cada partida empieza en un lugar pequeño donde los suyos despiden al
@@ -1181,7 +1181,11 @@ encuentras: hablan de ello, y lo que dicen cambia en cada visita, según a quié
 - **El sueño:** al terminar la tercera etapa, el Amuleto te ofrece cumplir tu deseo. Si lo rechazas, el recuerdo llega a su
   máxima fuerza. Si lo aceptas, se rompe y te da 2 pergaminos de mejora.
 - **Dos finales:** usar el Amuleto abajo cumple tu deseo, a su manera. Subirlo a la superficie apaga el sueño, y cuenta
-  qué fue de quienes ayudaste y qué te espera en casa.
+  qué fue de quienes ayudaste, qué fue de quienes quedaron abajo y qué te espera en casa.
+- **Las escenas:** el sueño de cada héroe antes de partir, el final de varias misiones, el de tu misión personal y los dos
+  finales se cuentan con escenas animadas. Avanzan con un toque y se pueden saltar. Para volver a verlas, abre el diario, en
+  notas de aventura, pestaña "Escenas": ahí están las de todo lo que ya has vivido, también en partidas empezadas. Se
+  apagan en "Contenido nuevo".
 
 Si pasas de largo de algo de tu misión, vuelve a aparecer unos pisos más abajo. La despedida y las misiones se apagan por
 separado en "Contenido nuevo", en "NPC y misiones".

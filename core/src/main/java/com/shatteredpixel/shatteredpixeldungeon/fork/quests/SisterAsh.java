@@ -2,6 +2,7 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.quests;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.fork.cutscene.StoryScene;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.Relic;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
@@ -38,6 +39,14 @@ public class SisterAsh extends QuestNPC {
 			ForkQuests.set(questKey(), 3);
 			ForkQuests.finish(questKey());
 			ForkQuests.ashFreeBlessings++;
+			if (visit == 3){
+				//who skips the scene gets its outcome in one window
+				StoryScene.ALDO.play(skipped -> {
+					if (skipped) say("quest_done_3");
+					else GLog.p(txt("free", ForkQuests.ashFreeBlessings));
+				});
+				return;
+			}
 			say("quest_done_" + visit);
 			return;
 		}

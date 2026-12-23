@@ -606,3 +606,20 @@ Items that wink at famous games, with our own names and drawings (never the orig
 - `ENDING_USED`, `ENDING_SURFACE`, `SAVED_ALL_RUN`, `SAVED_EVERYONE` and `ALL_HEROES_HOME` have a place, icon and text here, and
   are granted by the story scenes through `Badges.validateStory`, which can be called again without harm.
 - Several at once (an old run) only show the banner of the first ones; all are named in the log.
+
+## Story scenes (asked by Jose 2026-12-23: "como en Mystery Dungeon")
+- `fork/cutscene/`: `Cutscene` is a full-screen window that plays a `Script`, a list of steps (walk, say, light, fade, pan...)
+  acted by the game's own sprites (`Role`) on places drawn with letters or taken from `FarewellScene`. It needs no level and
+  changes nothing in the run. A tap goes on; the button or going back skips the rest. Long texts are cut into pages by the box.
+- `StoryScene` lists them all, says when each has happened and plays it. `replay()` is what the journal ("Scenes" tab of the
+  adventuring notes) and the dev menu use, so runs in progress can watch the scenes of what they already did.
+- **Adding one:** a class with a `script()` like `AldoScene`, its texts under that class in both message files, an entry in
+  `StoryScene` (with `<name>_title`, `<name>_about` and the dev menu's `scene_<name>`), and `StoryScene.X.play(ending)` where it
+  happens. Give any reward before playing it, since the app can be closed halfway.
+- Texts must explain themselves: say who speaks, what happened and what they want, as if nothing else had been read.
+- `DreamScene` plays before the farewell, once per hero (setting `fork_scene_dream_<HERO>`). **A new hero** needs a
+  `FarewellScene`, who speaks (`speaker()`) and the texts `night_`, `dream_`, `said_`, `promise_` and `why_`.
+- `EndingScene` is told from a `Tale`: who was helped, who was met and left below, what waited at home. `Tale.finish` keeps the
+  last one of each ending in the settings and grants the story badges. **A new person of the story** goes in `Tale.PEOPLE`,
+  `Tale.met`, `EndingScene.zone/spot/sprite`, and needs `back_<id>` and `below_<id>`.
+- With the CUTSCENES switch off, the windows with the same outcome are shown instead.

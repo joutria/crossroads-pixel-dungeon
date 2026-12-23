@@ -3,6 +3,9 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.story;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
+import com.shatteredpixel.shatteredpixeldungeon.fork.cutscene.Cutscene;
+import com.shatteredpixel.shatteredpixeldungeon.fork.cutscene.EndingScene;
+import com.shatteredpixel.shatteredpixeldungeon.fork.cutscene.Tale;
 import com.shatteredpixel.shatteredpixeldungeon.fork.living.Rival;
 import com.shatteredpixel.shatteredpixeldungeon.fork.personal.Missions;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
@@ -66,6 +69,11 @@ public class AmuletVoice {
 
 	//AmuletScene: the wish is granted, then the run ends
 	public static void showUsed( PixelScene scene, Callback after ){
+		final Tale tale = Tale.finish(false);
+		if (EndingScene.plays(tale)){
+			Cutscene.play(scene, EndingScene.used(tale), skipped -> after.call());
+			return;
+		}
 		ArrayList<String> pages = new ArrayList<>();
 		pages.add(txt("use_lead") + "\n\n" + txt("use_" + hero()));
 		show(scene, txt("use_title"), pages, 0, after);
@@ -73,6 +81,11 @@ public class AmuletVoice {
 
 	//SurfaceScene: the dream ends, and those who can go home do
 	public static void showSurface( PixelScene scene ){
+		final Tale tale = Tale.finish(true);
+		if (EndingScene.plays(tale)){
+			Cutscene.play(scene, EndingScene.surface(tale), skipped -> {});
+			return;
+		}
 		ArrayList<String> pages = new ArrayList<>();
 		pages.add(txt("surface") + "\n\n" + home());
 		StringBuilder page = new StringBuilder();
@@ -91,10 +104,17 @@ public class AmuletVoice {
 	}
 
 	//what waits at home, which depends on how far the hero's own mission and errand got
-	static String home(){
-		String home = txt("home_" + hero() + (Missions.state() > Missions.CHAPTERS ? "_done" : ""));
-		if (Missions.errandDelivered()) home += "\n\n" + txt("errand_" + hero());
-		if (Missions.state() == Missions.ACCEPTED) home += "\n\n" + txt("home_accepted");
+	private static String home(){
+		StringBuilder home = new StringBuilder();
+		for (String key : homeKeys()) home.append(home.length() == 0 ? "" : "\n\n").append(txt(key));
+		return home.toString();
+	}
+
+	public static ArrayList<String> homeKeys(){
+		ArrayList<String> home = new ArrayList<>();
+		home.add("home_" + hero() + (Missions.state() > Missions.CHAPTERS ? "_done" : ""));
+		if (Missions.errandDelivered()) home.add("errand_" + hero());
+		if (Missions.state() == Missions.ACCEPTED) home.add("home_accepted");
 		return home;
 	}
 
@@ -138,7 +158,7 @@ public class AmuletVoice {
 		return Dungeon.hero.heroClass.name().toLowerCase(java.util.Locale.ENGLISH);
 	}
 
-	private static String txt( String key ){
+	public static String txt( String key ){
 		return Messages.get(AmuletVoice.class, key);
 	}
 }

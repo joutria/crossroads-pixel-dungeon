@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.journal;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.cutscene.StoryScene;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
@@ -36,7 +37,7 @@ import java.util.TreeSet;
  */
 public class NotesView extends Component {
 
-	private enum Page { QUESTS, FLOORS, OWN }
+	private enum Page { QUESTS, FLOORS, OWN, SCENES }
 
 	//groups of quests, in the order they are shown
 	private enum Group {
@@ -155,6 +156,7 @@ public class NotesView extends Component {
 			case QUESTS: quests(); break;
 			case FLOORS: floors(); break;
 			case OWN:    own(); break;
+			case SCENES: scenes(); break;
 		}
 	}
 
@@ -304,6 +306,23 @@ public class NotesView extends Component {
 				}
 			});
 		}
+	}
+
+	//what this run has been through, to watch it again
+	private void scenes(){
+		row(new Line(text("scenes_desc")));
+		ArrayList<StoryScene> seen = StoryScene.seen();
+		for (final StoryScene s : seen){
+			row(new NoteRow(s.icon(), s.title(), s.about(), text("scene_watch"), GO){
+				@Override
+				boolean tap() {
+					s.replay();
+					return true;
+				}
+			});
+		}
+		int missing = StoryScene.values().length - seen.size();
+		if (missing > 0) row(new Line(Messages.get(NotesView.class, "scenes_missing", missing)));
 	}
 
 	//the journal around this view, which the note's window goes back to

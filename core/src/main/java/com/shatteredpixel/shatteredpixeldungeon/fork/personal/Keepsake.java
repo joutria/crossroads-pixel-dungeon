@@ -70,7 +70,7 @@ public class Keepsake extends Item {
 		return Dungeon.hero == null ? image : MissionTable.keepsakeImage(Dungeon.hero.heroClass);
 	}
 
-	Image bigIcon(){
+	public Image bigIcon(){
 		return new ItemSprite(image());
 	}
 

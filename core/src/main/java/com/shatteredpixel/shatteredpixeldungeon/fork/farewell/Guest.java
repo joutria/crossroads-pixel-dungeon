@@ -160,7 +160,7 @@ public class Guest extends QuestNPC {
 		met = bundle.getBoolean(MET);
 	}
 
-	private static class Sprite extends MobSprite {
+	static class Sprite extends MobSprite {
 
 		Sprite( Look look ){
 			super();

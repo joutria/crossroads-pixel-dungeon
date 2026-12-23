@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.quests;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.cutscene.StoryScene;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.Relic;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
@@ -74,6 +75,9 @@ public class Hunter extends QuestNPC {
 							rewards = null;
 							WndChooseReward.grant(item);
 							yell(Messages.get(Hunter.class, "farewell"));
+							if (visit == 5) StoryScene.COLLAR.play(skipped -> {
+								if (skipped) say("done_5");
+							});
 						}
 					}));
 		} else {

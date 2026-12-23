@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.zones;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.cutscene.StoryScene;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -153,6 +154,7 @@ public class PlagueDoctor extends Caster {
 		rewards.add(Generator.random(Generator.Category.SEED).quantity(4));
 		rewards.add(new Relic().quantity(3));
 		ZoneHelper.bossDied(this, ForkZones.Zone.QUARANTINE, rewards);
+		if (Dungeon.hero.isAlive()) StoryScene.APPRENTICE.play(skipped -> {});
 	}
 
 	public static class Sprite extends ForkMobSprite {

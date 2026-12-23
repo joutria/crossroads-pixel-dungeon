@@ -27,6 +27,9 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.farewell;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
+import com.watabou.utils.Point;
 
 /**
  * The place and the people of each hero's farewell. A map is drawn with one letter per cell:
@@ -296,6 +299,44 @@ public enum FarewellScene {
 	public static FarewellScene of( HeroClass cls ){
 		for (FarewellScene s : values()) if (s.cls == cls) return s;
 		return null;
+	}
+
+	/** The place as terrain, row by row, for the story's scenes; there the way into the dungeon is closed. */
+	public int[][] scenery(){
+		int[][] rows = new int[height()][width()];
+		for (int i = 0; i < width()*height(); i++) rows[i / width()][i % width()] = terrain(at(i) == '>' ? i - 1 : i);
+		return rows;
+	}
+
+	public String tiles(){
+		return tiles;
+	}
+
+	public String water(){
+		return water;
+	}
+
+	public int guests(){
+		return guests.length;
+	}
+
+	//the end of the guest's texts, like warrior_widow
+	public String guest( int i ){
+		return guests[i].id;
+	}
+
+	public CharSprite guestSprite( int i ){
+		return new Guest.Sprite(guests[i]);
+	}
+
+	public String guestName( int i ){
+		return Messages.get(Guest.class, guests[i].id + "_name");
+	}
+
+	//where the hero starts, or a guest if i isn't negative: column and row
+	public Point spot( int i ){
+		int cell = find(i < 0 ? '@' : (char) ('1' + i));
+		return new Point(cell % width(), cell / width());
 	}
 
 	int width(){

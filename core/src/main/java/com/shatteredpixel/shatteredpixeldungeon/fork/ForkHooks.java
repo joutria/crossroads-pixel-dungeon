@@ -147,6 +147,7 @@ public class ForkHooks {
 			Tutorial.floorEntered();
 			return;
 		}
+		com.shatteredpixel.shatteredpixeldungeon.fork.cutscene.StoryScene.floorEntered();
 		ForkFeelings.announce();
 		com.shatteredpixel.shatteredpixeldungeon.fork.items.Extras.floorEntered();
 		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.slippedIn(Dungeon.hero, true);

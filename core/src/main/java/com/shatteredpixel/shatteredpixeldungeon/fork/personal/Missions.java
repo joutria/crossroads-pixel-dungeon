@@ -31,6 +31,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LostInventory;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.fork.cutscene.StoryScene;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame;
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.Pressure;
@@ -295,11 +296,20 @@ public class Missions {
 		});
 	}
 
-	public static void choose( boolean accept ){
+	/** A text about a hero's mission, for its scene: title, dream, accept, refuse, accepted or refused. */
+	public static String about( HeroClass cls, String what ){
+		return txt(id(cls) + "_" + what);
+	}
+
+	public static String keepsakeName( HeroClass cls ){
+		return Messages.get(Keepsake.class, id(cls) + "_name");
+	}
+
+	public static void choose( final boolean accept ){
 		if (state() != CHOOSING) return;
 		choice = null;
 		Hero hero = Dungeon.hero;
-		String c = id(hero.heroClass);
+		final String c = id(hero.heroClass);
 		ForkQuests.set(STATE, accept ? ACCEPTED : REFUSED);
 		if (accept){
 			Keepsake k = hero.belongings.getItem(Keepsake.class);
@@ -313,8 +323,11 @@ public class Missions {
 			Fame.questDone(STATE);
 		}
 		Item.updateQuickslot();
-		GameScene.show(new WndTitledMessage(new Keepsake().bigIcon(), txt(c + "_title"),
-				txt(accept ? "accepted_lead" : "refused_lead") + "\n\n" + txt(c + (accept ? "_accepted" : "_refused"))));
+		//who skips the scene still gets its outcome
+		StoryScene.MISSION.play(skipped -> {
+			if (skipped) GameScene.show(new WndTitledMessage(new Keepsake().bigIcon(), txt(c + "_title"),
+					txt(accept ? "accepted_lead" : "refused_lead") + "\n\n" + txt(c + (accept ? "_accepted" : "_refused"))));
+		});
 	}
 
 	//--- the journal and the route map ---

@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.farewell;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.cutscene.StoryScene;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
@@ -78,6 +79,11 @@ public class Farewell {
 
 	//ForkHooks.floorEntered
 	public static void floorEntered(){
+		//the night before, for a hero who has never set out
+		StoryScene.setOut(Farewell::welcome);
+	}
+
+	private static void welcome(){
 		Game.runOnRenderThread(new Callback(){
 			@Override
 			public void call(){

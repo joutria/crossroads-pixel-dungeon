@@ -25,6 +25,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.dev;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.cutscene.StoryScene;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
@@ -233,6 +234,13 @@ public class WndDevMenu extends Window {
 				: com.shatteredpixel.shatteredpixeldungeon.fork.living.DevLiving.values()){
 			confirmButton(out, "living_" + d.name().toLowerCase(java.util.Locale.ENGLISH), new Runnable() { public void run() {
 				d.run();
+			}});
+		}
+
+		header(out, "sec_scenes");
+		for (final StoryScene scene : StoryScene.values()){
+			button(out, "scene_" + scene.name().toLowerCase(java.util.Locale.ENGLISH), new Runnable() { public void run() {
+				scene.replay();
 			}});
 		}
 

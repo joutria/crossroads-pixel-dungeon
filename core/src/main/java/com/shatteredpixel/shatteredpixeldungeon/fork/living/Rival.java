@@ -83,6 +83,10 @@ public class Rival extends DirectableAlly {
 	}
 
 	//friends to the end of the run: neither dead nor a foe
+	public static boolean dead(){
+		return ForkQuests.get(STATE) == DEAD;
+	}
+
 	public static boolean befriended(){
 		return ForkQuests.get(STATE) == FRIEND;
 	}

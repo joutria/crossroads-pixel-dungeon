@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.zones;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.cutscene.StoryScene;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.NpcSprites;
@@ -123,6 +124,7 @@ public class ZoneQuestGiver extends QuestNPC {
 							rewards = null;
 							WndChooseReward.grant(item);
 							yell(line("farewell"));
+							if (zoneId.equals("veil")) StoryScene.LAMP.play(skipped -> {});
 						}
 					}));
 		} else {

@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.quests;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.cutscene.StoryScene;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.DirectableAlly;
@@ -116,6 +117,8 @@ public class LostAdventurer extends DirectableAlly {
 		ForkQuests.finish("adventurer");
 		RewardParcel.offer(sprite(), Messages.titleCase(name()), Messages.get(LostAdventurer.class, "thanks"), rewards);
 		yell(Messages.get(LostAdventurer.class, "farewell"));
+		//over the reward's window, which waits behind it and is already in the pack
+		StoryScene.ADVENTURER.play(skipped -> {});
 		destroy();
 		sprite.die();
 	}

@@ -46,6 +46,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.items.restored.Stunning;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.restored.WaterOfTransmutation;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
+import com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -97,6 +98,10 @@ public class ForkHooks {
 	//Dungeon.switchLevel (also runs when a saved game is loaded): makes sure the hero has the fork's trackers
 	public static void levelSwitched( Hero hero ){
 		com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLog.levelSwitched();
+		if (Tutorial.in()){
+			Tutorial.levelSwitched(hero);
+			return;
+		}
 		if (hero.buff(Pressure.class) == null) Buff.affect(hero, Pressure.class);
 		if (hero.buff(DayNight.class) == null) Buff.affect(hero, DayNight.class);
 		if (hero.buff(com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.class) == null) Buff.affect(hero, com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.class);
@@ -122,6 +127,10 @@ public class ForkHooks {
 
 	//GameScene, first visit to a floor: announce the fork's floor feelings
 	public static void floorEntered(){
+		if (Tutorial.in()){
+			Tutorial.floorEntered();
+			return;
+		}
 		ForkFeelings.announce();
 		com.shatteredpixel.shatteredpixeldungeon.fork.items.Extras.floorEntered();
 		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.slippedIn(Dungeon.hero, true);

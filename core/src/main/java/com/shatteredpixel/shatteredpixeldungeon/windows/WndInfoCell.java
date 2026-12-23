@@ -130,6 +130,8 @@ public class WndInfoCell extends Window {
 	public WndInfoCell( int cell ) {
 		
 		super();
+		com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial.examined(cell); //fork
+
 
 		CustomTilemap customTile = null;
 		int x = cell % Dungeon.level.width();

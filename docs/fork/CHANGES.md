@@ -534,3 +534,14 @@ Items that wink at famous games, with our own names and drawings (never the orig
   `WndRunLog` shows, copies and shares them. Switch RUN_LOG. `RunLogSender` can send them to a public form after asking
   the player; it does nothing while its address is empty.
 - Why these numbers, the log's format and how to measure again: `docs/fork/BALANCE.md`.
+
+## Tutorial (asked by Jose 2026-12-23: one or two floors, with its own badge)
+- `fork/tutorial/`: a run of its own on branch 21, always with the Warrior. `Tutorial` has the ways in and out,
+  `TutorialLevel` the two floors, `TutorialBanner` the goal at the top of the screen (tap it to read the lesson again).
+- Each room is a constant of `TutorialLevel`; `finished()` says when its gate opens and `restock()` gives back what it
+  needs if it gets lost. Its texts are `f<floor>r<room>` plus `_text` and `_goal`. A room whose feature is switched off
+  asks for nothing.
+- `Hero.die` takes the hero back to the start of the room (`Tutorial.saved`). Leaving or finishing deletes the save, so it never
+  reaches the rankings, heirlooms or run log. It has no pressure, day and night or other trackers of a real run.
+- Offered by `WelcomeScene` on a new install and by `TutorialButton` on the hero screen; the second floor can be played alone.
+- Badge `TUTORIAL`, the first one in `custom/badges_custom.png` (`BadgeBanner` could not draw badges of that sheet).

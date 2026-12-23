@@ -187,6 +187,7 @@ public class Badges {
 		HAPPY_END                   ( 99 ),
 		VICTORY_RANDOM              ( 100 ),
 		HAPPY_END_REMAINS           ( 101 ),
+		TUTORIAL                    ( CUST, BadgeType.GLOBAL ), //fork: finishing the tutorial
 		RODNEY                      ( 102, BadgeType.JOURNAL ),
 		VICTORY_WARRIOR,
 		VICTORY_MAGE,
@@ -984,6 +985,11 @@ public class Badges {
 		}
 		
 		unlock(badge);
+	}
+
+	//fork: finishing the tutorial
+	public static void validateTutorial(){
+		displayBadge(Badge.TUTORIAL);
 	}
 
 	public static void validateRatmogrify(){

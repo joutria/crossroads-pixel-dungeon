@@ -53,6 +53,14 @@ principal, donde está ordenado por temas: héroes, equipo, magia, enemigos, pis
 
 ## Primeros pasos
 
+**¿Primera vez? Juega el tutorial.** Son dos pisos cortos en los que cada sala enseña una sola cosa. El primero, lo
+básico; el segundo, lo que solo tiene este juego: el ataque especial, las gemas, los aliados y sus órdenes, la olla y el
+terreno. Si ya conoces Pixel Dungeon puedes ir directo al segundo. Aquí no se muere de verdad: vuelves al inicio de la
+sala. No cuenta como partida, y al terminar ganas la medalla _Recién llegado_. El juego te lo ofrece la primera vez que
+lo abres, y después está en la pantalla de héroes, en el engranaje.
+
+<img src="docs/guia/pantallas/tutorial.png" alt="Sala del tutorial que enseña el ataque especial" width="30%">
+
 - **Moverte y atacar:** toca una casilla para ir, y un enemigo para atacarlo. El juego va por turnos: nadie se mueve
   si tú no te mueves.
 - **Examinar:** mantén pulsado (o usa la lupa) sobre un enemigo, un objeto o el suelo. Verás su vida, qué está haciendo

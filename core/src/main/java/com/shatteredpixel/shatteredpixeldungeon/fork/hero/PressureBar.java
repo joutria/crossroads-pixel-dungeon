@@ -70,7 +70,7 @@ public class PressureBar extends Component {
 	//GameScene.create, before the status pane is made. The cutout is null or in ui pixels
 	public static void setup( boolean large, RectF cutout ){
 		barWidth = 0;
-		if (!Pressure.active()) return;
+		if (!Pressure.active() || com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial.in()) return;
 		barWidth = large ? WIDTH_LARGE : WIDTH_SMALL;
 		if (!large && cutout != null
 				&& cutout.left >= 20 && cutout.left < 78 && cutout.right > 30

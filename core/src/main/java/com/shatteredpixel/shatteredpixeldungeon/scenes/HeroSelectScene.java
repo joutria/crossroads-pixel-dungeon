@@ -819,6 +819,10 @@ public class HeroSelectScene extends PixelScene {
 			add(dailyButton);
 			buttons.add(dailyButton);
 
+			StyledButton tutorialButton = new com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.TutorialButton(); //fork: the tutorial
+			add(tutorialButton);
+			buttons.add(tutorialButton);
+
 			if (com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RivalBoss.on()){ //fork: the boss rush
 				StyledButton rushButton = new com.shatteredpixel.shatteredpixeldungeon.fork.rush.RushButton();
 				add(rushButton);

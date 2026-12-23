@@ -2217,6 +2217,7 @@ public class Hero extends Char {
 
 	@Override
 	public void die( Object cause ) {
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial.saved(this)) return; //fork: nobody dies in the tutorial
 		
 		curAction = null;
 

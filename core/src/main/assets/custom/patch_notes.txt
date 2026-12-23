@@ -4,6 +4,8 @@
 # ICON or ITEM name | título | texto | title | text      is one change
 
 = v1.10 | 2026-12-23 | Tutorial y ankhs | Tutorial and ankhs
+== v1.10.8
+ICON CHANGES | Versión final en vez de versión de pruebas | El juego que se descarga ya no es una _versión de pruebas_: es más seguro y ocupa un poco menos. Tus _partidas_, medallas y ajustes siguen igual, y si ya jugabas conservas el _menú dev_ y todos los héroes. En instalaciones nuevas el menú dev viene _apagado_; se activa en _Contenido nuevo_, en el menú principal. | Final build instead of a test build | The game you download is no longer a _test build_: it is safer and a bit smaller. Your _runs_, badges and settings stay the same, and if you were already playing you keep the _dev menu_ and every hero. In new installs the dev menu is _off_; turn it on in _New content_, in the main menu.
 == v1.10.7
 ICON WARNING | El juego ya no se congela al bajar | En los pisos más profundos, el juego podía _quedarse congelado para siempre_ al crear un piso con laboratorio de alquimia, si aún te faltaban muchas páginas de su guía. Si tu partida se quedó ahí, ya puedes continuarla. | The game no longer freezes on the way down | On the deepest floors, the game could _freeze for good_ while making a floor with an alchemy laboratory, if you were still missing many pages of its guide. If your run got stuck there, you can now continue it.
 == v1.10.6

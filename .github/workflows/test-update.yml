@@ -1,0 +1,74 @@
+# Checks on Android emulators that the APK of this branch installs over the published one, keeps the saved
+# runs and still opens them, and that the signing key can change (docs/fork/SIGNING.md). Uses throwaway keys.
+# Only runs when something about the APK, its signature or the updater changes.
+name: Test APK update
+
+on:
+  push:
+    branches-ignore: [master]
+    paths:
+      - 'android/**'
+      - 'build.gradle'
+      - 'services/updates/forkUpdates/**'
+      - 'tools/signing/**'
+      - 'tools/update-test/**'
+      - '.github/workflows/test-update.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+      - run: ./gradlew --no-daemon android:assembleRelease -PforkBuild=${{ github.run_number }}
+      - name: Get the published APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir apks
+          cp android/build/outputs/apk/release/*.apk apks/new.apk
+          gh release download --repo "$GITHUB_REPOSITORY" --pattern crossroads-pixel-dungeon.apk --output apks/published.apk
+          ls -l apks
+      - uses: actions/upload-artifact@v7
+        with:
+          name: update-test-apks
+          path: apks
+          retention-days: 3
+
+  update:
+    needs: apk
+    strategy:
+      fail-fast: false
+      matrix:
+        # 7: before key changes existed. 9: the first one that takes them. 14: a current phone.
+        api: [24, 28, 34]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: update-test-apks
+          path: apks
+      - name: Let the emulator use the hardware
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          pip install --break-system-packages -q pillow
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: SHOTS=1 bash tools/update-test/run.sh apks/published.apk apks/new.apk

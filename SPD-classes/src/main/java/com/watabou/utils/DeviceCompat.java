@@ -51,8 +51,11 @@ public class DeviceCompat {
 		return Gdx.input.isPeripheralAvailable(Input.Peripheral.HardwareKeyboard);
 	}
 	
+	//fork: the game was installed when every build was a debug one, see ForkSettings.keepTester()
+	public static boolean tester = false;
+
 	public static boolean isDebug(){
-		return Game.version.contains("INDEV");
+		return tester || Game.version.contains("INDEV"); //fork: tester
 	}
 	
 	public static void log( String tag, String message ){

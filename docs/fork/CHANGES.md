@@ -3,9 +3,9 @@
 Base: SPD v4.0.4
 
 ## Infrastructure
-- GitHub Actions workflow that builds a debug APK on every push (`.github/workflows/build-apk.yml`).
+- GitHub Actions workflow that builds the release APK on every push (`.github/workflows/build-apk.yml`).
 - PC test build (`.github/workflows/build-desktop.yml`): self-contained Windows and Linux apps on every push.
-  `-Pindev` in `desktop/build.gradle` makes an INDEV desktop build like the debug APK (title
+  `-Pindev` in `desktop/build.gradle` makes an INDEV desktop build (title
   "Crossroads Pixel Dungeon INDEV"; saves stay in the old "Shattered Pixel Dungeon INDEV" folder; no update checks).
 - Automatic checks of floors and texts (`.github/workflows/checks.yml`, `tools/checks`, see [CHECKS.md](CHECKS.md)).
   Its only hook in the game is `Random.fixed`, never set while playing.
@@ -198,7 +198,7 @@ one-line hooks marked `//fork:`.
   upgrade/identify items, reveal the map, teleport and jump to any floor. Items and enemies show what they
   are before you take or place them, actions that change the game ask first, and on desktop every button,
   item and enemy has a tooltip. On by default in debug builds and
-  off in release builds; the "Dev menu" checkbox in the title-screen fork window overrides that.
+  for whoever played on Android before v1.10.8 (`ForkSettings.keepTester`), off for new installs; the "Dev menu" checkbox in the title-screen fork window overrides that.
   Hooks: `windows/WndGame.java` (button) and `actors/hero/Hero.java` (god mode). Spanish texts in
   `messages/custom/custom_es.properties`.
 
@@ -206,16 +206,17 @@ one-line hooks marked `//fork:`.
 - Every push to master publishes a GitHub Release `build-N` (N = Actions run number) with
   `crossroads-pixel-dungeon.apk` (and a copy under its old name, `shattered-pixel-dungeon-fork.apk`; `.github/workflows/build-apk.yml`, keeps the 10 newest). Latest APK:
   `https://github.com/joutria/crossroads-pixel-dungeon/releases/latest/download/crossroads-pixel-dungeon.apk`.
-- Debug (INDEV) APKs use `services/updates/forkUpdates` instead of `debugUpdates`: from the title screen and
+- APKs use `services/updates/forkUpdates` instead of SPD's updaters: from the title screen and
   on entering a floor (once an hour, Wi-Fi only unless changed in Settings > Data) it reads the latest
   release; if its build is newer than `BuildConfig.FORK_BUILD`, the APK starts downloading in the background
-  with DownloadManager (`android/src/debug/.../ForkUpdateHook.java`). `fork/update/ForkUpdateBar` draws a
+  with DownloadManager (`android/src/main/.../ForkUpdateHook.java`). `fork/update/ForkUpdateBar` draws a
   1px line along the top of every screen that fills as it downloads (hooks in `PixelScene.update/draw`) and
   turns green when done; the game log says so. The player installs when they want: "Install update" in the
   in-game menu (saves first) or the "Update" button on the title screen. A finished download survives
   restarts (id kept in SharedPreferences). Android asks once to allow installing apps from the game.
-- All APKs are signed with the committed `android/fork-signing.keystore` (password `spdfork`) so a new
-  build installs over the old one and keeps saves. Version name shows the build: `4.0.4-INDEV-b57`.
+- The published APK is the release build (R8 only shrinks the libraries, `android/proguard-rules.pro`), with the
+  `.indev` package of the old debug builds so it installs over them and keeps saves. Signing: [SIGNING.md](SIGNING.md).
+  Version name shows the build: `4.0.4-b57`.
 
 ## Allies: orders, skills, levels, gear, captives (group "Allies" in the fork settings)
 - `fork/allies/AllyOrders`: orders (follow, hold, go there / attack, roam and hunt, retreat) and stances

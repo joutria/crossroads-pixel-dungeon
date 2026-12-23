@@ -7,6 +7,8 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings.Feature;
 import com.shatteredpixel.shatteredpixeldungeon.fork.abyss.Abyss;
+import com.shatteredpixel.shatteredpixeldungeon.fork.living.Rival;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.LostAdventurer;
 import com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush;
 import com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone;
@@ -120,6 +122,7 @@ public class FloorsTest {
 		GamesInProgress.curSlot = 1;
 		GamesInProgress.selectedClass = hero;
 		Dungeon.hero = null;
+		Dungeon.level = null; //nobody comes along from the run before
 		Dungeon.seed = seed;
 		Dungeon.customSeedText = "";
 		Mob.clearHeldAllies();
@@ -193,6 +196,9 @@ public class FloorsTest {
 			if (in == null) throw new AssertionError(kind + " has no stairs at all");
 			if (arrive != null && in.type != arrive) fault(kind + " has no " + arrive + " for whoever comes down to it", where);
 			Dungeon.switchLevel(level, in.cell());
+			for (Class<?> one : new Class<?>[]{Rival.class, LostAdventurer.class}){
+				if (level.mobs.stream().filter(one::isInstance).count() > 1) fault("more than one " + one.getSimpleName() + " on a floor", where);
+			}
 
 			String before = describe(level);
 			digest = digest * 31 + before.hashCode();

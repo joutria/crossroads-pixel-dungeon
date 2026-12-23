@@ -1,6 +1,7 @@
 # Patch notes of Crossroads Pixel Dungeon, shown in the game under "Changes". How to add one: docs/fork/PATCH_NOTES.md
 # = version | yyyy-mm-dd | nombre | name      starts a version, newest first
-# == new, == changes, == fixes or == v1.8.1   starts a section of that version, small updates (v1.8.1) go first
+# == new, ICON WELL_AWARENESS | Pozos mágicos más claros | Cada pozo tiene su propio entorno y el agua de su color: _flores_ si cura, _velas_ si identifica y un _círculo ritual_ si transmuta. Al examinarlo te dice cuál es y _cómo se usa_. Y si pisas el _pozo de transmutación_, se abre tu mochila para elegir el objeto. También en partidas empezadas. | Clearer magic wells | Every well has its own surroundings and water color: _flowers_ if it heals, _candles_ if it identifies and a _ritual circle_ if it transmutes. Examining it tells you which one it is and _how to use it_. And stepping on the _well of transmutation_ opens your backpack to choose the item. In runs already in progress too.
+== changes, == fixes or == v1.8.1   starts a section of that version, small updates (v1.8.1) go first
 # ICON or ITEM name | título | texto | title | text      is one change
 
 = v2.0 | 2026-12-23 | La voz del Amuleto | The voice of the Amulet

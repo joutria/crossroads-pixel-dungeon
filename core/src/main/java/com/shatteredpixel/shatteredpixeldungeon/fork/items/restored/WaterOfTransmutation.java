@@ -25,31 +25,67 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.restored;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.WellWater;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.effects.BlobEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
+import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTransmutation;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.darts.TippedDart;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Notes;
+import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndBag;
 import com.watabou.noosa.audio.Sample;
 
 /**
  * The Well of Transmutation from SPD before v0.7.0: throw an item in and it comes back
- * changed into another item of the same kind. Drinking from it does nothing.
+ * changed into another item of the same kind. Stepping on it opens the backpack to choose the item.
  */
 public class WaterOfTransmutation extends WellWater {
 
 	@Override
 	protected boolean affectHero( Hero hero ) {
+		if (hero.isAlive() && Dungeon.level.heaps.get(hero.pos) == null) {
+			hero.interrupt();
+			ShatteredPixelDungeon.runOnRenderThread(() -> GameScene.selectItem(new Chooser()));
+		}
 		return false;
+	}
+
+	private static class Chooser extends WndBag.ItemSelector {
+		@Override
+		public String textPrompt() {
+			return Messages.get(WaterOfTransmutation.class, "prompt");
+		}
+
+		@Override
+		public boolean itemSelectable( Item item ) {
+			return !item.isEquipped(Dungeon.hero) && ScrollOfTransmutation.canChange(item);
+		}
+
+		@Override
+		public void onSelect( Item item ) {
+			Hero hero = Dungeon.hero;
+			if (item == null || Dungeon.level.map[hero.pos] != Terrain.WELL) return;
+			//same as throwing it in: a set of thrown weapons goes whole, other stacks one by one
+			Item given = item instanceof MissileWeapon && !(item instanceof TippedDart)
+					? item.detachAll(hero.belongings.backpack) : item.detach(hero.belongings.backpack);
+			if (given == null) return;
+			Dungeon.level.drop(given, hero.pos);
+			Heap heap = Dungeon.level.heaps.get(hero.pos);
+			if (heap != null && heap.peek().doPickUp(hero)) heap.pickUp();
+			else hero.spendAndNext(1f);
+		}
 	}
 
 	@Override
@@ -79,7 +115,7 @@ public class WaterOfTransmutation extends WellWater {
 
 	@Override
 	public Notes.Landmark landmark() {
-		return null;
+		return Notes.Landmark.WELL_OF_TRANSMUTATION;
 	}
 
 	@Override

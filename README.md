@@ -1221,6 +1221,16 @@ arden y usan el terreno si sus poderes se lo permiten. Las bestias malheridas pu
 Si un piso tiene respiraderos tóxicos que nunca se cierran, también tiene una **sala de control**. Vence a su guardián,
 más duro cuanto más hondo estés, y el panel los cierra para siempre.
 
+### Pozos mágicos
+
+Cada pozo se reconoce por lo que lo rodea, y al examinarlo te dice cómo se usa:
+
+| Alrededor del pozo | Qué hace |
+|---|---|
+| Flores | Cura al beber de él |
+| Velas | Identifica lo que llevas |
+| Círculo ritual violeta | Transmuta un objeto: al pisarlo se abre tu mochila para elegir cuál |
+
 ### El piso cambia mientras lo recorres
 
 - **Clima:** a ratos hay humedad, aire seco o niebla.

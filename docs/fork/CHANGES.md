@@ -584,3 +584,10 @@ Items that wink at famous games, with our own names and drawings (never the orig
   waits until floor 1.
 - Saying yes to an errand sets `ForkQuests` `errand_<hero class>` to 1; what happens next in the dungeon is not here.
 - Beasts and the Elf's village never speak: their texts tell what they do.
+
+## Clearer magic wells (asked by Jose 2026-12-23)
+- `fork/elements/WellDecor`: each kind of well tints its water and has its own surroundings (flowers, candles, ritual circle), drawn
+  from the blob and never saved, so runs in progress get them too. It fades once the water is used. Sheet `custom/well_decor.png`,
+  made only from SPD's own art. A new kind of well needs a block there and its `welldecor.*` text.
+- `WndInfoCell` names the kind of well and says how to use it. The well of transmutation is now a landmark in the journal, and
+  stepping on it opens the backpack to choose the item.

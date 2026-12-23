@@ -1102,6 +1102,8 @@ public class GameScene extends PixelScene {
 				floorEmitters.add( new BlobEmitter( gas ) );
 			}
 			else gases.add( new BlobEmitter( gas ) );
+			com.shatteredpixel.shatteredpixeldungeon.fork.elements.WellDecor well = com.shatteredpixel.shatteredpixeldungeon.fork.elements.WellDecor.of( gas ); //fork: each kind of well has its surroundings
+			if (well != null) floorEmitters.addToBack( well );
 		}
 	}
 	

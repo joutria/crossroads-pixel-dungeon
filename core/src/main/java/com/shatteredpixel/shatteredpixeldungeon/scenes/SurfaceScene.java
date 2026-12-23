@@ -417,8 +417,9 @@ public class SurfaceScene extends PixelScene {
 		
 		public Avatar( HeroClass cl ) {
 			super( Assets.Sprites.AVATARS );
-			frame( new TextureFilm( texture, WIDTH, HEIGHT ).get( cl.ordinal() ) );
-			if (com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.isForkClass(cl)) copy(com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.avatar(cl)); //fork
+			//fork: the fork's classes have sprites of their own, and no frame in this sheet
+			if (com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.isForkClass(cl)) copy(com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.avatar(cl));
+			else frame( new TextureFilm( texture, WIDTH, HEIGHT ).get( cl.ordinal() ) );
 		}
 	}
 	

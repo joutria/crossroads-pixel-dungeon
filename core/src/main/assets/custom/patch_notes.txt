@@ -4,6 +4,8 @@
 # ICON or ITEM name | título | texto | title | text      is one change
 
 = v1.8 | 2026-12-22 | Estilos de combate | Combat styles
+== v1.8.7
+ICON CHANGES | Suelos con mejor aspecto | _-_ El _hielo_, el _aceite_, el _barro_ y el _ácido_ ya no son cuadrados sueltos: son charcos con su propia textura y su borde, y se ve bien qué casillas cubren.\n_-_ Nuevas aguas en las _Profundidades de tierra_, las _Entrañas de Yog_ y el _Abismo_.\nTambién en partidas empezadas. | Better looking floors | _-_ _Ice_, _oil_, _mud_ and _acid_ are no longer loose squares: they are puddles with their own texture and edge, so you can tell which tiles they cover.\n_-_ New waters in the _Earthen Deep_, _Bowels of Yog_ and the _Abyss_.\nAlso in runs already in progress.
 == v1.8.6
 ICON STAIRS | Mapa de rutas más completo | _-_ Junto a cada piso ves a los _personajes que encontraste_, los _jefes que venciste_ y las ollas de alquimia. Si dejaste atrás a un jefe, sale solo su silueta.\n_-_ Cada región y cada camino alterno tiene _su propio color_ en el borde de sus pisos.\n_-_ Una _marca dorada_ señala los pisos donde te queda algo pendiente: una misión o una llave sin usar.\n_-_ Toca un piso para leer los nombres. También en partidas empezadas. | A fuller route map | _-_ Beside each floor you see the _characters you met_, the _bosses you beat_ and the alchemy pots. A boss you left behind shows only as a shadow.\n_-_ Each region and alternate path has _its own color_ on the edge of its floors.\n_-_ A _gold mark_ points out floors where you left something to do: a quest or an unused key.\n_-_ Tap a floor to read the names. In runs already in progress too.
 == v1.8.5

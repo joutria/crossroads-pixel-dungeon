@@ -62,7 +62,7 @@ public class MimicTooth extends Trinket {
 	}
 
 	public static boolean stealthyMimics(){
-		return trinketLevel(MimicTooth.class) >= 0;
+		return trinketLevel(MimicTooth.class) >= 0 && !reforged(MimicTooth.class); //fork: reforged
 	}
 
 	public static float ebonyMimicChance(){

@@ -174,9 +174,12 @@ public abstract class Gem extends Item {
 	//the confirmation: shows sockets, says the enchantment stays, lets you choose a socket
 	private void showSocketWindow( final Item item ){
 		final List<Sockets.Slot> current = new ArrayList<>(Sockets.gems(item));
-		final boolean hasFree = Sockets.free(item) > 0;
+		//the gauntlet takes one gem of each kind: a second one can only replace the first
+		final int same = item instanceof Gauntlet ? Gauntlet.socketOf(item, kind()) : -1;
+		final boolean hasFree = same < 0 && Sockets.free(item) > 0;
 		ArrayList<String> options = new ArrayList<>();
 		if (hasFree) options.add(Messages.get(Gem.class, "opt_free"));
+		else if (same >= 0) options.add(Messages.get(Gem.class, "opt_replace", current.get(same).name()));
 		else for (Sockets.Slot s : current) options.add(Messages.get(Gem.class, "opt_replace", s.name()));
 		options.add(Messages.get(Gem.class, "opt_cancel"));
 
@@ -187,10 +190,11 @@ public abstract class Gem extends Item {
 		msg.append("\n\n").append(Messages.get(Gem.class, "win_effect",
 				effectHere(item)));
 		String ench = Sockets.enchantName(item);
-		msg.append("\n\n").append(ench != null
+		if (!(item instanceof Gauntlet)) msg.append("\n\n").append(ench != null
 				? Messages.get(Gem.class, "win_keeps_enchant", ench)
 				: Messages.get(Gem.class, "win_keeps"));
-		if (!hasFree) msg.append("\n\n").append(Messages.get(Gem.class, "win_full"));
+		if (same >= 0) msg.append("\n\n").append(Messages.get(Gem.class, "win_same"));
+		else if (!hasFree) msg.append("\n\n").append(Messages.get(Gem.class, "win_full"));
 
 		final int cancel = options.size() - 1;
 		GameScene.show(new WndOptions(new ItemSprite(this), Messages.titleCase(item.name()), msg.toString(),
@@ -198,13 +202,14 @@ public abstract class Gem extends Item {
 			@Override
 			protected void onSelect( int index ) {
 				if (index >= cancel) return;
-				doSocket(item, hasFree ? -1 : index);
+				doSocket(item, same >= 0 ? same : hasFree ? -1 : index);
 			}
 		});
 	}
 
 	//what this gem will do in that item once set (counting gems already there)
 	private String effectHere( Item item ){
+		if (item instanceof Gauntlet) return Gauntlet.effectText(kind(), grade, ((Gauntlet) item).share());
 		int s = Sockets.strength(item, kind()) + grade;
 		boolean res = Sockets.count(item, kind()) + 1 >= 2;
 		return Sockets.effectText(item instanceof com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor, kind(), s, res)
@@ -370,12 +375,12 @@ public abstract class Gem extends Item {
 
 	public static int attackProc( Hero hero, com.shatteredpixel.shatteredpixeldungeon.actors.Char enemy, int damage ){
 		if (!on()) return damage;
-		return Sockets.attackProc(hero, enemy, damage);
+		return Gauntlet.attackProc(hero, enemy, Sockets.attackProc(hero, enemy, damage));
 	}
 
 	public static int incomingDamage( Hero hero, int dmg, Object src ){
 		if (!on()) return dmg;
-		return Sockets.incomingDamage(hero, dmg, src);
+		return Gauntlet.incomingDamage(hero, Sockets.incomingDamage(hero, dmg, src), src);
 	}
 
 	public static class Ruby extends Gem {

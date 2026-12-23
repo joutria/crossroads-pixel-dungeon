@@ -199,7 +199,15 @@ public class BugReport {
 	}
 
 	public static String url( String title, String report ){
-		String head = text("body", "**What happened?**\n\n\n**What were you doing just before?**\n\n");
+		return url(title, text("body", "**What happened?**\n\n\n**What were you doing just before?**\n\n"), report);
+	}
+
+	//the notes of a run (RunLog). Long ones are cut here, so the page asks to paste them whole
+	public static String runUrl( String log ){
+		return url(text("run_title", "Run log"), text("run_body", "Paste the whole log here, it is already copied:\n\n"), log);
+	}
+
+	private static String url( String title, String head, String report ){
 		String body = encode(head + "\n```\n" + report + "\n```\n");
 		//whole lines are dropped from the end until it fits
 		while (body.length() > MAX_BODY && report.contains("\n")){

@@ -26,6 +26,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.SPDAction;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.AlchemyScene;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalSpire;
@@ -382,7 +383,11 @@ public class WndJournal extends WndTabbed {
 			updateList();
 		}
 		
+		private int shownPageIdx = -1; //fork
+
 		public void updateList() {
+
+			float scroll = list.content().camera == null ? 0 : list.content().camera.scroll.y; //fork
 
 			if (currentPageIdx != -1 && !com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkRecipes.found(currentPageIdx)){
 				currentPageIdx = -1;
@@ -425,10 +430,20 @@ public class WndJournal extends WndTabbed {
 
 			if (!forkPage) Document.ALCHEMY_GUIDE.readPage(currentPageIdx);
 			
+			//fork: at a pot, say that recipes can be tapped
+			float top = body.bottom()+2;
+			if (ShatteredPixelDungeon.scene() instanceof AlchemyScene){
+				RenderedTextBlock hint = PixelScene.renderTextBlock(Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkRecipes.class, "tap"), 6);
+				hint.maxWidth((int)width());
+				hint.hardlight(0x44CCFF);
+				hint.setPos(0, body.bottom()+4);
+				content.add(hint);
+				top = hint.bottom()+4;
+			}
+
 			ArrayList<QuickRecipe> toAdd = QuickRecipe.getRecipes(currentPageIdx);
 			
 			float left;
-			float top = body.bottom()+2;
 			int w;
 			ArrayList<QuickRecipe> toAddThisRow = new ArrayList<>();
 			while (!toAdd.isEmpty()){
@@ -477,7 +492,9 @@ public class WndJournal extends WndTabbed {
 			top -= 1;
 			content.setSize(width(), top);
 			list.setSize(list.width(), list.height());
-			list.scrollTo(0, 0);
+			//fork: filling the pot refreshes the list, stay where the player was
+			list.scrollTo(0, currentPageIdx == shownPageIdx ? Math.min(scroll, Math.max(0, top - list.height())) : 0);
+			shownPageIdx = currentPageIdx;
 		}
 	}
 	

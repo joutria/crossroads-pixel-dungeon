@@ -496,3 +496,41 @@ Items that wink at famous games, with our own names and drawings (never the orig
   unstable spell or the spellbook are read again instead (`ExploitHandler`). A new item that detaches first and asks later must call `hold`.
 - `ForkHooks.windowsRestored` runs when the game screen is made again: offers with no window left are made again.
 - `SlipperyIce.slid` stops the hero's walk when the ice takes them twice to the same cell on one way.
+
+## Infinitive gauntlet (asked by Jose 2026-12-23)
+- `fork/fate/Gauntlet`, switches GEMS and ALCHEMY: an artifact with five sockets, one per kind of gem (`Sockets.set` never
+  leaves two of a kind). Made in the pot from five identified, uncursed, unworn rings, repeats allowed (`ForkRecipes`).
+  Its level starts at the sum of the rings' levels (max +10) and grows every two snaps.
+- Each gem gives its weapon and its armor effect at once, at 50% (+5% per level) of the usual strength, without resonance:
+  `Sockets.proc`, `Sockets.soften` and `Sockets.effectText` take that share. It adds to the gems of the gear.
+- Snap (all five gems): half of the visible enemies, rounded up, die; bosses, minibosses and whatever is immune to Grim lose
+  10% of their maximum health instead. Costs half of the current health; recharge 600 turns at +0, 300 at +10.
+- Icon: slot 348 of `items_custom.png`.
+
+## Trinket forge (asked by Jose 2026-12-23)
+- `fork/living/TrinketForge`, switch TRINKET_FORGE: one per run on a floor from 16 to 24 (`ForkQuests.pickForge`; saves already
+  past it get it on the next new floor). Takes the drawback out of a +3 trinket for good and 30% of the maximum health
+  (`forge_uses`, read by `Hero.updateHT`). Works again with another trinket, for 30% of what is left.
+- `Trinket.reforged` is saved with the trinket and kept by transmutation. Each trinket reads it where its drawback happens;
+  `TrinketForge.numbers` lists the 15 that have one, and a new trinket with a drawback needs a line there and a `stats_` text.
+- Shard of oblivion: reforged, equipment is identified as usual and its loot bonus counts at least two items.
+
+## Five-slot pot and recipes you can tap (asked by Jose 2026-12-23)
+- `AlchemyScene`: 5 inputs in two columns (3 + 2). SPD's own recipes still take 1 to 3 things (`Recipe.findRecipes`).
+- `QuickRecipe`: in the pot's guide, tapping any part of a recipe fills the slots (`AlchemyScene.fill`) with what the hero has,
+  the least upgraded items first (`ForkRecipes.choose`), and the line above the slots says what is missing. Unidentified items
+  of a specific kind are never picked. Holding an item, or tapping a recipe you have nothing for, shows its description.
+- The guide next to the pot (wide screens) keeps its scroll position when the pot changes.
+
+## Balance patch and run log (asked by Jose 2026-12-23: "un parche de buffs y nerfs", decided with data)
+- `fork/regions/RegionStrength`: common enemies are 1.25 to 1.7 times stronger from floor 11 on, by region. It and
+  `ForkOverlevel` do not add up, the larger one counts (`ForkOverlevel.withRegion`, in `AscensionChallenge.statModifier`).
+  Not for bosses, mini-bosses, the boss rush or the ascent; half for the new regions' mid-tier enemies. Enemies already on
+  saved floors get their health when loaded (`Mob` bundle key `fork_region_strength`). Switch REGION_STRENGTH.
+- The new regions' casters (`RegionMob.zapDamage`) follow the modifier too, like SPD's.
+- Amethyst in a weapon heals half as much (`Sockets.healPct`, at most 25%). `SpiderElite` and, above depth 10,
+  `GasKeeper` have less health and damage.
+- `fork/report/RunLog`: notes of each floor, saved with the run, last 10 finished runs in `fork_run_logs.dat`.
+  `WndRunLog` shows, copies and shares them. Switch RUN_LOG. `RunLogSender` can send them to a public form after asking
+  the player; it does nothing while its address is empty.
+- Why these numbers, the log's format and how to measure again: `docs/fork/BALANCE.md`.

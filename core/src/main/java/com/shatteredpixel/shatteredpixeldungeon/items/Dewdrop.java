@@ -109,6 +109,7 @@ public class Dewdrop extends Item {
 				healing.setHeal(heal, 0, VialOfBlood.maxHealPerTurn(), true);
 			} else {
 				hero.HP += heal;
+				com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLog.healed( hero, "dew", heal ); //fork: run log
 				if (heal > 0){
 					hero.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString(heal), FloatingText.HEALING);
 				}

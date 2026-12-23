@@ -76,7 +76,7 @@ public class Stone extends Armor.Glyph {
 			// + 3%/5%
 			evasion *= 1.01f + 0.02f*Dungeon.hero.pointsInTalent(Talent.BLESS);
 		}
-		evasion *= FerretTuft.evasionMultiplier();
+		evasion *= FerretTuft.evasionMultiplier(defender);
 
 		// end of copy-pasta
 

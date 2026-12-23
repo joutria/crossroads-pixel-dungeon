@@ -31,7 +31,7 @@ public class BurningFist extends RegionMob {
 
 	@Override
 	protected void onZap( Char enemy ) {
-		enemy.damage(Random.NormalIntRange(18, 30), this);
+		enemy.damage(zapDamage(18, 30), this);
 		if (enemy.isAlive() && !Dungeon.level.water[enemy.pos]) Buff.affect(enemy, Burning.class).reignite(enemy);
 		if (enemy == Dungeon.hero && !enemy.isAlive()){
 			Dungeon.fail(this);

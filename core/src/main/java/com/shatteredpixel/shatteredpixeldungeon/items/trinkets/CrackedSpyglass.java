@@ -49,6 +49,11 @@ public class CrackedSpyglass extends Trinket{
 		}
 	}
 
+	//fork: the extra items aren't hidden once reforged
+	public static boolean hidesLoot(){
+		return !reforged(CrackedSpyglass.class);
+	}
+
 	public static float extraLootChance(){
 		return extraLootChance(trinketLevel(CrackedSpyglass.class));
 	}

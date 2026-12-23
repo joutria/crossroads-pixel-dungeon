@@ -136,7 +136,7 @@ public class ShardOfOblivion extends Trinket {
 	};
 
 	public static boolean passiveIDDisabled(){
-		return trinketLevel(ShardOfOblivion.class) >= 0;
+		return trinketLevel(ShardOfOblivion.class) >= 0 && !reforged(ShardOfOblivion.class); //fork: reforged
 	}
 
 	public static class WandUseTracker extends FlavourBuff{
@@ -189,6 +189,8 @@ public class ShardOfOblivion extends Trinket {
 
 	}
 
+	public static final int REFORGED_ITEMS = 2;
+
 	public static float lootChanceMultiplier(){
 		return lootChanceMultiplier(trinketLevel(ShardOfOblivion.class));
 	}
@@ -219,6 +221,8 @@ public class ShardOfOblivion extends Trinket {
 			wornUnIDed++;
 		}
 
+		//fork: reforged it lets you identify as usual, so it always counts at least this many items
+		if (reforged(ShardOfOblivion.class)) wornUnIDed = Math.max(wornUnIDed, REFORGED_ITEMS);
 		wornUnIDed = Math.min(wornUnIDed, level+1);
 		return 1f + .2f*wornUnIDed;
 

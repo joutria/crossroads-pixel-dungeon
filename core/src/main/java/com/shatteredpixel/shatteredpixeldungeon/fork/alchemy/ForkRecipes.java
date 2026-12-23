@@ -4,6 +4,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyProgress;
 import com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fish;
+import com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gauntlet;
 import com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem;
 import com.shatteredpixel.shatteredpixeldungeon.fork.fate.Sockets;
 import com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodGear;
@@ -48,6 +49,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.ui.QuickRecipe;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 
 /**
  * The fork's own alchemy recipes, and their page in the alchemy guide. SPD's Recipe asks here after its own lists.
@@ -72,7 +74,7 @@ public class ForkRecipes {
 			new OilRecipe(), new BarrelRecipe(), new RecastGems(), new MeltStaff(), new BladeOilRecipe(),
 			new HolyWaterRecipe(), new WeatherRecipe(), new GemCollar(), new MeltGear(), new MeltPiece(),
 			new BookRecipe(), new BarricadeRecipe(), new XRayRecipe(), new EvolutionRecipe(),
-			new ZenithRecipe()
+			new ZenithRecipe(), new GauntletRecipe()
 	};
 
 	//Recipe.findRecipes
@@ -86,7 +88,11 @@ public class ForkRecipes {
 
 	//Recipe.usableInRecipe: equipment that SPD keeps out of the pot; never what you are wearing
 	public static boolean usable( Item item ){
-		return on() && (item instanceof SummonStaff || item instanceof Gear || MeltPiece.piece(item) || ZenithRecipe.part(item)) && meltable(item);
+		return on() && equipment(item) && meltable(item);
+	}
+
+	private static boolean equipment( Item item ){
+		return item instanceof SummonStaff || item instanceof Gear || MeltPiece.piece(item) || ZenithRecipe.part(item) || GauntletRecipe.ring(item);
 	}
 
 	private static boolean meltable( Item item ){
@@ -97,8 +103,22 @@ public class ForkRecipes {
 	public static void skipWorn( ArrayList<Item> found ){
 		for (int i = found.size() - 1; i >= 0; i--){
 			Item item = found.get(i);
-			if ((item instanceof SummonStaff || item instanceof Gear || MeltPiece.piece(item) || ZenithRecipe.part(item)) && item.isEquipped(Dungeon.hero)) found.remove(i);
+			if (equipment(item) && item.isEquipped(Dungeon.hero)) found.remove(i);
 		}
+	}
+
+	//AlchemyScene.fill: what may go in the pot for one ingredient of a recipe in the guide, the least upgraded first
+	public static void choose( Item wanted, ArrayList<Item> found ){
+		for (int i = found.size() - 1; i >= 0; i--){
+			Item item = found.get(i);
+			//as in QuickRecipe: a specific item must be identified, or this would give away what it is
+			if (!Recipe.usableInRecipe(item) || item.getClass() == wanted.getClass() && !item.isIdentified()) found.remove(i);
+		}
+		Collections.sort(found, (a, b) -> Integer.compare(known(a), known(b)));
+	}
+
+	private static int known( Item item ){
+		return item.levelKnown ? item.trueLevel() : 0;
 	}
 
 	//------------------------------------------------------------------
@@ -419,6 +439,24 @@ public class ForkRecipes {
 		}
 	}
 
+	/** Five rings make a gauntlet. */
+	private static class GauntletRecipe extends Parts {
+		{ need = new int[]{ Gauntlet.RINGS }; cost = 25; features = new ForkSettings.Feature[]{ ForkSettings.Feature.GEMS }; }
+
+		static boolean ring( Item i ){
+			return Gem.on() && Gauntlet.accepts(i);
+		}
+
+		@Override boolean is( int part, Item i ){
+			return ring(i) && meltable(i);
+		}
+
+		@Override public Item sampleOutput( ArrayList<Item> ingredients ){
+			//the guide shows what goes in, not real rings
+			return ingredients.get(0) instanceof AnyRing ? new Gauntlet.Shown() : Gauntlet.of(ingredients);
+		}
+	}
+
 	/** Stands for the gem you will get in the alchemy screen, it never reaches your bag. */
 	public static class RandomGem extends Item {
 
@@ -603,6 +641,7 @@ public class ForkRecipes {
 		show(list, new RecastGems(), differentGems());
 		show(list, new BladeOilRecipe(), carriedGem(true), new GooBlob());
 		show(list, new GemCollar(), new AllyProgress.Collar(), carriedGem(false));
+		show(list, new GauntletRecipe(), new AnyRing().quantity(Gauntlet.RINGS));
 		list.add(null);
 		ForkRecipe staff = new MeltStaff(), gear = new MeltGear();
 		if (staff.enabled()) list.add(new QuickRecipe(staff, items(new AnyStaff()), new PactSap()));
@@ -649,6 +688,12 @@ public class ForkRecipes {
 	public static class AnyFish extends Fish.River {
 		@Override public boolean isSimilar( Item item ){ return commonFish(item); }
 		@Override public String name(){ return Messages.get(this, "name"); }
+		@Override public String info(){ return ""; }
+	}
+
+	public static class AnyRing extends Item {
+		{ image = ItemSpriteSheet.RING_HOLDER; }
+		@Override public boolean isSimilar( Item item ){ return GauntletRecipe.ring(item) && item.isIdentified() && usable(item); }
 		@Override public String info(){ return ""; }
 	}
 

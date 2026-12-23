@@ -254,6 +254,7 @@ public class WndDevItems extends Window {
 				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.Emerald.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.Topaz.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.Amethyst.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gauntlet.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.fate.FishingRod.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.allies.CommandWhistle.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyProgress.Collar.class,

@@ -56,6 +56,7 @@ public class Vampiric extends Weapon.Enchantment {
 			if (healAmt > 0 && attacker.isAlive()) {
 				
 				attacker.HP += healAmt;
+				com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLog.healed( attacker, "vampiric", healAmt ); //fork: run log
 				attacker.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString( healAmt ), FloatingText.HEALING );
 				
 			}

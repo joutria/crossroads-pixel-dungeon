@@ -93,6 +93,9 @@ public class QuickRecipe extends Component {
 	private ArrayList<ItemSlot> inputs;
 	private QuickRecipe.arrow arrow;
 	private ItemSlot output;
+
+	//fork: at a pot, tapping a recipe fills the slots with what the hero has of it
+	private boolean fillable = false;
 	
 	public QuickRecipe(Recipe.SimpleRecipe r){
 		this(r, r.getIngredients(), r.sampleOutput(null));
@@ -125,7 +128,13 @@ public class QuickRecipe extends Component {
 
 				@Override
 				protected void onClick() {
+					tapped(in);
+				}
+
+				@Override
+				protected boolean onLongClick() {
 					ShatteredPixelDungeon.scene().addToFront(new WndInfoItem(in));
+					return true;
 				}
 			};
 
@@ -137,6 +146,7 @@ public class QuickRecipe extends Component {
 					if (sim.getClass() != in.getClass() || sim.isIdentified())
 						quantity += sim.quantity();
 				}
+				if (quantity > 0 && ShatteredPixelDungeon.scene() instanceof AlchemyScene) fillable = true; //fork
 				if (quantity < in.quantity()) {
 					curr.sprite.alpha(0.3f);
 					hasInputs = false;
@@ -163,7 +173,7 @@ public class QuickRecipe extends Component {
 			}
 		} else {
 			arrow.icon.color(0, 0, 0);
-			arrow.enable(false);
+			arrow.enable(fillable); //fork: was false
 		}
 		add(arrow);
 		
@@ -183,7 +193,13 @@ public class QuickRecipe extends Component {
 
 			@Override
 			protected void onClick() {
+				tapped(output);
+			}
+
+			@Override
+			protected boolean onLongClick() {
 				ShatteredPixelDungeon.scene().addToFront(new WndInfoItem(output));
+				return true;
 			}
 		};
 		if (Dungeon.hero != null && !hasInputs){
@@ -217,6 +233,27 @@ public class QuickRecipe extends Component {
 		width += padding;
 	}
 	
+	//fork
+	private void tapped( Item item ){
+		if (fillable) fillPot();
+		else ShatteredPixelDungeon.scene().addToFront(new WndInfoItem(item));
+	}
+
+	private void fillPot(){
+		//find the window this is inside of and close it
+		Group parent = this.parent;
+		while (parent != null){
+			if (parent instanceof Window){
+				((Window) parent).hide();
+				break;
+			} else {
+				parent = parent.parent;
+			}
+		}
+
+		((AlchemyScene)ShatteredPixelDungeon.scene()).fill(ingredients);
+	}
+
 	//used to ensure that un-IDed items are not spoiled
 	private void anonymize(Item item){
 		if (item instanceof Potion){
@@ -266,19 +303,7 @@ public class QuickRecipe extends Component {
 		@Override
 		protected void onClick() {
 			super.onClick();
-			
-			//find the window this is inside of and close it
-			Group parent = this.parent;
-			while (parent != null){
-				if (parent instanceof Window){
-					((Window) parent).hide();
-					break;
-				} else {
-					parent = parent.parent;
-				}
-			}
-			
-			((AlchemyScene)ShatteredPixelDungeon.scene()).populate(ingredients, Dungeon.hero.belongings);
+			fillPot();
 		}
 		
 		public void hardlightText(int color ){

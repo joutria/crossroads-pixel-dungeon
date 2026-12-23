@@ -702,7 +702,7 @@ public abstract class RegularLevel extends Level {
 					map[cell] = Terrain.GRASS;
 					losBlocking[cell] = false;
 				}
-				drop( Generator.randomUsingDefaults(), cell).hidden = true;
+				drop( Generator.randomUsingDefaults(), cell).hidden = CrackedSpyglass.hidesLoot(); //fork: was true
 			}
 		Random.popGenerator();
 

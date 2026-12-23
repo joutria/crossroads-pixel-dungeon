@@ -180,6 +180,11 @@ public class ForkSettings extends GameSettings {
 		//enemies you have outgrown (hero level well past theirs) get tougher
 		OVERLEVEL_MOBS  ( "overlevel_mobs", true, Group.ENEMIES ),
 
+		//enemies from floor 11 on are stronger, to match what the extra regions give the hero
+		REGION_STRENGTH ( "region_strength", true, Group.ENEMIES ),
+		//notes on every floor of the run, kept on the device, to balance the game with
+		RUN_LOG         ( "run_log",        true, Group.INTERFACE ),
+
 		//seven weapons from Renewed PD
 		RENEWED_WEAPONS ( "renewed_weapons", true, Group.GEAR ),
 		//culling, initializing and binding weapons; melding and charging armor
@@ -245,6 +250,8 @@ public class ForkSettings extends GameSettings {
 		FLOOR_EVENTS    ( "floor_events",   true, Group.FLOORS ),
 		//the twin altars swap the upgrades of two items, once per run
 		TWIN_ALTARS     ( "twin_altars",    true, Group.FLOORS ),
+		//a forge deep down takes the drawback out of a +3 trinket, for part of your max health
+		TRINKET_FORGE   ( "trinket_forge",  true, Group.FLOORS ),
 		//after each boss, pick one of two changes for the next region
 		BOSS_LEGACY     ( "boss_legacy",    true, Group.FLOORS ),
 		//one enemy per region uses a weapon, armor or wand it found

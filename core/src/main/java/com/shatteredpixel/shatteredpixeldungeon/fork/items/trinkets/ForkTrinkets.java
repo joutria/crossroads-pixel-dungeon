@@ -82,10 +82,15 @@ public class ForkTrinkets {
 
 		@Override
 		public String statsDesc(){
+			return Messages.get(this, "stats_desc", numbers());
+		}
+
+		//the numbers of its text
+		public Object[] numbers(){
 			float[] e = effect(buffedLvl());
 			Object[] args = new Object[e.length];
 			for (int i = 0; i < e.length; i++) args[i] = Messages.decimalFormat("#.#", e[i]);
-			return Messages.get(this, "stats_desc", args);
+			return args;
 		}
 	}
 
@@ -94,6 +99,11 @@ public class ForkTrinkets {
 		if (Dungeon.hero == null || Dungeon.hero.belongings == null || !ForkSettings.on(ForkSettings.Feature.MOD_TRINKETS)) return -1;
 		Trinket t = Dungeon.hero.belongings.getItem(cls);
 		return t == null ? -1 : t.buffedLvl();
+	}
+
+	//the trinket forge took its drawback away; only asked once it is known that the hero has it
+	private static boolean reforged( Class<? extends Trinket> cls ){
+		return Dungeon.hero.belongings.getItem(cls).reforged;
 	}
 
 	private static boolean roll( float percent ){
@@ -321,6 +331,7 @@ public class ForkTrinkets {
 	public static float findChance( float chance, boolean door ){
 		int l = level(BrokenGlass.class);
 		if (l < 0) return chance;
+		if (!door && reforged(BrokenGlass.class)) return chance;
 		return door ? Math.max(chance, BrokenGlass.doors(l) / 100f) : Math.min(chance, BrokenGlass.traps(l) / 100f);
 	}
 
@@ -333,13 +344,13 @@ public class ForkTrinkets {
 	//RegularPainter.paintDoors: a normal door that becomes a hidden one
 	public static boolean hideDoor(){
 		int l = level(SuspiciousKey.class);
-		return l >= 0 && roll(SuspiciousKey.hidden(l));
+		return l >= 0 && !reforged(SuspiciousKey.class) && roll(SuspiciousKey.hidden(l));
 	}
 
 	//Mob.lootChance
 	public static float lootMulti(){
 		int l = level(PinkGem.class);
-		return l < 0 ? 1f : PinkGem.usual(l) / 100f;
+		return l < 0 || reforged(PinkGem.class) ? 1f : PinkGem.usual(l) / 100f;
 	}
 
 	//Extras.mobDied
@@ -406,7 +417,7 @@ public class ForkTrinkets {
 	public static int incomingDamage( Hero hero, int dmg, Object src ){
 		if (dmg <= 0) return dmg;
 		int l = level(FateDie.class);
-		if (l >= 0) dmg = Math.round(dmg * (1f + FateDie.more(l) / 100f));
+		if (l >= 0 && !reforged(FateDie.class)) dmg = Math.round(dmg * (1f + FateDie.more(l) / 100f));
 		l = level(SharedSorrow.class);
 		if (l >= 0 && src instanceof Char && roll(SharedSorrow.ignore(l))){
 			if (hero.sprite != null) hero.sprite.showStatus(CharSprite.POSITIVE, Messages.get(SharedSorrow.class, "ignored"));

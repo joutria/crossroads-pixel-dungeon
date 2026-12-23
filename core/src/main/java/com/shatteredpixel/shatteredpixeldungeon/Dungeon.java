@@ -905,6 +905,7 @@ public class Dungeon {
 			updateLevelExplored();
 			Statistics.gameWon = false;
 			Rankings.INSTANCE.submit( false, cause );
+			com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLog.finished( false, cause ); //fork: run log
 		}
 	}
 	
@@ -916,6 +917,7 @@ public class Dungeon {
 		hero.belongings.identify();
 
 		Rankings.INSTANCE.submit( true, cause );
+		com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLog.finished( true, cause ); //fork: run log
 	}
 
 	public static void updateLevelExplored(){

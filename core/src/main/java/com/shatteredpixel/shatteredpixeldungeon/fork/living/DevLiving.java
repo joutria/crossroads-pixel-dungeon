@@ -16,7 +16,7 @@ import java.util.ArrayList;
 /** The dev menu's buttons for the living dungeon: makes each thing happen on this floor. */
 public enum DevLiving {
 
-	HERD, NEST, RAID, RIVAL, TWINS, BEARER, LEGACY;
+	HERD, NEST, RAID, RIVAL, TWINS, BEARER, LEGACY, FORGE;
 
 	public void run(){
 		Level level = Dungeon.level;
@@ -36,6 +36,7 @@ public enum DevLiving {
 				done = near(rival);
 				break;
 			case TWINS:  done = near(new TwinAltar()); break;
+			case FORGE:  done = near(new TrinketForge()); break;
 			case BEARER:
 				ArrayList<Mob> hands = new ArrayList<>();
 				for (Mob m : level.mobs) if (LootBearer.canBear(m)) hands.add(m);

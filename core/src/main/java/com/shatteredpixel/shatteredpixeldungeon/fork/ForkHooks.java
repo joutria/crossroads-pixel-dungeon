@@ -96,6 +96,7 @@ public class ForkHooks {
 
 	//Dungeon.switchLevel (also runs when a saved game is loaded): makes sure the hero has the fork's trackers
 	public static void levelSwitched( Hero hero ){
+		com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLog.levelSwitched();
 		if (hero.buff(Pressure.class) == null) Buff.affect(hero, Pressure.class);
 		if (hero.buff(DayNight.class) == null) Buff.affect(hero, DayNight.class);
 		if (hero.buff(com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.class) == null) Buff.affect(hero, com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.class);
@@ -130,6 +131,7 @@ public class ForkHooks {
 
 	//Hero.damage, after damage is applied
 	public static void heroDamaged( Hero hero, int damage, Object src ){
+		com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLog.damaged(hero, src);
 		Oaths.shieldHit(hero);
 		if (damage <= 0) return;
 		Oaths.heroDamaged(damage);
@@ -159,6 +161,7 @@ public class ForkHooks {
 
 	//Mob.die, before anything else
 	public static void mobDied( Mob mob, Object cause ){
+		com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLog.mobDied(mob, cause);
 		com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyProgress.mobDied(mob, cause);
 		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.mobDied(mob, cause);
 		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.mobDied(mob, cause);
@@ -247,6 +250,7 @@ public class ForkHooks {
 
 	//Hero.damage, before anything is applied: perks that soften damage
 	public static int heroIncomingDamage( Hero hero, int dmg, Object src ){
+		com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLog.beforeDamage(hero);
 		Oaths.beforeHit(hero);
 		dmg = Oaths.incomingDamage(hero, dmg, src);
 		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.incomingDamage(hero, dmg, src);

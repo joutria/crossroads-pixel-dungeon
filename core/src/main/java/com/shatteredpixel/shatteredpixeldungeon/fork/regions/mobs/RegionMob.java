@@ -40,6 +40,12 @@ public abstract class RegionMob extends Caster {
 		return Random.NormalIntRange(dmgMin, dmgMax);
 	}
 
+	//spells hit harder along with everything else (SPD does the same with its casters)
+	protected int zapDamage( int min, int max ){
+		return Math.round(Random.NormalIntRange(min, max)
+				* com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AscensionChallenge.statModifier(this));
+	}
+
 	@Override
 	public int attackSkill( Char target ) {
 		return acc;

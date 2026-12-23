@@ -34,6 +34,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.SmokeScreen;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.StenchGas;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.StormCloud;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.ToxicGas;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.BlobImmunity;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Regeneration;
@@ -256,6 +257,7 @@ public class ChaoticCenser extends Trinket {
 
 			if (depth == Dungeon.depth && branch == Dungeon.branch){
 				GameScene.add(Blob.seed(targetCell, gasQuantity, gasType));
+				if (reforged(ChaoticCenser.class)) Buff.prolong(Dungeon.hero, BlobImmunity.class, BlobImmunity.DURATION); //fork
 
 				//corrosion starts at the same level as potion of corrosive gas
 				if (gasType == CorrosiveGas.class){

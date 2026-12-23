@@ -50,6 +50,7 @@ public class EyeOfNewt extends Trinket {
 	}
 
 	public static float visionRangeMultiplier(){
+		if (reforged(EyeOfNewt.class)) return 1f; //fork
 		return visionRangeMultiplier(trinketLevel(EyeOfNewt.class));
 	}
 

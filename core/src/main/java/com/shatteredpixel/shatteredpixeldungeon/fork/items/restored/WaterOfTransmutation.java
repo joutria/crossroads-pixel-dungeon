@@ -25,14 +25,20 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.restored;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.WellWater;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.effects.BlobEmitter;
+import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTransmutation;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.darts.TippedDart;
+import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Notes;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.audio.Sample;
 
 /**
@@ -48,9 +54,26 @@ public class WaterOfTransmutation extends WellWater {
 
 	@Override
 	protected Item affectItem( Item item, int pos ) {
+		if (!ScrollOfTransmutation.canChange(item)) {
+			GLog.w(Messages.get(this, "refused", item.name()));
+			return null;
+		}
 		Item result = ScrollOfTransmutation.changeItem(item);
-		if (result == null || result == item) return null;
+		if (result == null) {
+			GLog.w(Messages.get(this, "refused", item.name()));
+			return null;
+		}
+		//a set of thrown weapons changes as a whole, WellWater must not leave part of the old one behind
+		if (result != item && item instanceof MissileWeapon && !(item instanceof TippedDart)) {
+			item.quantity(1);
+		}
+		if (result.isIdentified()) {
+			Catalog.setSeen(result.getClass());
+			Statistics.itemTypesDiscovered.add(result.getClass());
+		}
 		Sample.INSTANCE.play(Assets.Sounds.DRINK);
+		CellEmitter.get(pos).start(Speck.factory(Speck.CHANGE), 0.2f, 10);
+		GLog.p(Messages.get(this, "procced", result.title()));
 		return result;
 	}
 

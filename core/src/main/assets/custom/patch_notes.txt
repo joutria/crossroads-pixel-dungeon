@@ -3,6 +3,13 @@
 # == new, == changes, == fixes or == v1.8.1   starts a section of that version, small updates (v1.8.1) go first
 # ICON or ITEM name | título | texto | title | text      is one change
 
+= v1.10 | 2026-12-23 | Tutorial y ankhs | Tutorial and ankhs
+== new
+ICON TALENT | Tutorial | _Dos pisos cortos_ para aprender jugando: el primero enseña lo básico y el segundo lo que solo tiene este juego, como los _ataques especiales_, las _gemas_, los _aliados_ y la _olla_. Aquí no se muere de verdad y al terminar ganas una _medalla_. Está en la pantalla de héroes, en el engranaje. | Tutorial | _Two short floors_ to learn by playing: the first teaches the basics and the second what only this game has, like _special attacks_, _gems_, _allies_ and the _pot_. You can't really die here and you earn a _badge_ at the end. It is on the hero screen, behind the gear.
+ITEM FORK_RADIANT_ANKH | Ankhs apilables y ankh radiante | Los ankhs _se apilan_ en un solo hueco, los bendecidos aparte. Y en la olla, _dos ankhs y una semilla de hierbasol_ dan un _ankh radiante_: si vas a morir, vuelves con _toda tu vida_ y los enemigos que ves quedan ciegos 5 turnos. También en partidas empezadas. | Stacking ankhs and the radiant ankh | Ankhs now _stack_ in a single slot, blessed ones apart. And in the pot, _two ankhs and a sungrass seed_ make a _radiant ankh_: when you are about to die, you come back with _all your health_ and the enemies you see are blinded for 5 turns. In runs already in progress too.
+== changes
+ICON NEWS | Envío anónimo de partidas | Tras tu primera partida terminada, el juego te pregunta si quieres enviar el registro de tus partidas para equilibrarlo mejor. _No incluye tu nombre ni nada de tu teléfono_, solo se envía con wifi y puedes cambiarlo en _Registro de partida_. | Anonymous run logs | After your first finished run, the game asks if you want to send your run logs to help balance it. _They do not include your name or anything about your phone_, they are only sent over wifi and you can change it in _Run log_.
+
 = v1.9 | 2026-12-23 | El guantelete del infinitivo | The infinitive gauntlet
 == v1.9.2
 ICON WARNING | Los cautivos siguen siendo amigos | Si liberabas a un _cautivo_ y salías del juego, al volver a la partida se ponía _en tu contra_. Ya no. Los que cambiaron de bando en una partida empezada vuelven contigo. | Captives stay your friends | If you freed a _captive_ and left the game, it turned _against you_ when you came back to the run. Not anymore. Those that changed sides in a run in progress come back to you.

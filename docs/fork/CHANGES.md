@@ -553,3 +553,9 @@ Items that wink at famous games, with our own names and drawings (never the orig
   reaches the rankings, heirlooms or run log. It has no pressure, day and night or other trackers of a real run.
 - Offered by `WelcomeScene` on a new install and by `TutorialButton` on the hero screen; the second floor can be played alone.
 - Badge `TUTORIAL`, the first one in `custom/badges_custom.png` (`BadgeBanner` could not draw badges of that sheet).
+
+## Well of Transmutation fix (reported by Jose 2026-12-23)
+- `WellWater.affectCell` only looked for the waters of health and awareness, so `WaterOfTransmutation` never ran. A new kind of
+  water must be added to that list. The well follows the scroll's rules (`ScrollOfTransmutation.canChange`): a set of thrown
+  weapons changes whole, a mage's staff keeps its body, other stacks change one item.
+- An item a well refuses no longer bounces into the chasm around a secret well.

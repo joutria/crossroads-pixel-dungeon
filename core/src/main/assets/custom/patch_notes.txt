@@ -4,6 +4,8 @@
 # ICON or ITEM name | título | texto | title | text      is one change
 
 = v1.9 | 2026-12-23 | El guantelete del infinitivo | The infinitive gauntlet
+== v1.9.2
+ICON WARNING | Los cautivos siguen siendo amigos | Si liberabas a un _cautivo_ y salías del juego, al volver a la partida se ponía _en tu contra_. Ya no. Los que cambiaron de bando en una partida empezada vuelven contigo. | Captives stay your friends | If you freed a _captive_ and left the game, it turned _against you_ when you came back to the run. Not anymore. Those that changed sides in a run in progress come back to you.
 == v1.9.1
 ICON WARNING | El diario ya no se cierra | El juego se cerraba al abrir las _criaturas_ del diario si habías vencido a varias _estatuas_. Ahora su ficha explica que su daño depende del arma que llevan. | The journal no longer crashes | The game crashed when opening the _creatures_ of the journal if you had beaten several _statues_. Now their entry explains that their damage depends on the weapon they carry.
 == new

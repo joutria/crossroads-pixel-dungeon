@@ -122,10 +122,10 @@ public class RouteLog {
 			//a class that is gone in a newer version is just left out
 			Object o = cls != null && Mob.class.isAssignableFrom(cls) ? Reflection.newInstance(cls) : null;
 			if (o == null) continue;
-			//pets on show in the shop get their looks from the shop. Their tamer stands for all of them
-			if (((Mob) o).spriteClass == null) continue;
 			Zone zone = ForkZones.ofBranch(RouteMap.branch(floor));
 			if (o instanceof ZoneQuestGiver && zone != null) ((ZoneQuestGiver) o).setZone(zone);
+			//pets on show in the shop get their looks from the shop. Their tamer stands for all of them
+			if (((Mob) o).spriteClass == null) continue;
 			all.add((Mob) o);
 		}
 		return all;

@@ -88,9 +88,11 @@ public abstract class WellWater extends Blob {
 			} else {
 				
 				int newPlace;
+				int tries = 0;
 				do {
 					newPlace = pos + PathFinder.NEIGHBOURS8[Random.Int( 8 )];
-				} while (!Dungeon.level.passable[newPlace] && !Dungeon.level.avoid[newPlace]);
+				} while ((!Dungeon.level.passable[newPlace] && !Dungeon.level.avoid[newPlace])
+						|| (Dungeon.level.pit[newPlace] && tries++ < 100)); //fork: not into the chasm of a secret well room
 				Dungeon.level.drop( heap.pickUp(), newPlace ).sprite.drop( pos );
 				
 				return false;
@@ -110,7 +112,8 @@ public abstract class WellWater extends Blob {
 	
 	public static void affectCell( int cell ) {
 		
-		Class<?>[] waters = {WaterOfHealth.class, WaterOfAwareness.class};
+		Class<?>[] waters = {WaterOfHealth.class, WaterOfAwareness.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.items.restored.WaterOfTransmutation.class}; //fork: it was missing, so that well did nothing
 		
 		for (Class<?>waterClass : waters) {
 			WellWater water = (WellWater)Dungeon.level.blobs.get( waterClass );

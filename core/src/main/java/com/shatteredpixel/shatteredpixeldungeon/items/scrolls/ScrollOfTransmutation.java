@@ -162,6 +162,11 @@ public class ScrollOfTransmutation extends InventoryScroll {
 		
 	}
 
+	//fork: the well of transmutation follows the same rules as the scroll
+	public static boolean canChange( Item item ){
+		return new ScrollOfTransmutation().usableOnItem(item);
+	}
+
 	public static Item changeItem( Item item ){
 		//fork: gems and sockets follow the weapon into its new form; gems can be transmuted too
 		Item result = changeItemBase(item);

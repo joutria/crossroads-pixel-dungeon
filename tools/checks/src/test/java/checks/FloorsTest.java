@@ -1,0 +1,250 @@
+package checks;
+
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings.Feature;
+import com.shatteredpixel.shatteredpixeldungeon.fork.abyss.Abyss;
+import com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush;
+import com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial;
+import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone;
+import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
+import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
+import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition.Type;
+
+import org.junit.Assert;
+import org.junit.BeforeClass;
+import org.junit.Rule;
+import org.junit.Test;
+import org.junit.rules.Timeout;
+
+import java.io.PrintWriter;
+import java.io.StringWriter;
+import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
+/**
+ * Walks whole runs by their stairs, without a screen: every floor is made, entered, saved to disk and
+ * loaded again, alternate paths and side areas included. No turns are played, so nothing here depends on
+ * sprites or luck: the same code always gives the same result.
+ *
+ * To look for rare faults: ./gradlew -p tools/checks test --tests '*FloorsTest*' -Pruns=100 -Pseed=5000
+ */
+public class FloorsTest {
+
+	private static final int ABYSS_FLOORS = 6;
+	private static final int RUSH_STAGES = Rush.COUNT + 1;
+
+	private static final long SEED = Long.parseLong(property("checks.seed", "1000"));
+	private static final int RUNS = Integer.parseInt(property("checks.runs", "" + HeroClass.values().length));
+
+	//a floor that never finishes fails here, and the report shows the line it was going round
+	@Rule
+	public final Timeout limit = Timeout.seconds(300 + 20L * RUNS);
+
+	//what went wrong, and the floors where it did
+	private final Map<String, List<String>> faults = new LinkedHashMap<>();
+	private String run;
+	private int floors;
+	private long digest;
+
+	private static String property( String key, String otherwise ){
+		String value = System.getProperty(key, "");
+		return value.isEmpty() ? otherwise : value;
+	}
+
+	@BeforeClass
+	public static void start() throws Exception {
+		Headless.start();
+	}
+
+	@Test
+	public void everythingOn() throws Exception {
+		for (int i = 0; i < RUNS; i++) wholeRun("everything on", i, true);
+		finish();
+	}
+
+	@Test
+	public void asShipped() throws Exception {
+		for (int i = 0; i < 2; i++) wholeRun("as shipped", i, null);
+		finish();
+	}
+
+	@Test
+	public void everythingOff() throws Exception {
+		for (int i = 0; i < 2; i++) wholeRun("everything off", i, false);
+		finish();
+	}
+
+	@Test
+	public void tutorial() throws Exception {
+		features(true);
+		for (int floor = 1; floor <= 2; floor++){
+			//what Tutorial.start does before it changes scene
+			Field picked = Tutorial.class.getDeclaredField("picked");
+			picked.setAccessible(true);
+			picked.setInt(null, floor);
+			newRun("tutorial from floor " + floor, 0);
+			Assert.assertEquals("the tutorial did not start", Tutorial.BRANCH, Dungeon.branch);
+			make(Dungeon.depth, Dungeon.branch, null);
+		}
+		finish();
+	}
+
+	@Test
+	public void bossRush() throws Exception {
+		features(true);
+		Rush.picked = true;
+		newRun("boss rush", 0);
+		Assert.assertEquals("the boss rush did not start", Rush.BRANCH, Dungeon.branch);
+		for (int stage = 1; stage <= RUSH_STAGES; stage++) make(Rush.depth(stage), Rush.BRANCH, null);
+		finish();
+	}
+
+	private static void features( Boolean on ){
+		for (Feature f : Feature.values()) ForkSettings.set(f, on == null ? f.defaultOn : on);
+	}
+
+	private void newRun( String name, int i ) throws Exception {
+		HeroClass[] classes = HeroClass.values();
+		HeroClass hero = classes[i % classes.length];
+		long seed = SEED + i;
+		run = name + ", " + hero + ", seed " + seed;
+		GamesInProgress.curSlot = 1;
+		GamesInProgress.selectedClass = hero;
+		Dungeon.hero = null;
+		Dungeon.seed = seed;
+		Dungeon.customSeedText = "";
+		Mob.clearHeldAllies();
+		Headless.seedRandom(seed);
+		Dungeon.init();
+	}
+
+	private void wholeRun( String name, int i, Boolean on ) throws Exception {
+		features(on);
+		newRun(name, i);
+
+		int[] floor = {1, 0};
+		Type arrive = null;
+		int main = 0;
+		while (floor != null){
+			main++;
+			Map<String, LevelTransition> stairs = make(floor[0], floor[1], arrive);
+			if (stairs == null) break; //without this floor the rest would only repeat the fault
+
+			//the alternate path that starts here, once its way in is on the floor
+			for (Zone z : Zone.values()){
+				if (floor[1] == 0 && floor[0] == z.doorDepth && z.entryDepth() > 0){
+					make(z.entryDepth(), z.branch, null);
+					make(z.entryDepth() + 1, z.branch, null);
+				}
+			}
+
+			LevelTransition down = null;
+			for (LevelTransition t : stairs.values()){
+				if (t.type == Type.REGULAR_EXIT) down = t;
+				else if (t.type == Type.BRANCH_EXIT && !Dungeon.levelHasBeenGenerated(t.destDepth, t.destBranch)) {
+					int last = Abyss.is(t.destBranch) ? ABYSS_FLOORS : 1;
+					for (int f = 0; f < last; f++) make(t.destDepth + f, t.destBranch, f == 0 ? t.destType : null);
+				}
+			}
+			//some boss floors only get their stairs down when the boss dies
+			if (down == null && floor[0] % 5 == 0){
+				Dungeon.depth = floor[0];
+				Dungeon.branch = floor[1];
+				down = new LevelTransition(Dungeon.level, 0, Type.REGULAR_EXIT);
+			}
+			floor = down == null || floor[0] >= 26 && floor[1] == 0 ? null : new int[]{down.destDepth, down.destBranch};
+			arrive = down == null ? null : down.destType;
+			if (main > 60){
+				fault("the stairs down never end", "");
+				break;
+			}
+		}
+		if (main != 51) fault("a run has 51 floors on its way down, this one had " + main, "");
+	}
+
+	//Makes a floor the way the game does when the hero takes the stairs, and quits and continues on it.
+	//Returns its stairs, or null if it could not be made
+	private Map<String, LevelTransition> make( int depth, int branch, Type arrive ){
+		String where = run + ", floor " + depth + "/" + branch;
+		try {
+			Headless.seedRandom(Dungeon.seed * 31 + depth + 1000L * branch);
+			if (Dungeon.level != null){
+				Mob.holdAllies(Dungeon.level);
+				Dungeon.saveAll();
+			}
+			Dungeon.depth = depth;
+			Dungeon.branch = branch;
+			Level level = Dungeon.newLevel();
+			floors++;
+			String kind = level.getClass().getSimpleName();
+
+			Map<String, LevelTransition> stairs = new LinkedHashMap<>();
+			for (LevelTransition t : level.transitions) stairs.put(t.type + " " + t.destDepth + "/" + t.destBranch, t);
+			LevelTransition in = level.getTransition(arrive);
+			if (in == null) throw new AssertionError(kind + " has no stairs at all");
+			if (arrive != null && in.type != arrive) fault(kind + " has no " + arrive + " for whoever comes down to it", where);
+			Dungeon.switchLevel(level, in.cell());
+
+			String before = describe(level);
+			digest = digest * 31 + before.hashCode();
+			Dungeon.loadGame(GamesInProgress.curSlot);
+			if (Dungeon.depth != depth || Dungeon.branch != branch) fault("the save is on another floor", where);
+			Level loaded = Dungeon.loadLevel(GamesInProgress.curSlot);
+			String after = describe(loaded);
+			if (!before.equals(after)) fault(kind + " changed when saved and loaded", where + "\n    saved  " + before + "\n    loaded " + after);
+			Dungeon.switchLevel(loaded, Dungeon.hero.pos);
+			reported(where);
+			return stairs;
+		} catch (Throwable t){
+			reported(where);
+			fault(trace(t), where);
+			return null;
+		}
+	}
+
+	private static String describe( Level level ){
+		Map<String, Integer> mobs = new TreeMap<>();
+		for (Mob m : level.mobs) mobs.merge(m.getClass().getSimpleName() + "@" + m.pos, 1, Integer::sum);
+		int items = 0;
+		for (com.shatteredpixel.shatteredpixeldungeon.items.Heap h : level.heaps.valueList()) items += h.items.size();
+		return level.getClass().getSimpleName() + " " + level.width() + "x" + level.height() + " map " + Arrays.hashCode(level.map)
+				+ ", stairs " + level.transitions.size() + ", heaps " + level.heaps.size + " with " + items + ", traps " + level.traps.size
+				+ ", plants " + level.plants.size + ", mobs " + mobs;
+	}
+
+	private void reported( String where ){
+		for (Throwable t : Headless.reported) fault("caught by the game: " + trace(t), where);
+		Headless.reported.clear();
+	}
+
+	private void fault( String what, String where ){
+		faults.computeIfAbsent(what, k -> new ArrayList<>()).add(where.isEmpty() ? run : where);
+	}
+
+	private static String trace( Throwable t ){
+		StringWriter out = new StringWriter();
+		t.printStackTrace(new PrintWriter(out, true));
+		String[] lines = out.toString().split("\n");
+		return String.join("\n", Arrays.copyOf(lines, Math.min(lines.length, 14)));
+	}
+
+	private void finish(){
+		System.out.println(floors + " floors made, saved and loaded; kinds of fault: " + faults.size()
+				+ "; sum of the floors " + Long.toHexString(digest)); //the same in every pass over the same code
+		if (faults.isEmpty()) return;
+		StringBuilder s = new StringBuilder();
+		for (Map.Entry<String, List<String>> f : faults.entrySet()){
+			s.append("\n\n").append(f.getValue().size()).append("x ").append(f.getKey()).append("\n  first on: ").append(f.getValue().get(0));
+		}
+		Assert.fail(s.toString());
+	}
+}

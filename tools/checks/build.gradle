@@ -1,0 +1,47 @@
+// the versions come from the game's own build.gradle, so they can never differ
+def game = file('../../build.gradle').text
+def versionOf = { String name -> (game =~ /${name}\s*=\s*'([^']+)'/)[0][1] }
+
+allprojects {
+    ext {
+        gdxVersion = versionOf('gdxVersion')
+        gdxControllersVersion = versionOf('gdxControllersVersion')
+        appJavaCompatibility = JavaVersion.VERSION_11
+    }
+    repositories {
+        mavenCentral()
+        maven { url = 'https://central.sonatype.com/repository/maven-snapshots/' }
+    }
+}
+
+apply plugin: 'java'
+
+compileTestJava.options.encoding = 'UTF-8'
+
+dependencies {
+    testImplementation project(':core')
+    testImplementation project(':SPD-classes')
+    testImplementation "com.badlogicgames.gdx:gdx-backend-headless:$gdxVersion"
+    testRuntimeOnly "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.ow2.asm:asm-analysis:9.8'
+}
+
+test {
+    useJUnit()
+    workingDir = file('../../core/src/main/assets')
+    jvmArgs '--add-opens=java.base/java.util=ALL-UNNAMED'
+    maxHeapSize = '1500m'
+    // the game keeps everything in static fields: each test class gets its own process
+    forkEvery = 1
+    maxParallelForks = 2
+    systemProperty 'checks.runs', project.findProperty('runs') ?: ''
+    systemProperty 'checks.seed', project.findProperty('seed') ?: ''
+    systemProperty 'checks.classes', files(project(':core').layout.buildDirectory.dir('classes/java/main')).asPath
+    inputs.dir('../../core/src/main/assets')
+    testLogging {
+        events 'failed'
+        exceptionFormat = 'full'
+        showStandardStreams = true
+    }
+}

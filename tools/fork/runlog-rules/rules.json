@@ -1,0 +1,25 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "runs": {
+      "$run": {
+        ".write": "!data.exists() && newData.exists() && $run.matches(/^[0-9a-f]{16}$/)",
+        ".validate": "newData.hasChildren(['log', 'at', 'gate']) && newData.parent().parent().child('gates').child(newData.child('gate').val()).child('run').val() === $run && newData.parent().parent().child('gates').child(newData.child('gate').val()).child('at').val() === now",
+        "log": { ".validate": "newData.isString() && newData.val().length <= 15000 && newData.val().matches(/^CPD-LOG 1 [|] v[0-9]/)" },
+        "at": { ".validate": "newData.val() === now" },
+        "gate": { ".validate": "newData.isString()" },
+        "$other": { ".validate": false }
+      }
+    },
+    "gates": {
+      "$gate": {
+        ".write": "newData.exists() && $gate.matches(/^g[0-9]$/) && (!data.exists() || data.child('at').val() <= now - 3600000)",
+        ".validate": "newData.hasChildren(['run', 'at'])",
+        "run": { ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{16}$/)" },
+        "at": { ".validate": "newData.val() === now" },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

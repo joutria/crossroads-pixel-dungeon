@@ -7,6 +7,8 @@ Base: SPD v4.0.4
 - PC test build (`.github/workflows/build-desktop.yml`): self-contained Windows and Linux apps on every push.
   `-Pindev` in `desktop/build.gradle` makes an INDEV desktop build like the debug APK (title
   "Crossroads Pixel Dungeon INDEV"; saves stay in the old "Shattered Pixel Dungeon INDEV" folder; no update checks).
+- Automatic checks of floors and texts (`.github/workflows/checks.yml`, `tools/checks`, see [CHECKS.md](CHECKS.md)).
+  Its only hook in the game is `Random.fixed`, never set while playing.
 - `tools/sync-upstream.sh` and `docs/fork/UPDATING.md` for merging new SPD releases.
 
 ## Name, logo and main menu

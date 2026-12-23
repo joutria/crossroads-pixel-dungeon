@@ -4,6 +4,8 @@
 # ICON or ITEM name | título | texto | title | text      is one change
 
 = v1.10 | 2026-12-23 | Tutorial y ankhs | Tutorial and ankhs
+== v1.10.7
+ICON WARNING | El juego ya no se congela al bajar | En los pisos más profundos, el juego podía _quedarse congelado para siempre_ al crear un piso con laboratorio de alquimia, si aún te faltaban muchas páginas de su guía. Si tu partida se quedó ahí, ya puedes continuarla. | The game no longer freezes on the way down | On the deepest floors, the game could _freeze for good_ while making a floor with an alchemy laboratory, if you were still missing many pages of its guide. If your run got stuck there, you can now continue it.
 == v1.10.5
 ICON WARNING | Reliquias y partidas que se perdían | _-_ Si el juego se cerraba antes de guardar el primer piso, la _reliquia_ de tu héroe anterior desaparecía. Ahora te espera en la siguiente partida.\n_-_ La fuerza acumulada de algunas _armas únicas_ y objetos especiales ya no pasa de una partida a otra.\n_-_ El _registro de partida_ ya no puede perder una partida ni enviarla dos veces. | Heirlooms and runs that got lost | _-_ If the game closed before the first floor was saved, your last hero's _heirloom_ disappeared. Now it waits for you in the next run.\n_-_ The power built up by some _unique weapons_ and special items no longer carries over from one run to another.\n_-_ The _run log_ can no longer lose a run or send it twice.
 == v1.10.4

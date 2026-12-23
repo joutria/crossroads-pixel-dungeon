@@ -1,0 +1,7 @@
+// fork: automatic checks (floors and texts). Its own Gradle root, so it needs neither the Android
+// plugin nor the Android SDK. Run from the repository's root: ./gradlew -p tools/checks test
+pluginManagement { repositories { mavenCentral(); gradlePluginPortal() } }
+rootProject.name = 'crossroads-checks'
+
+include ':SPD-classes', ':core', ':services'
+[':SPD-classes', ':core', ':services'].each { project(it).projectDir = file("../../${it.substring(1)}") }

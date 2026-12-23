@@ -62,7 +62,9 @@ public class LaboratoryRoom extends SpecialRoom {
 		}
 		Painter.set( level, pot, Terrain.ALCHEMY );
 		
-		int chapter = 1 + Dungeon.depth/5;
+		//fork: at most SPD's own last chapter. The new regions go deeper, and with more pages than
+		// that the smallest laboratory has no room for everything, so the loops below never ended
+		int chapter = Math.min(5, 1 + Dungeon.depth/5);
 		Blob.seed( pot.x + level.width() * pot.y, 1, Alchemy.class, level );
 
 		int pos;

@@ -39,13 +39,21 @@ public class Random {
 		resetGenerators();
 	}
 
+	//fork: always null while playing. The checks in tools/checks set it, so that even what is purely random
+	// comes out the same in every pass and a fault can't show up in one and not in the next
+	public static java.util.Random fixed = null;
+
+	private static java.util.Random unseeded(){
+		return fixed == null ? new java.util.Random() : new java.util.Random( fixed.nextLong() );
+	}
+
 	public static synchronized void resetGenerators(){
 		generators = new ArrayDeque<>();
-		generators.push(new java.util.Random());
+		generators.push( unseeded() ); //fork: see unseeded
 	}
 
 	public static synchronized void pushGenerator(){
-		generators.push( new java.util.Random() );
+		generators.push( unseeded() ); //fork: see unseeded
 	}
 
 	public static synchronized void pushGenerator( long seed ){

@@ -44,3 +44,27 @@ F21 (11/0) lv 18 hp 104 up 12 turns 1520 kills 14 (allies 3) low 62% | lost 88: 
 menu was on, so the run says nothing about balance; `log started late` means it began before the log existed.
 
 Nothing personal goes in the log: no names, device, seed or dates. Keep it that way.
+
+## Where sent logs arrive
+
+A Firebase Realtime Database on the free plan. The game posts to `/runs.json` through its REST interface, so it needs no
+Firebase library and no key. These rules let anyone add a run and nobody read, change or delete one; the owner reads them in
+the Firebase console, where the menu of the Data tab exports everything as JSON.
+
+```json
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "runs": {
+      "$run": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['log', 'at'])",
+        "log": { ".validate": "newData.isString() && newData.val().length <= 40000 && newData.val().beginsWith('CPD-LOG ')" },
+        "at": { ".validate": "newData.val() == now" },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
+```

@@ -1221,7 +1221,8 @@ Cada versión trae sus **notas de parche** dentro del juego, en "Cambios". La li
 [docs/fork/CHANGES.md](docs/fork/CHANGES.md). ¿Un fallo? El juego tiene un botón "Reportar un bug" en el menú.
 
 El menú también tiene un "Registro de partida" con lo que te hizo daño y lo que te curó en cada piso. Compártelo si quieres
-ayudar a equilibrar el juego: no dice quién eres.
+ayudar a equilibrar el juego: no dice quién eres. También puede enviarse solo al terminar cada partida, si
+aceptas cuando el juego te lo pregunte.
 
 ## Instalar en Android
 

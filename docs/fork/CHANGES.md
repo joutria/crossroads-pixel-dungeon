@@ -531,7 +531,7 @@ Items that wink at famous games, with our own names and drawings (never the orig
 - Amethyst in a weapon heals half as much (`Sockets.healPct`, at most 25%). `SpiderElite` and, above depth 10,
   `GasKeeper` have less health and damage.
 - `fork/report/RunLog`: notes of each floor, saved with the run, last 10 finished runs in `fork_run_logs.dat`.
-  `WndRunLog` shows, copies and shares them. Switch RUN_LOG. `RunLogSender` can send them to a public form after asking
+  `WndRunLog` shows, copies and shares them. Switch RUN_LOG. `RunLogSender` can send them to a Firebase database after asking
   the player; it does nothing while its address is empty.
 - Why these numbers, the log's format and how to measure again: `docs/fork/BALANCE.md`.
 

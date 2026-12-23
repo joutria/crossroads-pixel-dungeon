@@ -35,18 +35,17 @@ import com.watabou.noosa.Game;
 import com.watabou.noosa.Scene;
 import com.watabou.utils.GameSettings;
 
-import java.net.URLEncoder;
-
 /**
  * Sends the notes of finished runs (RunLog) by themselves, without anything that says who played. The address is a
- * public form anyone can fill in, so there is no key to hide in the game. The player is asked once and can change
+ * Firebase Realtime Database whose rules only let anyone add new runs, never read or change them, so there is
+ * no key to hide in the game (docs/fork/BALANCE.md has the rules). The player is asked once and can change
  * their mind in the run log window. While the address is empty, nothing is asked or sent.
  */
 public class RunLogSender {
 
-	//a Google Form with one long-text question: https://docs.google.com/forms/d/e/<id>/formResponse and entry.<number>
-	private static final String FORM = "";
-	private static final String FIELD = "";
+	//the database's own address, like https://<name>-default-rtdb.firebaseio.com, without a slash at the end
+	private static final String DATABASE = "https://crossroads-pixel-dungeon-default-rtdb.firebaseio.com";
+	static final int MAX_LENGTH = 40000; //the same limit as in the rules
 
 	private static final String ASKED = "fork_run_log_asked";
 	private static final String ALLOWED = "fork_run_log_send";
@@ -55,7 +54,7 @@ public class RunLogSender {
 	private static boolean sending = false;
 
 	public static boolean available(){
-		return !FORM.isEmpty() && ForkSettings.on(ForkSettings.Feature.RUN_LOG);
+		return !DATABASE.isEmpty() && ForkSettings.on(ForkSettings.Feature.RUN_LOG);
 	}
 
 	public static boolean allowed(){
@@ -93,10 +92,10 @@ public class RunLogSender {
 		final String run = waiting.get(waiting.size() - 1);
 		try {
 			Net.HttpRequest post = new Net.HttpRequest(Net.HttpMethods.POST);
-			post.setUrl(FORM);
+			post.setUrl(DATABASE + "/runs.json");
 			post.setTimeOut(TIMEOUT);
-			post.setHeader("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8");
-			post.setContent(FIELD + "=" + URLEncoder.encode(run, "UTF-8"));
+			post.setHeader("Content-Type", "application/json; charset=UTF-8");
+			post.setContent(json(run));
 			sending = true;
 			Gdx.net.sendHttpRequest(post, new Net.HttpResponseListener() {
 				@Override
@@ -119,5 +118,18 @@ public class RunLogSender {
 			sending = false;
 			ShatteredPixelDungeon.reportException(e);
 		}
+	}
+
+	//Firebase gives every run a key of its own and notes the time it arrived by the server's clock
+	static String json( String run ){
+		if (run.length() > MAX_LENGTH) run = run.substring(0, MAX_LENGTH);
+		StringBuilder sb = new StringBuilder("{\"log\":\"");
+		for (int i = 0; i < run.length(); i++){
+			char c = run.charAt(i);
+			if (c == '"' || c == '\\') sb.append('\\').append(c);
+			else if (c < 32 || c > 126) sb.append(String.format(java.util.Locale.ENGLISH, "\\u%04x", (int) c));
+			else sb.append(c);
+		}
+		return sb.append("\",\"at\":{\".sv\":\"timestamp\"}}").toString();
 	}
 }

@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.windows;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
@@ -108,7 +109,7 @@ public class WndInfoItem extends Window {
 		IconTitle titlebar = new IconTitle( item );
 		titlebar.color( color );
 		
-		RenderedTextBlock txtInfo = PixelScene.renderTextBlock( item.info() + com.shatteredpixel.shatteredpixeldungeon.fork.fate.Heirloom.story(item), 6 ); //fork: heirlooms tell who carried them
+		RenderedTextBlock txtInfo = PixelScene.renderTextBlock( item.info() + ForkUi.itemStory(item), 6 ); //fork: heirlooms tell who carried them
 		
 		layoutFields(titlebar, txtInfo);
 	}
@@ -118,7 +119,7 @@ public class WndInfoItem extends Window {
 
 		info.maxWidth(width);
 
-		boolean panelled = com.shatteredpixel.shatteredpixeldungeon.fork.ui.ItemPanel.of(item, width) != null;
+		boolean panelled = ForkUi.itemPanel(item, width) != null;
 		//window can go out of the screen on landscape, so widen it as appropriate
 		while (PixelScene.landscape()
 				&& info.height() > (panelled ? 75 : 100) //fork: leave room for the panel
@@ -143,7 +144,7 @@ public class WndInfoItem extends Window {
 		add( title );
 
 		//fork: experience of items that grow, and comparison with what you wear
-		com.shatteredpixel.shatteredpixeldungeon.fork.ui.ItemPanel panel = com.shatteredpixel.shatteredpixeldungeon.fork.ui.ItemPanel.of(item, width);
+		com.shatteredpixel.shatteredpixeldungeon.fork.ui.ItemPanel panel = ForkUi.itemPanel(item, width);
 		if (panel != null){
 			panel.moveTo(title.bottom() + GAP);
 			add( panel );

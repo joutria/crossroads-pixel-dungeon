@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.items.armor;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
@@ -119,7 +120,7 @@ abstract public class ClassArmor extends Armor {
 				classArmor = new ClericArmor();
 				break;
 			default: //fork classes
-				classArmor = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.classArmor(owner.heroClass);
+				classArmor = ForkHooks.classArmor(owner.heroClass);
 				break;
 		}
 		
@@ -142,7 +143,7 @@ abstract public class ClassArmor extends Armor {
 		}
 
 		classArmor.charge = 50;
-		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Sockets.transfer(armor, classArmor); //fork: gems move to the class armor
+		ForkHooks.gemsMoved(armor, classArmor); //fork: gems move to the class armor
 		
 		return classArmor;
 	}
@@ -341,7 +342,7 @@ abstract public class ClassArmor extends Armor {
 			if (Regeneration.regenOn()) {
 				float chargeGain = 100 / 500f; //500 turns to full charge
 				chargeGain *= RingOfEnergy.rechargeSpeedMultiplier(target);
-				com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.RatKingAbilities.RoyalWhim.check(((com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero) target), charge); //fork
+				ForkHooks.classArmorCharging(target, charge); //fork: royal whim
 				charge += chargeGain;
 				updateQuickslot();
 				if (charge > 100) {

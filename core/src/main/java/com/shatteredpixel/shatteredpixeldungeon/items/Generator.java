@@ -20,9 +20,9 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.items;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.fork.ForkLoot;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.ClericArmor;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.ClothArmor;
@@ -600,7 +600,7 @@ public class Generator {
 			TRINKET.defaultProbs = new float[]{ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
 			TRINKET.probs = TRINKET.defaultProbs.clone();
 
-			ForkLoot.registerItems(); //fork: append the fork's items to these tables
+			ForkHooks.registerLoot(); //fork: append the fork's items to these tables
 
 			for (Category cat : Category.values()){
 				if (cat.defaultProbs2 != null){
@@ -626,7 +626,7 @@ public class Generator {
 	private static HashMap<Category,Float> categoryProbs = new LinkedHashMap<>();
 
 	public static void fullReset() {
-		ForkLoot.applySettings(); //fork: switch fork loot on/off for the new game
+		ForkHooks.applyLootSettings(); //fork: switch fork loot on/off for the new game
 		usingFirstDeck = Random.Int(2) == 0;
 		generalReset();
 		for (Category cat : Category.values()) {
@@ -958,7 +958,7 @@ public class Generator {
 				}
 
 				//pre-v3.3.0 conversion for artifacts (addition of tome and key)
-				if (cat == Category.ARTIFACT && probs.length != cat.defaultProbs.length && ForkLoot.olderArtifacts(probs, cat.probs)) continue; //fork: artifacts added since that save
+				if (cat == Category.ARTIFACT && probs.length != cat.defaultProbs.length && ForkHooks.olderArtifacts(probs, cat.probs)) continue; //fork: artifacts added since that save
 				if (cat == Category.ARTIFACT && probs.length != cat.defaultProbs.length){
 					int keyIDX = 9;
 					int j = 0;

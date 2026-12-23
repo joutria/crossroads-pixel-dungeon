@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.items.potions.exotic;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -58,7 +59,7 @@ public class PotionOfMastery extends ExoticPotion {
 		if (!isKnown()) {
 			identify();
 			curItem = detach( hero.belongings.backpack );
-			com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.hold(curItem); //fork: not lost if the game closes before the choice
+			ForkHooks.holdChoice(curItem); //fork: not lost if the game closes before the choice
 			identifiedByUse = true;
 		} else {
 			identifiedByUse = false;
@@ -122,7 +123,7 @@ public class PotionOfMastery extends ExoticPotion {
 					curItem.detach(curUser.belongings.backpack);
 				}
 				identifiedByUse = false;
-				com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.used(); //fork
+				ForkHooks.choiceMade(); //fork
 
 				if (!anonymous) {
 					Catalog.countUse(PotionOfMastery.class);

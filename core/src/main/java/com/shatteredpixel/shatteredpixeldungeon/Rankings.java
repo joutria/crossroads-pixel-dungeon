@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -113,7 +114,7 @@ public enum Rankings {
 		rec.armorTier	= Dungeon.hero.tier();
 		rec.herolevel	= Dungeon.hero.lvl;
 		if (Statistics.highestAscent == 0){
-			rec.depth = com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.deepestShown(); //fork: floors counted with the new regions
+			rec.depth = ForkHooks.deepestShown(); //fork: floors counted with the new regions
 			rec.ascending = false;
 		} else {
 			rec.depth = Statistics.highestAscent;

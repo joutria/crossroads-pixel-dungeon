@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.scenes;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
@@ -244,7 +245,7 @@ public class TitleScene extends PixelScene {
 			btnAbout.setRect(btnSettings.right()+2, btnSettings.top(), btnSettings.width(), BTN_HEIGHT);
 		}
 
-		version = new BitmapText( ForkChanges.versionLabel(), pixelFont); //fork: was "v" + Game.version
+		version = new BitmapText( ForkUi.versionLabel(), pixelFont); //fork: was "v" + Game.version
 		version.measure();
 		version.hardlight( 0x888888 );
 		version.x = insets.left + w - version.width() - (DeviceCompat.isDesktop() ? 4 : 8);
@@ -252,18 +253,13 @@ public class TitleScene extends PixelScene {
 		add( version );
 
 		//fork: bug report, in the free corner opposite the version
-		btnReport = new StyledButton(GREY_TR, Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.report.WndBugReport.class, "button"), 6){
-			@Override
-			protected void onClick() {
-				ShatteredPixelDungeon.scene().add(new com.shatteredpixel.shatteredpixeldungeon.fork.report.WndBugReport());
-			}
-		};
+		btnReport = ForkUi.titleReportButton(GREY_TR);
 		btnReport.setRect(insets.left + 2, insets.top + h - 16, btnReport.reqWidth() + 4, 14);
 		align(btnReport);
 		add(btnReport);
 
 		//fork: new version, between the title and the buttons. Only seen while there is one
-		btnUpdate = new com.shatteredpixel.shatteredpixeldungeon.fork.update.ForkUpdateButton(GREY_TR);
+		btnUpdate = ForkUi.titleUpdateButton(GREY_TR);
 		btnUpdate.setRect(insets.left + (w - 110) / 2f, btnPlay.top() - 18, 110, 16);
 		align(btnUpdate);
 		add(btnUpdate);
@@ -320,7 +316,7 @@ public class TitleScene extends PixelScene {
 			add(new WndVictoryCongrats());
 		}
 
-		com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLogSender.atTitle(this); //fork: anonymous run logs
+		ForkUi.titleShown(this); //fork: anonymous run logs
 
 		fadeIn();
 	}

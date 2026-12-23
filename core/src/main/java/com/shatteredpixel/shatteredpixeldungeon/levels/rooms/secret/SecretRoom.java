@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.levels.rooms.secret;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.SpecialRoom;
@@ -84,7 +85,7 @@ public abstract class SecretRoom extends SpecialRoom {
 		}
 		
 		regionSecretsThisRun[region] -= (int)secrets;
-		return (int)secrets + com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets.extraSecrets(); //fork: suspicious key
+		return (int)secrets + ForkHooks.addSecrets(); //fork: suspicious key
 	}
 	
 	public static SecretRoom createRoom(){

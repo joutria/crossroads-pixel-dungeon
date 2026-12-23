@@ -20,8 +20,8 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
-
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
+
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
@@ -92,8 +92,7 @@ public class Hunger extends Buff implements Hero.Doom {
 					hungerDelay *= 1.5f;
 				}
 				hungerDelay /= SaltCube.hungerGainMultiplier();
-				hungerDelay /= com.shatteredpixel.shatteredpixeldungeon.fork.living.Living.hungerMulti(); //fork: slower hunger for bigger floors
-				hungerDelay /= com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.hungerMulti(hero); //fork: full backpack
+				hungerDelay = ForkHooks.hungerDelay(hero, hungerDelay); //fork: bigger floors, full backpack
 
 				float newLevel = level + (1f/hungerDelay);
 				if (newLevel >= STARVING) {

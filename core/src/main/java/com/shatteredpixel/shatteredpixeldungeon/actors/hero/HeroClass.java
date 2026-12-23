@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.hero;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
@@ -160,10 +161,8 @@ public enum HeroClass {
 				break;
 
 			case SORCERESS: case EXILE: case NECROMANCER: case ELF:
-				com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.initHero( hero );
-				break;
 			case GNOLL: case DOCTOR: case HIGH_PRIEST: case CONJURER: case RAT_KING:
-				com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.initHero( hero );
+				ForkHooks.initClass( hero );
 				break;
 		}
 
@@ -288,8 +287,7 @@ public enum HeroClass {
 
 	//fork: borrowed classes can be hidden from hero select with their switch
 	public boolean isAvailable(){
-		return !com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.isForkClass(this)
-				|| com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.on(this);
+		return ForkHooks.classAvailable(this);
 	}
 
 	public String title() {
@@ -305,15 +303,16 @@ public enum HeroClass {
 	}
 
 	public HeroSubClass[] subClasses() {
-		return com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs.offered(this, subClasses); //fork: third subclasses
+		return ForkHooks.subClasses(this, subClasses); //fork: third subclasses
 	}
 
 	public ArmorAbility[] armorAbilities(){
 		switch (this) {
 			case WARRIOR: default:
 				return new ArmorAbility[]{new HeroicLeap(), new Shockwave(), new Endure()};
-			case GNOLL: case DOCTOR: case HIGH_PRIEST: case CONJURER: case RAT_KING: //fork
-				return com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModClasses.armorAbilities(this);
+			case SORCERESS: case EXILE: case NECROMANCER: case ELF: //fork
+			case GNOLL: case DOCTOR: case HIGH_PRIEST: case CONJURER: case RAT_KING:
+				return ForkHooks.armorAbilities(this);
 			case MAGE:
 				return new ArmorAbility[]{new ElementalBlast(), new WildMagic(), new WarpBeacon()};
 			case ROGUE:
@@ -324,23 +323,6 @@ public enum HeroClass {
 				return new ArmorAbility[]{new Challenge(), new ElementalStrike(), new Feint()};
 			case CLERIC:
 				return new ArmorAbility[]{new AscendedForm(), new Trinity(), new PowerOfMany()};
-			//fork: each borrowed class has its own abilities, changed by its subclass
-			case SORCERESS:
-				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.Starfall(),
-						new com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.Malediction(),
-						new com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.ArcaneWard()};
-			case EXILE:
-				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.LanceCharge(),
-						new com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.ExileCry(),
-						new com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.LastDrink()};
-			case NECROMANCER:
-				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.RaiseHorde(),
-						new com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.SoulDrain(),
-						new com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.DeathTouch()};
-			case ELF:
-				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.ArrowStorm(),
-						new com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.ForestCall(),
-						new com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.WindStep()};
 		}
 	}
 
@@ -433,7 +415,7 @@ public enum HeroClass {
 				return Badges.isUnlocked(Badges.Badge.UNLOCK_CLERIC);
 			case SORCERESS: case EXILE: case NECROMANCER: case ELF:
 			case GNOLL: case DOCTOR: case HIGH_PRIEST: case CONJURER: case RAT_KING:
-				return com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.on(this);
+				return ForkHooks.classUnlocked(this);
 		}
 	}
 	

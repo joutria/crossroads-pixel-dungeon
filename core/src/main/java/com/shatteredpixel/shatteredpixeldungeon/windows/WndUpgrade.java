@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.windows;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -109,8 +110,7 @@ public class WndUpgrade extends Window {
 		}
 
 		//fork: like resin, pact sap gives way to real upgrades
-		boolean sapped = toUpgrade instanceof com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.SummonStaff
-				&& ((com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.SummonStaff) toUpgrade).sapLevels() > 0;
+		String sapWarning = ForkUi.sapWarning(toUpgrade);
 
 		boolean curseInfused = (toUpgrade instanceof Weapon && ((Weapon) toUpgrade).curseInfusionBonus)
 				|| (toUpgrade instanceof Armor && ((Armor) toUpgrade).curseInfusionBonus)
@@ -232,11 +232,9 @@ public class WndUpgrade extends Window {
 					bottom);
 		}
 
-		//fork: what summoning staffs call
-		if (toUpgrade instanceof com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.SummonStaff){
-			com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.SummonStaff staff = (com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.SummonStaff) toUpgrade;
-			bottom = fillFields(Messages.get(staff, "minion_hp"), staff.minionHP(levelFrom), staff.minionHP(levelTo), bottom);
-			bottom = fillFields(Messages.get(staff, "minion_damage"), staff.minionDamage(levelFrom), staff.minionDamage(levelTo), bottom);
+		//fork: summoning staffs, helmets and shields
+		for (String[] row : ForkUi.upgradeRows(toUpgrade, levelFrom, levelTo)){
+			bottom = fillFields(row[0], row[1], row[2], bottom);
 		}
 
 		//blocking (armor and shields)
@@ -246,10 +244,6 @@ public class WndUpgrade extends Window {
 					((Armor) toUpgrade).DRMin(levelFrom) + "-" + (((Armor) toUpgrade).DRMax(levelFrom)),
 					((Armor) toUpgrade).DRMin(levelTo) + "-" +  (((Armor) toUpgrade).DRMax(levelTo)),
 					bottom);
-		} else if (toUpgrade instanceof com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear){ //fork: helmets and shields
-			com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear gear = (com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear) toUpgrade;
-			bottom = fillFields(Messages.get(this, "blocking"), "0-" + gear.DRMax(levelFrom), "0-" + gear.DRMax(levelTo), bottom);
-			bottom = fillFields(Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.class, "effect_stat"), gear.effectStat(levelFrom), gear.effectStat(levelTo), bottom);
 		} else if (toUpgrade instanceof RoundShield){
 			bottom = fillFields(Messages.get(this, "blocking"),
 					0 + "-" + ((RoundShield) toUpgrade).DRMax(levelFrom),
@@ -437,7 +431,7 @@ public class WndUpgrade extends Window {
 			bottom = addMessage(Messages.get(this, "resin"), CharSprite.WARNING, bottom);
 		}
 
-		if (sapped) bottom = addMessage(Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.PactSap.class, "upgrade_warning"), CharSprite.WARNING, bottom); //fork
+		if (sapWarning != null) bottom = addMessage(sapWarning, CharSprite.WARNING, bottom); //fork
 
 		if (toUpgrade instanceof MissileWeapon && ((MissileWeapon) toUpgrade).extraThrownLeft){
 			bottom = addMessage(Messages.get(this, "thrown_dust"), CharSprite.WARNING, bottom);

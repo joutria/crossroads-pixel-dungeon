@@ -20,6 +20,8 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.ui;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -91,24 +93,24 @@ public class InventoryPane extends Component {
 	}
 	//helmet and shield take the end of the third row
 	private static boolean gearSlot( int cell ){
-		return com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.on() && (cell == 3*COLS-2 || cell == 3*COLS-1);
+		return ForkUi.gearSlots() && (cell == 3*COLS-2 || cell == 3*COLS-1);
 	}
 	private static int neededRows(){
-		boolean big = com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.extraBackpackSlots() > 0;
-		boolean gear = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.on();
+		boolean big = ForkHooks.extraBackpackSlots() > 0;
+		boolean gear = ForkUi.gearSlots();
 		int min = big || gear ? 3 : 2;
 		//always a free slot in sight, up to the last one
-		int cells = Math.min(MAX_SLOTS, com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.slots(Dungeon.hero) + (big ? 1 : 0));
+		int cells = Math.min(MAX_SLOTS, ForkUi.backpackSlots() + (big ? 1 : 0));
 		if (gear && cells > 3*COLS - 2) cells += 2;
 		return Math.max(min, (cells + COLS - 1) / COLS);
 	}
 	//slots of the main backpack on screen
 	private int shownSlots(){
-		boolean gear = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.on();
-		return Math.min(Math.max(slotCount(), com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.slots(Dungeon.hero)), rows*COLS - (gear && rows >= 3 ? 2 : 0));
+		boolean gear = ForkUi.gearSlots();
+		return Math.min(Math.max(slotCount(), ForkUi.backpackSlots()), rows*COLS - (gear && rows >= 3 ? 2 : 0));
 	}
 	private static int slotCount(){
-		return 20 + com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.extraBackpackSlots();
+		return 20 + ForkHooks.extraBackpackSlots();
 	}
 
 	private static final int SLOT_WIDTH = 17;
@@ -338,7 +340,7 @@ public class InventoryPane extends Component {
 		//fork: helmet and shield
 		equipped.get(5).item(stuff.helmet == null ? new WndBag.Placeholder( ItemSpriteSheet.FORK_HELMET_HOLDER ) : stuff.helmet);
 		equipped.get(6).item(stuff.shield == null ? new WndBag.Placeholder( ItemSpriteSheet.FORK_SHIELD_HOLDER ) : stuff.shield);
-		equipped.get(5).visible = equipped.get(5).active = equipped.get(6).visible = equipped.get(6).active = com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.on();
+		equipped.get(5).visible = equipped.get(5).active = equipped.get(6).visible = equipped.get(6).active = ForkUi.gearSlots();
 
 		ArrayList<Item> items = (ArrayList<Item>) lastBag.items.clone();
 
@@ -359,7 +361,7 @@ public class InventoryPane extends Component {
 				bagItems.get(i).item(null);
 				continue;
 			}
-			bagItems.get(i).burden(lastBag == stuff.backpack ? com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.slotTier(i) : 0);
+			bagItems.get(i).burden(lastBag == stuff.backpack ? ForkUi.slotLoad(i) : 0);
 			if (i == 0 && lastBag != stuff.backpack){
 				bagItems.get(i).item(lastBag);
 				continue;
@@ -530,7 +532,7 @@ public class InventoryPane extends Component {
 	}
 
 	private Image bagIcon(Bag bag ) {
-		if (bag instanceof com.shatteredpixel.shatteredpixeldungeon.fork.items.bags.TokenPouch) return com.shatteredpixel.shatteredpixeldungeon.fork.items.bags.TokenPouch.icon(); //fork
+		if (ForkUi.hasBagIcon(bag)) return ForkUi.bagIcon(bag); //fork
 		if (bag instanceof VelvetPouch) {
 			return Icons.get( Icons.SEED_POUCH );
 		} else if (bag instanceof ScrollHolder) {

@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
@@ -95,7 +96,7 @@ public class VaultMirror extends NPC {
 					((HolyTome) reward).directCharge(8);
 					break;
 				default: //fork classes
-					reward = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.mirrorReward(cls);
+					reward = ForkHooks.classReward(cls);
 					break;
 			}
 		Random.popGenerator();

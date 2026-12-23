@@ -52,8 +52,12 @@ Conflicts only happen where we and SPD edit the same lines. To keep them rare:
 - **Add, don't rewrite.** Put new items, mobs, and mechanics in new files where possible.
   Prefer a new `Foo.java` over reworking SPD's existing classes.
 - **Keep edits to SPD files small.** When we must touch an SPD file, change as few lines
-  as possible and mark them with a `// FORK:` comment so they are easy to find
-  (`git grep "FORK:"`).
+  as possible and mark them with a `//fork:` comment so they are easy to find
+  (`git grep "//fork"`).
+- **SPD files only call `ForkHooks` and `ForkUi`** (scenes, windows, interface), never one of our systems by its
+  name. A new system that acts where another already does goes inside the existing hook, not on a second line; the
+  order inside a hook matters. Only a type that an SPD file has to declare (a field such as `Belongings.helmet`)
+  is named there. To see what is left: `git grep "shatteredpixeldungeon\.fork\." -- core/src/main/java ':!*/fork/*'`.
 - **New text goes in new message files** or at the end of existing `.properties` files.
 - **Restored/removed SPD content:** copy the old class back in from an older tag
   (for example `git show v0.9.4:core/src/.../Foo.java`) into a new file, rather than

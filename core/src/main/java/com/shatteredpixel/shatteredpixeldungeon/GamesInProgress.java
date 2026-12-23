@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
@@ -141,7 +142,7 @@ public class GamesInProgress {
 
 		info.lastPlayed = Dungeon.lastPlayed;
 		
-		info.depth = com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth(); //fork: floors counted with the new regions
+		info.depth = ForkHooks.displayDepth(); //fork: floors counted with the new regions
 		info.challenges = Dungeon.challenges;
 
 		info.seed = Dungeon.seed;
@@ -161,7 +162,7 @@ public class GamesInProgress {
 		info.armorTier = Dungeon.hero.tier();
 		
 		info.goldCollected = Statistics.goldCollected;
-		info.maxDepth = com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.deepestShown(); //fork
+		info.maxDepth = ForkHooks.deepestShown(); //fork
 
 		slotStates.put( slot, info );
 	}

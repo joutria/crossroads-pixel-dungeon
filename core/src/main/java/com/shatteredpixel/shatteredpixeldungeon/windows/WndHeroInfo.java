@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.windows;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
@@ -78,7 +79,7 @@ public class WndHeroInfo extends WndTabbed {
 				break;
 			case SORCERESS: case EXILE: case NECROMANCER: case ELF:
 			case GNOLL: case DOCTOR: case HIGH_PRIEST: case CONJURER: case RAT_KING:
-				tabIcon = new ItemSprite(com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.classIcon(cl), null);
+				tabIcon = new ItemSprite(ForkUi.classIcon(cl), null);
 				break;
 		}
 
@@ -167,7 +168,7 @@ public class WndHeroInfo extends WndTabbed {
 			title.hardlight(TITLE_COLOR);
 			add(title);
 
-			String[] desc_entries = (cls.desc() + com.shatteredpixel.shatteredpixeldungeon.fork.hero.CombatStyle.classInfo(cls)).split("\n\n");
+			String[] desc_entries = (cls.desc() + ForkUi.styleInfo(cls)).split("\n\n");
 
 			info = new RenderedTextBlock[desc_entries.length];
 
@@ -213,10 +214,10 @@ public class WndHeroInfo extends WndTabbed {
 					break;
 				case SORCERESS: case EXILE: case NECROMANCER: case ELF: //fork classes
 				case GNOLL: case DOCTOR: case HIGH_PRIEST: case CONJURER: case RAT_KING:
-					icons = com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.infoIcons(cls);
+					icons = ForkUi.classInfoIcons(cls);
 					break;
 			}
-			icons = com.shatteredpixel.shatteredpixeldungeon.fork.hero.CombatStyle.withIcon(cls, icons); //fork: combat styles
+			icons = ForkUi.withStyleIcon(cls, icons); //fork: combat styles
 			for (Image im : icons) {
 				add(im);
 			}

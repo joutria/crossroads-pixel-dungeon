@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -61,11 +62,11 @@ public class ScrollOfMetamorphosis extends ExoticScroll {
 		if (!isKnown()) {
 			identify();
 			curItem = detach(curUser.belongings.backpack);
-			com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.hold(curItem); //fork: not lost if the game closes before the choice
+			ForkHooks.holdChoice(curItem); //fork: not lost if the game closes before the choice
 			identifiedByUse = true;
 		} else {
 			identifiedByUse = false;
-			if (anonymous) com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.hold(this); //fork: cast by a spell or a book
+			if (anonymous) ForkHooks.holdChoice(this); //fork: cast by a spell or a book
 		}
 		GameScene.show(new WndMetamorphChoose());
 	}
@@ -201,7 +202,7 @@ public class ScrollOfMetamorphosis extends ExoticScroll {
 
 			if (!identifiedByUse && curItem instanceof ScrollOfMetamorphosis) {
 				curItem = curItem.detach(curUser.belongings.backpack); //fork: assigned, to hold it
-				com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.hold(curItem); //fork: not lost if the game closes before the choice
+				ForkHooks.holdChoice(curItem); //fork: not lost if the game closes before the choice
 			}
 			identifiedByUse = false;
 
@@ -214,13 +215,13 @@ public class ScrollOfMetamorphosis extends ExoticScroll {
 			Set<Talent> curTalentsAtTier = Dungeon.hero.talents.get(tier-1).keySet();
 
 			for (HeroClass cls : HeroClass.values()){
-				if (!com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.metamorphClass(cls)) continue; //fork
+				if (!ForkHooks.metamorphClass(cls)) continue; //fork
 
 				ArrayList<LinkedHashMap<Talent, Integer>> clsTalents = new ArrayList<>();
 				Talent.initClassTalents(cls, clsTalents);
 
 				Set<Talent> clsTalentsAtTier = clsTalents.get(tier-1).keySet();
-				clsTalentsAtTier.removeIf(t -> t != replacing && !com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.metamorphTalent(Dungeon.hero, t)); //fork
+				clsTalentsAtTier.removeIf(t -> t != replacing && !ForkHooks.metamorphTalent(Dungeon.hero, t)); //fork
 				boolean replacingIsInSet = false;
 				for (Talent talent : clsTalentsAtTier.toArray(new Talent[0])){
 					if (talent == replacing){

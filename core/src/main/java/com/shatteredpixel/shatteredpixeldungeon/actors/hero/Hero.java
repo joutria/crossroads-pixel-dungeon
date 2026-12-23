@@ -20,8 +20,8 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.hero;
-
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
+
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Bones;
@@ -86,7 +86,6 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.effects.SpellSprite;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Splash;
-import com.shatteredpixel.shatteredpixeldungeon.fork.dev.DevMenu;
 import com.shatteredpixel.shatteredpixeldungeon.items.Ankh;
 import com.shatteredpixel.shatteredpixeldungeon.items.BrokenSeal;
 import com.shatteredpixel.shatteredpixeldungeon.items.Dewdrop;
@@ -265,9 +264,7 @@ public class Hero extends Char {
 		
 		HT = 20 + 5*(lvl-1) + HTBoost;
 		float multiplier = RingOfMight.HTMultiplier(this);
-		multiplier *= com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame.healthMulti(this); //fork: fame
-		multiplier *= com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.healthMulti(this); //fork: the emerald Dongfus
-		multiplier *= com.shatteredpixel.shatteredpixeldungeon.fork.living.TrinketForge.healthMulti(this); //fork: health given to the trinket forge
+		multiplier = ForkHooks.healthMulti(this, multiplier); //fork: fame, the emerald Dongfus, the trinket forge
 		HT = Math.round(multiplier * HT);
 		
 		if (buff(ElixirOfMight.HTBoost.class) != null){
@@ -380,7 +377,7 @@ public class Hero extends Char {
 				if (f == talent) return tier.get(f);
 			}
 		}
-		return com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.RatKing.points(this, talent); //fork: 0 for everyone else
+		return ForkHooks.talentPoints(this, talent); //fork: 0 for everyone else
 	}
 
 	public void upgradeTalent( Talent talent ){
@@ -523,9 +520,7 @@ public class Hero extends Char {
 		
 		float accuracy = 1;
 		accuracy *= RingOfAccuracy.accuracyMultiplier( this );
-		accuracy *= ForkHooks.heroCombatMulti( this ); //fork: pressure
-		accuracy *= com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.accuracyMulti( this, target, wep ); //fork: borrowed classes
-		accuracy *= com.shatteredpixel.shatteredpixeldungeon.fork.living.Masteries.accuracyMulti( wep ); //fork: weapon masteries
+		accuracy = ForkHooks.accuracy( this, target, wep, accuracy ); //fork: pressure, borrowed classes, masteries
 		
 		//precise assault and liquid agility
 		if (!(wep instanceof MissileWeapon)) {
@@ -594,11 +589,7 @@ public class Hero extends Char {
 		float evasion = defenseSkill;
 		
 		evasion *= RingOfEvasion.evasionMultiplier( this );
-		evasion *= ForkHooks.heroCombatMulti( this ); //fork: pressure
-		evasion *= com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.evasionMulti( this ); //fork: shields and sets
-		evasion *= com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.evasionMulti( this ); //fork: full backpack
-		evasion *= com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.evasionMulti( this ); //fork: a mushroom makes you bigger
-		evasion *= com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.evasionMulti( this ); //fork: borrowed classes
+		evasion = ForkHooks.evasion( this, evasion ); //fork: pressure, gear, full backpack, borrowed classes
 
 		if (buff(Talent.LiquidAgilEVATracker.class) != null){
 			if (pointsInTalent(Talent.LIQUID_AGILITY) == 1){
@@ -630,7 +621,7 @@ public class Hero extends Char {
 
 	@Override
 	public String defenseVerb() {
-		com.shatteredpixel.shatteredpixeldungeon.fork.oaths.Oaths.dodged(this); //fork: riposte perk
+		ForkHooks.dodged(this); //fork: riposte perk
 		Combo.ParryTracker parry = buff(Combo.ParryTracker.class);
 		if (parry != null){
 			parry.parried = true;
@@ -681,7 +672,7 @@ public class Hero extends Char {
 			dr += buff(HoldFast.class).armorBonus();
 		}
 		
-		return com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.armorBonus(this, dr); //fork: helmet and shield
+		return ForkHooks.armorBonus(this, dr); //fork: helmet and shield
 	}
 	
 	@Override
@@ -705,7 +696,7 @@ public class Hero extends Char {
 		}
 
 		PhysicalEmpower emp = buff(PhysicalEmpower.class);
-		if (emp != null && !com.shatteredpixel.shatteredpixeldungeon.fork.hero.CombatStyle.extraBlow()){ //fork: not spent on weaker blows
+		if (emp != null && !ForkHooks.extraBlow()){ //fork: not spent on weaker blows
 			dmg += emp.dmgBoost;
 			emp.left--;
 			if (emp.left <= 0) {
@@ -739,10 +730,7 @@ public class Hero extends Char {
 		float speed = super.speed();
 
 		speed *= RingOfHaste.speedMultiplier(this);
-		speed *= com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.speedMulti(this); //fork: scout
-		speed *= com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.speedMulti(this); //fork: sets
-		speed *= com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.speedMulti(this); //fork: full backpack
-		speed *= com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.speedMulti(this); //fork: pieces of cacao
+		speed = ForkHooks.speed(this, speed); //fork: scout, sets, full backpack, pieces of cacao
 		
 		if (belongings.armor() != null) {
 			speed = belongings.armor().speedFactor(this, speed);
@@ -840,15 +828,15 @@ public class Hero extends Char {
 
 	@Override
 	public void spend( float time ) {
-		time = com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.spend(this, time); //fork: the ochre Dongfus
+		time = ForkHooks.timeSpent(this, time); //fork: the ochre Dongfus
 		super.spend(time);
-		com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.used(); //fork: whatever was being read or drunk is done
+		ForkHooks.choiceMade(); //fork: whatever was being read or drunk is done
 	}
 
 	@Override
 	public void spendConstant(float time) {
 		super.spendConstant(time);
-		com.shatteredpixel.shatteredpixeldungeon.fork.quests.PendingUse.used(); //fork
+		ForkHooks.choiceMade(); //fork
 	}
 
 	public void spendAndNextConstant(float time ) {
@@ -1323,7 +1311,7 @@ public class Hero extends Char {
 				
 			//fork: the alternate paths' gates say how they open
 			} else if (door == Terrain.LOCKED_EXIT
-					&& com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates.tapped(doorCell)) {
+					&& ForkHooks.gateTapped(doorCell)) {
 				ready();
 			} else {
 				GLog.w( Messages.get(this, "locked_door") );
@@ -1470,7 +1458,7 @@ public class Hero extends Char {
 
 		} else if (!Dungeon.level.locked && transition != null && transition.inside(pos)) {
 
-			if (!com.shatteredpixel.shatteredpixeldungeon.fork.ForkWorld.closed(transition) //fork: side areas
+			if (!ForkHooks.transitionClosed(transition) //fork: side areas
 					&& Dungeon.level.activateTransition(this, transition)){
 				curAction = null;
 			} else {
@@ -1666,7 +1654,7 @@ public class Hero extends Char {
 				|| buff(TimeStasis.class) != null) {
 			return;
 		}
-		if (DevMenu.godMode(this)) return; //fork: dev menu god mode
+		if (ForkHooks.godMode(this)) return; //fork: dev menu god mode
 		dmg = ForkHooks.heroIncomingDamage(this, dmg, src); //fork: perks
 
 		//regular damage interrupt, triggers on any damage except specific mild DOT effects
@@ -1762,7 +1750,7 @@ public class Hero extends Char {
 			if (fieldOfView[ m.pos ] && m.landmark() != null){
 				Notes.add(m.landmark());
 			}
-			if (fieldOfView[ m.pos ]) com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteLog.saw(m); //fork: the people met, for the route map
+			if (fieldOfView[ m.pos ]) ForkHooks.characterSeen(m); //fork: the people met, for the route map
 
 			if (fieldOfView[ m.pos ] && m.alignment == Alignment.ENEMY) {
 				visible.add(m);
@@ -1807,7 +1795,7 @@ public class Hero extends Char {
 
 		//we also scan for blob landmarks here
 		for (Blob b : Dungeon.level.blobs.values().toArray(new Blob[0])){
-			if (b.volume > 0 && b.landmark() != null && (!Notes.contains(b.landmark()) || com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteLog.unnoted(b.landmark()) /*fork: route map*/)){
+			if (b.volume > 0 && b.landmark() != null && (!Notes.contains(b.landmark()) || ForkHooks.landmarkUnnoted(b.landmark()) /*fork: route map*/)){
 				int cell;
 				boolean found = false;
 				//if a single cell within the blob is visible, we add the landmark
@@ -1816,7 +1804,7 @@ public class Hero extends Char {
 						cell = j + i* Dungeon.level.width();
 						if (fieldOfView[cell] && b.cur[cell] > 0) {
 							Notes.add( b.landmark() );
-							com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteLog.saw( b.landmark() ); //fork: for the route map
+							ForkHooks.landmarkSeen( b.landmark() ); //fork: for the route map
 							found = true;
 							break;
 						}
@@ -1899,7 +1887,7 @@ public class Hero extends Char {
 					passable[i] = p[i] && (v[i] || m[i]);
 				}
 
-				PathFinder.Path newpath = com.shatteredpixel.shatteredpixeldungeon.fork.zones.LavaWalk.heroPath(this, target, passable, fieldOfView); //fork: path through allies, and lava if immune
+				PathFinder.Path newpath = ForkHooks.heroPath(this, target, passable, fieldOfView); //fork: path through allies, and lava if immune
 				if (newpath != null && path != null && newpath.size() > 2*path.size()){
 					path = null;
 				} else {
@@ -1911,7 +1899,7 @@ public class Hero extends Char {
 			step = path.removeFirst();
 
 			//fork: an ally in the way swaps places with you instead of forcing a detour
-			int swapped = com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllySwap.swapStep(this, step);
+			int swapped = ForkHooks.swapWithAlly(this, step);
 			if (swapped != 0) { if (swapped < 0) path = null; return swapped > 0; }
 
 		}
@@ -2140,7 +2128,7 @@ public class Hero extends Char {
 				GLog.p( Messages.get(this, "new_level") );
 				sprite.showStatus( CharSprite.POSITIVE, Messages.get(Hero.class, "level_up") );
 				Sample.INSTANCE.play( Assets.Sounds.LEVELUP );
-				com.shatteredpixel.shatteredpixeldungeon.fork.ui.ItemGrowth.heroLeveled( this ); //fork: items that grow with the hero
+				ForkHooks.heroLeveled( this ); //fork: items that grow with the hero
 				if (lvl < Talent.tierLevelThresholds[Talent.MAX_TALENT_TIERS+1]){
 					GLog.newLine();
 					GLog.p( Messages.get(this, "new_talent") );
@@ -2217,7 +2205,7 @@ public class Hero extends Char {
 
 	@Override
 	public void die( Object cause ) {
-		if (com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial.saved(this)) return; //fork: nobody dies in the tutorial
+		if (ForkHooks.savedFromDeath(this)) return; //fork: nobody dies in the tutorial
 		
 		curAction = null;
 
@@ -2309,8 +2297,7 @@ public class Hero extends Char {
 		}
 		
 		Bones.leave();
-		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Heirloom.heroDied(Dungeon.hero); //fork: heirlooms
-		com.shatteredpixel.shatteredpixeldungeon.fork.quests.FallenEcho.heroDied(cause); //fork: the echo remembers its killer
+		ForkHooks.heroDied(cause); //fork: heirlooms, and the echo remembers its killer
 		
 		Dungeon.observe();
 		GameScene.updateFog();
@@ -2415,7 +2402,7 @@ public class Hero extends Char {
 		boolean wasEnemy = attackTarget.alignment == Alignment.ENEMY
 				|| (attackTarget instanceof Mimic && attackTarget.alignment == Alignment.NEUTRAL);
 
-		boolean hit = com.shatteredpixel.shatteredpixeldungeon.fork.hero.CombatStyle.attack(this, attackTarget); //fork: combat styles
+		boolean hit = ForkHooks.heroAttack(this, attackTarget); //fork: combat styles
 		
 		Invisibility.dispel();
 		spend( attackDelay() );
@@ -2625,7 +2612,7 @@ public class Hero extends Char {
 							chance = 0.2f - (Dungeon.depth / 100f);
 						}
 
-						if (!intentional && !foresight && !cursed && chance > 0) chance = com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets.findChance(chance, trap == null); //fork: broken magnifying glass
+						if (!intentional && !foresight && !cursed && chance > 0) chance = ForkHooks.searchChance(chance, trap == null); //fork: broken magnifying glass
 
 						//don't want to let the player search though hidden doors in tutorial
 						if (SPDSettings.intro()){

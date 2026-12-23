@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.windows;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -294,7 +295,7 @@ public class WndTradeItem extends WndInfoItem {
 		Item item = heap.pickUp();
 		if (item == null) return;
 		
-		int price = com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets.price( Shopkeeper.sellPrice( item ) ); //fork: lucky glove
+		int price = ForkHooks.sellPrice( Shopkeeper.sellPrice( item ) ); //fork: lucky glove
 		Dungeon.gold -= price;
 		Catalog.countUses(Gold.class, price);
 		

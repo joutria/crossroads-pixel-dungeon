@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
@@ -53,7 +54,7 @@ public class Healing extends Buff {
 		if (target.HP < target.HT) {
 			int healed = target.HP; //fork: run log
 			target.HP = Math.min(target.HT, target.HP + healingThisTick());
-			com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLog.healed( target, "healing", target.HP - healed ); //fork: run log
+			ForkHooks.healed( target, "healing", target.HP - healed ); //fork: run log
 
 			if (target.HP == target.HT && target instanceof Hero) {
 				((Hero) target).resting = false;

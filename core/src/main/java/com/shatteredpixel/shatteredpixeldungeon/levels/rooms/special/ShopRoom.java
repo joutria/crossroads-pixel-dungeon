@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
@@ -314,10 +315,7 @@ public class ShopRoom extends SpecialRoom {
 		itemsToSpawn.add( new Ankh() );
 		itemsToSpawn.add( new StoneOfAugmentation() );
 
-		//fork: themed extra stock in the new regions' shops
-		itemsToSpawn.addAll( com.shatteredpixel.shatteredpixeldungeon.fork.regions.RegionShop.themedStock() );
-		com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.stock( itemsToSpawn ); //fork: a helmet or shield
-		com.shatteredpixel.shatteredpixeldungeon.fork.items.Extras.stock( itemsToSpawn ); //fork: a spellbook or some rope
+		ForkHooks.shopStock( itemsToSpawn ); //fork: themed stock, helmets and shields, spellbooks and rope
 
 		TimekeepersHourglass hourglass = Dungeon.hero.belongings.getItem(TimekeepersHourglass.class);
 		//fork: sand bags only in the SPD shops, so the new regions' shops don't drain them early

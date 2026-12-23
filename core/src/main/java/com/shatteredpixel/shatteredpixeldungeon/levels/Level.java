@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.levels;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
@@ -223,7 +224,7 @@ public abstract class Level implements Bundlable {
 
 		//TODO maybe just make this part of RegularLevel?
 		//fork: the new regions and the Abyss are floors of the descent too, with their own food and upgrades
-		if (!Dungeon.bossLevel() && (Dungeon.branch == 0 || com.shatteredpixel.shatteredpixeldungeon.fork.ForkWorld.onDescent())) {
+		if (!Dungeon.bossLevel() && (Dungeon.branch == 0 || ForkHooks.onDescent())) {
 
 			addItemToSpawn(Generator.random(Generator.Category.FOOD));
 
@@ -599,7 +600,7 @@ public abstract class Level implements Bundlable {
 		if (locked){
 			return false;
 		}
-		if (com.shatteredpixel.shatteredpixeldungeon.fork.ForkWorld.activate(hero, transition)) return true; //fork: side areas
+		if (ForkHooks.activateTransition(hero, transition)) return true; //fork: side areas
 
 		beforeTransition();
 		InterlevelScene.curTransition = transition;
@@ -1522,7 +1523,7 @@ public abstract class Level implements Bundlable {
 				for (int i : PathFinder.NEIGHBOURS9) heroMindFov[a.pos+i] = true;
 			}
 
-			com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllySenses.mindVision(this, heroMindFov); //fork: you always see seasoned allies
+			ForkHooks.mindVision(this, heroMindFov); //fork: you always see seasoned allies
 
 			//set mind vision chars
 			for (Mob mob : mobs) {

@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.levels.rooms.connection;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.Room;
@@ -79,6 +80,6 @@ public abstract class ConnectionRoom extends Room {
 	}
 	
 	public static ConnectionRoom createRoom(){
-		return Reflection.newInstance(rooms.get(Random.chances(chances[com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.visualDepth()]))); //fork: the last new region uses the Halls' rooms
+		return Reflection.newInstance(rooms.get(Random.chances(chances[ForkHooks.visualDepth()]))); //fork: the last new region uses the Halls' rooms
 	}
 }

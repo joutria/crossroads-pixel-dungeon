@@ -20,9 +20,9 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.items.trinkets;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.fork.living.TrinketForge;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.Recipe;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
@@ -72,13 +72,13 @@ public abstract class Trinket extends Item {
 
 	@Override
 	public ItemSprite.Glowing glowing() {
-		return reforged && TrinketForge.hasDrawback(this) ? TrinketForge.GLOW : super.glowing();
+		return reforged && ForkHooks.reforged(this) ? ForkHooks.reforgedGlow() : super.glowing();
 	}
 
 	@Override
 	public String info() {
 		String info = super.info();
-		if (reforged && TrinketForge.hasDrawback(this)) return info + "\n\n" + TrinketForge.stats(this); //fork
+		if (reforged && ForkHooks.reforged(this)) return info + "\n\n" + ForkHooks.reforgedStats(this); //fork
 		info += "\n\n" + statsDesc();
 		return info;
 	}

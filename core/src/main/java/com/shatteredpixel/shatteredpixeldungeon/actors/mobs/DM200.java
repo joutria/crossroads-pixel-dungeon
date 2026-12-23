@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -129,7 +130,7 @@ public class DM200 extends Mob {
 
 	protected boolean canVent(int target){
 		if (ventCooldown > 0) return false;
-		if (com.shatteredpixel.shatteredpixeldungeon.fork.living.FriendlyFire.holdsBack(this, target, 1, ToxicGas.class)) return false; //fork: not on its own side
+		if (ForkHooks.holdsBack(this, target, 1, ToxicGas.class)) return false; //fork: not on its own side
 		PathFinder.buildDistanceMap(target, BArray.not(Dungeon.level.solid, null), Dungeon.level.distance(pos, target)+1);
 		//vent can go around blocking terrain, but not through it
 		if (PathFinder.distance[pos] == Integer.MAX_VALUE){

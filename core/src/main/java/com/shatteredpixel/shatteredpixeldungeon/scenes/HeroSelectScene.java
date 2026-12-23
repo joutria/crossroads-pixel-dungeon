@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.scenes;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
@@ -819,15 +820,7 @@ public class HeroSelectScene extends PixelScene {
 			add(dailyButton);
 			buttons.add(dailyButton);
 
-			StyledButton tutorialButton = new com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.TutorialButton(); //fork: the tutorial
-			add(tutorialButton);
-			buttons.add(tutorialButton);
-
-			if (com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RivalBoss.on()){ //fork: the boss rush
-				StyledButton rushButton = new com.shatteredpixel.shatteredpixeldungeon.fork.rush.RushButton();
-				add(rushButton);
-				buttons.add(rushButton);
-			}
+			ForkUi.addStartButtons(this, buttons); //fork: the tutorial and the boss rush
 
 			challengeButton = new StyledButton(Chrome.Type.BLANK, Messages.get(WndChallenges.class, "title"), 6){
 				@Override

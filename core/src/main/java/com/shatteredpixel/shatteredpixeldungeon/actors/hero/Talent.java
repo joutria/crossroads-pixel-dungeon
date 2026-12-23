@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.hero;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -699,7 +700,7 @@ public enum Talent {
 	}
 
 	public static void onTalentUpgraded( Hero hero, Talent talent ){
-		com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.RatKing.talentUpgraded( hero, talent ); //fork: royal talents stand for others
+		ForkHooks.talentUpgraded( hero, talent ); //fork: royal talents stand for others
 
 		//for metamorphosis
 		if (talent == IRON_WILL && !hero.heroClass.is(HeroClass.WARRIOR)){
@@ -912,7 +913,7 @@ public enum Talent {
 	}
 
 	public static void onPotionUsed( Hero hero, int cell, float factor ){
-		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.potionUsed(hero); //fork: venom residue
+		ForkHooks.potionUsed(hero); //fork: venom residue
 		if (hero.hasTalent(LIQUID_WILLPOWER)){
 			// 6.5/10% of max HP
 			int shieldToGive = Math.round( factor * hero.HT * (0.030f + 0.035f*hero.pointsInTalent(LIQUID_WILLPOWER)));
@@ -1065,7 +1066,7 @@ public enum Talent {
 	}
 
 	public static void onItemCollected( Hero hero, Item item ){
-		com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.itemCollected(hero, item); //fork: alchemist's eye
+		ForkHooks.itemCollected(hero, item); //fork: alchemist's eye
 		if (hero.pointsInTalent(THIEFS_INTUITION) == 2){
 			if (item instanceof Ring) ((Ring) item).setKnown();
 		}
@@ -1353,7 +1354,7 @@ public enum Talent {
 	}
 
 	public static void initSubclassTalents( Hero hero ){
-		initSubclassTalents( com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.RatKing.talentSub(hero), hero.talents ); //fork: rat king
+		initSubclassTalents( ForkHooks.talentSubclass(hero), hero.talents ); //fork: rat king
 	}
 
 	public static void initSubclassTalents( HeroSubClass cls, ArrayList<LinkedHashMap<Talent, Integer>> talents ){

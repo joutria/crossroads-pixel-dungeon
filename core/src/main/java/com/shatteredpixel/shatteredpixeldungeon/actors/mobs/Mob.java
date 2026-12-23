@@ -20,10 +20,8 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
-
-import com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyOrders;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
-import com.shatteredpixel.shatteredpixeldungeon.fork.ai.BeastCall;
+
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
@@ -67,9 +65,6 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Surprise;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Wound;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
-import com.shatteredpixel.shatteredpixeldungeon.fork.ForkMobInfo;
-import com.shatteredpixel.shatteredpixeldungeon.fork.ai.HazardAI;
-import com.shatteredpixel.shatteredpixeldungeon.fork.ai.TerrainTactics;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.MasterThievesArmband;
@@ -193,7 +188,7 @@ public abstract class Mob extends Char {
 		bundle.put( SEEN, enemySeen );
 		bundle.put( TARGET, target );
 		bundle.put( MAX_LVL, maxLvl );
-		com.shatteredpixel.shatteredpixeldungeon.fork.regions.RegionStrength.store( bundle ); //fork: stronger regions
+		ForkHooks.storeMob( bundle ); //fork: stronger regions
 
 		if (enemy != null) {
 			bundle.put(ENEMY_ID, enemy.id() );
@@ -246,7 +241,7 @@ public abstract class Mob extends Char {
 		target = bundle.getInt( TARGET );
 
 		maxLvl = bundle.getInt(MAX_LVL);
-		com.shatteredpixel.shatteredpixeldungeon.fork.regions.RegionStrength.restore( this, bundle ); //fork: stronger regions
+		ForkHooks.restoreMob( this, bundle ); //fork: stronger regions
 
 		if (bundle.contains(ENEMY_ID)) {
 			enemyID = bundle.getInt(ENEMY_ID);
@@ -295,7 +290,7 @@ public abstract class Mob extends Char {
 		}
 		
 		enemy = chooseEnemy();
-		enemy = AllyOrders.filterEnemy(this, enemy, recentlyAttackedBy); //fork: ally orders and stances
+		enemy = ForkHooks.filterEnemy(this, enemy, recentlyAttackedBy); //fork: ally orders and stances
 
 		boolean enemyInFOV = enemy != null && enemy.isAlive() && fieldOfView[enemy.pos] && enemy.invisible <= 0;
 
@@ -307,8 +302,7 @@ public abstract class Mob extends Char {
 		}
 
 		//fork: special enemies step out of hazards or run for water when burning
-		int hazardStep = HazardAI.escapeStep(this);
-		if (hazardStep == -1) hazardStep = com.shatteredpixel.shatteredpixeldungeon.fork.zones.LavaWalk.escapeStep(this);
+		int hazardStep = ForkHooks.hazardStep(this);
 		if (hazardStep != -1){
 			enemySeen = enemyInFOV;
 			int oldPos = pos;
@@ -317,10 +311,10 @@ public abstract class Mob extends Char {
 			return moveSprite( oldPos, pos );
 		}
 		//fork: hungry beasts go for the bait you threw
-		int bait = com.shatteredpixel.shatteredpixeldungeon.fork.living.BeastBait.step(this);
-		if (bait != com.shatteredpixel.shatteredpixeldungeon.fork.living.BeastBait.NONE){
+		int bait = ForkHooks.baitStep(this);
+		if (bait != ForkHooks.NO_BAIT){
 			enemySeen = false;
-			if (bait == com.shatteredpixel.shatteredpixeldungeon.fork.living.BeastBait.EATING){
+			if (bait == ForkHooks.EATING_BAIT){
 				spend( TICK );
 				return true;
 			}
@@ -329,13 +323,8 @@ public abstract class Mob extends Char {
 			spend( 1 / speed() );
 			return moveSprite( oldPos, pos );
 		}
-		//fork: an enemy that picked up a wand zaps it
-		if (com.shatteredpixel.shatteredpixeldungeon.fork.living.LootBearer.tryZap(this)){
-			spend( TICK );
-			return true;
-		}
-		//fork: clever enemies use the terrain against the hero
-		if (TerrainTactics.tryAct(this)){
+		//fork: an enemy that picked up a wand zaps it, and clever ones use the terrain against the hero
+		if (ForkHooks.mobActed(this)){
 			spend( TICK );
 			return true;
 		}
@@ -624,7 +613,7 @@ public abstract class Mob extends Char {
 				if (!Dungeon.level.avoid[cell]){
 					return false;
 				}
-			} else if (!com.shatteredpixel.shatteredpixeldungeon.fork.zones.LavaWalk.open(this, cell)) { //fork: allies on lava
+			} else if (!ForkHooks.canCrossLava(this, cell)) { //fork: allies on lava
 				return false;
 			}
 		}
@@ -960,7 +949,7 @@ public abstract class Mob extends Char {
 
 	public boolean surprisedBy( Char enemy, boolean attacking ){
 		return enemy == Dungeon.hero
-				&& (enemy.invisible > 0 || com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets.surprise() /*fork: killer eye*/ || !enemySeen || (fieldOfView != null && fieldOfView.length == Dungeon.level.length() && !fieldOfView[enemy.pos]))
+				&& (enemy.invisible > 0 || ForkHooks.surprise() /*fork: killer eye*/ || !enemySeen || (fieldOfView != null && fieldOfView.length == Dungeon.level.length() && !fieldOfView[enemy.pos]))
 				&& (!attacking || enemy.canSurpriseAttack());
 	}
 
@@ -1010,8 +999,7 @@ public abstract class Mob extends Char {
 		}
 		
 		super.damage( dmg, src );
-		BeastCall.afterDamage(this); //fork: cunning beasts call for help when badly hurt
-		com.shatteredpixel.shatteredpixeldungeon.fork.living.Living.mobDamaged(this, src); //fork: peaceful enemies fight back
+		ForkHooks.mobDamaged(this, src); //fork: cunning beasts call for help, and peaceful enemies fight back
 	}
 	
 	
@@ -1145,7 +1133,7 @@ public abstract class Mob extends Char {
 
 		dropBonus += ShardOfOblivion.lootChanceMultiplier()-1f;
 
-		return lootChance * dropBonus * com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets.lootMulti(); //fork: pink gem
+		return lootChance * dropBonus * ForkHooks.lootMulti(); //fork: pink gem
 	}
 	
 	public void rollToDropLoot(){
@@ -1243,8 +1231,8 @@ public abstract class Mob extends Char {
 	}
 
 	public String info(){
-		String desc = com.shatteredpixel.shatteredpixeldungeon.fork.MobStatus.line(this) //fork: what it's doing right now
-				+ description() + ForkMobInfo.notes(this); //fork: extra notes (cunning, weaknesses)
+		String desc = ForkHooks.mobStatus(this) //fork: what it's doing right now
+				+ description() + ForkHooks.mobNotes(this); //fork: extra notes (cunning, weaknesses)
 
 		for (Buff b : buffs(ChampionEnemy.class)){
 			desc += "\n\n_" + Messages.titleCase(b.name()) + "_\n" + b.desc();
@@ -1391,8 +1379,8 @@ public abstract class Mob extends Char {
 			enemySeen = false;
 
 			//fork: allies with orders follow, hold their spot or retreat instead of roaming
-			int ordered = AllyOrders.wanderTarget(Mob.this);
-			if (ordered == AllyOrders.STAY){
+			int ordered = ForkHooks.wanderTarget(Mob.this);
+			if (ordered == ForkHooks.ALLY_STAYS){
 				spend( TICK );
 				return true;
 			} else if (ordered >= 0){
@@ -1505,7 +1493,7 @@ public abstract class Mob extends Char {
 				Char oldEnemy = enemy;
 				enemy = null;
 				enemy = chooseEnemy();
-				enemy = AllyOrders.filterEnemy(Mob.this, enemy, recentlyAttackedBy); //fork: ally orders
+				enemy = ForkHooks.filterEnemy(Mob.this, enemy, recentlyAttackedBy); //fork: ally orders
 				if (enemy != null && enemy != oldEnemy) {
 					recursing = true;
 					boolean result = act(enemyInFOV, justAlerted);
@@ -1821,7 +1809,7 @@ public abstract class Mob extends Char {
 				heldAllies.add(mob);
 
 			//fork: any ally told to follow comes along if it's close
-			} else if (AllyOrders.followsHero(mob, holdFromPos)){
+			} else if (ForkHooks.followsHero(mob, holdFromPos)){
 				level.mobs.remove( mob );
 				heldAllies.add(mob);
 			}
@@ -1877,12 +1865,12 @@ public abstract class Mob extends Char {
 
 				level.mobs.add(ally);
 				ally.state = ally.WANDERING;
-				AllyOrders.arrived(ally); //fork: cells of the last floor mean nothing here
+				ForkHooks.allyArrived(ally); //fork: cells of the last floor mean nothing here
 				
 				if (!candidatePositions.isEmpty()){
 					ally.pos = candidatePositions.remove(0);
 				} else {
-					ally.pos = com.shatteredpixel.shatteredpixeldungeon.fork.quests.Placement.nearestFree(level, pos); //fork: many allies can arrive together
+					ally.pos = ForkHooks.freeCell(level, pos); //fork: many allies can arrive together
 				}
 				if (ally.sprite != null) ally.sprite.place(ally.pos);
 

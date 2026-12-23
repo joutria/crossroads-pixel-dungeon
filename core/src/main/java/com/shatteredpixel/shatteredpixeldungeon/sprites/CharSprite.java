@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.sprites;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -790,7 +791,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 		if (texture == null || (!dirty && buffer == null))
 			return;
 
-		com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyMark.draw(this); //fork: ring under allies
+		ForkUi.drawAllyMark(this); //fork: ring under allies
 
 		if (renderShadow) {
 			if (dirty) {

@@ -20,6 +20,8 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.scenes;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -270,7 +272,7 @@ public class SurfaceScene extends PixelScene {
 		
 		fadeIn();
 
-		com.shatteredpixel.shatteredpixeldungeon.fork.story.AmuletVoice.showSurface(this); //fork: the dream ends
+		ForkUi.surfaceShown(this); //fork: the dream ends
 	}
 
 	private float ratJumpTimer = 0.02f;
@@ -420,7 +422,7 @@ public class SurfaceScene extends PixelScene {
 		public Avatar( HeroClass cl ) {
 			super( Assets.Sprites.AVATARS );
 			//fork: the fork's classes have sprites of their own, and no frame in this sheet
-			if (com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.isForkClass(cl)) copy(com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.avatar(cl));
+			if (ForkHooks.isForkClass(cl)) copy(ForkUi.classAvatar(cl));
 			else frame( new TextureFilm( texture, WIDTH, HEIGHT ).get( cl.ordinal() ) );
 		}
 	}

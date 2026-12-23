@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.hero;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff;
@@ -91,7 +92,7 @@ public enum HeroSubClass {
 	}
 
 	public String shortDesc() {
-		return Messages.get(this, name()+"_short_desc") + com.shatteredpixel.shatteredpixeldungeon.fork.hero.CombatStyle.subclassInfo(this); //fork: combat styles
+		return Messages.get(this, name()+"_short_desc") + ForkHooks.subclassInfo(this); //fork: combat styles
 	}
 
 	public String desc() {
@@ -107,7 +108,7 @@ public enum HeroSubClass {
 			}
 			return desc;
 		} else {
-			return Messages.get(this, name() + "_desc") + com.shatteredpixel.shatteredpixeldungeon.fork.hero.CombatStyle.subclassInfo(this); //fork: combat styles
+			return Messages.get(this, name() + "_desc") + ForkHooks.subclassInfo(this); //fork: combat styles
 		}
 	}
 

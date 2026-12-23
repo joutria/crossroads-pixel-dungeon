@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.ui;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -315,7 +316,7 @@ public class QuickRecipe extends Component {
 	//a null entry indicates a break in section
 	public static ArrayList<QuickRecipe> getRecipes( int pageIdx ){
 		ArrayList<QuickRecipe> result = new ArrayList<>();
-		if (pageIdx == com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkRecipes.PAGE) return com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkRecipes.guide(); //fork: our own recipes
+		if (pageIdx == ForkUi.RECIPES_PAGE) return ForkUi.recipesGuide(); //fork: our own recipes
 		switch (pageIdx){
 			case 0: default:
 				result.add(new QuickRecipe( new Potion.SeedToPotion(), new ArrayList<>(Arrays.asList(new Plant.Seed.PlaceHolder().quantity(3))), new WndBag.Placeholder(ItemSpriteSheet.POTION_HOLDER){

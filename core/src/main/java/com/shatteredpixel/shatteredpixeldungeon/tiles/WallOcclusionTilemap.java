@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.tiles;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -59,7 +60,7 @@ public class WallOcclusionTilemap extends DungeonTilemap {
 		int curr = EMPTY;
 		if (DungeonTileSheet.doorTile(tile)){
 
-			int region = (com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.visualDepth()-1) % 5;
+			int region = (ForkHooks.visualDepth()-1) % 5;
 			if (wall(pos-1) && wall(pos+1)){
 				curr = DOOR_HORIZ + 8*region;
 			} else {

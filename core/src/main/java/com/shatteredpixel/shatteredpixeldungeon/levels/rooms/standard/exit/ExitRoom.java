@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.exit;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
@@ -119,6 +120,6 @@ public class ExitRoom extends StandardRoom {
 	}
 
 	public static StandardRoom createExit(){
-		return Reflection.newInstance(rooms.get(Random.chances(chances[com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.visualDepth()]))); //fork: the last new region uses the Halls' rooms
+		return Reflection.newInstance(rooms.get(Random.chances(chances[ForkHooks.visualDepth()]))); //fork: the last new region uses the Halls' rooms
 	}
 }

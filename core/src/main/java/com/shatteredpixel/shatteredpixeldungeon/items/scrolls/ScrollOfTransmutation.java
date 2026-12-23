@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.items.scrolls;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -89,13 +90,9 @@ public class ScrollOfTransmutation extends InventoryScroll {
 		} else if (item instanceof Artifact) {
 			return !item.unique;
 
-		//fork: gems
-		} else if (item instanceof com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem) {
-			return com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.on();
-
-		//fork: helmets and shields
-		} else if (item instanceof com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear) {
-			return true;
+		//fork: gems, helmets and shields
+		} else if (ForkHooks.transmutesItself(item)) {
+			return ForkHooks.canTransmute(item);
 
 		//all rings, wands, trinkets, seeds, and runestones
 		} else {
@@ -170,15 +167,13 @@ public class ScrollOfTransmutation extends InventoryScroll {
 	public static Item changeItem( Item item ){
 		//fork: gems and sockets follow the weapon into its new form; gems can be transmuted too
 		Item result = changeItemBase(item);
-		com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.transmuted(item, result);
+		ForkHooks.transmuted(item, result);
 		return result;
 	}
 
 	private static Item changeItemBase( Item item ){
-		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem) {
-			return com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.transmuteGem(item);
-		} else if (item instanceof com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear) { //fork
-			return com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.transmute((com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear) item);
+		if (ForkHooks.transmutesItself(item)) { //fork
+			return ForkHooks.transmute(item);
 		} else if (item instanceof MagesStaff) {
 			return changeStaff((MagesStaff) item);
 		}else if (item instanceof TippedDart){

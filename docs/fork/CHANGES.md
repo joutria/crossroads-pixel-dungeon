@@ -28,7 +28,8 @@ Base: SPD v4.0.4
 ## Gameplay
 Every feature can be switched off with the "New content" button of the main menu
 (`fork/ForkSettings.java`). Fork code lives in `core/.../shatteredpixeldungeon/fork/`; SPD files only get
-one-line hooks marked `//fork:`.
+one-line hooks marked `//fork:`, which call `fork/ForkHooks` or, from scenes and windows, `fork/ForkUi`. Where a line
+below says that a system has a hook in an SPD file, that hook goes through one of those two classes.
 
 - **Enemies avoid hazards**: clever enemies (casters, thieves, golems, DMs, elementals, bosses, champions,
   allies) and ~20% "cunning" regular enemies won't path through harmful fire, gas, frost or electricity.

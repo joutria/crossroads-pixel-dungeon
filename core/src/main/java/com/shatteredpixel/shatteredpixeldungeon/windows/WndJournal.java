@@ -20,6 +20,8 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.windows;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
@@ -318,7 +320,7 @@ public class WndJournal extends WndTabbed {
 		
 		@Override
 		protected void createChildren() {
-			NUM_BUTTONS = 9 + com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkRecipes.pages(); //fork
+			NUM_BUTTONS = 9 + ForkUi.recipePages(); //fork
 			pageButtons = new RedButton[NUM_BUTTONS];
 			for (int i = 0; i < NUM_BUTTONS; i++){
 				final int idx = i;
@@ -329,7 +331,7 @@ public class WndJournal extends WndTabbed {
 						updateList();
 					}
 				};
-				if (com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkRecipes.found(i)) {
+				if (ForkUi.recipePageFound(i)) {
 					pageButtons[i].icon(new ItemSprite(sprites[i], null));
 				} else {
 					pageButtons[i].icon(new ItemSprite(ItemSpriteSheet.SOMETHING, null));
@@ -387,7 +389,7 @@ public class WndJournal extends WndTabbed {
 
 			float scroll = list.content().camera == null ? 0 : list.content().camera.scroll.y; //fork
 
-			if (currentPageIdx != -1 && !com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkRecipes.found(currentPageIdx)){
+			if (currentPageIdx != -1 && !ForkUi.recipePageFound(currentPageIdx)){
 				currentPageIdx = -1;
 			}
 
@@ -416,13 +418,13 @@ public class WndJournal extends WndTabbed {
 			content.clear();
 			
 			title.visible = true;
-			boolean forkPage = currentPageIdx == com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkRecipes.PAGE; //fork
-			title.label(forkPage ? com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkRecipes.title() : Document.ALCHEMY_GUIDE.pageTitle(currentPageIdx));
+			boolean forkPage = currentPageIdx == ForkUi.RECIPES_PAGE; //fork
+			title.label(forkPage ? ForkUi.recipesTitle() : Document.ALCHEMY_GUIDE.pageTitle(currentPageIdx));
 			title.setRect(0, 0, width(), 10);
 			content.add(title);
 			
 			body.maxWidth((int)width());
-			body.text(forkPage ? com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkRecipes.body() : Document.ALCHEMY_GUIDE.pageBody(currentPageIdx));
+			body.text(forkPage ? ForkUi.recipesText() : Document.ALCHEMY_GUIDE.pageBody(currentPageIdx));
 			body.setPos(0, title.bottom());
 			content.add(body);
 
@@ -431,7 +433,7 @@ public class WndJournal extends WndTabbed {
 			//fork: at a pot, say that recipes can be tapped
 			float top = body.bottom()+2;
 			if (ShatteredPixelDungeon.scene() instanceof AlchemyScene){
-				RenderedTextBlock hint = PixelScene.renderTextBlock(Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkRecipes.class, "tap"), 6);
+				RenderedTextBlock hint = PixelScene.renderTextBlock(ForkUi.recipeTapHint(), 6);
 				hint.maxWidth((int)width());
 				hint.hardlight(0x44CCFF);
 				hint.setPos(0, body.bottom()+4);
@@ -866,7 +868,7 @@ public class WndJournal extends WndTabbed {
 					if (Bestiary.encounterCount(entityCls) > 1){
 						desc += "\n\n" + Messages.get(CatalogTab.class, "enemy_count", Bestiary.encounterCount(entityCls));
 					}
-					desc += com.shatteredpixel.shatteredpixeldungeon.fork.ForkBestiary.knowledge(mob, Bestiary.encounterCount(entityCls)); //fork: bestiary knowledge
+					desc += ForkHooks.bestiaryKnowledge(mob, Bestiary.encounterCount(entityCls)); //fork: bestiary knowledge
 				} else {
 					icon.lightness(0f);
 					title = "???";
@@ -1070,7 +1072,7 @@ public class WndJournal extends WndTabbed {
 				add( badgesLocal );
 			} //fork: without a run the sky has its own title
 
-			badgesGlobal = new com.shatteredpixel.shatteredpixeldungeon.fork.badges.BadgeSky(); //fork: joined in constellations
+			badgesGlobal = ForkUi.badgeSky(); //fork: joined in constellations
 			add( badgesGlobal );
 		}
 

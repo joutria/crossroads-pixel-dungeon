@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.items.remains;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -93,7 +94,7 @@ public abstract class RemainsItem extends Item {
 			case CLERIC:
 				return new TornPage();
 			default: //fork: remains of the borrowed classes
-				return com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.remains(cls);
+				return ForkHooks.classRemains(cls);
 		}
 	}
 

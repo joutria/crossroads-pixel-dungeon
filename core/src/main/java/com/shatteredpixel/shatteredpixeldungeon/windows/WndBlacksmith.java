@@ -20,6 +20,8 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.windows;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
@@ -165,39 +167,7 @@ public class WndBlacksmith extends Window {
 		smith.enable(Blacksmith.Quest.favor >= 2000);
 		buttons.add(smith);
 
-		//fork: sockets. Open one more socket, or take gems out without damage
-		if (com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.on()){
-			final int openCost = com.shatteredpixel.shatteredpixeldungeon.fork.fate.SmithSockets.openCost();
-			RedButton openSocket = new RedButton(Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.fate.SmithSockets.class, "open", openCost), 6){
-				@Override
-				protected void onClick() {
-					GameScene.selectItem(com.shatteredpixel.shatteredpixeldungeon.fork.fate.SmithSockets.openSelector(WndBlacksmith.this));
-				}
-			};
-			openSocket.enable(Blacksmith.Quest.favor >= openCost);
-			buttons.add(openSocket);
-
-			final int outCost = com.shatteredpixel.shatteredpixeldungeon.fork.fate.SmithSockets.REMOVE_COST;
-			RedButton takeOut = new RedButton(Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.fate.SmithSockets.class, "remove", outCost), 6){
-				@Override
-				protected void onClick() {
-					GameScene.selectItem(com.shatteredpixel.shatteredpixeldungeon.fork.fate.SmithSockets.removeSelector(WndBlacksmith.this));
-				}
-			};
-			takeOut.enable(Blacksmith.Quest.favor >= outCost);
-			buttons.add(takeOut);
-		}
-		{ //fork: move an enchantment or glyph to another piece
-			final int moveCost = com.shatteredpixel.shatteredpixeldungeon.fork.fate.SmithSockets.TRANSFER_COST;
-			RedButton moveEnchant = new RedButton(Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.fate.SmithSockets.class, "transfer", moveCost), 6){
-				@Override
-				protected void onClick() {
-					GameScene.selectItem(com.shatteredpixel.shatteredpixeldungeon.fork.fate.SmithSockets.transferSelector(WndBlacksmith.this));
-				}
-			};
-			moveEnchant.enable(Blacksmith.Quest.favor >= moveCost);
-			buttons.add(moveEnchant);
-		}
+		ForkUi.addSmithButtons(this, buttons); //fork: gem sockets, and moving enchantments
 
 		RedButton cashOut = new RedButton(Messages.get(this, "cashout"), 6){
 			@Override
@@ -262,8 +232,7 @@ public class WndBlacksmith extends Window {
 			add( titlebar );
 
 			RenderedTextBlock message = PixelScene.renderTextBlock( Messages.get(this, "message")
-					+ (com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem.on()
-						? "\n\n" + Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.fate.SmithSockets.class, "reforge_note") : ""), 6 ); //fork: gems
+					+ ForkUi.reforgeNote(), 6 ); //fork: gems
 			message.maxWidth( WIDTH);
 			message.setPos(0, titlebar.bottom() + GAP);
 			add( message );
@@ -309,7 +278,7 @@ public class WndBlacksmith extends Window {
 						((EquipableItem)second).doUnequip( Dungeon.hero, false );
 					}
 					second.detachAll( Dungeon.hero.belongings.backpack );
-					com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.reforged( first, second ); //fork: gems
+					ForkHooks.reforged( first, second ); //fork: gems
 
 					if (second instanceof Armor){
 						BrokenSeal seal = ((Armor) second).checkSeal();

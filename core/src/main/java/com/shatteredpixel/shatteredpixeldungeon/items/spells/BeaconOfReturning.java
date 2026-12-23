@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.items.spells;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -228,9 +229,9 @@ public class BeaconOfReturning extends Spell {
 		if (Dungeon.hero != null) {
 			BeaconTracker tracker = Dungeon.hero.buff(BeaconTracker.class);
 			if (tracker != null){
-				desc += "\n\n" + Messages.get(this, "desc_set", com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth(tracker.returnDepth, tracker.returnBranch));
+				desc += "\n\n" + Messages.get(this, "desc_set", ForkHooks.displayDepth(tracker.returnDepth, tracker.returnBranch));
 			} else if (returnDepth != -1) {
-				desc += "\n\n" + Messages.get(this, "desc_set", com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth(returnDepth, returnBranch));
+				desc += "\n\n" + Messages.get(this, "desc_set", ForkHooks.displayDepth(returnDepth, returnBranch));
 			}
 		}
 		return desc;

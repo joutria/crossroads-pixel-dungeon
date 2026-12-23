@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -86,7 +87,7 @@ public class WeakFloorRoom extends SpecialRoom {
 		@Override
 		public Tilemap create() {
 			Tilemap v = super.create();
-			v.map( new int[]{com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.visualDepth()/5}, 1);
+			v.map( new int[]{ForkHooks.visualDepth()/5}, 1);
 			return v;
 		}
 

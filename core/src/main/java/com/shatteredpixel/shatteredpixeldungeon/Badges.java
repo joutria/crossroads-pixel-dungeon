@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AscensionChallenge;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
@@ -1071,7 +1072,7 @@ public class Badges {
 		if (!places) return;
 		for (Badge all : new Badge[]{ Badge.ALL_ZONES, Badge.ALL_REGIONS }){
 			boolean complete = true;
-			for (String part : com.shatteredpixel.shatteredpixeldungeon.fork.badges.ForkBadges.parts(all)){
+			for (String part : ForkHooks.badgeParts(all)){
 				complete &= isUnlocked(Badge.valueOf(part));
 			}
 			if (complete) displayBadge(all);
@@ -1310,7 +1311,7 @@ public class Badges {
 	private static void announce( Badge badge ){
 		if (badge.type != BadgeType.JOURNAL && !Dungeon.customSeedText.isEmpty()) return;
 		unlock(badge);
-		com.shatteredpixel.shatteredpixeldungeon.fork.badges.BadgeSky.earned(badge);
+		ForkHooks.badgeEarned(badge);
 
 		GLog.h( Messages.get(Badges.class, "new", badge.title() + " (" + badge.desc() + ")") );
 		GLog.newLine();
@@ -1484,7 +1485,7 @@ public class Badges {
 
 		if (badge == Badge.BOSS_SLAIN_1_ALL_CLASSES){
 			for (HeroClass cls : HeroClass.values()){
-				if (com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.isForkClass(cls)) continue; //fork: no class badges
+				if (ForkHooks.isForkClass(cls)) continue; //fork: no class badges
 				result += "\n";
 				if (isUnlocked(firstBossClassBadges.get(cls)))  result += "_" + Messages.titleCase(cls.title()) + "_";
 				else                                            result += Messages.titleCase(cls.title());
@@ -1495,7 +1496,7 @@ public class Badges {
 		} else if (badge == Badge.VICTORY_ALL_CLASSES) {
 
 			for (HeroClass cls : HeroClass.values()){
-				if (com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses.isForkClass(cls)) continue; //fork: no class badges
+				if (ForkHooks.isForkClass(cls)) continue; //fork: no class badges
 				result += "\n";
 				if (isUnlocked(victoryClassBadges.get(cls)))    result += "_" + Messages.titleCase(cls.title()) + "_";
 				else                                            result += Messages.titleCase(cls.title());
@@ -1516,12 +1517,12 @@ public class Badges {
 		}
 
 		//fork
-		String[] parts = com.shatteredpixel.shatteredpixeldungeon.fork.badges.ForkBadges.parts(badge);
+		String[] parts = ForkHooks.badgeParts(badge);
 		if (parts != null){
 			for (int i = 0; i < parts.length; i++){
 				//places the player hasn't been to keep their secret
 				result += isUnlocked(Badge.valueOf(parts[i]))
-						? "\n_" + com.shatteredpixel.shatteredpixeldungeon.fork.badges.ForkBadges.partName(badge, i) + "_" : "\n???";
+						? "\n_" + ForkHooks.badgePartName(badge, i) + "_" : "\n???";
 			}
 			return result;
 		}

@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.ui;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -79,7 +80,7 @@ public class InventorySlot extends ItemSlot {
 		}
 		if (burden != null){
 			burden.visible = tier > 0;
-			burden.hardlight( com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden.color( tier ) );
+			burden.hardlight( ForkUi.loadColor( tier ) );
 		}
 	}
 

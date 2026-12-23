@@ -20,6 +20,8 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.scenes;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
@@ -714,7 +716,7 @@ public class AlchemyScene extends PixelScene {
 			}
 			Catalog.countUses(EnergyCrystal.class, cost);
 			Dungeon.energy -= cost;
-			Dungeon.energy += com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets.savedEnergy(cost); //fork: fine recipe
+			Dungeon.energy += ForkHooks.savedEnergy(cost); //fork: fine recipe
 
 			String energyText = Messages.get(AlchemyScene.class, "energy") + " " + Dungeon.energy;
 			if (toolkit != null){
@@ -812,7 +814,7 @@ public class AlchemyScene extends PixelScene {
 	//fork: from a recipe of the guide, with what the hero has. Says what is missing
 	public void fill(ArrayList<Item> recipe){
 		String missing = populate(recipe, Dungeon.hero.belongings, true);
-		if (!missing.isEmpty()) showText(Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkRecipes.class, "missing", missing));
+		if (!missing.isEmpty()) showText(ForkUi.recipeMissing(missing));
 	}
 
 	public void populate(ArrayList<Item> toFind, Belongings inventory){
@@ -827,8 +829,7 @@ public class AlchemyScene extends PixelScene {
 		for (Item finding : toFind){
 			int needed = finding.quantity();
 			ArrayList<Item> found = inventory.getAllSimilar(finding);
-			com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkRecipes.skipWorn(found); //fork: never melt worn gear
-			if (fromGuide) com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.ForkRecipes.choose(finding, found); //fork
+			ForkHooks.recipeChoices(finding, found, fromGuide); //fork: never melt worn gear
 			while (!found.isEmpty() && needed > 0 && curslot < inputs.length){
 				Item detached;
 				if (finding instanceof LiquidMetal || finding instanceof MissileWeapon) {

@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.mage;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -86,7 +87,7 @@ public class WarpBeacon extends ArmorAbility {
 			GameScene.show( new WndOptions(
 					new Image(hero.sprite),
 					Messages.titleCase(name()),
-					Messages.get(WarpBeacon.class, "window_desc", com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth(tracker.depth, tracker.branch)),
+					Messages.get(WarpBeacon.class, "window_desc", ForkHooks.displayDepth(tracker.depth, tracker.branch)),
 					Messages.get(WarpBeacon.class, "window_tele"),
 					Messages.get(WarpBeacon.class, "window_clear"),
 					Messages.get(WarpBeacon.class, "window_cancel")){

@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.windows;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
@@ -42,7 +43,7 @@ public class WndInfoCell extends Window {
 	public static Image cellImage( int cell ){
 
 		//fork: the mirrors into the echoes stand on plain floor
-		Image mirror = com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoMirrors.icon(cell);
+		Image mirror = ForkUi.cellIcon(cell);
 		if (mirror != null) return mirror;
 		int tile = Dungeon.level.map[cell];
 		if (Dungeon.level.water[cell]) {
@@ -89,10 +90,8 @@ public class WndInfoCell extends Window {
 
 	public static String cellName( int cell ){
 
-		String mirror = com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoMirrors.name(cell); //fork
-		if (mirror != null) return mirror;
-		String gate = com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates.gateName(cell); //fork
-		if (gate != null) return gate;
+		String forkName = ForkUi.cellName(cell); //fork: mirrors into the echoes, and gates
+		if (forkName != null) return forkName;
 
 		CustomTilemap customTile = null;
 		int x = cell % Dungeon.level.width();
@@ -122,8 +121,8 @@ public class WndInfoCell extends Window {
 
 		if (customTile != null && customTile.name(x, y) != null){
 			return customTile.name(x, y);
-		} else if (com.shatteredpixel.shatteredpixeldungeon.fork.elements.WellDecor.name(cell) != null) { //fork: which kind of well
-			return com.shatteredpixel.shatteredpixeldungeon.fork.elements.WellDecor.name(cell);
+		} else if (ForkUi.wellName(cell) != null) { //fork: which kind of well
+			return ForkUi.wellName(cell);
 		} else {
 			return Dungeon.level.tileName(Dungeon.level.map[cell]);
 		}
@@ -132,7 +131,7 @@ public class WndInfoCell extends Window {
 	public WndInfoCell( int cell ) {
 		
 		super();
-		com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial.examined(cell); //fork
+		ForkUi.cellExamined(cell); //fork
 
 
 		CustomTilemap customTile = null;
@@ -179,7 +178,7 @@ public class WndInfoCell extends Window {
 
 			desc += Dungeon.level.tileDesc(Dungeon.level.map[cell]);
 		}
-		if (com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoMirrors.desc(cell) != null) desc = com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoMirrors.desc(cell); //fork
+		desc = ForkUi.cellDesc(cell, desc); //fork: mirrors into the echoes
 		titlebar.setRect(0, 0, WIDTH, 0);
 		add(titlebar);
 
@@ -193,7 +192,7 @@ public class WndInfoCell extends Window {
 					desc += "\n\n";
 				}
 				desc += blob.tileDesc();
-				if (blob instanceof com.shatteredpixel.shatteredpixeldungeon.actors.blobs.WellWater) desc += "\n\n" + Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.elements.WellDecor.class, blob.landmark().name()); //fork: how to use it
+				desc += ForkUi.wellHelp(blob); //fork: how to use it
 			}
 		}
 		

@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.items.wands;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
@@ -401,7 +402,7 @@ public abstract class Wand extends Item {
 			if (charger.target.buff(ScrollEmpower.class) != null){
 				lvl += 2;
 			}
-			lvl += com.shatteredpixel.shatteredpixeldungeon.fork.hero.CombatStyle.overloadLevels(this, lvl); //fork: combat styles
+			lvl += ForkHooks.wandOverload(this, lvl); //fork: combat styles
 
 			if (curCharges == 1 && charger.target instanceof Hero && ((Hero)charger.target).hasTalent(Talent.DESPERATE_POWER)){
 				lvl += ((Hero)charger.target).pointsInTalent(Talent.DESPERATE_POWER);
@@ -457,7 +458,7 @@ public abstract class Wand extends Item {
 	}
 
 	public void wandUsed() {
-		com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.wandZapped(this); //fork: oaths
+		ForkHooks.wandZapped(this); //fork: oaths
 		if (!isIdentified()) {
 			float uses = Math.min( availableUsesToID, Talent.itemIDSpeedFactor(Dungeon.hero, this) );
 			availableUsesToID -= uses;
@@ -539,7 +540,7 @@ public abstract class Wand extends Item {
 			if (removed) new Flare( 6, 32 ).color(0xFF4CD2, true).show( Dungeon.hero.sprite, 2f );
 		}
 
-		curCharges -= com.shatteredpixel.shatteredpixeldungeon.fork.hero.CombatStyle.endZap(curUser, this); //fork: combat styles
+		curCharges -= ForkHooks.wandZapEnded(curUser, this); //fork: combat styles
 		Invisibility.dispel();
 		updateQuickslot();
 
@@ -720,7 +721,7 @@ public abstract class Wand extends Item {
 					QuickSlotButton.target(Actor.findChar(cell));
 				
 				if (curWand.tryToZap(curUser, target)) {
-					com.shatteredpixel.shatteredpixeldungeon.fork.hero.CombatStyle.startZap(curUser, curWand, curWand.curCharges > curWand.chargesPerCast()); //fork: combat styles
+					ForkHooks.wandZapStarted(curUser, curWand, curWand.curCharges > curWand.chargesPerCast()); //fork: combat styles
 					
 					curUser.busy();
 
@@ -854,8 +855,7 @@ public abstract class Wand extends Item {
 			if (Regeneration.regenOn()) {
 				float chargeToGain = (1f / turnsToCharge);
 				chargeToGain *= RingOfEnergy.rechargeSpeedMultiplier(target);
-				chargeToGain *= com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear.wandRecharge(target); //fork: helmets and sets
-				chargeToGain *= com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.wandRecharge(target); //fork: the knotted rope
+				chargeToGain = ForkHooks.wandRecharge(target, chargeToGain); //fork: helmets and sets, the knotted rope
 
 				if (target instanceof Hero
 						&& !((Hero) target).heroClass.is(HeroClass.CLERIC)

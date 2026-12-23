@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.ui;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
@@ -131,7 +132,7 @@ public class CustomNoteButton extends IconButton {
 			int top = height+2;
 			int left = 0;
 
-			for (int i = com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.deepestShown(); i > 0; i --){ //fork: floors counted with the new regions
+			for (int i = ForkHooks.deepestShown(); i > 0; i --){ //fork: floors counted with the new regions
 				if (i % 5 == 0 && left > 0){
 					left = 0;
 					top += 17;

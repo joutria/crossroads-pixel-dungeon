@@ -83,6 +83,13 @@ public class NodRelics {
 
 	private static int quiet = 0, beat = 0;
 
+	//Nods.reset: another run, or another save
+	static void reset(){
+		quiet = beat = 0;
+		Rope.lastHP = -1;
+		Ochre.actions = 0;
+	}
+
 	//Nods.turn
 	static void turn( Hero hero ){
 		if (Nods.dongfus && ++beat >= Dongfus.EVERY){

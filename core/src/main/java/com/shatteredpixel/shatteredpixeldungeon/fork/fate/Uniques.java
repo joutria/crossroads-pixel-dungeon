@@ -151,8 +151,13 @@ public class Uniques {
 		}
 	}
 
-	//both start over with the game; they are only small tallies
+	//small tallies, not saved
 	private static int wrath = 0, draws = 0;
+
+	//ForkQuests.reset: another run, or another save
+	public static void reset(){
+		wrath = draws = 0;
+	}
 
 	private static void drawIn( Hero hero, Char struck ){
 		for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])){

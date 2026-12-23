@@ -296,6 +296,7 @@ public class Nods {
 	public static void reset(){
 		rope = cacao = 0;
 		dongfus = ochre = false;
+		NodRelics.reset();
 	}
 
 	//Extras.levelSwitched, also when a saved game is loaded

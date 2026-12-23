@@ -2225,7 +2225,7 @@ public class Hero extends Char {
 
 		//look for ankhs in player inventory, prioritize ones which are blessed.
 		for (Ankh i : belongings.getAllItems(Ankh.class)){
-			if (ankh == null || i.isBlessed()) {
+			if (ankh == null || i.reviveOrder() > ankh.reviveOrder()) { //fork: was i.isBlessed()
 				ankh = i;
 			}
 		}
@@ -2238,6 +2238,7 @@ public class Hero extends Char {
 
 				PotionOfHealing.cure(this);
 				Buff.prolong(this, Invulnerability.class, Invulnerability.DURATION);
+				ankh.onRevive(this); //fork
 
 				SpellSprite.show(this, SpellSprite.ANKH);
 				GameScene.flash(0x80FFFF40);

@@ -1033,7 +1033,7 @@ falta algo, te dice qué. Mantén pulsado un objeto de la receta para ver qué e
 </tr>
 <tr>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/Gauntlet.png" alt="Guantelete del infinitivo" width="48"><b>Guantelete del infinitivo</b><br><i>5 anillos.</i> Lleva una gema de cada clase y sabe <a href="#gemas-y-engarces">chasquear</a>.</td>
-<td width="50%"></td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/RadiantAnkh.png" alt="Ankh radiante" width="48"><b>Ankh radiante</b><br><i>2 ankhs + semilla de hierbasol.</i> Si vas a morir, vuelves con toda la vida y ciega a los enemigos que ves.</td>
 </tr>
 </table>
 

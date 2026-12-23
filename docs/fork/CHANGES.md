@@ -522,6 +522,14 @@ Items that wink at famous games, with our own names and drawings (never the orig
   of a specific kind are never picked. Holding an item, or tapping a recipe you have nothing for, shows its description.
 - The guide next to the pot (wide screens) keeps its scroll position when the pot changes.
 
+## Stacking ankhs and the radiant ankh (asked by Jose 2026-12-23)
+- `Ankh` stacks, blessed and unblessed apart (`isSimilar`). Loose ankhs in saved games join when the bag loads. A waterskin or
+  a well of health blesses one of the stack.
+- `fork/alchemy/RadiantAnkh`, switch ALCHEMY for the recipe: two ankhs (blessed or not) and a sungrass seed, 8 energy. Like a
+  blessed ankh, but at full health and blinding visible enemies for 5 turns. It costs two lives and gives one, on purpose:
+  the game was already easy. `Ankh.reviveOrder` spends blessed ankhs first, then radiant, then unblessed.
+- Icon: slot 349 of `items_custom.png`.
+
 ## Balance patch and run log (asked by Jose 2026-12-23: "un parche de buffs y nerfs", decided with data)
 - `fork/regions/RegionStrength`: common enemies are 1.25 to 1.7 times stronger from floor 11 on, by region. It and
   `ForkOverlevel` do not add up, the larger one counts (`ForkOverlevel.withRegion`, in `AscensionChallenge.statModifier`).

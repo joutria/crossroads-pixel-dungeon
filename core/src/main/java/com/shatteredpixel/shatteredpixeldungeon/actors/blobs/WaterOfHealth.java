@@ -84,6 +84,8 @@ public class WaterOfHealth extends WellWater {
 			Sample.INSTANCE.play( Assets.Sounds.DRINK );
 			return item;
 		} else if ( item instanceof Ankh && !(((Ankh) item).isBlessed())){
+			//fork: only one of a stack, WellWater takes it from the heap
+			if (item.quantity() > 1) item = new Ankh();
 			((Ankh) item).bless();
 			CellEmitter.get( pos ).start(Speck.factory(Speck.LIGHT), 0.2f, 3);
 			Sample.INSTANCE.play( Assets.Sounds.DRINK );

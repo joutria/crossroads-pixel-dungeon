@@ -22,6 +22,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.items;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
@@ -40,6 +41,7 @@ public class Ankh extends Item {
 
 	{
 		image = ItemSpriteSheet.ANKH;
+		stackable = true; //fork
 
 		//You tell the ankh no, don't revive me, and then it comes back to revive you again in another run.
 		//I'm not sure if that's enthusiasm or passive-aggression.
@@ -76,7 +78,10 @@ public class Ankh extends Item {
 
 			Waterskin waterskin = hero.belongings.getItem(Waterskin.class);
 			if (waterskin != null){
-				blessed = true;
+				//fork: blesses one of the stack
+				Ankh one = (Ankh) detach( hero.belongings.backpack );
+				one.blessed = true;
+				if (!one.collect( hero.belongings.backpack )) Dungeon.level.drop( one, hero.pos ).sprite.drop();
 				waterskin.empty();
 				GLog.p( Messages.get(this, "bless") );
 				hero.spend( 1f );
@@ -97,6 +102,20 @@ public class Ankh extends Item {
 		else
 			return super.desc();
 	}
+
+	//fork: blessed and unblessed ankhs are separate stacks
+	@Override
+	public boolean isSimilar( Item item ) {
+		return super.isSimilar( item ) && blessed == ((Ankh) item).blessed;
+	}
+
+	//fork: which ankh is used first when the hero dies, the highest
+	public int reviveOrder(){
+		return blessed ? 2 : 0;
+	}
+
+	//fork: extra effects of coming back with a blessed ankh
+	public void onRevive( Hero hero ){}
 
 	public boolean isBlessed(){
 		return blessed;

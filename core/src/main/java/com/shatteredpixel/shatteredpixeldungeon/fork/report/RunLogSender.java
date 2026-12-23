@@ -51,7 +51,7 @@ public class RunLogSender {
 	private static final String ALLOWED = "fork_run_log_send";
 	private static final int TIMEOUT = 15000;
 
-	private static boolean sending = false;
+	private static volatile boolean sending = false;
 
 	public static boolean available(){
 		return !DATABASE.isEmpty() && ForkSettings.on(ForkSettings.Feature.RUN_LOG);

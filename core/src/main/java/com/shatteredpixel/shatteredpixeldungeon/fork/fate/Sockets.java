@@ -29,7 +29,7 @@ import java.util.WeakHashMap;
  *
  * How many sockets: melee weapons and armors of tier 1-2 have 1, tier 3-4 have 2, tier 5 have 3.
  * Unique items have one more. The troll blacksmith can open one extra socket in an item.
- * Thrown weapons have none.
+ * Thrown weapons have none. The gauntlet of five rings has one for each kind of gem.
  *
  * Gems never touch the enchantment, glyph or upgrades of the item.
  * Two or more gems of the same kind in one item "resonate": their effect gets stronger.
@@ -73,6 +73,7 @@ public class Sockets {
 
 	public static int baseSockets( Item item ){
 		int tier;
+		if (item instanceof Gauntlet) return Gauntlet.RINGS;
 		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodGear.BusterSword) return com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodGear.BusterSword.SOCKETS;
 		if (item instanceof MeleeWeapon)  tier = ((MeleeWeapon) item).tier;
 		else if (item instanceof Armor)   tier = ((Armor) item).tier;
@@ -110,7 +111,7 @@ public class Sockets {
 	}
 
 	public static boolean canOpenExtra( Item item ){
-		return hasSockets(item) && extra(item) < MAX_EXTRA;
+		return hasSockets(item) && !(item instanceof Gauntlet) && extra(item) < MAX_EXTRA;
 	}
 
 	//------- changes -------
@@ -123,6 +124,7 @@ public class Sockets {
 	//puts a gem in a free socket, or in place of the gem at 'replace' (which is destroyed)
 	public static void set( Item item, Slot gem, int replace ){
 		Data d = data(item, true);
+		if (item instanceof Gauntlet) replace = Gauntlet.socketOf(item, gem.kind); //never two of a kind
 		if (replace >= 0 && replace < d.gems.size()){
 			d.gems.set(replace, gem);
 		} else if (d.gems.size() < max(item)){
@@ -286,7 +288,12 @@ public class Sockets {
 
 	//one gem effect's chance on a hit, for the hero's weapon, blade oils and allies' collars
 	public static int proc( Char attacker, Char enemy, int damage, Gem.Kind k, int s, boolean resonance ){
-		if (!enemy.isAlive() || Random.Int(100) >= procChance(s)) return damage;
+		return proc(attacker, enemy, damage, k, s, resonance, 1f);
+	}
+
+	//share: part of the usual chance, for the gauntlet
+	static int proc( Char attacker, Char enemy, int damage, Gem.Kind k, int s, boolean resonance, float share ){
+		if (!enemy.isAlive() || Random.Int(100) >= Math.round(procChance(s) * share)) return damage;
 		float mult = resonance ? 2f : 1f;
 		int depthBonus = Dungeon.scalingDepth() / 3;
 		switch (k){
@@ -318,24 +325,29 @@ public class Sockets {
 	public static int incomingDamage( Hero hero, int dmg, Object src ){
 		Item a = hero.belongings.armor();
 		if (a == null || dmg <= 0 || gems(a).isEmpty()) return dmg;
-		ElementWeakness.Element e = ElementWeakness.Element.of(src);
 		for (Gem.Kind k : Gem.Kind.values()){
 			int s = strength(a, k);
-			if (s == 0) continue;
-			boolean res = resonates(a, k);
-			boolean match;
-			switch (k){
-				case RUBY:     match = e == ElementWeakness.Element.FIRE; break;
-				case SAPPHIRE: match = e == ElementWeakness.Element.FROST; break;
-				case TOPAZ:    match = e == ElementWeakness.Element.SHOCK; break;
-				case EMERALD:  match = e == ElementWeakness.Element.GAS || src instanceof Poison; break;
-				default:       match = false;
-			}
-			if (match){
-				dmg = Math.round(dmg * (100 - resistPct(s, res)) / 100f);
-			} else if (k == Gem.Kind.AMETHYST && (src instanceof Char)){
-				dmg = Math.max(0, dmg - Random.NormalIntRange(s / 2, s + (res ? 2 : 0)));
-			}
+			if (s > 0) dmg = soften(dmg, src, k, s, resonates(a, k), 1f);
+		}
+		return dmg;
+	}
+
+	//what one kind of gem takes off a hit; share: part of the usual effect, for the gauntlet
+	static int soften( int dmg, Object src, Gem.Kind k, int s, boolean res, float share ){
+		if (dmg <= 0) return dmg;
+		ElementWeakness.Element e = ElementWeakness.Element.of(src);
+		boolean match;
+		switch (k){
+			case RUBY:     match = e == ElementWeakness.Element.FIRE; break;
+			case SAPPHIRE: match = e == ElementWeakness.Element.FROST; break;
+			case TOPAZ:    match = e == ElementWeakness.Element.SHOCK; break;
+			case EMERALD:  match = e == ElementWeakness.Element.GAS || src instanceof Poison; break;
+			default:       match = false;
+		}
+		if (match){
+			return Math.round(dmg * (100 - Math.round(resistPct(s, res) * share)) / 100f);
+		} else if (k == Gem.Kind.AMETHYST && (src instanceof Char)){
+			return Math.max(0, dmg - Math.round(Random.NormalIntRange(s / 2, s + (res ? 2 : 0)) * share));
 		}
 		return dmg;
 	}
@@ -346,24 +358,30 @@ public class Sockets {
 	public static String effectText( Item item, Gem.Kind k ){
 		int s = strength(item, k);
 		boolean res = resonates(item, k);
+		if (item instanceof Gauntlet) return Gauntlet.effectText(k, s, ((Gauntlet) item).share());
 		boolean armor = item instanceof Armor;
 		return effectText(armor, k, s, res);
 	}
 
 	public static String effectText( boolean armor, Gem.Kind k, int s, boolean res ){
+		return effectText(armor, k, s, res, 1f);
+	}
+
+	static String effectText( boolean armor, Gem.Kind k, int s, boolean res, float share ){
 		String key = (armor ? "a_" : "w_") + k.name().toLowerCase();
 		if (armor){
 			if (k == Gem.Kind.AMETHYST){
-				return Messages.get(Sockets.class, key, s / 2, s + (res ? 2 : 0));
+				return Messages.get(Sockets.class, key, Math.round(s / 2 * share), Math.round((s + (res ? 2 : 0)) * share));
 			}
-			return Messages.get(Sockets.class, key, resistPct(s, res));
+			return Messages.get(Sockets.class, key, Math.round(resistPct(s, res) * share));
 		}
 		int mult = res ? 2 : 1;
+		int chance = Math.round(procChance(s) * share);
 		switch (k){
-			case SAPPHIRE: return Messages.get(Sockets.class, key, procChance(s), (1 + 2 * s) * mult);
-			case AMETHYST: return Messages.get(Sockets.class, key, procChance(s), Math.round(Math.min(50, 10 * s * mult)));
+			case SAPPHIRE: return Messages.get(Sockets.class, key, chance, (1 + 2 * s) * mult);
+			case AMETHYST: return Messages.get(Sockets.class, key, chance, Math.round(Math.min(50, 10 * s * mult)));
 			//resonance adds something of its own to these, told only when it applies
-			default:       return Messages.get(Sockets.class, res ? key + "_res" : key, procChance(s));
+			default:       return Messages.get(Sockets.class, res ? key + "_res" : key, chance);
 		}
 	}
 
@@ -387,7 +405,7 @@ public class Sockets {
 		if (canOpenExtra(item)){
 			sb.append("\n").append(Messages.get(Sockets.class, "can_open"));
 		}
-		sb.append("\n").append(Messages.get(Sockets.class, "keeps_enchant"));
+		if (!(item instanceof Gauntlet)) sb.append("\n").append(Messages.get(Sockets.class, "keeps_enchant"));
 		return sb.toString();
 	}
 

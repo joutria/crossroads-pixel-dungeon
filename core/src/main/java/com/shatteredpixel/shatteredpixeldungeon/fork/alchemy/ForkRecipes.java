@@ -4,6 +4,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyProgress;
 import com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fish;
+import com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gauntlet;
 import com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem;
 import com.shatteredpixel.shatteredpixeldungeon.fork.fate.Sockets;
 import com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodGear;
@@ -72,7 +73,7 @@ public class ForkRecipes {
 			new OilRecipe(), new BarrelRecipe(), new RecastGems(), new MeltStaff(), new BladeOilRecipe(),
 			new HolyWaterRecipe(), new WeatherRecipe(), new GemCollar(), new MeltGear(), new MeltPiece(),
 			new BookRecipe(), new BarricadeRecipe(), new XRayRecipe(), new EvolutionRecipe(),
-			new ZenithRecipe()
+			new ZenithRecipe(), new HalfGauntletRecipe(), new GauntletRecipe()
 	};
 
 	//Recipe.findRecipes
@@ -86,7 +87,11 @@ public class ForkRecipes {
 
 	//Recipe.usableInRecipe: equipment that SPD keeps out of the pot; never what you are wearing
 	public static boolean usable( Item item ){
-		return on() && (item instanceof SummonStaff || item instanceof Gear || MeltPiece.piece(item) || ZenithRecipe.part(item)) && meltable(item);
+		return on() && equipment(item) && meltable(item);
+	}
+
+	private static boolean equipment( Item item ){
+		return item instanceof SummonStaff || item instanceof Gear || MeltPiece.piece(item) || ZenithRecipe.part(item) || GauntletRecipe.ring(item);
 	}
 
 	private static boolean meltable( Item item ){
@@ -97,7 +102,7 @@ public class ForkRecipes {
 	public static void skipWorn( ArrayList<Item> found ){
 		for (int i = found.size() - 1; i >= 0; i--){
 			Item item = found.get(i);
-			if ((item instanceof SummonStaff || item instanceof Gear || MeltPiece.piece(item) || ZenithRecipe.part(item)) && item.isEquipped(Dungeon.hero)) found.remove(i);
+			if (equipment(item) && item.isEquipped(Dungeon.hero)) found.remove(i);
 		}
 	}
 
@@ -419,6 +424,35 @@ public class ForkRecipes {
 		}
 	}
 
+	/** Five rings make a gauntlet, in two steps because the pot only holds three things. */
+	private static class HalfGauntletRecipe extends Parts {
+		{ need = new int[]{ Gauntlet.FIRST_RINGS }; cost = 10; features = new ForkSettings.Feature[]{ ForkSettings.Feature.GEMS }; }
+
+		@Override boolean is( int part, Item i ){
+			return GauntletRecipe.ring(i) && meltable(i);
+		}
+
+		@Override public Item sampleOutput( ArrayList<Item> ingredients ){
+			return Gauntlet.half(ingredients);
+		}
+	}
+
+	private static class GauntletRecipe extends Parts {
+		{ need = new int[]{ 1, Gauntlet.RINGS - Gauntlet.FIRST_RINGS }; cost = 15; features = new ForkSettings.Feature[]{ ForkSettings.Feature.GEMS }; }
+
+		static boolean ring( Item i ){
+			return Gem.on() && Gauntlet.accepts(i);
+		}
+
+		@Override boolean is( int part, Item i ){
+			return part == 0 ? i instanceof Gauntlet.Half : ring(i) && meltable(i);
+		}
+
+		@Override public Item sampleOutput( ArrayList<Item> ingredients ){
+			return Gauntlet.of(ingredients);
+		}
+	}
+
 	/** Stands for the gem you will get in the alchemy screen, it never reaches your bag. */
 	public static class RandomGem extends Item {
 
@@ -603,6 +637,8 @@ public class ForkRecipes {
 		show(list, new RecastGems(), differentGems());
 		show(list, new BladeOilRecipe(), carriedGem(true), new GooBlob());
 		show(list, new GemCollar(), new AllyProgress.Collar(), carriedGem(false));
+		show(list, new HalfGauntletRecipe(), new AnyRing().quantity(Gauntlet.FIRST_RINGS));
+		show(list, new GauntletRecipe(), new Gauntlet.Half(), new AnyRing().quantity(Gauntlet.RINGS - Gauntlet.FIRST_RINGS));
 		list.add(null);
 		ForkRecipe staff = new MeltStaff(), gear = new MeltGear();
 		if (staff.enabled()) list.add(new QuickRecipe(staff, items(new AnyStaff()), new PactSap()));
@@ -649,6 +685,12 @@ public class ForkRecipes {
 	public static class AnyFish extends Fish.River {
 		@Override public boolean isSimilar( Item item ){ return commonFish(item); }
 		@Override public String name(){ return Messages.get(this, "name"); }
+		@Override public String info(){ return ""; }
+	}
+
+	public static class AnyRing extends Item {
+		{ image = ItemSpriteSheet.RING_HOLDER; }
+		@Override public boolean isSimilar( Item item ){ return GauntletRecipe.ring(item) && item.isIdentified() && usable(item); }
 		@Override public String info(){ return ""; }
 	}
 

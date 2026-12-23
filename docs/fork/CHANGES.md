@@ -496,3 +496,14 @@ Items that wink at famous games, with our own names and drawings (never the orig
   unstable spell or the spellbook are read again instead (`ExploitHandler`). A new item that detaches first and asks later must call `hold`.
 - `ForkHooks.windowsRestored` runs when the game screen is made again: offers with no window left are made again.
 - `SlipperyIce.slid` stops the hero's walk when the ice takes them twice to the same cell on one way.
+
+## Infinitive gauntlet (asked by Jose 2026-12-23)
+- `fork/fate/Gauntlet`, switches GEMS and ALCHEMY: an artifact with five sockets, one per kind of gem (`Sockets.set` never
+  leaves two of a kind). Made in the pot from five identified, uncursed, unworn rings, repeats allowed, in two steps because
+  the pot holds three things: 3 rings -> `Gauntlet.Half`, half + 2 rings -> gauntlet (`ForkRecipes`). Its level starts at the
+  sum of the rings' levels (max +10) and grows every two snaps.
+- Each gem gives its weapon and its armor effect at once, at 50% (+5% per level) of the usual strength, without resonance:
+  `Sockets.proc`, `Sockets.soften` and `Sockets.effectText` take that share. It adds to the gems of the gear.
+- Snap (all five gems): half of the visible enemies, rounded up, die; bosses, minibosses and whatever is immune to Grim lose
+  10% of their maximum health instead. Costs half of the current health; recharge 600 turns at +0, 300 at +10.
+- Icons: slots 348-349 of `items_custom.png`.

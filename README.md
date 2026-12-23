@@ -645,6 +645,15 @@ Engarzar no quita ni el encantamiento ni las mejoras.
 - **Mover un encantamiento:** el herrero troll lo pasa de una pieza a otra del mismo tipo por 750 de favor. También vale
   para los glifos.
 
+<img align="left" hspace="8" src="docs/guia/objetos/Gauntlet.png" alt="Guantelete del infinitivo" width="60"><b>Guantelete del infinitivo</b><br>
+Un artefacto que fabricas con cinco anillos y que lleva una gema de cada clase. Cada gema actúa a la vez en tus golpes y contra
+el daño que recibes, con la mitad de su fuerza normal (toda, si el guantelete llega a +10).
+
+- **Fabricarlo:** en la olla de alquimia, primero 3 anillos y luego otros 2. Pueden ser repetidos, pero deben estar
+  identificados y sin maldición. El guantelete empieza con la suma de sus mejoras, hasta +10.
+- **Chasquear:** con las cinco gemas, cae la mitad de los enemigos que ves, elegidos al azar. Los jefes y minijefes solo pierden
+  un 10 % de su vida máxima. Te cuesta la mitad de tu vida y tarda en recargarse de 600 a 300 turnos, según su nivel.
+
 <br clear="right">
 
 ### Cascos, escudos y conjuntos
@@ -966,7 +975,7 @@ hasta tres veces por objeto. Cuestan 1, 2 y 3 reliquias, y nunca quitan el encan
 
 ### Recetas de alquimia
 
-Además de las recetas de SPD, la olla de alquimia tiene catorce que usan lo que ya encuentras en la mazmorra. Las tienes
+Además de las recetas de SPD, la olla de alquimia tiene otras que usan lo que ya encuentras en la mazmorra. Las tienes
 en la última página de la guía de alquimia, en el diario.
 
 <table>
@@ -997,6 +1006,10 @@ en la última página de la guía de alquimia, en el diario.
 <tr>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/GemCollar.png" alt="Collar engarzado" width="48"><b>Collar engarzado</b><br><i>Collar de colmillos + gema.</i> Los golpes de tu aliado tienen el efecto de la gema.</td>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/MeltGear.png" alt="Metal líquido" width="48"><b>Metal líquido</b><br><i>Un casco o un escudo.</i> Repara tus armas arrojadizas.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/Gauntlet.png" alt="Guantelete del infinitivo" width="48"><b>Guantelete del infinitivo</b><br><i>3 anillos, y luego otros 2.</i> Lleva una gema de cada clase y sabe <a href="#gemas-y-engarces">chasquear</a>.</td>
+<td width="50%"></td>
 </tr>
 </table>
 

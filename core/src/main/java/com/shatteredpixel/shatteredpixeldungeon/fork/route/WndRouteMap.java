@@ -7,6 +7,8 @@ import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.fork.abyss.Abyss;
 import com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoLevel;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestLog;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestNote;
 import com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions;
 import com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteMap.State;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.EelMother;
@@ -59,6 +61,7 @@ public class WndRouteMap extends Window {
 	private static final String[] SPD_REGIONS = {"Sewers", "Prison", "Caves", "City", "Halls"};
 
 	private final ArrayList<Node> nodes = new ArrayList<>();
+	private final ArrayList<QuestNote> quests = QuestLog.all();
 	private Component content;
 	private float hereY = 0;
 	private float mainX, altX, sideX;
@@ -76,6 +79,16 @@ public class WndRouteMap extends Window {
 		btn.icon(Icons.get(Icons.STAIRS));
 		return btn;
 	}
+
+	//the journal's way in: the map with one floor's details open, from where the hero can travel to it
+	public static void show( int floor ){
+		WndRouteMap map = new WndRouteMap();
+		GameScene.show(map);
+		for (Node n : map.nodes) if (n.floor == floor) map.pane.scrollTo(0, n.top() - map.pane.height() / 2);
+		map.details(floor);
+	}
+
+	private ScrollPane pane;
 
 	public WndRouteMap(){
 		super();
@@ -98,7 +111,7 @@ public class WndRouteMap extends Window {
 
 		float legendTop = legend(width, height);
 
-		ScrollPane pane = new ScrollPane(content){
+		pane = new ScrollPane(content){
 			@Override
 			public void onClick( float x, float y ) {
 				for (Node n : nodes){
@@ -292,7 +305,7 @@ public class WndRouteMap extends Window {
 	}
 
 	private void node( int floor, float cx, float y ){
-		Node n = new Node(floor, cx, y);
+		Node n = new Node(floor, cx, y, quests);
 		nodes.add(n);
 		content.add(n);
 		if (n.here) hereY = y;
@@ -343,7 +356,7 @@ public class WndRouteMap extends Window {
 		}
 	}
 
-	private static Image picture( Mob mob ){
+	public static Image picture( Mob mob ){
 		CharSprite s = mob.sprite();
 		s.idle();
 		if (s instanceof EelMother.Sprite) ((EelMother.Sprite) s).surface();
@@ -406,7 +419,7 @@ public class WndRouteMap extends Window {
 		final int floor;
 		final boolean here;
 
-		Node( int floor, float cx, float y ){
+		Node( int floor, float cx, float y, ArrayList<QuestNote> quests ){
 			super();
 			this.floor = floor;
 			here = floor == RouteMap.here();
@@ -430,7 +443,7 @@ public class WndRouteMap extends Window {
 			PixelScene.align(number);
 			add(number);
 
-			if (!RouteLog.unfinished(floor).isEmpty()){
+			if (!RouteLog.unfinished(floor, quests).isEmpty()){
 				block(NODE_W - 4, -2, 6, 6, DARK);
 				block(NODE_W - 3, -1, 4, 4, GOLD);
 			}
@@ -490,7 +503,8 @@ public class WndRouteMap extends Window {
 		return Messages.get(RouteMap.class, key);
 	}
 
-	private static String place( int floor ){
+	//the name of a floor's region or side area, also for the journal
+	public static String place( int floor ){
 		int d = RouteMap.depth(floor), b = RouteMap.branch(floor);
 		Zone z = ForkZones.ofBranch(b);
 		if (z != null) return RouteMap.state(floor) == State.AHEAD ? text("alternate") : Messages.get(ForkZones.class, "name_" + z.id);

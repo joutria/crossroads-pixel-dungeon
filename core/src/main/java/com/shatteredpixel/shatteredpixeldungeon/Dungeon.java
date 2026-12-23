@@ -293,6 +293,7 @@ public class Dungeon {
 		GamesInProgress.selectedClass.initHero( hero );
 		com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial.newRun(); //fork: the tutorial has its own floors
 		com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush.newRun(); //fork: the boss rush starts on its own floors
+		com.shatteredpixel.shatteredpixeldungeon.fork.farewell.Farewell.newRun(); //fork: the hero is seen off before going in
 	}
 
 	public static boolean isChallenged( int mask ) {

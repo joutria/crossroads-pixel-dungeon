@@ -36,22 +36,27 @@ public class Hunter extends QuestNPC {
 		QuestMark.checkLost(questKey());
 		final int q = ForkQuests.get(questKey());
 		if (q == 0){
-			ask(txt(visit == 1 ? "intro" : "hello"), new OptionHandler() {
+			ask(txt(visit == 1 || ForkQuests.get("hunter_met") == 0 ? "intro" : "hello_" + visit), new OptionHandler() {
 				@Override
 				public void onPick( int index ) {
 					if (index == 0){
-						if (QuestMark.markTarget(questKey(), pos, true) != null){
+						//every other beast hides, and has to be tracked down
+						boolean trail = visit % 2 == 0;
+						if (trail ? QuestPiece.scatter(questKey(), pos) : QuestMark.markTarget(questKey(), pos, true) != null){
 							ForkQuests.set(questKey(), 1);
 							ForkQuests.log(questKey(), Dungeon.depth);
-							say("contract_start");
+							say(trail ? "trail_start" : "contract_start");
 						} else {
 							say("contract_none");
 						}
 					}
 				}
 			}, txt("opt_accept"), txt("opt_bye"));
+			ForkQuests.set("hunter_met", 1);
 		} else if (q == 1){
-			say("contract_reminder");
+			int left = QuestPiece.left(questKey());
+			if (left > 0) say("trail_reminder", left);
+			else say("contract_reminder");
 		} else if (q == 2){
 			//the same offer every time you look at it
 			if (rewards == null){
@@ -60,7 +65,7 @@ public class Hunter extends QuestNPC {
 				rewards.add(Generator.random(Generator.Category.POTION));
 				rewards.add(Generator.random(Generator.Category.WAND));
 			}
-			GameScene.show(new WndChooseReward(sprite(), Messages.titleCase(name()), txt("reward"), rewards,
+			GameScene.show(new WndChooseReward(sprite(), Messages.titleCase(name()), txt("reward_" + visit), rewards,
 					new WndChooseReward.Listener() {
 						@Override
 						public void onChosen( Item item ) {
@@ -72,7 +77,7 @@ public class Hunter extends QuestNPC {
 						}
 					}));
 		} else {
-			say("done");
+			say(visit == 5 ? "done_5" : "done");
 		}
 	}
 

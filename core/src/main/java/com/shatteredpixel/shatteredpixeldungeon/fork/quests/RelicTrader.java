@@ -37,6 +37,8 @@ public class RelicTrader extends QuestNPC {
 		final boolean gems = ForkSettings.on(ForkSettings.Feature.GEMS);
 		String text = txt("hello") + "\n\n" + txt("relics", Relic.carried(Dungeon.hero));
 		int relics = Relic.carried(Dungeon.hero);
+		//he recognises whose one of them was
+		if (relics > 0) text += "\n\n" + txt("owner_" + relics % 4);
 		if (gems) onlyIf(relics >= 1, relics >= GEM_COST, relics >= GEAR_COST, relics >= ARTIFACT_COST);
 		else onlyIf(relics >= 1, relics >= GEAR_COST, relics >= ARTIFACT_COST);
 		ask(text, new OptionHandler() {

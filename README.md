@@ -49,6 +49,7 @@ principal, donde está ordenado por temas: héroes, equipo, magia, enemigos, pis
 | [Equipo y objetos](#equipo-y-objetos) | Mochila, gemas, cascos, escudos, libros, bastones, varitas, objetos únicos, guiños a juegos famosos y recetas de alquimia |
 | [Mascotas y aliados](#mascotas-y-aliados) | Órdenes, habilidades, dragones y mercenarios |
 | [Personajes](#personajes) | A quién encontrarás y qué quiere |
+| [Historia y misiones personales](#historia-y-misiones-personales) | Qué busca cada héroe, los encargos, la voz del Amuleto y los finales |
 | [Una mazmorra viva](#una-mazmorra-viva) | Elementos, clima, presión, juramentos y maestrías |
 
 ## Primeros pasos
@@ -1115,10 +1116,10 @@ No salen todos en cada partida. Los reconoces por el **círculo verde** bajo sus
 <table>
 <tr>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/Tamer.gif" alt="Domadora" width="72"><b>Domadora</b><br>Regala una mascota, y vende animales y peces.</td>
-<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/SisterAsh.gif" alt="Hermana Ceniza" width="72"><b>Hermana Ceniza</b><br>Bendice tu equipo a cambio de reliquias.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/SisterAsh.gif" alt="Hermana Ceniza" width="72"><b>Hermana Ceniza</b><br>Bendice tu equipo a cambio de reliquias, y te pide que defiendas sus santuarios.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/Hunter.gif" alt="El Cazador" width="72"><b>El Cazador</b><br>Paga por matar al campeón que marque.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/Hunter.gif" alt="El Cazador" width="72"><b>El Cazador</b><br>Paga por matar a la bestia que marque, o a la que se esconde y hay que rastrear.</td>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/Chronicler.gif" alt="El Cronista" width="72"><b>El Cronista</b><br>Abre espejos a los jefes antiguos. Con sus cinco fragmentos hay un gran premio.</td>
 </tr>
 <tr>
@@ -1156,6 +1157,43 @@ Siguen el fantasma triste, el artesano de varitas, el herrero troll, el diablill
 por partida han secuestrado al tendero: si lo liberas, te hace un 20 % de descuento.
 
 Si mueres, tu siguiente héroe encuentra en el piso 1 el mejor objeto del anterior.
+
+## Historia y misiones personales
+
+El Amuleto llama a la gente en sueños y promete a cada uno lo que más le falta. Por eso bajaron casi todos los que
+encuentras: hablan de ello, y lo que dicen cambia en cada visita, según a quién has ayudado y qué jefe has vencido.
+
+<p align="center">
+  <img src="docs/guia/pantallas/farewell.png" alt="Los suyos despiden al Exiliado en una cueva" width="23%">
+  <img src="docs/guia/pantallas/mission.png" alt="Los pasos de una misión personal en el diario" width="23%">
+  <img src="docs/guia/pantallas/dream.png" alt="Elegir si aceptar o rechazar el sueño del Amuleto" width="23%">
+  <img src="docs/guia/pantallas/ending.png" alt="El final, que depende de la misión y del encargo" width="23%">
+</p>
+
+- **La despedida:** con el tutorial completado, cada partida empieza en un lugar pequeño donde los suyos despiden al
+  héroe. Toca a cada uno para escucharlo, o baja directamente por la escalera.
+- **El encargo:** uno de ellos te pide algo, salvo al Conjurador. Si aceptas y lo cumples, abres el paquete que te dio y
+  te quedas con una de tres cosas.
+- **La misión personal:** cada uno de los 15 héroes tiene la suya, en tres etapas que empiezan a partir de los pisos 2, 11 y
+  22. No va de matar: hay que encontrar cosas, compartir comida, aguantar, llegar a tiempo o responder a preguntas.
+  Lo que averiguas queda escrito en el diario.
+- **El recuerdo de casa:** un objeto que ayuda más con cada etapa. Va en el bolso de tokens y no ocupa hueco.
+- **El sueño:** al terminar la tercera etapa, el Amuleto te ofrece cumplir tu deseo. Si lo rechazas, el recuerdo llega a su
+  máxima fuerza. Si lo aceptas, se rompe y te da 2 pergaminos de mejora.
+- **Dos finales:** usar el Amuleto abajo cumple tu deseo, a su manera. Subirlo a la superficie apaga el sueño, y cuenta
+  qué fue de quienes ayudaste y qué te espera en casa.
+
+Si pasas de largo de algo de tu misión, vuelve a aparecer unos pisos más abajo. La despedida y las misiones se apagan por
+separado en "Contenido nuevo", en "NPC y misiones".
+
+### Notas de aventura
+
+El diario separa las **misiones**, los **pisos** y **tus notas**. Cada misión dice qué toca hacer y a qué piso ir. Al
+tocarla ves todos sus pasos y un botón para encontrarla en el mapa de rutas.
+
+<p align="center">
+  <img src="docs/guia/pantallas/notes.png" alt="La lista de misiones del diario, con lo que toca hacer en cada una" width="30%">
+</p>
 
 ## Una mazmorra viva
 

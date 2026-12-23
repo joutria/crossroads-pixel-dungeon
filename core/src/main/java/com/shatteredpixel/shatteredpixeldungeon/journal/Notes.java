@@ -151,6 +151,11 @@ public class Notes {
 			this.depth = depth;
 		}
 
+		//fork
+		public Landmark landmark(){
+			return landmark;
+		}
+
 		public Image icon(){
 			switch (landmark){
 				default:

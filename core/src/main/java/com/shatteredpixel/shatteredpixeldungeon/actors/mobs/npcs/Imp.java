@@ -360,6 +360,11 @@ public class Imp extends NPC {
 			return given;
 		}
 
+		//fork: for the journal, the old quest hunts monks or golems
+		public static boolean oldMonks(){
+			return alternative;
+		}
+
 		public static boolean isOld(){
 			return oldQuest;
 		}

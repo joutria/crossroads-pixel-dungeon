@@ -1,7 +1,7 @@
 # Patch notes shown in the game
 
 The main menu's **Changes** screen is laid out like Shattered Pixel Dungeon's: one block per version, newest
-first, with its small updates, new content, changes and bug fixes. Its tabs are `v1` and `v0` (our versions),
+first, with its small updates, new content, changes and bug fixes. Its tabs are `v2`, `v1` and `v0` (our versions),
 **Summary** (what the whole game adds) and **Shattered** (SPD's own notes, untouched).
 
 **Every pull request that changes something the player can notice gets a version and adds its line** to

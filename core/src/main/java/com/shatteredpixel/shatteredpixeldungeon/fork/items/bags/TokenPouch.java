@@ -58,7 +58,8 @@ public class TokenPouch extends Bag {
 
 	public static boolean holds( Item item ){
 		return item instanceof Relic || item instanceof Gem || item instanceof EnchantEssence
-				|| item instanceof EchoShard || item instanceof DarkGold || item instanceof DwarfToken;
+				|| item instanceof EchoShard || item instanceof DarkGold || item instanceof DwarfToken
+				|| item instanceof com.shatteredpixel.shatteredpixeldungeon.fork.personal.Keepsake;
 	}
 
 	@Override
@@ -69,7 +70,7 @@ public class TokenPouch extends Bag {
 	//room for every gem of every grade and the stacking tokens; what does not fit stays in the backpack
 	@Override
 	public int capacity(){
-		return 19;
+		return 20;
 	}
 
 	//it comes for free with every hero, so it can't be left behind or sold

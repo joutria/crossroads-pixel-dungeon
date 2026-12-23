@@ -51,17 +51,18 @@ import java.util.Locale;
 public class ForkChanges {
 
 	//tab indexes in ChangesScene, SPD's own tabs are 0 to 8
-	public static final int TAB = 100; //the current major version
+	public static final int TAB = 100; //the current major version, v2
 	public static final int TAB_OLD = 101; //v0, before the game had its own name
 	public static final int TAB_SUMMARY = 102;
+	public static final int TAB_V1 = 103;
 
 	public static boolean isForkTab( int tab ){
-		return tab >= TAB && tab <= TAB_SUMMARY;
+		return tab >= TAB && tab <= TAB_V1;
 	}
 
 	public static void addAllChanges( ArrayList<ChangeInfo> changeInfos, int tab ){
 		if (tab == TAB_SUMMARY)     addSummary(changeInfos);
-		else                        addPatchNotes(changeInfos, tab == TAB_OLD);
+		else                        addPatchNotes(changeInfos, tab == TAB_OLD ? "v0." : tab == TAB_V1 ? "v1." : "v2.");
 	}
 
 	private static void addSummary( ArrayList<ChangeInfo> changeInfos ){
@@ -76,6 +77,7 @@ public class ForkChanges {
 		add(changes, Icons.TALENT.get(), "styles");
 		add(changes, Icons.STAIRS_SECRETS.get(), "abyss");
 		add(changes, new ItemSprite(ItemSpriteSheet.FORK_WHISTLE), "allies");
+		add(changes, new ItemSprite(ItemSpriteSheet.AMULET), "story");
 		add(changes, new ItemSprite(ItemSpriteSheet.FORK_RELIC), "npcs");
 		add(changes, new ItemSprite(ItemSpriteSheet.WAND_BLINK), "items");
 		add(changes, new ItemSprite(ItemSpriteSheet.FORK_GEM_RUBY), "gems");
@@ -87,7 +89,7 @@ public class ForkChanges {
 	}
 
 	//reads assets/custom/patch_notes.txt, format and rules in docs/fork/PATCH_NOTES.md
-	private static void addPatchNotes( ArrayList<ChangeInfo> changeInfos, boolean old ){
+	private static void addPatchNotes( ArrayList<ChangeInfo> changeInfos, String major ){
 		int lang = Messages.lang() == Languages.SPANISH ? 0 : 1;
 		ChangeInfo section = null;
 		boolean skip = true;
@@ -101,7 +103,7 @@ public class ForkChanges {
 			} else if (line.startsWith("=")){
 				String[] parts = split(line.substring(1).trim());
 				section = null;
-				skip = parts[0].startsWith("v0.") != old;
+				skip = !parts[0].startsWith(major);
 				if (skip) continue;
 				ChangeInfo version = new ChangeInfo( parts.length < 4 ? parts[0] : parts[0] + ": " + parts[2+lang], true,
 						parts.length < 2 ? "" : date(parts[1]) );

@@ -48,6 +48,18 @@ one-line hooks marked `//fork:`.
   the Hunter (bounties on marked champions), a chained Prisoner who becomes an ally, a Lost Adventurer to
   escort, a Wandering Alchemist, the Echo of your last fallen hero, and the Chronicler. Quests are listed in
   the journal's notes tab. Each NPC has its own switch.
+- **Who the NPCs are** (v2.0): people of the surface who followed the Amulet's dream down and stopped. Texts that change with each
+  visit are numbered keys (`sisterash.hello_1..3`, `hunter.hello_2..5`, `reward_1..5`), so a new visit needs its own text. The Bard sings
+  about the NPCs already helped (`Bard.verse`), a hired rival tells the dream of their class (`dream_<class>`), and the first walk into
+  each new region shows `intro_<region>` (`ForkRegions.intro`, called from `InterlevelScene`). Store keys: `hunter_met`, `rival_dream`.
+- **The Amulet's voice** (`fork/story/AmuletVoice.java`, v2.0): four lines per class on the way down (floors 21, 31, 41 and 46 as shown, or
+  SPD's 11, 16, 21 and 24 without the new regions), its offer in `AmuletScene`, and the two endings. `SurfaceScene` names everyone helped
+  in the run (`helped()`): a new quest NPC needs a line there and a `back_<id>` text. A new class needs `voice1..4_`, `offer_`, `use_`
+  and `home_<class>`. Store key: `amulet_voice`.
+- **Quest kinds and rumors** (v2.0): besides `QuestMark.markTarget` there is `QuestMark.markGroup` (all of them have to die; Sister Ash's
+  second shrine) and `QuestPiece.scatter` (three things to find on the floor; the Ward, the Veil, and the Hunter's 2nd and 4th bounties,
+  whose beast appears at the last one). `QuestLog.target` words the journal's step. `fork/story/Rumors.java` adds one line to a greeting:
+  the last boss beaten, or a friend of the speaker you helped. Store keys: `<quest>_left`, `<quest>_group`, `rumor_*`.
 - **Bestiary knowledge** (`fork/ForkBestiary.java`): stats at 5 kills, weaknesses and immunities at 15,
   relic drop chance at 30.
 - **Oaths** (`fork/oaths/`): an altar at the start of each region offers 3 oaths; keep one until the
@@ -562,3 +574,13 @@ Items that wink at famous games, with our own names and drawings (never the orig
   water must be added to that list. The well follows the scroll's rules (`ScrollOfTransmutation.canChange`): a set of thrown
   weapons changes whole, a mage's staff keeps its body, other stacks change one item.
 - An item a well refuses no longer bounces into the chasm around a secret well.
+
+## Farewell (asked by Jose 2026-12-23: loved ones see the hero off, once the tutorial is completed)
+- `fork/farewell/`: new runs start on branch 22, depth 1, if the badge `TUTORIAL` is unlocked. Switch `FAREWELL`.
+  `Farewell` has the ways in and out, `FarewellScene` a map drawn with letters and the people of each hero, `Guest` the people.
+- To change a place or its people, edit `FarewellScene`; texts are `fork.farewell.guest.<id>_name/_desc/_text/_again` and, for those
+  who ask for something, `_yes`. A hero without a scene just starts on floor 1.
+- It is outside the dungeon: no trackers, run log, route map or deepest floor, and its stairs only go down. SPD's introduction
+  waits until floor 1.
+- Saying yes to an errand sets `ForkQuests` `errand_<hero class>` to 1; what happens next in the dungeon is not here.
+- Beasts and the Elf's village never speak: their texts tell what they do.

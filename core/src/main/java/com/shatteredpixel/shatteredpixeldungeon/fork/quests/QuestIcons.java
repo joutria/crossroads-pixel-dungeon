@@ -40,6 +40,7 @@ public class QuestIcons {
 		else if (questKey.startsWith("relic_trader")) s = new NpcSprites.RelicTrader();
 		else                                         s = new NpcSprites.Echo();
 		s.idle();
+		if (s instanceof com.shatteredpixel.shatteredpixeldungeon.fork.zones.EelMother.Sprite) ((com.shatteredpixel.shatteredpixeldungeon.fork.zones.EelMother.Sprite) s).surface();
 		return new Image(s);
 	}
 }

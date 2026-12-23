@@ -398,6 +398,11 @@ public class Ghost extends NPC {
 			Notes.remove( Notes.Landmark.GHOST );
 		}
 
+		//fork: for the journal. 0 = not accepted, 1 = rat, 2 = gnoll, 3 = crab
+		public static int accepted(){
+			return spawned && given ? type : 0;
+		}
+
 		public static boolean processed(){
 			return spawned && processed;
 		}

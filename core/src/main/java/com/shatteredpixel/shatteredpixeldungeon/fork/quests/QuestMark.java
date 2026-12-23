@@ -57,8 +57,13 @@ public class QuestMark extends Buff {
 		if (counted) return;
 		counted = true;
 		if (ForkQuests.get(questKey) == 1){
-			ForkQuests.set(questKey, 2);
-			GLog.p(Messages.get(QuestMark.class, "killed"));
+			int others = marked(questKey, target);
+			if (others > 0){
+				GLog.i(Messages.get(QuestMark.class, "others", others));
+			} else {
+				ForkQuests.set(questKey, 2);
+				GLog.p(Messages.get(QuestMark.class, "killed"));
+			}
 		}
 		//a fulfilled contract teaches a lot about this kind of enemy
 		Bestiary.countEncounters(target.getClass(), 10);
@@ -87,7 +92,32 @@ public class QuestMark extends Buff {
 			if (mark != null && mark.questKey.equals(questKey) && m.isAlive()
 					&& m.alignment != Char.Alignment.ALLY) return;
 		}
+		if (QuestPiece.here(questKey) > 0) return;
 		ForkQuests.set(questKey, 2);
+	}
+
+	//enemies on this floor marked for a quest, apart from one
+	private static int marked( String questKey, Char except ){
+		int n = 0;
+		for (Mob m : Dungeon.level.mobs){
+			QuestMark mark = m.buff(QuestMark.class);
+			if (m != except && mark != null && !mark.counted && mark.questKey.equals(questKey) && m.isAlive()
+					&& m.alignment != Char.Alignment.ALLY) n++;
+		}
+		return n;
+	}
+
+	//marks several enemies of this floor and calls them to a place; all of them have to die
+	public static boolean markGroup( String questKey, int near, int amount ){
+		boolean any = false;
+		for (int i = 0; i < amount; i++){
+			Mob m = markTarget(questKey, near, false);
+			if (m == null) break;
+			m.beckon(near);
+			any = true;
+		}
+		if (any) ForkQuests.set(questKey + "_group", 1);
+		return any;
 	}
 
 	//picks an enemy on this floor (or makes one), turns it into a champion and marks it

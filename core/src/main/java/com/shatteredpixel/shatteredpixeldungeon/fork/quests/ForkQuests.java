@@ -3,15 +3,9 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.quests;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
-import com.shatteredpixel.shatteredpixeldungeon.fork.echoes.Chronicler;
-import com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoShard;
-import com.shatteredpixel.shatteredpixeldungeon.fork.oaths.Oaths;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings.Feature;
+import com.shatteredpixel.shatteredpixeldungeon.fork.echoes.Chronicler;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
-import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollingGridPane;
-import com.shatteredpixel.shatteredpixeldungeon.windows.WndJournalItem;
-import com.watabou.noosa.Image;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
 
@@ -19,7 +13,7 @@ import java.util.LinkedHashMap;
 
 /**
  * Run-wide state for the fork's quests: which NPCs show up this run and on which floors,
- * the progress of each quest, and the list shown in the journal.
+ * and the progress of each quest. QuestLog turns it into what the journal shows.
  * Saved inside SPD's own "quests" bundle through one hook in Dungeon.
  */
 public class ForkQuests {
@@ -275,18 +269,6 @@ public class ForkQuests {
 		return 0;
 	}
 
-	//journal: one entry per quest that has started; state 1 = active, 2+ = done
-	public static class Entry {
-		public final String key;
-		public final Image icon;
-		public final boolean done;
-		public final int floor;
-
-		public Entry( String key, Image icon, boolean done, int floor ){
-			this.key = key; this.icon = icon; this.done = done; this.floor = floor;
-		}
-	}
-
 	//quests call this when they start, so the journal knows about them
 	public static void log( String questKey, int floor ){
 		if (get("log_" + questKey) == 0){
@@ -303,92 +285,13 @@ public class ForkQuests {
 		return get("done_" + questKey) > 0;
 	}
 
-	//WndJournal notes tab: a "Quests" section listing every quest the hero has started
-	public static void addToJournal( ScrollingGridPane grid ){
-		if (!ForkSettings.on(Feature.QUESTS)) return;
-		java.util.ArrayList<String> active = new java.util.ArrayList<>();
-		java.util.ArrayList<String> done = new java.util.ArrayList<>();
-		java.util.ArrayList<String> met = new java.util.ArrayList<>();
-		for (String k : progress.keySet()){
-			if (k.startsWith("log_")){
-				String q = k.substring(4);
-				if (isTrader(q)) met.add(q);
-				else if (finished(q) || q.startsWith("oath") && Oaths.over(oathRegion(q))) done.add(q); else active.add(q);
-			}
-		}
-		if (!active.isEmpty() || !done.isEmpty()){
-			grid.addHeader("_" + Messages.get(ForkQuests.class, "journal_title") + "_");
-			for (String q : active) addEntry(grid, q, false);
-			for (String q : done) addEntry(grid, q, true);
-		}
-		if (!met.isEmpty()){
-			grid.addHeader("_" + Messages.get(ForkQuests.class, "journal_met") + "_");
-			for (String q : met) addEntry(grid, q, false);
-		}
-	}
-
-	//started quests that are finished by going back to the floor where they began, for the route map
-	public static java.util.ArrayList<String> open(){
-		java.util.ArrayList<String> open = new java.util.ArrayList<>();
-		if (!ForkSettings.on(Feature.QUESTS)) return open;
-		for (String k : keys("log_")){
-			String q = k.substring(4);
-			if (!isTrader(q) && !finished(q) && !q.startsWith("oath") && !q.startsWith("nod_")
-					&& !q.equals("rival") && !q.equals("chronicler")) open.add(q);
-		}
-		return open;
-	}
-
 	public static String title( String q ){
 		return Messages.titleCase(Messages.get(ForkQuests.class, "q_" + q.replaceAll("\\d+$", "")));
 	}
 
 	//people who sell or trade: there is nothing to complete, so they aren't listed as open quests
-	private static boolean isTrader( String q ){
+	static boolean isTrader( String q ){
 		for (Npc n : Npc.values()) if (n.trader && n.id.equals(q)) return true;
 		return false;
-	}
-
-	private static int oathRegion( String q ){
-		return q.charAt(q.length() - 1) - '0';
-	}
-
-	//how an open quest is going: what is left to do, or that it's time to go back
-	private static String state( String q ){
-		if (q.startsWith("oath")) return Oaths.journalText(oathRegion(q));
-		if (q.startsWith("nod_")) return com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.journal(q);
-		if (finished(q)) return "";
-		if (q.equals("chronicler")){
-			EchoShard s = Dungeon.hero == null ? null : Dungeon.hero.belongings.getItem(EchoShard.class);
-			return Messages.get(Chronicler.class, "progress", s == null ? 0 : s.quantity(), EchoShard.NEEDED);
-		}
-		if (q.startsWith("ash") || q.startsWith("hunter") || q.startsWith("zq_") || q.equals("echo")){
-			return Messages.get(ForkQuests.class, get(q) >= 2 ? "state_return" : "state_alive");
-		}
-		return "";
-	}
-
-	private static void addEntry( ScrollingGridPane grid, final String q, final boolean done ){
-		final Image icon = QuestIcons.icon(q);
-		if (done) icon.alpha(0.5f);
-		final String base = q.replaceAll("\\d+$", "");
-		final String title = title(q);
-		final String state = state(q);
-		final String desc = Messages.get(ForkQuests.class, "q_" + base + "_desc")
-				+ (state.isEmpty() ? "" : "\n\n" + state)
-				+ "\n\n" + Messages.get(ForkQuests.class, isTrader(q) ? "floor_met" : "floor",
-						com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions.displayDepth(get("log_" + q), 0))
-				+ (done ? "\n" + Messages.get(ForkQuests.class, "done") : "");
-		ScrollingGridPane.GridItem item = new ScrollingGridPane.GridItem(icon){
-			@Override
-			public boolean onClick( float x, float y ) {
-				if (inside(x, y)){
-					GameScene.show(new WndJournalItem(QuestIcons.icon(q), title, desc));
-					return true;
-				}
-				return false;
-			}
-		};
-		grid.addItem(item);
 	}
 }

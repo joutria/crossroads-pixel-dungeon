@@ -1,6 +1,7 @@
 # Checks the game's code on every pull request and on master, without a phone or a screen:
 #  - floors: whole runs by their stairs; every floor is made, entered, saved and loaded again;
 #  - texts: no text the game asks for is missing, and the fork's texts are in English and Spanish.
+#  - release: only a new version becomes the latest release (tools/release).
 # The tests are in tools/checks. By hand: ./gradlew -p tools/checks test
 name: Check floors and texts
 
@@ -19,6 +20,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+
+      - name: Which build becomes the latest release
+        run: tools/release/test.sh
 
       - uses: actions/setup-java@v6
         with:

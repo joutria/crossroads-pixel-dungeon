@@ -78,6 +78,7 @@ public class ForkQuests {
 		com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.reset();
 		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Uniques.reset();
 		com.shatteredpixel.shatteredpixeldungeon.fork.fate.Heirloom.reset();
+		com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets.reset();
 		PendingUse.used();
 		com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLog.reset();
 	}

@@ -5,7 +5,8 @@ first, with its small updates, new content, changes and bug fixes. Its tabs are 
 **Summary** (what the whole game adds) and **Shattered** (SPD's own notes, untouched).
 
 **Every pull request that changes something the player can notice gets a version and adds its line** to
-`core/src/main/assets/custom/patch_notes.txt`. No code is needed.
+`core/src/main/assets/custom/patch_notes.txt`. No code is needed. Phones only download a build whose version is new, so a
+change without one waits for the next version.
 
 ## Which version
 
@@ -55,5 +56,5 @@ If the change adds a whole new system, also update the Summary tab: `add(...)` i
 `fork/ForkChanges.java` and its `fork.forkchanges.*` texts in `messages/custom/custom.properties` and
 `custom_es.properties`.
 
-The **News** button is separate: it lists the published builds from GitHub Releases, using the first line of
+The **News** button is separate: it lists the published versions from GitHub Releases, using the first line of
 each merge commit. Write pull request titles so a player can understand them.

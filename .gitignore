@@ -11,6 +11,8 @@
 .gradle/
 build/
 release/
+# fork: the release scripts, not a build output
+!tools/release/
 
 # Local configuration file (sdk path, etc)
 local.properties

@@ -1194,7 +1194,7 @@ No salen todos en cada partida. Los reconoces por el **círculo verde** bajo sus
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/Chronicler.gif" alt="El Cronista" width="72"><b>El Cronista</b><br>Abre espejos a los jefes antiguos. Con sus cinco fragmentos hay un gran premio.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/Cartographer.gif" alt="Cartógrafa" width="72"><b>Cartógrafa</b><br>Vende mapas y sabe dónde se abren los caminos alternos.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/Cartographer.gif" alt="Cartógrafa" width="72"><b>Cartógrafa</b><br>Vende mapas, sabe dónde se abren los caminos alternos y busca la bitácora de su bisabuelo.</td>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/Bard.gif" alt="Bardo" width="72"><b>Bardo</b><br>Tres canciones por partida. La primera es gratis.</td>
 </tr>
 <tr>
@@ -1255,11 +1255,15 @@ encuentras: hablan de ello, y lo que dicen cambia en cada visita, según a quié
   qué fue de quienes ayudaste, qué fue de quienes quedaron abajo y qué te espera en casa.
 - **Las escenas:** el sueño de cada héroe antes de partir, el final de varias misiones, el de tu misión personal y los dos
   finales se cuentan con escenas animadas. Avanzan con un toque y se pueden saltar. Para volver a verlas, abre el diario, en
-  notas de aventura, pestaña "Escenas": ahí están las de todo lo que ya has vivido, también en partidas empezadas. Se
+  notas de aventura, pestaña "Historia": ahí están las de todo lo que ya has vivido, también en partidas empezadas. Se
   apagan en "Contenido nuevo".
+- **La bitácora del agrimensor:** hace tres generaciones la ciudad mandó una expedición a dibujar la mazmorra. En las cinco regiones
+  nuevas quedan 15 páginas de su bitácora: las de Bram Ren, que se volvió en el hielo, y las de Ilsa, la dibujante, que siguió
+  bajando sola. Encuentras una por región y partida, y se quedan en el diario, en la pestaña "Historia", para siempre.
+  Llévaselas a la Cartógrafa, su bisnieta: las lee y te dibuja el piso gratis.
 
-Si pasas de largo de algo de tu misión, vuelve a aparecer unos pisos más abajo. La despedida y las misiones se apagan por
-separado en "Contenido nuevo", en "NPC y misiones".
+Si pasas de largo de algo de tu misión, vuelve a aparecer unos pisos más abajo. La despedida, las misiones y la bitácora se
+apagan por separado en "Contenido nuevo", en "NPC y misiones".
 
 ### Notas de aventura
 

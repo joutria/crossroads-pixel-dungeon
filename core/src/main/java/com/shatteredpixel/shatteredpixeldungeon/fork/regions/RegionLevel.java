@@ -4,6 +4,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.fork.lore.Expedition;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Placement;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestNPC;
 import com.shatteredpixel.shatteredpixeldungeon.fork.regions.mobs.RegionMob;
@@ -128,6 +129,12 @@ public class RegionLevel extends RegularLevel {
 	protected void createItems() {
 		super.createItems();
 		ZoneHelper.fixLocks(this);
+		//a page of the surveyor's log, with a generator of its own so the rest of the floor stays the same
+		if (Expedition.on() && floor() < 5){
+			Random.pushGenerator(Expedition.seed());
+			Expedition.drop(this, region(), floor());
+			Random.popGenerator();
+		}
 	}
 
 	@Override

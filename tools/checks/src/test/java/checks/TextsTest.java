@@ -17,6 +17,10 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.story.AmuletVoice;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Bard;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.SisterAsh;
+import com.shatteredpixel.shatteredpixeldungeon.fork.lore.Expedition;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Cartographer;
+import com.shatteredpixel.shatteredpixeldungeon.fork.regions.Region;
+import com.shatteredpixel.shatteredpixeldungeon.fork.story.Rumors;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
@@ -226,6 +230,19 @@ public class TextsTest {
 		text("rose carried out", AmuletVoice.txt("back_" + RoseEnding.CARRIED));
 		text("rose left below", AmuletVoice.txt("below_" + RoseEnding.LEFT));
 		text("rose fused", AmuletVoice.txt("below_" + RoseEnding.FUSED));
+		//the surveyor's log: each page, what the Cartographer says when she reads it, and what she knows by region
+		for (String p : Expedition.pages()){
+			text("log page " + p, Expedition.title(p));
+			text("log page " + p, Expedition.text(p));
+			text("log page " + p, Messages.get(Cartographer.class, "log_read_" + p));
+		}
+		for (Region r : Region.values()) text("log region " + r, Messages.get(Cartographer.class, "log_known_" + r.id));
+		//everyone in Rumors.speaker() but the Cartographer, who has her own talk about the log
+		for (String who : new String[]{ "ash", "hunter", "tamer", "alchemist", "trader" }){
+			text("log rumor " + who, Messages.get(Rumors.class, "log_" + who));
+		}
+		for (String k : new String[]{ "opt_log", "hello_log_done", "log_none", "log_known_all", "ilsa_compass", "ilsa_compass_hint", "ilsa_compass_page", "opt_show_page" }) text("log talk " + k, Messages.get(Cartographer.class, k));
+		text("bard verse expedition", Messages.get(Bard.class, "verse_expedition"));
 		finish("texts missing");
 	}
 

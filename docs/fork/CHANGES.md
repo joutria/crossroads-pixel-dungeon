@@ -91,6 +91,13 @@ below says that a system has a hook in an SPD file, that hook goes through one o
   givers, marked targets, mission items, echo portals, rivals...) and `ForkFloor.dropSomewhere` fall back to a cell the hero
   can walk to, never to any free cell; `dropSomewhere` says when it found no room, so the heirloom waits for the next run.
   The Soul Eater only eats plain loot: no keys, unique or quest items.
+- **The surveyor's log** (`fork/lore/`, v2.5, switch `EXPEDITION_PAGES`): 15 pages of the old expedition, three per new region,
+  dropped like SPD's lore pages from `RegionLevel.createItems` (one per region and run, the first missing one, on floor
+  1 + pages of that region already found; its own seeded generator, so the floor stays the same).
+  `Expedition.levelSwitched` places it on floors made before v2.5, in runs in progress. Ilsa's compass points to these pages too. Found pages are kept across runs
+  in the preferences (`fork_lore_expedition`), listed in the journal's Story tab, read by the Cartographer (free floor map each, also if you carry Ilsa's compass)
+  and mentioned once per run by five speakers in `Rumors` and by the Bard. Story canon and key rules: [LORE.md](LORE.md).
+  Store keys: `lore_<region>`, `lore_got_<page>`, `lore_read_<page>`, `lore_run`, `rumor_log_*`.
 - **Bestiary knowledge** (`fork/ForkBestiary.java`): stats at 5 kills, weaknesses and immunities at 15,
   relic drop chance at 30.
 - **Oaths** (`fork/oaths/`): an altar at the start of each region offers 3 oaths; keep one until the
@@ -698,7 +705,7 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
 - `fork/cutscene/`: `Cutscene` is a full-screen window that plays a `Script`, a list of steps (walk, say, light, fade, pan...)
   acted by the game's own sprites (`Role`) on places drawn with letters or taken from `FarewellScene`. It needs no level and
   changes nothing in the run. A tap goes on; the button or going back skips the rest. Long texts are cut into pages by the box.
-- `StoryScene` lists them all, says when each has happened and plays it. `replay()` is what the journal ("Scenes" tab of the
+- `StoryScene` lists them all, says when each has happened and plays it. `replay()` is what the journal ("Story" tab of the
   adventuring notes) and the dev menu use, so runs in progress can watch the scenes of what they already did.
 - **Adding one:** a class with a `script()` like `AldoScene`, its texts under that class in both message files, an entry in
   `StoryScene` (with `<name>_title`, `<name>_about` and the dev menu's `scene_<name>`), and `StoryScene.X.play(ending)` where it

@@ -101,6 +101,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.Hol
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.MidasSet;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.BrokenShackle;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.IlsaCompass;
+import com.shatteredpixel.shatteredpixeldungeon.fork.lore.Expedition;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.bags.TokenPouch;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.books.Books;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear;
@@ -318,6 +319,7 @@ public class ForkHooks {
 		Extras.levelSwitched(hero);
 		Missions.levelSwitched(hero);
 		IlsaCompass.check(hero);
+		Expedition.levelSwitched();
 	}
 
 	//GameScene.restoreWindows: the screen was remade (turned, resized). Windows made on the spot don't come back,

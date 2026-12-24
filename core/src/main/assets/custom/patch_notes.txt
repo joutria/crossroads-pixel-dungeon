@@ -4,6 +4,8 @@
 # ICON or ITEM name | título | texto | title | text      is one change
 
 = v2.1 | 2026-12-23 | Perfiles de opciones | Option profiles
+== v2.1.2
+ICON DATA | Copia de seguridad completa | La copia de _Ajustes, Datos, Respaldar y Restaurar_ guarda ahora también tu _avance en la historia_, las reliquias, el último registro de partidas y tus ajustes, no solo clasificaciones, medallas y diario. Con ella podrás _pasar tu progreso a la versión de Google Play_ cuando salga. Las partidas empezadas no se incluyen. | Full backup | The backup in _Settings, Data, Backup & Restore_ now also keeps your _story progress_, heirlooms, the latest run logs and your settings, not only rankings, badges and journal. With it you can _move your progress to the Google Play version_ once it is out. Runs in progress are not included.
 == v2.1.1
 ICON WARNING | Menos descargas y el Brote nuevo | El juego se descarga ahora _solo cuando hay una versión nueva_, no con cada cambio interno. Y la cuenta de turnos del _Brote nuevo_ para curarte ya no pasa de una partida a otra. | Fewer downloads and the New Stem | The game now downloads _only when there is a new version_, not with every internal change. And the _New Stem_'s count of turns to heal you no longer carries over from one run to another.
 == new

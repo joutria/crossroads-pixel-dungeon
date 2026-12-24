@@ -26,7 +26,7 @@ import java.io.IOException;
  */
 public class Heirloom {
 
-	private static final String FILE = "fork_heirloom.dat";
+	public static final String FILE = "fork_heirloom.dat"; //also in the local backup (ForkBackup)
 	private static final String ITEM = "item";
 	private static final String DEPTH = "depth";
 	public static final int MAX_LEVEL = 1;

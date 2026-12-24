@@ -59,7 +59,7 @@ public class FallenEcho extends QuestNPC {
 
 	//---- what killed your last hero, in a small file of its own ----
 
-	private static final String FILE = "fork_last_death.dat";
+	public static final String FILE = "fork_last_death.dat"; //also in the local backup (ForkBackup)
 
 	//Hero.reallyDie
 	public static void heroDied( Object cause ){

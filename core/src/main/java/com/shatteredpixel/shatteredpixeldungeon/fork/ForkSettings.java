@@ -318,6 +318,11 @@ public class ForkSettings extends GameSettings {
 		put( PREFIX + f.key, value );
 	}
 
+	//after a backup is restored: read every switch from the preferences again
+	public static void forget(){
+		java.util.Arrays.fill( cache, null );
+	}
+
 	public static int count( Group g, boolean onlyOn ){
 		int n = 0;
 		for (Feature f : Feature.values()) if (f.group == g && (!onlyOn || on(f))) n++;

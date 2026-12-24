@@ -1306,6 +1306,11 @@ principal y el de la partida tienen un botón con el porcentaje; tócalo para ve
 Se instala **al lado** del SPD oficial (paquete `com.shatteredpixel.shatteredpixeldungeon.indev`), con
 partidas guardadas separadas, así que no pierdes nada del juego original.
 
+Este APK es la **versión beta**: recibe antes cada compilación nueva, para quienes la prueban. Cuando el juego esté en
+Google Play, esa será la versión para todos. Las dos se instalan juntas y cada una guarda sus partidas; para pasar tu
+progreso de una a otra usa _Ajustes, Datos, Respaldar y Restaurar_ (los pasos están en
+[docs/fork/PLAY_STORE.md](docs/fork/PLAY_STORE.md)).
+
 ## Jugar en PC (versión de prueba)
 
 1. Entra en la pestaña **Actions** y abre la ejecución más reciente de **Build PC version** que esté en verde.

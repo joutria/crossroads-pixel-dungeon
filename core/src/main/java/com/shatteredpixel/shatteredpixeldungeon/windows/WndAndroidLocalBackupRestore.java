@@ -26,6 +26,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.Rankings;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.backup.ForkBackup;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Journal;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.JournalScene;
@@ -145,6 +146,7 @@ public class WndAndroidLocalBackupRestore extends Window {
 								if (FileUtils.fileExists("hall.dat"))               backup.put("hall.dat", FileUtils.bundleFromFile("hall.dat"));
 								if (FileUtils.fileExists(Badges.BADGES_FILE))       backup.put(Badges.BADGES_FILE, FileUtils.bundleFromFile(Badges.BADGES_FILE));
 								if (FileUtils.fileExists(Journal.JOURNAL_FILE))     backup.put(Journal.JOURNAL_FILE, FileUtils.bundleFromFile(Journal.JOURNAL_FILE));
+								ForkBackup.store(backup); //fork: the fork's own progress and settings
 								backup.put("version", Game.versionCode);
 								Bundle.write(backup, out);
 
@@ -245,6 +247,8 @@ public class WndAndroidLocalBackupRestore extends Window {
 								} catch (Exception e){
 									failures += Messages.get(JournalScene.class, "title");
 								}
+
+								if (!ForkBackup.restore(backup)) failures += " " + Messages.get(ForkBackup.class, "name"); //fork
 
 								String finalFailures = failures;
 								ShatteredPixelDungeon.switchScene(TitleScene.class, new Game.SceneChangeCallback() {

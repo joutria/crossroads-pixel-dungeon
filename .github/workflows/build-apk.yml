@@ -51,6 +51,17 @@ jobs:
       - name: Build the Google Play version
         run: ./gradlew --no-daemon android:bundleRelease -Pplay -PforkBuild=${{ github.run_number }}
 
+      # Google Play doesn't allow an app to download and install its own updates: that code must not be in it
+      - name: Check that the Google Play version has no self-updater
+        run: |
+          aab=$(ls android/build/outputs/bundle/release/*.aab)
+          if unzip -p "$aab" 'base/dex/*.dex' | grep -aq 'services/updates/ForkUpdates'; then
+            echo "::error::The Google Play version contains the self-updater (services/updates/forkUpdates)"
+            exit 1
+          fi
+          unzip -p "$aab" 'base/dex/*.dex' | grep -aq 'services/updates/DebugUpdates' ||
+            { echo "::error::Could not read the classes of the Google Play version"; exit 1; }
+
       - uses: actions/upload-artifact@v7
         with:
           name: play-unsigned-${{ github.sha }}

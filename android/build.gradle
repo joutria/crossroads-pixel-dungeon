@@ -71,7 +71,8 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
 
             dependencies {
-                releaseImplementation project(':services:updates:forkUpdates') //fork: was githubUpdates
+                //fork: was githubUpdates. The Google Play version gets SPD's empty one: no code that downloads APKs
+                releaseImplementation project(play ? ':services:updates:debugUpdates' : ':services:updates:forkUpdates')
                 releaseImplementation project(':services:news:forkNews') //fork: was shatteredNews
             }
         }
@@ -82,6 +83,8 @@ android {
             jniLibs.srcDirs = ['libs']
         }
         if (play) release.manifest.srcFile 'src/play/AndroidManifest.xml' //fork
+        //fork: the self-updater's Android side only goes in the GitHub APK
+        main.java.srcDirs += play ? 'src/play/java' : 'src/github/java'
     }
 }
 

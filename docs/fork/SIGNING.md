@@ -2,15 +2,19 @@
 
 Every push to `master` makes both, from the same code (`.github/workflows/build-apk.yml`):
 
-| | GitHub | Google Play |
+| | Beta (GitHub APK) | Google Play |
 |---|---|---|
 | File in the Release | `crossroads-pixel-dungeon.apk` | `crossroads-pixel-dungeon-play.aab` |
 | Package | `com.shatteredpixel.shatteredpixeldungeon.indev` | `com.joutria.crossroadspixeldungeon` |
 | Key | the first one, public | the private one |
 | Updates | the game downloads them | Google Play |
+| Self-updater code | yes (`src/github/java`, `forkUpdates`) | none: SPD's empty `debugUpdates` and a stub (`src/play/java`) |
+| For whom | friends testing new builds first | everybody |
 | How to build | `android:assembleRelease` | `android:bundleRelease -Pplay` |
 
-They are different packages, so on a phone they are two games side by side, each with its own runs. The `.aab` can't be
+They are different packages, so on a phone they are two games side by side, each with its own runs. Progress moves
+from one to the other with the local backup (Settings, Data, Backup & Restore): see "Moving to the Google Play version"
+below. The `.aab` can't be
 installed directly: it is only for uploading to the Play Console. The updater inside the game only takes `.apk` files,
 so never add another `.apk` to a Release.
 
@@ -57,3 +61,18 @@ that way, never raise `--rotation-min-sdk-version`, or phones with Android 9 to 
 `.github/workflows/test-update.yml` runs `tools/update-test/run.sh` on emulators with Android 7, 9 and 14: it installs the
 published APK with two runs in progress, updates it and opens a run, tries a change of key with a throwaway one, and
 installs the Google Play version next to it.
+
+## Moving to the Google Play version
+
+The two versions can't share files, and Android never installs one over the other, so players move their progress
+themselves with SPD's local backup, which the fork extends (`fork/backup/ForkBackup`):
+
+- **Carried over:** rankings, badges, journal (SPD's backup), plus the fork's heirloom, last death and run log files and
+  every setting (switches, profile, story scenes seen, heroes who reached the surface...).
+- **Not carried over:** runs in progress (as in SPD; restoring deletes the ones in the other copy), the tester flag and the
+  dev menu (the Google Play version starts without SPD's debug features), and the permission to send run logs (each copy
+  asks).
+- Each copy asks for the folder once with the system file picker. Choosing the same folder in both is what lets the
+  Google Play version read the `backup.dat` the GitHub APK wrote.
+
+The steps for players, and the message for the beta testers, are in [PLAY_STORE.md](PLAY_STORE.md).

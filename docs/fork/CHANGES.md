@@ -223,7 +223,7 @@ below says that a system has a hook in an SPD file, that hook goes through one o
 - APKs use `services/updates/forkUpdates` instead of SPD's updaters: from the title screen and
   on entering a floor (once an hour, Wi-Fi only unless changed in Settings > Data) it reads the latest
   release; if its build is newer than `BuildConfig.FORK_BUILD`, the APK starts downloading in the background
-  with DownloadManager (`android/src/main/.../ForkUpdateHook.java`). `fork/update/ForkUpdateBar` draws a
+  with DownloadManager (`android/src/github/.../ForkUpdateHook.java`). `fork/update/ForkUpdateBar` draws a
   1px line along the top of every screen that fills as it downloads (hooks in `PixelScene.update/draw`) and
   turns green when done; the game log says so. The player installs when they want: "Install update" in the
   in-game menu (saves first) or the "Update" button on the title screen. A finished download survives
@@ -231,6 +231,11 @@ below says that a system has a hook in an SPD file, that hook goes through one o
 - The published APK is the release build (R8 only shrinks the libraries, `android/proguard-rules.pro`), with the
   `.indev` package of the old debug builds so it installs over them and keeps saves. Signing: [SIGNING.md](SIGNING.md).
   Version name shows the build: `4.0.4-b57`.
+- The Google Play version (`-Pplay`) has no self-updater code at all: it builds with SPD's empty `debugUpdates` and the
+  stub `android/src/play/.../ForkUpdateHook.java`, and `build-apk.yml` fails if `ForkUpdates` ends up in its `.aab`.
+- Local backup (Settings, Data, Backup & Restore): `fork/backup/ForkBackup` adds the fork's files kept between runs and
+  the settings to SPD's `backup.dat` (hooks in `WndAndroidLocalBackupRestore`, `GameSettings.all`), so players move their
+  progress from the GitHub APK to the Google Play version. Skips the tester flag, the dev menu and the run log consent.
 
 ## Allies: orders, skills, levels, gear, captives (group "Allies" in the fork settings)
 - `fork/allies/AllyOrders`: orders (follow, hold, go there / attack, roam and hunt, retreat) and stances

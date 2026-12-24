@@ -38,6 +38,11 @@ public class GameSettings {
 		return prefs;
 	}
 	
+	//fork: every setting, for the local backup (fork/backup/ForkBackup)
+	public static java.util.Map<String, ?> all(){
+		return get().get();
+	}
+
 	//allows setting up of preferences directly during game initialization
 	public static void set( Preferences prefs ){
 		GameSettings.prefs = prefs;

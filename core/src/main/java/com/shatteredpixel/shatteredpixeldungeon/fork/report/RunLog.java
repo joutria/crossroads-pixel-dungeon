@@ -56,7 +56,7 @@ import java.util.Map;
  */
 public class RunLog {
 
-	private static final String FILE = "fork_run_logs.dat";
+	public static final String FILE = "fork_run_logs.dat"; //also in the local backup (ForkBackup)
 	private static final int KEEP_RUNS = 10;
 	private static final int TOP = 5; //sources named on each line, the rest are added up
 

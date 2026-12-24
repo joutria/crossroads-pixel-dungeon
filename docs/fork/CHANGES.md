@@ -218,7 +218,11 @@ below says that a system has a hook in an SPD file, that hook goes through one o
 
 ## APK self-updater
 - Every push to master publishes a GitHub Release `build-N` (N = Actions run number) with
-  `crossroads-pixel-dungeon.apk` (and a copy under its old name, `shattered-pixel-dungeon-fork.apk`; `.github/workflows/build-apk.yml`, keeps the 10 newest). Latest APK:
+  `crossroads-pixel-dungeon.apk` (and a copy under its old name, `shattered-pixel-dungeon-fork.apk`; `.github/workflows/build-apk.yml`, and
+  `tools/release/publish.sh`, tested by `tools/release/test.sh`). It becomes the latest release only if its version in the
+  patch notes is higher than every published one; otherwise it is a pre-release, which phones never download. So a change
+  players should get needs a new version, and undoing a version needs a new number too. If the build of a version fails, the next
+  build that works publishes it. Keeps the 10 newest versions and the 3 newest pre-releases. Latest APK:
   `https://github.com/joutria/crossroads-pixel-dungeon/releases/latest/download/crossroads-pixel-dungeon.apk`.
 - APKs use `services/updates/forkUpdates` instead of SPD's updaters: from the title screen and
   on entering a floor (once an hour, Wi-Fi only unless changed in Settings > Data) it reads the latest

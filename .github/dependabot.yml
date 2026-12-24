@@ -1,0 +1,11 @@
+# Keeps the actions of the workflows up to date, those pinned to a commit included (build-apk.yml).
+# One pull request a month with all of them together.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

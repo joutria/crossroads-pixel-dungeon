@@ -9,7 +9,7 @@ Every push to `master` makes both, from the same code (`.github/workflows/build-
 | Key | the first one, public | the private one |
 | Updates | the game downloads them | Google Play |
 | Self-updater code | yes (`src/github/java`, `forkUpdates`) | none: SPD's empty `debugUpdates` and a stub (`src/play/java`) |
-| For whom | friends testing new builds first | everybody |
+| For whom | friends testing new versions first | everybody |
 | How to build | `android:assembleRelease` | `android:bundleRelease -Pplay` |
 
 They are different packages, so on a phone they are two games side by side, each with its own runs. Progress moves

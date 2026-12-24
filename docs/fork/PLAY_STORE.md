@@ -3,7 +3,7 @@
 Two versions come out of every push to `master` ([SIGNING.md](SIGNING.md)):
 
 - **Beta:** the APK in the GitHub Releases, signed with the first (public) key, updated by the game itself. Friends who
-  test new builds first keep using it. Nothing changes for them until they want the Google Play version.
+  test new versions first keep using it. Nothing changes for them until they want the Google Play version.
 - **Google Play:** `crossroads-pixel-dungeon-play.aab` in the same Release, signed with the private key, which never
   enters the repository. It has no self-updater code.
 
@@ -76,7 +76,7 @@ v2.1.2 or newer (the game updates itself), otherwise the backup only carries ran
    `Crossroads Backups` in Documents. Then **Create Backup**.
 3. Install the Google Play version from the opt-in link.
 4. Google Play version: Settings, Data, Backup & Restore, Assign Folder: choose **the same folder**. Then **Restore Backup**.
-5. Both can stay installed. The beta keeps getting new builds first; the backup can be made again at any time.
+5. Both can stay installed. The beta keeps getting new versions first; the backup can be made again at any time.
 
 The dev menu and the permission to send run logs don't move: the Google Play version starts without SPD's debug features,
 and it asks again before sending anything. Heroes unlocked only by the old test builds' "every hero" are locked there

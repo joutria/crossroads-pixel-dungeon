@@ -36,11 +36,11 @@ import java.util.ArrayList;
 import java.util.Locale;
 import java.util.TimeZone;
 
-//fork: the news are the fork's own GitHub Releases, one article per published build
+//fork: the news are the fork's own GitHub Releases, one article per version
 public class ForkNews extends NewsService {
 
 	//by id, so that renaming the repository doesn't matter
-	private static final String RELEASES = "https://api.github.com/repositories/1501985787/releases?per_page=10";
+	private static final String RELEASES = "https://api.github.com/repositories/1501985787/releases?per_page=15";
 
 	@Override
 	public void checkForArticles(boolean useMetered, boolean preferHTTPS, final NewsResultCallback callback) {
@@ -88,6 +88,8 @@ public class ForkNews extends NewsService {
 
 		ArrayList<NewsArticle> articles = new ArrayList<>();
 		for (JsonValue release = new JsonReader().parse(json).child; release != null; release = release.next){
+			//builds between versions, which the updater doesn't offer either
+			if (release.getBoolean("prerelease", false)) continue;
 			String build = release.getString("name", "");
 			String body = release.getString("body", "").replace("\r", "");
 			int end = body.indexOf("\n---");

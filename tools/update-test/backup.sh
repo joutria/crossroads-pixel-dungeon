@@ -15,7 +15,7 @@ tap(){ adb shell input tap $1; sleep "${2:-2}"; }
 press(){ #taps the system button or folder with this text; the game itself draws everything and has no texts to find
   local i at
   for i in 1 2 3 4 5; do
-    adb shell uiautomator dump /sdcard/u.xml > /dev/null 2>&1; adb exec-out cat /sdcard/u.xml > "$w/u.xml"
+    adb shell uiautomator dump /data/local/tmp/u.xml > /dev/null 2>&1; adb exec-out cat /data/local/tmp/u.xml > "$w/u.xml"
     at=$(python3 - "$w/u.xml" "$1" <<'P'
 import re, sys, xml.etree.ElementTree as xml
 try: nodes = list(xml.parse(sys.argv[1]).iter("node"))
@@ -57,9 +57,9 @@ start(){ adb logcat -c; adb shell am start -W -n $1/com.shatteredpixel.shattered
 backup_window(){ tap "${TAP_SETTINGS:-300 1635}"; shot settings; tap "${TAP_DATA:-615 1446}"; shot data; button last; shot window; }
 choose_folder(){
   button last 5; shot picker
-  press "$folder" || { press Documents || { press "Show roots" && press "$(adb shell getprop ro.product.model | tr -d '\r')" && press Documents; }; press "$folder"; }
+  { press Documents || { press "Show roots" && press "$(adb shell getprop ro.product.model | tr -d '\r')" && press Documents; }; } && press "$folder"
   press "Use this folder|Select" && press "Allow" && say "ok   folder chosen" || fail "could not choose the folder"; shot folder; }
-closed(){ if adb logcat -d | grep -q "AndroidCrashHandler\|FATAL EXCEPTION"; then fail "$1 closed"; fi; }
+closed(){ if adb logcat -d | grep -q "AndroidCrashHandler\|Process: com\.\(shattered\|joutria\)"; then fail "$1 closed"; fi; }
 
 api=$(adb shell getprop ro.build.version.sdk | tr -d '\r'); adb root > /dev/null; sleep 3; adb wait-for-device
 adb shell settings put secure immersive_mode_confirmations confirmed

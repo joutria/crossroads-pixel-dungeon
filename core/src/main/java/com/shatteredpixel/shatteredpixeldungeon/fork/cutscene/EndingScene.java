@@ -1,5 +1,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.cutscene;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.AbyssWarrior;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.RoseEnding;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.fork.farewell.FarewellScene;
@@ -109,7 +111,7 @@ public class EndingScene {
 	//where each one stays, by zone: column and row
 	private static Zone zone( String who ){
 		switch (who){
-			case "veil": case "rival": return Zone.HALLS;
+			case "veil": case "rival": case RoseEnding.FUSED: return Zone.HALLS;
 			case "chronicler": case "alchemist": case "volcanic": return Zone.CITY;
 			case "hunter": case "adventurer": case Tale.DEAD: case "cold": return Zone.CAVES;
 			case "prisoner": case "quarantine": return Zone.PRISON;
@@ -131,6 +133,8 @@ public class EndingScene {
 			case "quarantine": return new int[]{3, 4};
 			case "ash":        return new int[]{4, 5};
 			case "tamer":      return new int[]{12, 4};
+			case RoseEnding.CARRIED: return new int[]{6, 3};
+			case RoseEnding.FUSED:   return new int[]{11, 3};
 			default:           return new int[]{9, 4};
 		}
 	}
@@ -148,6 +152,7 @@ public class EndingScene {
 			case "quarantine": return new WandmakerSprite();
 			case "ash":        return new NpcSprites.Ash();
 			case "tamer":      return new NpcSprites.Tamer();
+			case RoseEnding.FUSED: return new AbyssWarrior.Sprite();
 			default:           return new GhostSprite();
 		}
 	}

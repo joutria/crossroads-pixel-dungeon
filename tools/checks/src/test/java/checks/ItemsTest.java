@@ -12,6 +12,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.Eye
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.EyesOfElder;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.HandleOfAbyss;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.HollowRose;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.RoseEnding;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.bags.TokenPouch;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.LeatherArmor;
@@ -114,11 +115,7 @@ public class ItemsTest {
 		Assert.assertTrue(handle.collect(hero.belongings.backpack));
 
 		Assert.assertFalse("offered before the ghost's quest", HollowRose.canOffer(hero));
-		Bundle quest = new Bundle(), node = new Bundle();
-		node.put("spawned", true);
-		node.put("processed", true);
-		quest.put("sadGhost", node);
-		Ghost.Quest.restoreFromBundle(quest);
+		completeGhostQuest();
 		Assert.assertTrue("not offered with both and the quest done", HollowRose.canOffer(hero));
 
 		HollowRose hollow = HollowRose.fuse(hero);
@@ -131,6 +128,7 @@ public class ItemsTest {
 		Assert.assertTrue("the ghost's armor was lost", hollow.ghostArmor() instanceof LeatherArmor);
 		Assert.assertTrue("the petals were lost", hollow.droppedPetals >= 3);
 		Assert.assertFalse("offered again after fusing", HollowRose.canOffer(hero));
+		Assert.assertEquals("the fused rose's ending", Arrays.asList(RoseEnding.FUSED), endingOf(false));
 
 		Bundle saved = new Bundle();
 		saved.put("item", hollow);
@@ -140,6 +138,38 @@ public class ItemsTest {
 		Assert.assertEquals("level lost on loading", 5, back.level());
 		Assert.assertTrue("weapon lost on loading", back.ghostWeapon() instanceof Sword);
 		Assert.assertTrue("armor lost on loading", back.ghostArmor() instanceof LeatherArmor);
+	}
+
+	//the dried rose's endings: carried out, left in the dungeon, or none without the ghost's quest
+	@Test
+	public void roseEndingFollowsTheRose() throws Exception {
+		Hero hero = Dungeon.hero;
+		DriedRose rose = new DriedRose();
+		rose.identify();
+		Assert.assertTrue(rose.collect(hero.belongings.backpack));
+		Assert.assertTrue("an ending without the ghost's quest", endingOf(true).isEmpty() && endingOf(false).isEmpty());
+		completeGhostQuest();
+		Assert.assertEquals("the carried rose's ending", Arrays.asList(RoseEnding.CARRIED), endingOf(true));
+		Assert.assertTrue(endingOf(false).isEmpty());
+		rose.detach(hero.belongings.backpack);
+		Assert.assertEquals("the left rose's ending", Arrays.asList(RoseEnding.LEFT), endingOf(false));
+		Assert.assertTrue(endingOf(true).isEmpty());
+		Assert.assertTrue("the rose counts as a person", RoseEnding.people(endingOf(false)).isEmpty());
+	}
+
+	private static void completeGhostQuest(){
+		Bundle quest = new Bundle(), node = new Bundle();
+		node.put("spawned", true);
+		node.put("processed", true);
+		quest.put("sadGhost", node);
+		Ghost.Quest.restoreFromBundle(quest);
+	}
+
+	//those who come out (true) or stay below (false) because of the rose
+	private static List<String> endingOf( boolean out ){
+		List<String> helped = new ArrayList<>(), left = new ArrayList<>();
+		RoseEnding.addTo(helped, left);
+		return out ? helped : left;
 	}
 
 	private static Object findExact( Hero hero, Class<?> cls ){

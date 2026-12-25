@@ -44,7 +44,8 @@ below says that a system has a hook in an SPD file, that hook goes through one o
 - **Darkest Pixel Dungeon artifacts** in the loot pool (Cloak of Sheep, Cracked Coin, Eyes of the Elder,
   Gold-plated Statue, Hand of the Elder, Handle of the Abyss, Heart of Satan, Riemann's Manifold Shield,
   Hand of Midas; carrying the dried rose and the handle of abyss lets you fuse them into the hollow rose,
-  `fork/items/artifacts/darkest/HollowRose.java`), plus the Potion of Might, Scroll of Magical Infusion, Stunning and Blinding enchantments,
+  `fork/items/artifacts/darkest/HollowRose.java`; the surface ending tells whether the rose was carried out, left
+  behind or fused, `RoseEnding.java`), plus the Potion of Might, Scroll of Magical Infusion, Stunning and Blinding enchantments,
   Well of Transmutation, pressure (meter under the health bar, `fork/hero/PressureBar.java`), day/night, Wand Guard, Glow Worm, YAPD floor feelings, water-aware
   potions, stealth by light plus the Lantern, enemies that use terrain, and relics to bless gear (max 3).
   Artifacts that can't level (`levelCap` 0, the right Eye of the Elder) stay at +0 whatever gives them levels

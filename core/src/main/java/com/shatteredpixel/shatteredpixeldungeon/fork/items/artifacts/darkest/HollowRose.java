@@ -181,6 +181,7 @@ public class HollowRose extends DriedRose {
 			hollow.charge = 0;
 		}
 
+		RoseEnding.markFused();
 		GLog.n( Messages.get(HollowRose.class, "fused") );
 		if (hero.sprite != null){
 			Sample.INSTANCE.play(Assets.Sounds.CURSED);

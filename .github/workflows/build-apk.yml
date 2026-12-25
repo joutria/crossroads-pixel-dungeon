@@ -8,7 +8,7 @@
 # Stable link for friends:
 #   https://github.com/joutria/crossroads-pixel-dungeon/releases/latest/download/crossroads-pixel-dungeon.apk
 # The release also carries crossroads-pixel-dungeon-play.aab, the version for Google Play, signed with the private key
-# kept in this repository's secrets. Phones never download it: the updater only takes .apk files. See docs/fork/SIGNING.md.
+# kept in the secrets of the google-play environment, which only master can use. Phones never download it: the updater only takes .apk files. See docs/fork/SIGNING.md.
 # The APK is also attached under its old name, so links shared before the rename keep working.
 name: Build Android APK
 
@@ -74,6 +74,8 @@ jobs:
   publish:
     needs: build
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    # holds the private key; GitHub gives it only to jobs of master, so no other branch can read it
+    environment: google-play
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

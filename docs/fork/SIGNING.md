@@ -23,8 +23,8 @@ so never add another `.apk` to a Release.
 - **The first key**, `android/fork-signing.keystore`. It is in this public repository, so anybody can sign with it, and
   a phone would take an APK signed by somebody else as an update. Only install APKs from this repository's Releases.
   It can't simply be replaced: phones that have the game only accept updates signed with it.
-- **The private key**. It lives in the repository secrets `FORK_KEY_P12` (the file, in base64) and `FORK_KEY_PASSWORD`,
-  plus the owner's own copies. GitHub does not show a secret once it is saved. Never put it in the repository, an issue
+- **The private key**. It lives in the secrets `FORK_KEY_P12` (the file, in base64) and `FORK_KEY_PASSWORD` of the
+  `google-play` environment, which only `master` can use, plus the owner's own copies. GitHub does not show a secret once it is saved. Never put it in the repository, an issue
   or a chat. Without the secrets a Release still goes out, just without the `.aab`.
 
 The certificate of the private key has this SHA-256 fingerprint, which is public:
@@ -35,8 +35,8 @@ The certificate of the private key has this SHA-256 fingerprint, which is public
 `tools/signing/new-key.sh` makes it on the owner's computer. Then, from its folder and with the GitHub CLI signed in:
 
 ```
-base64 -w0 crossroads.p12 | gh secret set FORK_KEY_P12 --repo joutria/crossroads-pixel-dungeon
-tr -d '\n' < clave.txt | gh secret set FORK_KEY_PASSWORD --repo joutria/crossroads-pixel-dungeon
+base64 -w0 crossroads.p12 | gh secret set FORK_KEY_P12 --env google-play --repo joutria/crossroads-pixel-dungeon
+tr -d '\n' < clave.txt | gh secret set FORK_KEY_PASSWORD --env google-play --repo joutria/crossroads-pixel-dungeon
 ```
 
 Keep a second copy of both files outside that computer (a password manager, a USB stick).

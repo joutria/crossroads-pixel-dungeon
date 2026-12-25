@@ -10,33 +10,23 @@ Two versions come out of every push to `master` ([SIGNING.md](SIGNING.md)):
 Everything below is the owner's to do: only the owner holds the private key, the Play Console account and the decision
 to publish. Never paste the key, its password or a Play Console password in a chat, an issue or a commit.
 
-## 1. Let GitHub sign the Google Play version (once)
+## 1. Let GitHub sign the Google Play version (done on 25 December 2026)
 
 The private key is in `~/crossroads-firma` on the owner's laptop (`crossroads.p12` and `clave.txt`, made by
-`tools/signing/new-key.sh`). Until the two secrets exist, every Release goes out without the `.aab`.
+`tools/signing/new-key.sh`), and encrypted in the secrets of the `google-play` environment of the repository, which only
+`master` can use: a workflow edited in another branch can't read them. How to set them again: [SIGNING.md](SIGNING.md).
 
-1. On that laptop, with the GitHub CLI signed in as the owner (`gh auth status`), from `~/crossroads-firma`:
-
-   ```
-   base64 -w0 crossroads.p12 | gh secret set FORK_KEY_P12 --repo joutria/crossroads-pixel-dungeon
-   tr -d '\n' < clave.txt | gh secret set FORK_KEY_PASSWORD --repo joutria/crossroads-pixel-dungeon
-   ```
-
-   The values go straight from the files into GitHub, encrypted; they are never shown.
-2. `gh secret list --repo joutria/crossroads-pixel-dungeon` shows both names.
-3. Copy both files to a second place off the laptop (a password manager or a USB stick kept at home). With Play App
-   Signing a lost key can be replaced (step 3), but it takes Google's support and some days.
-4. After the next push to `master`, the newest Release has `crossroads-pixel-dungeon-play.aab`, and the log of the
-   "Sign the Google Play version" step prints `SHA256: FA:B2:8B:8F:...`, the fingerprint in SIGNING.md.
-
-Optional, and stronger: in GitHub, Settings, Environments, create `google-play` with yourself as required reviewer and
-put the two secrets there instead of in the repository secrets; then add `environment: google-play` to the `publish`
-job. Every signature then waits for your click. Branch protection on `master` (pull requests only) closes the other way
-in: a workflow edited on `master` could read the secrets.
+- `gh secret list --env google-play --repo joutria/crossroads-pixel-dungeon` shows both names, never the values.
+- Copy both files to a second place off the laptop (a password manager or a USB stick kept at home). With Play App
+  Signing a lost key can be replaced (step 3), but it takes Google's support and some days.
+- Every push to `master` puts `crossroads-pixel-dungeon-play.aab` in its Release. The "Sign the Google Play version" step
+  stops if the signature is not the one of the fingerprint in SIGNING.md.
 
 ## 2. Play Console account
 
-1. Create a developer account at play.google.com/console: a one-time fee of USD 25 and an identity check.
+1. Turn on 2-step verification in the Google account, then create a developer account at play.google.com/console: a
+   one-time fee of USD 25 and an identity check. Google shows the owner's legal name, country and developer email to
+   everybody on the store page, so choose that email with this in mind; the full address only shows if the app earns money.
 2. A **personal** account created after 13 November 2023 must run a **closed test with at least 12 testers, opted in for
    14 days in a row**, before it can publish to everyone. The beta testers are those testers (step 4).
 
@@ -53,6 +43,8 @@ in: a workflow edited on `master` could read the secrets.
 
 ## 4. Store listing, policies and the closed test
 
+- **Pictures:** icon 512x512, feature graphic 1024x500 and 2 to 8 phone screenshots (1080x1920 is best for games), each
+  with an alternative text of up to 140 characters.
 - **Privacy policy:** required for every app, even one that collects nothing. Use the GitHub page of
   [PRIVACY.md](PRIVACY.md) as its address.
 - **Data safety:** the game sends, only if the player says yes, the anonymous notes of finished runs (App activity, "Other

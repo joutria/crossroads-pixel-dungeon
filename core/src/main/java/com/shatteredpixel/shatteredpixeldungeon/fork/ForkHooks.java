@@ -513,7 +513,8 @@ public class ForkHooks {
 		}
 	}
 
-	//Belongings.Backpack.capacity: slots past the free ones slow the hero down, see Burden
+	//Belongings.Backpack.capacity: slots past the free ones slow the hero down, see Burden.
+	//Also the potion, scroll, seed and wand bags and the token pouch, which grow by the same and weigh nothing
 	public static int extraBackpackSlots(){
 		return Burden.on() ? Burden.EXTRA_SLOTS : 0;
 	}

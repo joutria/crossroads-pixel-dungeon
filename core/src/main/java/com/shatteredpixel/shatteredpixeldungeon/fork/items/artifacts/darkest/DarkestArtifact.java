@@ -27,6 +27,7 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicImmune;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -133,6 +134,23 @@ public abstract class DarkestArtifact extends Artifact {
 				spendCharge();
 			}
 		}
+	}
+
+	//An artifact that can't level (levelCap 0, like the right Eye of the Elder) stays at +0, whatever tries to give it
+	//levels: boss prizes, gifts, heirlooms. Saves load through upgrade(), so old ones with a level come back at +0
+	@Override
+	public Item level( int value ){
+		return super.level(levelCap > 0 ? value : 0);
+	}
+
+	@Override
+	public Item upgrade(){
+		return levelCap > 0 ? super.upgrade() : this;
+	}
+
+	@Override
+	public Item degrade(){
+		return levelCap > 0 ? super.degrade() : this;
 	}
 
 	protected void spendCharge(){

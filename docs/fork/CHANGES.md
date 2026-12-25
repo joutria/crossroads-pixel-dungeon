@@ -46,6 +46,10 @@ below says that a system has a hook in an SPD file, that hook goes through one o
   Hand of Midas), plus the Potion of Might, Scroll of Magical Infusion, Stunning and Blinding enchantments,
   Well of Transmutation, pressure (meter under the health bar, `fork/hero/PressureBar.java`), day/night, Wand Guard, Glow Worm, YAPD floor feelings, water-aware
   potions, stealth by light plus the Lantern, enemies that use terrain, and relics to bless gear (max 3).
+  Artifacts that can't level (`levelCap` 0, the right Eye of the Elder) stay at +0 whatever gives them levels
+  (`DarkestArtifact.level/upgrade/degrade`; old saves load at +0), and `Artifact.visiblyUpgraded` shows no level for them.
+  With the Eye of Newt carried, whatever an Elder's eye hits stays sensed for 4 turns per tile of the trinket's mind
+  vision (`ElderEyes.newtMark`, Talisman of Foresight's awareness buff).
 - **Quests and NPCs** (`fork/quests/`): Sister Ash (blessings paid with relics, free one per quest),
   the Hunter (bounties on marked champions), a chained Prisoner who becomes an ally, a Lost Adventurer to
   escort, a Wandering Alchemist, the Echo of your last fallen hero, and the Chronicler. Quests are listed in
@@ -62,6 +66,10 @@ below says that a system has a hook in an SPD file, that hook goes through one o
   second shrine) and `QuestPiece.scatter` (three things to find on the floor; the Ward, the Veil, and the Hunter's 2nd and 4th bounties,
   whose beast appears at the last one). `QuestLog.target` words the journal's step. `fork/story/Rumors.java` adds one line to a greeting:
   the last boss beaten, or a friend of the speaker you helped. Store keys: `<quest>_left`, `<quest>_group`, `rumor_*`.
+- **Pieces always within reach** (v2.1.3): `QuestPiece.pieceCell` picks among every cell walkable from the stairs
+  (`Placement.reachable`), away from the giver if it can, never behind a locked or hidden door. The Veil's shards of light
+  glow and are revealed on the map. Talking to the Ward's or the Veil's giver while the errand is open calls
+  `QuestPiece.recover`, which moves pieces lying out of reach and brings back missing ones.
 - **Bestiary knowledge** (`fork/ForkBestiary.java`): stats at 5 kills, weaknesses and immunities at 15,
   relic drop chance at 30.
 - **Oaths** (`fork/oaths/`): an altar at the start of each region offers 3 oaths; keep one until the
@@ -450,6 +458,11 @@ Code in `fork/alchemy/`, switch ALCHEMY (Items). Works in runs already in progre
 - `fork/items/bags/TokenPouch`, switch TOKEN_POUCH (Items): given in `ForkHooks.levelSwitched`, so old runs get it too.
   A new kind of token only needs to be added to `TokenPouch.holds` (check that `capacity` is still enough). It is always
   the last bag of `Belongings.getBags`. Never given inside the Imp's vault or while the inventory is lost.
+- The other bags grow by the same 20 slots (asked by Jose 2026-12-25): the potion, scroll, seed and wand bags hold
+  `19 + ForkHooks.extraBackpackSlots()` (one-line hooks in their `capacity`), and the token pouch as much, never under its
+  20. With the bag's own slot that is 40, like the backpack, so `WndBag.fitSlots` lays out every tab the same
+  (`ForkUi.mostBagSlots` also counts a bag left over-full when the switch goes off) and `InventoryPane` grows for any bag
+  (`ForkUi.bagSlots`). Bags still weigh nothing for `Burden`.
 
 ## Recycling gear and moving enchantments (asked by Jose 2026-12-22)
 - Alchemy `ForkRecipes.MeltPiece`: one melee weapon or armor (not worn, not cursed, not class armor, unique,

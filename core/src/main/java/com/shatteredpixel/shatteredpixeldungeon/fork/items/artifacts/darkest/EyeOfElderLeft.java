@@ -93,6 +93,6 @@ public class EyeOfElderLeft extends DarkestArtifact {
 	public String desc() {
 		String desc = Messages.get(this, "desc");
 		if (isIdentified()) desc += "\n\n" + Messages.get(this, "stats", minDmg(), maxDmg());
-		return desc + "\n\n" + Messages.get(ElderEyes.class, "pair");
+		return desc + "\n\n" + Messages.get(ElderEyes.class, "pair") + "\n\n" + ElderEyes.newtDesc();
 	}
 }

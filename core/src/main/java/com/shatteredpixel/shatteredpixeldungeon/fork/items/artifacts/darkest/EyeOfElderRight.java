@@ -91,6 +91,7 @@ public class EyeOfElderRight extends DarkestArtifact {
 
 	@Override
 	public String desc() {
-		return Messages.get(this, "desc", GAZE_TURNS) + "\n\n" + Messages.get(ElderEyes.class, "pair");
+		return Messages.get(this, "desc", GAZE_TURNS) + "\n\n" + Messages.get(ElderEyes.class, "pair")
+				+ "\n\n" + ElderEyes.newtDesc();
 	}
 }

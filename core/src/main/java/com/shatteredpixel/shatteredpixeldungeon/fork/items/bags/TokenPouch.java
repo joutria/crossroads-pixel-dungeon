@@ -28,6 +28,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LostInventory;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoShard;
 import com.shatteredpixel.shatteredpixeldungeon.fork.fate.EnchantEssence;
@@ -67,10 +68,11 @@ public class TokenPouch extends Bag {
 		return holds(item) && super.canHold(item);
 	}
 
-	//room for every gem of every grade and the stacking tokens; what does not fit stays in the backpack
+	//room for every gem of every grade and the stacking tokens; what does not fit stays in the backpack.
+	//With the bigger backpack it is as big as the other bags
 	@Override
 	public int capacity(){
-		return 20;
+		return Math.max(20, 19 + ForkHooks.extraBackpackSlots());
 	}
 
 	//it comes for free with every hero, so it can't be left behind or sold

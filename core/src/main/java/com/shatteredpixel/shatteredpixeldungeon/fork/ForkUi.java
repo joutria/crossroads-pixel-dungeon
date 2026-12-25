@@ -359,6 +359,20 @@ public class ForkUi {
 		return Burden.slots(Dungeon.hero);
 	}
 
+	//InventoryPane: slots in use in this bag. Another bag's window starts with the bag itself
+	public static int bagSlots( Bag bag ){
+		if (bag == Dungeon.hero.belongings.backpack) return backpackSlots();
+		return 1 + bag.items.size();
+	}
+
+	//WndBag: the most slots in use in any bag, so that every tab fits in the same window. More items than slots happen
+	//when the bigger backpack is switched off during a run
+	public static int mostBagSlots(){
+		int most = backpackSlots();
+		for (Bag bag : Dungeon.hero.belongings.getBags()) most = Math.max(most, bagSlots(bag));
+		return most;
+	}
+
 	//InventoryPane and WndBag: the token pouch
 	public static boolean hasBagIcon( Bag bag ){
 		return bag instanceof TokenPouch;

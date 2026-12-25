@@ -56,6 +56,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.living.Living;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestNPC;
 import com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions;
+import com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skill;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfHealing;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
@@ -759,13 +760,20 @@ public class NodItems {
 		}
 	}
 
-	public static class WarCry extends Gadget {
+	/** Learnt from the three word walls: an ability the hero knows, not an item (fork/skills). Old saves that
+	 * hold it in the backpack hand it over to the hero's abilities when they load (Skill.collect). */
+	public static class WarCry extends Skill {
 
 		public static final int REST = 80, RANGE = 5;
 
 		{
 			image = ItemSpriteSheet.NOD_SHOUT;
 			usesTargeting = true;
+		}
+
+		@Override
+		public int restAfterUse(){
+			return REST;
 		}
 
 		@Override
@@ -793,8 +801,7 @@ public class NodItems {
 				if (push.dist > 0) WandOfBlastWave.throwChar(ch, push, 4, true, true, hero);
 			}
 			Invisibility.dispel(hero);
-			rest = REST;
-			updateQuickslot();
+			rested();
 			hero.sprite.zap(target);
 			hero.spendAndNext(1f);
 		}

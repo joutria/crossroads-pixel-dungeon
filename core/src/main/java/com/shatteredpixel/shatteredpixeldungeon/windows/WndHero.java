@@ -434,7 +434,7 @@ public class WndHero extends WndTabbed {
 			protected boolean onClick ( float x, float y ) {
 				if (inside( x, y )) {
 					Sample.INSTANCE.play( Assets.Sounds.CLICK );
-					GameScene.show(new WndInfoBuff(buff));
+					GameScene.show(com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi.buffWindow(buff)); //fork: the abilities icon lists them
 					return true;
 				} else {
 					return false;

@@ -552,6 +552,11 @@ public class ForkHooks {
 		ForkQuests.reset();
 	}
 
+	//Belongings.contains: learned abilities count as the hero's, though they are in no bag
+	public static boolean knows( Hero hero, Item item ){
+		return com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skills.knows(hero, item);
+	}
+
 	//Dungeon.loadGame, once there is a hero: a scroll or potion whose choice was never made
 	public static void heroLoaded(){
 		PendingUse.giveBack();

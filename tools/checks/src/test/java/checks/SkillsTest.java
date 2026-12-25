@@ -90,10 +90,10 @@ public class SkillsTest {
 	//the third word wall teaches the shout: nothing falls on the floor
 	@Test
 	public void theWordWallsTeachTheShout() throws Exception {
-		int heaps = Dungeon.level.heaps.size();
+		int heaps = Dungeon.level.heaps.valueList().size();
 		Nods.win(Nods.Nod.SHOUT, Dungeon.hero.pos);
 		Assert.assertNotNull("the shout was not learnt", Skills.get(Dungeon.hero, NodItems.WarCry.class));
-		Assert.assertEquals("the shout fell on the floor", heaps, Dungeon.level.heaps.size());
+		Assert.assertEquals("the shout fell on the floor", heaps, Dungeon.level.heaps.valueList().size());
 		for (Heap h : Dungeon.level.heaps.valueList()){
 			for (Item i : h.items) Assert.assertFalse("an ability lies on the floor", i instanceof Skill);
 		}

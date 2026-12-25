@@ -31,6 +31,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ElmoParticle;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag;
@@ -139,6 +140,11 @@ public class UnstableSpellbook extends Artifact {
 
 	public void doReadEffect(Hero hero){
 		charge--;
+
+		if (ForkHooks.spellbookCastsStolen(this, hero)){ //fork: a spellbook it ate
+			updateQuickslot();
+			return;
+		}
 
 		Scroll scroll;
 		do {
@@ -317,7 +323,7 @@ public class UnstableSpellbook extends Artifact {
 			desc += "\n\n" + Messages.get(this, "desc_empowered");
 		}
 
-		return desc;
+		return desc + ForkHooks.spellbookDesc(this); //fork: the spellbooks it ate
 	}
 
 	private static final String SCROLLS =   "scrolls";

@@ -46,12 +46,25 @@ public class AmuletVoice {
 	public static void arrive(){
 		if (Statistics.amuletObtained || Rush.in() || Tutorial.in()) return;
 		if (Dungeon.branch != 0 && !ForkRegions.inRegion()) return;
-		int stage = stage(ForkRegions.on() ? FLOORS : SPD_FLOORS, ForkRegions.displayDepth());
+		int stage = stage(ForkRegions.on() ? FLOORS : SPD_FLOORS, ForkRegions.displayDepth() + nearer());
 		if (stage <= ForkQuests.get(KEY)) return;
 		//a run that was already deep hears only the newest line
 		ForkQuests.set(KEY, stage);
 		GLog.w(Messages.get(AmuletVoice.class, "speaks" + stage, txt("voice" + stage + "_" + hero())));
 		Sample.INSTANCE.play(Assets.Sounds.GHOST, 0.5f, 0.7f);
+	}
+
+	//what you look at looks back: each glimpse of the Talisman of Foresight and the Crystal Ball draws the voice nearer.
+	//Every two glimpses it speaks one floor sooner, up to five floors
+	private static final String PULL = "amulet_pull";
+	public static final int MAX_NEARER = 5;
+
+	public static void drawNearer(){
+		ForkQuests.add(PULL, 1);
+	}
+
+	public static int nearer(){
+		return Math.min(MAX_NEARER, ForkQuests.get(PULL) / 2);
 	}
 
 	private static int stage( int[] floors, int floor ){

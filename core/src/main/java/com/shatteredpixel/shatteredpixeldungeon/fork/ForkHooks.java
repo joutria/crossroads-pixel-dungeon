@@ -86,6 +86,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.fate.Uniques;
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.Burden;
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.CombatStyle;
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.DayNight;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.books.BorrowedSpells;
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.Lantern;
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.Pressure;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.Extras;
@@ -153,6 +154,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.zones.GasControlRoom;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.LavaWalk;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
+import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.UnstableSpellbook;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.KindOfWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.Recipe;
@@ -241,6 +243,16 @@ public class ForkHooks {
 	public static void hourglassTurnsSky( Hero hero ){
 		DayNight.turnSky(hero);
 		hero.spendAndNext(1f);
+	}
+
+	//UnstableSpellbook.doReadEffect: true if it cast a spell from a spellbook it ate instead of reading a scroll
+	public static boolean spellbookCastsStolen( UnstableSpellbook book, Hero hero ){
+		return BorrowedSpells.castStolen(book, hero);
+	}
+
+	//UnstableSpellbook.desc
+	public static String spellbookDesc( Item book ){
+		return BorrowedSpells.desc(book);
 	}
 
 	//Hero.actPickUp, before the item is picked up: returns what is picked up instead (the Midas set turns food to gold)
@@ -510,6 +522,7 @@ public class ForkHooks {
 		Relic.store(item, bundle);
 		CupOfSuffering.store(item, bundle);
 		BrokenShackle.store(item, bundle);
+		BorrowedSpells.store(item, bundle);
 		Gem.store(item, bundle);
 		Heirloom.store(item, bundle);
 	}
@@ -518,6 +531,7 @@ public class ForkHooks {
 		Relic.restore(item, bundle);
 		CupOfSuffering.restore(item, bundle);
 		BrokenShackle.restore(item, bundle);
+		BorrowedSpells.restore(item, bundle);
 		Gem.restore(item, bundle);
 		Heirloom.restore(item, bundle);
 	}

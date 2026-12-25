@@ -30,6 +30,9 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.fork.story.AmuletVoice;
+import com.shatteredpixel.shatteredpixeldungeon.fork.hero.Pressure;
+import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.TalismanOfForesight;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.IlsaCompass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Flare;
@@ -125,6 +128,11 @@ public class ForkTrinkets {
 		static float items( int lvl ){ return 15 + 15 * lvl; }
 		static float floor( int lvl ){ return 3 + 3 * lvl; }
 		@Override protected float[] effect( int lvl ){ return new float[]{ items(lvl), floor(lvl) }; }
+		@Override
+		public String statsDesc(){
+			boolean on = Dungeon.hero != null && Dungeon.hero.belongings != null && glimpses(Dungeon.hero);
+			return super.statsDesc() + "\n\n" + Messages.get(CrystalBall.class, on ? "glimpse_on" : "glimpse_hint", GLIMPSE_RADIUS);
+		}
 	}
 
 	public static class BrokenGlass extends ForkTrinket {
@@ -297,6 +305,7 @@ public class ForkTrinkets {
 		IlsaCompass.point(hero);
 		int b = level(CrystalBall.class);
 		if (b < 0) return;
+		glimpse(hero);
 		if (roll(CrystalBall.items(b))){
 			GLog.p(Messages.get(CrystalBall.class, "items"));
 			XRay.reveal(hero);
@@ -311,6 +320,42 @@ public class ForkTrinkets {
 			}
 			GameScene.updateFog();
 		}
+	}
+
+	//------------------------------------------------------------------
+	// seeing and being seen: the Crystal Ball and the Talisman of Foresight carried together
+
+	public static final int GLIMPSE_RADIUS = 4, GLIMPSE_TURNS = 10;
+	public static final float GLIMPSE_PRESSURE = 4f;
+
+	public static boolean glimpses( Hero hero ){
+		if (level(CrystalBall.class) < 0) return false;
+		TalismanOfForesight t = hero.belongings.getItem(TalismanOfForesight.class);
+		return t != null && !t.cursed;
+	}
+
+	//the first time on a floor: a glimpse of what waits around the stairs down, creatures included. What you look at
+	//looks back: Pressure rises and the Amulet's voice comes nearer
+	private static void glimpse( Hero hero ){
+		if (!glimpses(hero)) return;
+		LevelTransition exit = Dungeon.level.getTransition(LevelTransition.Type.REGULAR_EXIT);
+		if (exit == null) return;
+		Level level = Dungeon.level;
+		int stairs = exit.cell();
+		for (int i = 0; i < level.length(); i++){
+			if (level.discoverable[i] && level.distance(i, stairs) <= GLIMPSE_RADIUS) level.mapped[i] = true;
+		}
+		for (Mob m : level.mobs){
+			if (m.alignment == Char.Alignment.ENEMY && level.distance(m.pos, stairs) <= GLIMPSE_RADIUS){
+				Buff.append(hero, TalismanOfForesight.CharAwareness.class, GLIMPSE_TURNS).charID = m.id();
+			}
+		}
+		Pressure p = Pressure.get(hero);
+		if (p != null) p.add(GLIMPSE_PRESSURE);
+		AmuletVoice.drawNearer();
+		Dungeon.observe();
+		GameScene.updateFog();
+		GLog.w(Messages.get(CrystalBall.class, "glimpse"));
 	}
 
 	private static void showExit( Hero hero ){
@@ -336,6 +381,11 @@ public class ForkTrinkets {
 		if (l < 0) return chance;
 		if (!door && reforged(BrokenGlass.class)) return chance;
 		return door ? Math.max(chance, BrokenGlass.doors(l) / 100f) : Math.min(chance, BrokenGlass.traps(l) / 100f);
+	}
+
+	//DwarfVault: the suspicious key opens the dwarves' sealed vaults
+	public static boolean hasSuspiciousKey(){
+		return level(SuspiciousKey.class) >= 0;
 	}
 
 	//SecretRoom.secretsForFloor

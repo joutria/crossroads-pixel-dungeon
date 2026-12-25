@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.underground;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.DwarfVault;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.levels.painters.Painter;
@@ -81,6 +82,9 @@ public class CitadelRoom extends StandardRoom {
 			Painter.set(level, left + 4, bottom - 4, Terrain.STATUE_SP);
 			Painter.set(level, right - 4, bottom - 4, Terrain.STATUE_SP);
 		}
+
+		//the vault the dwarves who fled Rodney sealed with frost, in the middle of the hall
+		DwarfVault.place(level, level.pointToCell(new Point(cx, cy)));
 	}
 
 	//a bridge over the moat and an opening in the keep's wall, with a lamp on each side of it

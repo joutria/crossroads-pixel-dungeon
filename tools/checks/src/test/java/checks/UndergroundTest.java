@@ -8,6 +8,8 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings.Feature;
 import com.shatteredpixel.shatteredpixeldungeon.fork.underground.CitadelRoom;
+import com.watabou.utils.Point;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.DwarfVault;
 import com.shatteredpixel.shatteredpixeldungeon.fork.underground.NestRoom;
 import com.shatteredpixel.shatteredpixeldungeon.fork.underground.Waterfall;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
@@ -66,6 +68,14 @@ public class UndergroundTest {
 						if (r instanceof NestRoom) nests++; else keeps++;
 						for (Room.Door d : r.connected.values()){
 							if (!reached[level.pointToCell(d)]) faults.add("a door of a " + r.getClass().getSimpleName() + " can't be reached on " + where);
+						}
+						//v2.3.2: the frozen vault stands in the middle of the keep's hall, where it can be reached
+						if (r instanceof CitadelRoom){
+							int center = level.pointToCell(new Point((r.left + r.right) / 2, (r.top + r.bottom) / 2));
+							boolean vault = false;
+							for (Mob m : level.mobs) if (m instanceof DwarfVault && m.pos == center) vault = true;
+							if (!vault) faults.add("a keep without its frozen vault on " + where);
+							if (!reached[center]) faults.add("a keep's frozen vault can't be reached on " + where);
 						}
 					}
 				}

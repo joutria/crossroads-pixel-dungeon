@@ -15,6 +15,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.Hol
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.RoseEnding;
 import com.shatteredpixel.shatteredpixeldungeon.fork.story.AmuletVoice;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Bard;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.SisterAsh;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose;
@@ -211,6 +212,8 @@ public class TextsTest {
 		//v2.3 items that join: lines put together while playing
 		for (int i = 0; i < 3; i++) text("sister ash rest " + i, Messages.get(SisterAsh.class, "rested_" + i));
 		text("bard verse rested", Messages.get(Bard.class, "verse_rested"));
+		text("quest dwarf exile", Messages.get(ForkQuests.class, "q_dwarf_exile"));
+		text("quest dwarf exile", Messages.get(ForkQuests.class, "q_dwarf_exile_desc"));
 		for (ForkProfile p : ForkProfile.values()){
 			text("profile " + p, Messages.get(ForkProfile.class, p.key));
 			text("profile " + p, Messages.get(ForkProfile.class, p.key + "_desc"));

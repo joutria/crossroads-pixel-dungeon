@@ -69,7 +69,10 @@ below says that a system has a hook in an SPD file, that hook goes through one o
 - **Pieces always within reach** (v2.1.3): `QuestPiece.pieceCell` picks among every cell walkable from the stairs
   (`Placement.reachable`), away from the giver if it can, never behind a locked or hidden door. The Veil's shards of light
   glow and are revealed on the map. Talking to the Ward's or the Veil's giver while the errand is open calls
-  `QuestPiece.recover`, which moves pieces lying out of reach and brings back missing ones.
+  `QuestPiece.recover`, which moves pieces lying out of reach and brings back missing ones. `QuestNPC.freeCell` (quest
+  givers, marked targets, mission items, echo portals, rivals...) and `ForkFloor.dropSomewhere` fall back to a cell the hero
+  can walk to, never to any free cell; `dropSomewhere` says when it found no room, so the heirloom waits for the next run.
+  The Soul Eater only eats plain loot: no keys, unique or quest items.
 - **Bestiary knowledge** (`fork/ForkBestiary.java`): stats at 5 kills, weaknesses and immunities at 15,
   relic drop chance at 30.
 - **Oaths** (`fork/oaths/`): an altar at the start of each region offers 3 oaths; keep one until the

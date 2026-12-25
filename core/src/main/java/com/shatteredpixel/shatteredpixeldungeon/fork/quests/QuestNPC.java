@@ -134,28 +134,48 @@ public abstract class QuestNPC extends NPC {
 	//finds a free cell for an NPC: passable, empty and away from the stairs
 	//and, if the floor allows it, where the hero can walk to and without getting in the way
 	public static int freeCell( Level level, int awayFrom, int minDist ){
-		for (int strict = 2; strict >= 0; strict--){
+		for (int strict = 2; strict >= 1; strict--){
 			int cell = freeCell(level, awayFrom, minDist, strict);
 			if (cell >= 0) return cell;
 		}
-		return -1;
+		//the random tries missed: every cell the hero can walk to, closer to awayFrom if it must be. It used to take any
+		//free cell here, also behind a locked or hidden door, which could leave a quest giver or a reward out of reach
+		int cell = walkableCell(level, awayFrom, minDist);
+		if (cell >= 0) return cell;
+		//a floor whose way in isn't known yet
+		return freeCell(level, awayFrom, minDist, 0);
 	}
 
 	private static int freeCell( Level level, int awayFrom, int minDist, int strict ){
 		for (int tries = 0; tries < 500; tries++){
 			int cell = com.watabou.utils.Random.Int(level.length());
-			if (!level.passable[cell] || level.solid[cell] || level.pit[cell] || level.avoid[cell]) continue;
-			if (level.findMob(cell) != null || level.heaps.get(cell) != null) continue;
-			if (onTransition(level, cell)) continue;
-			if (level.map[cell] == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.DOOR
-					|| level.map[cell] == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.OPEN_DOOR) continue;
-			if (awayFrom >= 0 && level.distance(cell, awayFrom) < minDist) continue;
-			if (level.plants.get(cell) != null || level.traps.get(cell) != null) continue;
-			if (strict > 0 && !Placement.good(level, cell)) continue;
-			if (strict > 1 && Placement.inSpecialRoom(level, cell)) continue;
-			return cell;
+			if (fits(level, cell, awayFrom, minDist, strict)) return cell;
 		}
 		return -1;
+	}
+
+	private static int walkableCell( Level level, int awayFrom, int minDist ){
+		for (int dist : new int[]{ minDist, minDist / 2, 0 }){
+			java.util.ArrayList<Integer> cells = new java.util.ArrayList<>();
+			for (int cell = 0; cell < level.length(); cell++){
+				if (fits(level, cell, awayFrom, dist, 1)) cells.add(cell);
+			}
+			if (!cells.isEmpty()) return com.watabou.utils.Random.element(cells);
+		}
+		return -1;
+	}
+
+	private static boolean fits( Level level, int cell, int awayFrom, int minDist, int strict ){
+		if (!level.passable[cell] || level.solid[cell] || level.pit[cell] || level.avoid[cell]) return false;
+		if (level.findMob(cell) != null || level.heaps.get(cell) != null) return false;
+		if (onTransition(level, cell)) return false;
+		if (level.map[cell] == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.DOOR
+				|| level.map[cell] == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.OPEN_DOOR) return false;
+		if (awayFrom >= 0 && level.distance(cell, awayFrom) < minDist) return false;
+		if (level.plants.get(cell) != null || level.traps.get(cell) != null) return false;
+		if (strict > 0 && !Placement.good(level, cell)) return false;
+		if (strict > 1 && Placement.inSpecialRoom(level, cell)) return false;
+		return true;
 	}
 
 	//like level.getTransition(cell) != null, but safe while the level is still being built

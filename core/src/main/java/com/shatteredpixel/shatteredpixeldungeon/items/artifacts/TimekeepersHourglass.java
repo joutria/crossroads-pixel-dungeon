@@ -33,6 +33,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicImmune;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Regeneration;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
@@ -114,11 +115,14 @@ public class TimekeepersHourglass extends Artifact {
 						new WndOptions(new ItemSprite(this),
 								Messages.titleCase(name()),
 								Messages.get(this, "prompt"),
-								Messages.get(this, "stasis"),
-								Messages.get(this, "freeze")) {
+								ForkHooks.hourglassOptions(charge >= chargeCap, Messages.get(this, "stasis"), Messages.get(this, "freeze"))) { //fork: choosing the hour
 							@Override
 							protected void onSelect(int index) {
-								if (index == 0) {
+								if (index == 2) { //fork: dawn or dusk, for all the charge
+									charge = 0;
+									updateQuickslot();
+									ForkHooks.hourglassTurnsSky(Dungeon.hero);
+								} else if (index == 0) {
 									GLog.i( Messages.get(TimekeepersHourglass.class, "onstasis") );
 									GameScene.flash(0x80FFFFFF);
 									Sample.INSTANCE.play(Assets.Sounds.TELEPORT);

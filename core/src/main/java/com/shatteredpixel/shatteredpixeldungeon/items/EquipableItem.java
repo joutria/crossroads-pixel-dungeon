@@ -26,6 +26,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicImmune;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Document;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -122,6 +123,8 @@ public abstract class EquipableItem extends Item {
 	public abstract boolean doEquip( Hero hero );
 
 	public boolean doUnequip( Hero hero, boolean collect, boolean single ) {
+
+		if (ForkHooks.staysOn(hero, this)) return false; //fork: a chalice that drank from the cup of suffering
 
 		if (cursed
 				&& hero.buff(MagicImmune.class) == null

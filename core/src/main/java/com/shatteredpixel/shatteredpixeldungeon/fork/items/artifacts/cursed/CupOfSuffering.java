@@ -27,11 +27,14 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.cursed;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicImmune;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.BloodParticle;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.Extras;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.DarkestArtifact;
+import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ChaliceOfBlood;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
@@ -39,10 +42,17 @@ import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
 
+import java.util.ArrayList;
+import java.util.WeakHashMap;
+
 /** From Cursed Pixel Dungeon: gathers the blood of what you wound, and gives it back as health. */
 public class CupOfSuffering extends DarkestArtifact {
 
 	private float blood = 0;
+	//once poured into a chalice of blood, the cup fills only from the hero's own wounds
+	private boolean poured = false;
+
+	public static final String AC_POUR = "POUR";
 
 	{
 		image = ItemSpriteSheet.FORK_CUP_SUFFERING;
@@ -80,7 +90,103 @@ public class CupOfSuffering extends DarkestArtifact {
 	public static void wounded( Hero hero, Char enemy, int damage ){
 		if (damage <= 0 || Char.hasProp(enemy, Char.Property.INORGANIC) || Char.hasProp(enemy, Char.Property.UNDEAD)) return;
 		CupOfSuffering cup = Extras.worn(hero, CupOfSuffering.class);
-		if (cup != null) cup.fill(Math.min(damage, enemy.HP) * cup.share() / 100f);
+		if (cup != null && !cup.poured) cup.fill(Math.min(damage, enemy.HP) * cup.share() / 100f);
+	}
+
+	//ForkHooks.heroDamaged: a cup that was poured into the chalice fills from the hero's own wounds
+	public static void ownWounds( Hero hero, int damage ){
+		if (damage <= 0) return;
+		CupOfSuffering cup = Extras.worn(hero, CupOfSuffering.class);
+		if (cup != null && cup.poured) cup.fill(damage * cup.share() / 100f);
+	}
+
+	//------------------------------------------------------------------
+	// pouring the cup: the blood pays the chalice of blood's next upgrade instead of the hero's health
+
+	private static ChaliceOfBlood chalice( Hero hero ){
+		for (Item i : new Item[]{ hero.belongings.artifact(), hero.belongings.misc() }){
+			if (i instanceof ChaliceOfBlood && !i.cursed && i.level() < ((ChaliceOfBlood) i).levelCap()) return (ChaliceOfBlood) i;
+		}
+		return null;
+	}
+
+	//what a prick of the chalice costs at a level, on average (ChaliceOfBlood's own numbers)
+	public static int prickCost( int lvl ){
+		int min = (int) Math.ceil(3 + 2.5f * (lvl * lvl));
+		int max = (int) Math.floor(7 + 3.5f * (lvl * lvl));
+		return (min + max) / 2;
+	}
+
+	@Override
+	public ArrayList<String> actions( Hero hero ){
+		ArrayList<String> actions = super.actions(hero);
+		if (isEquipped(hero) && blood >= 1 && chalice(hero) != null && hero.buff(MagicImmune.class) == null) actions.add(AC_POUR);
+		return actions;
+	}
+
+	@Override
+	public String actionName( String action, Hero hero ){
+		if (action.equals(AC_POUR)) return Messages.get(this, "ac_pour");
+		return super.actionName(action, hero);
+	}
+
+	@Override
+	public void execute( Hero hero, String action ){
+		super.execute(hero, action);
+		if (action.equals(AC_POUR)) pour(hero);
+	}
+
+	public boolean pour( Hero hero ){
+		ChaliceOfBlood chalice = chalice(hero);
+		if (chalice == null || !isEquipped(hero) || blood < 1) return false;
+		int cost = prickCost(chalice.level());
+		int rest = Math.max(0, cost - Math.round(blood));
+		if (rest >= hero.HP){
+			GLog.w(Messages.get(this, "pour_short", Math.round(blood), cost));
+			return false;
+		}
+		blood = Math.max(0, blood - cost);
+		poured = true;
+		fill(0);
+		if (rest > 0) hero.damage(rest, chalice);
+		chalice.upgrade();
+		bind(chalice);
+		if (hero.sprite != null){
+			hero.sprite.operate(hero.pos);
+			hero.sprite.emitter().burst(BloodParticle.BURST, 12);
+		}
+		Sample.INSTANCE.play(Assets.Sounds.CURSED);
+		GLog.n(Messages.get(this, "poured", chalice.name()));
+		hero.spendAndNext(1f);
+		updateQuickslot();
+		return true;
+	}
+
+	//a chalice that drank from the cup can't be taken off. Kept per item and saved with it through ForkHooks
+	private static final WeakHashMap<Item, Boolean> BOUND = new WeakHashMap<>();
+	private static final String BOUND_KEY = "fork_bloodbound";
+
+	public static void bind( Item item ){
+		BOUND.put(item, true);
+	}
+
+	public static boolean bound( Item item ){
+		return BOUND.containsKey(item);
+	}
+
+	public static void store( Item item, Bundle bundle ){
+		if (bound(item)) bundle.put(BOUND_KEY, true);
+	}
+
+	public static void restore( Item item, Bundle bundle ){
+		if (bundle.contains(BOUND_KEY) && bundle.getBoolean(BOUND_KEY)) bind(item);
+	}
+
+	//EquipableItem.doUnequip: true if the item stays on, as a cursed one does
+	public static boolean staysOn( Hero hero, Item item ){
+		if (!bound(item) || hero.buff(MagicImmune.class) != null || hero.belongings.lostInventory()) return false;
+		GLog.w(Messages.get(CupOfSuffering.class, "bound"));
+		return true;
 	}
 
 	@Override
@@ -108,18 +214,21 @@ public class CupOfSuffering extends DarkestArtifact {
 
 	@Override
 	public String desc(){
-		return Messages.get(this, "desc") + "\n\n" + Messages.get(this, "stats", Math.round(blood), room(), share());
+		String desc = Messages.get(this, "desc") + "\n\n" + Messages.get(this, "stats", Math.round(blood), room(), share());
+		return desc + "\n\n" + Messages.get(this, poured ? "desc_poured" : "desc_pour");
 	}
 
 	@Override
 	public void storeInBundle( Bundle bundle ){
 		super.storeInBundle(bundle);
 		bundle.put("blood", blood);
+		if (poured) bundle.put("poured", true);
 	}
 
 	@Override
 	public void restoreFromBundle( Bundle bundle ){
 		super.restoreFromBundle(bundle);
 		blood = bundle.getFloat("blood");
+		poured = bundle.getBoolean("poured");
 	}
 }

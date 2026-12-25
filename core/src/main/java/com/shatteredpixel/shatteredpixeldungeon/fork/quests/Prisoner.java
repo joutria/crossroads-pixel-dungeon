@@ -2,6 +2,8 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.quests;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.BrokenShackle;
+import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.DirectableAlly;
@@ -55,6 +57,9 @@ public class Prisoner extends QuestNPC {
 		sprite.killAndErase();
 		GameScene.add(ally);
 		ally.yell(Messages.get(Prisoner.class, "freed"));
+		//the shackle he wore stays behind
+		Heap shackle = Dungeon.level.drop(new BrokenShackle(), Dungeon.hero.pos);
+		if (shackle.sprite != null) shackle.sprite.drop();
 	}
 
 	//places the prisoner and two sleeping guards on a floor

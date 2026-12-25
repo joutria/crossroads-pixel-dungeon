@@ -55,6 +55,12 @@ below says that a system has a hook in an SPD file, that hook goes through one o
   and the eyes of the Elder work as one (`ElderEyes.whole`); Ilsa's compass (`fork/items/relics/IlsaCompass`, sold once
   by the Relic trader) points to pages and hidden doors and costs Pressure for finished maps; Sister Ash can lay a
   relic's owner to rest instead of blessing (+1 max health, up to 25 a run).
+  v2.3.1: the cloak of sheep used while invisible with the cloak of shadows worn sends the hunters to the sheep
+  (`CloakOfSheep.Ambush`, +50% on the next blow; beasts come for the hero); the cup of suffering can be poured into a
+  worn chalice of blood to pay its upgrade, binding it (`CupOfSuffering.staysOn`, hook in `EquipableItem.doUnequip`);
+  the freed prisoner leaves a broken shackle that forges into the ethereal chains (free pulls and rescue for friends, no
+  self-pull; hooks in `EtherealChains`); a full timekeeper's hourglass can bring dawn or dusk (`DayNight.turnSky`, the
+  shift is kept in ForkQuests; hook in the hourglass's options window).
 - **Quests and NPCs** (`fork/quests/`): Sister Ash (blessings paid with relics, free one per quest),
   the Hunter (bounties on marked champions), a chained Prisoner who becomes an ally, a Lost Adventurer to
   escort, a Wandering Alchemist, the Echo of your last fallen hero, and the Chronicler. Quests are listed in

@@ -2,6 +2,14 @@ package checks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
+import com.shatteredpixel.shatteredpixeldungeon.Statistics;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat;
+import com.shatteredpixel.shatteredpixeldungeon.fork.hero.DayNight;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.cursed.CupOfSuffering;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.BrokenShackle;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Prisoner;
+import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ChaliceOfBlood;
+import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.EtherealChains;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
@@ -147,5 +155,56 @@ public class ItemLinksTest {
 		for (int i = 0; i < SisterAsh.MAX_HEALTH_FROM_REST + 1; i++) SisterAsh.restOne(hero);
 		Assert.assertEquals("more max health than the cap", boost + SisterAsh.MAX_HEALTH_FROM_REST, hero.HTBoost);
 		Assert.assertEquals("not every relic was counted", SisterAsh.MAX_HEALTH_FROM_REST + 2, SisterAsh.rested());
+	}
+
+	//6: the cup's blood pays the chalice's upgrade, and the chalice stays on for good, also after loading
+	@Test
+	public void cupPoursIntoTheChalice() throws Exception {
+		Hero hero = Dungeon.hero;
+		hero.HT = hero.HP = 200;
+		CupOfSuffering cup = new CupOfSuffering();
+		cup.identify();
+		ChaliceOfBlood chalice = new ChaliceOfBlood();
+		chalice.identify();
+		hero.belongings.artifact = cup;
+		hero.belongings.misc = chalice;
+		cup.charge(hero, 50f);
+		Assert.assertTrue("the cup didn't pour", cup.pour(hero));
+		Assert.assertEquals("the chalice didn't level", 1, chalice.level());
+		Assert.assertEquals("the hero paid with health although the cup had the blood", 200, hero.HP);
+		Assert.assertTrue("the chalice isn't bound", CupOfSuffering.bound(chalice));
+		Assert.assertTrue("the bound chalice comes off", CupOfSuffering.staysOn(hero, chalice));
+		Assert.assertTrue("the bond is lost on loading", CupOfSuffering.bound(reload(chalice)));
+		Assert.assertFalse("a new chalice is bound", CupOfSuffering.bound(new ChaliceOfBlood()));
+		Bundle b = new Bundle();
+		cup.storeInBundle(b);
+		Assert.assertTrue("the cup forgot it was poured", b.getBoolean("poured"));
+	}
+
+	//7: the shackle forges into the chains: friends are pulled for free, the hero isn't dragged any more
+	@Test
+	public void shackleForgesIntoTheChains() throws Exception {
+		EtherealChains chains = carry(new EtherealChains());
+		carry(new BrokenShackle()).forge(Dungeon.hero);
+		Assert.assertTrue("the shackle isn't in the chains", BrokenShackle.shackled(chains));
+		Assert.assertNull("the shackle is still in the backpack", Dungeon.hero.belongings.getItem(BrokenShackle.class));
+		Assert.assertTrue("the shackle is lost on loading", BrokenShackle.shackled(reload(chains)));
+		Assert.assertEquals("a friend still costs charge", 0, BrokenShackle.pullCost(chains, new Prisoner.Ally(), 3));
+		Assert.assertEquals("an enemy is pulled for free", 3, BrokenShackle.pullCost(chains, new Rat(), 3));
+		Assert.assertTrue("the chains still drag the hero", BrokenShackle.holdsHeroBack(chains));
+		Assert.assertFalse("plain chains hold the hero back", BrokenShackle.holdsHeroBack(new EtherealChains()));
+	}
+
+	//8: the hourglass turns the sky to dusk by day and to dawn by night, and the run keeps the new hour
+	@Test
+	public void hourglassTurnsTheSky(){
+		Statistics.duration = 100;
+		Assert.assertEquals(DayNight.Phase.DAY, DayNight.phase());
+		DayNight.turnSky(Dungeon.hero);
+		Assert.assertNotEquals("dusk didn't fall", DayNight.Phase.DAY, DayNight.phase());
+		DayNight.turnSky(Dungeon.hero);
+		Assert.assertEquals("dawn didn't break", DayNight.Phase.DAY, DayNight.phase());
+		Statistics.duration += 10;
+		Assert.assertEquals("the new hour didn't last", DayNight.Phase.DAY, DayNight.phase());
 	}
 }

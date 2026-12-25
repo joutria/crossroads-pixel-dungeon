@@ -11,6 +11,8 @@ deja vieja, el mismo PR la actualiza.
 | Regiones, pisos, jefes o enemigos (también su vida o su debilidad) | "El descenso", la tabla de regiones y "El Abismo" |
 | Zonas opcionales, cómo se abren o el mapa de rutas | "Caminos alternos" |
 | Gemas, equipo, recetas de alquimia, conjuntos, bastones, varitas, bombas, armas o artefactos | "Equipo y objetos" |
+| Lo que hacen dos objetos al llevarlos juntos | "Objetos que se unen" |
+| El aspecto de los pisos o sus salas | "Excavados en la roca" |
 | Mascotas, órdenes, mercenarios o NPC | "Mascotas y aliados" y "Personajes" |
 | Elementos, clima, presión, juramentos, fama, maestrías o bestiario | "Una mazmorra viva" |
 | Medallas o sus constelaciones | "Medallas" |

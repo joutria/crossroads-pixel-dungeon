@@ -26,6 +26,7 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.items.gear;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.MidasSet;
 import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
@@ -40,11 +41,17 @@ public class MidasShield extends Shield {
 		return effect(20, 50, lvl);
 	}
 
+	@Override
+	protected String effectText( int lvl ){
+		return super.effectText(lvl) + "\n\n" + MidasSet.desc();
+	}
+
 	//Gear.mobDied
 	static void killed( Mob mob, float chance ){
 		if (mob.EXP <= 0 || Random.Float(100) >= chance) return;
 		int depth = Dungeon.scalingDepth();
-		Heap heap = Dungeon.level.drop(new Gold(Random.IntRange(5 + depth, 10 + 3 * depth)), mob.pos);
+		int gold = Math.round(Random.IntRange(5 + depth, 10 + 3 * depth) * MidasSet.shieldMulti(Dungeon.hero));
+		Heap heap = Dungeon.level.drop(new Gold(gold), mob.pos);
 		if (heap.sprite != null) heap.sprite.drop();
 	}
 }

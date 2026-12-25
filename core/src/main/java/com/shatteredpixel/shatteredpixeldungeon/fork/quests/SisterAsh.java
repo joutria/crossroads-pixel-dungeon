@@ -1,8 +1,11 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.quests;
 
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.fork.cutscene.StoryScene;
+import com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.Relic;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
@@ -11,6 +14,7 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndBag;
+import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
 
 /**
@@ -56,15 +60,22 @@ public class SisterAsh extends QuestNPC {
 		ForkQuests.set("ash_met", 1);
 		String questOpt = q == 0 ? txt("opt_quest") : (q == 1 ? txt("opt_quest_active") : null);
 		final boolean hasQuest = questOpt != null;
-		String[] options = hasQuest
-				? new String[]{ txt("opt_bless"), questOpt, txt("opt_bye") }
-				: new String[]{ txt("opt_bless"), txt("opt_bye") };
+		//a relic can also go to her instead of into a blessing: she lays its owner to rest
+		final boolean canRest = Relic.carried(Dungeon.hero) >= 1;
+		java.util.ArrayList<String> opts = new java.util.ArrayList<>();
+		opts.add(txt("opt_bless"));
+		opts.add(txt("opt_rest"));
+		if (hasQuest) opts.add(questOpt);
+		opts.add(txt("opt_bye"));
+		onlyIf(true, canRest);
 		ask(text, new OptionHandler() {
 			@Override
 			public void onPick( int index ) {
 				if (index == 0){
 					GameScene.selectItem(selector);
-				} else if (index == 1 && hasQuest){
+				} else if (index == 1){
+					layToRest();
+				} else if (index == 2 && hasQuest){
 					if (q == 0){
 						//the second shrine is defended from everyone who comes to it
 						if (visit == 2 ? QuestMark.markGroup(questKey(), pos, 3)
@@ -80,7 +91,38 @@ public class SisterAsh extends QuestNPC {
 					}
 				}
 			}
-		}, options);
+		}, opts.toArray(new String[0]));
+	}
+
+	//relics laid to rest this run, and how many of them still raise max health
+	public static final String RESTED = "ash_rested";
+	public static final int MAX_HEALTH_FROM_REST = 25;
+
+	public static int rested(){
+		return ForkQuests.get(RESTED);
+	}
+
+	//one relic: its owner is put to rest. Fame, a verse for the Bard, and +1 max health (up to 25 a run)
+	public static void restOne( Hero hero ){
+		if (!Relic.spend(hero, 1)) return;
+		ForkQuests.add(RESTED, 1);
+		if (rested() <= MAX_HEALTH_FROM_REST){
+			hero.HTBoost++;
+			hero.updateHT(true);
+		}
+		Fame.gain(1);
+	}
+
+	private void layToRest(){
+		Hero hero = Dungeon.hero;
+		if (Relic.carried(hero) < 1){
+			GLog.w(Messages.get(SisterAsh.class, "not_enough", 1));
+			return;
+		}
+		restOne(hero);
+		if (hero.sprite != null) hero.sprite.emitter().burst(Speck.factory(Speck.LIGHT), 6);
+		Sample.INSTANCE.play(Assets.Sounds.CHARMS);
+		say(rested() > MAX_HEALTH_FROM_REST ? "rested_calm" : "rested_" + (rested() % 3), rested());
 	}
 
 	private final WndBag.ItemSelector selector = new WndBag.ItemSelector() {

@@ -31,6 +31,7 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.audio.Sample;
+import com.watabou.utils.Bundle;
 
 /**
  * Darkest PD's Gold Plated Statue: invest gold into it to level it up.
@@ -42,6 +43,13 @@ public class GoldPlatedStatue extends DarkestArtifact {
 		image = ItemSpriteSheet.DARKEST_GOLD_STATUE;
 		levelCap = 10;
 		chargeCap = 0;
+	}
+
+	//gold the statue holds itself, put in by the Hand of Midas when the set is linked (MidasSet)
+	int hoard = 0;
+
+	public int hoard(){
+		return hoard;
 	}
 
 	@Override
@@ -69,7 +77,7 @@ public class GoldPlatedStatue extends DarkestArtifact {
 			GLog.i( Messages.get(this, "maxed") );
 			return false;
 		}
-		if (Dungeon.gold < investCost()){
+		if (MidasSet.wealth(hero) < investCost()){
 			GLog.w( Messages.get(CrackedCoin.class, "no_gold") );
 			return false;
 		}
@@ -78,7 +86,8 @@ public class GoldPlatedStatue extends DarkestArtifact {
 
 	@Override
 	protected boolean use( Hero hero, Integer cell ) {
-		Dungeon.gold -= investCost();
+		int cost = investCost();
+		if (!MidasSet.pay(hero, cost)) return false;
 		upgrade();
 		Sample.INSTANCE.play(Assets.Sounds.GOLD);
 		GLog.p( Messages.get(this, "invested", bonusPercent()) );
@@ -105,6 +114,21 @@ public class GoldPlatedStatue extends DarkestArtifact {
 	public String desc() {
 		String desc = Messages.get(this, "desc");
 		if (isIdentified()) desc += "\n\n" + Messages.get(this, "stats", bonusPercent(), investCost());
-		return desc;
+		if (hoard > 0) desc += "\n\n" + Messages.get(this, "hoard", hoard);
+		return desc + "\n\n" + MidasSet.desc();
+	}
+
+	private static final String HOARD = "hoard";
+
+	@Override
+	public void storeInBundle( Bundle bundle ) {
+		super.storeInBundle(bundle);
+		if (hoard > 0) bundle.put(HOARD, hoard);
+	}
+
+	@Override
+	public void restoreFromBundle( Bundle bundle ) {
+		super.restoreFromBundle(bundle);
+		hoard = bundle.getInt(HOARD);
 	}
 }

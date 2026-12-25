@@ -250,6 +250,7 @@ public class WndDevItems extends Window {
 
 		add(out, "cat_fork", new ArrayList<Class<?>>(Arrays.asList(
 				EyesOfElder.class, HollowRose.class, PotionOfMight.class, ScrollOfMagicalInfusion.class, Relic.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.IlsaCompass.class,
 				Lantern.class, CeremonialDagger.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoShard.class)));
 

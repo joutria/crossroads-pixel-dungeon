@@ -80,17 +80,20 @@ public class EyesOfElder extends DarkestArtifact {
 		} else if (roll < 80) {
 			hero.sprite.zap(cell);
 			ElderEyes.gaze(target, 8 + level());
+			ElderEyes.handFollows(hero, target);
 		} else {
 			hero.sprite.zap(cell);
 			ElderEyes.gaze(target, 4);
 			ElderEyes.cripple(target, 6 + level());
+			ElderEyes.handFollows(hero, target);
 		}
+		ElderEyes.mayActAlone(hero);
 		hero.spendAndNext(1f);
 		return true;
 	}
 
 	@Override
 	public String desc() {
-		return Messages.get(this, "desc", deathChance()) + "\n\n" + ElderEyes.newtDesc();
+		return Messages.get(this, "desc", deathChance()) + "\n\n" + ElderEyes.newtDesc() + "\n\n" + ElderEyes.wholeDesc();
 	}
 }

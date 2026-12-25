@@ -30,6 +30,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.IlsaCompass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Flare;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
@@ -291,7 +292,9 @@ public class ForkTrinkets {
 	//Extras.floorEntered: the first time on a floor
 	public static void newFloor( Hero hero ){
 		int c = level(MagicalCompass.class);
-		if (c >= 0 && roll(MagicalCompass.chance(c))) showExit(hero);
+		//Ilsa's compass steadies the needle: the exit is always shown
+		if (c >= 0 && (IlsaCompass.carried(hero) || roll(MagicalCompass.chance(c)))) showExit(hero);
+		IlsaCompass.point(hero);
 		int b = level(CrystalBall.class);
 		if (b < 0) return;
 		if (roll(CrystalBall.items(b))){

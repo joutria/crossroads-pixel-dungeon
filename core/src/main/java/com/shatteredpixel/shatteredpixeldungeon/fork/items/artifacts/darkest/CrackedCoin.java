@@ -111,7 +111,7 @@ public class CrackedCoin extends DarkestArtifact {
 
 	@Override
 	protected boolean canUse( Hero hero ) {
-		if (Dungeon.gold < zapCost()){
+		if (MidasSet.wealth(hero) < zapCost()){
 			GLog.w( Messages.get(this, "no_gold") );
 			return false;
 		}
@@ -127,12 +127,11 @@ public class CrackedCoin extends DarkestArtifact {
 	public void execute( Hero hero, String action ) {
 		super.execute(hero, action);
 		if (action.equals(AC_SHIELD) && isEquipped(hero) && !cursed && hero.buff(MagicImmune.class) == null){
-			if (Dungeon.gold < shieldCost()){
+			if (!MidasSet.pay(hero, shieldCost())){
 				GLog.w( Messages.get(this, "no_gold") );
 				QuickSlotButton.cancel();
 				return;
 			}
-			Dungeon.gold -= shieldCost();
 			Buff.affect(hero, Barrier.class).setShield(shieldAmount());
 			hero.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(shieldAmount()));
 			Sample.INSTANCE.play(Assets.Sounds.GOLD);
@@ -148,7 +147,10 @@ public class CrackedCoin extends DarkestArtifact {
 			GLog.w( Messages.get(this, "bad_target") );
 			return false;
 		}
-		Dungeon.gold -= zapCost();
+		if (!MidasSet.pay(hero, zapCost())){
+			GLog.w( Messages.get(this, "no_gold") );
+			return false;
+		}
 		hero.sprite.zap(cell);
 		hero.sprite.parent.addToFront( new Lightning( hero.pos, cell, null ) );
 		Sample.INSTANCE.play( Assets.Sounds.LIGHTNING );
@@ -164,6 +166,6 @@ public class CrackedCoin extends DarkestArtifact {
 		String desc = Messages.get(this, "desc");
 		if (isIdentified()) desc += "\n\n" + Messages.get(this, "stats",
 				zapCost(), minDmg(), maxDmg(), shieldCost(), shieldAmount());
-		return desc;
+		return desc + "\n\n" + MidasSet.desc();
 	}
 }

@@ -28,6 +28,24 @@ P
 )
     [ -n "$at" ] && { say "press $1 ($at)"; tap "$at" 3; return 0; }; sleep 2
   done; return 1; }
+button(){ #taps a red button of the game window on top, found by its color: last, before-last, or middle (the first below the middle of the screen)
+  local at; adb exec-out screencap -p > "$w/s.png"
+  at=$(python3 - "$w/s.png" "$1" <<'P'
+import sys
+from PIL import Image
+im = Image.open(sys.argv[1]).convert("RGB"); rows = []; start = None
+for y in range(im.height + 1):
+    red = y < im.height and all(r > 90 and r > 2.2 * g and r > 2.2 * b for r, g, b in (im.getpixel((x, y)) for x in (152, 158, 164)))
+    if red and start is None: start = y
+    if not red and start is not None:
+        if y - start > 70: rows.append((start + y) // 2)
+        start = None
+print("  red buttons:", rows, file=sys.stderr)
+pick = {"last": rows[-1:], "before-last": rows[-2:-1], "middle": [r for r in rows if r > im.height // 2][:1]}[sys.argv[2]]
+if pick: print(540, pick[0])
+P
+)
+  [ -n "$at" ] && tap "$at" "${2:-2}" || fail "no $1 button"; }
 put(){ #package, folder of files
   local d=/data/data/$1; adb shell am force-stop $1; adb shell rm -rf /data/local/tmp/b; adb push "$2" /data/local/tmp/b > /dev/null
   adb shell "u=\$(stat -c %u $d); mkdir -p $d/files $d/shared_prefs; cp /data/local/tmp/b/settings.xml $d/shared_prefs/ShatteredPixelDungeon.xml
@@ -36,9 +54,9 @@ get(){ local f; mkdir -p "$2"; for f in $(adb shell "ls /data/data/$1/files" | t
   adb exec-out cat /data/data/$1/shared_prefs/ShatteredPixelDungeon.xml > "$2/settings.xml"; }
 start(){ adb logcat -c; adb shell am start -W -n $1/com.shatteredpixel.shatteredpixeldungeon.android.AndroidLauncher > /dev/null; sleep 12
   adb shell pidof $1 > /dev/null && say "ok   $1 starts" || fail "$1 does not start"; }
-backup_window(){ tap "${TAP_SETTINGS:-300 1635}"; shot settings; tap "${TAP_DATA:-540 1500}"; shot data; tap "${TAP_BACKUP:-540 1200}"; shot window; }
+backup_window(){ tap "${TAP_SETTINGS:-300 1635}"; shot settings; tap "${TAP_DATA:-615 1446}"; shot data; button last; shot window; }
 choose_folder(){
-  tap "${TAP_ASSIGN:-540 1150}" 5; shot picker
+  button last 5; shot picker
   press "$folder" || { press Documents || { press "Show roots" && press "$(adb shell getprop ro.product.model | tr -d '\r')" && press Documents; }; press "$folder"; }
   press "Use this folder|Select" && press "Allow" && say "ok   folder chosen" || fail "could not choose the folder"; shot folder; }
 closed(){ if adb logcat -d | grep -q "AndroidCrashHandler\|FATAL EXCEPTION"; then fail "$1 closed"; fi; }
@@ -53,14 +71,14 @@ python3 "$here/backup_data.py" seed "$w/seed"
 say "== backup in the beta"
 start $beta; put $beta "$w/seed/beta"; start $beta; shot beta
 backup_window; choose_folder
-tap "${TAP_CREATE:-540 1000}"; shot confirm; sleep 4; tap "${TAP_CONFIRM_CREATE:-540 1100}" 3; shot created
+button before-last; shot confirm; sleep 4; button middle 3; shot created
 adb shell ls -l /sdcard/Documents/$folder | tee "$w/ls"; grep -q backup.dat "$w/ls" && say "ok   backup.dat written" || fail "no backup.dat"
 closed beta; adb shell am force-stop $beta; get $beta "$w/got/beta"
 
 say "== restore in the Google Play version"
 start $play; put $play "$w/seed/play"; start $play; shot play
 backup_window; choose_folder
-tap "${TAP_RESTORE:-540 1170}"; shot confirm; sleep 4; tap "${TAP_CONFIRM_RESTORE:-540 1100}" 6; shot restored
+button last; shot confirm; sleep 4; button middle 6; shot restored
 closed play; adb shell am force-stop $play; sleep 1; get $play "$w/got/play"
 python3 "$here/backup_data.py" check "$w/got/beta" "$w/got/play" && say "ok   everything arrived" || fail "the progress is not the same"
 

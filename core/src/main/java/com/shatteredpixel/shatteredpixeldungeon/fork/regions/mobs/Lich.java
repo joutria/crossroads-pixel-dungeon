@@ -58,7 +58,7 @@ public class Lich extends RegionBoss {
 
 	@Override
 	protected void onZap( Char enemy ) {
-		int dmg = Random.NormalIntRange(18, 28);
+		int dmg = zapDamage(18, 28);
 		enemy.damage(dmg, this);
 		if (enemy.isAlive()) Buff.prolong(enemy, Weakness.class, 5f);
 		if (enemy == Dungeon.hero && !enemy.isAlive()){

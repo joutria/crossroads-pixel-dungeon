@@ -162,20 +162,21 @@ anillo o un artefacto.
 |:---:|---|---|:---:|
 | 1-5 | [Alcantarillas](#alcantarillas) | <img src="docs/guia/enemigos/Goo.gif" alt="Gú" width="48"> Gú | 100 |
 | 6-10 | [Nido de arañas](#nido-de-arañas) · <b>nueva</b> | <img src="docs/guia/enemigos/SpiderQueen.gif" alt="Reina Araña" width="48"> Reina Araña | 240 |
-| 11-15 | [Prisión](#prisión) | <img src="docs/guia/enemigos/Tengu.gif" alt="Tengu" width="48"> Tengu | 200 |
-| 16-20 | [Profundidades de tierra](#profundidades-de-tierra) · <b>nueva</b> | <img src="docs/guia/enemigos/PrimalGolem.gif" alt="Gólem Primordial" width="48"> Gólem Primordial | 420 |
-| 21-25 | [Cuevas](#cuevas) | <img src="docs/guia/enemigos/DM300.gif" alt="DM-300" width="48"> DM-300 | 300 |
-| 26-30 | [Ruinas heladas](#ruinas-heladas) · <b>nueva</b> | <img src="docs/guia/enemigos/IceGuardian.gif" alt="Guardián de Hielo" width="48"> Guardián de Hielo | 620 |
-| 31-35 | [Ciudad enana](#ciudad-enana) | <img src="docs/guia/enemigos/DwarfKing.gif" alt="Rey de los Enanos" width="48"> Rey de los Enanos | 300 |
-| 36-40 | [Necrópolis](#necrópolis) · <b>nueva</b> | <img src="docs/guia/enemigos/Lich.gif" alt="Liche" width="48"> Liche | 760 |
-| 41-45 | [Salas demoníacas](#salas-demoníacas) | <img src="docs/guia/enemigos/YogDzewa.gif" alt="Yog-Dzewa" width="48"> Yog-Dzewa | 1000 |
-| 46-50 | [Entrañas de Yog](#entrañas-de-yog) · <b>nueva</b> | <img src="docs/guia/enemigos/YogsHeart.gif" alt="Corazón de Yog" width="48"> Corazón de Yog | 1500 |
+| 11-15 | [Prisión](#prisión) | <img src="docs/guia/enemigos/Tengu.gif" alt="Tengu" width="48"> Tengu | 270 |
+| 16-20 | [Profundidades de tierra](#profundidades-de-tierra) · <b>nueva</b> | <img src="docs/guia/enemigos/PrimalGolem.gif" alt="Gólem Primordial" width="48"> Gólem Primordial | 525 |
+| 21-25 | [Cuevas](#cuevas) | <img src="docs/guia/enemigos/DM300.gif" alt="DM-300" width="48"> DM-300 | 390 |
+| 26-30 | [Ruinas heladas](#ruinas-heladas) · <b>nueva</b> | <img src="docs/guia/enemigos/IceGuardian.gif" alt="Guardián de Hielo" width="48"> Guardián de Hielo | 868 |
+| 31-35 | [Ciudad enana](#ciudad-enana) | <img src="docs/guia/enemigos/DwarfKing.gif" alt="Rey de los Enanos" width="48"> Rey de los Enanos | 420 |
+| 36-40 | [Necrópolis](#necrópolis) · <b>nueva</b> | <img src="docs/guia/enemigos/Lich.gif" alt="Liche" width="48"> Liche | 988 |
+| 41-45 | [Salas demoníacas](#salas-demoníacas) | <img src="docs/guia/enemigos/YogDzewa.gif" alt="Yog-Dzewa" width="48"> Yog-Dzewa | 1500 |
+| 46-50 | [Entrañas de Yog](#entrañas-de-yog) · <b>nueva</b> | <img src="docs/guia/enemigos/YogsHeart.gif" alt="Corazón de Yog" width="48"> Corazón de Yog | 1650 |
 | 51 | El Amuleto de Yendor | <img src="docs/guia/objetos/Amulet.png" alt="Amuleto" width="48"> | |
 | 52 en adelante | [El Abismo](#el-abismo) · <b>nueva</b> | <img src="docs/guia/enemigos/AbyssNightmare.gif" alt="Pesadilla abisal" width="48"> Pesadilla abisal, cada 5 pisos | 520 o más |
 
 Desde el piso 11, los enemigos comunes tienen entre un 25 % y un 70 % más de vida, daño, precisión, evasión y armadura
 según la región, porque tú también llegas mucho mejor equipado. La vida que ves en las tablas de enemigos es la básica,
-sin ese aumento. Los jefes no cambian.
+sin ese aumento. Los jefes y los rivales también son más fuertes desde ese piso, entre un 10 % y un 50 %, y su vida ya lo
+incluye.
 
 No hay tope de nivel, pero los enemigos que se te quedan pequeños se endurecen, hasta un 60 %. Las partidas empezadas
 antes de que existieran las regiones nuevas siguen con los 26 pisos de SPD.
@@ -570,11 +571,11 @@ recompensa a elegir. Las casillas rojas avisan de sus ataques fuertes: apártate
 <table>
 <tr>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/CrivusFruit.gif" alt="Fruto Crivus" width="72"><b>Fruto Crivus</b> · 100 de vida<br>Nada atraviesa su cáscara. Corta sus tentáculos, mejor con fuego.</td>
-<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/DiamondKnight.gif" alt="Caballero Diamante" width="72"><b>Caballero Diamante</b> · 300 de vida<br>Rompe los cristales que lo curan y, al final, su portal.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/DiamondKnight.gif" alt="Caballero Diamante" width="72"><b>Caballero Diamante</b> · 390 de vida<br>Rompe los cristales que lo curan y, al final, su portal.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/DwarfGeneral.gif" alt="General Enano" width="72"><b>General Enano</b> · 350 de vida<br>Mientras su estandarte siga en pie, nada lo hiere. Derríbalo.</td>
-<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/Cerberus.gif" alt="Cerbero" width="72"><b>Cerbero</b> · 500 de vida<br>Más rápido que tú. El agua te salva de su fuego.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/DwarfGeneral.gif" alt="General Enano" width="72"><b>General Enano</b> · 490 de vida<br>Mientras su estandarte siga en pie, nada lo hiere. Derríbalo.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/Cerberus.gif" alt="Cerbero" width="72"><b>Cerbero</b> · 750 de vida<br>Más rápido que tú. El agua te salva de su fuego.</td>
 </tr>
 </table>
 

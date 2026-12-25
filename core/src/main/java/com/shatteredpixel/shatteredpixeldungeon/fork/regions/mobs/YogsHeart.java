@@ -42,7 +42,7 @@ public class YogsHeart extends RegionBoss {
 			PixelScene.shake(2, 0.4f);
 			for (Char ch : Actor.chars()){
 				if (ch != this && ch.alignment != alignment && Dungeon.level.distance(pos, ch.pos) <= 3){
-					ch.damage(Random.NormalIntRange(12, 22), this);
+					ch.damage(zapDamage(12, 22), this);
 					if (ch == Dungeon.hero && !ch.isAlive()){
 						Dungeon.fail(this);
 						GLog.n(Messages.get(this, "kill"));

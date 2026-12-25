@@ -393,7 +393,7 @@ public class BuffIndicator extends Component {
 
 		@Override
 		protected void onClick() {
-			if (buff.icon() != NONE) GameScene.show(new WndInfoBuff(buff));
+			if (buff.icon() != NONE) GameScene.show(ForkUi.buffWindow(buff)); //fork: the abilities icon lists them
 		}
 
 		@Override

@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.story;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.RoseEnding;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
@@ -90,7 +91,7 @@ public class AmuletVoice {
 		pages.add(txt("surface") + "\n\n" + home());
 		StringBuilder page = new StringBuilder();
 		int onPage = 0;
-		for (String who : helped()){
+		for (String who : tale.helped()){
 			if (onPage == PER_PAGE){
 				pages.add(page.toString());
 				page.setLength(0);
@@ -100,6 +101,8 @@ public class AmuletVoice {
 			page.append(txt("back_" + who));
 		}
 		pages.add(onPage == 0 ? txt("back_nobody") : page.toString());
+		//the dried rose left in the dungeon or fused: told after those who came out
+		for (String who : tale.left()) if (RoseEnding.is(who)) pages.add(txt("below_" + who));
 		show(scene, txt("surface_title"), pages, 0, null);
 	}
 

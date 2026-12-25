@@ -153,6 +153,14 @@ public class ForkUi {
 		return HudText.scale();
 	}
 
+	//BuffIndicator and WndHero: the abilities icon opens the list of abilities, any other buff its description
+	public static Window buffWindow( Buff buff ){
+		if (buff instanceof com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skills){
+			return new com.shatteredpixel.shatteredpixeldungeon.fork.skills.WndSkills((com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skills) buff);
+		}
+		return new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoBuff(buff);
+	}
+
 	//BuffIndicator: has its own meter
 	public static boolean hiddenBuff( Buff buff ){
 		return Pressure.hiddenInBuffBar(buff);

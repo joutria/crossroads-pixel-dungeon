@@ -43,7 +43,9 @@ below says that a system has a hook in an SPD file, that hook goes through one o
 
 - **Darkest Pixel Dungeon artifacts** in the loot pool (Cloak of Sheep, Cracked Coin, Eyes of the Elder,
   Gold-plated Statue, Hand of the Elder, Handle of the Abyss, Heart of Satan, Riemann's Manifold Shield,
-  Hand of Midas), plus the Potion of Might, Scroll of Magical Infusion, Stunning and Blinding enchantments,
+  Hand of Midas; carrying the dried rose and the handle of abyss lets you fuse them into the hollow rose,
+  `fork/items/artifacts/darkest/HollowRose.java`; the surface ending tells whether the rose was carried out, left
+  behind or fused, `RoseEnding.java`), plus the Potion of Might, Scroll of Magical Infusion, Stunning and Blinding enchantments,
   Well of Transmutation, pressure (meter under the health bar, `fork/hero/PressureBar.java`), day/night, Wand Guard, Glow Worm, YAPD floor feelings, water-aware
   potions, stealth by light plus the Lantern, enemies that use terrain, and relics to bless gear (max 3).
   Artifacts that can't level (`levelCap` 0, the right Eye of the Elder) stay at +0 whatever gives them levels
@@ -261,7 +263,7 @@ below says that a system has a hook in an SPD file, that hook goes through one o
 - `fork/allies/AllyOrders`: orders (follow, hold, go there / attack, roam and hunt, retreat) and stances
   (aggressive = SPD, defensive, passive) for any ally, stored in the hidden `OrderBuff`. An ally never given
   an order behaves as in SPD. Opened by examining an ally (`GameScene.examineObject`) or with the
-  `CommandWhistle` (handed out with the first ally of a run). Hooks: `Mob.act` and
+  `CommandWhistle` (since v2.2.1 the Orders ability, learnt with the first ally of a run; see Learned abilities). Hooks: `Mob.act` and
   `Mob.Hunting.handleUnreachableTarget` (filterEnemy), `Mob.Wandering.continueWandering` (wanderTarget),
   `Mob.holdAllies` (followers change floors), `DirectableAlly` commands (directed / roamTarget).
   Switch ALLY_ORDERS; ALLY_CARE (allies heal while you rest, `Hero.rest` via ForkHooks).
@@ -519,6 +521,20 @@ Items that wink at famous games, with our own names and drawings (never the orig
 - The diamond pick only digs where rock or already reachable floor lies behind (`DiamondPick.refusal`), so locked and secret rooms stay shut.
 - Sprites: slots 315-346 of `items_custom.png` and `custom/nods.png`; enemies are existing sheets recoloured in `resetColor()`.
 - To add one: a line in `Nod`, its case in `NodRooms.place` (or a hook), its texts (`hint_`, `q_nod_`), and it shows in the dev menu and journal.
+  A prize that is learnt rather than carried (the shout) extends `fork/skills/Skill`: `Nods.win` teaches it instead of dropping it.
+
+## Learned abilities (v2.2.1, Jose 2026-12-25: the shout "and similar" should be abilities, not items)
+Things the hero knows how to do, not things they carry: the Fus Ro Yah shout (`NodItems.WarCry`) and the orders to allies
+(`CommandWhistle`, which was a whistle). Fake gadgets, food and gear stay items.
+- `fork/skills/Skill` is still an `Item` so that a quickslot can hold it, but it never enters a bag: `collect()` teaches it
+  (`Skills.learn`) instead, so picking it up, a reward, the dev menu and old saves all end up in the same place. Its actions are only
+  Use and Quickslot; it has its own rest (`restAfterUse`, ticked by the buff) and is kept through a lost inventory.
+- `fork/skills/Skills` is the hero's buff that holds them for the run (revivePersists, saved with the hero, with their quickslot
+  positions, since buffs load outside `Belongings.bundleRestoring`). Its icon in the buff bar opens `WndSkills`
+  (`ForkUi.buffWindow`, hooks in `BuffIndicator` and `WndHero`). A new ability takes the first free quickslot. Not an heirloom.
+- Hook: `Belongings.contains` counts known abilities (`ForkHooks.knows`), so quickslots and `WndUseItem` accept them.
+- Old saves: the classes keep their names, so a v2.2 backpack with the shout or the whistle loads them as `Skill`s and
+  `Bag.restoreFromBundle -> Skill.collect` moves them to the abilities, with their rest and quickslot. Tested in `tools/checks` (`SkillsTest`).
 
 ## Combat styles (asked by Jose 2026-12-22)
 - `fork/hero/CombatStyle`, switch `COMBAT_STYLES`, on by default: one special attack per class, with a price and a recharge. It replaces

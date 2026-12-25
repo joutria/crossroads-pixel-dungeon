@@ -29,6 +29,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.CeremonialDagger;
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.Lantern;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.EyesOfElder;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.HollowRose;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.Relic;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.restored.PotionOfMight;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.restored.ScrollOfMagicalInfusion;
@@ -248,7 +249,7 @@ public class WndDevItems extends Window {
 				com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.WeatherBottle.class)));
 
 		add(out, "cat_fork", new ArrayList<Class<?>>(Arrays.asList(
-				EyesOfElder.class, PotionOfMight.class, ScrollOfMagicalInfusion.class, Relic.class,
+				EyesOfElder.class, HollowRose.class, PotionOfMight.class, ScrollOfMagicalInfusion.class, Relic.class,
 				Lantern.class, CeremonialDagger.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoShard.class)));
 

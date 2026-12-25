@@ -861,6 +861,11 @@ public class ForkHooks {
 		ForkFloor.decorate(level);
 	}
 
+	//StandardRoom.createRoom: the fork's own rooms for SPD's regions, null for SPD's choice
+	public static com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.StandardRoom standardRoom(){
+		return com.shatteredpixel.shatteredpixeldungeon.fork.underground.UndergroundRooms.create();
+	}
+
 	//Dungeon.newLevel: the floors of the branches that SPD doesn't have
 	public static Level branchLevel( int depth, int branch ){
 		return ForkWorld.branchLevel(depth, branch);

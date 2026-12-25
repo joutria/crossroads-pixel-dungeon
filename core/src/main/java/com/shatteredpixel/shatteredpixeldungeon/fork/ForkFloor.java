@@ -43,6 +43,8 @@ import com.watabou.utils.Random;
 public class ForkFloor {
 
 	public static void decorate( Level level ){
+		//rocky edges, waterfalls, pits and moss, before anyone looks for a free cell
+		com.shatteredpixel.shatteredpixeldungeon.fork.underground.Underground.decorate(level);
 		ForkLevelFeatures.decorate(level);
 
 		ForkWorld.retrofit(level); //the alternate paths' extra stairs, on every kind of floor

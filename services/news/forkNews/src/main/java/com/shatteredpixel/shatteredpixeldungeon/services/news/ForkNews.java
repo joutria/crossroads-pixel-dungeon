@@ -100,8 +100,8 @@ public class ForkNews extends NewsService {
 			//drops the pull request number, as in "Some change (#12)"
 			article.title = body.split("\n")[0].replaceAll("\\s*\\(#[0-9]+\\)$", "").trim();
 			if (article.title.isEmpty()) article.title = build;
-			//release names start with our version since v1.8.1, as in "v1.8.1, build 270"
-			else if (build.startsWith("v")) article.title = build.split(",")[0] + ": " + article.title;
+			//release names have our version since v1.8.1, as in "v1.8.1, build 270", and "Beta" before it since v2.4
+			else if (build.matches("(Beta )?v[0-9].*")) article.title = build.split(",")[0].replace("Beta ", "") + ": " + article.title;
 			//article text can use _ for highlighting, which plain text never means to
 			article.summary = (body.isEmpty() ? "" : body.replace("_", " ") + "\n\n") + build;
 			article.date = dates.parse(release.getString("published_at"));

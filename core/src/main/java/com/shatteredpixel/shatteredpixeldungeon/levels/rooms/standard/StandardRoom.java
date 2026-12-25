@@ -189,6 +189,8 @@ public abstract class StandardRoom extends Room {
 	
 	
 	public static StandardRoom createRoom(){
+		StandardRoom fork = ForkHooks.standardRoom(); //fork: nests in the caves and keeps in the city
+		if (fork != null) return fork;
 		return Reflection.newInstance(rooms.get(Random.chances(chances[ForkHooks.visualDepth()]))); //fork: the last new region uses the Halls' rooms
 	}
 	

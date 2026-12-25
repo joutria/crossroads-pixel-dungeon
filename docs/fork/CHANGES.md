@@ -652,3 +652,21 @@ Items that wink at famous games, with our own names and drawings (never the orig
   last one of each ending in the settings and grants the story badges. **A new person of the story** goes in `Tale.PEOPLE`,
   `Tale.met`, `EndingScene.zone/spot/sprite`, and needs `back_<id>` and `below_<id>`.
 - With the CUTSCENES switch off, the windows with the same outcome are shown instead.
+
+## Underground look (asked by Jose 2026-12-25: waterfalls, pits, mossy walls and rock at the edges, citadels for the dwarves, nests in the caves)
+- `fork/underground/Underground`: once a floor is made (`ForkFloor.decorate`, before anything looks for a free cell), the
+  edges of ordinary rooms get alcoves cut into the rock (a pit, or a boulder, statue or pillar by region), thin waterfalls
+  from a wall's face into a pool (`Waterfall`, a drawing-only blob on the wall cell, saved with the floor), and moss or rubble
+  along the foot of the walls. How much of each, per region and for the fork's five regions, is the table in `Underground.Look`.
+  Switch `UNDERGROUND` (Floors). Floors already made keep their look.
+- It can't block a way: an alcove is only cut where there are two rows of rock behind and rock on both sides, so it opens
+  onto one room only, and pools, moss and rubble only turn open floor into other open floor. Doors, stairs, wells, special,
+  quest, entrance and exit rooms, custom tiles and cells with items, plants, traps, creatures or gas are left alone. No pits
+  on the floor before a boss.
+- `UndergroundRooms` (hook in `StandardRoom.createRoom`): at most one per floor, `NestRoom` on floors 11-14 (round cave,
+  bowl of bones, straw rim, mossy boulders that never cut a door off) and `CitadelRoom` on 16-19 (yard, moat, keep with a
+  gate and lamps in the middle of each side, statues in the hall). SPD's own room table is untouched.
+- Only SPD's terrain and tiles are used, so the fork's recoloured region sheets work as they are and a Shattered update
+  only matters here if it changes `Terrain` or `StandardRoom.createRoom`.
+- `tools/checks` `UndergroundTest`: on many floors of every region the stairs down, every door of a nest or keep and every
+  waterfall's pool are where they should be, each kind shows up, and nothing does with the switch off.

@@ -247,6 +247,8 @@ public class ForkSettings extends GameSettings {
 		FRIENDLY_FIRE   ( "friendly_fire",  true, Group.ENEMIES ),
 		//humid, dry and foggy spells, announced a little before
 		FLOOR_WEATHER   ( "floor_weather",  true, Group.SURVIVAL ),
+		//floors look dug out of the rock: alcoves, waterfalls, pits and moss, nests in the caves and keeps in the city
+		UNDERGROUND     ( "underground",    true, Group.FLOORS ),
 		//migrations, plague nests and shop raids, at most one per region
 		FLOOR_EVENTS    ( "floor_events",   true, Group.FLOORS ),
 		//the twin altars swap the upgrades of two items, once per run

@@ -18,9 +18,10 @@ patch_version(){
 	awk '/^= /{ if (v) exit; v=$2 } /^== v/{ v=$2; exit }  /^== [^v]/{ exit } END{ print v }' "$1"
 }
 
-# version of a release title, "v2.1, build 366" -> v2.1 (nothing for a title without one, like "build 12")
+# version of a release title, "Beta v2.4, build 430" -> v2.4 (nothing for a title without one, like "build 12").
+# Titles start with "Beta" since v2.4, because Google Play has the final version; the older ones don't
 title_version(){
-	sed -n 's/^\(v[0-9][0-9.]*\), build [0-9]*$/\1/p' <<<"$1"
+	sed -n 's/^\(Beta \)\{0,1\}\(v[0-9][0-9.]*\), build [0-9]*$/\2/p' <<<"$1"
 }
 
 # prints "latest" if version $1 is higher than every version on stdin (one per line), else "prerelease"
@@ -36,6 +37,15 @@ decide(){
 	fi
 }
 
+# reads "tag<TAB>title" lines of the published versions, prints the tag of the highest one; of two alike, the newest build
+highest(){
+	local tag title version
+	while IFS=$'\t' read -r tag title; do
+		version=$(title_version "$title")
+		if [ -n "$version" ]; then printf '%s\t%s\t%s\n' "$version" "${tag#build-}" "$tag"; fi
+	done | sort -t $'\t' -k1,1V -k2,2n | tail -n 1 | cut -f3
+}
+
 # reads "tag<TAB>isPrerelease<TAB>createdAt" lines of build-* releases, prints the tags to delete
 to_delete(){
 	sort -t $'\t' -k3,3r | awk -F '\t' -v kv="$KEEP_VERSIONS" -v kp="$KEEP_PRERELEASES" '
@@ -45,10 +55,11 @@ to_delete(){
 }
 
 main(){
-	local version kind releases
+	local version kind releases best
 	version=$(patch_version "$NOTES_FILE")
 
-	releases=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 \
+	# without drafts: an upload cut halfway leaves one, and its version is not published yet
+	releases=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --exclude-drafts \
 		--json tagName,name,isPrerelease,createdAt \
 		--jq '.[] | select(.tagName | startswith("build-")) | [.tagName, .name, (.isPrerelease|tostring), .createdAt] | @tsv')
 
@@ -69,7 +80,17 @@ main(){
 	gh release create "build-$BUILD" crossroads-pixel-dungeon.apk shattered-pixel-dungeon-fork.apk \
 		$(ls crossroads-pixel-dungeon-play.aab 2>/dev/null || true) \
 		--repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-		--title "${version:+$version, }build $BUILD" --notes-file notes.md "${flags[@]}"
+		--title "Beta ${version:+$version, }build $BUILD" --notes-file notes.md "${flags[@]}"
+
+	# two builds can publish at the same moment: the last one to end leaves the highest version as the latest
+	if [ "$kind" = latest ]; then
+		best=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --exclude-drafts --exclude-pre-releases \
+			--json tagName,name --jq '.[] | select(.tagName | startswith("build-")) | [.tagName, .name] | @tsv' | highest)
+		if [ -n "$best" ] && [ "$best" != "build-$BUILD" ]; then
+			echo "$best has a higher version, it stays the latest"
+			gh release edit "$best" --repo "$GITHUB_REPOSITORY" --latest
+		fi
+	fi
 
 	gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName,isPrerelease,createdAt \
 		--jq '.[] | [.tagName, (.isPrerelease|tostring), .createdAt] | @tsv' | to_delete |

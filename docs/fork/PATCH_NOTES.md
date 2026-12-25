@@ -38,7 +38,7 @@ Our numbers are ours alone: they have nothing to do with SPD's (`v4.0.4`).
 - Never add lines to a version that is already in `master`.
 
 The first version in the file is the current one: the main menu, the in-game menu and the name of the GitHub
-Release (`v1.8.1, build 270`) read it from there. The build number and the `build-N` tag stay as they are,
+Release (`Beta v1.8.1, build 270`; "Beta" because the final version is Google Play's) read it from there. The build number and the `build-N` tag stay as they are,
 because the updater compares them.
 
 ## Rules

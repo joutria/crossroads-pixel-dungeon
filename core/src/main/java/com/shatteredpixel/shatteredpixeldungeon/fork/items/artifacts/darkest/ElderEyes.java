@@ -39,6 +39,8 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.particles.PurpleParticle
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact;
+import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.TalismanOfForesight;
+import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.EyeOfNewt;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
@@ -66,6 +68,7 @@ public class ElderEyes {
 				ch.sprite.centerEmitter().burst(PurpleParticle.BURST, 6);
 				ch.sprite.flash();
 				Artifact.artifactProc(ch, source.visiblyUpgraded(), 1);
+				newtMark(ch);
 			}
 		}
 		CellEmitter.center(beam.collisionPos).burst(PurpleParticle.BURST, 8);
@@ -77,10 +80,35 @@ public class ElderEyes {
 		Buff.prolong(target, Weakness.class, turns);
 		target.sprite.showStatus(CharSprite.NEGATIVE, Messages.get(ElderEyes.class, "gazed"));
 		target.sprite.emitter().burst(ShadowParticle.UP, 5);
+		newtMark(target);
 	}
 
 	public static void cripple( Char target, int turns ){
 		Buff.prolong(target, Cripple.class, turns);
+		newtMark(target);
+	}
+
+	//Eye of Newt: while the hero carries it, whatever an Elder's eye hits (ray, gaze or stare) stays in the hero's senses
+	//for a while, even out of sight. 0 without the trinket; 8 turns at its first level, 4 more for each level after
+	public static int newtTurns(){
+		return 4 * EyeOfNewt.mindVisionRange();
+	}
+
+	public static void newtMark( Char target ){
+		Hero hero = Dungeon.hero;
+		int turns = newtTurns();
+		if (turns <= 0 || hero == null || target == null || target == hero || !target.isAlive()) return;
+		for (TalismanOfForesight.CharAwareness a : hero.buffs(TalismanOfForesight.CharAwareness.class)){
+			if (a.charID == target.id() && a.cooldown() >= turns) return;
+		}
+		Buff.append(hero, TalismanOfForesight.CharAwareness.class, turns).charID = target.id();
+		Dungeon.observe();
+	}
+
+	//the line about the Eye of Newt at the end of each eye's description
+	public static String newtDesc(){
+		int turns = newtTurns();
+		return turns > 0 ? Messages.get(ElderEyes.class, "newt", turns) : Messages.get(ElderEyes.class, "newt_hint");
 	}
 
 	public static Char targetAt( Hero hero, Integer cell ){

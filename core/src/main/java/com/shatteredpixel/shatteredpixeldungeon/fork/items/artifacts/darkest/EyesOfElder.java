@@ -91,6 +91,6 @@ public class EyesOfElder extends DarkestArtifact {
 
 	@Override
 	public String desc() {
-		return Messages.get(this, "desc", deathChance());
+		return Messages.get(this, "desc", deathChance()) + "\n\n" + ElderEyes.newtDesc();
 	}
 }

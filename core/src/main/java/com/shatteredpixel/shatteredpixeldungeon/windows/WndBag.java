@@ -165,7 +165,7 @@ public class WndBag extends WndTabbed {
 		boolean gear = ForkUi.gearSlots();
 		//more items than slots happen when the bigger backpack is switched off during a run
 		int slots = 5 + (gear ? 2 : 0) + Math.max(20 + ForkHooks.extraBackpackSlots(),
-				ForkUi.backpackSlots());
+				ForkUi.mostBagSlots());
 		int maxWidth = land ? SLOT_WIDTH_L : SLOT_WIDTH_P;
 		int maxHeight = land ? SLOT_HEIGHT_L : SLOT_HEIGHT_P;
 		//a wide screen fits all the worn items in one row

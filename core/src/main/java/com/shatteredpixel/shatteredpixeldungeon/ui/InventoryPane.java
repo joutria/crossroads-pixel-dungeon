@@ -95,19 +95,19 @@ public class InventoryPane extends Component {
 	private static boolean gearSlot( int cell ){
 		return ForkUi.gearSlots() && (cell == 3*COLS-2 || cell == 3*COLS-1);
 	}
-	private static int neededRows(){
+	private static int neededRows( Bag bag ){
 		boolean big = ForkHooks.extraBackpackSlots() > 0;
 		boolean gear = ForkUi.gearSlots();
 		int min = big || gear ? 3 : 2;
 		//always a free slot in sight, up to the last one
-		int cells = Math.min(MAX_SLOTS, ForkUi.backpackSlots() + (big ? 1 : 0));
+		int cells = Math.min(MAX_SLOTS, ForkUi.bagSlots(bag) + (big ? 1 : 0));
 		if (gear && cells > 3*COLS - 2) cells += 2;
 		return Math.max(min, (cells + COLS - 1) / COLS);
 	}
-	//slots of the main backpack on screen
-	private int shownSlots(){
+	//slots of the bag on screen. The other bags are as big as the backpack
+	private int shownSlots( Bag bag ){
 		boolean gear = ForkUi.gearSlots();
-		return Math.min(Math.max(slotCount(), ForkUi.backpackSlots()), rows*COLS - (gear && rows >= 3 ? 2 : 0));
+		return Math.min(Math.max(slotCount(), ForkUi.bagSlots(bag)), rows*COLS - (gear && rows >= 3 ? 2 : 0));
 	}
 	//puts a slot in its cell of the grid and tells which one is next
 	private int placeSlot( InventorySlot slot, int cell ){
@@ -359,13 +359,13 @@ public class InventoryPane extends Component {
 		}
 
 		int oldHeight = paneHeight(); //fork
-		rows = neededRows();
-		int shownSlots = shownSlots();
+		rows = neededRows(lastBag);
+		int shownSlots = shownSlots(lastBag);
 
 		int j = 0;
 		for (int i = 0; i < bagItems.size(); i++){
-			//fork: the extra rows only exist for the backpack, with the bigger backpack on
-			boolean shown = i < 20 || (i < shownSlots && lastBag == stuff.backpack);
+			//fork: the extra rows, with the bigger backpack on
+			boolean shown = i < 20 || i < shownSlots;
 			bagItems.get(i).visible = bagItems.get(i).active = shown;
 			if (!shown){
 				bagItems.get(i).item(null);

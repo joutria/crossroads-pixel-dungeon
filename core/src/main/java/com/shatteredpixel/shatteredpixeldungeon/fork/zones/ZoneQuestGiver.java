@@ -112,7 +112,11 @@ public class ZoneQuestGiver extends QuestNPC {
 				}
 			}, txt("opt_accept"), txt("opt_bye"));
 		} else if (q == 1){
-			GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndQuest(this, reminder()));
+			//pieces out of reach, or gone, are put where the hero can get to them
+			int back = gathers() ? com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestPiece.recover(questKey(), pos) : 0;
+			String text = reminder();
+			if (back > 0) text += "\n\n" + Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestPiece.class, "recovered", back);
+			GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndQuest(this, text));
 		} else if (q == 2){
 			if (rewards == null) rewards = makeRewards(zoneId);
 			GameScene.show(new WndChooseReward(sprite(), Messages.titleCase(name()), line("reward"), rewards,

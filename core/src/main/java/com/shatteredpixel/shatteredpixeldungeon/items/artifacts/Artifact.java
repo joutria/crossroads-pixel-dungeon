@@ -130,7 +130,7 @@ public class Artifact extends KindofMisc {
 
 	@Override
 	public int visiblyUpgraded() {
-		return levelKnown ? Math.round((level()*10)/(float)levelCap): 0;
+		return levelKnown && levelCap > 0 ? Math.round((level()*10)/(float)levelCap): 0; //fork: no level for those that can't level, not a division by zero
 	}
 
 	@Override

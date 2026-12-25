@@ -50,7 +50,7 @@ a SPD). Sirven también en una partida empezada, y después puedes cambiar cualq
 | [El descenso](#el-descenso) | Las 11 regiones, sus enemigos y sus jefes |
 | [Caminos alternos](#caminos-alternos) | Cinco zonas opcionales y cómo abrirlas, el templo de acertijos, los rivales y el reto de jefes |
 | [El Abismo](#el-abismo) | Lo que hay detrás del Amuleto |
-| [Equipo y objetos](#equipo-y-objetos) | Mochila, gemas, cascos, escudos, libros, bastones, varitas, objetos únicos, guiños a juegos famosos y recetas de alquimia |
+| [Equipo y objetos](#equipo-y-objetos) | Mochila, gemas, cascos, escudos, libros, bastones, varitas, objetos únicos, objetos que se unen, guiños a juegos famosos y recetas de alquimia |
 | [Mascotas y aliados](#mascotas-y-aliados) | Órdenes, habilidades, dragones y mercenarios |
 | [Personajes](#personajes) | A quién encontrarás y qué quiere |
 | [Historia y misiones personales](#historia-y-misiones-personales) | Qué busca cada héroe, los encargos, la voz del Amuleto y los finales |
@@ -179,6 +179,19 @@ sin ese aumento. Los jefes no cambian.
 
 No hay tope de nivel, pero los enemigos que se te quedan pequeños se endurecen, hasta un 60 %. Las partidas empezadas
 antes de que existieran las regiones nuevas siguen con los 26 pisos de SPD.
+
+### Excavados en la roca
+
+Los pisos parecen estar bajo tierra. Aquí y allá una pared tiene un hueco con una roca musgosa, una estatua o un pozo por el
+que puedes saltar al piso siguiente, una cascada fina cae a un charco y el musgo crece al pie de los muros. Nada de esto
+cierra el paso. Se apaga en "Contenido nuevo", en Pisos.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/guia/regiones/nest.png" alt="Un nido de las cuevas, con una cascada" width="100%"><br><b>Nidos</b><br>En las cuevas, a veces hay una sala redonda con un cuenco de huesos rodeado de paja alta.</td>
+<td width="50%" valign="top"><img src="docs/guia/regiones/citadel.png" alt="Una fortaleza de la ciudad enana, con su foso y sus puentes" width="100%"><br><b>Fortalezas</b><br>En la ciudad enana, a veces hay un patio con foso, puentes y un salón. En medio hay una <a href="#objetos-que-se-unen">cámara sellada con escarcha</a>.</td>
+</tr>
+</table>
 
 ### Alcantarillas
 
@@ -803,11 +816,28 @@ minijefe.
 </tr>
 </table>
 
+### Objetos que se unen
+
+Algunos objetos hacen algo más si los llevas juntos. Casi siempre tiene un precio, y la descripción de cada uno te lo cuenta.
+
+<table>
+<tr><td width="36%" valign="top"><img src="docs/guia/objetos/HandOfMidas.png" alt="Mano de Midas" width="40"> <img src="docs/guia/objetos/MidasShield.png" alt="Escudo de Midas" width="40"> <img src="docs/guia/objetos/GoldPlatedStatue.png" alt="Estatua chapada en oro" width="40"> <img src="docs/guia/objetos/CrackedCoin.png" alt="Moneda agrietada" width="40"><br><b>El juego de Midas</b></td><td valign="top">Lleva dos o más de las cuatro piezas. El oro de la mano va a la estatua, la moneda y la estatua gastan primero ese oro, y el escudo deja más cuanto más rica es la estatua. Con las cuatro, cada enemigo que muere deja oro.<br><b>A cambio:</b> la comida que recoges se vuelve oro.</td></tr>
+<tr><td width="36%" valign="top"><img src="docs/guia/objetos/HandOfElder.png" alt="Mano del Anciano" width="40"> <img src="docs/guia/objetos/EyesOfElder.png" alt="Ojos del Anciano" width="40"><br><b>El Anciano, entero</b></td><td valign="top">Fusiona los dos ojos y lleva también la mano. A quien miren los ojos, la mano lo enraíza y lo maldice.<br><b>A cambio:</b> a veces el Anciano mira por su cuenta a la criatura más cercana, amiga o enemiga.</td></tr>
+<tr><td width="36%" valign="top"><img src="docs/guia/objetos/DriedRose.png" alt="Rosa marchita" width="40"> <img src="docs/guia/objetos/HandleOfAbyss.png" alt="Empuñadura del abismo" width="40"> <img src="docs/guia/objetos/HollowRose.png" alt="Rosa hueca" width="40"><br><b>La rosa hueca</b></td><td valign="top">Tras la misión del fantasma triste, funde la rosa con la empuñadura. El fantasma y el guerrero del abismo pasan a ser un solo ser, que golpea más fuerte y lleva el equipo de la rosa.<br><b>A cambio:</b> no recuerda a nadie y olvida una orden de cada tres. No se puede deshacer.</td></tr>
+<tr><td width="36%" valign="top"><img src="docs/guia/objetos/CloakOfSheep.png" alt="Capa de ovejas" width="40"> <img src="docs/guia/objetos/CloakOfShadows.png" alt="Manto de sombras" width="40"><br><b>Un lobo con piel de oveja</b></td><td valign="top">Con las dos puestas, agita la capa siendo invisible. Quien te cazaba va a por la oveja, y tu primer golpe desde el escondite hace un 50 % más de daño.<br><b>A cambio:</b> a las bestias no las engañas y vienen a por ti.</td></tr>
+<tr><td width="36%" valign="top"><img src="docs/guia/objetos/CupOfSuffering.png" alt="Copa del sufrimiento" width="40"> <img src="docs/guia/objetos/ChaliceOfBlood.png" alt="Cáliz de sangre" width="40"><br><b>Verter la copa</b></td><td valign="top">Con el cáliz puesto, vierte la copa en él. Su sangre paga la siguiente mejora del cáliz, y tu vida solo pone lo que falte.<br><b>A cambio:</b> el cáliz ya no se puede quitar, y la copa solo se llena con tus propias heridas.</td></tr>
+<tr><td width="36%" valign="top"><img src="docs/guia/objetos/BrokenShackle.png" alt="Grillete roto" width="40"> <img src="docs/guia/objetos/EtherealChains.png" alt="Cadenas etéreas" width="40"><br><b>El grillete del prisionero</b></td><td valign="top">Lo deja el prisionero encadenado cuando lo liberas. Fórjalo en las cadenas y traer a un amigo o a un cautivo no gasta carga, y lo libra de raíces y telarañas.<br><b>A cambio:</b> las cadenas ya no tiran de ti.</td></tr>
+<tr><td width="36%" valign="top"><img src="docs/guia/objetos/SpellBook.png" alt="Libro de hechizos" width="40"> <img src="docs/guia/objetos/UnstableSpellbook.png" alt="Libro de hechizos inestable" width="40"><br><b>Un libro de hechizos prestados</b></td><td valign="top">Con el libro inestable puesto, dale libros de hechizos distintos. Por cada uno, un 10 % más de sus lecturas (hasta la mitad) lanza uno de esos hechizos gratis en vez de un pergamino.<br><b>A cambio:</b> pierdes cada libro, y tras un hechizo prestado tu mente descansa la mitad más.</td></tr>
+<tr><td width="36%" valign="top"><img src="docs/guia/objetos/CrystalBall.png" alt="Bola de cristal" width="40"> <img src="docs/guia/objetos/TalismanOfForesight.png" alt="Talismán de previsión" width="40"><br><b>Ver y ser visto</b></td><td valign="top">En cada piso nuevo ves lo que espera junto a la escalera de bajada.<br><b>A cambio:</b> sube tu <a href="#presión">Presión</a> y la voz del Amuleto llega antes.</td></tr>
+<tr><td width="36%" valign="top"><img src="docs/guia/objetos/IlsaCompass.png" alt="Brújula de Ilsa" width="40"> <img src="docs/guia/objetos/MagicalCompass.png" alt="Brújula mágica" width="40"><br><b>La brújula de Ilsa</b></td><td valign="top">La vende el mercader de reliquias, una vez por partida, por 3 reliquias. En cada piso nuevo señala la página más cercana o, si no hay, una puerta oculta. Con la brújula mágica, además, siempre ves la salida.<br><b>A cambio:</b> cada piso que exploras casi entero sube tu <a href="#presión">Presión</a>, y la cartógrafa no te vende nada mientras la lleves.</td></tr>
+<tr><td width="36%" valign="top"><img src="docs/guia/objetos/SuspiciousKey.png" alt="Llave sospechosa" width="40"><br><b>La cámara de la fortaleza</b></td><td valign="top">Este ornamento abre la cámara helada de las <a href="#excavados-en-la-roca">fortalezas enanas</a>. Dentro hay un enano del éxodo. Ayúdalo a salir y luchará contigo tres pisos antes de dejarte su tesoro, un anillo +2.<br><b>O bien:</b> llévate el anillo en el acto y déjalo en el hielo. Si lo liberas y muere, el tesoro se pierde.</td></tr>
+</table>
+
 ### Forja de ornamentos
 
 <img align="left" hspace="8" src="docs/guia/personajes/TrinketForge.gif" alt="Forja de ornamentos" width="72">Los ornamentos del catalizador
 mágico llegan a +3, y varios traen una desventaja: el cubo de sal frena tu regeneración, el ojo de tritón te acorta la vista...
-Entre los pisos 16 y 24 de la ruta principal hay una forja que **quita esa desventaja para siempre**, si el ornamento está a +3.
+En la ciudad enana (pisos 31 a 34) o en las salas demoníacas (41 a 44) hay una forja que **quita esa desventaja para siempre**, si el ornamento está a +3.
 El precio es el **30% de tu vida máxima**, también para siempre. Antes de aceptar ves cómo quedará el ornamento y cuánta vida
 tendrás. Puedes repetir con otro ornamento, por el 30% de lo que te quede.
 <br clear="left">
@@ -896,6 +926,11 @@ mensaje te da una pista, y el diario guarda lo que debes hacer. Puedes irte de c
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodZenith.png" alt="Espada senil" width="48"><b>Espada senil</b><br>Cada golpe lanza copias de las tres armas únicas que fundes en la olla para forjarla.</td>
 </tr>
 </table>
+
+### Habilidades aprendidas
+
+El grito Fus Ro Ya y las órdenes a tus aliados son habilidades, no objetos: no ocupan sitio en la mochila y no se pierden.
+Úsalas desde un acceso rápido o desde el icono de **habilidades**, entre tus efectos.
 
 ### Bastones de invocación
 
@@ -999,6 +1034,8 @@ También vuelven la poción de poder, el pergamino de infusión mágica y varios
 
 Los monstruos dejan una de vez en cuando. La Hermana Ceniza las usa para bendecir un arma o armadura: +1 cada vez y
 hasta tres veces por objeto. Cuestan 1, 2 y 3 reliquias, y nunca quitan el encantamiento ni el glifo.
+
+También puede **dar descanso al dueño de una reliquia**: a cambio de una, ganas fama y +1 de vida máxima, hasta 25 por partida.
 
 ### Recetas de alquimia
 
@@ -1121,7 +1158,7 @@ No salen todos en cada partida. Los reconoces por el **círculo verde** bajo sus
 <table>
 <tr>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/Tamer.gif" alt="Domadora" width="72"><b>Domadora</b><br>Regala una mascota, y vende animales y peces.</td>
-<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/SisterAsh.gif" alt="Hermana Ceniza" width="72"><b>Hermana Ceniza</b><br>Bendice tu equipo a cambio de reliquias, y te pide que defiendas sus santuarios.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/SisterAsh.gif" alt="Hermana Ceniza" width="72"><b>Hermana Ceniza</b><br>Bendice tu equipo a cambio de reliquias, da descanso a sus dueños y te pide que defiendas sus santuarios.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/Hunter.gif" alt="El Cazador" width="72"><b>El Cazador</b><br>Paga por matar a la bestia que marque, o a la que se esconde y hay que rastrear.</td>
@@ -1133,10 +1170,10 @@ No salen todos en cada partida. Los reconoces por el **círculo verde** bajo sus
 </tr>
 <tr>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/WanderingAlchemist.gif" alt="Alquimista errante" width="72"><b>Alquimista errante</b><br>Brebajes por reliquias, y recetas que la mazmorra olvidó.</td>
-<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/RelicTrader.gif" alt="Mercader de reliquias" width="72"><b>Mercader de reliquias</b><br>Cambia reliquias por oro, gemas, varitas o artefactos.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/RelicTrader.gif" alt="Mercader de reliquias" width="72"><b>Mercader de reliquias</b><br>Cambia reliquias por oro, gemas, varitas o artefactos, y vende la <a href="#objetos-que-se-unen">brújula de Ilsa</a>.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/Prisoner.gif" alt="Prisionero encadenado" width="72"><b>Prisionero encadenado</b><br>Vence a sus guardias y peleará a tu lado.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/Prisoner.gif" alt="Prisionero encadenado" width="72"><b>Prisionero encadenado</b><br>Vence a sus guardias y peleará a tu lado. Te deja su <a href="#objetos-que-se-unen">grillete roto</a>.</td>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/LostAdventurer.gif" alt="Aventurero perdido" width="72"><b>Aventurero perdido</b><br>Llévalo vivo hasta la escalera.</td>
 </tr>
 <tr>
@@ -1149,7 +1186,7 @@ No salen todos en cada partida. Los reconoces por el **círculo verde** bajo sus
 </tr>
 <tr>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/Gambler.gif" alt="Apostador" width="72"><b>Apostador</b><br>Dados y bolsas misteriosas. Viene apagado: actívalo en "Contenido nuevo".</td>
-<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/TrinketForge.gif" alt="Forja de ornamentos" width="72"><b>Forja de ornamentos</b><br>En los últimos pisos. Le quita la <a href="#forja-de-ornamentos">desventaja</a> a un ornamento +3 a cambio del 30% de tu vida máxima.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/TrinketForge.gif" alt="Forja de ornamentos" width="72"><b>Forja de ornamentos</b><br>En la ciudad enana o en las salas demoníacas. Le quita la <a href="#forja-de-ornamentos">desventaja</a> a un ornamento +3 a cambio del 30% de tu vida máxima.</td>
 </tr>
 </table>
 
@@ -1257,7 +1294,8 @@ Cada pozo se reconoce por lo que lo rodea, y al examinarlo te dice cómo se usa:
 ### El piso cambia mientras lo recorres
 
 - **Clima:** a ratos hay humedad, aire seco o niebla.
-- **Día y noche:** de noche ves menos. Una linterna ayuda, pero te delata.
+- **Día y noche:** de noche ves menos. Una linterna ayuda, pero te delata. Con el reloj de arena del tiempo lleno puedes gastar
+  toda su carga en traer el amanecer, que quema a los no muertos a la vista y despierta a todos, o el anochecer. Da hambre.
 - **Sucesos:** una manada de paso, un nido de plaga o un asalto a la tienda.
 - **Luz:** las antorchas y los rayos de sol te delatan y debilitan a los muertos vivientes.
 - **Jefes:** cuando muere uno, eliges cómo cambia la región siguiente: invierno, ríos de sangre o sol muerto.

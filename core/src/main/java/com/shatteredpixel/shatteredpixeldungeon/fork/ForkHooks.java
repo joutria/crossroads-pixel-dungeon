@@ -93,6 +93,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.items.Extras;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.cursed.CupOfSuffering;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.CloakOfSheep;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.GoldPlatedStatue;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.HollowRose;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.MidasSet;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.BrokenShackle;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.IlsaCompass;
@@ -620,6 +621,11 @@ public class ForkHooks {
 
 	public static void resetQuests(){
 		ForkQuests.reset();
+	}
+
+	//Belongings.contains: learned abilities count as the hero's, though they are in no bag
+	public static boolean knows( Hero hero, Item item ){
+		return com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skills.knows(hero, item);
 	}
 
 	//Dungeon.loadGame, once there is a hero: a scroll or potion whose choice was never made
@@ -1354,6 +1360,17 @@ public class ForkHooks {
 	}
 
 	// *** Items ***
+
+	//DriedRose: fusing the rose with the handle of abyss into the hollow rose
+	public static final String ROSE_FUSE = HollowRose.AC_FUSE;
+
+	public static boolean roseCanFuse( Hero hero ){
+		return HollowRose.canOffer(hero);
+	}
+
+	public static void roseFuse( Hero hero ){
+		HollowRose.askToFuse(hero);
+	}
 
 	//scrolls and potions that ask something: not lost if the game closes before the choice
 	public static void holdChoice( Item item ){

@@ -90,6 +90,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.hero.Lantern;
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.Pressure;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.Extras;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.GoldPlatedStatue;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.HollowRose;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.bags.TokenPouch;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.books.Books;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear;
@@ -1284,6 +1285,17 @@ public class ForkHooks {
 	}
 
 	// *** Items ***
+
+	//DriedRose: fusing the rose with the handle of abyss into the hollow rose
+	public static final String ROSE_FUSE = HollowRose.AC_FUSE;
+
+	public static boolean roseCanFuse( Hero hero ){
+		return HollowRose.canOffer(hero);
+	}
+
+	public static void roseFuse( Hero hero ){
+		HollowRose.askToFuse(hero);
+	}
 
 	//scrolls and potions that ask something: not lost if the game closes before the choice
 	public static void holdChoice( Item item ){

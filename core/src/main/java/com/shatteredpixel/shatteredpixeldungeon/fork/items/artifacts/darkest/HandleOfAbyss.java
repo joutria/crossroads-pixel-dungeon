@@ -132,17 +132,20 @@ public class HandleOfAbyss extends DarkestArtifact {
 	public ArrayList<String> actions( Hero hero ) {
 		ArrayList<String> actions = super.actions(hero);
 		if (isEquipped(hero) && findWarrior() != null) actions.add(AC_DIRECT);
+		if (HollowRose.canOffer(hero)) actions.add(HollowRose.AC_FUSE);
 		return actions;
 	}
 
 	@Override
 	public String actionName( String action, Hero hero ) {
 		if (action.equals(AC_DIRECT)) return Messages.get(this, "ac_direct");
+		if (action.equals(HollowRose.AC_FUSE)) return Messages.get(HollowRose.class, "ac_fuse");
 		return super.actionName(action, hero);
 	}
 
 	@Override
 	public void execute( Hero hero, String action ) {
+		if (action.equals(HollowRose.AC_FUSE)) { HollowRose.askToFuse(hero); return; }
 		super.execute(hero, action);
 		if (action.equals(AC_DIRECT) && findWarrior() != null){
 			GameScene.selectCell(director);
@@ -167,6 +170,7 @@ public class HandleOfAbyss extends DarkestArtifact {
 	public String desc() {
 		String desc = Messages.get(this, "desc");
 		if (cursed && cursedKnown) desc += "\n\n" + Messages.get(this, "desc_cursed");
+		if (Dungeon.hero != null && HollowRose.canOffer(Dungeon.hero)) desc += "\n\n" + Messages.get(HollowRose.class, "hint");
 		return desc;
 	}
 }

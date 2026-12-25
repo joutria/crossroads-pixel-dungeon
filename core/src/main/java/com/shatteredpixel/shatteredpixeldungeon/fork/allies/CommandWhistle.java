@@ -27,7 +27,7 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.allies;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
-import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skill;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
@@ -43,54 +43,30 @@ import com.watabou.noosa.audio.Sample;
 import java.util.ArrayList;
 
 /**
- * A whistle to give orders to every ally at once, or to pick one from a list.
- * Shouting orders takes no time. Put it in a quickslot.
+ * Giving orders to every ally at once, or to one picked from a list. It was a whistle in the backpack; now it is
+ * an ability the hero has from their first ally on (fork/skills), and old saves turn the whistle into it when they
+ * load. The class keeps its name so that those saves still read. Giving orders takes no time.
  */
-public class CommandWhistle extends Item {
-
-	public static final String AC_COMMAND = "COMMAND";
+public class CommandWhistle extends Skill {
 
 	{
 		image = ItemSpriteSheet.FORK_WHISTLE;
-		defaultAction = AC_COMMAND;
-		unique = true;
-		bones = false;
 	}
 
 	@Override
-	public ArrayList<String> actions( Hero hero ) {
-		ArrayList<String> actions = super.actions(hero);
-		actions.add(AC_COMMAND);
-		return actions;
-	}
-
-	@Override
-	public void execute( Hero hero, String action ) {
-		super.execute(hero, action);
-		if (action.equals(AC_COMMAND)){
-			if (!AllyOrders.on()){
-				GLog.w(Messages.get(this, "off"));
-				return;
-			}
-			final ArrayList<Mob> allies = AllyOrders.allies();
-			if (allies.isEmpty()){
-				GLog.i(Messages.get(this, "no_allies"));
-				return;
-			}
-			Sample.INSTANCE.play(Assets.Sounds.MELD, 0.6f, 1.6f);
-			//with one ally there is nobody to choose
-			GameScene.show(allies.size() == 1 ? new WndAllyOrders(allies.get(0)) : new WndAllies(allies));
+	protected void use( Hero hero ) {
+		if (!AllyOrders.on()){
+			GLog.w(Messages.get(this, "off"));
+			return;
 		}
-	}
-
-	@Override
-	public boolean isUpgradable() {
-		return false;
-	}
-
-	@Override
-	public boolean isIdentified() {
-		return true;
+		final ArrayList<Mob> allies = AllyOrders.allies();
+		if (allies.isEmpty()){
+			GLog.i(Messages.get(this, "no_allies"));
+			return;
+		}
+		Sample.INSTANCE.play(Assets.Sounds.MELD, 0.6f, 1.6f);
+		//with one ally there is nobody to choose
+		GameScene.show(allies.size() == 1 ? new WndAllyOrders(allies.get(0)) : new WndAllies(allies));
 	}
 
 	/** The whistle's window: orders for everyone, then one row per ally. */

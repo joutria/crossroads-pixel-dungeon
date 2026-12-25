@@ -860,7 +860,7 @@ mensaje te da una pista, y el diario guarda lo que debes hacer. Puedes irte de c
 </tr>
 <tr>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodDiamondPick.png" alt="Pico de Diamantino" width="48"><b>Pico de Diamantino</b><br>Un arma que también cava cinco muros por piso. Saca tres vetas azules mientras te persiguen siseadores que explotan.</td>
-<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodWarCry.png" alt="Grito Fus Ro Ya" width="48"><b>Grito Fus Ro Ya</b><br>Empuja y aturde a los enemigos que tengas delante. Lee tres palabras en tres pisos, cada una con su guardián.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodWarCry.png" alt="Grito Fus Ro Ya" width="48"><b>Grito Fus Ro Ya</b><br>Una habilidad, no un objeto: empuja y aturde a los enemigos que tengas delante. Lee tres palabras en tres pisos, cada una con su guardián.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodVampireWhip.png" alt="Látigo vampicida" width="48"><b>Látigo vampicida</b><br>Alcanza a 3 casillas y hace 40% más de daño a muertos vivientes y demonios. Lo guarda el conde Dráculo, que odia las antorchas.</td>
@@ -1077,7 +1077,7 @@ azul en el suelo para que no los confundas con los salvajes.
 
 <img align="right" hspace="8" src="docs/guia/pantallas/ally-bag.png" alt="La carga de una mascota y tu mochila en la misma ventana" width="26%">
 
-- **Órdenes:** mantén pulsado a un aliado, o usa el silbato, para que te siga, espere, ataque, explore o se retire. No
+- **Órdenes:** mantén pulsado a un aliado, o usa la habilidad Órdenes, para que te siga, espere, ataque, explore o se retire. No
   gasta turnos.
 - **Niveles:** ganan experiencia hasta el nivel 10 y eligen habilidades en un árbol. Desde el 3 siempre ves dónde están y
   lo que tienen alrededor. Desde el 5 cargan objetos, y las

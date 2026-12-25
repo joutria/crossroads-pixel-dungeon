@@ -33,6 +33,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.DirectableAlly;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
+import com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skills;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.fork.classes.BoneMinion;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
@@ -418,21 +419,17 @@ public class AllyOrders {
 		}
 	}
 
-	/** Hands the hero a command whistle the first time they have an ally (once per run). */
+	/** Teaches the hero to give orders the first time they have an ally (once per run). It was a whistle. */
 	public static class WhistleGiver {
 		private static final String KEY = "command_whistle_given";
 
 		public static void check(){
 			Hero hero = Dungeon.hero;
 			if (hero == null || !hero.isAlive() || ForkQuests.get(KEY) > 0) return;
-			if (hero.belongings.getItem(CommandWhistle.class) != null){
-				ForkQuests.set(KEY, 1);
-				return;
-			}
 			ForkQuests.set(KEY, 1);
-			CommandWhistle w = new CommandWhistle();
-			if (!w.collect()) Dungeon.level.drop(w, hero.pos).sprite.drop();
+			if (Skills.get(hero, CommandWhistle.class) != null) return;
 			GLog.p(Messages.get(AllyOrders.class, "whistle_given"));
+			Skills.learn(hero, new CommandWhistle());
 		}
 	}
 }

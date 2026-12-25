@@ -837,7 +837,7 @@ Algunos objetos hacen algo más si los llevas juntos. Casi siempre tiene un prec
 
 <img align="left" hspace="8" src="docs/guia/personajes/TrinketForge.gif" alt="Forja de ornamentos" width="72">Los ornamentos del catalizador
 mágico llegan a +3, y varios traen una desventaja: el cubo de sal frena tu regeneración, el ojo de tritón te acorta la vista...
-Entre los pisos 16 y 24 de la ruta principal hay una forja que **quita esa desventaja para siempre**, si el ornamento está a +3.
+En la ciudad enana (pisos 31 a 34) o en las salas demoníacas (41 a 44) hay una forja que **quita esa desventaja para siempre**, si el ornamento está a +3.
 El precio es el **30% de tu vida máxima**, también para siempre. Antes de aceptar ves cómo quedará el ornamento y cuánta vida
 tendrás. Puedes repetir con otro ornamento, por el 30% de lo que te quede.
 <br clear="left">
@@ -1186,7 +1186,7 @@ No salen todos en cada partida. Los reconoces por el **círculo verde** bajo sus
 </tr>
 <tr>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/Gambler.gif" alt="Apostador" width="72"><b>Apostador</b><br>Dados y bolsas misteriosas. Viene apagado: actívalo en "Contenido nuevo".</td>
-<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/TrinketForge.gif" alt="Forja de ornamentos" width="72"><b>Forja de ornamentos</b><br>En los últimos pisos. Le quita la <a href="#forja-de-ornamentos">desventaja</a> a un ornamento +3 a cambio del 30% de tu vida máxima.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/TrinketForge.gif" alt="Forja de ornamentos" width="72"><b>Forja de ornamentos</b><br>En la ciudad enana o en las salas demoníacas. Le quita la <a href="#forja-de-ornamentos">desventaja</a> a un ornamento +3 a cambio del 30% de tu vida máxima.</td>
 </tr>
 </table>
 

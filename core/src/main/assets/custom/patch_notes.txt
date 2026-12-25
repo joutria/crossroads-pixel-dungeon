@@ -4,6 +4,8 @@
 # ICON or ITEM name | título | texto | title | text      is one change
 
 = v2.1 | 2026-12-23 | Perfiles de opciones | Option profiles
+== v2.1.4
+ICON WARNING | Nada fuera de tu alcance | El _devorador de almas_ ya no se come llaves ni objetos de misión, como los fragmentos de luz del Velo. Los personajes, premios y objetos de misión ya no aparecen tras una puerta cerrada o secreta cuando el piso anda justo de sitio. Y si una _reliquia familiar_ no cabe en el primer piso, espera a la partida siguiente en vez de perderse. | Nothing out of reach | The _soul eater_ no longer swallows keys or quest items, such as the Veil's shards of light. Quest characters, rewards and items no longer appear behind a locked or hidden door when a floor is short of room. And an _heirloom_ that finds no room on the first floor waits for the next run instead of being lost.
 == v2.1.3
 ITEM POUCH | Bolsos más grandes | Con la mochila grande, los bolsos de _pociones, pergaminos, semillas y varitas_ y el de _tokens_ tienen también _40 huecos_, y siguen sin pesar. También en partidas empezadas. | Bigger bags | With the bigger backpack, the _potion, scroll, seed and wand_ bags and the _token pouch_ also have _40 slots_, and they still weigh nothing. In runs already in progress too.
 ITEM EYE_OF_NEWT | Ojo de tritón y ojos del Anciano | Si llevas el _ojo de tritón_, sigues percibiendo durante unos turnos a quien alcance el rayo o la mirada de los _ojos del Anciano_, aunque se esconda. | Eye of newt and the Elder's eyes | If you carry the _eye of newt_, you keep sensing whoever the ray or gaze of the _Elder's eyes_ hits for a few turns, even if it hides.

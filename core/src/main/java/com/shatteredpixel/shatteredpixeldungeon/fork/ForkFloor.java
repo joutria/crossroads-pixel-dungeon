@@ -88,13 +88,19 @@ public class ForkFloor {
 		}
 	}
 
-	public static void dropSomewhere( Level level, Item item ){
+	//false only if the floor has no free cell at all. When the random tries miss, it takes a cell the hero can walk to
+	//(it used to give up, and the item was lost: an heirloom too)
+	public static boolean dropSomewhere( Level level, Item item ){
 		for (int tries = 0; tries < 30; tries++){
 			int cell = level.randomRespawnCell(null);
 			if (cell == -1) continue;
 			if (level.heaps.get(cell) != null || level.map[cell] == Terrain.ENTRANCE || level.map[cell] == Terrain.EXIT) continue;
 			level.drop(item, cell);
-			return;
+			return true;
 		}
+		int cell = com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestNPC.freeCell(level, -1, 0);
+		if (cell < 0) return false;
+		level.drop(item, cell);
+		return true;
 	}
 }

@@ -24,6 +24,7 @@ package com.shatteredpixel.shatteredpixeldungeon.items.artifacts;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -117,6 +118,7 @@ public class DriedRose extends Artifact {
 		if (!Ghost.Quest.completed()){
 			return actions;
 		}
+		if (ForkHooks.roseCanFuse(hero)) actions.add(ForkHooks.ROSE_FUSE); //fork: fuse with the handle of abyss
 		if (isEquipped( hero )
 				&& charge == chargeCap
 				&& !cursed
@@ -147,6 +149,8 @@ public class DriedRose extends Artifact {
 	@Override
 	public void execute( Hero hero, String action ) {
 
+		if (action.equals(ForkHooks.ROSE_FUSE)) { ForkHooks.roseFuse(hero); return; } //fork: fuse with the handle of abyss
+
 		super.execute(hero, action);
 
 		if (action.equals(AC_SUMMON)) {
@@ -168,7 +172,7 @@ public class DriedRose extends Artifact {
 				}
 
 				if (spawnPoints.size() > 0) {
-					ghost = new GhostHero( this );
+					ghost = newGhost(); //fork: the hollow rose calls up its own being
 					ghostID = ghost.id();
 					ghost.pos = Random.element(spawnPoints);
 
@@ -220,6 +224,23 @@ public class DriedRose extends Artifact {
 		} else if (action.equals(AC_OUTFIT)){
 			GameScene.show( new WndGhostHero(this) );
 		}
+	}
+
+	//fork: the ghost this rose calls up; the hollow rose (fork/items/artifacts/darkest/HollowRose) calls up another
+	protected GhostHero newGhost(){
+		return new GhostHero( this );
+	}
+
+	//fork: the ghost that is out, if any, and handing one over to another rose (fusing into the hollow rose)
+	public GhostHero forkGhost(){
+		if (ghost == null && ghostID != 0) findGhost();
+		return ghost;
+	}
+
+	public void forkTakeGhost( GhostHero g ){
+		ghost = g;
+		ghostID = g == null ? 0 : g.id();
+		if (g != null) g.rose = this;
 	}
 
 	private void findGhost(){

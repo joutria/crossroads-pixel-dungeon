@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.cutscene;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.RoseEnding;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Rankings;
@@ -44,6 +45,15 @@ public class Tale {
 		this.home = home;
 	}
 
+	//who comes out and who stays below, for the windows that tell the ending without a scene
+	public List<String> helped(){
+		return helped;
+	}
+
+	public List<String> left(){
+		return left;
+	}
+
 	/** The run being played, as if it ended here. */
 	public static Tale now(){
 		List<String> helped = AmuletVoice.helped(), left = new ArrayList<>();
@@ -53,6 +63,8 @@ public class Tale {
 			if (who.equals( "adventurer" ) && ForkQuests.get( "adventurer" ) == 4) left.add( DEAD );
 			else if (met.contains( who )) left.add( who );
 		}
+		//the dried rose: carried out, left in the dungeon or fused
+		RoseEnding.addTo( helped, left );
 		return new Tale( Dungeon.hero.heroClass, Dungeon.hero.tier(), helped, left, AmuletVoice.homeKeys() );
 	}
 
@@ -97,9 +109,9 @@ public class Tale {
 		if (allHeroes) Badges.validateStory( Badges.Badge.ALL_HEROES_HOME );
 		if (surface){
 			TreeSet<String> saved = set( SAVED );
-			saved.addAll( tale.helped );
+			saved.addAll( RoseEnding.people( tale.helped ) );
 			GameSettings.put( SAVED, String.join( ",", saved ) );
-			if (tale.left.isEmpty() && tale.helped.size() >= CROWD) Badges.validateStory( Badges.Badge.SAVED_ALL_RUN );
+			if (RoseEnding.people( tale.left ).isEmpty() && RoseEnding.people( tale.helped ).size() >= CROWD) Badges.validateStory( Badges.Badge.SAVED_ALL_RUN );
 			if (saved.containsAll( Arrays.asList( PEOPLE ) )) Badges.validateStory( Badges.Badge.SAVED_EVERYONE );
 		}
 		Badges.saveGlobal();

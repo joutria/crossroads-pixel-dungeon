@@ -309,6 +309,7 @@ public class Belongings implements Iterable<Item> {
 	}
 	
 	public boolean contains( Item contains ){
+		if (ForkHooks.knows(owner, contains)) return true; //fork: learned abilities
 
 		boolean lostInvent = lostInventory();
 		

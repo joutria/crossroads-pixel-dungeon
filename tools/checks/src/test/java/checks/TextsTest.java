@@ -11,9 +11,13 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkProfile;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.HollowRose;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.RoseEnding;
+import com.shatteredpixel.shatteredpixeldungeon.fork.story.AmuletVoice;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Bard;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.SisterAsh;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.levels.traps.Trap;
@@ -211,6 +215,14 @@ public class TextsTest {
 			text("profile " + p, Messages.get(ForkProfile.class, p.key));
 			text("profile " + p, Messages.get(ForkProfile.class, p.key + "_desc"));
 		}
+		//the hollow soul's mumbles and forgotten orders, and the rose's fuse action ("ac_" + action)
+		for (int i = 1; i <= 6; i++) text("hollow soul mumble " + i, Messages.get(HollowRose.HollowSoul.class, "mumble_" + i));
+		for (int i = 1; i <= 3; i++) text("hollow soul forgot " + i, Messages.get(HollowRose.HollowSoul.class, "forgot_" + i));
+		text("dried rose fuse", Messages.get(DriedRose.class, "ac_" + HollowRose.AC_FUSE));
+		//the dried rose's three endings
+		text("rose carried out", AmuletVoice.txt("back_" + RoseEnding.CARRIED));
+		text("rose left below", AmuletVoice.txt("below_" + RoseEnding.LEFT));
+		text("rose fused", AmuletVoice.txt("below_" + RoseEnding.FUSED));
 		finish("texts missing");
 	}
 

@@ -34,6 +34,8 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear;
 import com.shatteredpixel.shatteredpixeldungeon.fork.living.Living;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
 import com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions;
+import com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skill;
+import com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skills;
 import com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RivalBoss;
 import com.shatteredpixel.shatteredpixeldungeon.fork.temple.Chambers;
 import com.shatteredpixel.shatteredpixeldungeon.fork.temple.Temple;
@@ -239,6 +241,13 @@ public class Nods {
 	public static void win( Nod n, int cell ){
 		if (n.state() == WON) return;
 		Item prize = Reflection.newInstance(n.item);
+		//what is learnt goes straight to the hero's abilities: nothing falls on the floor
+		if (prize instanceof Skill && Dungeon.hero != null){
+			won(n);
+			Skills.learn(Dungeon.hero, (Skill) prize);
+			Sample.INSTANCE.play(Assets.Sounds.MASTERY, 0.7f);
+			return;
+		}
 		if (prize instanceof Gear) ((Gear) prize).tier = tierHere();
 		prize.identify();
 		Heap h = Dungeon.level.drop(prize, cell);

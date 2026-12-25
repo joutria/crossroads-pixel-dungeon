@@ -80,8 +80,9 @@ public class Heirloom {
 			com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon w = (com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon) item;
 			if (w.enchantment != null && w.enchantment.curse()) w.enchantment = null;
 		}
+		//no room this time: the file stays for the next run
+		if (!ForkFloor.dropSomewhere(level, item)) return;
 		HEIR_DEPTH = depth;
-		ForkFloor.dropSomewhere(level, item);
 		pending = item.name();
 		placed = true;
 	}

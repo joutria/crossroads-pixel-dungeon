@@ -4,7 +4,10 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
+import com.shatteredpixel.shatteredpixeldungeon.items.Amulet;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
+import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.items.keys.Key;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.watabou.utils.Bundle;
@@ -45,7 +48,7 @@ public class SoulEater extends Mob {
 	protected boolean act() {
 		//eats what lies at its feet, and walks to nearby items when it isn't chasing anyone
 		Heap heap = Dungeon.level.heaps.get(pos);
-		if (heap != null && heap.type == Heap.Type.HEAP && growth < MAX_GROWTH){
+		if (edible(heap) && growth < MAX_GROWTH){
 			heap.destroy();
 			grow();
 			spend(TICK);
@@ -53,13 +56,24 @@ public class SoulEater extends Mob {
 		}
 		if (state == WANDERING && growth < MAX_GROWTH){
 			for (Heap h : Dungeon.level.heaps.valueList()){
-				if (h.type == Heap.Type.HEAP && Dungeon.level.distance(h.pos, pos) <= 5){
+				if (edible(h) && Dungeon.level.distance(h.pos, pos) <= 5){
 					target = h.pos;
 					break;
 				}
 			}
 		}
 		return super.act();
+	}
+
+	//plain loot only. It used to eat anything lying on the floor: keys, quest pieces like the Veil's shards of light,
+	//things a personal mission asks for
+	private static boolean edible( Heap h ){
+		if (h == null || h.type != Heap.Type.HEAP || h.isEmpty()) return false;
+		for (Item i : h.items){
+			if (i.unique || i instanceof Key || i instanceof Amulet
+					|| i.getClass().getName().contains(".items.quest.")) return false;
+		}
+		return true;
 	}
 
 	public void grow(){

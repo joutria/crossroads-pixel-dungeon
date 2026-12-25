@@ -50,6 +50,11 @@ below says that a system has a hook in an SPD file, that hook goes through one o
   (`DarkestArtifact.level/upgrade/degrade`; old saves load at +0), and `Artifact.visiblyUpgraded` shows no level for them.
   With the Eye of Newt carried, whatever an Elder's eye hits stays sensed for 4 turns per tile of the trinket's mind
   vision (`ElderEyes.newtMark`, Talisman of Foresight's awareness buff).
+- **Items that join** (v2.3, the story of each link in [LORE.md](LORE.md)): the four Midas items link when two
+  are carried (`MidasSet`: gold flows between them, food picked up turns to gold, hook in `Hero.actPickUp`); the hand
+  and the eyes of the Elder work as one (`ElderEyes.whole`); Ilsa's compass (`fork/items/relics/IlsaCompass`, sold once
+  by the Relic trader) points to pages and hidden doors and costs Pressure for finished maps; Sister Ash can lay a
+  relic's owner to rest instead of blessing (+1 max health, up to 25 a run).
 - **Quests and NPCs** (`fork/quests/`): Sister Ash (blessings paid with relics, free one per quest),
   the Hunter (bounties on marked champions), a chained Prisoner who becomes an ally, a Lost Adventurer to
   escort, a Wandering Alchemist, the Echo of your last fallen hero, and the Chronicler. Quests are listed in

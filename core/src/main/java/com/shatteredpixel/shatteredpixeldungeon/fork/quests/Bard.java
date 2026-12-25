@@ -61,6 +61,7 @@ public class Bard extends QuestNPC {
 		if (done("ash1") || done("ash2") || done("ash3")) known.add("ash");
 		if (done("hunter1") || done("hunter2") || done("hunter3") || done("hunter4") || done("hunter5")) known.add("hunter");
 		if (done("adventurer")) known.add("adventurer");
+		if (SisterAsh.rested() > 0) known.add("rested");
 		if (done("zq_cisterns") || done("zq_quarantine") || done("zq_volcanic") || done("zq_cold") || done("zq_veil")) known.add("zone");
 		return known.isEmpty() ? null : known.get(played % known.size());
 	}

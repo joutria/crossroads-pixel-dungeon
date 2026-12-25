@@ -2,6 +2,7 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.quests;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.IlsaCompass;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfMagicMapping;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
@@ -33,6 +34,11 @@ public class Cartographer extends QuestNPC {
 		if (ForkQuests.get("cartographer") == 0){
 			ForkQuests.set("cartographer", 1);
 			ForkQuests.log("cartographer", Dungeon.depth);
+		}
+		//she knows that compass from her great-grandfather's drawings, and where it leads
+		if (IlsaCompass.carried(Dungeon.hero)){
+			say("ilsa_compass");
+			return;
 		}
 		onlyIf(Dungeon.gold >= mapPrice(), Dungeon.gold >= scrollPrice());
 		ask(txt("hello") + "\n\n" + txt("gold", Dungeon.gold), new OptionHandler() {

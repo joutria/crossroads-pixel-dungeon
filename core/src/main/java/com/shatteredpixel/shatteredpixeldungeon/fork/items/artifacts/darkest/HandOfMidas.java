@@ -92,7 +92,7 @@ public class HandOfMidas extends DarkestArtifact {
 			if (item == null || user == null || charge < useCost()) return;
 			int gold = Math.max(1, Math.round(item.value() * rate()));
 			item.detachAll(user.belongings.backpack);
-			Dungeon.gold += gold;
+			MidasSet.handGold(user, gold);
 			Sample.INSTANCE.play(Assets.Sounds.GOLD);
 			user.sprite.emitter().burst(ElmoParticle.FACTORY, 8);
 			GLog.p( Messages.get(HandOfMidas.class, "turned", item.name(), gold) );
@@ -106,6 +106,6 @@ public class HandOfMidas extends DarkestArtifact {
 	public String desc() {
 		String desc = Messages.get(this, "desc");
 		if (isIdentified()) desc += "\n\n" + Messages.get(this, "stats", Math.round(rate()*100));
-		return desc;
+		return desc + "\n\n" + MidasSet.desc();
 	}
 }

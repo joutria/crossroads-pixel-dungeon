@@ -90,6 +90,8 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.hero.Lantern;
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.Pressure;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.Extras;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.GoldPlatedStatue;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.MidasSet;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.IlsaCompass;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.bags.TokenPouch;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.books.Books;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear;
@@ -146,6 +148,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.zones.GasControl;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.GasControlRoom;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.LavaWalk;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates;
+import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.KindOfWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.Recipe;
@@ -197,6 +200,11 @@ public class ForkHooks {
 	public static int goldPickedUp( Hero hero, int quantity ){
 		return Oaths.goldMulti(quantity)
 				+ GoldPlatedStatue.bonusFor(hero, quantity);
+	}
+
+	//Hero.actPickUp, before the item is picked up: returns what is picked up instead (the Midas set turns food to gold)
+	public static Item pickingUp( Hero hero, Heap heap, Item item ){
+		return MidasSet.pickingUp(hero, heap, item);
 	}
 
 	//Weapon.Enchantment.randomUncommon: adds the restored enchantments to the uncommon pool
@@ -252,6 +260,7 @@ public class ForkHooks {
 		Fame.check(hero);
 		Extras.levelSwitched(hero);
 		Missions.levelSwitched(hero);
+		IlsaCompass.check(hero);
 	}
 
 	//GameScene.restoreWindows: the screen was remade (turned, resized). Windows made on the spot don't come back,
@@ -328,6 +337,7 @@ public class ForkHooks {
 		ForkClasses.mobDied(mob, cause);
 		ThirdSubs.mobDied(mob, cause);
 		Gear.mobDied(mob, cause);
+		MidasSet.mobDied(mob);
 		Fame.mobDied(mob);
 		RouteLog.mobDied(mob);
 		Extras.mobDied(mob, cause);

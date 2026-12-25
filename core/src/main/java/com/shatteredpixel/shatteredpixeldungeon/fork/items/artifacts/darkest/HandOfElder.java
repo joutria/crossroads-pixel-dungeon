@@ -167,8 +167,18 @@ public class HandOfElder extends DarkestArtifact {
 			hero.damage(Math.max(1, hero.HP/10), this);
 			GLog.n( Messages.get(this, "bite") );
 		}
+		ElderEyes.mayActAlone(hero);
 		hero.spendAndNext(1f);
 		return true;
+	}
+
+	//the Elder, whole again: the eyes stared at this creature, and the hand points at it too (no charge spent)
+	public void followStare( Char target ){
+		if (target.sprite != null) target.sprite.emitter().burst(ShadowParticle.CURSE, 6);
+		Buff.prolong(target, Roots.class, rootTurns());
+		if (!learned.isEmpty()){
+			Buff.prolong(target, Random.element(learned), curseTurns());
+		}
 	}
 
 	protected WndBag.ItemSelector ringSelector = new WndBag.ItemSelector() {
@@ -218,7 +228,7 @@ public class HandOfElder extends DarkestArtifact {
 			}
 		}
 		if (cursed && cursedKnown) desc += "\n\n" + Messages.get(this, "desc_cursed");
-		return desc;
+		return desc + "\n\n" + ElderEyes.wholeDesc();
 	}
 
 	private static final String LEARNED = "learned";

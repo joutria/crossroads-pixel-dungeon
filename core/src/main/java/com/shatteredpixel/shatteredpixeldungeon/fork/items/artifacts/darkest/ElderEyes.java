@@ -30,6 +30,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Roots;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vulnerable;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -150,5 +151,48 @@ public class ElderEyes {
 		Sample.INSTANCE.play(Assets.Sounds.TELEPORT);
 		hero.sprite.operate(hero.pos);
 		hero.spendAndNext(1f);
+	}
+
+	//------------------------------------------------------------------
+	// the Elder, whole again: the hand and the merged eyes carried together
+
+	//1 in ELDER_WILL uses of either, the Elder looks for itself
+	public static final int ELDER_WILL = 8;
+
+	public static HandOfElder hand( Hero hero ){
+		if (hero == null || hero.belongings == null) return null;
+		for (Item i : hero.belongings){
+			if (i instanceof HandOfElder) return (HandOfElder) i;
+		}
+		return null;
+	}
+
+	public static boolean whole( Hero hero ){
+		return hand(hero) != null && hero.belongings.getItem(EyesOfElder.class) != null;
+	}
+
+	//EyesOfElder: the hand points where the eyes stare
+	public static void handFollows( Hero hero, Char target ){
+		HandOfElder hand = whole(hero) ? hand(hero) : null;
+		if (hand != null && target != null && target.isAlive()) hand.followStare(target);
+	}
+
+	//after a use of the hand or the eyes: sometimes the Elder stares on its own at the nearest creature, ally or not
+	public static void mayActAlone( Hero hero ){
+		if (!whole(hero) || Random.Int(ELDER_WILL) != 0) return;
+		Char nearest = null;
+		for (Char ch : Actor.chars()){
+			if (ch == hero || !ch.isAlive() || ch.pos < 0 || ch.pos >= Dungeon.level.length() || !Dungeon.level.heroFOV[ch.pos]) continue;
+			if (nearest == null || Dungeon.level.distance(hero.pos, ch.pos) < Dungeon.level.distance(hero.pos, nearest.pos)) nearest = ch;
+		}
+		if (nearest == null) return;
+		GLog.n( Messages.get(ElderEyes.class, "acts_alone", nearest.name()) );
+		gaze(nearest, 4);
+		Buff.prolong(nearest, Roots.class, 2);
+	}
+
+	//the line about the hand or the eyes at the end of the other's description
+	public static String wholeDesc(){
+		return Messages.get(ElderEyes.class, whole(Dungeon.hero) ? "whole" : "whole_hint", 100 / ELDER_WILL);
 	}
 }

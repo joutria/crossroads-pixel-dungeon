@@ -3,6 +3,7 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.quests;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.fork.fate.Gem;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.IlsaCompass;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.Relic;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
@@ -39,23 +40,45 @@ public class RelicTrader extends QuestNPC {
 		int relics = Relic.carried(Dungeon.hero);
 		//he recognises whose one of them was
 		if (relics > 0) text += "\n\n" + txt("owner_" + relics % 4);
-		if (gems) onlyIf(relics >= 1, relics >= GEM_COST, relics >= GEAR_COST, relics >= ARTIFACT_COST);
-		else onlyIf(relics >= 1, relics >= GEAR_COST, relics >= ARTIFACT_COST);
+		//the options shown, in order; Ilsa's compass only until it is sold, once a run
+		final ArrayList<String> picks = new ArrayList<>();
+		ArrayList<String> labels = new ArrayList<>();
+		ArrayList<Boolean> can = new ArrayList<>();
+		picks.add("gold");     labels.add(txt("opt_gold", goldFor()));              can.add(relics >= 1);
+		if (gems){
+			picks.add("gem");  labels.add(txt("opt_gem", GEM_COST));                can.add(relics >= GEM_COST);
+		}
+		picks.add("gear");     labels.add(txt("opt_gear", GEAR_COST));              can.add(relics >= GEAR_COST);
+		picks.add("artifact"); labels.add(txt("opt_artifact", ARTIFACT_COST));      can.add(relics >= ARTIFACT_COST);
+		if (ForkQuests.get(IlsaCompass.SOLD) == 0){
+			picks.add("compass"); labels.add(txt("opt_compass", IlsaCompass.PRICE)); can.add(relics >= IlsaCompass.PRICE);
+		}
+		labels.add(txt("opt_bye"));
+		boolean[] enabled = new boolean[can.size()];
+		for (int i = 0; i < enabled.length; i++) enabled[i] = can.get(i);
+		onlyIf(enabled);
 		ask(text, new OptionHandler() {
 			@Override
 			public void onPick( int index ) {
-				if (!gems && index >= 1) index++;
-				switch (index){
-					case 0: trade(1, new Gold(goldFor())); break;
-					case 1: trade(GEM_COST, Gem.randomGem()); break;
-					case 2: gear(); break;
-					case 3: artifact(); break;
+				if (index < 0 || index >= picks.size()) return;
+				switch (picks.get(index)){
+					case "gold": trade(1, new Gold(goldFor())); break;
+					case "gem": trade(GEM_COST, Gem.randomGem()); break;
+					case "gear": gear(); break;
+					case "artifact": artifact(); break;
+					case "compass": compass(); break;
 				}
 			}
-		}, gems ? new String[]{ txt("opt_gold", goldFor()), txt("opt_gem", GEM_COST), txt("opt_gear", GEAR_COST),
-				txt("opt_artifact", ARTIFACT_COST), txt("opt_bye") }
-				: new String[]{ txt("opt_gold", goldFor()), txt("opt_gear", GEAR_COST),
-				txt("opt_artifact", ARTIFACT_COST), txt("opt_bye") });
+		}, labels.toArray(new String[0]));
+	}
+
+	//Ilsa Marn's compass: he owned it, and would rather not say how it came to him
+	private void compass(){
+		if (ForkQuests.get(IlsaCompass.SOLD) != 0 || !pay(IlsaCompass.PRICE)) return;
+		ForkQuests.set(IlsaCompass.SOLD, 1);
+		give(new IlsaCompass());
+		IlsaCompass.check(Dungeon.hero);
+		say("compass_sold");
 	}
 
 	private boolean pay( int relics ){

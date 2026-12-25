@@ -89,9 +89,12 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.hero.DayNight;
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.Lantern;
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.Pressure;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.Extras;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.cursed.CupOfSuffering;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.CloakOfSheep;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.GoldPlatedStatue;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.HollowRose;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.MidasSet;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.BrokenShackle;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.IlsaCompass;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.bags.TokenPouch;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.books.Books;
@@ -203,6 +206,43 @@ public class ForkHooks {
 				+ GoldPlatedStatue.bonusFor(hero, quantity);
 	}
 
+	//EquipableItem.doUnequip: true if the item can't come off now (a chalice that drank from the cup of suffering)
+	public static boolean staysOn( Hero hero, Item item ){
+		return CupOfSuffering.staysOn(hero, item);
+	}
+
+	//EtherealChains, before pulling the hero: true if the chains won't (the prisoner's shackle is forged in)
+	public static boolean chainsHoldBack( Item chains ){
+		return BrokenShackle.holdsHeroBack(chains);
+	}
+
+	//EtherealChains.chainEnemy: the charge a pull costs
+	public static int chainsPullCost( Item chains, Char pulled, int cost ){
+		return BrokenShackle.pullCost(chains, pulled, cost);
+	}
+
+	//EtherealChains.chainEnemy, before the pull
+	public static void chainsRescue( Item chains, Char pulled ){
+		BrokenShackle.rescue(chains, pulled);
+	}
+
+	//EtherealChains.desc
+	public static String chainsDesc( Item chains ){
+		return BrokenShackle.chainsDesc(chains);
+	}
+
+	//TimekeepersHourglass: its options, with dawn or dusk added when the hourglass is full and day and night are on
+	public static String[] hourglassOptions( boolean full, String stasis, String freeze ){
+		if (!full || !DayNight.canTurnSky()) return new String[]{ stasis, freeze };
+		return new String[]{ stasis, freeze, DayNight.turnSkyLabel() };
+	}
+
+	//TimekeepersHourglass, third option: all its charge spent
+	public static void hourglassTurnsSky( Hero hero ){
+		DayNight.turnSky(hero);
+		hero.spendAndNext(1f);
+	}
+
 	//Hero.actPickUp, before the item is picked up: returns what is picked up instead (the Midas set turns food to gold)
 	public static Item pickingUp( Hero hero, Heap heap, Item item ){
 		return MidasSet.pickingUp(hero, heap, item);
@@ -302,6 +342,7 @@ public class ForkHooks {
 	//Hero.damage, after damage is applied
 	public static void heroDamaged( Hero hero, int damage, Object src ){
 		RunLog.damaged(hero, src);
+		CupOfSuffering.ownWounds(hero, damage);
 		Oaths.shieldHit(hero);
 		if (damage <= 0) return;
 		Oaths.heroDamaged(damage);
@@ -421,6 +462,7 @@ public class ForkHooks {
 		damage = Uniques.attackProc(hero, enemy, damage);
 		damage = Extras.attackProc(hero, enemy, damage);
 		damage = Keepsake.attackProc(hero, damage);
+		damage = CloakOfSheep.ambush(hero, damage);
 		return Gem.attackProc(hero, enemy, damage);
 	}
 
@@ -466,12 +508,16 @@ public class ForkHooks {
 	//Item.storeInBundle / restoreFromBundle: fork data that rides along with an item
 	public static void storeItem( Item item, Bundle bundle ){
 		Relic.store(item, bundle);
+		CupOfSuffering.store(item, bundle);
+		BrokenShackle.store(item, bundle);
 		Gem.store(item, bundle);
 		Heirloom.store(item, bundle);
 	}
 
 	public static void restoreItem( Item item, Bundle bundle ){
 		Relic.restore(item, bundle);
+		CupOfSuffering.restore(item, bundle);
+		BrokenShackle.restore(item, bundle);
 		Gem.restore(item, bundle);
 		Heirloom.restore(item, bundle);
 	}

@@ -26,12 +26,16 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.hero;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hunger;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Light;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
+import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShaftParticle;
 import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.GlowWorm;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
 import com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -69,10 +73,60 @@ public class DayNight extends Buff {
 	public static Phase phase(){
 		//a dead sun: always night
 		if (com.shatteredpixel.shatteredpixeldungeon.fork.living.BossLegacy.darkSun()) return Phase.NIGHT;
-		int t = (int)(Statistics.duration % DAY_LENGTH);
+		int t = time();
 		if (t >= MIDNIGHT_START) return Phase.MIDNIGHT;
 		if (t >= NIGHT_START) return Phase.NIGHT;
 		return Phase.DAY;
+	}
+
+	//turns into the day; the Timekeeper's Hourglass can move the sky forward (SHIFT, kept with the run)
+	public static final String SHIFT = "daynight_shift";
+
+	private static int time(){
+		return (int)((Statistics.duration + ForkQuests.get(SHIFT)) % DAY_LENGTH);
+	}
+
+	//------------------------------------------------------------------
+	// choosing the hour: the Timekeeper's Hourglass spends all its charge to bring dawn or dusk now
+
+	public static final float HUNGER_COST = 150f;
+
+	public static boolean canTurnSky(){
+		return active() && !com.shatteredpixel.shatteredpixeldungeon.fork.living.BossLegacy.darkSun();
+	}
+
+	//the hourglass's option: dusk by day, dawn by night
+	public static String turnSkyLabel(){
+		return Messages.get(DayNight.class, phase() == Phase.DAY ? "turn_dusk" : "turn_dawn");
+	}
+
+	public static void turnSky( Hero hero ){
+		boolean dawn = phase() != Phase.DAY;
+		int add = ((dawn ? 0 : NIGHT_START) - time() + DAY_LENGTH) % DAY_LENGTH;
+		ForkQuests.set(SHIFT, (ForkQuests.get(SHIFT) + add) % DAY_LENGTH);
+		//time passes for the stomach
+		Hunger hunger = hero.buff(Hunger.class);
+		if (hunger != null) hunger.affectHunger(-HUNGER_COST);
+		if (dawn && Dungeon.level != null){
+			for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])){
+				if (m.alignment != Char.Alignment.ENEMY) continue;
+				//whoever slept through the night wakes with the sun
+				if (m.state == m.SLEEPING) m.state = m.WANDERING;
+				//and the sudden daylight burns the undead it falls on
+				if (Char.hasProp(m, Char.Property.UNDEAD) && !Char.hasProp(m, Char.Property.BOSS)
+						&& Dungeon.level.heroFOV[m.pos]){
+					m.damage(Math.max(1, m.HT / 6), DayNight.class);
+					if (m.sprite != null) m.sprite.emitter().burst(ShaftParticle.FACTORY, 4);
+				}
+			}
+		}
+		GameScene.flash(dawn ? 0x80FFEEAA : 0x80222266);
+		GLog.w(Messages.get(DayNight.class, dawn ? "turned_dawn" : "turned_dusk"));
+		if (Dungeon.level != null){
+			hero.viewDistance = heroSight(hero);
+			Dungeon.observe();
+			GameScene.updateFog();
+		}
 	}
 
 	public static boolean isNight(){
@@ -146,7 +200,7 @@ public class DayNight extends Buff {
 		if (com.shatteredpixel.shatteredpixeldungeon.fork.living.BossLegacy.darkSun()){
 			return com.shatteredpixel.shatteredpixeldungeon.fork.living.BossLegacy.desc(com.shatteredpixel.shatteredpixeldungeon.fork.living.BossLegacy.Change.DEAD_SUN);
 		}
-		int left = DAY_LENGTH - (int)(Statistics.duration % DAY_LENGTH);
+		int left = DAY_LENGTH - time();
 		return Messages.get(this, "desc_" + phase().name().toLowerCase(), left);
 	}
 }

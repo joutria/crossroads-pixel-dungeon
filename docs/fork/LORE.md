@@ -63,7 +63,7 @@ Status means what is true at the start of a run. A person's arc may change it du
 | Relic trader | `relictrader` | To pay off his debts | Knows whose relics they were and would rather not; once owned Ilsa's compass | Reads the names |
 | Bard | `bard` | To stay away from the nobleman who hated his song | Sings of those you helped | Sings of someone you didn't help |
 | The Chronicler | `chronicler` | To keep the book of the missing | Erases names in pencil when someone comes back | |
-| Prisoner | `prisoner` | Freedom | Chained for stealing a loaf of bread | |
+| Prisoner | `prisoner` | Freedom | Chained for stealing a loaf of bread. Leaves his broken shackle behind when freed (v2.3.1) | |
 | Lost adventurer | `adventurer` | The stairs | Came for riches, goes home with none | |
 | Your rival | `rival` | To beat you | Thinks it is a race | |
 | Bram Ren | (pages only) | Half the maps and his life | Turned back at the ice; asked Ilsa twice; never slept well again | Appears alive |
@@ -96,6 +96,10 @@ about what it costs." Each row is one link; its texts are under the keys named.
 | Hand of the Elder, Eyes of the Elder | The Elder, one of those older than the dwarves, whole again: the hand points where the eyes stare | The Elder wants the rest of its body back, from under the ice, and sometimes stares on its own, at friend or foe | v2.3, `eldereyes.whole`, `acts_alone` |
 | Ilsa Marn's compass, the Magical Compass | The compass that led Ilsa to the bottom. Its needle finds pages and hidden doors, and with the trinket always the exit | A finished map is a door: every floor explored whole raises Pressure, and Bram Ren's great-granddaughter won't trade with its bearer | v2.3, `ilsacompass.*`, `cartographer.ilsa_compass`, `relictrader.compass_sold` |
 | A relic, Sister Ash | A relic was carried by someone the dream took. Given to her instead of spent on a blessing, it lets its owner rest | You give up the blessing. In exchange: fame, a little more health (up to 25 a run) and a verse from the Bard | v2.3, `sisterash.opt_rest`, `rested_*`, `bard.verse_rested` |
+| Cloak of Shadows, Cloak of Sheep | A wolf in sheep's clothing: hidden, you leave the sheep behind and your hunters take it for you | Animals are not fooled (a rule of the world): beasts come straight for you | v2.3.1, `cloakofsheep.wolf*`, `beasts` |
+| Cup of Suffering, Chalice of Blood | The blood the cup gathered is offered to the chalice in place of yours | Blood offered to the dark never comes back as a gift: the chalice never comes off again, and the cup fills only from your own wounds | v2.3.1, `cupofsuffering.*pour*`, `bound` |
+| The prisoner's broken shackle, Ethereal Chains | He was chained for stealing a loaf of bread; the chain that held him now frees others: friends and captives are pulled free of roots and webs | The shackle remembers being a prison: the chains no longer drag you anywhere | v2.3.1, `brokenshackle.*` |
+| Timekeeper's Hourglass, day and night | The hourglass already bends time; here it turns the dungeon's sky to dawn or dusk. The sudden dawn burns the undead and wakes the sleepers | Time passes for your stomach | v2.3.1, `daynight.turn*` |
 
 ## Voice and style
 

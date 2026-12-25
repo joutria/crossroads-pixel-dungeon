@@ -32,6 +32,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicImmune;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Regeneration;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Chains;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Effects;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Pushing;
@@ -136,7 +137,7 @@ public class EtherealChains extends Artifact {
 				
 				if (Actor.findChar( chain.collisionPos ) != null){
 					chainEnemy( chain, curUser, Actor.findChar( chain.collisionPos ));
-				} else {
+				} else if (!ForkHooks.chainsHoldBack( EtherealChains.this )){ //fork: a forged shackle won't drag the hero
 					chainLocation( chain, curUser );
 				}
 
@@ -176,11 +177,12 @@ public class EtherealChains extends Artifact {
 		
 		final int pulledPos = bestPos;
 		
-		int chargeUse = Dungeon.level.distance(enemy.pos, pulledPos);
+		int chargeUse = ForkHooks.chainsPullCost(this, enemy, Dungeon.level.distance(enemy.pos, pulledPos)); //fork: friends pulled free with the shackle
 		if (chargeUse > charge) {
 			GLog.w( Messages.get(this, "no_charge") );
 			return;
 		}
+		ForkHooks.chainsRescue(this, enemy); //fork: tears roots and webs off a friend
 		
 		hero.busy();
 		throwSound();
@@ -308,7 +310,7 @@ public class EtherealChains extends Artifact {
 			else
 				desc += Messages.get(this, "desc_equipped");
 		}
-		return desc;
+		return desc + ForkHooks.chainsDesc(this); //fork: the prisoner's shackle
 	}
 
 	public class chainsRecharge extends ArtifactBuff{

@@ -26,7 +26,7 @@ the dwarf king's pages, Yog-Dzewa) is canon here too and is never rewritten. Our
 | Long ago | Someone older than the dwarves fills the ruins with ice and leaves a guardian at the gate, so that nothing comes up | `fork.regions.forkregions.intro_ice` |
 | Long ago | The **Elder**, one of those older than the dwarves, is torn apart. Its hand and its eyes wander the dungeon; the rest of its body is what the frozen ruins hold, and what the Ice Guardian keeps in | `eldereyes.whole`, this file |
 | Over a century ago | Rodney takes the dwarven throne with the Amulet's help and throws the Old King into a nameless pit. The Old King asks not to die until he wins it back, and becomes the Lich | `intro_necro`, `rumors.boss_lich` |
-| Over a century ago | Dwarves who keep their will flee the new King through the ice; many are still frozen there, facing the way out | `intro_ice`, `expedition.text_ice_1` |
+| Over a century ago | Dwarves who keep their will flee the new King through the ice; many are still frozen there, facing the way out. Some sealed themselves in vaults in the keeps of the city, with what they could carry (v2.3.2) | `intro_ice`, `expedition.text_ice_1` |
 | Three generations ago | The city's mapping expedition: master surveyor **Bram Ren**, draughtswoman **Ilsa Marn**, guide **Nell** (a guard). Nell turns back in the silk tunnels, Bram at the ice; Ilsa goes on alone and is never crossed out of Sister Ash's temple book | `fork.lore.expedition.*` |
 | Years ago | Guards use the tunnels between sewers and prison to skip the gate, until they stop coming back | `intro_spiders` |
 | Recently | The city orders every animal killed for fear of the plague (the Tamer leaves). Sister Ash's faithful, the Hunter's tribe and the alchemist's tribe follow the dream down | NPC `intro`/`desc` keys |
@@ -66,6 +66,7 @@ Status means what is true at the start of a run. A person's arc may change it du
 | Prisoner | `prisoner` | Freedom | Chained for stealing a loaf of bread. Leaves his broken shackle behind when freed (v2.3.1) | |
 | Lost adventurer | `adventurer` | The stairs | Came for riches, goes home with none | |
 | Your rival | `rival` | To beat you | Thinks it is a race | |
+| A dwarf of the exodus | `dwarfvault$exile` (v2.3.2) | Not to run again | Fled Rodney through the ice a century ago and slept in the frost of a keep's vault; doesn't know how long it has been. Walks with the hero three floors, then goes their own way | Goes back up, or forgives the King |
 | Bram Ren | (pages only) | Half the maps and his life | Turned back at the ice; asked Ilsa twice; never slept well again | Appears alive |
 | Ilsa Marn | (pages only) | A finished map | Followed the voice to the bottom and became part of Yog; her last page warns against finishing the map. Her compass (`ilsacompass`, v2.3) reached the Relic trader; the Cartographer refuses whoever carries it | Is rescued (her story is a warning, not a quest) |
 | Nell | (pages only) | Her pay | Turned back on day 6 after dreaming of her mother's house | |
@@ -100,6 +101,9 @@ about what it costs." Each row is one link; its texts are under the keys named.
 | Cup of Suffering, Chalice of Blood | The blood the cup gathered is offered to the chalice in place of yours | Blood offered to the dark never comes back as a gift: the chalice never comes off again, and the cup fills only from your own wounds | v2.3.1, `cupofsuffering.*pour*`, `bound` |
 | The prisoner's broken shackle, Ethereal Chains | He was chained for stealing a loaf of bread; the chain that held him now frees others: friends and captives are pulled free of roots and webs | The shackle remembers being a prison: the chains no longer drag you anywhere | v2.3.1, `brokenshackle.*` |
 | Timekeeper's Hourglass, day and night | The hourglass already bends time; here it turns the dungeon's sky to dawn or dusk. The sudden dawn burns the undead and wakes the sleepers | Time passes for your stomach | v2.3.1, `daynight.turn*` |
+| Unstable Spellbook, the spellbooks (fire, frost, thunder...) | The book that can't keep its own pages steals others: each spellbook fed to it becomes a spell it can cast instead of a scroll | The spellbook is used up, and the mind rests longer after a stolen spell | v2.3.2, `borrowedspells.*` |
+| Suspicious Key, the dwarf keeps of v2.2 | The key opens nothing you know: the vaults sealed with frost by the dwarves who fled Rodney through the ice. Inside, one of that exodus wakes | Help them (an ally for three floors, then the vault's treasure) or loot the vault and leave them in the frost | v2.3.2, `dwarfvault.*`, `q_dwarf_exile` |
+| Talisman of Foresight, Crystal Ball | The voice reaches dreamers through sight: together they show what waits by the stairs down | What you look at looks back: Pressure rises and the Amulet's next line comes sooner (one floor sooner every two glimpses, up to five) | v2.3.2, `crystalball.glimpse*`, `AmuletVoice.nearer` |
 
 ## Voice and style
 

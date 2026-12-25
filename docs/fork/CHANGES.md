@@ -61,6 +61,11 @@ below says that a system has a hook in an SPD file, that hook goes through one o
   the freed prisoner leaves a broken shackle that forges into the ethereal chains (free pulls and rescue for friends, no
   self-pull; hooks in `EtherealChains`); a full timekeeper's hourglass can bring dawn or dusk (`DayNight.turnSky`, the
   shift is kept in ForkQuests; hook in the hourglass's options window).
+  v2.3.2: spellbooks can be fed to a worn unstable spellbook, which then sometimes casts their spells instead of a scroll
+  (`fork/items/books/BorrowedSpells`, hook in `UnstableSpellbook.doReadEffect`); every dwarf keep has a frozen vault
+  that only the suspicious key opens (`fork/quests/DwarfVault`: an exile ally for three floors, or the chest now); the
+  crystal ball with the talisman of foresight shows what waits by the stairs down, for Pressure and an earlier voice
+  (`ForkTrinkets.glimpse`, `AmuletVoice.nearer`).
 - **Quests and NPCs** (`fork/quests/`): Sister Ash (blessings paid with relics, free one per quest),
   the Hunter (bounties on marked champions), a chained Prisoner who becomes an ally, a Lost Adventurer to
   escort, a Wandering Alchemist, the Echo of your last fallen hero, and the Chronicler. Quests are listed in

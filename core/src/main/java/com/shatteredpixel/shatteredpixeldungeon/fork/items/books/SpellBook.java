@@ -96,12 +96,23 @@ public abstract class SpellBook extends Item {
 	public ArrayList<String> actions( Hero hero ){
 		ArrayList<String> actions = super.actions(hero);
 		actions.add(AC_READ);
+		if (BorrowedSpells.canFeed(hero, this)) actions.add(BorrowedSpells.AC_FEED);
 		return actions;
+	}
+
+	@Override
+	public String actionName( String action, Hero hero ){
+		if (action.equals(BorrowedSpells.AC_FEED)) return Messages.get(BorrowedSpells.class, "ac_feed");
+		return super.actionName(action, hero);
 	}
 
 	@Override
 	public void execute( Hero hero, String action ){
 		super.execute(hero, action);
+		if (action.equals(BorrowedSpells.AC_FEED)){
+			BorrowedSpells.feed(hero, this);
+			return;
+		}
 		if (!action.equals(AC_READ)) return;
 		Rest rest = hero.buff(Rest.class);
 		if (rest != null){

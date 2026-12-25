@@ -2,6 +2,12 @@ package checks;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.books.Books;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.books.BorrowedSpells;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.books.SpellBook;
+import com.shatteredpixel.shatteredpixeldungeon.fork.quests.DwarfVault;
+import com.shatteredpixel.shatteredpixeldungeon.fork.story.AmuletVoice;
+import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.UnstableSpellbook;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat;
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.DayNight;
@@ -206,5 +212,57 @@ public class ItemLinksTest {
 		Assert.assertEquals("dawn didn't break", DayNight.Phase.DAY, DayNight.phase());
 		Statistics.duration += 10;
 		Assert.assertEquals("the new hour didn't last", DayNight.Phase.DAY, DayNight.phase());
+	}
+
+	//9: a spellbook fed to the unstable spellbook is used up, its spell is kept, and it can come out instead of a scroll
+	@Test
+	public void spellbookStealsSpells() throws Exception {
+		Hero hero = Dungeon.hero;
+		UnstableSpellbook book = new UnstableSpellbook();
+		book.identify();
+		Books.OfFire fire = carry(new Books.OfFire());
+		Assert.assertFalse("a spellbook can be fed with no unstable spellbook worn", BorrowedSpells.canFeed(hero, fire));
+		hero.belongings.artifact = book;
+		Assert.assertTrue(BorrowedSpells.canFeed(hero, fire));
+		Assert.assertTrue(BorrowedSpells.feed(hero, fire));
+		Assert.assertNull("the fed spellbook wasn't used up", hero.belongings.getItem(Books.OfFire.class));
+		Assert.assertFalse("the same kind can be fed twice", BorrowedSpells.canFeed(hero, new Books.OfFire()));
+		Assert.assertEquals(0.1f, BorrowedSpells.chance(book), 0.001f);
+		Assert.assertEquals("the stolen spell is lost on loading", 1, BorrowedSpells.stolen(reload(book)).size());
+		Assert.assertTrue("an unstable spellbook saved before v2.3.2 has stolen spells", BorrowedSpells.stolen(reload(new UnstableSpellbook())).isEmpty());
+
+		boolean cast = false;
+		for (int i = 0; i < 300 && !cast; i++) cast = BorrowedSpells.castStolen(book, hero);
+		Assert.assertTrue("a stolen spell never came out", cast);
+		SpellBook.Rest rest = hero.buff(SpellBook.Rest.class);
+		Assert.assertNotNull("no rest after a stolen spell", rest);
+		Assert.assertTrue("the rest after a stolen spell isn't longer", rest.cooldown() > SpellBook.COOLDOWN);
+	}
+
+	//10: the dwarves' vault holds a good ring, and the exile remembers how far it still walks with you
+	@Test
+	public void dwarfVaultAndExile() throws Exception {
+		Item treasure = DwarfVault.treasure();
+		Assert.assertFalse("the vault's treasure is cursed", treasure.cursed);
+		Assert.assertEquals("the vault's treasure isn't +2", 2, treasure.level());
+		DwarfVault.Exile exile = new DwarfVault.Exile();
+		Assert.assertEquals(DwarfVault.FLOORS, exile.floorsLeft());
+		Bundle b = new Bundle();
+		exile.storeInBundle(b);
+		DwarfVault.Exile loaded = new DwarfVault.Exile();
+		loaded.restoreFromBundle(b);
+		Assert.assertEquals("the exile forgot how far it walks", DwarfVault.FLOORS, loaded.floorsLeft());
+	}
+
+	//11: each two glimpses bring the Amulet's voice one floor nearer, up to its limit
+	@Test
+	public void glimpsesBringTheVoiceNearer(){
+		Assert.assertEquals(0, AmuletVoice.nearer());
+		AmuletVoice.drawNearer();
+		Assert.assertEquals("one glimpse already moved the voice", 0, AmuletVoice.nearer());
+		AmuletVoice.drawNearer();
+		Assert.assertEquals(1, AmuletVoice.nearer());
+		for (int i = 0; i < 40; i++) AmuletVoice.drawNearer();
+		Assert.assertEquals("the voice came nearer than its limit", AmuletVoice.MAX_NEARER, AmuletVoice.nearer());
 	}
 }

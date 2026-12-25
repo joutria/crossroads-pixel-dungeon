@@ -43,8 +43,8 @@ import java.util.HashSet;
  */
 public class UndergroundRooms {
 
-	//about one standard room in seven may be a nest, one in five a keep
-	private static final int NEST_ODDS = 7, KEEP_ODDS = 5;
+	//about half the cave floors get a nest and half the city floors a keep, not every one of them
+	private static final int NEST_ODDS = 11, KEEP_ODDS = 9;
 
 	//the floor that got one already: a floor's rooms are all made before the next floor's
 	private static long madeOn = Long.MIN_VALUE;

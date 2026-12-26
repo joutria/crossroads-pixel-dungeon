@@ -29,6 +29,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.Pressure;
+import com.shatteredpixel.shatteredpixeldungeon.fork.lore.ExpeditionPage;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
@@ -116,7 +117,7 @@ public class IlsaCompass extends Item {
 		for (Heap heap : level.heaps.valueList()){
 			if (heap.type != Heap.Type.HEAP && heap.type != Heap.Type.FOR_SALE) continue;
 			boolean hasPage = false;
-			for (Item i : heap.items) if (i instanceof DocumentPage) hasPage = true;
+			for (Item i : heap.items) if (i instanceof DocumentPage || i instanceof ExpeditionPage) hasPage = true;
 			if (hasPage && (page < 0 || level.distance(hero.pos, heap.pos) < level.distance(hero.pos, page))) page = heap.pos;
 		}
 		if (page >= 0 && mapWay(hero, page)){

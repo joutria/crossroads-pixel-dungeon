@@ -18,7 +18,8 @@ They need neither Android nor a screen, and take about a minute:
 - **TextsTest** reads the compiled game for the text keys the code asks for, asks every item, creature, trap,
   plant and visible buff for its name and description, and compares `custom.properties` with
   `custom_es.properties` (same keys, same `%s` and `%d`). Keys built while playing can only be seen if they
-  follow a list that `textsOfLists` goes through: heroes, subclasses, talents, feature switches and option profiles.
+  follow a list that `textsOfLists` goes through: heroes, subclasses, talents, feature switches, option profiles, interface styles
+  and menu backgrounds.
 
 The same code always gives the same result: seeds are fixed (`Random.fixed`), and there are no holidays. The
 "sum of the floors" in the output is the same in every pass. If it ever isn't, find what is random before

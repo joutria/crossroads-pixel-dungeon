@@ -25,12 +25,14 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.NPC;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
+import com.shatteredpixel.shatteredpixeldungeon.fork.classes.time.Leap;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.KindOfWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff;
@@ -77,10 +79,14 @@ public class ThrownMelee {
 	/** One line for the weapon's description. */
 	public static String info( Item item ){
 		if (!on() || !(item instanceof MeleeWeapon) || item instanceof MagesStaff) return "";
+		if (Leap.works(Dungeon.hero, item)) return ""; //it doesn't stay on the floor, and tells it itself
 		MeleeWeapon w = (MeleeWeapon) item;
+		return "\n\n" + Messages.get(ThrownMelee.class, "info", damage(w, false), damage(w, true));
+	}
+
+	//the least or the most that it deals, as far as the player knows
+	public static int damage( MeleeWeapon w, boolean most ){
 		int lvl = w.levelKnown ? w.buffedLvl() : 0;
-		return "\n\n" + Messages.get(ThrownMelee.class, "info",
-				Math.round(w.augment.damageFactor(w.min(lvl)) * factor(w)),
-				Math.round(w.augment.damageFactor(w.max(lvl)) * factor(w)));
+		return Math.round(w.augment.damageFactor(most ? w.max(lvl) : w.min(lvl)) * factor(w));
 	}
 }

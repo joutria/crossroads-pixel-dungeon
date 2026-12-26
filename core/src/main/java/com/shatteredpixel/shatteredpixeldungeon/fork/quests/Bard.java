@@ -63,6 +63,8 @@ public class Bard extends QuestNPC {
 		if (done("adventurer")) known.add("adventurer");
 		if (SisterAsh.rested() > 0) known.add("rested");
 		if (done("zq_cisterns") || done("zq_quarantine") || done("zq_volcanic") || done("zq_cold") || done("zq_veil")) known.add("zone");
+		//not somebody helped, but a story found: a page of the old expedition's log
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.lore.Expedition.foundThisRun() > 0) known.add("expedition");
 		return known.isEmpty() ? null : known.get(played % known.size());
 	}
 

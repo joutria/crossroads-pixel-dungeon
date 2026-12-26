@@ -24,6 +24,13 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.classes.time.Hours;
+import com.shatteredpixel.shatteredpixeldungeon.fork.classes.time.MinuteHand;
+import com.shatteredpixel.shatteredpixeldungeon.fork.classes.time.TimeAbilities;
+import com.shatteredpixel.shatteredpixeldungeon.fork.classes.time.TimeSkills;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfHaste;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.WornShortsword;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
@@ -161,6 +168,16 @@ public class ModClasses {
 			case RAT_KING:
 				RatKing.initHero(hero);
 				break;
+			case TIME_SHIFTER: {
+				(hero.belongings.weapon = new MinuteHand()).identify();
+				hero.belongings.weapon.activate(hero);
+				WornShortsword sword = new WornShortsword();
+				sword.identify().collect();
+				TimeSkills.learn(hero);
+				new PotionOfHaste().identify();
+				new ScrollOfTeleportation().identify();
+				break;
+			}
 			default:
 		}
 	}
@@ -172,6 +189,7 @@ public class ModClasses {
 			case HIGH_PRIEST:    return ItemSpriteSheet.FORK_RELIQUARY;
 			case CONJURER:       return ItemSpriteSheet.FORK_CONJURER_BOOK;
 			case RAT_KING:       return ItemSpriteSheet.FORK_ROYAL_CROWN;
+			case TIME_SHIFTER:   return ItemSpriteSheet.FORK_REWIND;
 		}
 	}
 
@@ -182,6 +200,7 @@ public class ModClasses {
 			case HIGH_PRIEST:    return ItemSpriteSheet.FORK_PILGRIM_STAFF;
 			case CONJURER:       return ItemSpriteSheet.FORK_STAFF_RAT;
 			case RAT_KING:       return ItemSpriteSheet.SEAL;
+			case TIME_SHIFTER:   return ItemSpriteSheet.FORK_MINUTE_HAND;
 		}
 	}
 
@@ -196,6 +215,7 @@ public class ModClasses {
 			case HIGH_PRIEST:    return new ModArmors.HighPriestArmor();
 			case CONJURER:       return new ModArmors.ConjurerArmor();
 			case RAT_KING:       return new ModArmors.RatKingArmor();
+			case TIME_SHIFTER:   return new ModArmors.TimeShifterArmor();
 		}
 	}
 
@@ -206,6 +226,7 @@ public class ModClasses {
 			case HIGH_PRIEST:    return new ModRemains.DimRelic();
 			case CONJURER:       return new ModRemains.TornPages();
 			case RAT_KING:       return new ModRemains.ChippedCrown();
+			case TIME_SHIFTER:   return new ModRemains.StoppedWatch();
 		}
 	}
 
@@ -218,6 +239,7 @@ public class ModClasses {
 			case HIGH_PRIEST:    a = new Reliquary(); break;
 			case CONJURER:       a = new ConjurerBook(); break;
 			case RAT_KING:       return new CloakOfShadows().upgrade(8).identify(false);
+			case TIME_SHIFTER:   return new MinuteHand().upgrade(8).identify(false);
 		}
 		a.upgrade(8);
 		a.identify(false);
@@ -231,6 +253,7 @@ public class ModClasses {
 			case HIGH_PRIEST:    return new ArmorAbility[]{ new PriestAbilities.HolyNova(), new PriestAbilities.Sanctuary(), new PriestAbilities.Verdict() };
 			case CONJURER:       return new ArmorAbility[]{ new ConjurerAbilities.GreatCall(), new ConjurerAbilities.SoulSwap(), new ConjurerAbilities.Sacrifice() };
 			case RAT_KING:       return new ArmorAbility[]{ new RatKingAbilities.RoyalWhim(), new RatKingAbilities.RoyalGuard(), new Ratmogrify() };
+			case TIME_SHIFTER:   return new ArmorAbility[]{ new TimeAbilities.StoppedHour(), new TimeAbilities.Echo(), new TimeAbilities.ThousandYears() };
 		}
 	}
 
@@ -364,11 +387,12 @@ public class ModClasses {
 				for (Char ch : alliesNear(hero.pos, 4)) heal(ch, Math.max(1, Math.round(damage * 0.1f*hero.pointsInTalent(Talent.REAV_BLOOD))));
 			}
 		}
-		return Math.round(damage * multi);
+		return Hours.attackProc(hero, enemy, Math.round(damage * multi));
 	}
 
 	public static int incomingDamage( Hero hero, int dmg, Object src ){
 		boolean fromChar = src instanceof Char;
+		dmg = Hours.incomingDamage(hero, dmg, src);
 		if (fromChar){
 			//the gnoll's hide
 			int hide = hideMax(hero);
@@ -434,6 +458,7 @@ public class ModClasses {
 			return;
 		}
 		if (mob.alignment != Char.Alignment.ENEMY) return;
+		Hours.mobDied(hero, mob);
 
 		if (hero.subClass == HeroSubClass.PLAGUE_DOCTOR && mob.buff(Poison.class) != null) charge(hero, 0.1f*hero.pointsInTalent(Talent.PLAGUE_HARVEST));
 		if (cause instanceof SummonedMinion && hero.subClass == HeroSubClass.OCCULTIST && hero.hasTalent(Talent.OCC_SOULS)){
@@ -509,6 +534,7 @@ public class ModClasses {
 	}
 
 	public static void ate( Hero hero ){
+		Hours.ate(hero);
 		if (hero.hasTalent(Talent.GNOLL_RAW_MEAL)) Buff.prolong(hero, Fury.class, 2f + 3f*hero.pointsInTalent(Talent.GNOLL_RAW_MEAL));
 		if (hero.hasTalent(Talent.DOC_BROTH)){
 			PotionOfHealing.cure(hero);
@@ -534,6 +560,7 @@ public class ModClasses {
 
 	//GameScene, first visit to a floor
 	public static void floorEntered( Hero hero ){
+		Hours.floorEntered(hero);
 		if (hero != null && hero.hasTalent(Talent.HP_PILGRIM)) heal(hero, Math.round(hero.HT * 0.08f*hero.pointsInTalent(Talent.HP_PILGRIM)));
 	}
 
@@ -565,6 +592,7 @@ public class ModClasses {
 
 	//ClassTrait.act, once per turn
 	public static void everyTurn( Hero hero ){
+		Hours.of(hero); //starts counting
 		if (hero.hasTalent(Talent.DOC_BANDAGE) && hero.HP < hero.HT/2 && hero.visibleEnemies() == 0
 				&& Random.Int(4) < hero.pointsInTalent(Talent.DOC_BANDAGE)){
 			heal(hero, 1 + hero.lvl/20);

@@ -91,6 +91,13 @@ below says that a system has a hook in an SPD file, that hook goes through one o
   givers, marked targets, mission items, echo portals, rivals...) and `ForkFloor.dropSomewhere` fall back to a cell the hero
   can walk to, never to any free cell; `dropSomewhere` says when it found no room, so the heirloom waits for the next run.
   The Soul Eater only eats plain loot: no keys, unique or quest items.
+- **The surveyor's log** (`fork/lore/`, v2.5, switch `EXPEDITION_PAGES`): 15 pages of the old expedition, three per new region,
+  dropped like SPD's lore pages from `RegionLevel.createItems` (one per region and run, the first missing one, on floor
+  1 + pages of that region already found; its own seeded generator, so the floor stays the same).
+  `Expedition.levelSwitched` places it on floors made before v2.5, in runs in progress. Ilsa's compass points to these pages too. Found pages are kept across runs
+  in the preferences (`fork_lore_expedition`), listed in the journal's Story tab, read by the Cartographer (free floor map each, also if you carry Ilsa's compass)
+  and mentioned once per run by five speakers in `Rumors` and by the Bard. Story canon and key rules: [LORE.md](LORE.md).
+  Store keys: `lore_<region>`, `lore_got_<page>`, `lore_read_<page>`, `lore_run`, `rumor_log_*`.
 - **Bestiary knowledge** (`fork/ForkBestiary.java`): stats at 5 kills, weaknesses and immunities at 15,
   relic drop chance at 30.
 - **Oaths** (`fork/oaths/`): an altar at the start of each region offers 3 oaths; keep one until the
@@ -553,6 +560,32 @@ spellbooks), and Ilsa's compass (its price depends on carrying it) stay items.
 - A new one: extend `Skill` or `PassiveSkill`, give it with `Skills.learn`, add it to `SkillsTest` (`tools/checks`), to the guide page
   `ABILITIES` and to "Habilidades aprendidas" in the README.
 
+## Time Shifter / Cronomante (asked by Jose 2026-12-26)
+A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/classes/time/`; behind the "more classes" switch.
+- `Hours`: the buff with the state (hours, sand, windings, tick or tock, the last 5 turns) and most hooks. Every number is a constant there.
+- `Decay`: every weapon that isn't `unique` deals 25% more and wears out (`Weapon.forkWear`, 0 to 1), thrown ones through their own
+  durability. It breaks in `Hours.blowTime`, when the blow is over: never in the middle of an attack. No repair. Sand grows with tier and level.
+- `Leap`: throwing (`EquipableItem.cast`) pierces and carries the hero along. Never onto a trap, fire or a chasm. "Just throw" skips it.
+- `MinuteHand`: unique, tier 1 to 3 with the hero's level, can't be transmuted (`ForkHooks.keepsShape`).
+- `TimeSkills` (learned abilities), `WndSand` (what sand buys), `TimeGlass` (the hourglass: refills, bags, building one, blows that don't end
+  the freeze through `Invisibility.dispel`), `TimeAbilities` (armor), `Timekeeper` (the notes of the hourglass's maker, in the journal).
+- Rewind forgets the past when the floor changes or a boss room locks or opens. Hours don't come back where health doesn't.
+- Story: the clockmaker's sister was the Necromancer's wife. Each appears in the other's farewell, mission or ending; keep both in step.
+- Sprites: Remixed Pixel Dungeon's layers and SPD's items, recoloured (`custom/time_shifter.png`).
+- Floor loot leaves about 19 sand every 5 floors. With the same upgrades the Minute Hand hits like the Warrior's found weapons.
+
+## Interface styles and menu backgrounds (asked by Jose 2026-12-26: "more interface designs so players can choose", "kind of what Terraria does")
+- **Styles** (`fork/ui/InterfaceStyle`, 9 with SPD's): only pictures and slot colours change, every piece stays where it was. SPD keeps asking
+  for its own files, and `TextureSwap` (hook in `TextureCache`) loads the style's when the texture is made, so it costs nothing while playing.
+  The sheets in `custom/styles/` are made from SPD's by `tools/fork/interface_styles.py`: **run it again if SPD changes chrome, status_pane,
+  toolbar, menu_button, menu_pane, boss_hp or talent_button.** Bars, icons and keys look the same in all. Marble: Remixed's chrome_marble.
+- **Backgrounds** (`fork/ui/TitleScenery` moves them, `TitlePlace` lists them): the surface and the ten regions, three 512x256 layers each, made
+  from the region's own tiles by `tools/fork/title_scenes.py` (run it again if a tileset changes). A day lasts 3 minutes and starts at the
+  phone's hour. "Changing" takes the next place each time the menu opens and at each midnight; "Classic" is SPD's `TitleBackground`, which keeps
+  its code and only steps aside. Menus with text on the background darken it.
+- Chosen in Settings > Interface and in New content > Interface; saved like any other setting, so backups carry them. Profiles don't touch them.
+- A new one of either: a line in the enum and in the script, its name in both text files.
+
 ## Combat styles (asked by Jose 2026-12-22)
 - `fork/hero/CombatStyle`, switch `COMBAT_STYLES`, on by default: one special attack per class, with a price and a recharge. It replaces
   `DualStrike`: the Champion's second weapon is now part of the Duelist's style.
@@ -684,7 +717,7 @@ spellbooks), and Ilsa's compass (its price depends on carrying it) stay items.
 - `fork/cutscene/`: `Cutscene` is a full-screen window that plays a `Script`, a list of steps (walk, say, light, fade, pan...)
   acted by the game's own sprites (`Role`) on places drawn with letters or taken from `FarewellScene`. It needs no level and
   changes nothing in the run. A tap goes on; the button or going back skips the rest. Long texts are cut into pages by the box.
-- `StoryScene` lists them all, says when each has happened and plays it. `replay()` is what the journal ("Scenes" tab of the
+- `StoryScene` lists them all, says when each has happened and plays it. `replay()` is what the journal ("Story" tab of the
   adventuring notes) and the dev menu use, so runs in progress can watch the scenes of what they already did.
 - **Adding one:** a class with a `script()` like `AldoScene`, its texts under that class in both message files, an entry in
   `StoryScene` (with `<name>_title`, `<name>_about` and the dev menu's `scene_<name>`), and `StoryScene.X.play(ending)` where it

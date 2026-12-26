@@ -11,6 +11,8 @@ change without one waits for the next version.
 ## Which version
 
 Our numbers are ours alone: they have nothing to do with SPD's (`v4.0.4`).
+Which number a change takes, the priority of security fixes and how to group content into updates:
+[RELEASES.md](RELEASES.md).
 
 - **New content** (a system, heroes, zones, a group of items): next middle number, `v1.8.1` -> `v1.9`. Add a
   block at the top of the file:

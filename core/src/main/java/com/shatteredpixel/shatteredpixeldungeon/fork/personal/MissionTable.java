@@ -130,6 +130,10 @@ public class MissionTable {
 				find(3, ItemSpriteSheet.RING_ONYX),
 				calm(20).image(ItemSpriteSheet.TOMB),
 				offer(Want.SCROLL, 1).look(NpcSprites.Altar.class).thing());
+		hero(HeroClass.TIME_SHIFTER, ItemSpriteSheet.GUIDE_PAGE,
+				find(3, ItemSpriteSheet.FORK_REMAINS_WATCH),
+				calm(20).image(ItemSpriteSheet.SUNDIAL),
+				riddle(3).look(MissionSprites.Timekeeper.class));
 		hero(HeroClass.CONJURER, ItemSpriteSheet.CLOAK_SCRAP,
 				calm(10).times(3).look(MissionSprites.Spirit.class),
 				riddle(3).look(MissionSprites.Spirit.class),
@@ -151,6 +155,7 @@ public class MissionTable {
 		errand(HeroClass.ELF, 3, find(1, ItemSpriteSheet.NOISEMAKER));
 		errand(HeroClass.GNOLL, 3, find(1, ItemSpriteSheet.FORK_NECKLACE));
 		errand(HeroClass.DOCTOR, 6, box(ItemSpriteSheet.CHEST));
+		errand(HeroClass.TIME_SHIFTER, 4, find(1, ItemSpriteSheet.CHEST));
 		errand(HeroClass.HIGH_PRIEST, 6, find(1, ItemSpriteSheet.CANDLE));
 		errand(HeroClass.RAT_KING, 4, box(ItemSpriteSheet.PUMPKIN_PIE));
 	}

@@ -402,6 +402,15 @@ public enum Talent {
 	SACRIFICE_RETURN(53, 4),
 	WHIM_FIRST(215, 4),
 	WHIM_SECOND(216, 4),
+	//time shifter
+	TIME_BITE(64), TIME_APPRAISER(33), TIME_SHRAPNEL(18), TIME_HEAD_START(40),
+	TIME_LONG_LUNCH(36), TIME_GOOD_STEEL(48), TIME_SECOND_WIND(35), TIME_BACKSTEP(78), TIME_LOUD_TOCK(42),
+	TIME_THIRTEENTH(38, 3), TIME_HEIRLOOM(75, 3),
+	TIME_HEAVY(86, 3), TIME_BORROWED(46, 3), TIME_FROZEN(184, 3),
+	TIME_OVERWOUND(53, 3), TIME_JUGGLER(57, 3), TIME_DOUBLE_TOCK(88, 3),
+	HOUR_WIDE(49, 4), HOUR_LONG(87, 4), HOUR_CHEAP(53, 4),
+	ECHO_STRONG(89, 4), ECHO_LONG(87, 4), ECHO_CHEAP(53, 4),
+	YEARS_DEEP(50, 4), YEARS_LONG(87, 4), YEARS_CHEAP(53, 4),
 	WHIM_THIRD(217, 4),
 	COURT_NUMBERS(217, 4),
 	COURT_TEETH(215, 4),
@@ -1225,6 +1234,9 @@ public enum Talent {
 			case CONJURER:
 				Collections.addAll(tierTalents, CONJ_MEAL, CONJ_SCHOLAR, CONJ_BOND, CONJ_SHIELD);
 				break;
+			case TIME_SHIFTER:
+				Collections.addAll(tierTalents, TIME_BITE, TIME_APPRAISER, TIME_SHRAPNEL, TIME_HEAD_START);
+				break;
 			case RAT_KING:
 				Collections.addAll(tierTalents, ROYAL_MEAL, ROYAL_INTUITION, ROYAL_TEMPER, ROYAL_BARRIER);
 				break;
@@ -1281,6 +1293,9 @@ public enum Talent {
 			case CONJURER:
 				Collections.addAll(tierTalents, CONJ_STUDY_MEAL, CONJ_HASTE, CONJ_VIGOR, CONJ_ECHO, CONJ_LINK);
 				break;
+			case TIME_SHIFTER:
+				Collections.addAll(tierTalents, TIME_LONG_LUNCH, TIME_GOOD_STEEL, TIME_SECOND_WIND, TIME_BACKSTEP, TIME_LOUD_TOCK);
+				break;
 			case RAT_KING:
 				Collections.addAll(tierTalents, ROYAL_BANQUET, ROYAL_BREW, ROYAL_TREASURE, ROYAL_SENSES, ROYAL_ARMS);
 				break;
@@ -1336,6 +1351,9 @@ public enum Talent {
 				break;
 			case CONJURER:
 				Collections.addAll(tierTalents, CONJ_LEGION, CONJ_RECHARGE);
+				break;
+			case TIME_SHIFTER:
+				Collections.addAll(tierTalents, TIME_THIRTEENTH, TIME_HEIRLOOM);
 				break;
 			case RAT_KING:
 				Collections.addAll(tierTalents, ROYAL_MIGHT, ROYAL_REACH);
@@ -1463,6 +1481,12 @@ public enum Talent {
 				break;
 			case OCCULTIST:
 				Collections.addAll(tierTalents, OCC_BLAST, OCC_SOULS, OCC_HEX);
+				break;
+			case TIMEBINDER:
+				Collections.addAll(tierTalents, TIME_HEAVY, TIME_BORROWED, TIME_FROZEN);
+				break;
+			case SWIFTHAND:
+				Collections.addAll(tierTalents, TIME_OVERWOUND, TIME_JUGGLER, TIME_DOUBLE_TOCK);
 				break;
 			case KING:
 				Collections.addAll(tierTalents, CROWN_FIRST, CROWN_SECOND, CROWN_THIRD);

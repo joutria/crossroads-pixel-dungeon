@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.story;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.lore.Expedition;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Cartographer;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Hunter;
@@ -14,7 +15,8 @@ import java.util.ArrayList;
 
 /**
  * What the people of the dungeon have heard about you: the last boss you beat (told once, by whoever you
- * talk to first) or somebody they know that you helped. At most one line each time they greet you.
+ * talk to first), somebody they know that you helped, or the old expedition once you have found a page of its
+ * log. At most one line each time they greet you.
  */
 public class Rumors {
 
@@ -46,6 +48,12 @@ public class Rumors {
 		if (AmuletVoice.helped().contains(friend(speaker)) && ForkQuests.get("rumor_" + speaker) == 0){
 			ForkQuests.set("rumor_" + speaker, 1);
 			return Messages.get(Rumors.class, "friend_" + speaker);
+		}
+
+		//a page of the old expedition found in this run: once per run each, and the Cartographer has her own talk
+		if (Expedition.foundThisRun() > 0 && !speaker.equals("cartographer") && ForkQuests.get("rumor_log_" + speaker) == 0){
+			ForkQuests.set("rumor_log_" + speaker, 1);
+			return Messages.get(Rumors.class, "log_" + speaker);
 		}
 		return null;
 	}

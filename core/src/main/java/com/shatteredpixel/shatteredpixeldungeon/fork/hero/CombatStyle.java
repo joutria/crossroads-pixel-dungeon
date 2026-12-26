@@ -23,6 +23,7 @@
  */
 package com.shatteredpixel.shatteredpixeldungeon.fork.hero;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.classes.time.Hours;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -91,7 +92,8 @@ public class CombatStyle extends Buff {
 		RECKLESS  ( HeroClass.GNOLL,       12, HeroIcon.CUST + 34 ),
 		SURGICAL  ( HeroClass.DOCTOR,      12, HeroIcon.CUST + 36 ),
 		DAZZLE    ( HeroClass.HIGH_PRIEST, 15, HeroIcon.CUST + 39 ),
-		COMMAND   ( HeroClass.CONJURER,    15, HeroIcon.CUST + 43 );
+		COMMAND   ( HeroClass.CONJURER,    15, HeroIcon.CUST + 43 ),
+		SECOND    ( HeroClass.TIME_SHIFTER, 10, HeroIcon.CUST + 48 );
 
 		public final HeroClass cls;
 		public final int recharge; //in turns
@@ -429,6 +431,14 @@ public class CombatStyle extends Buff {
 				if (hit){
 					state.used();
 					Buff.prolong(hero, Vulnerable.class, 3f);
+				}
+				return hit;
+
+			case SECOND:
+				hit = hero.attack(enemy);
+				if (hit){
+					state.used();
+					Hours.of(hero).stealSecond();
 				}
 				return hit;
 

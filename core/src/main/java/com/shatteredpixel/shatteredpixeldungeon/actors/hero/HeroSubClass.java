@@ -79,7 +79,9 @@ public enum HeroSubClass {
 	ORACLE(HeroIcon.CUST+29),
 	REAVER(HeroIcon.CUST+30),
 	OCCULTIST(HeroIcon.CUST+31),
-	KING(HeroIcon.CUST+32);
+	KING(HeroIcon.CUST+32),
+	TIMEBINDER(HeroIcon.CUST+46),
+	SWIFTHAND(HeroIcon.CUST+47);
 
 	int icon;
 

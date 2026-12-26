@@ -694,9 +694,9 @@ public class ForkClasses {
 	}
 
 	//ScrollOfMetamorphosis: borrowed classes only offer talents while the switch is on, and never
-	//talents that only work with their own class item
+	//talents that only work with their own class item. All of the Time Shifter's need his hours or his aging weapons
 	public static boolean metamorphClass( HeroClass cls ){
-		return cls != HeroClass.RAT_KING && (!isForkClass(cls) || on(cls));
+		return cls != HeroClass.RAT_KING && cls != HeroClass.TIME_SHIFTER && (!isForkClass(cls) || on(cls));
 	}
 
 	public static boolean metamorphTalent( Hero hero, Talent talent ){

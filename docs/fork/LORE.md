@@ -4,9 +4,6 @@ What is true in the game's story, and how to add to it without breaking it. Read
 dialogue, page, scene or ending. If a new text contradicts this file, either the text changes or this file does,
 in the same pull request.
 
-The surveyor's log (Bram, Ilsa and Nell's pages, keys `fork.lore.expedition.*`) is written but not in the game yet;
-the rows that name it describe it as it will be.
-
 Shattered Pixel Dungeon's own story (the sewer guard, the prison warden, the caves explorer, the city warlock,
 the dwarf king's pages, Yog-Dzewa) is canon here too and is never rewritten. Ours sits around it.
 
@@ -37,7 +34,7 @@ Dates stay vague on purpose ("years ago", "three generations"). Never give a yea
 ## Places
 
 The way down: SPD's five regions, with ours between them. Each of ours has an intro (`fork.regions.forkregions.intro_<id>`),
-a boss, and three pages of the surveyor's log.
+a boss, and three pages of the surveyor's log (`fork.lore.expedition.*`, v2.5).
 
 | Region id | Name | Its truth | Boss |
 |---|---|---|---|
@@ -68,7 +65,7 @@ Status means what is true at the start of a run. A person's arc may change it du
 | Your rival | `rival` | To beat you | Thinks it is a race | |
 | A dwarf of the exodus | `dwarfvault$exile` (v2.3.2) | Not to run again | Fled Rodney through the ice a century ago and slept in the frost of a keep's vault; doesn't know how long it has been. Walks with the hero three floors, then goes their own way | Goes back up, or forgives the King |
 | Bram Ren | (pages only) | Half the maps and his life | Turned back at the ice; asked Ilsa twice; never slept well again | Appears alive |
-| Ilsa Marn | (pages only) | A finished map | Followed the voice to the bottom and became part of Yog; her last page warns against finishing the map. Her compass (`ilsacompass`, v2.3) reached the Relic trader; the Cartographer refuses whoever carries it | Is rescued (her story is a warning, not a quest) |
+| Ilsa Marn | (pages only) | A finished map | Followed the voice to the bottom and became part of Yog; her last page warns against finishing the map. Her compass (`ilsacompass`, v2.3) reached the Relic trader; the Cartographer sells nothing to whoever carries it, but still reads the log's pages: they are her family's | Is rescued (her story is a warning, not a quest) |
 | Nell | (pages only) | Her pay | Turned back on day 6 after dreaming of her mother's house | |
 | Rodney | (SPD) | Everything, and got it | The dwarf King the hero defeats; the example of a granted wish | |
 | Hollow soul | `hollowrose$hollowsoul` (v2.2.2) | Nothing it can name | The dried rose's ghost (the sad ghost, whose love stayed on the surface) and the abyss warrior, forced into one by the hero with the hollow rose. Keeps scraps: a flower, the cold below, someone waiting above. Fights out of habit, forgets one order in three | Says a whole sentence, remembers a name, is split apart again |
@@ -95,7 +92,7 @@ about what it costs." Each row is one link; its texts are under the keys named.
 |---|---|---|---|
 | Hand of Midas, Shield of Midas, Gold-Plated Statue, Cracked Coin | One merchant's wish to have more, split in four. Together the gold flows between them, and with all four every death leaves gold | The wish is granted literally, as the Amulet granted Rodney's: food you pick up turns to gold | v2.3, `midasset.*` |
 | Hand of the Elder, Eyes of the Elder | The Elder, one of those older than the dwarves, whole again: the hand points where the eyes stare | The Elder wants the rest of its body back, from under the ice, and sometimes stares on its own, at friend or foe | v2.3, `eldereyes.whole`, `acts_alone` |
-| Ilsa Marn's compass, the Magical Compass | The compass that led Ilsa to the bottom. Its needle finds pages and hidden doors, and with the trinket always the exit | A finished map is a door: every floor explored whole raises Pressure, and Bram Ren's great-granddaughter won't trade with its bearer | v2.3, `ilsacompass.*`, `cartographer.ilsa_compass`, `relictrader.compass_sold` |
+| Ilsa Marn's compass, the Magical Compass | The compass that led Ilsa to the bottom. Its needle finds pages and hidden doors, and with the trinket always the exit | A finished map is a door: every floor explored whole raises Pressure, and Bram Ren's great-granddaughter sells nothing to its bearer (she still reads the log's pages, v2.5) | v2.3, `ilsacompass.*`, `cartographer.ilsa_compass`, `relictrader.compass_sold` |
 | A relic, Sister Ash | A relic was carried by someone the dream took. Given to her instead of spent on a blessing, it lets its owner rest | You give up the blessing. In exchange: fame, a little more health (up to 25 a run) and a verse from the Bard | v2.3, `sisterash.opt_rest`, `rested_*`, `bard.verse_rested` |
 | Cloak of Shadows, Cloak of Sheep | A wolf in sheep's clothing: hidden, you leave the sheep behind and your hunters take it for you | Animals are not fooled (a rule of the world): beasts come straight for you | v2.3.1, `cloakofsheep.wolf*`, `beasts` |
 | Cup of Suffering, Chalice of Blood | The blood the cup gathered is offered to the chalice in place of yours | Blood offered to the dark never comes back as a gift: the chalice never comes off again, and the cup fills only from your own wounds | v2.3.1, `cupofsuffering.*pour*`, `bound` |

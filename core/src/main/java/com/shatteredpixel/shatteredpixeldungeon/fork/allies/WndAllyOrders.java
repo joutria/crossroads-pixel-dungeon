@@ -155,7 +155,8 @@ public class WndAllyOrders extends Window {
 				if (WndAllyOrders.this.ally.isAlive()) GameScene.show(new WndAllyInventory(WndAllyOrders.this.ally));
 			}
 		});
-		pos = grid(this, grid, grid.size(), pos);
+		//with points to spend its label is longer: a row each, so the label fits
+		pos = grid(this, grid, points > 0 ? 1 : grid.size(), pos);
 
 		highlight();
 		resize(WIDTH, (int) Math.ceil(pos) - 1);

@@ -22,7 +22,8 @@ import java.util.ArrayList;
  */
 public class WndSkillTree extends Window {
 
-	private static final int WIDTH = 136;
+	private static final int MAX_WIDTH = 136;
+	private final int WIDTH; //narrower on phones whose screen is less than its frame
 	private static final int NODE = 24;
 	private static final int GAP = 10, GAP_SHORT = 5;
 
@@ -37,6 +38,7 @@ public class WndSkillTree extends Window {
 	public WndSkillTree( Mob ally ){
 		super();
 		this.ally = ally;
+		WIDTH = Math.min(MAX_WIDTH, (int) PixelScene.uiCamera.width - 12);
 
 		AllyProgress.AllyData d = AllyProgress.data(ally);
 		//short screens (landscape phones): tighter rows and no legend, so the whole tree fits
@@ -60,16 +62,21 @@ public class WndSkillTree extends Window {
 		float colW = WIDTH / (float) tree.size();
 		float bottom = top;
 
+		//a branch name that takes two lines pushes every column's nodes down, so none covers them
+		float nodesTop = top + 9;
+		for (int c = 0; c < tree.size(); c++){
+			RenderedTextBlock head = PixelScene.renderTextBlock(tree.get(c).title(), 6);
+			head.maxWidth((int) colW - 1);
+			head.setPos(c * colW + colW / 2f - head.width() / 2f, top);
+			add(head);
+			nodesTop = Math.max(nodesTop, head.bottom() + 3);
+		}
+
 		for (int c = 0; c < tree.size(); c++){
 			final AllyTree.Branch b = tree.get(c);
 			float cx = c * colW + colW / 2f;
 
-			RenderedTextBlock head = PixelScene.renderTextBlock(b.title(), 6);
-			head.maxWidth((int) colW - 1);
-			head.setPos(cx - head.width() / 2f, top);
-			add(head);
-
-			float y = top + 9;
+			float y = nodesTop;
 			for (int t = 0; t < b.nodes.length; t++){
 				final int tier = t;
 				final AllyTree.Node n = b.nodes[t];

@@ -30,6 +30,7 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.watabou.gltextures.TextureSwap;
 import com.watabou.noosa.Game;
+import com.watabou.utils.ColorMath;
 import com.watabou.utils.GameSettings;
 
 import java.util.Locale;
@@ -77,6 +78,11 @@ public enum InterfaceStyle {
 
 	public static InterfaceStyle current(){
 		return current;
+	}
+
+	//scroll bar of whole windows (WindowScroll): it sits on the frame, so it is lighter than the one of lists
+	public int lightThumb(){
+		return 0xFF000000 | ColorMath.interpolate( (this == STONE ? THUMB : thumb) & 0xFFFFFF, 0xFFFFFF, 0.6f );
 	}
 
 	public String title(){

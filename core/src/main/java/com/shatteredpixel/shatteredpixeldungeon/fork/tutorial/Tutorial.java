@@ -170,6 +170,13 @@ public class Tutorial {
 		if (level != null) level.ordered();
 	}
 
+	//Chasm.heroJump: the chasm is only there to throw things over it
+	public static boolean noJump(){
+		if (!in()) return false;
+		GLog.w(Messages.get(Tutorial.class, "chasm_desc"));
+		return true;
+	}
+
 	//Hero.die: back to the start of the room instead
 	public static boolean saved( Hero hero ){
 		TutorialLevel level = level();
@@ -240,6 +247,7 @@ public class Tutorial {
 
 	//nothing of it is kept but the badge
 	static void leave(){
+		RetryButton.forget();
 		Dungeon.deleteGame(GamesInProgress.curSlot, true);
 		Dungeon.hero = null;
 		GamesInProgress.selectedClass = null;

@@ -1301,6 +1301,11 @@ public class ForkHooks {
 		ItemGrowth.heroLeveled(hero);
 	}
 
+	//Chasm.heroJump: nobody falls in the tutorial
+	public static boolean noJump(){
+		return Tutorial.noJump();
+	}
+
 	//Hero.die: nobody dies in the tutorial
 	public static boolean savedFromDeath( Hero hero ){
 		return Tutorial.saved(hero);

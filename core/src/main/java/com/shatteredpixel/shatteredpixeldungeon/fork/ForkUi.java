@@ -66,6 +66,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteMap;
 import com.shatteredpixel.shatteredpixeldungeon.fork.route.WndRouteMap;
 import com.shatteredpixel.shatteredpixeldungeon.fork.rush.RushButton;
 import com.shatteredpixel.shatteredpixeldungeon.fork.story.AmuletVoice;
+import com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.RetryButton;
 import com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial;
 import com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.TutorialBanner;
 import com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.TutorialButton;
@@ -150,13 +151,18 @@ public class ForkUi {
 	//GameScene.layoutTags: combat styles and abilities
 	public static float placeStyleTag( float left, float bottom, float width, boolean flipped ){
 		float style = StyleIndicator.place(left, bottom, width, flipped);
-		return SkillsIndicator.place(left, style, width, flipped);
+		float top = SkillsIndicator.place(left, style, width, flipped);
+		//the tutorial's retry button goes beside them, or in their place if both are off
+		if (top == bottom && RetryButton.shown()) top = bottom - Tag.SIZE;
+		RetryButton.place(left, top, width, flipped, SkillsIndicator.beside() ? 2 : 1);
+		return top;
 	}
 
 	//GameScene.layoutTags: the messages leave room for the abilities tag when it is beside the other one
 	public static void fitLog( Component log, float y, boolean tagsOnLeft ){
-		if (!SkillsIndicator.beside()) return;
-		log.setRect(log.left() + (tagsOnLeft ? Tag.SIZE : 0), y, log.width() - Tag.SIZE, 0);
+		int tags = (SkillsIndicator.beside() ? 1 : 0) + (RetryButton.shown() ? 1 : 0);
+		if (tags == 0) return;
+		log.setRect(log.left() + (tagsOnLeft ? tags*Tag.SIZE : 0), y, log.width() - tags*Tag.SIZE, 0);
 	}
 
 	//StatusPane
@@ -363,6 +369,7 @@ public class ForkUi {
 		SkillsIndicator skills = new SkillsIndicator();
 		skills.camera = camera;
 		scene.add(skills);
+		RetryButton.add(scene, camera);
 	}
 
 	//GameScene.addBlobSprite: puddles and ice lie on the floor, under creatures and items. False for the rest

@@ -204,6 +204,8 @@ public class Captive {
 		@Override
 		public boolean attachTo( Char target ) {
 			if (super.attachTo(target)){
+				//also when a saved game is loaded, or it would be an enemy until its first turn
+				target.alignment = Char.Alignment.NEUTRAL;
 				target.rooted = true;
 				return true;
 			}

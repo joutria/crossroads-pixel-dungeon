@@ -104,6 +104,7 @@ public class TutorialLevel extends Level {
 	private boolean flag = false;     //examined, ordered
 	private boolean guards = false;   //the captive's jailers have come
 	private int oil = 0;              //cells of oil at first
+	private int kept = -1;            //the room that the retry button goes back to the start of
 
 	{
 		color1 = 0x48763c;
@@ -174,7 +175,8 @@ public class TutorialLevel extends Level {
 	}
 
 	private int gift( int r ){
-		return at(MID, middle(r));
+		//on the hero's side of the chasm
+		return at(MID, is(2, OIL) && r == OIL ? gateRow(r) + 6 : middle(r));
 	}
 
 	@Override
@@ -208,6 +210,7 @@ public class TutorialLevel extends Level {
 			corners(GEM, Terrain.PEDESTAL);
 			Painter.fill(this, 1, middle(CAPTIVE) - 1, 2, 3, Terrain.GRASS);
 			map[at(MID, gateRow(POT) + 2)] = Terrain.ALCHEMY;
+			chasm();
 			corners(GUARDIAN, Terrain.STATUE);
 			Painter.fill(this, 1, middle(GUARDIAN), 3, 4, Terrain.WATER);
 		}
@@ -222,6 +225,32 @@ public class TutorialLevel extends Level {
 		transitions.add(new LevelTransition(this, out, LevelTransition.Type.REGULAR_EXIT,
 				floor() + 1, Tutorial.BRANCH, LevelTransition.Type.REGULAR_ENTRANCE));
 		return true;
+	}
+
+	//between the hero and the rats on the oil. A bridge crosses it once the oil has burned
+	private void chasm(){
+		Painter.fill(this, 1, gateRow(OIL) + 4, W - 2, 2, Terrain.CHASM);
+	}
+
+	private void bridge(){
+		boolean laid = false;
+		for (int y = 4; y <= 5; y++){
+			int cell = at(MID, gateRow(OIL) + y);
+			if (map[cell] != Terrain.CHASM) continue;
+			set(cell, Terrain.EMPTY_SP);
+			GameScene.updateMap(cell);
+			laid = true;
+		}
+		if (!laid) return;
+		Dungeon.observe();
+		Sample.INSTANCE.play(Assets.Sounds.UNLOCK);
+		GLog.p(text("bridge"));
+	}
+
+	//nobody can fall into the chasm (Tutorial.noJump), and what falls short lands on the hero's side instead of being lost
+	@Override
+	public Heap drop( Item item, int cell ){
+		return super.drop(item, map[cell] == Terrain.CHASM ? free(at(cell % W, gateRow(OIL) + 6)) : cell);
 	}
 
 	private void corners( int r, int terrain ){
@@ -309,6 +338,16 @@ public class TutorialLevel extends Level {
 		}
 	}
 
+	//floors made before there was a chasm, if the hero hasn't got there yet
+	private void addChasm(){
+		chasm();
+		buildFlagMaps();
+		for (Mob m : mobs.toArray(new Mob[0])) if (roomOf(m.pos) == OIL && m.state == m.SLEEPING && !(m instanceof Sleeper)){
+			mobs.remove(m);
+			sleeper(new Sleeper(), m.pos);
+		}
+	}
+
 	private static Item seeds( int n ){
 		return new Sungrass.Seed().identify().quantity(n);
 	}
@@ -342,6 +381,15 @@ public class TutorialLevel extends Level {
 	}
 
 	// ---- the lessons ----
+
+	//RetryButton: a room is kept as soon as the hero can act in it
+	boolean toKeep(){
+		return told && kept != room;
+	}
+
+	void keep(){
+		kept = room;
+	}
 
 	boolean complete(){
 		return done && room == heights().length - 1;
@@ -422,6 +470,7 @@ public class TutorialLevel extends Level {
 	void check(){
 		if (done || !told) return;
 		if (is(2, CAPTIVE)) captive();
+		if (is(2, OIL) && (enemies().isEmpty() || oilLeft() <= oil/2 && !burning())) bridge();
 		if (finished()) finish();
 		else restock();
 	}
@@ -599,13 +648,14 @@ public class TutorialLevel extends Level {
 	@Override
 	public String tileDesc( int tile ){
 		if (tile == Terrain.CRYSTAL_DOOR) return text("gate_desc");
+		if (tile == Terrain.CHASM) return text("chasm_desc");
 		if (tile == Terrain.STATUE && floor() == 1) return text("statue_desc");
 		return super.tileDesc(tile);
 	}
 
 	// ---- saving ----
 
-	private static final String ROOM = "room", DONE = "done", TOLD = "told", SECOND = "second", FLAG = "flag", GUARDS = "guards", OIL_AT_FIRST = "oil";
+	private static final String ROOM = "room", DONE = "done", TOLD = "told", SECOND = "second", FLAG = "flag", GUARDS = "guards", OIL_AT_FIRST = "oil", KEPT = "kept";
 
 	@Override
 	public void storeInBundle( Bundle bundle ){
@@ -617,6 +667,7 @@ public class TutorialLevel extends Level {
 		bundle.put(FLAG, flag);
 		bundle.put(GUARDS, guards);
 		bundle.put(OIL_AT_FIRST, oil);
+		bundle.put(KEPT, kept);
 	}
 
 	@Override
@@ -629,5 +680,7 @@ public class TutorialLevel extends Level {
 		flag = bundle.getBoolean(FLAG);
 		guards = bundle.getBoolean(GUARDS);
 		oil = bundle.getInt(OIL_AT_FIRST);
+		kept = bundle.contains(KEPT) ? bundle.getInt(KEPT) : -1;
+		if (floor() == 2 && room < OIL && map[at(MID, gateRow(OIL) + 4)] != Terrain.CHASM) addChasm();
 	}
 }

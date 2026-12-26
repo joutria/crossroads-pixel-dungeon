@@ -52,6 +52,7 @@ public class SkillsIndicator extends Tag {
 
 	public SkillsIndicator(){
 		super(COLOR);
+		setColor(COLOR); //a tag stays black until then
 		instance = this;
 		setSize(SIZE, SIZE);
 		count = Skills.of(Dungeon.hero).size();

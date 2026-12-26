@@ -573,7 +573,8 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
 - `Decay`: every weapon that isn't `unique` deals 25% more and wears out (`Weapon.forkWear`, 0 to 1), thrown ones through their own
   durability. It breaks in `Hours.blowTime`, when the blow is over: never in the middle of an attack. No repair. Sand grows with tier and level.
 - `Leap`: throwing (`EquipableItem.cast`) pierces and carries the hero along. Never onto a trap, fire or a chasm. "Just throw" skips it.
-- `MinuteHand`: unique, tier 1 to 3 with the hero's level, can't be transmuted (`ForkHooks.keepsShape`).
+- `MinuteHand`: unique, tier 1 to 3 with the hero's level, can't be transmuted (`ForkHooks.keepsShape`). Its icon is dark before a tick and
+  blue before a tock: `image()` asks `Hours.showsTock`, so anything that changes `nextIsTock()` must call `refresh()`.
 - `TimeSkills` (learned abilities), `WndSand` (what sand buys), `TimeGlass` (the hourglass: refills, bags, building one, blows that don't end
   the freeze through `Invisibility.dispel`), `TimeAbilities` (armor), `Timekeeper` (the notes of the hourglass's maker, in the journal).
 - Rewind forgets the past when the floor changes or a boss room locks or opens. Hours don't come back where health doesn't.

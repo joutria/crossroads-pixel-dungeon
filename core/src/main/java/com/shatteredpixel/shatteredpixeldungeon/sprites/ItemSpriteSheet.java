@@ -1431,8 +1431,9 @@ public class ItemSpriteSheet {
 	public static final int FORK_SAND               = FORK_TIME+3;
 	public static final int FORK_ARMOR_TIME_SHIFTER = FORK_TIME+4;
 	public static final int FORK_REMAINS_WATCH      = FORK_TIME+5;
+	public static final int FORK_MINUTE_HAND_TOCK   = FORK_TIME+6;
 	static {
-		for (int i = 0; i < 6; i++) assignItemRect(FORK_TIME+i, 16, 16);
+		for (int i = 0; i < 7; i++) assignItemRect(FORK_TIME+i, 16, 16);
 	}
 
 	//for smaller 8x8 icons that often accompany an item sprite

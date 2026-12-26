@@ -145,7 +145,7 @@ talentos y tres habilidades de armadura. La subclase se elige tras vencer al jef
 **Cómo jugar con el Cronomante**
 
 - Su **Minutero** no se gasta nunca y alterna un golpe flojo (tic, 75 %) y uno fuerte (tac, 150 %). Si el próximo es un tac, el
-  reloj de tus efectos se pone dorado.
+  acero oscuro del Minutero se enciende en azul y el reloj de tus efectos se pone dorado.
 - Cualquier otra arma pega un 25 % más fuerte, pero dura unos 40 golpes y no se repara. Al deshacerse deja **arena**, y mucha más si
   tenía mejoras. Romperla antes de tiempo da la mitad.
 - Al **lanzar** un arma atraviesas a los enemigos en línea y apareces donde se detiene, hasta a 6 casillas. La gasta mucho; con el

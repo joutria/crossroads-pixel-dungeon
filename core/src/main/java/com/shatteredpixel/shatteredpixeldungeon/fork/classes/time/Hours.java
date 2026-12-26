@@ -212,6 +212,12 @@ public class Hours extends Buff {
 		return tock || openers > 0 || TimeGlass.frozen(target);
 	}
 
+	//for icons, which are drawn at any moment: only looks, never adds the buff
+	public static boolean showsTock( Hero hero ){
+		Hours h = is(hero) ? hero.buff(Hours.class) : null;
+		return h != null && h.nextIsTock();
+	}
+
 	//Char.attack, before armor
 	public static float attackDamage( Char attacker, float dmg ){
 		//the Rat King can have this ability too
@@ -373,7 +379,9 @@ public class Hours extends Buff {
 
 	public static void floorEntered( Hero hero ){
 		Hours h = of(hero);
-		if (h != null) h.openers = hero.pointsInTalent(Talent.TIME_HEAD_START);
+		if (h == null) return;
+		h.openers = hero.pointsInTalent(Talent.TIME_HEAD_START);
+		h.refresh();
 	}
 
 	//half as long on bosses

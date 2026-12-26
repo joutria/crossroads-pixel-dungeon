@@ -5,6 +5,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.FlameParticle;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.TrinketSkill;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.NpcSprites;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestNPC;
@@ -14,10 +15,12 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
-import com.shatteredpixel.shatteredpixeldungeon.windows.WndBag;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
 import com.watabou.noosa.Game;
+import com.watabou.noosa.Image;
 import com.watabou.noosa.audio.Sample;
+
+import java.util.ArrayList;
 
 /**
  * The trinket forge, on one of the last floors: takes the drawback out of a +3 trinket for good, for 30% of the
@@ -96,33 +99,39 @@ public class TrinketForge extends QuestNPC {
 	@Override
 	protected void talk() {
 		ForkQuests.log("forge", Dungeon.depth);
-		boolean any = false;
-		for (Trinket t : Dungeon.hero.belongings.getAllItems(Trinket.class)) if (accepts(t)) any = true;
+		final ArrayList<Trinket> trinkets = new ArrayList<>();
+		for (Trinket t : TrinketSkill.all(Dungeon.hero)) if (accepts(t)) trinkets.add(t);
+		boolean any = !trinkets.isEmpty();
 		onlyIf(any);
 		ask(txt("intro") + (any ? "" : "\n\n" + txt("none")), new OptionHandler() {
 			@Override
 			public void onPick( int index ) {
-				if (index == 0) GameScene.selectItem(picker);
+				if (index == 0) pick(trinkets);
 			}
 		}, txt("opt_pick"), txt("opt_leave"));
 	}
 
-	private final WndBag.ItemSelector picker = new WndBag.ItemSelector() {
-		@Override
-		public String textPrompt() {
-			return txt("pick");
-		}
+	//at +3 they are abilities, so they are chosen from a list and not from the backpack
+	private void pick( final ArrayList<Trinket> trinkets ){
+		String[] names = new String[trinkets.size()];
+		for (int i = 0; i < names.length; i++) names[i] = Messages.titleCase(trinkets.get(i).name());
+		GameScene.show(new WndOptions(sprite(), Messages.titleCase(name()), txt("pick"), names){
+			@Override
+			protected void onSelect( int index ){
+				confirm(trinkets.get(index));
+			}
 
-		@Override
-		public boolean itemSelectable( Item item ) {
-			return accepts(item);
-		}
+			@Override
+			protected boolean hasIcon( int index ){
+				return true;
+			}
 
-		@Override
-		public void onSelect( Item item ) {
-			if (item != null) confirm((Trinket) item);
-		}
-	};
+			@Override
+			protected Image getIcon( int index ){
+				return new ItemSprite(trinkets.get(index));
+			}
+		});
+	}
 
 	private void confirm( final Trinket t ){
 		GameScene.show(new WndOptions(sprite(), Messages.titleCase(name()),
@@ -142,6 +151,7 @@ public class TrinketForge extends QuestNPC {
 
 	public static void reforge( Trinket t ){
 		t.reforged = true;
+		TrinketSkill.reforged(Dungeon.hero, t);
 		ForkQuests.add(USES, 1);
 		Dungeon.hero.updateHT(false);
 		Item.updateQuickslot();

@@ -138,8 +138,12 @@ public class NodProps {
 		private final TextureFilm frames;
 
 		public Sprite(){
-			texture("custom/nods.png");
-			frames = new TextureFilm(texture, 16, 16);
+			this("custom/nods.png", 16, 16);
+		}
+
+		protected Sprite( String sheet, int width, int height ){
+			texture(sheet);
+			frames = new TextureFilm(texture, width, height);
 			perspectiveRaise = 0f;
 			renderShadow = false;
 			show(0);
@@ -477,7 +481,24 @@ public class NodProps {
 	/** The almost masterful sword. It takes half of your health to pull it out, and its guards don't sleep that well. */
 	public static class SwordStone extends Prop {
 
-		{ frame = STONE; }
+		{
+			frame = STONE;
+			spriteClass = Looks.class;
+		}
+
+		//on a sheet of its own, a bit taller than a cell: with the sword and without it
+		public static class Looks extends Sprite {
+
+			public Looks(){
+				super("custom/sword_stone.png", 15, 18);
+				perspectiveRaise = 4/16f; //stands on the floor like the hero does
+			}
+
+			@Override
+			void show( int f ){
+				super.show(f == STONE_EMPTY ? 1 : 0);
+			}
+		}
 
 		@Override
 		protected void touch( Hero hero ){
@@ -571,7 +592,7 @@ public class NodProps {
 	//------------------------------------------------------------------
 	// the row of blocks
 
-	/** Fill the gaps of the last row and it vanishes, leaving the long piece. Tap a fixed one to start over. */
+	/** Fill the gaps of the last row and it vanishes, leaving the stubborn piece. Tap a fixed one to start over. */
 	public static class PieceBlock extends Prop {
 
 		int home = -1;

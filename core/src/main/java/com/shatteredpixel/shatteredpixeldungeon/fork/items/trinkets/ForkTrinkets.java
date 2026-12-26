@@ -101,13 +101,13 @@ public class ForkTrinkets {
 	//asked many times a turn: no reflection, no lookups beyond the backpack's own
 	private static int level( Class<? extends Trinket> cls ){
 		if (Dungeon.hero == null || Dungeon.hero.belongings == null || !ForkSettings.on(ForkSettings.Feature.MOD_TRINKETS)) return -1;
-		Trinket t = Dungeon.hero.belongings.getItem(cls);
+		Trinket t = TrinketSkill.working(cls);
 		return t == null ? -1 : t.buffedLvl();
 	}
 
 	//the trinket forge took its drawback away; only asked once it is known that the hero has it
 	private static boolean reforged( Class<? extends Trinket> cls ){
-		return Dungeon.hero.belongings.getItem(cls).reforged;
+		return TrinketSkill.working(cls).reforged;
 	}
 
 	private static boolean roll( float percent ){
@@ -210,6 +210,14 @@ public class ForkTrinkets {
 			Sample.INSTANCE.play(Assets.Sounds.EVOKE);
 			if (hero.sprite != null) hero.sprite.operate(hero.pos);
 			hero.spendAndNext(1f);
+		}
+
+		//learnt twice: the ring of the other one isn't lost
+		void takeRing( Hero hero, GemNecklace other ){
+			if (other.ring == null) return;
+			if (ring == null) ring = other.ring;
+			else if (!other.ring.collect() && Dungeon.level != null) Dungeon.level.drop(other.ring, hero.pos);
+			other.ring = null;
 		}
 
 		private final WndBag.ItemSelector picker = new WndBag.ItemSelector(){
@@ -420,7 +428,7 @@ public class ForkTrinkets {
 	//Ring.getBonus and getBuffedBonus
 	public static int ringBonus( Char target, Class<?> type ){
 		if (target != Dungeon.hero || level(GemNecklace.class) < 0) return 0;
-		GemNecklace n = Dungeon.hero.belongings.getItem(GemNecklace.class);
+		GemNecklace n = TrinketSkill.working(GemNecklace.class);
 		return n.ring != null && type.getEnclosingClass() == n.ring.getClass() ? n.buffedLvl() + 1 : 0;
 	}
 

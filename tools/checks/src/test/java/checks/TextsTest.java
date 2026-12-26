@@ -1,5 +1,8 @@
 package checks;
 
+import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.TrinketSkill;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -58,6 +61,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Locale;
+import java.util.LinkedHashSet;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -96,7 +101,7 @@ public class TextsTest {
 	private static final Set<String> SHELLS = new HashSet<>(Arrays.asList(
 			"actors.hero.Belongings$Backpack", "actors.hero.spells.HolyLance$HolyLanceVFX", "actors.mobs.GnollGeomancer$Boulder",
 			"actors.mobs.npcs.DirectableAlly", "fork.alchemy.ForkRecipes$AnyGear", "fork.alchemy.ForkRecipes$AnyPiece",
-			"fork.alchemy.ForkRecipes$AnyRing", "fork.alchemy.ForkRecipes$AnyStaff", "items.Item", "items.artifacts.Artifact",
+			"fork.alchemy.ForkRecipes$AnyRing", "fork.alchemy.ForkRecipes$AnyStaff", "fork.items.trinkets.TrinketSkill", "items.Item", "items.artifacts.Artifact",
 			"items.bags.Bag", "items.journal.AlchemyPage", "items.journal.GuidePage", "items.wands.WandOfRegrowth$Dewcatcher$Seed", "items.wands.WandOfRegrowth$Seedpod$Seed",
 			"items.weapon.melee.MeleeWeapon", "plants.Plant$Seed", "sprites.TenguSprite$TenguShuriken"));
 
@@ -249,6 +254,11 @@ public class TextsTest {
 		}
 		for (String k : new String[]{ "opt_log", "hello_log_done", "log_none", "log_known_all", "ilsa_compass", "ilsa_compass_hint", "ilsa_compass_page", "opt_show_page" }) text("log talk " + k, Messages.get(Cartographer.class, k));
 		text("bard verse expedition", Messages.get(Bard.class, "verse_expedition"));
+		//what each trinket gives, for the abilities menu
+		Set<Class<?>> trinkets = new LinkedHashSet<>(Arrays.asList(Generator.Category.TRINKET.classes));
+		trinkets.addAll(Arrays.asList(ForkTrinkets.ALL));
+		trinkets.remove(ForkTrinkets.GemNecklace.class); //it says its ring
+		for (Class<?> t : trinkets) text("trinket as an ability " + t.getSimpleName(), Messages.get(TrinketSkill.class, t.getSimpleName().toLowerCase(Locale.ENGLISH)));
 		finish("texts missing");
 	}
 

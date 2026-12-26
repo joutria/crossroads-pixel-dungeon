@@ -23,6 +23,7 @@ package com.shatteredpixel.shatteredpixeldungeon.scenes;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkCredits;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkLinks;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Flare;
@@ -78,26 +79,55 @@ public class AboutScene extends PixelScene {
 		fork.setRect((w - colWidth)/2f, insets.top + 6, colWidth, 0);
 		content.add(fork);
 
-		CreditsBlock darkest = new CreditsBlock(false, Window.TITLE_COLOR,
-				Messages.get(ForkLinks.class, "art"),
+		CreditsBlock license = new CreditsBlock(true, Window.TITLE_COLOR,
 				null,
-				"Darkest Pixel Dungeon",
-				"github.com/egoal",
-				"https://github.com/egoal/darkest-pixel-dungeon");
-		darkest.setRect(fork.left(), fork.bottom() + 6, colWidth/2f - 2, 0);
-		content.add(darkest);
+				null,
+				Messages.get(ForkCredits.class, "license"),
+				"gnu.org/licenses/gpl-3.0",
+				ForkCredits.LICENSE);
+		license.setRect(fork.left(), fork.bottom() + 6, colWidth, 0);
+		content.add(license);
 
-		CreditsBlock remixed = new CreditsBlock(false, Window.TITLE_COLOR,
-				Messages.get(ForkLinks.class, "art"),
+		CreditsBlock thanks = new CreditsBlock(true, Window.TITLE_COLOR,
+				Messages.get(ForkCredits.class, "thanks"),
 				null,
-				"Remixed Dungeon",
-				"github.com/NYRDS",
-				"https://github.com/NYRDS/remixed-dungeon");
-		remixed.setRect(darkest.right() + 4, darkest.top(), colWidth/2f - 2, 0);
-		content.add(remixed);
+				Messages.get(ForkCredits.class, "thanks_desc"),
+				null,
+				null);
+		thanks.setRect(fork.left(), license.bottom() + 8, colWidth, 0);
+		content.add(thanks);
+
+		CreditsBlock versions = new CreditsBlock(true, Window.TITLE_COLOR,
+				Messages.get(ForkCredits.class, "versions"),
+				null,
+				Messages.get(ForkCredits.class, "versions_desc"),
+				Messages.get(ForkCredits.class, "details"),
+				ForkCredits.DETAILS);
+		versions.setRect(fork.left(), thanks.bottom() + 8, colWidth, 0);
+		content.add(versions);
+
+		//two in each row, and each row under the tallest of the one before
+		float rowTop = versions.bottom() + 6, rowBottom = rowTop;
+		for (int i = 0; i < ForkCredits.VERSIONS.length; i++){
+			String[] v = ForkCredits.VERSIONS[i];
+			if (i % 2 == 0) rowTop = i == 0 ? rowTop : rowBottom + 6;
+			CreditsBlock version = new CreditsBlock(false, Window.TITLE_COLOR, v[0], null, v[1], v[2], v[3]);
+			version.setRect(fork.left() + (i % 2)*(colWidth/2f + 2), rowTop, colWidth/2f - 2, 0);
+			content.add(version);
+			rowBottom = Math.max(i % 2 == 0 ? 0 : rowBottom, version.bottom());
+		}
+
+		CreditsBlock nods = new CreditsBlock(true, Window.TITLE_COLOR,
+				null,
+				null,
+				Messages.get(ForkCredits.class, "nods"),
+				null,
+				null);
+		nods.setRect(fork.left(), rowBottom + 8, colWidth, 0);
+		content.add(nods);
 
 		//everything below starts under the fork's block
-		final float top = Math.max(darkest.bottom(), remixed.bottom()) + 4;
+		final float top = nods.bottom() + 4;
 
 		//*** Shattered Pixel Dungeon Credits ***
 
@@ -266,7 +296,7 @@ public class AboutScene extends PixelScene {
 				null,
 				"Crossroads Pixel Dungeon uses the following sound samples from _freesound.org_:\n\n" +
 
-				"Creative Commons Attribution License:\n" +
+				"Creative Commons Attribution License\n(creativecommons.org/licenses/by/4.0):\n" +
 				"_SFX ATTACK SWORD 001.wav_ by _JoelAudio_\n" +
 				"_Pack: Slingshots and Longbows_ by _saturdaysoundguy_\n" +
 				"_Cracking/Crunching, A.wav_ by _InspectorJ_\n" +
@@ -336,6 +366,7 @@ public class AboutScene extends PixelScene {
 			if (title != null) {
 				this.title = PixelScene.renderTextBlock(title, large ? 8 : 6);
 				if (highlight != -1) this.title.hardlight(highlight);
+				this.title.align(RenderedTextBlock.CENTER_ALIGN); //fork: long names of other versions take two lines
 				add(this.title);
 			}
 
@@ -351,7 +382,7 @@ public class AboutScene extends PixelScene {
 
 			this.body = PixelScene.renderTextBlock(body, 6);
 			if (highlight != -1) this.body.setHightlighting(true, highlight);
-			if (large) this.body.align(RenderedTextBlock.CENTER_ALIGN);
+			if (large || avatar == null) this.body.align(RenderedTextBlock.CENTER_ALIGN);
 			add(this.body);
 
 			if (linkText != null && linkUrl != null){
@@ -426,7 +457,7 @@ public class AboutScene extends PixelScene {
 				} else {
 					topY += 1;
 					body.maxWidth((int)width());
-					body.setPos( x, topY);
+					body.setPos( x + (width() - body.width())/2f, topY); //fork: centered, without a picture beside it
 					topY += body.height()+2;
 				}
 

@@ -867,7 +867,8 @@ Algunos objetos hacen algo más si los llevas juntos. Casi siempre tiene un prec
 
 <img align="left" hspace="8" src="docs/guia/personajes/TrinketForge.gif" alt="Forja de ornamentos" width="72">Los ornamentos del catalizador
 mágico llegan a +3, y varios traen una desventaja: el cubo de sal frena tu regeneración, el ojo de tritón te acorta la vista...
-En la ciudad enana (pisos 31 a 34) o en las salas demoníacas (41 a 44) hay una forja que **quita esa desventaja para siempre**, si el ornamento está a +3.
+En la ciudad enana (pisos 31 a 34) o en las salas demoníacas (41 a 44) hay una forja que **quita esa desventaja para siempre**, si el ornamento está a +3
+(ya es una [habilidad](#habilidades-aprendidas), y lo eliges de una lista).
 El precio es el **30% de tu vida máxima**, también para siempre. Antes de aceptar ves cómo quedará el ornamento y cuánta vida
 tendrás. Puedes repetir con otro ornamento, por el 30% de lo que te quede.
 <br clear="left">
@@ -902,7 +903,7 @@ mensaje te da una pista, y el diario guarda lo que debes hacer. Puedes irte de c
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodCrowbar.png" alt="Palanca del doctor Frijman" width="48"><b>Palanca del doctor Frijman</b><br>Golpea rápido y una vez por piso abre una barricada o un cofre cerrado. La deja el último de tres cangrejos que respiran gas.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodLongPiece.png" alt="Pieza larga" width="48"><b>Pieza larga</b><br>Tres usos: cae sobre toda una fila, golpea y aturde. Empuja los bloques naranjas a los huecos de la última fila.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodLongPiece.png" alt="Pieza terca" width="48"><b>Pieza terca</b><br>Tres usos: cae sobre toda una fila, golpea y aturde. Empuja los bloques naranjas a los huecos de la última fila.</td>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodDotPill.png" alt="Píldora comecocos" width="48"><b>Píldora comecocos</b><br>Por 12 turnos los enemigos huyen y te comes a los más débiles. Recoge las cuatro bolitas de un laberinto con fantasmas.</td>
 </tr>
 <tr>
@@ -967,8 +968,14 @@ tirar ni perder. Toca el botón del **sol dorado**, al borde de la pantalla (tec
 - **Se usan:** las órdenes a tus aliados, el grito Fus Ro Ya, el cañón Megamango, el GFB de 9 Mil, el Frasco de Estás, el
   pase de impostor, la daga ceremonial, la corona del Rey Rata, la forma dorada del cacao y las tres del Cronomante. Muchas
   descansan después.
-- **Se activan y se apagan:** la linterna y el Dragón de Cinco Cabezotas. Siguen activadas hasta que las apagues.
-- **Siempre funcionan:** la tricuerda, las esmeraldas del cacao, los dos Dongfus y tu recuerdo de casa.
+- **Se activan y se apagan:** la linterna, el Dragón de Cinco Cabezotas y los ornamentos +3 que tienen desventaja. Siguen
+  activadas hasta que las apagues.
+- **Siempre funcionan:** la tricuerda, las esmeraldas del cacao, los dos Dongfus, tu recuerdo de casa y los demás ornamentos +3.
+
+**Ornamentos +3:** al llegar a +3, un ornamento sale de la mochila y pasa a ser una habilidad. Si tiene desventaja puedes
+apagarlo, y también se va lo bueno. Cada cambio cuesta un turno y luego hay que esperar 100 para volver a cambiarlo. La
+[forja](#forja-de-ornamentos) le quita la desventaja, y desde entonces funciona siempre. El collar engarzado tiene un botón para
+cambiar su anillo.
 
 Las que se usan o se activan caben en un acceso rápido. Toca el icono de una para leer qué hace. En una partida empezada, lo
 que llevabas en la mochila se convierte solo.
@@ -1449,12 +1456,20 @@ apagado: se activa en "Contenido nuevo", en el menú principal.
   [versión oficial](https://shatteredpixel.com/shatteredpd/).
 - Basado a su vez en [Pixel Dungeon](https://github.com/00-Evan/pixel-dungeon-gradle), de
   [Watabou](https://watabou.itch.io/).
-- Ideas tomadas de otros forks de Pixel Dungeon (Darkest Pixel Dungeon, YAPD, Experienced Pixel Dungeon,
-  Skillful Pixel Dungeon, Remixed Dungeon), reescritas para la base actual de SPD.
-- Sprites de [Darkest Pixel Dungeon](https://github.com/egoal/darkest-pixel-dungeon) y
-  [Remixed Dungeon](https://github.com/NYRDS/remixed-dungeon) (ambos GPL-3.0).
-- Ideas y sprites de [Re-ARranged Pixel Dungeon](https://github.com/Hoto-Mocha/Re-ARranged-Pixel-Dungeon),
-  [Cursed Pixel Dungeon](https://github.com/Smujb/cursed-pixel-dungeon) y
-  [Magic Ling Pixel Dungeon](https://github.com/LingASDJ/Magic_Ling_Pixel_Dungeon) (los tres GPL-3.0).
+- Héroes, criaturas, objetos, sprites e ideas de otras versiones, todas GPL-3.0:
+  [Darkest Pixel Dungeon](https://github.com/egoal/darkest-pixel-dungeon),
+  [Remixed Dungeon](https://github.com/NYRDS/remixed-dungeon),
+  [Re-ARranged Pixel Dungeon](https://github.com/Hoto-Mocha/Re-ARranged-Pixel-Dungeon),
+  [Cursed Pixel Dungeon](https://github.com/Smujb/cursed-pixel-dungeon),
+  [Magic Ling Pixel Dungeon](https://github.com/LingASDJ/Magic_Ling_Pixel_Dungeon),
+  [Summoning Pixel Dungeon](https://github.com/TrashboxBobylev/Summoning-Pixel-Dungeon),
+  [Rat King Pixel Dungeon 2](https://github.com/Zrp200/rkpd2) (con la portada del Rey Rata, de
+  [Prolich Art](https://www.artstation.com/prolichart)),
+  [Renewed Pixel Dungeon](https://github.com/RetroDevXP/renewed-pixel-dungeon) y
+  [Yet Another Pixel Dungeon](https://github.com/ConsideredHamster/YetAnotherPixelDungeon).
+- Solo ideas: Experienced Pixel Dungeon y Skillful Pixel Dungeon.
+- Agradecimiento especial a **Mario Montalvo**, por probar el juego y proponer ideas.
+
+Quién hizo cada cosa y con qué licencia, también los sonidos, las letras y las bibliotecas: [CREDITS.md](CREDITS.md).
 
 Licencia GPL-3.0, igual que SPD. Ver [LICENSE.txt](LICENSE.txt).

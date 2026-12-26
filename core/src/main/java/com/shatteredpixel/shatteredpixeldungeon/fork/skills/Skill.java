@@ -91,6 +91,16 @@ public abstract class Skill extends Item {
 		return Messages.get(Skill.class, ready() ? "state_ready" : "state_not_ready");
 	}
 
+	//whether it is the same ability, which is only learnt once
+	protected boolean same( Skill other ){
+		return getClass() == other.getClass();
+	}
+
+	//whether it goes to a free quickslot when it is learnt; the player can always put it in one
+	protected boolean wantsSlot(){
+		return true;
+	}
+
 	//the hero already knows one like this: whatever the other had that this one lacks
 	protected void absorb( Skill other ){}
 

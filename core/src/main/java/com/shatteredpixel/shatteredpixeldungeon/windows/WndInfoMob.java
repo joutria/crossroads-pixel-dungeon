@@ -67,6 +67,7 @@ public class WndInfoMob extends WndTitledMessage {
 		
 		@Override
 		protected void layout() {
+			name.maxWidth((int)(width - image.width() - GAP)); //fork: long names (the fork's allies) wrap instead of running off the window
 			
 			image.x = 0;
 			image.y = Math.max( 0, name.height() + health.height() - image.height() );

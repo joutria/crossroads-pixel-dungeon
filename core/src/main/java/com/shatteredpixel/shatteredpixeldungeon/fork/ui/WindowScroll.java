@@ -2,12 +2,14 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.ui;
 
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Button;
+import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.watabou.input.PointerEvent;
 import com.watabou.input.ScrollEvent;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.ColorBlock;
 import com.watabou.noosa.Game;
+import com.watabou.noosa.Image;
 import com.watabou.utils.GameMath;
 import com.watabou.utils.PlatformSupport;
 import com.watabou.utils.PointF;
@@ -24,10 +26,10 @@ import com.watabou.utils.Signal;
  */
 public class WindowScroll {
 
-	private static final int THUMB_COLOR = 0xFF7B8073;
-
 	private final Window window;
 	private final ColorBlock thumb;
+	private final Image more; //an arrow at the bottom while there is more below
+	private final ColorBlock moreBand; //and a dark band under it, so it reads over text
 
 	private float top;          //camera scroll when the window is at its start
 	private float fullHeight;   //the whole window, frame included
@@ -39,8 +41,15 @@ public class WindowScroll {
 
 	private WindowScroll( Window window ){
 		this.window = window;
-		thumb = new ColorBlock(1, 1, THUMB_COLOR);
+		thumb = new ColorBlock(1, 1, InterfaceStyle.current().lightThumb());
 		thumb.camera = window.camera;
+		more = Icons.get(Icons.CHEVRON);
+		more.origin.set(more.width() / 2f, more.height() / 2f);
+		more.angle = 180; //the icon points up
+		more.hardlight(Window.TITLE_COLOR);
+		more.camera = window.camera;
+		moreBand = new ColorBlock(1, 1, 0xC0000000);
+		moreBand.camera = window.camera;
 	}
 
 	//height that windows can use, in the window's own pixels
@@ -68,6 +77,8 @@ public class WindowScroll {
 			PointerEvent.addPointerListener(current.pointer);
 			ScrollEvent.addScrollListener(current.wheel);
 			window.add(current.thumb);
+			window.add(current.moreBand);
+			window.add(current.more);
 		}
 		c.resize(c.width, max);
 		current.top = top;
@@ -84,6 +95,13 @@ public class WindowScroll {
 		thumb.size(2, size);
 		thumb.x = c.scroll.x + c.width - 3;
 		thumb.y = c.scroll.y + (c.height - size) * (c.scroll.y - top) / (fullHeight - c.height);
+		more.x = c.scroll.x + (c.width - more.width()) / 2f;
+		more.y = c.scroll.y + c.height - more.height() - 1;
+		more.visible = c.scroll.y < top + fullHeight - c.height - 1;
+		moreBand.size(c.width, more.height() + 2);
+		moreBand.x = c.scroll.x;
+		moreBand.y = c.scroll.y + c.height - moreBand.height();
+		moreBand.visible = more.visible;
 	}
 
 	//Window.update: contents are added after the window is made, so go in front of them and stay on top
@@ -93,6 +111,8 @@ public class WindowScroll {
 			PointerEvent.removePointerListener(pointer);
 			PointerEvent.addPointerListener(pointer);
 			window.bringToFront(thumb);
+			window.bringToFront(moreBand);
+			window.bringToFront(more);
 		}
 	}
 
@@ -100,6 +120,8 @@ public class WindowScroll {
 		PointerEvent.removePointerListener(pointer);
 		ScrollEvent.removeScrollListener(wheel);
 		if (thumb.parent != null) thumb.killAndErase();
+		if (more.parent != null) more.killAndErase();
+		if (moreBand.parent != null) moreBand.killAndErase();
 	}
 
 	private boolean over( PointF p ){

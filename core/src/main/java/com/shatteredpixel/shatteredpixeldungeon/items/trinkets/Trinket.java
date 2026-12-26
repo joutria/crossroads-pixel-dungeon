@@ -25,6 +25,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.Recipe;
+import com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
@@ -52,7 +53,7 @@ public abstract class Trinket extends Item {
 			return -1;
 		}
 
-		Trinket trinket = Dungeon.hero.belongings.getItem(trinketType);
+		Trinket trinket = ForkHooks.trinket(trinketType); //fork: also as an ability
 
 		if (trinket != null){
 			return trinket.buffedLvl();
@@ -66,8 +67,14 @@ public abstract class Trinket extends Item {
 
 	protected static boolean reforged(Class<? extends Trinket> trinketType){
 		if (Dungeon.hero == null || Dungeon.hero.belongings == null) return false;
-		Trinket trinket = Dungeon.hero.belongings.getItem(trinketType);
+		Trinket trinket = ForkHooks.trinket(trinketType);
 		return trinket != null && trinket.reforged;
+	}
+
+	//fork: fully upgraded, the hero learns it as an ability
+	@Override
+	public boolean collect(Bag container) {
+		return ForkHooks.learnTrinket(this, container) || super.collect(container);
 	}
 
 	@Override
@@ -79,7 +86,7 @@ public abstract class Trinket extends Item {
 	public String info() {
 		String info = super.info();
 		if (reforged && ForkHooks.reforged(this)) return info + "\n\n" + ForkHooks.reforgedStats(this); //fork
-		info += "\n\n" + statsDesc();
+		info += "\n\n" + statsDesc() + ForkHooks.trinketHint(this); //fork: hint
 		return info;
 	}
 

@@ -1,7 +1,9 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.mobs;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.MobSprite;
 import com.watabou.noosa.TextureFilm;
 import com.watabou.noosa.audio.Sample;
@@ -15,6 +17,18 @@ import com.watabou.utils.Callback;
 public abstract class ForkMobSprite extends MobSprite {
 
 	protected int boltType = -1;
+
+	//for creatures much taller than a cell: the part of the picture, from the top, that grass and walls never cover
+	protected float tallTop = 0;
+	private TallTop top;
+
+	@Override
+	public void link( Char ch ){
+		super.link(ch);
+		if (tallTop <= 0) return;
+		if (top != null) top.killAndErase();
+		GameScene.effect(top = new TallTop(this, tallTop));
+	}
 
 	protected void setup( String tex, int w, int h, int[] idleF, int idleFps, int[] runF, int[] attackF, int[] dieF ){
 		texture(tex);

@@ -290,6 +290,8 @@ public enum Rankings {
 			}
 		}
 
+		belongings.backpack.items.addAll(ForkHooks.learnedTrinkets(Dungeon.hero)); //fork: those that are abilities now
+
 		//remove all buffs (ones tied to equipment will be re-applied)
 		for(Buff b : Dungeon.hero.buffs()){
 			//except Duelist's melee weapon charge buff

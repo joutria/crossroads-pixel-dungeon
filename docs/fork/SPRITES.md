@@ -33,6 +33,12 @@ Hay extras según el enemigo (lanzar hechizo, patada del monje, ataque a distanc
 - Los sprites miran a la derecha; el juego los voltea al ir a la izquierda.
 - Detalles de color muy saturado y pequeños (ojos rojos, sangre, gemas) para leer al enemigo de un vistazo.
 
+## Iconos de objetos (16×16)
+- SPD no usa contorno sólido en los objetos: el dibujo ocupa hasta 14×14 y lo rodea un anillo de **negro al 40%**
+  (`00000066`). Un contorno opaco hace que el icono desentone con el resto.
+- De 3 a 5 tonos por material, con la luz arriba a la izquierda. Las armas van en diagonal, con la punta arriba a la derecha.
+- Las cinco gemas comparten talla y solo cambian de color; la gema al azar es la misma en gris.
+
 ## Cómo hace el fork sus variantes
 - Primero arte original (SPD antiguo, Darkest PD). Si no hay, **recolor horneado en PNG** de la hoja
   completa de SPD (`assets/custom/fork_*.png`), nunca `tint()` en tiempo de ejecución.

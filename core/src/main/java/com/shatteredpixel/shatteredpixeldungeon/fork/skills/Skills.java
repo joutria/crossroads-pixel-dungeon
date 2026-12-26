@@ -83,7 +83,7 @@ public class Skills extends Buff {
 	private static void teach( Hero hero, Skill skill, boolean loading ){
 		Skills s = Buff.affect(hero, Skills.class);
 		Skill same = null;
-		for (Skill k : s.known) if (k.getClass() == skill.getClass()) same = k;
+		for (Skill k : s.known) if (k.same(skill)) same = k;
 		if (same != null){
 			if (same == skill) return;
 			same.absorb(skill);
@@ -100,7 +100,7 @@ public class Skills extends Buff {
 
 	//the first empty quickslot, for what has a button
 	public static void toFreeSlot( Skill skill ){
-		if (skill.kind() != Skill.Kind.PASSIVE && !Dungeon.quickslot.contains(skill)){
+		if (skill.kind() != Skill.Kind.PASSIVE && skill.wantsSlot() && !Dungeon.quickslot.contains(skill)){
 			for (int i = 0; i < QuickSlotButton.lastVisible; i++){
 				if (Dungeon.quickslot.getItem(i) == null){
 					Dungeon.quickslot.setSlot(i, skill);

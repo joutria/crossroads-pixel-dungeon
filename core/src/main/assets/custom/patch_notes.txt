@@ -4,6 +4,8 @@
 # ICON or ITEM name | título | texto | title | text      is one change
 
 = v2.7 | 2026-12-26 | Fiestas y el taller | Holidays and the workshop
+== v2.7.3
+ITEM MASTERY | Un tutorial con imágenes | Cada sala del tutorial explica lo suyo con _imágenes_ de lo que tienes que tocar y para qué: los botones, los objetos y los enemigos tal como salen en la pantalla. | A tutorial with pictures | Each room of the tutorial explains itself with _pictures_ of what to tap and what for: the buttons, items and enemies just as they look on the screen.
 == v2.7.2
 ICON REPEAT | Repetir la sala del tutorial | Un botón nuevo junto al de habilidades deja la sala del tutorial _como estaba cuando entraste_: objetos, mochila, vida, posición y enemigos. | Retry the tutorial's room | A new button next to the abilities one puts the tutorial's room back _as it was when you came in_: items, backpack, health, place and enemies.
 ITEM POTION_AMBER | Un abismo ante el aceite | En la sala del aceite, un _abismo_ te separa de las ratas: nadie puede cruzarlo ni caer en él, pero sí lanzar cosas por encima. Cuando arde el aceite aparece un puente. También en tutoriales empezados, si aún no has llegado a esa sala. | A chasm before the oil | In the oil room, a _chasm_ keeps you apart from the rats: nobody can cross it or fall in, but you can throw things over it. A bridge appears once the oil burns. In tutorials already in progress too, if you haven't reached that room yet.

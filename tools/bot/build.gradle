@@ -1,0 +1,18 @@
+// the versions come from the game's own build.gradle, so they can never differ
+def game = file('../../build.gradle').text
+def versionOf = { String name -> (game =~ /${name}\s*=\s*'([^']+)'/)[0][1] }
+
+allprojects {
+	ext {
+		gdxVersion = versionOf('gdxVersion')
+		gdxControllersVersion = versionOf('gdxControllersVersion')
+		appJavaCompatibility = JavaVersion.VERSION_11
+		appName = 'Crossroads'
+		appPackageName = 'com.shatteredpixel.shatteredpixeldungeon'
+		appVersionCode = 1
+		appVersionName = 'bot'
+	}
+	repositories {
+		mavenCentral()
+	}
+}

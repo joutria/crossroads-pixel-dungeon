@@ -25,7 +25,7 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 
 /** The well of transmutation: gems, potions and scrolls come back better and never worse. */
-public class TransmutationWellTest {
+public class TransmutationWellTest extends Check {
 
 	//what is left of the old stack, counted as WellWater does
 	private int left;

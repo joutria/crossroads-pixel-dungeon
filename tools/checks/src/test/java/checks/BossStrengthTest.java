@@ -19,7 +19,7 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 
 /** Bosses grow with their region (RegionStrength), also those waiting on floors saved before they did. */
-public class BossStrengthTest {
+public class BossStrengthTest extends Check {
 
 	@BeforeClass
 	public static void start() throws Exception {

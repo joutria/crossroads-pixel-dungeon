@@ -32,7 +32,7 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 
 /** A trinket at +3 leaves the backpack and works as an ability, also in saves made before. */
-public class TrinketSkillsTest {
+public class TrinketSkillsTest extends Check {
 
 	@BeforeClass
 	public static void start() throws Exception {

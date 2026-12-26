@@ -35,7 +35,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
 /** What the hero has for good is an ability, not an item: saves made before (v2.2 and v2.3) hand them over when they load. */
-public class SkillsTest {
+public class SkillsTest extends Check {
 
 	@BeforeClass
 	public static void start() throws Exception {

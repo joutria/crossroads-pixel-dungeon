@@ -32,7 +32,7 @@ import java.util.Set;
 import java.util.TreeSet;
 
 /** Santa's workshop: everything that unlocks a look can be reached in any run, and each look opens when it should. */
-public class WorkshopTest {
+public class WorkshopTest extends Check {
 
 	private static final String[] KEPT = { "workshop_elves", "workshop_caught", "workshop_wins", "workshop_nights" };
 	private static final int RUNS = 12;

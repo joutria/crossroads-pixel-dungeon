@@ -128,6 +128,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.living.Living;
 import com.shatteredpixel.shatteredpixeldungeon.fork.living.LootBearer;
 import com.shatteredpixel.shatteredpixeldungeon.fork.living.Masteries;
 import com.shatteredpixel.shatteredpixeldungeon.fork.living.Peaceful;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.TrinketSkill;
 import com.shatteredpixel.shatteredpixeldungeon.fork.living.TrinketForge;
 import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.SoulEater;
 import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.variants.ForkVariants;
@@ -906,6 +907,34 @@ public class ForkHooks {
 		charge *= Gear.wandRecharge(owner);
 		charge *= Nods.wandRecharge(owner);
 		return charge;
+	}
+
+	//Trinket and its kinds: the one that works for the hero, in the backpack or already an ability
+	public static <T extends Trinket> T trinket( Class<T> type ){
+		return TrinketSkill.working(type);
+	}
+
+	//Trinket.collect: at its highest level it is learnt instead
+	public static boolean learnTrinket( Trinket trinket, Bag container ){
+		return TrinketSkill.learn(trinket, container);
+	}
+
+	//Trinket.info: what its last upgrade will do
+	public static String trinketHint( Trinket trinket ){
+		return TrinketSkill.hint(trinket);
+	}
+
+	//Rankings: the trinkets that became abilities are saved with the backpack's
+	public static List<Trinket> learnedTrinkets( Hero hero ){
+		return TrinketSkill.all(hero);
+	}
+
+	//WndRanking: from the backpack, or learnt while the ranking was loading
+	public static Trinket rankedTrinket( Hero hero ){
+		Trinket trinket = hero.belongings.getItem(Trinket.class);
+		if (trinket != null) return trinket;
+		List<Trinket> learned = TrinketSkill.all(hero);
+		return learned.isEmpty() ? null : learned.get(0);
 	}
 
 	//Trinket: the trinket forge took away its drawback

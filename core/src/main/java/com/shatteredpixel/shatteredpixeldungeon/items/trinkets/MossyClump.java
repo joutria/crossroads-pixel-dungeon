@@ -22,6 +22,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.items.trinkets;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
@@ -69,7 +70,7 @@ public class MossyClump extends Trinket {
 	private int shuffles = 0;
 
 	public static Level.Feeling getNextFeeling(){
-		MossyClump clump = Dungeon.hero.belongings.getItem(MossyClump.class);
+		MossyClump clump = ForkHooks.trinket(MossyClump.class); //fork
 		if (clump == null) {
 			return Level.Feeling.NONE;
 		}

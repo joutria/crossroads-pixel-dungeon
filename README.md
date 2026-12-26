@@ -867,7 +867,8 @@ Algunos objetos hacen algo más si los llevas juntos. Casi siempre tiene un prec
 
 <img align="left" hspace="8" src="docs/guia/personajes/TrinketForge.gif" alt="Forja de ornamentos" width="72">Los ornamentos del catalizador
 mágico llegan a +3, y varios traen una desventaja: el cubo de sal frena tu regeneración, el ojo de tritón te acorta la vista...
-En la ciudad enana (pisos 31 a 34) o en las salas demoníacas (41 a 44) hay una forja que **quita esa desventaja para siempre**, si el ornamento está a +3.
+En la ciudad enana (pisos 31 a 34) o en las salas demoníacas (41 a 44) hay una forja que **quita esa desventaja para siempre**, si el ornamento está a +3
+(ya es una [habilidad](#habilidades-aprendidas), y lo eliges de una lista).
 El precio es el **30% de tu vida máxima**, también para siempre. Antes de aceptar ves cómo quedará el ornamento y cuánta vida
 tendrás. Puedes repetir con otro ornamento, por el 30% de lo que te quede.
 <br clear="left">
@@ -967,8 +968,14 @@ tirar ni perder. Toca el botón del **sol dorado**, al borde de la pantalla (tec
 - **Se usan:** las órdenes a tus aliados, el grito Fus Ro Ya, el cañón Megamango, el GFB de 9 Mil, el Frasco de Estás, el
   pase de impostor, la daga ceremonial, la corona del Rey Rata, la forma dorada del cacao y las tres del Cronomante. Muchas
   descansan después.
-- **Se activan y se apagan:** la linterna y el Dragón de Cinco Cabezotas. Siguen activadas hasta que las apagues.
-- **Siempre funcionan:** la tricuerda, las esmeraldas del cacao, los dos Dongfus y tu recuerdo de casa.
+- **Se activan y se apagan:** la linterna, el Dragón de Cinco Cabezotas y los ornamentos +3 que tienen desventaja. Siguen
+  activadas hasta que las apagues.
+- **Siempre funcionan:** la tricuerda, las esmeraldas del cacao, los dos Dongfus, tu recuerdo de casa y los demás ornamentos +3.
+
+**Ornamentos +3:** al llegar a +3, un ornamento sale de la mochila y pasa a ser una habilidad. Si tiene desventaja puedes
+apagarlo, y también se va lo bueno. Cada cambio cuesta un turno y luego hay que esperar 100 para volver a cambiarlo. La
+[forja](#forja-de-ornamentos) le quita la desventaja, y desde entonces funciona siempre. El collar engarzado tiene un botón para
+cambiar su anillo.
 
 Las que se usan o se activan caben en un acceso rápido. Toca el icono de una para leer qué hace. En una partida empezada, lo
 que llevabas en la mochila se convierte solo.

@@ -557,6 +557,13 @@ spellbooks), and Ilsa's compass (its price depends on carrying it) stay items.
 - Hook: `Belongings.contains` counts known abilities (`ForkHooks.knows`), so quickslots and `WndUseItem` accept them.
 - Old saves: the classes keep their names, so `Bag.restoreFromBundle -> Skill.collect` moves them out of the backpack with their rest
   and quickslot; `Skills.adopt` (`ForkHooks.heroLoaded`) picks up what was inside another bag, like the keepsake in the token pouch.
+- Trinkets at +3 (Jose 2026-12-26): `Trinket.collect` hands them to `fork/items/trinkets/TrinketSkill`, one ability per kind of trinket
+  that holds the trinket itself with its state. `PASSIVE` with no drawback, `TOGGLE` with one (`TrinketForge.hasDrawback`; one turn and
+  100 turns of rest per switch, so that the drawback can't be dodged), `PASSIVE` again once reforged; the gem necklace is `ACTIVE`, to
+  change its ring. They take no quickslot by themselves. Every effect reads the trinket through `ForkHooks.trinket(Class)` (on as an
+  ability, or else in the backpack): never `belongings.getItem`, which no longer finds a +3 one. They can't be transmuted or turned into
+  energy any more, and the forge lists them in a window. A new trinket needs its short line in `trinketskill.<class>`, which TextsTest
+  asks for. Tests: `TrinketSkillsTest`.
 - A new one: extend `Skill` or `PassiveSkill`, give it with `Skills.learn`, add it to `SkillsTest` (`tools/checks`), to the guide page
   `ABILITIES` and to "Habilidades aprendidas" in the README.
 

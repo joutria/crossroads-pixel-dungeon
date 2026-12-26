@@ -27,6 +27,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.story.AmuletVoice;
 import com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.TrinketSkill;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.Trinket;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -116,8 +117,9 @@ public class ForkBadges {
 				all.add(Badge.UNIQUE_FOUND);
 				if (UniqueGrowth.rank(item) >= UniqueGrowth.MILESTONES.length) all.add(Badge.UNIQUE_GROWN);
 			}
-			if (item instanceof Trinket && ((Trinket) item).reforged) all.add(Badge.TRINKET_REFORGED);
 		}
+		//only at +3, when it is already an ability
+		for (Trinket t : TrinketSkill.all(hero)) if (t.reforged) all.add(Badge.TRINKET_REFORGED);
 		return all;
 	}
 

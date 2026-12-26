@@ -65,7 +65,8 @@ public class ForkGuide {
 		PATHS    ( Section.WORLD, null ),
 		TEMPLE   ( Section.WORLD, ForkSettings.Feature.TEMPLE ),
 		RIVALS   ( Section.WORLD, ForkSettings.Feature.RIVAL_BOSSES ),
-		ABYSS    ( Section.WORLD, ForkSettings.Feature.ABYSS );
+		ABYSS    ( Section.WORLD, ForkSettings.Feature.ABYSS ),
+		SEASONS  ( Section.WORLD, ForkSettings.Feature.SEASONS );
 
 		final Section section;
 		final ForkSettings.Feature feature;
@@ -97,6 +98,7 @@ public class ForkGuide {
 				case PARRY:         return new ItemSprite(ItemSpriteSheet.FORK_PARRYING_DAGGER);
 				case BOOKS:         return new ItemSprite(ItemSpriteSheet.FORK_BOOK_FIRE);
 				case TEMPLE:        return Icons.get(Icons.STAIRS_GRASS);
+				case SEASONS:       return new ItemSprite(ItemSpriteSheet.SEASON_CALENDAR);
 				case RIVALS:        return Icons.get(Icons.SKULL);
 				case NODS:          return new ItemSprite(ItemSpriteSheet.NOD_ROPE + 2);
 				case STAFFS:        return new ItemSprite(ItemSpriteSheet.FORK_STAFF_SKELETON);

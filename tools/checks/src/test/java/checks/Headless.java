@@ -7,6 +7,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.backends.headless.HeadlessApplication;
 import com.badlogic.gdx.backends.headless.HeadlessApplicationConfiguration;
 import com.badlogic.gdx.graphics.GL20;
+import com.shatteredpixel.shatteredpixeldungeon.fork.seasons.Season;
 import com.shatteredpixel.shatteredpixeldungeon.utils.Holiday;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Scene;
@@ -16,6 +17,8 @@ import com.watabou.utils.Random;
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.lang.reflect.Proxy;
+import java.util.Calendar;
+import java.util.GregorianCalendar;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -48,6 +51,7 @@ class Headless {
 		Field holiday = Holiday.class.getDeclaredField("cached");
 		holiday.setAccessible(true);
 		holiday.set(null, Holiday.NONE);
+		Season.today = new GregorianCalendar(2027, Calendar.MAY, 20, 12, 0);
 
 		//these are never used for anything but being there
 		Game.version = "checks";

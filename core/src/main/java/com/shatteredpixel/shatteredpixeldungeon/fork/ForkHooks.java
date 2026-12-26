@@ -153,6 +153,8 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLog;
 import com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteLog;
 import com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteMap;
 import com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush;
+import com.shatteredpixel.shatteredpixeldungeon.fork.seasons.Season;
+import com.shatteredpixel.shatteredpixeldungeon.fork.seasons.Seasons;
 import com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ui.ItemGrowth;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.GasControl;
@@ -186,6 +188,7 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.shatteredpixel.shatteredpixeldungeon.utils.Holiday;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
@@ -875,6 +878,7 @@ public class ForkHooks {
 	public static void mobDamaged( Mob mob, Object src ){
 		BeastCall.afterDamage(mob);
 		Living.mobDamaged(mob, src);
+		Seasons.mobDamaged(mob, src);
 	}
 
 	//DirectableAlly: SPD's own ways of giving orders
@@ -1382,7 +1386,7 @@ public class ForkHooks {
 
 	//Mob.act: ally orders and stances
 	public static Char filterEnemy( Mob m, Char chosen, Collection<Char> recentlyAttackedBy ){
-		return AllyOrders.filterEnemy(m, chosen, recentlyAttackedBy);
+		return Seasons.filterEnemy(m, AllyOrders.filterEnemy(m, chosen, recentlyAttackedBy));
 	}
 
 	//Mob.Wandering: where an ally's orders take it, or ALLY_STAYS
@@ -1618,6 +1622,16 @@ public class ForkHooks {
 	//AlchemyScene: fine recipe
 	public static int savedEnergy( int cost ){
 		return ForkTrinkets.savedEnergy(cost);
+	}
+
+	//MasterThievesArmband: something was stolen from a shop
+	public static void shopRobbed(){
+		Seasons.shopRobbed();
+	}
+
+	//Holiday.getCurrentHoliday: the player can keep a holiday on, or have none
+	public static Holiday holiday( Holiday byDate ){
+		return Season.holiday(byDate);
 	}
 
 	//WndTradeItem: lucky glove

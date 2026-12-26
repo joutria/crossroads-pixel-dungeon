@@ -42,6 +42,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods;
 import com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush;
+import com.shatteredpixel.shatteredpixeldungeon.fork.seasons.Seasons;
 import com.shatteredpixel.shatteredpixeldungeon.fork.temple.Temple;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.Chasm;
@@ -64,6 +65,7 @@ public class Extras {
 			DragonPendant p = DragonPendant.unfound();
 			if (p != null) ForkFloor.dropSomewhere(level, p);
 		}
+		Seasons.place(level);
 	}
 
 	//ShopRoom.generateItems: a book or some rope, one at a time so that shops don't outgrow their room
@@ -86,6 +88,7 @@ public class Extras {
 		Temple.announce();
 		Rush.floorEntered();
 		Nods.floorEntered();
+		Seasons.floorEntered();
 	}
 
 	//Mob.die
@@ -94,6 +97,7 @@ public class Extras {
 			ForkTrinkets.mobDied(mob);
 			Rush.mobDied(mob);
 			Nods.mobDied(mob, cause);
+			Seasons.mobDied(mob);
 			TomeOfGreed.Price.pay(mob);
 			//a tough enemy may have been guarding a dragon's pendant
 			if (DragonPendant.on() && (Char.hasProp(mob, Char.Property.BOSS) || Char.hasProp(mob, Char.Property.MINIBOSS)) && Random.Int(8) == 0){
@@ -108,6 +112,7 @@ public class Extras {
 		Books.ThunderImbue.proc(hero, enemy);
 		damage = ForkTrinkets.attackProc(hero, enemy, damage);
 		damage = Nods.attackProc(hero, enemy, damage);
+		Seasons.heroAttacked(hero, enemy);
 		CupOfSuffering.wounded(hero, enemy, damage);
 		return damage;
 	}

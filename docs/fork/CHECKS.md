@@ -14,6 +14,7 @@ They need neither Android nor a screen, and take about a minute:
   catches, on stairs that lead nowhere, on a floor that changes when it is loaded or is never finished, and if the way down stops
   having 51 floors.
 - **StraysTest** checks who comes down the stairs with the hero, and that the rivals piled up in older saves go away.
+- **SeasonsTest** checks the dates of the holidays of `fork/seasons`, and that each leaves its things on new floors, within reach.
 - **TransmutationWellTest** checks what the well of transmutation gives back: gems, potions and scrolls better, never worse.
 - **TextsTest** reads the compiled game for the text keys the code asks for, asks every item, creature, trap,
   plant and visible buff for its name and description, and compares `custom.properties` with

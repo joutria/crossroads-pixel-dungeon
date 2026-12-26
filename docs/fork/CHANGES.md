@@ -760,3 +760,20 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
 
 - `fork/ForkCredits`: the other versions of Pixel Dungeon in the About screen (`AboutScene`). Everything, with its license and what
   comes from each one, is in `CREDITS.md`; the license texts ship in `assets/licenses/`. Anything new taken from someone else goes there.
+
+## Holidays (asked by Jose 2026-12-26: a friend's idea, "one for every Holiday", worldwide, each item explaining its tradition)
+
+- `fork/seasons`, switch `SEASONS` (Backpack and items). `Season` = the 26 holidays and their dates: SPD's nine still come from
+  `utils/Holiday`, whose answer now passes through `ForkHooks.holiday` so that the food follows the player's choice; the ones
+  that follow the moon come from tables that end in **2050** (`Season.Moon`). `WndSeasons` = the calendar, where one can be kept on
+  all year (preference `fork_season`; daily runs ignore it).
+- `Seasons.place` (hook in `Extras.place`) puts things on new floors only, with its own dice (`Dungeon.seedCurDepth() + 26121`), so
+  the rest of the floor is the same with or without a holiday. Nothing goes behind secret doors or in rooms that need a key. What a
+  run has already been given is kept in `ForkQuests` under `season_`.
+- `SeasonItems` and `WorldItems` = the items, `SeasonProps` = the people, the tejo board, the doll, the chick and the candles.
+  Pictures: slots 416 to 437 of `items_custom.png` and `custom/seasons.png`.
+- **A new holiday** needs a line in `Season` (with `covers` and `image`), a case in `Seasons.place`, the class in `Seasons.all`, and
+  texts `season.<id>` and `<id>_desc`. The description of its item tells the real tradition first, checked at a source, and then
+  what the item does. Religious ones: no sacred objects as weapons, no jokes about the faith.
+- `tools/checks` `SeasonsTest`: the dates, every year up to 2050, and that each thing is on the floors, once and within reach. The other
+  checks run on a day with no holidays.

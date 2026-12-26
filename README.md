@@ -1357,6 +1357,30 @@ Cada pozo se reconoce por lo que lo rodea, y al examinarlo te dice cómo se usa:
 - **Facciones:** gnolls, enanos y muertos vivientes recuerdan a quién matas, y pueden ofrecerte una tregua.
 - **Cebo:** lanza carne o pescado, y las bestias dejan de perseguirte para comer.
 
+### Festividades
+
+Veintiséis fiestas de todo el mundo cambian la mazmorra en sus fechas, según el reloj de tu móvil y sin internet. La mayoría
+deja un objeto en los pisos que aún no has visitado, y cada objeto cuenta la tradición de la que viene. Si te pierdes una,
+abre _Contenido nuevo, Mochila y objetos, Calendario de fiestas_ y déjala puesta el tiempo que quieras.
+
+<img src="docs/guia/pantallas/calendario.png" alt="El calendario de fiestas" width="300">
+
+| | |
+|---|---|
+| <img src="docs/guia/objetos/FEST_SETSUBUN.png" alt="" width="32"> **Setsubun**<br>Granos de la fortuna: los enemigos cercanos huyen. | <img src="docs/guia/objetos/FEST_LUNAR.png" alt="" width="32"> **Año Nuevo Lunar**<br>Petardos: atraen a los enemigos y ciegan a los que están cerca. |
+| <img src="docs/guia/objetos/FEST_CARNIVAL.png" alt="" width="32"> **Carnaval de Barranquilla**<br>Bolsa de maicena: ciega a quienes tienes al lado. Además, una comparsa cruza un piso. | <img src="docs/guia/objetos/FEST_EID.png" alt="" width="32"> **Eid al-Fitr**<br>Galletas de dátil: alimentan, el doble si tienes hambre, y bendicen a tus aliados. |
+| <img src="docs/guia/objetos/FEST_NOWRUZ.png" alt="" width="32"> **Nowruz**<br>Brotes de año nuevo: junto al agua, se llevan una maldición. | <img src="docs/guia/objetos/FEST_HOLI.png" alt="" width="32"> **Holi**<br>Polvo de colores: siempre ves dónde están los enemigos teñidos. |
+| <img src="docs/guia/objetos/FEST_EASTER.png" alt="" width="32"> **Pascua**<br>Huevo pintado: con tres nace un pollito que te trae semillas. | <img src="docs/guia/objetos/FEST_SONGKRAN.png" alt="" width="32"> **Songkran**<br>Cuenco de agua perfumada: apaga el fuego y te lava. |
+| <img src="docs/guia/objetos/FEST_MIDSUMMER.png" alt="" width="32"> **Fiesta del solsticio**<br>Siete flores: duermes y ves a todas las criaturas del piso. | <img src="docs/guia/objetos/FEST_MATARIKI.png" alt="" width="32"> **Matariki**<br>Cometa de pájaro: te enseña el piso desde arriba. |
+| <img src="docs/guia/objetos/FEST_ENKUTATASH.png" alt="" width="32"> **Enkutatash**<br>Margaritas amarillas: regálalas y recibes algo a cambio. | <img src="docs/guia/objetos/FEST_FRIENDSHIP.png" alt="" width="32"> **Amor y Amistad**<br>Dulce: un amigo secreto te deja uno por piso. |
+| <img src="docs/guia/objetos/FEST_MID_AUTUMN.png" alt="" width="32"> **Medio Otoño**<br>Pastel de luna: te cura a ti y a tus aliados. | <img src="docs/guia/objetos/FEST_DIWALI.png" alt="" width="32"> **Diwali**<br>Lámpara de aceite: enseña puertas y trampas ocultas. |
+| <img src="docs/guia/objetos/FEST_HALLOWEEN.png" alt="" width="32"> **Halloween**<br>Máscara de calabaza: los enemigos de una clase te toman por uno de los suyos. | <img src="docs/guia/objetos/FEST_DAY_OF_DEAD.png" alt="" width="32"> **Día de Muertos**<br>Pétalos de cempasúchil: marcan el camino a la escalera. |
+| <img src="docs/guia/objetos/FEST_CANDLES.png" alt="" width="32"> **Día de las Velitas**<br>Velita: iluminan y alejan a las sombras. | <img src="docs/guia/objetos/FEST_HANUKKAH.png" alt="" width="32"> **Janucá**<br>Perinola de Janucá: cuatro letras deciden cuánto oro ganas. |
+| <img src="docs/guia/objetos/FEST_CHRISTMAS.png" alt="" width="32"> **Navidad**<br>Regalo envuelto: mejor si lo abres cuando caiga el jefe de la región. | <img src="docs/guia/objetos/FEST_NEW_YEAR.png" alt="" width="32"> **Año Nuevo**<br>Muñeco de año viejo: rellénalo, quémalo y explota. |
+
+En _Reyes Magos_, Melchor, Gaspar y Baltasar te ofrecen tres regalos y eliges uno. En la _Independencia de Colombia_ hay
+una cancha de tejo en cada región, con tres tiros. Quien roba en una tienda en Navidad encuentra carbón en su regalo.
+
 ### Presión
 
 La barra violeta bajo tu vida sube con los sustos, los golpes fuertes, el hambre y la oscuridad. Baja al matar, comer,

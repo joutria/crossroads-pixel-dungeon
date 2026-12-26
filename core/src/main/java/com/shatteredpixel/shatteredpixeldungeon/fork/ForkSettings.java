@@ -238,6 +238,8 @@ public class ForkSettings extends GameSettings {
 		RIVAL_BOSSES    ( "rival_bosses",   true, Group.PATHS ),
 		//items that wink at famous games, each behind its own challenge
 		NODS            ( "nods",           true, Group.ITEMS ),
+		//what the holidays of the year leave in the dungeon, SPD's festive food included
+		SEASONS         ( "seasons",        true, Group.ITEMS ),
 		//hired fighters
 		MERCENARIES     ( "mercenaries",    true, Group.ALLIES ),
 

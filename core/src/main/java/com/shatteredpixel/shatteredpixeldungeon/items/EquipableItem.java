@@ -102,6 +102,8 @@ public abstract class EquipableItem extends Item {
 	@Override
 	public void cast( final Hero user, int dst ) {
 
+		if (ForkHooks.leap(user, this, dst)) return; //fork: time shifter
+
 		if (isEquipped( user )) {
 			if (quantity == 1 && !this.doUnequip( user, false, false )) {
 				return;

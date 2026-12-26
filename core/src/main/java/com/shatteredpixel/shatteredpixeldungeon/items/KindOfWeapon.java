@@ -33,6 +33,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
@@ -99,7 +100,7 @@ abstract public class KindOfWeapon extends EquipableItem {
 	private static boolean isSwiftEquipping = false;
 
 	protected float timeToEquip( Hero hero ) {
-		return isSwiftEquipping ? 0f : super.timeToEquip(hero);
+		return isSwiftEquipping ? 0f : ForkHooks.equipTime(hero, super.timeToEquip(hero)); //fork: time shifter
 	}
 	
 	@Override

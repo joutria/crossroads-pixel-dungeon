@@ -78,7 +78,7 @@ public class WndHeroInfo extends WndTabbed {
 				tabIcon = new ItemSprite(ItemSpriteSheet.ARTIFACT_TOME, null);
 				break;
 			case SORCERESS: case EXILE: case NECROMANCER: case ELF:
-			case GNOLL: case DOCTOR: case HIGH_PRIEST: case CONJURER: case RAT_KING:
+			case GNOLL: case DOCTOR: case HIGH_PRIEST: case CONJURER: case RAT_KING: case TIME_SHIFTER:
 				tabIcon = new ItemSprite(ForkUi.classIcon(cl), null);
 				break;
 		}
@@ -213,7 +213,7 @@ public class WndHeroInfo extends WndTabbed {
 							new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
 					break;
 				case SORCERESS: case EXILE: case NECROMANCER: case ELF: //fork classes
-				case GNOLL: case DOCTOR: case HIGH_PRIEST: case CONJURER: case RAT_KING:
+				case GNOLL: case DOCTOR: case HIGH_PRIEST: case CONJURER: case RAT_KING: case TIME_SHIFTER:
 					icons = ForkUi.classInfoIcons(cls);
 					break;
 			}

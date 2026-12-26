@@ -553,6 +553,20 @@ spellbooks), and Ilsa's compass (its price depends on carrying it) stay items.
 - A new one: extend `Skill` or `PassiveSkill`, give it with `Skills.learn`, add it to `SkillsTest` (`tools/checks`), to the guide page
   `ABILITIES` and to "Habilidades aprendidas" in the README.
 
+## Time Shifter / Cronomante (asked by Jose 2026-12-26)
+A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/classes/time/`; behind the "more classes" switch.
+- `Hours`: the buff with the state (hours, sand, windings, tick or tock, the last 5 turns) and most hooks. Every number is a constant there.
+- `Decay`: every weapon that isn't `unique` deals 25% more and wears out (`Weapon.forkWear`, 0 to 1), thrown ones through their own
+  durability. It breaks in `Hours.blowTime`, when the blow is over: never in the middle of an attack. No repair. Sand grows with tier and level.
+- `Leap`: throwing (`EquipableItem.cast`) pierces and carries the hero along. Never onto a trap, fire or a chasm. "Just throw" skips it.
+- `MinuteHand`: unique, tier 1 to 3 with the hero's level, can't be transmuted (`ForkHooks.keepsShape`).
+- `TimeSkills` (learned abilities), `WndSand` (what sand buys), `TimeGlass` (the hourglass: refills, bags, building one, blows that don't end
+  the freeze through `Invisibility.dispel`), `TimeAbilities` (armor), `Timekeeper` (the notes of the hourglass's maker, in the journal).
+- Rewind forgets the past when the floor changes or a boss room locks or opens. Hours don't come back where health doesn't.
+- Story: the clockmaker's sister was the Necromancer's wife. Each appears in the other's farewell, mission or ending; keep both in step.
+- Sprites: Remixed Pixel Dungeon's layers and SPD's items, recoloured (`custom/time_shifter.png`).
+- Floor loot leaves about 19 sand every 5 floors. With the same upgrades the Minute Hand hits like the Warrior's found weapons.
+
 ## Combat styles (asked by Jose 2026-12-22)
 - `fork/hero/CombatStyle`, switch `COMBAT_STYLES`, on by default: one special attack per class, with a price and a recharge. It replaces
   `DualStrike`: the Champion's second weapon is now part of the Duelist's style.

@@ -69,6 +69,10 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.SoulDrain
 import com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.Starfall;
 import com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.WindStep;
 import com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModClasses;
+import com.shatteredpixel.shatteredpixeldungeon.fork.classes.time.Decay;
+import com.shatteredpixel.shatteredpixeldungeon.fork.classes.time.Hours;
+import com.shatteredpixel.shatteredpixeldungeon.fork.classes.time.Leap;
+import com.shatteredpixel.shatteredpixeldungeon.fork.classes.time.MinuteHand;
 import com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.RatKing;
 import com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.RatKingAbilities;
 import com.shatteredpixel.shatteredpixeldungeon.fork.cutscene.StoryScene;
@@ -444,6 +448,8 @@ public class ForkHooks {
 	//Weapon.info and Armor.info: a line for a set gem
 	public static String itemInfo( Item item ){
 		return ThrownMelee.info(item)
+				+ Decay.info(item)
+				+ Leap.info(item)
 				+ Gem.info(item);
 	}
 
@@ -544,6 +550,7 @@ public class ForkHooks {
 		if (Gem.canSocketInto(hero, item)){
 			actions.add(Gem.AC_SOCKET_GEM);
 		}
+		Decay.actions(hero, item, actions);
 	}
 
 	public static void socketExecute( Hero hero, Item item, String action ){
@@ -555,11 +562,13 @@ public class ForkHooks {
 				&& Gem.canUnsocket(hero, item)){
 			Gem.unsocketWindow(item);
 		}
+		Decay.execute(hero, item, action);
 	}
 
 	//ScrollOfTransmutation.changeItem (also the Water of Transmutation): gems follow the item
 	public static void transmuted( Item from, Item to ){
 		if (to != null && to != from) Sockets.transfer(from, to);
+		Decay.copyWear(from, to);
 		if (from instanceof SummonStaff && to instanceof SummonStaff){
 			((SummonStaff) to).copySap((SummonStaff) from);
 		}
@@ -738,6 +747,7 @@ public class ForkHooks {
 		accuracy *= heroCombatMulti(hero);
 		accuracy *= ForkClasses.accuracyMulti(hero, target, wep);
 		accuracy *= Masteries.accuracyMulti(wep);
+		accuracy *= Hours.accuracyMulti(hero, target, wep);
 		return accuracy;
 	}
 
@@ -821,6 +831,7 @@ public class ForkHooks {
 		if (attacker.alignment == Char.Alignment.ALLY) dmg *= Gear.allyDamage();
 		dmg = LootBearer.damage(attacker, dmg);
 		dmg *= Living.damageMulti(attacker, enemy);
+		dmg = Hours.attackDamage(attacker, dmg);
 		return dmg;
 	}
 
@@ -829,6 +840,7 @@ public class ForkHooks {
 		dmg = AllyProgress.incomingDamage(ch, dmg, src);
 		dmg = Gear.allyIncoming(ch, dmg);
 		dmg = LootBearer.armor(ch, dmg, src);
+		Hours.Stopped.struck(ch, dmg);
 		return dmg;
 	}
 
@@ -922,6 +934,11 @@ public class ForkHooks {
 	//ScrollOfTransmutation: gems, helmets and shields
 	public static boolean transmutesItself( Item item ){
 		return item instanceof Gem || item instanceof Gear;
+	}
+
+	//ScrollOfTransmutation: a class's own weapon that nothing could replace
+	public static boolean keepsShape( Item item ){
+		return item instanceof MinuteHand;
 	}
 
 	public static boolean canTransmute( Item item ){
@@ -1188,6 +1205,7 @@ public class ForkHooks {
 
 	//Hero.onAttackComplete: combat styles
 	public static boolean heroAttack( Hero hero, Char enemy ){
+		Hours.blowStarted(hero);
 		return CombatStyle.attack(hero, enemy);
 	}
 
@@ -1430,8 +1448,52 @@ public class ForkHooks {
 	}
 
 	//MeleeWeapon.onThrow: thrown melee weapons deal damage
-	public static void meleeThrown( MeleeWeapon wep, Hero hero, int cell ){
+	public static boolean meleeThrown( MeleeWeapon wep, Hero hero, int cell ){
 		ThrownMelee.strike(wep, hero, cell);
+		return Decay.brokeInFlight(hero, wep);
+	}
+
+	// *** Time Shifter: found weapons wear out, thrown ones carry him, blows take less time ***
+
+	//EquipableItem.cast: true if there is no throw to do
+	public static boolean leap( Hero hero, Item item, int cell ){
+		return Leap.cast(hero, item, cell);
+	}
+
+	//Hero.onAttackComplete, once the blow is over
+	public static float blowTime( Hero hero, float time ){
+		return Hours.blowTime(hero, time);
+	}
+
+	//KindOfWeapon.timeToEquip
+	public static float equipTime( Hero hero, float time ){
+		return Hours.equipTime(hero, time);
+	}
+
+	//Invisibility.dispel: his blows don't start time again
+	public static boolean keepsFreeze( Char ch ){
+		return Hours.keepsFreeze(ch);
+	}
+
+	//MissileWeapon: durability, buttons and description
+	public static float thrownUses( MissileWeapon wep, float uses ){
+		return Decay.thrownUses(wep, uses);
+	}
+
+	public static void thrownWorn( MissileWeapon wep ){
+		Decay.thrownWorn(wep);
+	}
+
+	public static void wearActions( Hero hero, Item item, ArrayList<String> actions ){
+		Decay.actions(hero, item, actions);
+	}
+
+	public static void wearExecute( Hero hero, Item item, String action ){
+		Decay.execute(hero, item, action);
+	}
+
+	public static String wearInfo( Item item ){
+		return Decay.info(item) + Leap.info(item);
 	}
 
 	//SpiritBow and Wand: combat styles

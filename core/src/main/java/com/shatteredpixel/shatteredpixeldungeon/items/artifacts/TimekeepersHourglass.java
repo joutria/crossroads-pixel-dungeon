@@ -195,6 +195,11 @@ public class TimekeepersHourglass extends Artifact {
 		}
 	}
 
+	//fork: for the Time Shifter's sand
+	public boolean isFullyCharged(){
+		return charge >= chargeCap;
+	}
+
 	@Override
 	public Item upgrade() {
 		chargeCap+= 1;

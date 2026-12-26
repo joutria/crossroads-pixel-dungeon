@@ -259,6 +259,7 @@ public class Assets {
 		public static final String FORK_HIGH_PRIEST = "splashes/fork_high_priest.jpg";
 		public static final String FORK_CONJURER = "splashes/fork_conjurer.jpg";
 		public static final String FORK_RAT_KING = "splashes/fork_rat_king.jpg";
+		public static final String FORK_TIME_SHIFTER = "splashes/fork_time_shifter.jpg";
 
 		public static final String SEWERS   = "splashes/sewers.jpg";
 		public static final String PRISON   = "splashes/prison.jpg";
@@ -295,6 +296,7 @@ public class Assets {
 		public static final String FORK_HIGH_PRIEST = "custom/mods/cls_high_priest.png";
 		public static final String FORK_CONJURER = "custom/mods/cls_conjurer.png";
 		public static final String FORK_RAT_KING = "custom/mods/cls_rat_king.png";
+		public static final String FORK_TIME_SHIFTER = "custom/time_shifter.png"; //fork
 		public static final String AVATARS  = "sprites/avatars.png";
 		public static final String PET      = "sprites/pet.png";
 		public static final String AMULET   = "sprites/amulet.png";

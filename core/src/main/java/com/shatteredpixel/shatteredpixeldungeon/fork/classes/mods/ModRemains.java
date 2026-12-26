@@ -32,6 +32,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Terror;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.Summon;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfHealing;
+import com.shatteredpixel.shatteredpixeldungeon.fork.classes.time.Hours;
 import com.shatteredpixel.shatteredpixeldungeon.items.remains.RemainsItem;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.noosa.audio.Sample;
@@ -84,6 +85,15 @@ public class ModRemains {
 		protected void doEffect( Hero hero ){
 			ModClasses.callAllies(hero, Summon.RAT, 3, 30, 0);
 			Sample.INSTANCE.play(Assets.Sounds.CHALLENGE);
+		}
+	}
+
+	public static class StoppedWatch extends RemainsItem {
+		{ image = ItemSpriteSheet.FORK_REMAINS_WATCH; }
+		@Override
+		protected void doEffect( Hero hero ){
+			for (Char ch : ModClasses.enemiesNear(hero.pos, 5)) Hours.slow(ch, 8f);
+			Sample.INSTANCE.play(Assets.Sounds.DEGRADE, 1f, 0.7f);
 		}
 	}
 }

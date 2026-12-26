@@ -217,6 +217,8 @@ abstract public class Weapon extends KindOfWeapon {
 	}
 	
 	public int forkKills = 0; //fork: enemies defeated with this unique weapon (UniqueGrowth)
+	public float forkWear = 0; //fork: 0 to 1, how much it has aged with the Time Shifter (Decay)
+	public int forkBlows = 0; //fork: blows until the Time Shifter identifies it
 
 	private static final String USES_LEFT_TO_ID = "uses_left_to_id";
 	private static final String AVAILABLE_USES  = "available_uses";
@@ -237,6 +239,7 @@ abstract public class Weapon extends KindOfWeapon {
 		bundle.put( MASTERY_POTION_BONUS, masteryPotionBonus );
 		bundle.put( AUGMENT, augment );
 		if (forkKills > 0) bundle.put( "fork_kills", forkKills ); //fork
+		if (forkWear > 0) bundle.put( "fork_wear", forkWear ); //fork
 	}
 	
 	@Override
@@ -251,6 +254,7 @@ abstract public class Weapon extends KindOfWeapon {
 
 		augment = bundle.getEnum(AUGMENT, Augment.class);
 		forkKills = bundle.getInt( "fork_kills" ); //fork
+		forkWear = bundle.getFloat( "fork_wear" ); //fork
 	}
 	
 	@Override

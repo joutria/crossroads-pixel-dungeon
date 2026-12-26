@@ -185,6 +185,22 @@ public enum FarewellScene {
 			Guest.beast("necromancer_ghost", "sprites/ghost.png", 14, 15, 5, 0, 1),
 			Guest.child("necromancer_daughter", "custom/dpd_sorceress.png", 3)),
 
+	TIME_SHIFTER ( HeroClass.TIME_SHIFTER, Assets.Environment.TILES_CITY, Assets.Environment.WATER_CITY, '.',
+			new String[]{
+					"###########",
+					"#%###>###%#",
+					"#S...=...S#",
+					"#.1..=....#",
+					"#....=....#",
+					"#P...=..3P#",
+					"#....=....#",
+					"#..2.=....#",
+					"#P...@...P#",
+					"###########" },
+			Guest.human("time_shifter_ringer", "sprites/duelist.png", 1),
+			Guest.child("time_shifter_niece", "custom/dpd_sorceress.png", 3).asks(),
+			Guest.human("time_shifter_brother", "custom/rmx_necromancer.png", 6)),
+
 	ELF ( HeroClass.ELF, Assets.Environment.TILES_SEWERS, Assets.Environment.WATER_SEWERS, ',',
 			new String[]{
 					"###########",

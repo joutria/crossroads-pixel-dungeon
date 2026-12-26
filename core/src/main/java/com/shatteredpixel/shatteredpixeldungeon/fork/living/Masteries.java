@@ -35,7 +35,7 @@ public class Masteries {
 		for (String n : names) FAMILIES.put(n, f);
 	}
 	static {
-		put(Family.SWORDS, "WornShortsword", "Shortsword", "Rapier", "Sword", "Scimitar", "Longsword", "Katana",
+		put(Family.SWORDS, "WornShortsword", "MinuteHand", "Shortsword", "Rapier", "Sword", "Scimitar", "Longsword", "Katana",
 				"RunicBlade", "Greatsword", "Cutlass", "Falx");
 		put(Family.DAGGERS, "Dagger", "Dirk", "AssassinsBlade", "ElvenDagger", "BoneSaw");
 		put(Family.AXES, "HandAxe", "BattleAxe", "Greataxe", "Pickaxe", "DwarvenAxe", "Tomahawk");

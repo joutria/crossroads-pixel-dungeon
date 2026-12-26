@@ -96,7 +96,7 @@ public class MeleeWeapon extends Weapon {
 	//fork: thrown melee weapons deal damage
 	@Override
 	protected void onThrow( int cell ) {
-		ForkHooks.meleeThrown(this, Dungeon.hero, cell);
+		if (ForkHooks.meleeThrown(this, Dungeon.hero, cell)) return; //it broke
 		super.onThrow(cell);
 	}
 

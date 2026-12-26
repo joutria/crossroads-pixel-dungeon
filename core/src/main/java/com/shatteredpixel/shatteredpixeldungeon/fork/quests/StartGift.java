@@ -82,6 +82,7 @@ public class StartGift {
 			case GNOLL:       return new Class<?>[]{ HornedHelm.class, BracedShield.class, com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfSharpshooting.class };
 			case DOCTOR:      return new Class<?>[]{ EmeraldCirclet.class, Buckler.class, WandOfStench.class };
 			case HIGH_PRIEST: return new Class<?>[]{ HolyCoif.class, RoyalShield.class, com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfEnergy.class };
+			case TIME_SHIFTER: return new Class<?>[]{ EmeraldCirclet.class, BracedShield.class, RingOfFuror.class };
 			case CONJURER:    return new Class<?>[]{ DwarvenCrown.class, com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.Staffs.Crab.class, WandOfConjuration.class };
 			case RAT_KING:    return new Class<?>[]{ DwarvenCrown.class, RoyalShield.class, com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfWealth.class };
 			case ELF:         return new Class<?>[]{ HunterHood.class, FeatherHeaddress.class, WandOfRegrowth.class };

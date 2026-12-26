@@ -185,6 +185,12 @@ public class Keepsake extends PassiveSkill {
 		return level(HeroClass.ELF) * 0.5f;
 	}
 
+	//Hours.act: the Time Shifter's hours come back faster
+	public static float hourSpeed(){
+		int l = level(HeroClass.TIME_SHIFTER);
+		return l == 0 ? 1f : 1f + by(l, 10, 20, 30) / 100f;
+	}
+
 	//the first time on a floor
 	public static void floorEntered(){
 		Hero hero = Dungeon.hero;
@@ -230,7 +236,7 @@ public class Keepsake extends PassiveSkill {
 			case SORCERESS:   return "" + by(l, 3, 5, 8);
 			case NECROMANCER: return "" + by(l, 10, 8, 6);
 			case ELF:         return "" + (l * 0.5f);
-			case CONJURER:    return "" + by(l, 10, 20, 30);
+			case CONJURER: case TIME_SHIFTER: return "" + by(l, 10, 20, 30);
 			case RAT_KING:    return "" + by(l, 10, 15, 20);
 			default:          return "" + by(l, 4, 7, 10);
 		}

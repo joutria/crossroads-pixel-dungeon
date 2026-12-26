@@ -62,6 +62,7 @@ public class QuestLog {
 			all.add(started(q));
 		}
 		all.addAll(com.shatteredpixel.shatteredpixeldungeon.fork.personal.Missions.notes());
+		com.shatteredpixel.shatteredpixeldungeon.fork.classes.time.Timekeeper.addNote(all);
 		addOffers(all);
 		return all;
 	}

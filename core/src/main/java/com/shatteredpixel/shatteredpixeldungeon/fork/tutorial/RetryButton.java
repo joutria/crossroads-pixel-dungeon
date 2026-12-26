@@ -45,7 +45,7 @@ import java.io.IOException;
 
 /**
  * Puts the current room of the tutorial back as it was when the hero came in: the whole game is saved then,
- * next to the run's own save, and loaded again when asked. It sits beside the abilities button.
+ * next to the run's own save, and loaded again when asked. A room that began before there was this button is made anew. It sits beside the abilities button.
  */
 public class RetryButton extends Tag {
 
@@ -133,12 +133,12 @@ public class RetryButton extends Tag {
 	// ---- the two saves ----
 
 	//not named like the floors of the run, whose number is read from the name
-	private static String copyOfGame(){
-		return GamesInProgress.gameFolder(GamesInProgress.curSlot) + "/retry-game.dat";
+	private static String copyOfGame( int floor ){
+		return GamesInProgress.gameFolder(GamesInProgress.curSlot) + "/retry-game" + floor + ".dat";
 	}
 
-	private static String copyOfLevel(){
-		return GamesInProgress.gameFolder(GamesInProgress.curSlot) + "/retry-level.dat";
+	private static String copyOfLevel( int floor ){
+		return GamesInProgress.gameFolder(GamesInProgress.curSlot) + "/retry-level" + floor + ".dat";
 	}
 
 	private static String level(){
@@ -153,17 +153,25 @@ public class RetryButton extends Tag {
 		level.keep();
 		try {
 			Dungeon.saveAll();
-			copy(GamesInProgress.gameFile(GamesInProgress.curSlot), copyOfGame());
-			copy(level(), copyOfLevel());
+			copy(GamesInProgress.gameFile(GamesInProgress.curSlot), copyOfGame(Dungeon.depth));
+			copy(level(), copyOfLevel(Dungeon.depth));
 		} catch (IOException e){
 			ShatteredPixelDungeon.reportException(e);
 		}
 	}
 
 	static void retry(){
+		TutorialLevel level = Tutorial.level();
+		if (level == null) return;
 		try {
-			copy(copyOfLevel(), level());
-			copy(copyOfGame(), GamesInProgress.gameFile(GamesInProgress.curSlot));
+			if (level.isKept() && FileUtils.fileExists(copyOfLevel(Dungeon.depth)) && FileUtils.fileExists(copyOfGame(Dungeon.depth))){
+				copy(copyOfLevel(Dungeon.depth), level());
+				copy(copyOfGame(Dungeon.depth), GamesInProgress.gameFile(GamesInProgress.curSlot));
+			} else {
+				//the hero was already in this room before its start could be kept
+				level.remake();
+				Dungeon.saveAll();
+			}
 		} catch (IOException e){
 			ShatteredPixelDungeon.reportException(e);
 			return;
@@ -175,7 +183,9 @@ public class RetryButton extends Tag {
 
 	//Tutorial.leave
 	static void forget(){
-		FileUtils.deleteFile(copyOfGame());
-		FileUtils.deleteFile(copyOfLevel());
+		for (int floor = 1; floor <= Tutorial.FLOORS; floor++){
+			FileUtils.deleteFile(copyOfGame(floor));
+			FileUtils.deleteFile(copyOfLevel(floor));
+		}
 	}
 }

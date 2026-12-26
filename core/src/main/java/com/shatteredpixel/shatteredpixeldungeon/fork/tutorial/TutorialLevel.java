@@ -105,6 +105,7 @@ public class TutorialLevel extends Level {
 	private boolean guards = false;   //the captive's jailers have come
 	private int oil = 0;              //cells of oil at first
 	private int kept = -1;            //the room that the retry button goes back to the start of
+	private boolean whole = false;    //it has been seen from its start by a version with that button
 
 	{
 		color1 = 0x48763c;
@@ -384,11 +385,55 @@ public class TutorialLevel extends Level {
 
 	//RetryButton: a room is kept as soon as the hero can act in it
 	boolean toKeep(){
-		return told && kept != room;
+		return told && whole && kept != room;
 	}
 
 	void keep(){
 		kept = room;
+	}
+
+	boolean isKept(){
+		return whole && kept == room;
+	}
+
+	//RetryButton: this floor made again, with the hero at the start of the same room and the ones before it done
+	void remake(){
+		Hero hero = Dungeon.hero;
+		Actor.fixTime();
+		Dungeon.level = null; //as in Dungeon.newLevel
+		Actor.clear();
+		TutorialLevel fresh = new TutorialLevel();
+		fresh.create();
+		fresh.room = room;
+		for (int r = 0; r < room; r++) fresh.map[gate(r)] = map[gate(r)] == Terrain.OPEN_DOOR ? Terrain.DOOR : map[gate(r)];
+		fresh.buildFlagMaps();
+		for (Heap h : fresh.heaps.valueList()) if (roomOf(h.pos) < room) fresh.heaps.remove(h.pos);
+		for (Mob m : fresh.mobs.toArray(new Mob[0])) if (roomOf(m.pos) < room) fresh.mobs.remove(m);
+
+		hero.pos = start(room);
+		hero.HP = hero.HT;
+		PotionOfHealing.cure(hero);
+		Buff.detach(hero, Burning.class);
+		Hunger hunger = hero.buff(Hunger.class);
+		if (hunger != null && hunger.isStarving()) hunger.satisfy(Hunger.HUNGRY);
+		//whoever was freed comes along, but not to the room where that is done
+		if (!is(2, CAPTIVE)){
+			int side = -1;
+			for (Mob m : mobs) if (m.isAlive() && m.alignment == Char.Alignment.ALLY){
+				m.pos = hero.pos + side;
+				fresh.mobs.add(m);
+				side = side < 0 ? -side : -side - 1;
+				if (side < -4) break;
+			}
+		}
+		//what the room asks for is still to be done
+		if (is(1, ARMORY)){
+			hero.belongings.weapon = null;
+			hero.belongings.armor = null;
+			Statistics.upgradesUsed = 0;
+		} else if (is(1, SUPPLIES)) Statistics.foodEaten = 0;
+		else if (is(2, POT)) Statistics.itemsCrafted = 0;
+		Dungeon.level = fresh;
 	}
 
 	boolean complete(){
@@ -420,7 +465,7 @@ public class TutorialLevel extends Level {
 
 	void begin(){
 		if (told) return;
-		told = true;
+		told = whole = true;
 		Hero hero = Dungeon.hero;
 		if (is(1, FIGHT)){
 			//one of them has heard you
@@ -656,7 +701,7 @@ public class TutorialLevel extends Level {
 
 	// ---- saving ----
 
-	private static final String ROOM = "room", DONE = "done", TOLD = "told", SECOND = "second", FLAG = "flag", GUARDS = "guards", OIL_AT_FIRST = "oil", KEPT = "kept";
+	private static final String ROOM = "room", DONE = "done", TOLD = "told", SECOND = "second", FLAG = "flag", GUARDS = "guards", OIL_AT_FIRST = "oil", KEPT = "kept", WHOLE = "whole";
 
 	@Override
 	public void storeInBundle( Bundle bundle ){
@@ -669,6 +714,7 @@ public class TutorialLevel extends Level {
 		bundle.put(GUARDS, guards);
 		bundle.put(OIL_AT_FIRST, oil);
 		bundle.put(KEPT, kept);
+		bundle.put(WHOLE, whole);
 	}
 
 	@Override
@@ -682,6 +728,7 @@ public class TutorialLevel extends Level {
 		guards = bundle.getBoolean(GUARDS);
 		oil = bundle.getInt(OIL_AT_FIRST);
 		kept = bundle.contains(KEPT) ? bundle.getInt(KEPT) : -1;
+		whole = bundle.getBoolean(WHOLE);
 		if (floor() == 2 && room < OIL && map[at(MID, gateRow(OIL) + 4)] != Terrain.CHASM) addChasm();
 	}
 }

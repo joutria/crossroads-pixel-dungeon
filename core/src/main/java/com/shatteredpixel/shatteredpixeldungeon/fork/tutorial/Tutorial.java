@@ -255,11 +255,11 @@ public class Tutorial {
 		ShatteredPixelDungeon.switchScene(HeroSelectScene.class);
 	}
 
-	static void tell( final String title, final String text ){
+	static void tell( final String key, final String title, final String text ){
 		Game.runOnRenderThread(new Callback(){
 			@Override
 			public void call(){
-				if (ShatteredPixelDungeon.scene() instanceof GameScene) GameScene.show(new WndTitledMessage(icon(), title, text));
+				if (ShatteredPixelDungeon.scene() instanceof GameScene) GameScene.show(new WndLesson(key, title, text));
 			}
 		});
 	}

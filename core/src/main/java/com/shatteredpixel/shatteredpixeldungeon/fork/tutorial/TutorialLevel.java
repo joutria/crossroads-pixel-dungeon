@@ -395,7 +395,8 @@ public class TutorialLevel extends Level {
 		return done && room == heights().length - 1;
 	}
 
-	private String key( String part ){
+	//of the room's texts and pictures
+	String key( String part ){
 		return "f" + floor() + "r" + room + (is(2, CAPTIVE) && second ? "b" : "") + part;
 	}
 
@@ -441,7 +442,7 @@ public class TutorialLevel extends Level {
 				BossHealthBar.assignBoss(m);
 			}
 		}
-		Tutorial.tell(title(), explanation());
+		Tutorial.tell(key(""), title(), explanation());
 	}
 
 	@Override
@@ -532,7 +533,7 @@ public class TutorialLevel extends Level {
 		if (!second && friend != null && AllyOrders.on()){
 			second = true;
 			friend.HP = friend.HT;
-			Tutorial.tell(title(), explanation());
+			Tutorial.tell(key(""), title(), explanation());
 			return;
 		}
 		//without a friend to command (nothing should kill it, but still) the fight is on

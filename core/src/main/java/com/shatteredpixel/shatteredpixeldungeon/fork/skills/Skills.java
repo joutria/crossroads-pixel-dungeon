@@ -129,6 +129,10 @@ public class Skills extends Buff {
 				teach(hero, (Skill) i, true);
 			}
 		}
+		//one that has no button any more would be a dead quickslot
+		for (Skill k : of(hero)){
+			if (k.kind() == Skill.Kind.PASSIVE) Dungeon.quickslot.clearItem(k);
+		}
 	}
 
 	@Override

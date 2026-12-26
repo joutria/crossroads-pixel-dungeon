@@ -166,6 +166,18 @@ public class SkillsTest {
 	}
 
 	//a second piece joins the first one
+	//the emeralds had a button before all seven were found
+	@Test
+	public void passivesLeaveTheQuickslots() throws Exception {
+		NodRelics.Cacao cacao = new NodRelics.Cacao();
+		Skills.learn(Dungeon.hero, cacao);
+		Dungeon.quickslot.setSlot(3, cacao);
+		reload();
+		cacao = Skills.get(Dungeon.hero, NodRelics.Cacao.class);
+		Assert.assertNotNull(cacao);
+		Assert.assertFalse("a dead button was left", Dungeon.quickslot.contains(cacao));
+	}
+
 	@Test
 	public void piecesJoin() throws Exception {
 		Hero hero = Dungeon.hero;

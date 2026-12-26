@@ -300,8 +300,13 @@ public abstract class DragonPendant extends Item {
 			int before = bond.rest;
 			bond.pass(1);
 			if (before > 0 && (bond.rest == 0 || bond.rest % 5 == 0)) updateQuickslot();
-			if (!on || bond.rest > 0) return;
 			Dragon out = DragonBond.out();
+			//back from Stasis, where it can't be sent away
+			if (!on && out != null && out.kind() == Dragon.Kind.FIVE){
+				on = true;
+				updateQuickslot();
+			}
+			if (!on || bond.rest > 0) return;
 			if (out != null){
 				//another pendant's dragon took its place
 				if (out.kind() != Dragon.Kind.FIVE){

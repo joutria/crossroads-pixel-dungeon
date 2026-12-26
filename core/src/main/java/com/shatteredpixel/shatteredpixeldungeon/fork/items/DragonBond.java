@@ -28,6 +28,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.spells.Stasis;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
@@ -78,6 +79,11 @@ public class DragonBond {
 		return null;
 	}
 
+	//kept in Stasis by the hero: neither here nor resting
+	static boolean inStasis(){
+		return Stasis.getStasisAlly() instanceof Dragon;
+	}
+
 	boolean isOut(){
 		Dragon d = out();
 		return d != null && d.kind() == kind;
@@ -95,6 +101,10 @@ public class DragonBond {
 	boolean appear( Hero hero, boolean quiet ){
 		if (rest > 0){
 			if (!quiet) GLog.w(Messages.get(DragonPendant.class, "resting", rest));
+			return false;
+		}
+		if (inStasis()){
+			if (!quiet) GLog.w(Messages.get(DragonPendant.class, "stasis"));
 			return false;
 		}
 		int cell = QuestNPC.freeNeighbour(Dungeon.level, hero.pos);

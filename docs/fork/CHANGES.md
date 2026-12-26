@@ -653,6 +653,12 @@ Things the hero knows how to do, not things they carry: the Fus Ro Yah shout (`N
 - `WndInfoCell` names the kind of well and says how to use it. The well of transmutation is now a landmark in the journal, and
   stepping on it opens the backpack to choose the item.
 
+## The well of transmutation improves small items (asked by Jose 2026-12-26)
+- `WaterOfTransmutation.give`: a gem gains a grade, and up to `STACK` (3) potions or scrolls of a stack become exotic. The
+  Scroll of Transmutation keeps its own rules. Three because one exotic potion costs only a little energy in the pot.
+- Nothing comes back worse: flawless gems become another kind, exotic potions and scrolls another exotic one (as common as
+  their regular versions). Enchantment and Mastery are refused, they can't be got that way either.
+
 ## Badges in constellations (asked by Jose 2026-12-23: like Minecraft's advancements, joined as a constellation)
 - `fork/badges/`: `SkyMap` says where each badge sits and which ones it is joined to, `BadgeSky` draws it in the journal
   ("Overall" in a run, the whole tab from the main menu). "This run" and the rankings keep SPD's grid.

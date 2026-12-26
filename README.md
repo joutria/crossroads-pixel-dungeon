@@ -1290,7 +1290,7 @@ Cada pozo se reconoce por lo que lo rodea, y al examinarlo te dice cómo se usa:
 |---|---|
 | Flores | Cura al beber de él |
 | Velas | Identifica lo que llevas |
-| Círculo ritual violeta | Transmuta un objeto: al pisarlo se abre tu mochila para elegir cuál |
+| Círculo ritual violeta | Transmuta un objeto: al pisarlo se abre tu mochila para elegir cuál. Una gema sube un grado y hasta tres pociones o pergaminos iguales se vuelven exóticos |
 
 ### El piso cambia mientras lo recorres
 

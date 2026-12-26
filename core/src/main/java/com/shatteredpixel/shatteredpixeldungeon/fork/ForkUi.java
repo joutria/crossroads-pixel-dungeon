@@ -120,9 +120,12 @@ public class ForkUi {
 
 	// *** The game's screen ***
 
-	//GameScene: the ways into the old bosses
+	//GameScene: the ways into the old bosses, and into the rivals' dens
 	public static Group mirrors(){
-		return new EchoMirrors();
+		Group marks = new Group();
+		marks.add(new EchoMirrors());
+		marks.add(new com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RiftMarks());
+		return marks;
 	}
 
 	//GameScene: the tutorial
@@ -257,6 +260,8 @@ public class ForkUi {
 
 	//WndInfoCell: the mirrors into the echoes stand on plain floor
 	public static Image cellIcon( int cell ){
+		Image rift = com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RiftMarks.icon(cell);
+		if (rift != null) return rift;
 		return EchoMirrors.icon(cell);
 	}
 
@@ -449,12 +454,16 @@ public class ForkUi {
 
 	//WndInfoCell.cellName: mirrors into the echoes and the alternate paths' gates, null for the rest
 	public static String cellName( int cell ){
+		String rift = com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RiftMarks.name(cell);
+		if (rift != null) return rift;
 		String mirror = EchoMirrors.name(cell);
 		return mirror != null ? mirror : ZoneGates.gateName(cell);
 	}
 
 	//WndInfoCell: the mirrors describe themselves instead of the floor
 	public static String cellDesc( int cell, String desc ){
+		String rift = com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RiftMarks.desc(cell);
+		if (rift != null) return rift;
 		String mirror = EchoMirrors.desc(cell);
 		return mirror != null ? mirror : desc;
 	}

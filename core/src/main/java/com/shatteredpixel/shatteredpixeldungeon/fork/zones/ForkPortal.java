@@ -112,12 +112,22 @@ public abstract class ForkPortal extends Blob {
 		}
 	}
 
-	//a dark rift into a rival's den
+	//a dark rift into a rival's den: rivals.RiftMarks draws the crack and describes it; the drops show
+	//also on a mapped floor, so a scroll of magic mapping points at it
 	public static class Rival extends ForkPortal {
+		{
+			alwaysVisible = true;
+		}
+
 		@Override
 		public void use( BlobEmitter emitter ) {
 			super.use(emitter);
-			emitter.pour(com.shatteredpixel.shatteredpixeldungeon.effects.particles.BloodParticle.FACTORY, 0.15f);
+			emitter.pour(com.shatteredpixel.shatteredpixeldungeon.effects.particles.BloodParticle.FACTORY, 0.1f);
+		}
+
+		@Override
+		public String tileDesc() {
+			return null; //the crack describes itself
 		}
 	}
 

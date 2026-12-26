@@ -10,9 +10,12 @@ phone. The bot plays the real desktop game on a virtual phone screen, like a car
 - **ui**: opens the screens and windows on its list in `Ui.java` (most of SPD's, 9 of the fork's 28 window files)
   and every item's window, and checks their layout. Random play reaches some of the rest; the tutorial and its
   windows are not covered yet.
+- **scenario=mine** (with play): goes straight to the blacksmith's mine with the gnoll quest, digs to the gnoll
+  geomancer, fights its sappers and kills it, then keeps playing. Added after a player's game froze there (v2.7, floor 22).
 - **continue**: continues a run saved by an older version (`saveAt=FLOOR` saves one).
 
-It fails (`verdict.py`) on any error the game reports, a freeze, the bot stuck outside the game, and text or
+It fails (`verdict.py`) on any error the game reports, a freeze (the hero waits more than 2000 frames, or the game
+draws no frame for 60 seconds), the bot stuck outside the game, and text or
 buttons cut off or off the screen. What was looked at and is fine is in `known.txt`.
 
 ## Running it

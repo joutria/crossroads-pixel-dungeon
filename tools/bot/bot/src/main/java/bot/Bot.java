@@ -61,6 +61,7 @@ import java.util.Set;
  * buttons. Records what the game reports as a crash, what freezes, and pictures of every new window.
  *
  * java bot.Bot key=value ...   out=DIR mode=play|continue|ui lang=en|es w=405 h=720 scale=3 seed=1 hero=0
+ *                              scenario=mine (the blacksmith's gnoll quest: dig to the geomancer and kill it)
  *                              minutes=10 floors=99 items=all|none saveAt=FLOOR (save and quit there)
  */
 public class Bot extends ShatteredPixelDungeon {
@@ -73,6 +74,7 @@ public class Bot extends ShatteredPixelDungeon {
 	static Random rnd;
 	static String lastAction = "";
 	static long started;
+	static volatile long lastFrame = 0;
 
 	public static void main(String[] args) throws Exception {
 		for (String a : args){ int i = a.indexOf('='); arg.put(a.substring(0, i), a.substring(i + 1)); }
@@ -109,6 +111,30 @@ public class Bot extends ShatteredPixelDungeon {
 		SPDSettings.soundFx(false);
 		try { SPDSettings.class.getMethod("fullscreen", boolean.class).invoke(null, false); } catch (Exception ignored) {}
 		say("start " + arg);
+		//a game that stops drawing is stuck where the bot can't see it: say where every thread is, and stop
+		Thread watchdog = new Thread(() -> {
+			long seen = -1, since = System.currentTimeMillis();
+			while (true){
+				try { Thread.sleep(5000); } catch (InterruptedException e){ return; }
+				if (lastFrame != seen){ seen = lastFrame; since = System.currentTimeMillis(); continue; }
+				if (seen > 0 && System.currentTimeMillis() - since > 60_000){
+					StringBuilder dump = new StringBuilder();
+					for (Map.Entry<Thread, StackTraceElement[]> e : Thread.getAllStackTraces().entrySet()){
+						dump.append(e.getKey().getName()).append("\n");
+						for (StackTraceElement st : e.getValue()) dump.append("   ").append(st).append("\n");
+					}
+					say("no frame drawn for 60 seconds after " + lastAction + "\n" + dump);
+					error("freeze", new IllegalStateException("the game drew no frame for 60 seconds after " + lastAction + "\n" + dump));
+					try (PrintWriter p = new PrintWriter(new FileWriter(new File(out, "summary.txt")))){
+						p.println("why: the game froze");
+						p.println("distinct errors " + errors.size());
+					} catch (Exception ignored) {}
+					Runtime.getRuntime().halt(0);
+				}
+			}
+		}, "bot watchdog");
+		watchdog.setDaemon(true);
+		watchdog.start();
 		new Lwjgl3Application(new Bot(), config);
 	}
 
@@ -196,6 +222,7 @@ public class Bot extends ShatteredPixelDungeon {
 
 	void tick() throws Exception {
 		frame++;
+		lastFrame = frame;
 		Scene s = Game.scene();
 		if (minutes() > Double.parseDouble(arg.getOrDefault("minutes", "10"))){
 			finish("time is up");
@@ -443,6 +470,8 @@ public class Bot extends ShatteredPixelDungeon {
 			return;
 		}
 
+		if (scenario(hero)) return;
+
 		int roll = rnd.nextInt(100);
 		int limit = Integer.parseInt(arg.getOrDefault("perFloor", "250"));
 		if (actionsOnFloor > limit || samePos > 40){
@@ -629,6 +658,95 @@ public class Bot extends ShatteredPixelDungeon {
 			}
 			p.println("depth " + Dungeon.depth + "/" + Dungeon.branch + " gold " + Dungeon.gold + " lvl " + hero.lvl + " str " + hero.STR);
 		} catch (Exception e){ error("inventory dump", e); }
+	}
+
+	// ---------------------------------------------------------------- scenarios
+
+	int phase = 0, geoHits = 0;
+
+	void near(Hero hero, int pos){
+		//a player digs there with the pickaxe: the rock around it opens
+		boolean open = false;
+		for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8){
+			int c = pos + n;
+			if (c >= 0 && c < Dungeon.level.length() && Dungeon.level.passable[c] && com.shatteredpixel.shatteredpixeldungeon.actors.Actor.findChar(c) == null) open = true;
+		}
+		if (!open){
+			for (int n : com.watabou.utils.PathFinder.NEIGHBOURS4){
+				int c = pos + n;
+				if (c < 0 || c >= Dungeon.level.length() || Dungeon.level.passable[c] || com.shatteredpixel.shatteredpixeldungeon.actors.Actor.findChar(c) != null) continue;
+				int x = c % Dungeon.level.width(), y = c / Dungeon.level.width();
+				if (x <= 0 || y <= 0 || x >= Dungeon.level.width() - 1 || y >= Dungeon.level.height() - 1) continue;
+				com.shatteredpixel.shatteredpixeldungeon.levels.Level.set(c, com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.EMPTY_DECO);
+				GameScene.updateMap(c);
+				break;
+			}
+		}
+		for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8){
+			int c = pos + n;
+			if (c >= 0 && c < Dungeon.level.length() && Dungeon.level.passable[c] && com.shatteredpixel.shatteredpixeldungeon.actors.Actor.findChar(c) == null){
+				com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation.appear(hero, c);
+				Dungeon.level.occupyCell(hero);
+				Dungeon.observe();
+				GameScene.updateFog();
+				return;
+			}
+		}
+	}
+
+	//scenario=mine: the blacksmith's gnoll quest, straight to the mine, and the geomancer killed by the hero
+	boolean scenario(Hero hero) throws Exception {
+		if (!"mine".equals(arg.get("scenario"))) return false;
+		Class<?> q = Class.forName("com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith$Quest");
+		if (phase == 0){
+			for (String f : new String[]{"spawned", "given", "started"}){ Field x = q.getDeclaredField(f); x.setAccessible(true); x.set(null, true); }
+			Field t = q.getDeclaredField("type"); t.setAccessible(true); t.set(null, 2);
+			new com.shatteredpixel.shatteredpixeldungeon.items.quest.Pickaxe().identify().collect();
+			phase = 1;
+			lastAction = "go to the mine";
+			say("scenario mine: to depth " + arg.getOrDefault("mineDepth", "12") + " branch 1");
+			Class.forName("com.shatteredpixel.shatteredpixeldungeon.fork.dev.DevMenu").getMethod("goToDepth", int.class, int.class)
+					.invoke(null, Integer.parseInt(arg.getOrDefault("mineDepth", "12")), 1);
+			return true;
+		}
+		if (phase == 1){
+			if (Dungeon.branch != 1) return true;
+			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.GnollGeomancer g = null;
+			for (Mob m : Dungeon.level.mobs) if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.GnollGeomancer) g = (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.GnollGeomancer) m;
+			if (g == null || !g.isAlive()){
+				say("scenario mine: geomancer " + (g == null ? "gone" : "dead") + " after " + geoHits + " taps");
+				shot("geomancer-dead");
+				phase = 2;
+				return false;
+			}
+			if (geoHits % 100 == 0){
+				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff a = g.buff(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.GnollGeomancer.RockArmor.class);
+				say("geomancer at " + g.pos + " hp " + g.HP + "/" + g.HT + " state " + g.state.getClass().getSimpleName() + " armor " + (a == null ? 0 : ((com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ShieldBuff) a).shielding())
+						+ " sapper " + g.hasSapper() + " hero at " + hero.pos + " dist " + Dungeon.level.distance(hero.pos, g.pos) + " paralysed " + hero.paralysed + " invuln " + g.isInvulnerable(hero.getClass()));
+			}
+			for (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff b : hero.buffs()) if (b instanceof com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis) b.detach();
+			//its sappers keep it safe: they go first, as a player would have to
+			Mob target = g;
+			if (g.hasSapper()){
+				for (Mob m : Dungeon.level.mobs){
+					if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.GnollSapper && m.isAlive()) { target = m; break; }
+				}
+			}
+			if (target != g){
+				if (Dungeon.level.distance(hero.pos, target.pos) > 1) near(hero, target.pos);
+				geoHits++;
+				lastAction = "attack a sapper (" + geoHits + ")";
+				GameScene.handleCell(target.pos);
+				return true;
+			}
+			if (Dungeon.level.distance(hero.pos, g.pos) > 1) near(hero, g.pos);
+			geoHits++;
+			lastAction = "attack the geomancer (" + geoHits + ")";
+			GameScene.handleCell(g.pos);
+			if (geoHits > 1500){ error("scenario", new IllegalStateException("the geomancer did not die after 1500 taps")); phase = 2; }
+			return true;
+		}
+		return false;
 	}
 
 	// ---------------------------------------------------------------- items to try

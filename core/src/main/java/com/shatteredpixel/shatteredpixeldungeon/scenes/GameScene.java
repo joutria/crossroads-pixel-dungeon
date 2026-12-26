@@ -1671,6 +1671,11 @@ public class GameScene extends PixelScene {
 		}
 	}
 	
+	//fork: not choosing a target nor what to examine
+	static boolean freeToSelect() {
+		return cellSelector.listener == defaultCellListener;
+	}
+
 	public static WndBag selectItem( WndBag.ItemSelector listener ) {
 		cancel();
 
@@ -1867,6 +1872,11 @@ public class GameScene extends PixelScene {
 			if (Dungeon.hero.handle( cell )) {
 				Dungeon.hero.next();
 			}
+		}
+
+		@Override
+		public void onHold(Integer cell) { //fork
+			examineCell(cell);
 		}
 
 		@Override

@@ -677,6 +677,8 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
 - `Hero.die` takes the hero back to the start of the room (`Tutorial.saved`). Leaving or finishing deletes the save, so it never
   reaches the rankings, heirlooms or run log. It has no pressure, day and night or other trackers of a real run.
 - Offered by `WelcomeScene` on a new install and by `TutorialButton` on the hero screen; the second floor can be played alone.
+- The rats on the oil (`TutorialLevel.Sleeper`) only wake up when hurt, and `BeastCall` is off here: its helpers appeared behind the gate.
+- Press and hold on the map (`CellSelector.updateHold`, `GameScene.examineCell`) examines a tile in every run, not only here.
 - Badge `TUTORIAL`, the first one in `custom/badges_custom.png` (`BadgeBanner` could not draw badges of that sheet).
 
 ## Well of Transmutation fix (reported by Jose 2026-12-23)

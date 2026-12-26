@@ -1463,6 +1463,13 @@ public class ItemSpriteSheet {
 	static {
 		for (int i = 0; i < 22; i++) assignItemRect(FORK_SEASONS+i, 16, 16);
 	}
+	//Santa's workshop: the arrows of the elf look, and its bell
+	private static final int FORK_WORKSHOP = CUSTOM_THRESHOLD+438;
+	public static final int WORKSHOP_CANE       = FORK_WORKSHOP+0;
+	public static final int WORKSHOP_BELL       = FORK_WORKSHOP+1;
+	static {
+		for (int i = 0; i < 2; i++) assignItemRect(FORK_WORKSHOP+i, 16, 16);
+	}
 
 	//for smaller 8x8 icons that often accompany an item sprite
 	public static class Icons {

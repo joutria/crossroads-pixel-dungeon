@@ -328,6 +328,8 @@ public enum HeroClass {
 	}
 
 	public String spritesheet() {
+		String skin = ForkHooks.skinSheet(this); //fork: other looks
+		if (skin != null) return skin;
 		switch (this) {
 			case WARRIOR: default:
 				return Assets.Sprites.WARRIOR;
@@ -365,6 +367,8 @@ public enum HeroClass {
 	}
 
 	public String splashArt(){
+		String skin = ForkHooks.skinSplash(this); //fork: other looks
+		if (skin != null) return skin;
 		switch (this) {
 			case WARRIOR: default:
 				return Assets.Splashes.WARRIOR;

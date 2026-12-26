@@ -41,7 +41,17 @@ public class RushButton extends StyledButton {
 		show();
 	}
 
+	//the workshop next to it can take its place
+	private boolean shown = false;
+
+	@Override
+	public void update(){
+		super.update();
+		if (shown != Rush.picked) show();
+	}
+
 	private void show(){
+		shown = Rush.picked;
 		if (Rush.picked) icon().hardlight(1f, 1.5f, 0.67f);
 		else icon().resetColor();
 	}

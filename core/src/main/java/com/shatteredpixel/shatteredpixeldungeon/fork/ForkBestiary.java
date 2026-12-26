@@ -26,6 +26,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.variants.GnollSlinger;
 import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.variants.MonkShuriken;
 import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.variants.SkeletonArcher;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.fork.workshop.WorkshopMobs;
 import com.watabou.noosa.Game;
 import com.watabou.utils.Random;
 
@@ -79,7 +80,10 @@ public class ForkBestiary {
 				com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodMobs.LabBeast.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodMobs.Fizzler.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodMobs.MazeGhost.class,
-				com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodMobs.SmallBat.class };
+				com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodMobs.SmallBat.class,
+				WorkshopMobs.Snowman.class, WorkshopMobs.Snowling.class, WorkshopMobs.Wolf.class, WorkshopMobs.Biter.class,
+				WorkshopMobs.PaperBird.class, WorkshopMobs.TinSoldier.class, WorkshopMobs.WindUp.class,
+				WorkshopMobs.CoalImp.class, WorkshopMobs.Helper.class, WorkshopMobs.Bell.class, WorkshopMobs.Grumbler.class };
 	}
 
 	public static Class<?>[] bosses(){
@@ -87,7 +91,8 @@ public class ForkBestiary {
 				com.shatteredpixel.shatteredpixeldungeon.fork.rivals.CrivusFruit.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.rivals.DiamondKnight.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.rivals.DwarfGeneral.class,
-				com.shatteredpixel.shatteredpixeldungeon.fork.rivals.Cerberus.class };
+				com.shatteredpixel.shatteredpixeldungeon.fork.rivals.Cerberus.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Krampus.class };
 	}
 
 	public static Class<?>[] neutral(){
@@ -101,7 +106,9 @@ public class ForkBestiary {
 				com.shatteredpixel.shatteredpixeldungeon.fork.fate.Pet.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodProps.RetiredGuard.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodProps.GoatLady.class,
-				com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodProps.Suspect.class };
+				com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodProps.Suspect.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.workshop.WorkshopProps.CagedElf.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.workshop.WorkshopProps.Santa.class };
 	}
 
 	//lowest and highest of a sample of hits, or null if this creature's damage isn't known outside of a level.

@@ -31,8 +31,8 @@ public class RegionStrength {
 		if (!ForkSettings.on(ForkSettings.Feature.REGION_STRENGTH) || !ForkRegions.on()) return 1f;
 		boolean boss = Char.hasProp(ch, Char.Property.BOSS);
 		if (!boss && Char.hasProp(ch, Char.Property.MINIBOSS)) return 1f;
-		//the boss rush and the way back up have numbers of their own
-		if (Dungeon.branch == Rush.BRANCH || Dungeon.hero.buff(AscensionChallenge.class) != null) return 1f;
+		//the boss rush, the workshop and the way back up have numbers of their own
+		if (Dungeon.branch == Rush.BRANCH || Dungeon.branch == com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.BRANCH || Dungeon.hero.buff(AscensionChallenge.class) != null) return 1f;
 		int region = (ForkRegions.displayDepth() - 1) / 5;
 		region = Math.max(0, Math.min(BY_REGION.length - 1, region));
 		if (boss) return BOSS_BY_REGION[region];

@@ -186,11 +186,22 @@ public class WndDevMobs extends Window {
 			{ com.shatteredpixel.shatteredpixeldungeon.fork.rivals.CrivusFruit.class,
 					com.shatteredpixel.shatteredpixeldungeon.fork.rivals.DiamondKnight.class,
 					com.shatteredpixel.shatteredpixeldungeon.fork.rivals.DwarfGeneral.class,
-					com.shatteredpixel.shatteredpixeldungeon.fork.rivals.Cerberus.class }
+					com.shatteredpixel.shatteredpixeldungeon.fork.rivals.Cerberus.class },
+			//Santa's workshop
+			{ com.shatteredpixel.shatteredpixeldungeon.fork.workshop.WorkshopMobs.Snowman.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.workshop.WorkshopMobs.Wolf.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.workshop.WorkshopMobs.Biter.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.workshop.WorkshopMobs.PaperBird.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.workshop.WorkshopMobs.TinSoldier.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.workshop.WorkshopMobs.WindUp.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.workshop.WorkshopMobs.CoalImp.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.workshop.WorkshopMobs.Helper.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.workshop.WorkshopMobs.Grumbler.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Krampus.class }
 	};
 
 	static final String[] GROUP_KEYS = new String[]{
-			"mobs_sewers", "mobs_prison", "mobs_caves", "mobs_city", "mobs_halls", "mobs_other", "mobs_fork", "mobs_variants", "mobs_regional", "mobs_new_zones", "mobs_zones", "mobs_abyss", "mobs_nods", "mobs_npcs", "mobs_rivals"
+			"mobs_sewers", "mobs_prison", "mobs_caves", "mobs_city", "mobs_halls", "mobs_other", "mobs_fork", "mobs_variants", "mobs_regional", "mobs_new_zones", "mobs_zones", "mobs_abyss", "mobs_nods", "mobs_npcs", "mobs_rivals", "mobs_workshop"
 	};
 
 	public WndDevMobs(){

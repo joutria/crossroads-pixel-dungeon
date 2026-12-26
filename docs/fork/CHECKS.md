@@ -8,13 +8,15 @@ They need neither Android nor a screen, and take about a minute:
 ```
 
 - **FloorsTest** plays no turns. It walks whole runs by their stairs (one per hero with every switch on, two as
-  shipped, two with every switch off, two with each option profile, two that change profile on every floor, the tutorial
-  and the boss rush), with the alternate paths and side areas.
+  shipped, two with every switch off, two with each option profile, two that change profile on every floor, the tutorial,
+  the boss rush and Santa's workshop), with the alternate paths and side areas.
   Each floor is made, entered, saved to disk and loaded again. It fails on any exception, also those the game
   catches, on stairs that lead nowhere, on a floor that changes when it is loaded or is never finished, and if the way down stops
   having 51 floors.
 - **StraysTest** checks who comes down the stairs with the hero, and that the rivals piled up in older saves go away.
 - **SeasonsTest** checks the dates of the holidays of `fork/seasons`, and that each leaves its things on new floors, within reach.
+- **WorkshopTest** checks that every run of Santa's workshop has its six elves, Grumblers, letters, belts and upgrades within reach,
+  and when each hero look opens.
 - **TransmutationWellTest** checks what the well of transmutation gives back: gems, potions and scrolls better, never worse.
 - **TextsTest** reads the compiled game for the text keys the code asks for, asks every item, creature, trap,
   plant and visible buff for its name and description, and compares `custom.properties` with

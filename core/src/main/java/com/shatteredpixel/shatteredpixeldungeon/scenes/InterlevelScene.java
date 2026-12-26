@@ -215,6 +215,13 @@ public class InterlevelScene extends PixelScene {
 			}
 		Random.popGenerator();
 		
+		//fork: places with a picture of their own
+		String own = ForkHooks.loadingArt();
+		if (own != null){
+			loadingAsset = own;
+			loadingCenter = 400;
+		}
+
 		if (DeviceCompat.isDebug()){
 			fadeTime = 0f;
 		}
@@ -281,7 +288,7 @@ public class InterlevelScene extends PixelScene {
 		if (mode == Mode.DESCEND && (lastRegion <= 5 || forkIntro != null) && !DeviceCompat.isDebug()
 				&& !ForkHooks.farewellNext()){ //fork: it waits until the hero goes into the dungeon
 			if (Dungeon.hero == null || forkIntro != null || (loadingDepth > Statistics.deepestFloor && loadingDepth % 5 == 1
-					&& (curTransition == null || !ForkHooks.regionBranch(curTransition.destBranch)))){ //fork: no SPD intro for the new regions
+					&& (curTransition == null || !ForkHooks.noIntro(curTransition.destBranch)))){ //fork: no SPD intro for the new regions
 					storyMessage = PixelScene.renderTextBlock(forkIntro != null ? forkIntro : Document.INTROS.pageBody(region), 6);
 					storyMessage.maxWidth( PixelScene.landscape() ? 180 : 125);
 					storyMessage.setPos(insets.left+(w-storyMessage.width())/2f, insets.top+(h-storyMessage.height())/2f);

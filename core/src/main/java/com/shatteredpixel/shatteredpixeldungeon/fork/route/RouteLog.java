@@ -41,6 +41,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneQuestGiver;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Notes;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.FileUtils;
 import com.watabou.utils.Reflection;
@@ -59,29 +60,34 @@ public class RouteLog {
 	//class names are saved without this, so that keys stay short
 	private static final String ROOT = ShatteredPixelDungeon.class.getPackage().getName() + ".";
 
+	//the boss rush and the workshop have no route to remember
+	private static boolean ownRun(){
+		return Rush.in() || Workshop.in();
+	}
+
 	//--- taking note ---
 
 	//Hero.checkVisibleMobs: someone in sight
 	public static void saw( Mob mob ){
-		if (mob.alignment == Char.Alignment.NEUTRAL && AllyMark.isCharacter(mob) && !Rush.in() && !com.shatteredpixel.shatteredpixeldungeon.fork.farewell.Farewell.in()){
+		if (mob.alignment == Char.Alignment.NEUTRAL && AllyMark.isCharacter(mob) && !ownRun() && !com.shatteredpixel.shatteredpixeldungeon.fork.farewell.Farewell.in()){
 			note(MET, RouteMap.here(), mob.getClass().getName());
 		}
 	}
 
 	//Hero.checkVisibleMobs: a place in sight
 	public static void saw( Notes.Landmark place ){
-		if (place == Notes.Landmark.ALCHEMY && !Rush.in()) ForkQuests.set(POT + RouteMap.here(), 1);
+		if (place == Notes.Landmark.ALCHEMY && !ownRun()) ForkQuests.set(POT + RouteMap.here(), 1);
 	}
 
 	//a pot on an alternate floor that shares its journal notes with a normal floor whose pot is already there
 	public static boolean unnoted( Notes.Landmark place ){
-		return place == Notes.Landmark.ALCHEMY && !Rush.in() && !pot(RouteMap.here());
+		return place == Notes.Landmark.ALCHEMY && !ownRun() && !pot(RouteMap.here());
 	}
 
 	//ForkHooks.mobDied
 	public static void mobDied( Mob mob ){
 		if (mob.alignment == Char.Alignment.ENEMY && Char.hasProp(mob, Char.Property.BOSS)
-				&& !(mob instanceof YogFist) && !Rush.in()){
+				&& !(mob instanceof YogFist) && !ownRun()){
 			note(SLAIN, RouteMap.here(), mob.getClass().getName());
 		}
 	}

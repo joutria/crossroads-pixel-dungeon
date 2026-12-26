@@ -63,7 +63,8 @@ public class Farewell {
 
 	//InterlevelScene: the run about to be made starts here, so the dungeon's own introduction waits for floor 1
 	public static boolean next(){
-		return Dungeon.hero == null && !Rush.picked && !Tutorial.starting() && on(GamesInProgress.selectedClass);
+		return Dungeon.hero == null && !Rush.picked
+				&& com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.picked == com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.NOT && !Tutorial.starting() && on(GamesInProgress.selectedClass);
 	}
 
 	//Dungeon.init, once the hero is ready

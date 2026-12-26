@@ -66,7 +66,8 @@ public class ForkGuide {
 		TEMPLE   ( Section.WORLD, ForkSettings.Feature.TEMPLE ),
 		RIVALS   ( Section.WORLD, ForkSettings.Feature.RIVAL_BOSSES ),
 		ABYSS    ( Section.WORLD, ForkSettings.Feature.ABYSS ),
-		SEASONS  ( Section.WORLD, ForkSettings.Feature.SEASONS );
+		SEASONS  ( Section.WORLD, ForkSettings.Feature.SEASONS ),
+		WORKSHOP ( Section.WORLD, ForkSettings.Feature.WORKSHOP );
 
 		final Section section;
 		final ForkSettings.Feature feature;
@@ -99,6 +100,7 @@ public class ForkGuide {
 				case BOOKS:         return new ItemSprite(ItemSpriteSheet.FORK_BOOK_FIRE);
 				case TEMPLE:        return Icons.get(Icons.STAIRS_GRASS);
 				case SEASONS:       return new ItemSprite(ItemSpriteSheet.SEASON_CALENDAR);
+				case WORKSHOP:      return new ItemSprite(ItemSpriteSheet.WORKSHOP_BELL);
 				case RIVALS:        return Icons.get(Icons.SKULL);
 				case NODS:          return new ItemSprite(ItemSpriteSheet.NOD_ROPE + 2);
 				case STAFFS:        return new ItemSprite(ItemSpriteSheet.FORK_STAFF_SKELETON);

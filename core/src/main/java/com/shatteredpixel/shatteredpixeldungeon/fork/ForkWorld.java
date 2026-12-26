@@ -44,6 +44,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.farewell.Farewell;
 import com.shatteredpixel.shatteredpixeldungeon.fork.farewell.FarewellLevel;
 import com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial;
 import com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.TutorialLevel;
+import com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop;
 import com.watabou.noosa.Game;
 import com.watabou.utils.Random;
 import com.watabou.utils.Reflection;
@@ -52,7 +53,8 @@ import com.watabou.utils.Reflection;
  * Where the fork's NPCs, oath altars, the Volcanic Rifts and the Echoes of the past
  * live in the dungeon, and how you travel in and out of the fork's side areas.
  * Side areas use branch 2 and 4-7 (zones, see ForkZones), 3 (Echoes), 8 (the temple and the rivals), 9 (the boss
- * rush, a run of its own) 21 (the tutorial, another) and 22 (the farewell before floor 1); SPD uses 0 and 1.
+ * rush, a run of its own) 21 (the tutorial, another), 22 (the farewell before floor 1) and 23 (Santa's workshop, one more
+ * run of its own); SPD uses 0 and 1.
  */
 public class ForkWorld {
 
@@ -61,6 +63,7 @@ public class ForkWorld {
 		if (branch == EchoLevel.BRANCH) return new EchoLevel();
 		if (branch == TempleLevel.BRANCH) return depth % 5 == 0 ? new RivalArena() : new TempleLevel();
 		if (branch == Rush.BRANCH) return new RushLevel();
+		if (branch == Workshop.BRANCH) return Workshop.newLevel(depth);
 		if (branch == Tutorial.BRANCH) return new TutorialLevel();
 		if (branch == Farewell.BRANCH) return new FarewellLevel();
 		if (Abyss.is(branch)) return new AbyssLevel(); //no bottom
@@ -74,7 +77,7 @@ public class ForkWorld {
 	//Hero.actTransition: tinted stairs back up to an alternate path only work once you've been in it.
 	//The hero must get the turn back, so this can't be part of activate, where true means "on the way"
 	public static boolean closed( LevelTransition transition ){
-		if (Rush.shut(transition) || Tutorial.stairs(transition) || Farewell.shut(transition)) return true;
+		if (Rush.shut(transition) || Workshop.stairs(transition) || Tutorial.stairs(transition) || Farewell.shut(transition)) return true;
 		if (Dungeon.branch != 0 || transition.destBranch < 2 || transition.type != LevelTransition.Type.BRANCH_ENTRANCE) return false;
 		if (ForkRegions.isRegionBranch(transition.destBranch) || Abyss.is(transition.destBranch)) return false;
 		Zone z = ForkZones.ofBranch(transition.destBranch);

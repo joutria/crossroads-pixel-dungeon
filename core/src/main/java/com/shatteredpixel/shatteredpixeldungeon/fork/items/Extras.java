@@ -87,6 +87,7 @@ public class Extras {
 		if (Dungeon.hero != null) ForkTrinkets.newFloor(Dungeon.hero);
 		Temple.announce();
 		Rush.floorEntered();
+		com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.floorEntered();
 		Nods.floorEntered();
 		Seasons.floorEntered();
 	}

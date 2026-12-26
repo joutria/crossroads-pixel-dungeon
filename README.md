@@ -48,7 +48,7 @@ a SPD). Sirven también en una partida empezada, y después puedes cambiar cualq
 | [Primeros pasos](#primeros-pasos) | Controles y consejos para no morir en el piso 3 |
 | [Héroes](#héroes) | Los 16 héroes y sus subclases |
 | [El descenso](#el-descenso) | Las 11 regiones, sus enemigos y sus jefes |
-| [Caminos alternos](#caminos-alternos) | Cinco zonas opcionales y cómo abrirlas, el templo de acertijos, los rivales y el reto de jefes |
+| [Caminos alternos](#caminos-alternos) | Cinco zonas opcionales y cómo abrirlas, el templo de acertijos, los rivales, el reto de jefes y el taller de Papá Noel |
 | [El Abismo](#el-abismo) | Lo que hay detrás del Amuleto |
 | [Equipo y objetos](#equipo-y-objetos) | Mochila, gemas, cascos, escudos, libros, bastones, varitas, objetos únicos, objetos que se unen, guiños a juegos famosos y recetas de alquimia |
 | [Mascotas y aliados](#mascotas-y-aliados) | Órdenes, habilidades, dragones y mercenarios |
@@ -613,6 +613,61 @@ recompensa a elegir. Las casillas rojas avisan de sus ataques fuertes: apártate
 En la pantalla de héroes, toca el engranaje y luego la calavera para empezar una partida aparte con solo jefes: diecinueve, uno tras otro. Antes
 de cada combate hay un campamento con un pozo que cura, una olla y botín, y al ganar eliges una recompensa. Después del
 último vuelven más fuertes, hasta que caigas.
+
+### El taller de Papá Noel
+
+Krampus ha encerrado a Papá Noel en su taller y quiere juzgar él a todo el mundo. Es una expedición de _cinco pisos_ con
+partida propia, desde el nivel 1 y con el héroe que quieras: en la pantalla de héroes, toca el engranaje y luego la campana.
+Del 15 al 26 de diciembre está abierta para todos, y el resto del año desde que vences una vez al jefe de las alcantarillas.
+
+<p>
+<img src="docs/guia/pantallas/taller-menu.png" alt="La ventana del taller, con lo que desbloquea" width="24%">
+<img src="docs/guia/pantallas/taller-fabrica.png" alt="Las cintas de la fábrica llevan regalos y bombas" width="24%">
+<img src="docs/guia/pantallas/taller-krampus.png" alt="Krampus marca la línea por la que lanzará su cadena" width="24%">
+<img src="docs/guia/pantallas/aspectos.png" alt="Los aspectos de héroe" width="24%">
+</p>
+
+1. **El bosque nevado.** El hielo te hace resbalar y los enemigos dejan huellas en la nieve.
+2. **La sala del correo.** Cada montón de cartas te habla de un enemigo, y desde entonces le haces un 20% más de daño.
+3. **La fábrica de juguetes.** Las cintas llevan regalos, y bombas que estallan un turno después de que te acerques.
+4. **La carbonera.** Está a oscuras: enciende las estufas para ver.
+5. **La sala de la campana.** Krampus, que lucha en tres partes.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/Workshop_Snowman.gif" alt="Muñeco de nieve" width="72"><b>Muñeco de nieve</b><br>Se parte en dos al caer. El fuego lo derrite entero.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/Workshop_Wolf.gif" alt="Lobo gris" width="72"><b>Lobo gris</b><br>Muerde más fuerte por cada otro lobo a tu lado.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/Workshop_Biter.gif" alt="Regalo mordedor" width="72"><b>Regalo mordedor</b><br>Parece un regalo. Si el papel se mueve, desconfía.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/Workshop_PaperBird.gif" alt="Pájaro de papel" width="72"><b>Pájaro de papel</b><br>Te roba un pergamino y huye. Arde a la primera.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/Workshop_TinSoldier.gif" alt="Soldado de plomo" width="72"><b>Soldado de plomo</b><br>Dispara solo en línea recta o en diagonal.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/Workshop_WindUp.gif" alt="Juguete de cuerda" width="72"><b>Juguete de cuerda</b><br>Estalla ocho turnos después de verte.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/Workshop_CoalImp.gif" alt="Diablillo de carbón" width="72"><b>Diablillo de carbón</b><br>Te prende fuego. El agua le hace daño.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/Workshop_Helper.gif" alt="Ayudante de Krampus" width="72"><b>Ayudante de Krampus</b><br>Lanza una cadena y te arrastra a su lado.</td>
+</tr>
+</table>
+
+<img align="left" hspace="8" src="docs/guia/enemigos/Workshop_Krampus.gif" alt="Krampus" width="96">
+
+**Krampus** · 190 de vida<br>
+Cuando levante la cadena, sal de la línea roja. A dos tercios de su vida toca la campana, que llama juguetes hasta que la
+rompas. Al final te mete en su cesto y camina hacia el fuego: tres golpes abren una salida.
+
+<br clear="left">
+
+**Lo que se desbloquea** se guarda aunque mueras:
+
+- **Aspecto de duende**, para el Elfo: libera a los _seis elfos_ encerrados en los cuatro primeros pisos. Romper el candado hace ruido.
+- <img src="docs/guia/enemigos/Workshop_Grumbler.gif" alt="" width="32"> **Aspecto del Gruñón**, para el Pícaro: atrápalo _tres veces_. En cada piso huye con un regalo, y basta un golpe.
+- **La Noche de Krampus**, el mismo taller más difícil: vence una vez a Krampus.
+
+Los aspectos se eligen en _Aspectos de héroe_, también en el engranaje. Solo cambian el dibujo, y valen para partidas ya empezadas.
+Papá Noel y Krampus serán héroes en otra actualización, y si ya has cumplido su objetivo te contará.
 
 ### Mapa de rutas
 

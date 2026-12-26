@@ -777,3 +777,20 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
   what the item does. Religious ones: no sacred objects as weapons, no jokes about the faith.
 - `tools/checks` `SeasonsTest`: the dates, every year up to 2050, and that each thing is on the floors, once and within reach. The other
   checks run on a day with no holidays.
+
+## Santa's workshop (part 2 of the seasonal events, asked by Jose 2026-12-26)
+
+- `fork/workshop`, switch `WORKSHOP` (Heroes). A run of its own in branch **23**, on depths 2, 4, 6, 8 and 10 (floors 1 to 5), so SPD's
+  own numbers by depth fit a short run. Started like the boss rush, from the options of the hero screen (`WndWorkshop.Button`,
+  `Workshop.picked`). Open to everybody at Christmas, and to whoever has beaten a first boss the rest of the year.
+- `WorkshopLevel` = floors 1 to 4, `BellHall` = Krampus. `WorkshopMobs`, `WorkshopProps` (elves, Santa, letters) and `Krampus`.
+  `Belts` (factory belts and toy bombs), `Tracks` (snow) and `Stove` are blobs; `BeltTile` and `Stove.Look` draw them.
+- What it unlocks is kept in the settings, not in the save: `workshop_elves` (one bit per elf), `workshop_caught`, `workshop_wins`,
+  `workshop_nights` (wins on Krampus Night, everything x1.4). **The Santa and Krampus classes, when they exist, only have to look at
+  `Workshop.wins() > 0` and `Workshop.nights() > 0`**, and the line `later` of `WndWorkshop.goals` goes away.
+- `Skins` = looks for a class, a sheet and a portrait (hooks in `HeroClass.spritesheet` and `splashArt`). A new one is a line in
+  `Skins.Skin`, its goal in `unlocked` and `goal`, and three texts. A debug build can wear them all.
+- `ForkHooks.loadingArt` and `noIntro`: the loading screen has the workshop's picture, without SPD's texts on its regions.
+- Pictures: `custom/workshop/`, slots 438 and 439 of `items_custom.png`, `splashes/skin_*.jpg` and `splashes/workshop.jpg`.
+- `tools/checks`: `FloorsTest.workshop` walks it by its stairs, `WorkshopTest` checks that elves, Grumbler, letters, belts and
+  enough upgrades are always there and that each look opens when it should.

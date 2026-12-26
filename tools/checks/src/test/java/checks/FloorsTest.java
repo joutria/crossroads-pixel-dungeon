@@ -12,6 +12,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.living.Rival;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.LostAdventurer;
 import com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush;
 import com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial;
+import com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
@@ -138,6 +139,31 @@ public class FloorsTest {
 		newRun("boss rush", 0);
 		Assert.assertEquals("the boss rush did not start", Rush.BRANCH, Dungeon.branch);
 		for (int stage = 1; stage <= RUSH_STAGES; stage++) make(Rush.depth(stage), Rush.BRANCH, null);
+		finish();
+	}
+
+	@Test
+	public void workshop() throws Exception {
+		features(true);
+		for (int i = 0; i < 2; i++){
+			Workshop.picked = i == 0 ? Workshop.EXPEDITION : Workshop.KRAMPUS_NIGHT;
+			newRun(i == 0 ? "workshop" : "workshop, Krampus Night", i);
+			Assert.assertEquals("the expedition did not start", Workshop.BRANCH, Dungeon.branch);
+			//down by its own stairs, which count two by two
+			int depth = Dungeon.depth, floors = 0;
+			Type arrive = null;
+			while (depth > 0){
+				floors++;
+				Map<String, LevelTransition> stairs = make(depth, Workshop.BRANCH, arrive);
+				depth = 0;
+				if (stairs != null) for (LevelTransition t : stairs.values()){
+					if (t.type != Type.REGULAR_EXIT) continue;
+					depth = t.destDepth;
+					arrive = t.destType;
+				}
+			}
+			Assert.assertEquals("floors of the workshop", Workshop.FLOORS, floors);
+		}
 		finish();
 	}
 

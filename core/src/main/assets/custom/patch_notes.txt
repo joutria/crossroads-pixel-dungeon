@@ -4,6 +4,8 @@
 # ICON or ITEM name | título | texto | title | text      is one change
 
 = v2.7 | 2026-12-26 | Fiestas y el taller | Holidays and the workshop
+== v2.7.4
+ICON REPEAT | Repetir la sala, también en tutoriales empezados | Si ya estabas en una sala del tutorial antes de que existiera el botón de _repetir_, te devolvía a la sala tal como la habías dejado. Ahora la prepara _de nuevo_: en la del aceite vuelven las ratas dormidas, la poción de fuego y el abismo. | Retry the room, in tutorials already in progress too | If you were already in a room of the tutorial before the _retry_ button existed, it took you back to the room just as you had left it. Now it sets it up _anew_: in the oil room, the sleeping rats, the fire potion and the chasm are back.
 == v2.7.3
 ITEM MASTERY | Un tutorial con imágenes | Cada sala del tutorial explica lo suyo con _imágenes_ de lo que tienes que tocar y para qué: los botones, los objetos y los enemigos tal como salen en la pantalla. | A tutorial with pictures | Each room of the tutorial explains itself with _pictures_ of what to tap and what for: the buttons, items and enemies just as they look on the screen.
 == v2.7.2

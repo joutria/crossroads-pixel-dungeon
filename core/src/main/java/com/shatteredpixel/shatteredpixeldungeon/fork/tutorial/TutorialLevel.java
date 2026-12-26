@@ -33,6 +33,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Fire;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hunger;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Gnoll;
@@ -244,9 +245,28 @@ public class TutorialLevel extends Level {
 		captive.pos = at(MID, middle(CAPTIVE));
 		Captive.shackle(captive);
 		mobs.add(captive);
-		for (int x = -1; x <= 1; x++) sleeper(new Rat(), at(MID + 2*x, gateRow(OIL) + 2));
+		for (int x = -1; x <= 1; x++) sleeper(new Sleeper(), at(MID + 2*x, gateRow(OIL) + 2));
 		Guardian guardian = new Guardian();
 		sleeper(guardian, at(MID, gateRow(GUARDIAN) + 3));
+	}
+
+	//the rats on the oil: only fire or a blow wakes them up, so there is all the time in the world to aim
+	public static class Sleeper extends Rat {
+
+		@Override
+		protected boolean act(){
+			if (state == SLEEPING && buff(Burning.class) == null){
+				enemySeen = false;
+				spend(TICK);
+				return true;
+			}
+			return super.act();
+		}
+
+		@Override
+		public void beckon( int cell ){
+			if (state != SLEEPING) super.beckon(cell);
+		}
 	}
 
 	private void sleeper( Mob m, int cell ){
@@ -276,7 +296,16 @@ public class TutorialLevel extends Level {
 		drop(new PotionOfLiquidFlame().identify(), start(GUARDIAN) - W);
 		if (ForkSettings.on(ForkSettings.Feature.ELEMENT_COMBOS)){
 			for (int y = 1; y <= 3; y++) for (int x = MID - 3; x <= MID + 3; x++) pour(at(x, gateRow(OIL) + y));
-			for (int y = 0; y < 3; y++) for (int x = MID - 1; x <= MID + 1; x++) pour(at(x, middle(GUARDIAN) - 2 + y));
+			pourGuardianOil();
+		}
+	}
+
+	private void pourGuardianOil(){
+		if (!ForkSettings.on(ForkSettings.Feature.ELEMENT_COMBOS)) return;
+		Blob there = blobs.get(Oil.class);
+		for (int y = 0; y < 3; y++) for (int x = MID - 1; x <= MID + 1; x++){
+			int cell = at(x, middle(GUARDIAN) - 2 + y);
+			if (there == null || there.cur == null || there.cur[cell] == 0) pour(cell);
 		}
 	}
 
@@ -413,7 +442,8 @@ public class TutorialLevel extends Level {
 			case GEM:       return !Gem.on() || socketed();
 			case CAPTIVE:   return guards && enemies().isEmpty();
 			case POT:       return Statistics.itemsCrafted > 0;
-			case OIL:       return enemies().isEmpty() && oilLeft() <= oil/2;
+			//however they died: one that wakes up may walk out of the oil
+			case OIL:       return enemies().isEmpty();
 			case GUARDIAN:  return enemies().isEmpty();
 		}
 		return false;
@@ -495,11 +525,11 @@ public class TutorialLevel extends Level {
 		GLog.i(text("again"), item.name());
 	}
 
-	//in the backpack or on the floor
+	//in the backpack or on the floor, up to this room: what waits in the next ones can't be reached yet
 	private int count( Class<? extends Item> cls ){
 		int n = 0;
 		for (Item i : Dungeon.hero.belongings) if (cls.isInstance(i)) n += i.quantity();
-		for (Heap h : heaps.valueList()) for (Item i : h.items) if (cls.isInstance(i)) n += i.quantity();
+		for (Heap h : heaps.valueList()) if (roomOf(h.pos) <= room) for (Item i : h.items) if (cls.isInstance(i)) n += i.quantity();
 		return n;
 	}
 
@@ -547,6 +577,12 @@ public class TutorialLevel extends Level {
 			if (!(m instanceof Dummy)) ScrollOfTeleportation.appear(m, free(at(m.pos % W, gateRow(room) + 2), m));
 		}
 		ScrollOfTeleportation.appear(Dungeon.hero, free(start(room), Dungeon.hero));
+		if (is(2, GUARDIAN)){
+			//what helps against it is there again for each attempt
+			pourGuardianOil();
+			give(new PotionOfLiquidFlame().identify(), 1);
+			give(new PotionOfHealing().identify(), 1);
+		}
 		Dungeon.observe();
 		GameScene.updateFog();
 	}

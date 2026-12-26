@@ -33,6 +33,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Fire;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hunger;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.watabou.noosa.Game;
@@ -177,6 +178,8 @@ public class Tutorial {
 		hero.HP = hero.HT;
 		PotionOfHealing.cure(hero);
 		Buff.detach(hero, Burning.class);
+		Hunger hunger = hero.buff(Hunger.class);
+		if (hunger != null && hunger.isStarving()) hunger.satisfy(Hunger.HUNGRY);
 		Blob fire = level.blobs.get(Fire.class);
 		if (fire != null) fire.fullyClear();
 		level.restartRoom();

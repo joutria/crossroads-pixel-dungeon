@@ -73,6 +73,8 @@ public class BeastCall {
 	//hook from Mob.damage, after the damage is dealt
 	public static void afterDamage( Mob mob ){
 		if (!ForkSettings.on(ForkSettings.Feature.BEAST_CALL)) return;
+		//in the tutorial, help would wake up or fill the rooms ahead
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial.in()) return;
 		if (!mob.isAlive() || mob.alignment != Char.Alignment.ENEMY) return;
 		if (mob.HP > mob.HT * HP_THRESHOLD || !isBeast(mob)) return;
 		if (Dungeon.level == null || Dungeon.hero == null || !Dungeon.hero.isAlive()) return;

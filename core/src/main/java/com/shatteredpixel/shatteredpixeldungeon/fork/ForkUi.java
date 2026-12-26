@@ -69,6 +69,9 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.story.AmuletVoice;
 import com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial;
 import com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.TutorialBanner;
 import com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.TutorialButton;
+import com.shatteredpixel.shatteredpixeldungeon.fork.workshop.WndSkins;
+import com.shatteredpixel.shatteredpixeldungeon.fork.workshop.WndWorkshop;
+import com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ui.BurdenBar;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ui.HudText;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ui.InterfaceStyle;
@@ -131,7 +134,7 @@ public class ForkUi {
 
 	//GameScene: not in the dungeon yet
 	public static boolean beforeDungeon(){
-		return Farewell.in();
+		return Farewell.in() || Workshop.in();
 	}
 
 	//GameScene.examineObject: ally orders
@@ -379,6 +382,10 @@ public class ForkUi {
 
 	//MenuPane: the floor number opens the route map; its current floor describes the feeling. False if there is no map
 	public static boolean openRouteMap(){
+		if (Workshop.in()){ //five floors one after another need no map
+			Workshop.showGoals();
+			return true;
+		}
 		if (!RouteMap.on() || ForkHooks.ownStart()) return false;
 		GameScene.show(new WndRouteMap());
 		return true;
@@ -545,7 +552,7 @@ public class ForkUi {
 		return Messages.get(AmuletVoice.class, "keep");
 	}
 
-	//HeroSelectScene: the tutorial and the boss rush, among the game options
+	//HeroSelectScene: the tutorial, the boss rush, the workshop and the heroes' looks, among the game options
 	public static void addStartButtons( Group options, ArrayList<StyledButton> buttons ){
 		StyledButton tutorial = new TutorialButton();
 		options.add(tutorial);
@@ -554,6 +561,14 @@ public class ForkUi {
 			StyledButton rush = new RushButton();
 			options.add(rush);
 			buttons.add(rush);
+		}
+		if (Workshop.on()){
+			StyledButton workshop = new WndWorkshop.Button();
+			options.add(workshop);
+			buttons.add(workshop);
+			StyledButton skins = new WndSkins.Button();
+			options.add(skins);
+			buttons.add(skins);
 		}
 	}
 

@@ -48,7 +48,7 @@ a SPD). Sirven también en una partida empezada, y después puedes cambiar cualq
 | [Primeros pasos](#primeros-pasos) | Controles y consejos para no morir en el piso 3 |
 | [Héroes](#héroes) | Los 16 héroes y sus subclases |
 | [El descenso](#el-descenso) | Las 11 regiones, sus enemigos y sus jefes |
-| [Caminos alternos](#caminos-alternos) | Cinco zonas opcionales y cómo abrirlas, el templo de acertijos, los rivales y el reto de jefes |
+| [Caminos alternos](#caminos-alternos) | Cinco zonas opcionales y cómo abrirlas, el templo de acertijos, los rivales, el reto de jefes y el taller de Papá Noel |
 | [El Abismo](#el-abismo) | Lo que hay detrás del Amuleto |
 | [Equipo y objetos](#equipo-y-objetos) | Mochila, gemas, cascos, escudos, libros, bastones, varitas, objetos únicos, objetos que se unen, guiños a juegos famosos y recetas de alquimia |
 | [Mascotas y aliados](#mascotas-y-aliados) | Órdenes, habilidades, dragones y mercenarios |
@@ -145,12 +145,15 @@ talentos y tres habilidades de armadura. La subclase se elige tras vencer al jef
 **Cómo jugar con el Cronomante**
 
 - Su **Minutero** no se gasta nunca y alterna un golpe flojo (tic, 75 %) y uno fuerte (tac, 150 %). Si el próximo es un tac, el
-  reloj de tus efectos se pone dorado.
+  acero oscuro del Minutero se enciende en azul y el reloj de tus efectos se pone dorado.
 - Cualquier otra arma pega un 25 % más fuerte, pero dura unos 40 golpes y no se repara. Al deshacerse deja **arena**, y mucha más si
   tenía mejoras. Romperla antes de tiempo da la mitad.
-- Al **lanzar** un arma atraviesas a los enemigos en línea y apareces donde se detiene, hasta a 6 casillas. La gasta mucho; con el
-  Minutero cuesta 2 horas. Con «Solo lanzar» se lanza sin seguirla.
-- **Lentitud** cuesta 3 horas y **Rebobinar**, 8: vuelves adonde estabas hace 5 turnos, con hasta media vida recuperada.
+- Al **lanzar** un arma atraviesas a los enemigos en línea y apareces donde se detiene, hasta a 6 casillas: te
+  deshaces en arena dorada y te vuelves a formar allí. El arma se gasta mucho; con el Minutero cuesta 2 horas. Con «Solo lanzar» se lanza sin seguirla.
+- **Nunca da golpes críticos**, con ningún arma: no cree en la suerte, se labra su propia hora. Sí puede atacar por sorpresa. La
+  _Hacha de Thonoth_ y el último rango de la maestría de puños no le dan su golpe extra.
+- **Lentitud** cuesta 3 horas y **Rebobinar**, 8: vuelves adonde estabas hace 5 turnos, con hasta media vida recuperada
+  y la arena corriendo hacia atrás.
 - La arena devuelve horas, da cuerda al Minutero (+1 cada 8 niveles) y llena o mejora el reloj de arena del tiempo. Si la mazmorra no
   te da ninguno, puedes construirlo. Mientras el tiempo está parado, tus golpes no lo ponen en marcha y todos son tacs.
 
@@ -614,6 +617,61 @@ En la pantalla de héroes, toca el engranaje y luego la calavera para empezar un
 de cada combate hay un campamento con un pozo que cura, una olla y botín, y al ganar eliges una recompensa. Después del
 último vuelven más fuertes, hasta que caigas.
 
+### El taller de Papá Noel
+
+Krampus ha encerrado a Papá Noel en su taller y quiere juzgar él a todo el mundo. Es una expedición de _cinco pisos_ con
+partida propia, desde el nivel 1 y con el héroe que quieras: en la pantalla de héroes, toca el engranaje y luego la campana.
+Del 15 al 26 de diciembre está abierta para todos, y el resto del año desde que vences una vez al jefe de las alcantarillas.
+
+<p>
+<img src="docs/guia/pantallas/taller-menu.png" alt="La ventana del taller, con lo que desbloquea" width="24%">
+<img src="docs/guia/pantallas/taller-fabrica.png" alt="Las cintas de la fábrica llevan regalos y bombas" width="24%">
+<img src="docs/guia/pantallas/taller-krampus.png" alt="Krampus marca la línea por la que lanzará su cadena" width="24%">
+<img src="docs/guia/pantallas/aspectos.png" alt="Los aspectos de héroe" width="24%">
+</p>
+
+1. **El bosque nevado.** El hielo te hace resbalar y los enemigos dejan huellas en la nieve.
+2. **La sala del correo.** Cada montón de cartas te habla de un enemigo, y desde entonces le haces un 20% más de daño.
+3. **La fábrica de juguetes.** Las cintas llevan regalos, y bombas que estallan un turno después de que te acerques.
+4. **La carbonera.** Está a oscuras: enciende las estufas para ver.
+5. **La sala de la campana.** Krampus, que lucha en tres partes.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/Workshop_Snowman.gif" alt="Muñeco de nieve" width="72"><b>Muñeco de nieve</b><br>Se parte en dos al caer. El fuego lo derrite entero.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/Workshop_Wolf.gif" alt="Lobo gris" width="72"><b>Lobo gris</b><br>Muerde más fuerte por cada otro lobo a tu lado.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/Workshop_Biter.gif" alt="Regalo mordedor" width="72"><b>Regalo mordedor</b><br>Parece un regalo. Si el papel se mueve, desconfía.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/Workshop_PaperBird.gif" alt="Pájaro de papel" width="72"><b>Pájaro de papel</b><br>Te roba un pergamino y huye. Arde a la primera.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/Workshop_TinSoldier.gif" alt="Soldado de plomo" width="72"><b>Soldado de plomo</b><br>Dispara solo en línea recta o en diagonal.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/Workshop_WindUp.gif" alt="Juguete de cuerda" width="72"><b>Juguete de cuerda</b><br>Estalla ocho turnos después de verte.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/Workshop_CoalImp.gif" alt="Diablillo de carbón" width="72"><b>Diablillo de carbón</b><br>Te prende fuego. El agua le hace daño.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/enemigos/Workshop_Helper.gif" alt="Ayudante de Krampus" width="72"><b>Ayudante de Krampus</b><br>Lanza una cadena y te arrastra a su lado.</td>
+</tr>
+</table>
+
+<img align="left" hspace="8" src="docs/guia/enemigos/Workshop_Krampus.gif" alt="Krampus" width="96">
+
+**Krampus** · 190 de vida<br>
+Cuando levante la cadena, sal de la línea roja. A dos tercios de su vida toca la campana, que llama juguetes hasta que la
+rompas. Al final te mete en su cesto y camina hacia el fuego: tres golpes abren una salida.
+
+<br clear="left">
+
+**Lo que se desbloquea** se guarda aunque mueras:
+
+- **Aspecto de duende**, para el Elfo: libera a los _seis elfos_ encerrados en los cuatro primeros pisos. Romper el candado hace ruido.
+- <img src="docs/guia/enemigos/Workshop_Grumbler.gif" alt="" width="32"> **Aspecto del Gruñón**, para el Pícaro: atrápalo _tres veces_. En cada piso huye con un regalo, y basta un golpe.
+- **La Noche de Krampus**, el mismo taller más difícil: vence una vez a Krampus.
+
+Los aspectos se eligen en _Aspectos de héroe_, también en el engranaje. Solo cambian el dibujo, y valen para partidas ya empezadas.
+Papá Noel y Krampus serán héroes en otra actualización, y si ya has cumplido su objetivo te contará.
+
 ### Mapa de rutas
 
 Toca el número de piso, junto al diario, para ver el camino que has tomado, los caminos alternos y los pisos que te
@@ -814,7 +872,7 @@ minijefe.
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/DwarvenWall.png" alt="Muralla enana" width="48"><b>Muralla enana</b><br>Cada golpe que recibes hace 2 de daño menos.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/ThonothsAxe.png" alt="Hacha de Thonoth" width="48"><b>Hacha de Thonoth</b><br>Uno de cada cinco golpes hace el doble de daño.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/ThonothsAxe.png" alt="Hacha de Thonoth" width="48"><b>Hacha de Thonoth</b><br>Uno de cada cinco golpes hace el doble de daño, salvo en manos del Cronomante.</td>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/LorsionsGreataxe.png" alt="Gran hacha de Lorsion" width="48"><b>Gran hacha de Lorsion</b><br>Cada golpe que recibes hace más fuerte el siguiente tuyo.</td>
 </tr>
 <tr>
@@ -1356,6 +1414,30 @@ Cada pozo se reconoce por lo que lo rodea, y al examinarlo te dice cómo se usa:
 - **Jefes:** cuando muere uno, eliges cómo cambia la región siguiente: invierno, ríos de sangre o sol muerto.
 - **Facciones:** gnolls, enanos y muertos vivientes recuerdan a quién matas, y pueden ofrecerte una tregua.
 - **Cebo:** lanza carne o pescado, y las bestias dejan de perseguirte para comer.
+
+### Festividades
+
+Veintiséis fiestas de todo el mundo cambian la mazmorra en sus fechas, según el reloj de tu móvil y sin internet. La mayoría
+deja un objeto en los pisos que aún no has visitado, y cada objeto cuenta la tradición de la que viene. Si te pierdes una,
+abre _Contenido nuevo, Mochila y objetos, Calendario de fiestas_ y déjala puesta el tiempo que quieras.
+
+<img src="docs/guia/pantallas/calendario.png" alt="El calendario de fiestas" width="300">
+
+| | |
+|---|---|
+| <img src="docs/guia/objetos/FEST_SETSUBUN.png" alt="" width="32"> **Setsubun**<br>Granos de la fortuna: los enemigos cercanos huyen. | <img src="docs/guia/objetos/FEST_LUNAR.png" alt="" width="32"> **Año Nuevo Lunar**<br>Petardos: atraen a los enemigos y ciegan a los que están cerca. |
+| <img src="docs/guia/objetos/FEST_CARNIVAL.png" alt="" width="32"> **Carnaval de Barranquilla**<br>Bolsa de maicena: ciega a quienes tienes al lado. Además, una comparsa cruza un piso. | <img src="docs/guia/objetos/FEST_EID.png" alt="" width="32"> **Eid al-Fitr**<br>Galletas de dátil: alimentan, el doble si tienes hambre, y bendicen a tus aliados. |
+| <img src="docs/guia/objetos/FEST_NOWRUZ.png" alt="" width="32"> **Nowruz**<br>Brotes de año nuevo: junto al agua, se llevan una maldición. | <img src="docs/guia/objetos/FEST_HOLI.png" alt="" width="32"> **Holi**<br>Polvo de colores: siempre ves dónde están los enemigos teñidos. |
+| <img src="docs/guia/objetos/FEST_EASTER.png" alt="" width="32"> **Pascua**<br>Huevo pintado: con tres nace un pollito que te trae semillas. | <img src="docs/guia/objetos/FEST_SONGKRAN.png" alt="" width="32"> **Songkran**<br>Cuenco de agua perfumada: apaga el fuego y te lava. |
+| <img src="docs/guia/objetos/FEST_MIDSUMMER.png" alt="" width="32"> **Fiesta del solsticio**<br>Siete flores: duermes y ves a todas las criaturas del piso. | <img src="docs/guia/objetos/FEST_MATARIKI.png" alt="" width="32"> **Matariki**<br>Cometa de pájaro: te enseña el piso desde arriba. |
+| <img src="docs/guia/objetos/FEST_ENKUTATASH.png" alt="" width="32"> **Enkutatash**<br>Margaritas amarillas: regálalas y recibes algo a cambio. | <img src="docs/guia/objetos/FEST_FRIENDSHIP.png" alt="" width="32"> **Amor y Amistad**<br>Dulce: un amigo secreto te deja uno por piso. |
+| <img src="docs/guia/objetos/FEST_MID_AUTUMN.png" alt="" width="32"> **Medio Otoño**<br>Pastel de luna: te cura a ti y a tus aliados. | <img src="docs/guia/objetos/FEST_DIWALI.png" alt="" width="32"> **Diwali**<br>Lámpara de aceite: enseña puertas y trampas ocultas. |
+| <img src="docs/guia/objetos/FEST_HALLOWEEN.png" alt="" width="32"> **Halloween**<br>Máscara de calabaza: los enemigos de una clase te toman por uno de los suyos. | <img src="docs/guia/objetos/FEST_DAY_OF_DEAD.png" alt="" width="32"> **Día de Muertos**<br>Pétalos de cempasúchil: marcan el camino a la escalera. |
+| <img src="docs/guia/objetos/FEST_CANDLES.png" alt="" width="32"> **Día de las Velitas**<br>Velita: iluminan y alejan a las sombras. | <img src="docs/guia/objetos/FEST_HANUKKAH.png" alt="" width="32"> **Janucá**<br>Perinola de Janucá: cuatro letras deciden cuánto oro ganas. |
+| <img src="docs/guia/objetos/FEST_CHRISTMAS.png" alt="" width="32"> **Navidad**<br>Regalo envuelto: mejor si lo abres cuando caiga el jefe de la región. | <img src="docs/guia/objetos/FEST_NEW_YEAR.png" alt="" width="32"> **Año Nuevo**<br>Muñeco de año viejo: rellénalo, quémalo y explota. |
+
+En _Reyes Magos_, Melchor, Gaspar y Baltasar te ofrecen tres regalos y eliges uno. En la _Independencia de Colombia_ hay
+una cancha de tejo en cada región, con tres tiros. Quien roba en una tienda en Navidad encuentra carbón en su regalo.
 
 ### Presión
 

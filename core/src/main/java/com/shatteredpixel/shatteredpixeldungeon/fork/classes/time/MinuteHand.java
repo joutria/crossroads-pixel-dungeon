@@ -54,6 +54,12 @@ public class MinuteHand extends MeleeWeapon {
 		bones = false;
 	}
 
+	//it lights up when the next blow is a tock. Hours refreshes the slots each time that changes
+	@Override
+	public int image(){
+		return Hours.showsTock(Dungeon.hero) ? ItemSpriteSheet.FORK_MINUTE_HAND_TOCK : super.image();
+	}
+
 	private void grow(){
 		int lvl = Dungeon.hero == null ? 1 : Dungeon.hero.lvl;
 		tier = lvl >= TIER_3 ? 3 : lvl >= TIER_2 ? 2 : 1;

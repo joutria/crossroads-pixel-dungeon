@@ -37,7 +37,7 @@ import java.util.ArrayList;
  * A square room dug into solid rock, seen from its door: u runs along the door's wall and v away from it, both
  * from 0 to n-1. Whatever is laid out with at(u, v) comes out right whichever side the door is on.
  */
-class Dig {
+public class Dig {
 
 	final Level level;
 	final int n, door;
@@ -94,7 +94,7 @@ class Dig {
 
 	//plain walls whose face can be seen: rock with floor the hero can walk to right below it, away from the stairs
 	//and from each other. Fewer than asked for if there aren't enough
-	static ArrayList<Integer> faces( Level level, int count ){
+	public static ArrayList<Integer> faces( Level level, int count ){
 		boolean[] rock = GasControl.rock(level), reach = Placement.reachable(level);
 		int w = level.width();
 		ArrayList<Integer> good = new ArrayList<>();

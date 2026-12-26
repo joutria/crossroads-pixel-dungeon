@@ -58,13 +58,14 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModClasses;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestNPC;
 import com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skill;
 import com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skills;
-import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.audio.Sample;
+
+import java.util.ArrayList;
 
 /** What the Time Shifter knows how to do from the start. They work with the Minute Hand in the backpack too. */
 public class TimeSkills {
@@ -195,6 +196,7 @@ public class TimeSkills {
 				GLog.w(Messages.get(this, "no_past"));
 				return;
 			}
+			ArrayList<Integer> path = h.wayBack();
 			h.spendHours(COST);
 			h.forget();
 
@@ -206,8 +208,9 @@ public class TimeSkills {
 
 			int cell = landing(hero, then.cell);
 			if (cell != hero.pos && cell >= 0){
-				CellEmitter.get(hero.pos).burst(Speck.factory(Speck.LIGHT), 6);
-				ScrollOfTeleportation.appear(hero, cell);
+				path.add(cell);
+				LeapFx.rewind(hero, path);
+				Leap.put(hero, cell);
 				Dungeon.level.occupyCell(hero);
 				Dungeon.observe();
 				GameScene.updateFog();

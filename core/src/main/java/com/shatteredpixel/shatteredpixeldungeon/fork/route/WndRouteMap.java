@@ -512,6 +512,7 @@ public class WndRouteMap extends Window {
 		if (b == EchoLevel.BRANCH) return text("echo");
 		if (b == com.shatteredpixel.shatteredpixeldungeon.fork.temple.TempleLevel.BRANCH) return text(d % 5 == 0 ? "rival" : "temple");
 		if (b == com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush.BRANCH) return text("rush");
+		if (b == com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.BRANCH) return text("workshop");
 		if (b == 1) return text(d <= 15 ? "mine" : "vault");
 		if (ForkRegions.isRegionBranch(b)) return text("region_" + ForkRegions.regionOf(b));
 		if (d >= 26) return text("last");

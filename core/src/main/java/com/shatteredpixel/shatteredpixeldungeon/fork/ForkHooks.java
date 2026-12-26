@@ -153,8 +153,12 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLog;
 import com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteLog;
 import com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteMap;
 import com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush;
+import com.shatteredpixel.shatteredpixeldungeon.fork.seasons.Season;
+import com.shatteredpixel.shatteredpixeldungeon.fork.seasons.Seasons;
 import com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ui.ItemGrowth;
+import com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Skins;
+import com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.GasControl;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.GasControlRoom;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.LavaWalk;
@@ -186,6 +190,7 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.shatteredpixel.shatteredpixeldungeon.utils.Holiday;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
@@ -614,12 +619,13 @@ public class ForkHooks {
 	public static void runStarted(){
 		Tutorial.newRun();
 		Rush.newRun();
+		Workshop.newRun();
 		Farewell.newRun();
 	}
 
 	//InterlevelScene: are we in one of those runs, or before the dungeon?
 	public static boolean ownStart(){
-		return Rush.in() || Tutorial.in() || Farewell.in();
+		return Rush.in() || Workshop.in() || Tutorial.in() || Farewell.in();
 	}
 
 	//Dungeon.saveGame and loadGame: fork quests
@@ -857,7 +863,7 @@ public class ForkHooks {
 	//AscensionChallenge.statModifier: enemies you have outgrown get tougher, and so do those of deeper regions,
 	//the Abyss and the boss rush
 	public static float statMulti( Char ch ){
-		return ForkOverlevel.withRegion(ch) * Abyss.mult(ch) * Rush.mult(ch);
+		return ForkOverlevel.withRegion(ch) * Abyss.mult(ch) * Rush.mult(ch) * Workshop.mult(ch);
 	}
 
 	//Mob.act: special enemies step out of hazards or run for water when burning, and allies leave the lava. -1 for no step
@@ -875,6 +881,7 @@ public class ForkHooks {
 	public static void mobDamaged( Mob mob, Object src ){
 		BeastCall.afterDamage(mob);
 		Living.mobDamaged(mob, src);
+		Seasons.mobDamaged(mob, src);
 	}
 
 	//DirectableAlly: SPD's own ways of giving orders
@@ -1027,7 +1034,12 @@ public class ForkHooks {
 		ForkRegions.remap(t);
 	}
 
-	//Dungeon.bossLevel and InterlevelScene: is that branch one of the new regions?
+	//InterlevelScene: places where SPD's texts about its regions make no sense
+	public static boolean noIntro( int branch ){
+		return regionBranch(branch) || branch == Workshop.BRANCH;
+	}
+
+	//Dungeon.bossLevel: is that branch one of the new regions?
 	public static boolean regionBranch( int branch ){
 		return ForkRegions.isRegionBranch(branch);
 	}
@@ -1069,7 +1081,13 @@ public class ForkHooks {
 
 	//InterlevelScene: the new regions have texts of their own, null for the rest
 	public static String regionIntro( LevelTransition t ){
+		if (Workshop.starting()) return Messages.get(Workshop.class, "intro");
 		return ForkRegions.intro(t);
+	}
+
+	//InterlevelScene: the picture behind the text, null for that of the region
+	public static String loadingArt(){
+		return Workshop.starting() || Dungeon.hero != null && Workshop.in() ? "splashes/workshop.jpg" : null;
 	}
 
 	//InterlevelScene: SPD's first text waits until the hero goes into the dungeon
@@ -1382,7 +1400,7 @@ public class ForkHooks {
 
 	//Mob.act: ally orders and stances
 	public static Char filterEnemy( Mob m, Char chosen, Collection<Char> recentlyAttackedBy ){
-		return AllyOrders.filterEnemy(m, chosen, recentlyAttackedBy);
+		return Seasons.filterEnemy(m, AllyOrders.filterEnemy(m, chosen, recentlyAttackedBy));
 	}
 
 	//Mob.Wandering: where an ally's orders take it, or ALLY_STAYS
@@ -1620,6 +1638,16 @@ public class ForkHooks {
 		return ForkTrinkets.savedEnergy(cost);
 	}
 
+	//MasterThievesArmband: something was stolen from a shop
+	public static void shopRobbed(){
+		Seasons.shopRobbed();
+	}
+
+	//Holiday.getCurrentHoliday: the player can keep a holiday on, or have none
+	public static Holiday holiday( Holiday byDate ){
+		return Season.holiday(byDate);
+	}
+
 	//WndTradeItem: lucky glove
 	public static int sellPrice( int price ){
 		return ForkTrinkets.price(price);
@@ -1674,5 +1702,14 @@ public class ForkHooks {
 	//WndJournal: what is known of a creature after so many kills
 	public static String bestiaryKnowledge( Mob mob, int kills ){
 		return ForkBestiary.knowledge(mob, kills);
+	}
+
+	//HeroClass.spritesheet and splashArt: the look the player chose for this hero, or null for its own
+	public static String skinSheet( HeroClass cls ){
+		return Skins.sheet(cls);
+	}
+
+	public static String skinSplash( HeroClass cls ){
+		return Skins.splash(cls);
 	}
 }

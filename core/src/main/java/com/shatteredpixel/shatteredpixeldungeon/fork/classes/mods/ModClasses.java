@@ -204,7 +204,12 @@ public class ModClasses {
 		}
 	}
 
+	//one for each paragraph of the class description, or WndHeroInfo fails
 	public static Image[] infoIcons( HeroClass cls ){
+		if (cls == HeroClass.TIME_SHIFTER){
+			return new Image[]{ new ItemSprite(classIcon(cls)), new ItemSprite(weaponIcon(cls)), Icons.TALENT.get(),
+					new ItemSprite(ItemSpriteSheet.FORK_REMAINS_WATCH), new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ) };
+		}
 		return new Image[]{ new ItemSprite(classIcon(cls)), new ItemSprite(weaponIcon(cls)), Icons.TALENT.get(), new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ) };
 	}
 

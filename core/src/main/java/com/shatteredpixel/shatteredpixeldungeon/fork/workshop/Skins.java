@@ -1,0 +1,109 @@
+/*
+ * Pixel Dungeon
+ * Copyright (C) 2012-2015 Oleg Dolya
+ *
+ * Shattered Pixel Dungeon
+ * Copyright (C) 2014-2026 Evan Debenham
+ *
+ * Pixel dungeon fork additions
+ * Copyright (C) 2026 fork contributors
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>
+ */
+
+package com.shatteredpixel.shatteredpixeldungeon.fork.workshop;
+
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.watabou.utils.DeviceCompat;
+import com.watabou.utils.GameSettings;
+
+import java.util.Locale;
+
+/** Other looks for the heroes: they change the drawing and nothing else. Chosen on the hero screen, for every run. */
+public class Skins {
+
+	public enum Skin {
+
+		ELF     ( HeroClass.ELF, "custom/workshop/skin_elf.png", "splashes/skin_elf.jpg" ),
+		GRUMBLER( HeroClass.ROGUE, "custom/workshop/skin_grumbler.png", "splashes/skin_grumbler.jpg" );
+
+		public final HeroClass cls;
+		public final String sheet, splash;
+
+		Skin( HeroClass cls, String sheet, String splash ){
+			this.cls = cls;
+			this.sheet = sheet;
+			this.splash = splash;
+		}
+
+		private String id(){
+			return name().toLowerCase(Locale.ENGLISH);
+		}
+
+		public String title(){
+			return Messages.get(Skins.class, id());
+		}
+
+		public String desc(){
+			return Messages.get(Skins.class, id() + "_desc");
+		}
+
+		public boolean unlocked(){
+			switch (this){
+				case ELF:  return Workshop.elves() >= Workshop.ELVES;
+				default:   return Workshop.catches() >= Workshop.CATCHES;
+			}
+		}
+
+		//what is missing to get it
+		public String goal(){
+			switch (this){
+				case ELF:  return Messages.get(Skins.class, "elf_goal", Workshop.elves(), Workshop.ELVES);
+				default:   return Messages.get(Skins.class, "grumbler_goal", Workshop.catches(), Workshop.CATCHES);
+			}
+		}
+	}
+
+	private static String key( HeroClass cls ){
+		return "fork_skin_" + cls.name();
+	}
+
+	//the look a hero wears, or null for the usual one. A debug build may try them all
+	public static Skin worn( HeroClass cls ){
+		String name = null;
+		for (Skin s : Skin.values()){
+			if (s.cls != cls) continue;
+			//most heroes have none, and this is asked often
+			if (name == null) name = GameSettings.getString(key(cls), "");
+			if (s.name().equals(name) && (s.unlocked() || DeviceCompat.isDebug())) return s;
+		}
+		return null;
+	}
+
+	public static void wear( HeroClass cls, Skin skin ){
+		GameSettings.put(key(cls), skin == null ? "" : skin.name());
+	}
+
+	//HeroClass.spritesheet and splashArt: null for the usual ones
+	public static String sheet( HeroClass cls ){
+		Skin s = worn(cls);
+		return s == null ? null : s.sheet;
+	}
+
+	public static String splash( HeroClass cls ){
+		Skin s = worn(cls);
+		return s == null ? null : s.splash;
+	}
+}

@@ -307,6 +307,7 @@ public class MasterThievesArmband extends Artifact {
 			} else {
 				charge -= chargesUsed;
 				exp += 4 * chargesUsed;
+				com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.shopRobbed(); //fork: coal for the naughty
 				GLog.i(Messages.get(MasterThievesArmband.class, "stole_item", item.name()));
 
 				Talent.onArtifactUsed(Dungeon.hero);

@@ -222,6 +222,7 @@ public class WndDevItems extends Window {
 		add(out, "cat_books", books);
 
 		add(out, "cat_nods", com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.all());
+		add(out, "cat_seasons", com.shatteredpixel.shatteredpixeldungeon.fork.seasons.Seasons.all());
 
 		ArrayList<Class<?>> pendants = new ArrayList<Class<?>>(Arrays.asList(com.shatteredpixel.shatteredpixeldungeon.fork.items.DragonPendant.ALL));
 		pendants.add(com.shatteredpixel.shatteredpixeldungeon.fork.items.DragonPendant.Five.class);

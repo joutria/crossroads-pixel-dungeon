@@ -16,6 +16,7 @@ deja vieja, el mismo PR la actualiza.
 | El aspecto de los pisos o sus salas | "Excavados en la roca" |
 | Mascotas, órdenes, mercenarios o NPC | "Mascotas y aliados" y "Personajes" |
 | Elementos, clima, presión, juramentos, fama, maestrías o bestiario | "Una mazmorra viva" |
+| Fiestas, sus objetos o sus fechas | "Festividades" |
 | Medallas o sus constelaciones | "Medallas" |
 | El aspecto de una pantalla que sale en la guía | Su captura en `docs/guia/pantallas/` |
 | La versión base de SPD, la instalación o las descargas | "Base actual" y "El proyecto" |

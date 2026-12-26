@@ -115,6 +115,19 @@ public class Hours extends Buff {
 		return is(ch) ? Buff.affect(ch, Hours.class) : null;
 	}
 
+	/**
+	 * He leaves nothing to luck: no blow of his is ever critical, with any weapon. Surprise attacks and the tock are not luck.
+	 * Anything that makes a hit stronger at random must ask here first.
+	 */
+	public static boolean canCrit( Char ch ){
+		return !is(ch);
+	}
+
+	/** Added to the text of whatever gives critical hits. */
+	public static String noCrit(){
+		return canCrit(Dungeon.hero) ? "" : " " + Messages.get(Hours.class, "no_crit");
+	}
+
 	private Hero hero(){
 		return (Hero) target;
 	}
@@ -210,6 +223,12 @@ public class Hours extends Buff {
 
 	public boolean nextIsTock(){
 		return tock || openers > 0 || TimeGlass.frozen(target);
+	}
+
+	//for icons, which are drawn at any moment: only looks, never adds the buff
+	public static boolean showsTock( Hero hero ){
+		Hours h = is(hero) ? hero.buff(Hours.class) : null;
+		return h != null && h.nextIsTock();
 	}
 
 	//Char.attack, before armor
@@ -373,7 +392,9 @@ public class Hours extends Buff {
 
 	public static void floorEntered( Hero hero ){
 		Hours h = of(hero);
-		if (h != null) h.openers = hero.pointsInTalent(Talent.TIME_HEAD_START);
+		if (h == null) return;
+		h.openers = hero.pointsInTalent(Talent.TIME_HEAD_START);
+		h.refresh();
 	}
 
 	//half as long on bosses
@@ -390,6 +411,18 @@ public class Hours extends Buff {
 	//where the hero was 5 turns ago (or as far back as this floor goes), null if there is nothing to go back to
 	Moment oldest(){
 		return past.size() < 2 || pastFloor != here() || pastLocked != Dungeon.level.locked ? null : past.get(0);
+	}
+
+	/** The cells between here and the oldest moment, newest first, without either end. */
+	public ArrayList<Integer> wayBack(){
+		ArrayList<Integer> cells = new ArrayList<>();
+		int before = target.pos;
+		for (int i = past.size() - 1; i > 0; i--){
+			int cell = past.get(i).cell;
+			if (cell != before && cell != past.get(0).cell) cells.add(cell);
+			before = cell;
+		}
+		return cells;
 	}
 
 	void forget(){

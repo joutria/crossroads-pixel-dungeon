@@ -66,7 +66,7 @@ public class Brazier extends Blob {
 		return true;
 	}
 
-	//true if the cell is lit: near a burning brazier, or near a hero carrying a light
+	//true if the cell is lit: near a burning brazier or candle, or near a hero carrying a light
 	public static boolean isLit( int cell ){
 		Level level = Dungeon.level;
 		if (level == null || cell < 0) return false;
@@ -76,6 +76,7 @@ public class Brazier extends Blob {
 				if (lit.cur[i] > 0 && level.distance(i, cell) <= LIGHT_RADIUS) return true;
 			}
 		}
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.seasons.Seasons.candleLit(level, cell)) return true;
 		Char hero = Dungeon.hero;
 		if (hero != null && hero.isAlive() && level.distance(hero.pos, cell) <= LIGHT_RADIUS
 				&& (hero.buff(Light.class) != null || Lantern.lit(hero))){

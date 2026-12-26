@@ -1431,8 +1431,44 @@ public class ItemSpriteSheet {
 	public static final int FORK_SAND               = FORK_TIME+3;
 	public static final int FORK_ARMOR_TIME_SHIFTER = FORK_TIME+4;
 	public static final int FORK_REMAINS_WATCH      = FORK_TIME+5;
+	public static final int FORK_MINUTE_HAND_TOCK   = FORK_TIME+6;
 	static {
-		for (int i = 0; i < 6; i++) assignItemRect(FORK_TIME+i, 16, 16);
+		for (int i = 0; i < 7; i++) assignItemRect(FORK_TIME+i, 16, 16);
+	}
+
+	//fork: what the holidays leave (fork/seasons)
+	private static final int FORK_SEASONS = CUSTOM_THRESHOLD+416;
+	public static final int SEASON_PRESENT      = FORK_SEASONS+0;
+	public static final int SEASON_COAL         = FORK_SEASONS+1;
+	public static final int SEASON_CANDLE       = FORK_SEASONS+2;
+	public static final int SEASON_DOLL         = FORK_SEASONS+3;
+	public static final int SEASON_FIRECRACKERS = FORK_SEASONS+4;
+	public static final int SEASON_CORNSTARCH   = FORK_SEASONS+5;
+	public static final int SEASON_EGG          = FORK_SEASONS+6;
+	public static final int SEASON_SWEET        = FORK_SEASONS+7;
+	public static final int SEASON_MASK         = FORK_SEASONS+8;
+	public static final int SEASON_CALENDAR     = FORK_SEASONS+9;
+	public static final int SEASON_BEANS        = FORK_SEASONS+10;
+	public static final int SEASON_COOKIES      = FORK_SEASONS+11;
+	public static final int SEASON_SPROUTS      = FORK_SEASONS+12;
+	public static final int SEASON_POWDER       = FORK_SEASONS+13;
+	public static final int SEASON_WATER        = FORK_SEASONS+14;
+	public static final int SEASON_FLOWERS      = FORK_SEASONS+15;
+	public static final int SEASON_KITE         = FORK_SEASONS+16;
+	public static final int SEASON_DAISIES      = FORK_SEASONS+17;
+	public static final int SEASON_MOONCAKE     = FORK_SEASONS+18;
+	public static final int SEASON_LAMP         = FORK_SEASONS+19;
+	public static final int SEASON_PETALS       = FORK_SEASONS+20;
+	public static final int SEASON_TOP          = FORK_SEASONS+21;
+	static {
+		for (int i = 0; i < 22; i++) assignItemRect(FORK_SEASONS+i, 16, 16);
+	}
+	//Santa's workshop: the arrows of the elf look, and its bell
+	private static final int FORK_WORKSHOP = CUSTOM_THRESHOLD+438;
+	public static final int WORKSHOP_CANE       = FORK_WORKSHOP+0;
+	public static final int WORKSHOP_BELL       = FORK_WORKSHOP+1;
+	static {
+		for (int i = 0; i < 2; i++) assignItemRect(FORK_WORKSHOP+i, 16, 16);
 	}
 
 	//for smaller 8x8 icons that often accompany an item sprite

@@ -25,6 +25,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork;
 
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.seasons.WndSeasons;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
@@ -36,6 +37,7 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
+import com.shatteredpixel.shatteredpixeldungeon.utils.Holiday;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndMessage;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
 import com.watabou.noosa.Image;
@@ -160,6 +162,13 @@ public class WndForkSettings extends Window {
 				pos = style.bottom() + 2*GAP;
 			}
 
+			if (group == ForkSettings.Group.ITEMS){
+				RedButton seasons = WndSeasons.button();
+				seasons.setRect(0, pos, WIDTH, BTN_HEIGHT);
+				add(seasons);
+				pos = seasons.bottom() + 2*GAP;
+			}
+
 			boolean newGames = false;
 			for (final ForkSettings.Feature f : ForkSettings.Feature.values()) {
 				if (f.group != group) continue;
@@ -169,6 +178,7 @@ public class WndForkSettings extends Window {
 					protected void onClick() {
 						super.onClick();
 						ForkSettings.set(f, checked());
+						if (f == ForkSettings.Feature.SEASONS) Holiday.clearCachedHoliday();
 						changed = true;
 					}
 				};

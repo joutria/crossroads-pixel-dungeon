@@ -53,7 +53,8 @@ public enum Holiday {
 
 	public static Holiday getCurrentHoliday(){
 		if (cached == null){
-			cached = getHolidayForDate((GregorianCalendar) GregorianCalendar.getInstance());
+			cached = com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.holiday( //fork: the player can choose
+					getHolidayForDate((GregorianCalendar) GregorianCalendar.getInstance()));
 		}
 		return cached;
 	}

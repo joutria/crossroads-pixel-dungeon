@@ -573,7 +573,10 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
 - `Decay`: every weapon that isn't `unique` deals 25% more and wears out (`Weapon.forkWear`, 0 to 1), thrown ones through their own
   durability. It breaks in `Hours.blowTime`, when the blow is over: never in the middle of an attack. No repair. Sand grows with tier and level.
 - `Leap`: throwing (`EquipableItem.cast`) pierces and carries the hero along. Never onto a trap, fire or a chasm. "Just throw" skips it.
-- `MinuteHand`: unique, tier 1 to 3 with the hero's level, can't be transmuted (`ForkHooks.keepsShape`).
+- `MinuteHand`: unique, tier 1 to 3 with the hero's level, can't be transmuted (`ForkHooks.keepsShape`). Its icon is dark before a tick and
+  blue before a tock: `image()` asks `Hours.showsTock`, so anything that changes `nextIsTock()` must call `refresh()`.
+- No critical hits (`Hours.canCrit`), surprise attacks stay. Any new effect that makes a hit stronger at random must ask it (today: `Uniques.Power.CRITICAL` and the fist mastery).
+- `LeapFx`: how that looks. He crumbles into sand, leaves fading copies in the free cells of the line and forms again; Rewind is the same run backwards over the cells he walked (`Hours.wayBack`). It only draws, so it never decides or delays anything.
 - `TimeSkills` (learned abilities), `WndSand` (what sand buys), `TimeGlass` (the hourglass: refills, bags, building one, blows that don't end
   the freeze through `Invisibility.dispel`), `TimeAbilities` (armor), `Timekeeper` (the notes of the hourglass's maker, in the journal).
 - Rewind forgets the past when the floor changes or a boss room locks or opens. Hours don't come back where health doesn't.
@@ -759,3 +762,37 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
 
 - `fork/ForkCredits`: the other versions of Pixel Dungeon in the About screen (`AboutScene`). Everything, with its license and what
   comes from each one, is in `CREDITS.md`; the license texts ship in `assets/licenses/`. Anything new taken from someone else goes there.
+
+## Holidays (asked by Jose 2026-12-26: a friend's idea, "one for every Holiday", worldwide, each item explaining its tradition)
+
+- `fork/seasons`, switch `SEASONS` (Backpack and items). `Season` = the 26 holidays and their dates: SPD's nine still come from
+  `utils/Holiday`, whose answer now passes through `ForkHooks.holiday` so that the food follows the player's choice; the ones
+  that follow the moon come from tables that end in **2050** (`Season.Moon`). `WndSeasons` = the calendar, where one can be kept on
+  all year (preference `fork_season`; daily runs ignore it).
+- `Seasons.place` (hook in `Extras.place`) puts things on new floors only, with its own dice (`Dungeon.seedCurDepth() + 26121`), so
+  the rest of the floor is the same with or without a holiday. Nothing goes behind secret doors or in rooms that need a key. What a
+  run has already been given is kept in `ForkQuests` under `season_`.
+- `SeasonItems` and `WorldItems` = the items, `SeasonProps` = the people, the tejo board, the doll, the chick and the candles.
+  Pictures: slots 416 to 437 of `items_custom.png` and `custom/seasons.png`.
+- **A new holiday** needs a line in `Season` (with `covers` and `image`), a case in `Seasons.place`, the class in `Seasons.all`, and
+  texts `season.<id>` and `<id>_desc`. The description of its item tells the real tradition first, checked at a source, and then
+  what the item does. Religious ones: no sacred objects as weapons, no jokes about the faith.
+- `tools/checks` `SeasonsTest`: the dates, every year up to 2050, and that each thing is on the floors, once and within reach. The other
+  checks run on a day with no holidays.
+
+## Santa's workshop (part 2 of the seasonal events, asked by Jose 2026-12-26)
+
+- `fork/workshop`, switch `WORKSHOP` (Heroes). A run of its own in branch **23**, on depths 2, 4, 6, 8 and 10 (floors 1 to 5), so SPD's
+  own numbers by depth fit a short run. Started like the boss rush, from the options of the hero screen (`WndWorkshop.Button`,
+  `Workshop.picked`). Open to everybody at Christmas, and to whoever has beaten a first boss the rest of the year.
+- `WorkshopLevel` = floors 1 to 4, `BellHall` = Krampus. `WorkshopMobs`, `WorkshopProps` (elves, Santa, letters) and `Krampus`.
+  `Belts` (factory belts and toy bombs), `Tracks` (snow) and `Stove` are blobs; `BeltTile` and `Stove.Look` draw them.
+- What it unlocks is kept in the settings, not in the save: `workshop_elves` (one bit per elf), `workshop_caught`, `workshop_wins`,
+  `workshop_nights` (wins on Krampus Night, everything x1.4). **The Santa and Krampus classes, when they exist, only have to look at
+  `Workshop.wins() > 0` and `Workshop.nights() > 0`**, and the line `later` of `WndWorkshop.goals` goes away.
+- `Skins` = looks for a class, a sheet and a portrait (hooks in `HeroClass.spritesheet` and `splashArt`). A new one is a line in
+  `Skins.Skin`, its goal in `unlocked` and `goal`, and three texts. A debug build can wear them all.
+- `ForkHooks.loadingArt` and `noIntro`: the loading screen has the workshop's picture, without SPD's texts on its regions.
+- Pictures: `custom/workshop/`, slots 438 and 439 of `items_custom.png`, `splashes/skin_*.jpg` and `splashes/workshop.jpg`.
+- `tools/checks`: `FloorsTest.workshop` walks it by its stairs, `WorkshopTest` checks that elves, Grumbler, letters, belts and
+  enough upgrades are always there and that each look opens when it should.

@@ -4,6 +4,8 @@
 # ICON or ITEM name | título | texto | title | text      is one change
 
 = v2.7 | 2026-12-26 | Fiestas y el taller | Holidays and the workshop
+== v2.7.5
+ICON WARNING | Un estandarte a la vista | En el _Reto de jefes_, lo que un jefe pone en el suelo ya no puede salir en el campamento, detrás de ti: el _estandarte_ del General Enano, los cristales y el portal del Caballero Diamante y la Vasija de Almas del Liche salen siempre _en la arena_. En las partidas empezadas, lo que estaba en el campamento vuelve a la arena al cargar. | A banner you can see | In the _boss rush_, what a boss puts on the floor can no longer show up in the camp, behind you: the Dwarf General's _banner_, the Diamond Knight's crystals and portal and the Lich's jar always show up _in the arena_. In runs already in progress, anything left in the camp goes back to the arena when you load.
 == v2.7.4
 ICON REPEAT | Repetir la sala, también en tutoriales empezados | Si ya estabas en una sala del tutorial antes de que existiera el botón de _repetir_, te devolvía a la sala tal como la habías dejado. Ahora la prepara _de nuevo_: en la del aceite vuelven las ratas dormidas, la poción de fuego y el abismo. | Retry the room, in tutorials already in progress too | If you were already in a room of the tutorial before the _retry_ button existed, it took you back to the room just as you had left it. Now it sets it up _anew_: in the oil room, the sleeping rats, the fire potion and the chasm are back.
 == v2.7.3

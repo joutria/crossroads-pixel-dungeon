@@ -592,7 +592,7 @@ public class NodProps {
 	//------------------------------------------------------------------
 	// the row of blocks
 
-	/** Fill the gaps of the last row and it vanishes, leaving the long piece. Tap a fixed one to start over. */
+	/** Fill the gaps of the last row and it vanishes, leaving the stubborn piece. Tap a fixed one to start over. */
 	public static class PieceBlock extends Prop {
 
 		int home = -1;

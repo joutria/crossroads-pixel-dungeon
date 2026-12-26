@@ -903,7 +903,7 @@ mensaje te da una pista, y el diario guarda lo que debes hacer. Puedes irte de c
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodCrowbar.png" alt="Palanca del doctor Frijman" width="48"><b>Palanca del doctor Frijman</b><br>Golpea rápido y una vez por piso abre una barricada o un cofre cerrado. La deja el último de tres cangrejos que respiran gas.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodLongPiece.png" alt="Pieza larga" width="48"><b>Pieza larga</b><br>Tres usos: cae sobre toda una fila, golpea y aturde. Empuja los bloques naranjas a los huecos de la última fila.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodLongPiece.png" alt="Pieza terca" width="48"><b>Pieza terca</b><br>Tres usos: cae sobre toda una fila, golpea y aturde. Empuja los bloques naranjas a los huecos de la última fila.</td>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/NodDotPill.png" alt="Píldora comecocos" width="48"><b>Píldora comecocos</b><br>Por 12 turnos los enemigos huyen y te comes a los más débiles. Recoge las cuatro bolitas de un laberinto con fantasmas.</td>
 </tr>
 <tr>

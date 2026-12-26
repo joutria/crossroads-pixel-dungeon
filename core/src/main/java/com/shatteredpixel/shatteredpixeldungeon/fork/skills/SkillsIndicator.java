@@ -27,6 +27,7 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.skills;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.SPDAction;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.fork.hero.CombatStyle;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
@@ -81,10 +82,15 @@ public class SkillsIndicator extends Tag {
 		if (instance == this) instance = null;
 	}
 
+	//next to the combat style's tag instead of above it
+	public static boolean beside(){
+		return instance != null && instance.visible && CombatStyle.on() && PixelScene.uiCamera.height < TALL;
+	}
+
 	//ForkUi.placeStyleTag, above the combat style's or beside it on low screens. Returns where the next tag goes
-	public static float place( float left, float bottom, float width, boolean flipped, boolean overStyle ){
+	public static float place( float left, float bottom, float width, boolean flipped ){
 		if (instance == null || !instance.visible) return bottom;
-		if (overStyle && PixelScene.uiCamera.height < TALL){
+		if (beside()){
 			instance.setRect(flipped ? left + width : left - SIZE, bottom, SIZE, SIZE);
 			instance.flip(flipped);
 			return bottom;

@@ -84,6 +84,7 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.ChangesScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
+import com.shatteredpixel.shatteredpixeldungeon.ui.Tag;
 import com.shatteredpixel.shatteredpixeldungeon.ui.QuickRecipe;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton;
@@ -143,7 +144,13 @@ public class ForkUi {
 	//GameScene.layoutTags: combat styles and abilities
 	public static float placeStyleTag( float left, float bottom, float width, boolean flipped ){
 		float style = StyleIndicator.place(left, bottom, width, flipped);
-		return SkillsIndicator.place(left, style, width, flipped, style < bottom);
+		return SkillsIndicator.place(left, style, width, flipped);
+	}
+
+	//GameScene.layoutTags: the messages leave room for the abilities tag when it is beside the other one
+	public static void fitLog( Component log, float y, boolean tagsOnLeft ){
+		if (!SkillsIndicator.beside()) return;
+		log.setRect(log.left() + (tagsOnLeft ? Tag.SIZE : 0), y, log.width() - Tag.SIZE, 0);
 	}
 
 	//StatusPane

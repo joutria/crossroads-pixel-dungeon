@@ -1014,6 +1014,7 @@ public class GameScene extends PixelScene {
 			} else {
 				scene.log.setRect(insets.left, y, uiCamera.width - tagWidth - insets.left, 0);
 			}
+			ForkUi.fitLog(scene.log, y, tagsOnLeft); //fork: two tags side by side on low screens
 		} else {
 			if (tagsOnLeft) {
 				scene.log.setRect(tagWidth, y, 160 - tagWidth, 0);

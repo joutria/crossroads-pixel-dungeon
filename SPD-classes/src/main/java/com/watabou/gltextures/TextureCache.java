@@ -43,6 +43,7 @@ public class TextureCache {
 			
 			Pixmap pixmap =new Pixmap( 1, 1, Pixmap.Format.RGBA8888 );
 			// convert from Noosa ARGB to libGdx RGBA
+			color = TextureSwap.color( color ); //fork: interface styles
 			pixmap.setColor( (color << 8) | (color >>> 24) );
 			pixmap.fill();
 			
@@ -153,7 +154,7 @@ public class TextureCache {
 				
 			} else if (src instanceof String) {
 				
-				return new Pixmap(Gdx.files.internal((String)src));
+				return new Pixmap(Gdx.files.internal(TextureSwap.path((String)src) /*fork: interface styles*/));
 				
 			} else if (src instanceof Pixmap) {
 				

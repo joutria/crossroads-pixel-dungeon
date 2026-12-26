@@ -58,6 +58,7 @@ public class ShatteredPixelDungeon extends Game {
 	@Override
 	public void create() {
 		super.create();
+		com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi.loadStyle(); //fork: interface styles
 
 		updateSystemUI();
 		SPDAction.loadBindings();

@@ -11,6 +11,8 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkProfile;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ui.InterfaceStyle;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ui.TitlePlace;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.HollowRose;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.RoseEnding;
 import com.shatteredpixel.shatteredpixeldungeon.fork.story.AmuletVoice;
@@ -213,6 +215,10 @@ public class TextsTest {
 			text("switch " + f, Messages.get(ForkSettings.class, f.key));
 			text("switch " + f, Messages.get(ForkSettings.class, f.key + "_desc"));
 		}
+		for (InterfaceStyle s : InterfaceStyle.values()) text("interface style " + s, s.title());
+		for (TitlePlace p : TitlePlace.values()) text("menu background " + p, TitlePlace.title(p.name()));
+		text("menu background", TitlePlace.title(TitlePlace.CHANGING));
+		text("menu background", TitlePlace.title(TitlePlace.CLASSIC));
 		//v2.3 items that join: lines put together while playing
 		for (int i = 0; i < 3; i++) text("sister ash rest " + i, Messages.get(SisterAsh.class, "rested_" + i));
 		text("bard verse rested", Messages.get(Bard.class, "verse_rested"));

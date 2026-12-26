@@ -71,9 +71,12 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.TutorialBanner;
 import com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.TutorialButton;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ui.BurdenBar;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ui.HudText;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ui.InterfaceStyle;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ui.ItemGrowth;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ui.ItemPanel;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ui.TitleScenery;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ui.WindowScroll;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ui.WndInterfaceStyles;
 import com.shatteredpixel.shatteredpixeldungeon.fork.update.ForkUpdateBar;
 import com.shatteredpixel.shatteredpixeldungeon.fork.update.ForkUpdateButton;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates;
@@ -314,6 +317,26 @@ public class ForkUi {
 
 	public static void drawSceneBar(){
 		ForkUpdateBar.draw();
+	}
+
+	//ShatteredPixelDungeon.create: the look the player chose for the interface
+	public static void loadStyle(){
+		InterfaceStyle.load();
+	}
+
+	//TitleBackground: what is behind the menus, null for SPD's
+	public static Group titleScenery( float width, float height ){
+		return TitleScenery.create(width, height);
+	}
+
+	//TitleBackground.reset: back from the dungeon, to another place
+	public static void leaveTitle(){
+		TitleScenery.leave();
+	}
+
+	//WndSettings, interface tab
+	public static RedButton styleButton(){
+		return WndInterfaceStyles.button();
 	}
 
 	//WndGame: feature switches

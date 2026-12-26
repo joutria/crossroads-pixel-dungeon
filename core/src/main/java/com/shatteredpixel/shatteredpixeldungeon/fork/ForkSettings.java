@@ -325,6 +325,7 @@ public class ForkSettings extends GameSettings {
 	//after a backup is restored: read every switch from the preferences again
 	public static void forget(){
 		java.util.Arrays.fill( cache, null );
+		com.shatteredpixel.shatteredpixeldungeon.fork.ui.InterfaceStyle.reload();
 	}
 
 	public static int count( Group g, boolean onlyOn ){

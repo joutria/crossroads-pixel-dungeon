@@ -574,6 +574,18 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
 - Sprites: Remixed Pixel Dungeon's layers and SPD's items, recoloured (`custom/time_shifter.png`).
 - Floor loot leaves about 19 sand every 5 floors. With the same upgrades the Minute Hand hits like the Warrior's found weapons.
 
+## Interface styles and menu backgrounds (asked by Jose 2026-12-26: "more interface designs so players can choose", "kind of what Terraria does")
+- **Styles** (`fork/ui/InterfaceStyle`, 9 with SPD's): only pictures and slot colours change, every piece stays where it was. SPD keeps asking
+  for its own files, and `TextureSwap` (hook in `TextureCache`) loads the style's when the texture is made, so it costs nothing while playing.
+  The sheets in `custom/styles/` are made from SPD's by `tools/fork/interface_styles.py`: **run it again if SPD changes chrome, status_pane,
+  toolbar, menu_button, menu_pane, boss_hp or talent_button.** Bars, icons and keys look the same in all. Marble: Remixed's chrome_marble.
+- **Backgrounds** (`fork/ui/TitleScenery` moves them, `TitlePlace` lists them): the surface and the ten regions, three 512x256 layers each, made
+  from the region's own tiles by `tools/fork/title_scenes.py` (run it again if a tileset changes). A day lasts 3 minutes and starts at the
+  phone's hour. "Changing" takes the next place each time the menu opens and at each midnight; "Classic" is SPD's `TitleBackground`, which keeps
+  its code and only steps aside. Menus with text on the background darken it.
+- Chosen in Settings > Interface and in New content > Interface; saved like any other setting, so backups carry them. Profiles don't touch them.
+- A new one of either: a line in the enum and in the script, its name in both text files.
+
 ## Combat styles (asked by Jose 2026-12-22)
 - `fork/hero/CombatStyle`, switch `COMBAT_STYLES`, on by default: one special attack per class, with a price and a recharge. It replaces
   `DualStrike`: the Champion's second weapon is now part of the Duelist's style.

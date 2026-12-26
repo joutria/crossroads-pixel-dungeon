@@ -80,6 +80,21 @@ lo abres, y después está en la pantalla de héroes, en el engranaje.
 - **La guía también está en el juego:** en el diario, en la pestaña de guía. Los botones de arriba
   separan lo básico, tu héroe y compañeros, el equipo y la mazmorra.
 
+### A tu gusto
+
+En _Opciones → Interfaz → Estilo_ eliges el aspecto de ventanas, botones, barras y casillas: _Piedra_ (el de siempre),
+_Darkest_, _Mármol_, _Madera_, _Real_, _Arcano_, _Infernal_, _Plano_ y _Contraste_, este último pensado para leer mejor.
+Cambia al momento y todo sigue en su sitio.
+
+Desde esa misma ventana eliges el **fondo del menú principal**: la superficie o cualquiera de las diez regiones, con capas
+que se mueven, criaturas que pasan y día y noche según la hora de tu móvil. _Cambiante_ enseña un lugar distinto cada vez y
+_Clásico_ es el de SPD.
+
+<p>
+  <img src="docs/guia/pantallas/styles.png" alt="La ventana para elegir el estilo de la interfaz" width="30%">
+  <img src="docs/guia/pantallas/backgrounds.png" alt="La ventana para elegir el fondo del menú" width="30%">
+</p>
+
 ## Héroes
 
 Los seis de SPD, cuatro de ellos con una tercera subclase, y nueve que vienen de otros forks. Cada uno tiene sus

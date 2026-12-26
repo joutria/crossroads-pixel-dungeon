@@ -1,0 +1,38 @@
+# The play bot
+
+`tools/checks` makes every floor but plays no turn and opens no window. Most bugs that reached players up to v2.7
+were in what it can't see: a window that crashes (the journal, the route map, the hero's details), a fight or an
+order that freezes the game, a run that changes when it is saved in the middle of play, text cut off on a small
+phone. The bot plays the real desktop game on a virtual phone screen, like a careless player, and records all that.
+
+- **play**: random but plausible moves on every floor, every item handed out and used, every window's buttons
+  pressed, saving and continuing now and then. 10 minutes reach about 20 floors.
+- **ui**: opens the screens and windows on its list in `Ui.java` (most of SPD's, 9 of the fork's 28 window files)
+  and every item's window, and checks their layout. Random play reaches some of the rest; the tutorial and its
+  windows are not covered yet.
+- **scenario=mine** (with play): goes straight to the blacksmith's mine with the gnoll quest, digs to the gnoll
+  geomancer, fights its sappers and kills it, then keeps playing. Added after a player's game froze there (v2.7, floor 22).
+- **continue**: continues a run saved by an older version (`saveAt=FLOOR` saves one).
+
+It fails (`verdict.py`) on any error the game reports, a freeze (the hero waits more than 2000 frames, or the game
+draws no frame for 60 seconds), the bot stuck outside the game, and text or
+buttons cut off or off the screen. What was looked at and is fine is in `known.txt`.
+
+## Running it
+
+Needs Java 21 and Xvfb (`apt install xvfb`). From the repository's root:
+
+```
+./gradlew -p tools/bot bot:installDist
+tools/bot/play.sh /tmp/bot mode=play lang=es w=720 h=1280 scale=5 minutes=10 seed=1
+```
+
+`w`, `h` and `scale` set the screen: 720x1280 at scale 5 is 144x256 game pixels, a common 16:9 phone; 675x1200 at
+scale 5 is 135x240, a small one. `features=all|default|none` sets the switches, `hero=N` the class.
+The output folder has `errors.txt`, `layout.txt`, `summary.txt`, `log.txt` and pictures of each new window in `shots/`.
+
+`.github/workflows/play.yml` runs it on every pull request that changes the game. Its output is kept as the
+`bot-*` artifacts of the run.
+
+The bot's moves are random, so a run can find what another missed: a failure it shows once is still a bug, and
+`errors.txt` says the floor, the last action and the stack.

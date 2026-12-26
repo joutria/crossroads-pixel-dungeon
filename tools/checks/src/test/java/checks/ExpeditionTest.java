@@ -24,7 +24,7 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 
 /** The surveyor's log: where its pages appear, that they are kept across runs, and runs begun before it existed. */
-public class ExpeditionTest {
+public class ExpeditionTest extends Check {
 
 	private static final String FOUND = "fork_lore_expedition";
 

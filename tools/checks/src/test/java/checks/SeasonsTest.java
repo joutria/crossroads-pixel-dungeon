@@ -30,7 +30,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /** The holidays fall on their dates, and each leaves its things within reach, once, on new floors. */
-public class SeasonsTest {
+public class SeasonsTest extends Check {
 
 	private static final int FLOORS = 9;
 	private GregorianCalendar before;

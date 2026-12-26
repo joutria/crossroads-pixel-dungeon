@@ -79,7 +79,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /** No text the game asks for may be missing, and the fork's own texts exist in English and in Spanish. */
-public class TextsTest {
+public class TextsTest extends Check {
 
 	private static final String GAME = "com.shatteredpixel.shatteredpixeldungeon.";
 	private static final String MESSAGES = Type.getInternalName(Messages.class);
@@ -104,6 +104,15 @@ public class TextsTest {
 			"fork.alchemy.ForkRecipes$AnyRing", "fork.alchemy.ForkRecipes$AnyStaff", "fork.items.trinkets.TrinketSkill", "items.Item", "items.artifacts.Artifact",
 			"items.bags.Bag", "items.journal.AlchemyPage", "items.journal.GuidePage", "items.wands.WandOfRegrowth$Dewcatcher$Seed", "items.wands.WandOfRegrowth$Seedpod$Seed",
 			"items.weapon.melee.MeleeWeapon", "plants.Plant$Seed", "sprites.TenguSprite$TenguShuriken"));
+
+	//buffs and the like that only make sense on someone: made on their own, their name or description fails, and the
+	//player never sees them that way. Looked at one by one; a new class here needs the same look, not a quiet pass
+	private static final Set<String> NEED_OWNER = new HashSet<>(Arrays.asList(
+			"actors.buffs.Berserk", "actors.buffs.PrismaticGuard", "actors.hero.Talent$SeerShotCooldown",
+			"actors.hero.abilities.Ratmogrify$TransmogRat", "actors.hero.spells.RecallInscription$UsedItemTracker",
+			"actors.hero.spells.Stasis$StasisBuff", "actors.mobs.CrystalMimic", "fork.classes.time.Hours",
+			"items.potions.elixirs.ElixirOfMight$HTBoost", "items.potions.exotic.ExoticPotion",
+			"actors.hero.spells.BodyForm$BodyFormBuff", "actors.hero.spells.SpiritForm$SpiritFormBuff")); //SPD's: no effect, no args
 
 	private final Set<String> faults = new TreeSet<>();
 
@@ -194,6 +203,7 @@ public class TextsTest {
 				continue; //the game can't make it by its class either
 			}
 			make.setAccessible(true);
+			int caught = Headless.reported.size();
 			try {
 				Object o = make.newInstance();
 				things++;
@@ -203,11 +213,17 @@ public class TextsTest {
 				if (o instanceof Plant){ text(name, ((Plant) o).name()); text(name, ((Plant) o).desc()); }
 				if (o instanceof Buff && ((Buff) o).icon() != BuffIndicator.NONE){ text(name, ((Buff) o).name()); text(name, ((Buff) o).desc()); }
 			} catch (Throwable t){
-				needOwner++; //buffs that look at whoever carries them, mimics without a hoard...
+				Headless.reported.add(t);
+			}
+			if (Headless.reported.size() > caught){
+				//only those named in NEED_OWNER may fail without someone carrying them: any other one is a text that breaks
+				if (NEED_OWNER.contains(name)) needOwner++;
+				else faults.add(name + " can't give its name or description: " + Headless.reported.get(caught));
+				Headless.reported.subList(caught, Headless.reported.size()).clear();
 			}
 		}
 		System.out.println(things + " things asked for their texts, " + needOwner + " can't answer on their own");
-		Assert.assertTrue("only " + things + " things could be made", things > 1000 && needOwner < 40);
+		Assert.assertTrue("only " + things + " things could be made", things > 1000);
 		finish("texts missing");
 	}
 

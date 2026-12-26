@@ -1,0 +1,24 @@
+apply plugin: 'application'
+
+compileJava.options.encoding = 'UTF-8'
+sourceSets.main.java.srcDirs += '../../../desktop/src/main/java'
+sourceSets.main.resources.srcDirs += '../../../desktop/src/main/assets'
+
+application {
+	mainClass = 'bot.Bot'
+	applicationDefaultJvmArgs = ['-Xmx2g']
+}
+
+dependencies {
+	implementation project(':core')
+	implementation project(':SPD-classes')
+	implementation project(':services:updates:debugUpdates')
+	implementation project(':services:news:forkNews')
+	implementation "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
+	implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
+	implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+	implementation "com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-desktop"
+	implementation "com.badlogicgames.gdx-controllers:gdx-controllers-desktop:$gdxControllersVersion"
+	implementation "org.lwjgl:lwjgl-tinyfd:3.3.3"
+	implementation "org.lwjgl:lwjgl-tinyfd:3.3.3:natives-linux"
+}

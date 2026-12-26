@@ -29,7 +29,7 @@ import java.util.List;
  * are reached from the stairs up, every door of a nest or a keep is reached too, and each waterfall runs down a
  * wall into water. It also checks that each kind of decoration does show up, and that none does with the switch off.
  */
-public class UndergroundTest {
+public class UndergroundTest extends Check {
 
 	private static final int SEEDS = 8;
 	//{depth, branch}: SPD's regions on the main path, and the fork's five regions on their branches

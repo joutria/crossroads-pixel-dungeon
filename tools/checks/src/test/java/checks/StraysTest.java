@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Who comes down the stairs with the hero, and the rivals that piled up in saves made up to v2.0. */
-public class StraysTest {
+public class StraysTest extends Check {
 
 	@BeforeClass
 	public static void start() throws Exception {

@@ -43,7 +43,7 @@ import org.junit.Test;
 import java.util.Arrays;
 
 /** Items that join (v2.3 and after): the links between items, what they cost, and that they save and load. */
-public class ItemLinksTest {
+public class ItemLinksTest extends Check {
 
 	@BeforeClass
 	public static void start() throws Exception {

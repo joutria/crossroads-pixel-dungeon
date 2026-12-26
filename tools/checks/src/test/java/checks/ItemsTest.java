@@ -37,7 +37,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /** Artifact levels and bag sizes. */
-public class ItemsTest {
+public class ItemsTest extends Check {
 
 	@BeforeClass
 	public static void start() throws Exception {

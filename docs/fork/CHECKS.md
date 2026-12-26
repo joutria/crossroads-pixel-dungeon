@@ -7,22 +7,47 @@ They need neither Android nor a screen, and take about a minute:
 ./gradlew -p tools/checks test
 ```
 
+Every check extends `Check`: **anything the game catches and reports while a check runs fails it**. On a phone those
+errors become a crash report, a window that does nothing or a broken text, and the game keeps going, so a check
+that ignored them would pass while the game breaks (`Headless.reported` holds them).
+
 - **FloorsTest** plays no turns. It walks whole runs by their stairs (one per hero with every switch on, two as
   shipped, two with every switch off, two with each option profile, two that change profile on every floor, the tutorial,
   the boss rush and Santa's workshop), with the alternate paths and side areas.
-  Each floor is made, entered, saved to disk and loaded again. It fails on any exception, also those the game
-  catches, on stairs that lead nowhere, on a floor that changes when it is loaded or is never finished, and if the way down stops
-  having 51 floors.
+  Each floor is made, entered, saved to disk and loaded again. It fails on any exception, on stairs that lead
+  nowhere, on a floor that changes when it is loaded or is never finished, and if the way down stops having 51 floors.
+- **NewRunTest** checks that nothing of one run reaches the next. It finds every static field of `fork/` that the game
+  writes while playing, gives it a value no run would leave, then starts a new run and continues a saved one: a field
+  that still holds that value was not put back (the New Stem's counter and the unique weapons' power once carried
+  over). A new static field fails it until it is put back in `ForkHooks.resetRun`/`resetQuests`, kept in the save, or
+  named in `OUTLIVE` with the reason it belongs to the app and not to a run.
 - **StraysTest** checks who comes down the stairs with the hero, and that the rivals piled up in older saves go away.
 - **SeasonsTest** checks the dates of the holidays of `fork/seasons`, and that each leaves its things on new floors, within reach.
 - **WorkshopTest** checks that every run of Santa's workshop has its six elves, Grumblers, letters, belts and upgrades within reach,
   and when each hero look opens.
+- **UndergroundTest** checks that the underground look never closes a way, and that its switch turns it off.
 - **TransmutationWellTest** checks what the well of transmutation gives back: gems, potions and scrolls better, never worse.
+- **ItemsTest** (artifact levels, bag sizes, the hollow rose), **ItemLinksTest** (items that join), **SkillsTest** and
+  **TrinketSkillsTest** (what becomes an ability, also in older saves), **BossStrengthTest** (bosses that grow with
+  their region) and **ExpeditionTest** (the surveyor's log) check one system each.
 - **TextsTest** reads the compiled game for the text keys the code asks for, asks every item, creature, trap,
   plant and visible buff for its name and description, and compares `custom.properties` with
   `custom_es.properties` (same keys, same `%s` and `%d`). Keys built while playing can only be seen if they
   follow a list that `textsOfLists` goes through: heroes, subclasses, talents, feature switches, option profiles, interface styles
-  and menu backgrounds.
+  and menu backgrounds. A thing that can't give its name or description on its own fails, unless it is one of the
+  few in `NEED_OWNER` (buffs that only exist on someone): a description that crashes is what closed the journal twice.
+
+## Every fix comes with its check
+
+A fix whose test stays on someone's computer protects nothing: the next change can bring the bug back and nobody
+notices. Up to v2.7 about 30 bugs reached players and only 3 of their fixes left a check here, although many were
+tested with checks that were never committed. So:
+
+- **A pull request that fixes a bug adds a check to `tools/checks` that fails without the fix and passes with it**,
+  or says in its description why the bug can't be checked without a screen (then it names how it was tested).
+- A check written to find or reproduce the bug is committed, not thrown away.
+- A new system gets at least one check of what the player relies on: that it saves and loads, and that it works in a
+  run begun before it existed.
 
 The same code always gives the same result: seeds are fixed (`Random.fixed`), and there are no holidays. The
 "sum of the floors" in the output is the same in every pass. If it ever isn't, find what is random before

@@ -1,0 +1,10 @@
+// fork: the play bot (README.md). Its own Gradle root, like tools/checks: it needs neither the Android plugin nor
+// the Android SDK. From the repository's root: ./gradlew -p tools/bot bot:installDist
+pluginManagement { repositories { mavenCentral(); gradlePluginPortal() } }
+rootProject.name = 'crossroads-bot'
+
+include ':SPD-classes', ':core', ':services', ':services:updates:debugUpdates', ':services:news:forkNews', ':bot'
+[':SPD-classes', ':core', ':services', ':services:updates', ':services:news', ':services:updates:debugUpdates', ':services:news:forkNews'].each {
+	project(it).projectDir = file("../../${it.substring(1).replace(':', '/')}")
+}
+project(':bot').projectDir = file('bot')

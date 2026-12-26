@@ -41,7 +41,7 @@ import java.util.TreeMap;
  *
  * To look for rare faults: ./gradlew -p tools/checks test --tests '*FloorsTest*' -Pruns=100 -Pseed=5000
  */
-public class FloorsTest {
+public class FloorsTest extends Check {
 
 	private static final int ABYSS_FLOORS = 6;
 	private static final int RUSH_STAGES = Rush.COUNT + 1;

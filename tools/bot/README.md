@@ -7,7 +7,9 @@ phone. The bot plays the real desktop game on a virtual phone screen, like a car
 
 - **play**: random but plausible moves on every floor, every item handed out and used, every window's buttons
   pressed, saving and continuing now and then. 10 minutes reach about 20 floors.
-- **ui**: opens every screen and window of the game and every item's window, and checks their layout.
+- **ui**: opens the screens and windows on its list in `Ui.java` (most of SPD's, 9 of the fork's 28 window files)
+  and every item's window, and checks their layout. Random play reaches some of the rest; the tutorial and its
+  windows are not covered yet.
 - **continue**: continues a run saved by an older version (`saveAt=FLOOR` saves one).
 
 It fails (`verdict.py`) on any error the game reports, a freeze, the bot stuck outside the game, and text or

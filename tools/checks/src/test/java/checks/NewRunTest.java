@@ -39,7 +39,8 @@ import java.util.stream.Stream;
  * while playing, gives it a value no run would leave, and starts a new run, and then continues a saved one: what
  * still has that value was not put back. Fields that are meant to outlive a run are named in OUTLIVE.
  *
- * Static lists and maps are not marked: putting a stranger in them breaks the code that reads them.
+ * Only numbers, text, true/false and enum values are marked. Static lists and maps, and fields that hold an object
+ * (an item, a floor, a mob), are not: putting a stranger in them breaks the code that reads them.
  */
 public class NewRunTest extends Check {
 

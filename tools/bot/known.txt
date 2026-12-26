@@ -4,8 +4,6 @@
 
 # the bot hands every item out, also where the game never gives it: the escape crystal only works in the vault
 error: EscapeCrystal
-# the bot's own code, not the game's
-error: where: bot tick
 
 # the credits name websites, which look like keys to the checker
 layout: AboutScene: text looks unfinished or is a missing key: "

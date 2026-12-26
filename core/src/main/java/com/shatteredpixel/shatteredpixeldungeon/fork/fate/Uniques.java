@@ -16,6 +16,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Greataxe;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Longsword;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Sai;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
+import com.shatteredpixel.shatteredpixeldungeon.fork.classes.time.Hours;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.restored.Stunning;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
@@ -83,7 +84,8 @@ public class Uniques {
 	}
 
 	static String powerText( Power p ){
-		return Messages.get(Uniques.class, "power", Messages.get(Uniques.class, "p_" + p.name().toLowerCase()));
+		return Messages.get(Uniques.class, "power", Messages.get(Uniques.class, "p_" + p.name().toLowerCase()))
+				+ (p == Power.CRITICAL ? Hours.noCrit() : "");
 	}
 
 	static String uniqueName( Item item ){
@@ -123,7 +125,7 @@ public class Uniques {
 			case EXECUTE:
 				return enemy.HP < enemy.HT * 0.3f ? Math.round(damage * 1.5f) : damage;
 			case CRITICAL:
-				if (Random.Int(5) != 0) return damage;
+				if (!Hours.canCrit(hero) || Random.Int(5) != 0) return damage;
 				if (hero.sprite != null) hero.sprite.showStatus(CharSprite.POSITIVE, Messages.get(Uniques.class, "critical"));
 				return damage * 2;
 			case WRATH:

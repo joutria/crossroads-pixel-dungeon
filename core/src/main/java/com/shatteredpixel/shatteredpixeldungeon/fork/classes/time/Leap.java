@@ -36,7 +36,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons.ThrownMelee;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.KindOfWeapon;
-import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon;
@@ -110,16 +109,17 @@ public class Leap {
 		hero.busy();
 		hero.sprite.zap(end);
 		item.throwSound();
+		final LeapFx fx = LeapFx.depart(hero, flight);
 		((MissileSprite) hero.sprite.parent.recycle(MissileSprite.class)).reset(hero.sprite, end, item, new Callback() {
 			@Override
 			public void call(){
-				land(hero, (Weapon) item, flight);
+				land(hero, (Weapon) item, flight, fx);
 			}
 		});
 		return true;
 	}
 
-	private static void land( Hero hero, Weapon wep, List<Integer> flight ){
+	private static void land( Hero hero, Weapon wep, List<Integer> flight, LeapFx fx ){
 		float time = wep.castDelay(hero, hero.pos);
 		if (wep instanceof MinuteHand) Hours.of(hero).spendHours(HOURS);
 
@@ -128,17 +128,21 @@ public class Leap {
 			if (ch instanceof Mob && ch.alignment == Char.Alignment.ENEMY && hero.isAlive()) pierce(hero, ch, wep);
 		}
 		Invisibility.dispel();
-		if (!hero.isAlive()) return;
+		if (!hero.isAlive()){
+			fx.show();
+			return;
+		}
 
 		//the fallen leave their cell free
 		for (int i = flight.size() - 1; i >= 0; i--){
 			if (!safe(flight.get(i))) continue;
-			ScrollOfTeleportation.appear(hero, flight.get(i));
+			put(hero, flight.get(i));
 			Dungeon.level.occupyCell(hero);
 			Dungeon.observe();
 			GameScene.updateFog();
 			break;
 		}
+		fx.arrive();
 
 		if (wep instanceof MissileWeapon){
 			Decay.wearThrown(hero, (MissileWeapon) wep, THROWS);
@@ -148,6 +152,14 @@ public class Leap {
 		}
 		Item.updateQuickslot();
 		if (hero.isAlive()) hero.spendAndNext(time);
+	}
+
+	/** Moves him at once. How it looks is up to LeapFx. */
+	static void put( Hero hero, int cell ){
+		hero.sprite.interruptMotion();
+		hero.move(cell, false);
+		hero.sprite.interruptMotion();
+		hero.sprite.place(hero.pos);
 	}
 
 	private static void pierce( Hero hero, Char enemy, Weapon wep ){

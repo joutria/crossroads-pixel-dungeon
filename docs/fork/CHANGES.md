@@ -575,6 +575,9 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
 - `Leap`: throwing (`EquipableItem.cast`) pierces and carries the hero along. Never onto a trap, fire or a chasm. "Just throw" skips it.
 - `MinuteHand`: unique, tier 1 to 3 with the hero's level, can't be transmuted (`ForkHooks.keepsShape`). Its icon is dark before a tick and
   blue before a tock: `image()` asks `Hours.showsTock`, so anything that changes `nextIsTock()` must call `refresh()`.
+- No critical hits (`Hours.canCrit`), surprise attacks stay. Any new effect that makes a hit stronger at random must ask it (today: `Uniques.Power.CRITICAL` and the fist mastery).
+- `LeapFx`: how that looks. He crumbles into sand, leaves fading copies in the free cells of the line and forms again; Rewind is the same run backwards over the cells he walked (`Hours.wayBack`). It only draws, so it never decides or delays anything.
+- `MinuteHand`: unique, tier 1 to 3 with the hero's level, can't be transmuted (`ForkHooks.keepsShape`).
 - `TimeSkills` (learned abilities), `WndSand` (what sand buys), `TimeGlass` (the hourglass: refills, bags, building one, blows that don't end
   the freeze through `Invisibility.dispel`), `TimeAbilities` (armor), `Timekeeper` (the notes of the hourglass's maker, in the journal).
 - Rewind forgets the past when the floor changes or a boss room locks or opens. Hours don't come back where health doesn't.

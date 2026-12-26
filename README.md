@@ -148,9 +148,12 @@ talentos y tres habilidades de armadura. La subclase se elige tras vencer al jef
   acero oscuro del Minutero se enciende en azul y el reloj de tus efectos se pone dorado.
 - Cualquier otra arma pega un 25 % más fuerte, pero dura unos 40 golpes y no se repara. Al deshacerse deja **arena**, y mucha más si
   tenía mejoras. Romperla antes de tiempo da la mitad.
-- Al **lanzar** un arma atraviesas a los enemigos en línea y apareces donde se detiene, hasta a 6 casillas. La gasta mucho; con el
-  Minutero cuesta 2 horas. Con «Solo lanzar» se lanza sin seguirla.
-- **Lentitud** cuesta 3 horas y **Rebobinar**, 8: vuelves adonde estabas hace 5 turnos, con hasta media vida recuperada.
+- Al **lanzar** un arma atraviesas a los enemigos en línea y apareces donde se detiene, hasta a 6 casillas: te
+  deshaces en arena dorada y te vuelves a formar allí. El arma se gasta mucho; con el Minutero cuesta 2 horas. Con «Solo lanzar» se lanza sin seguirla.
+- **Nunca da golpes críticos**, con ningún arma: no cree en la suerte, se labra su propia hora. Sí puede atacar por sorpresa. La
+  _Hacha de Thonoth_ y el último rango de la maestría de puños no le dan su golpe extra.
+- **Lentitud** cuesta 3 horas y **Rebobinar**, 8: vuelves adonde estabas hace 5 turnos, con hasta media vida recuperada
+  y la arena corriendo hacia atrás.
 - La arena devuelve horas, da cuerda al Minutero (+1 cada 8 niveles) y llena o mejora el reloj de arena del tiempo. Si la mazmorra no
   te da ninguno, puedes construirlo. Mientras el tiempo está parado, tus golpes no lo ponen en marcha y todos son tacs.
 
@@ -869,7 +872,7 @@ minijefe.
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/DwarvenWall.png" alt="Muralla enana" width="48"><b>Muralla enana</b><br>Cada golpe que recibes hace 2 de daño menos.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/ThonothsAxe.png" alt="Hacha de Thonoth" width="48"><b>Hacha de Thonoth</b><br>Uno de cada cinco golpes hace el doble de daño.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/ThonothsAxe.png" alt="Hacha de Thonoth" width="48"><b>Hacha de Thonoth</b><br>Uno de cada cinco golpes hace el doble de daño, salvo en manos del Cronomante.</td>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/objetos/LorsionsGreataxe.png" alt="Gran hacha de Lorsion" width="48"><b>Gran hacha de Lorsion</b><br>Cada golpe que recibes hace más fuerte el siguiente tuyo.</td>
 </tr>
 <tr>

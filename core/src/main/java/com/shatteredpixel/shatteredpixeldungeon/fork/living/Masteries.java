@@ -8,6 +8,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Daze;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.fork.classes.time.Hours;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.items.KindOfWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
@@ -99,7 +100,8 @@ public class Masteries {
 	}
 
 	public static String bonus( Family f, int rank ){
-		return Messages.get(Masteries.class, rank == 1 ? "rank_1" : rank == 2 ? "rank_2" : f.name().toLowerCase() + "_3");
+		return Messages.get(Masteries.class, rank == 1 ? "rank_1" : rank == 2 ? "rank_2" : f.name().toLowerCase() + "_3")
+				+ (rank == 3 && f == Family.FISTS ? Hours.noCrit() : "");
 	}
 
 	//Hero.attackSkill
@@ -127,7 +129,7 @@ public class Masteries {
 				if (!Dungeon.level.adjacent(hero.pos, enemy.pos)) multi += 0.15f;
 				break;
 			case FISTS:
-				if (Random.Int(8) == 0) multi += 0.5f;
+				if (Hours.canCrit(hero) && Random.Int(8) == 0) multi += 0.5f;
 				break;
 			case WHIPS:
 			case RANGED:

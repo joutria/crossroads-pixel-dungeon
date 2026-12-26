@@ -25,62 +25,115 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.skills;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
-import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIcon;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ItemButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.shatteredpixel.shatteredpixeldungeon.windows.IconTitle;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndUseItem;
+import com.watabou.noosa.ColorBlock;
 
-/** The abilities the hero knows, one row each. A row opens the ability with its Use and Quickslot buttons. */
+import java.util.ArrayList;
+
+/**
+ * Everything the hero knows, in the same three parts and with the same row whatever it is: the icon opens its description
+ * and the quickslot choice, then its name and how it is doing, and on the right the button that uses it or turns it on or
+ * off. Those that always work come last and have no button.
+ */
 public class WndSkills extends Window {
 
-	private static final int WIDTH = 120, ROW = 20, GAP = 2;
+	private static final int WIDTH_P = 126, WIDTH_L = 160;
+	private static final int ROW = 22, GAP = 2, BTN = 42;
 
-	public WndSkills( Skills skills ){
+	private final int width = PixelScene.landscape() ? WIDTH_L : WIDTH_P;
+
+	public WndSkills(){
 		super();
 
-		IconTitle title = new IconTitle(new BuffIcon(skills, true), Messages.titleCase(skills.name()));
-		title.setRect(0, 0, WIDTH, 0);
+		IconTitle title = new IconTitle(SkillsIndicator.icon(), Messages.titleCase(Messages.get(Skills.class, "name")));
+		title.setRect(0, 0, width, 0);
 		add(title);
 
-		RenderedTextBlock text = PixelScene.renderTextBlock(Messages.get(WndSkills.class, "text"), 6);
-		text.maxWidth(WIDTH);
-		text.setPos(0, title.bottom() + GAP*2);
-		add(text);
-
-		float y = text.bottom() + GAP*2;
-		for (final Skill skill : skills.known()){
-			ItemButton icon = new ItemButton(){
-				@Override
-				protected void onClick(){
-					open(skill);
-				}
-			};
-			icon.item(skill);
-			icon.setRect(0, y, ROW, ROW);
-			add(icon);
-
-			RedButton name = new RedButton(Messages.titleCase(skill.name()), 8){
-				@Override
-				protected void onClick(){
-					open(skill);
-				}
-			};
-			name.setRect(ROW + GAP, y, WIDTH - ROW - GAP, ROW);
-			add(name);
-			y += ROW + GAP;
+		float y = title.bottom() + GAP;
+		for (Skill.Kind kind : Skill.Kind.values()){
+			ArrayList<Skill> some = new ArrayList<>();
+			for (Skill s : Skills.of(Dungeon.hero)) if (s.kind() == kind) some.add(s);
+			if (some.isEmpty()) continue;
+			y = header(kind, y + GAP);
+			for (Skill s : some) y = row(s, y) + GAP;
 		}
 
-		resize(WIDTH, (int) y);
+		resize(width, (int) Math.ceil(y - GAP));
 	}
 
-	private void open( Skill skill ){
-		if (Dungeon.hero == null || !Dungeon.hero.isAlive()) return;
-		GameScene.show(new WndUseItem(this, skill));
+	private float header( Skill.Kind kind, float y ){
+		RenderedTextBlock text = PixelScene.renderTextBlock(Messages.get(WndSkills.class, "kind_" + kind.name().toLowerCase(java.util.Locale.ENGLISH)), 7);
+		text.hardlight(TITLE_COLOR);
+		text.maxWidth(width);
+		text.setPos(0, y);
+		PixelScene.align(text);
+		add(text);
+		ColorBlock line = new ColorBlock(width, 1, 0xFF222222);
+		line.y = text.bottom() + 1;
+		add(line);
+		return line.y + 1 + GAP;
+	}
+
+	private float row( final Skill skill, float y ){
+		boolean button = skill.kind() != Skill.Kind.PASSIVE;
+		float left = ROW + GAP, room = width - left - (button ? BTN + GAP : 0);
+
+		RenderedTextBlock name = PixelScene.renderTextBlock(Messages.titleCase(skill.name()), 7);
+		name.maxWidth((int) room);
+		add(name);
+
+		String how = skill.state();
+		int slot = Dungeon.quickslot.getSlot(skill);
+		if (button && slot >= 0) how += "\n" + Messages.get(WndSkills.class, "in_slot", slot + 1);
+		RenderedTextBlock state = PixelScene.renderTextBlock(how, 6);
+		state.maxWidth((int) room);
+		state.hardlight(skill.kind() == Skill.Kind.TOGGLE && skill.isOn() ? 0x44FF44 : !button || skill.ready() ? 0xCCCCCC : 0x999999);
+		add(state);
+
+		float text = name.height() + GAP + state.height();
+		float height = Math.max(ROW, text);
+		name.setPos(left, y + (height - text) / 2f);
+		PixelScene.align(name);
+		state.setPos(left, name.bottom() + GAP);
+		PixelScene.align(state);
+
+		ItemButton icon = new ItemButton(){
+			@Override
+			protected void onClick(){
+				if (alive()) GameScene.show(new WndUseItem(WndSkills.this, skill));
+			}
+		};
+		icon.item(skill);
+		icon.setRect(0, y + (height - ROW) / 2f, ROW, ROW);
+		add(icon);
+
+		if (button){
+			RedButton use = new RedButton(Messages.get(WndSkills.class, skill.kind() == Skill.Kind.ACTIVE ? "use" : skill.isOn() ? "off" : "on"), 7){
+				@Override
+				protected void onClick(){
+					hide();
+					if (alive()) skill.execute(Dungeon.hero, Skill.AC_USE);
+				}
+			};
+			//it is only dimmed: pressing it says what is missing
+			if (!skill.ready()) use.textColor(0x888888);
+			use.setRect(width - BTN, icon.top(), BTN, ROW);
+			add(use);
+		}
+		return y + height;
+	}
+
+	private static boolean alive(){
+		Hero hero = Dungeon.hero;
+		return hero != null && hero.isAlive() && hero.ready;
 	}
 }

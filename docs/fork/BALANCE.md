@@ -30,6 +30,36 @@ No gems, allies, talents, potions, spells or bosses, so real runs are easier tha
 The cause: each extra region gives 3 upgrade scrolls, 2 strength potions and its experience, but shares its depth with the
 SPD region after it. On floor 21 the hero had 12 upgrades against enemies SPD expects you to meet with 6.
 
+## Bosses, measured 2026-12-25
+
+Whole fights played turn by turn on the boss's own floor, 30 of each, with the same hero. They come from a simulation, not
+from players: the hero only walks up and hits, never dodges, heals or uses an item, and never dies. So the numbers are much
+higher than in a real fight and only serve to compare. Median of the health lost, in % of the hero's:
+
+| Floor | Boss | Bonus | Before | After | SPD hero, same depth |
+|---|---|---|---|---|---|
+| 5 | Goo | none | 118% | 118% | 113% |
+| 10 | Spider Queen | none | 205% | 205% | 113% (Tengu) |
+| 15 | Tengu | 35% | 58% | 109% | 113% |
+| 20 | Primal Golem | 25% | 67% | 173% | 262% (DM-300) |
+| 25 | DM-300 | 30% | 144% | 270% | 262% |
+| 30 | Ice Guardian | 40% | 10% | 143% | 3383% (King) |
+| 35 | King of Dwarves | 40% | 1135% | 1144% | 3383% |
+| 40 | Lich | 30% | 67% | 143% | 1474% (Yog) |
+| 45 | Yog-Dzewa | 50% | 511% | 931% | 1474% |
+| 50 | Yog's Heart | 10% | 175% | 252% | 1474% (Yog) |
+
+("Before" is from 12 fights each, except floors 5 and 10, which did not change.)
+
+- SPD's last bosses cost this hero so much because the hero ignores their arenas and their helpers. That is why the new
+  regions' bosses, which have neither, aim at more than one full health bar instead of at SPD's number.
+- The King hardly moved: nearly all his damage comes from his court, which RegionStrength already made stronger. His bonus
+  shows in his health.
+- The rivals and the old bosses of the Chronicler's mirrors share the bonus of their floor. Before and after: Diamond Knight
+  29% and 133%, Dwarf General 27% and 113%, Cerberus 18% and 171%. The Yog of old was not measured.
+- Bosses' special attacks from SPD (bombs, gas, beams) keep their damage; their blows, health, accuracy, evasion and armour grow.
+- To look at with real runs: the Spider Queen's poison piles up, and she costs twice what Tengu does in SPD at that depth.
+
 ## The run log
 
 ```

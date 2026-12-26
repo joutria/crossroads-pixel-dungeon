@@ -268,7 +268,7 @@ public class Nods {
 	}
 
 	//------------------------------------------------------------------
-	// what the hero carries, looked at once a turn so that the hooks below are only a number
+	// what the hero carries and knows, looked at once a turn so that the hooks below are only a number
 
 	static int rope, cacao;
 	static boolean dongfus, ochre;
@@ -277,11 +277,13 @@ public class Nods {
 		int r = 0, c = 0;
 		boolean d = false, o = false;
 		for (Item i : hero.belongings.backpack.items.toArray(new Item[0])){
-			if (i instanceof NodRelics.Rope) r |= ((NodRelics.Rope) i).strands();
-			else if (i instanceof NodRelics.Cacao) c = Math.max(c, ((NodRelics.Cacao) i).pieces());
-			else if (i instanceof NodRelics.Dongfus) d = true;
-			else if (i instanceof NodRelics.Ochre) o = true;
 			if (tick && i instanceof Ticking) ((Ticking) i).tick(hero);
+		}
+		for (Skill s : Skills.of(hero)){
+			if (s instanceof NodRelics.Rope) r = ((NodRelics.Rope) s).strands();
+			else if (s instanceof NodRelics.Cacao) c = ((NodRelics.Cacao) s).pieces();
+			else if (s instanceof NodRelics.Dongfus) d = true;
+			else if (s instanceof NodRelics.Ochre) o = true;
 		}
 		if (tick && hero.belongings.weapon instanceof Ticking) ((Ticking) hero.belongings.weapon).tick(hero);
 		rope = r;
@@ -399,7 +401,7 @@ public class Nods {
 		NodRooms.mobDied(mob);
 		if (Char.hasProp(mob, Char.Property.BOSS)) NodItems.Cannon.bossDied();
 		if (Dungeon.hero != null){
-			NodItems.Gfb gun = Dungeon.hero.belongings.getItem(NodItems.Gfb.class);
+			NodItems.Gfb gun = Skills.get(Dungeon.hero, NodItems.Gfb.class);
 			if (gun != null) gun.kill();
 		}
 	}

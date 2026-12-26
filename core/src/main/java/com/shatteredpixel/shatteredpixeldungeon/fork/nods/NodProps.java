@@ -359,7 +359,7 @@ public class NodProps {
 
 		void rest(){
 			Hero hero = Dungeon.hero;
-			NodItems.Flask flask = hero.belongings.getItem(NodItems.Flask.class);
+			NodItems.Flask flask = com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skills.get(hero, NodItems.Flask.class);
 			if (flask == null || !flask.refill()){
 				GLog.w(txt("full"));
 				return;

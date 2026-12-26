@@ -41,8 +41,9 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RivalArena;
 import com.shatteredpixel.shatteredpixeldungeon.levels.traps.Trap;
 import com.watabou.utils.PathFinder;
 import com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RivalBoss;
-import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
-import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.fork.skills.PassiveSkill;
+import com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skill;
+import com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skills;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
@@ -55,31 +56,8 @@ import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
 
-/** Keepsakes: they work from the backpack. Nods.look finds out once a turn which ones the hero carries. */
+/** Lasting prizes: abilities the hero has, not items (fork/skills). Nods.look finds out once a turn which ones. */
 public class NodRelics {
-
-	static abstract class Keepsake extends Item {
-
-		{
-			unique = true;
-			bones = false;
-		}
-
-		@Override
-		public boolean isUpgradable(){
-			return false;
-		}
-
-		@Override
-		public boolean isIdentified(){
-			return true;
-		}
-
-		@Override
-		public int value(){
-			return 0;
-		}
-	}
 
 	private static int quiet = 0, beat = 0;
 
@@ -128,12 +106,17 @@ public class NodRelics {
 	//------------------------------------------------------------------
 
 	/** More health, and a shield as thick as the crowd around you. */
-	public static class Dongfus extends Keepsake {
+	public static class Dongfus extends PassiveSkill {
 
 		public static final float HEALTH = 0.12f, SHIELD = 0.03f;
 		static final int EVERY = 5;
 
 		{ image = ItemSpriteSheet.NOD_DONGFUS; }
+
+		@Override
+		public String state(){
+			return Messages.get(this, "brief");
+		}
 
 		static void guard( Hero hero ){
 			int near = 0;
@@ -150,7 +133,7 @@ public class NodRelics {
 	//------------------------------------------------------------------
 
 	/** Three golden ropes, one for each virtue. Together they are worth double. */
-	public static class Rope extends Keepsake {
+	public static class Rope extends PassiveSkill {
 
 		public static final int POWER = 1, WISDOM = 2, COURAGE = 4, ALL = 7;
 		public static final float SHARE = 0.08f;
@@ -178,15 +161,9 @@ public class NodRelics {
 		static void strand( int strand ){
 			if (!Nods.on() || Dungeon.hero == null || (won() & strand) != 0) return;
 			ForkQuests.set("rope_strands", won() | strand);
-			Rope rope = Dungeon.hero.belongings.getItem(Rope.class);
-			boolean had = rope != null;
-			if (!had) rope = new Rope();
+			Rope rope = new Rope();
 			rope.strands = won();
-			if (!had && !rope.collect(Dungeon.hero.belongings.backpack)){
-				Heap h = Dungeon.level.drop(rope, Dungeon.hero.pos);
-				if (h.sprite != null) h.sprite.drop();
-			}
-			updateQuickslot();
+			Skills.learn(Dungeon.hero, rope);
 			GLog.p(Messages.get(Rope.class, "strand_" + strand));
 			Sample.INSTANCE.play(Assets.Sounds.MASTERY);
 			if (won() != ALL) return;
@@ -211,6 +188,21 @@ public class NodRelics {
 			if (!healed || ForkQuests.get(key) > 0 || (won() & POWER) != 0) return;
 			ForkQuests.set(key, 1);
 			GLog.w(Messages.get(Rope.class, "healed"));
+		}
+
+		@Override
+		protected void absorb( Skill other ){
+			strands |= ((Rope) other).strands;
+		}
+
+		@Override
+		public String state(){
+			if (strands == ALL) return Messages.get(this, "brief_whole", Math.round(200 * SHARE));
+			StringBuilder s = new StringBuilder();
+			for (int i : new int[]{ POWER, WISDOM, COURAGE }){
+				if ((strands & i) != 0) s.append(s.length() > 0 ? ", " : "").append(Messages.get(this, "brief_" + i, Math.round(100 * SHARE)));
+			}
+			return s.toString();
 		}
 
 		@Override
@@ -254,7 +246,7 @@ public class NodRelics {
 	//------------------------------------------------------------------
 
 	/** Up to seven pieces, each won in a race. With all of them, a golden form once a floor. */
-	public static class Cacao extends NodItems.Gadget {
+	public static class Cacao extends Skill {
 
 		public static final int ALL = 7;
 		public static final float SPEED = 0.02f;
@@ -279,15 +271,13 @@ public class NodRelics {
 
 		static void piece( Hero hero ){
 			ForkQuests.add("cacao_won", 1);
-			Cacao c = hero.belongings.getItem(Cacao.class);
-			if (c == null){
-				c = new Cacao();
-				if (!c.collect(hero.belongings.backpack)) Dungeon.level.drop(c, hero.pos).sprite.drop();
-			}
+			Cacao c = new Cacao();
 			c.pieces = won();
-			updateQuickslot();
+			Skills.learn(hero, c);
 			GLog.p(Messages.get(Cacao.class, "piece", won(), ALL));
 			if (won() < ALL) return;
+			//only now it has a button
+			Skills.toFreeSlot(Skills.get(hero, Cacao.class));
 			GLog.p(Messages.get(Cacao.class, "whole"));
 			Nods.won(Nods.Nod.CACAO);
 		}
@@ -296,10 +286,32 @@ public class NodRelics {
 			return 10 * ForkRegions.displayDepth();
 		}
 
+		//the speed always works; the golden form is a button, once they are all there
+		@Override
+		public Kind kind(){
+			return pieces >= ALL ? Kind.ACTIVE : Kind.PASSIVE;
+		}
+
+		@Override
+		protected void absorb( Skill other ){
+			pieces = Math.max(pieces, ((Cacao) other).pieces);
+		}
+
+		@Override
+		public boolean ready(){
+			return !usedHere() && Dungeon.gold >= price();
+		}
+
+		@Override
+		public String state(){
+			if (pieces < ALL) return Messages.get(this, "brief", Math.round(100 * SPEED * pieces), pieces, ALL);
+			if (usedHere()) return Messages.get(Skill.class, "state_floor");
+			return Messages.get(this, "state", price());
+		}
+
 		@Override
 		protected void use( Hero hero ){
-			if (pieces < ALL) GLog.w(Messages.get(this, "missing", ALL - pieces));
-			else if (usedHere()) return;
+			if (usedHere()) GLog.w(Messages.get(Skill.class, "once"));
 			else if (Dungeon.gold < price()) GLog.w(Messages.get(this, "poor", price()));
 			else {
 				Dungeon.gold -= price();
@@ -482,13 +494,18 @@ public class NodRelics {
 	//------------------------------------------------------------------
 
 	/** One action in six is free. For whoever has beaten 45 kinds of enemy in this run. */
-	public static class Ochre extends Keepsake {
+	public static class Ochre extends PassiveSkill {
 
 		public static final int SPECIES = 45, EVERY = 6;
 
 		private static int actions = 0;
 
 		{ image = ItemSpriteSheet.NOD_OCHRE; }
+
+		@Override
+		public String state(){
+			return Messages.get(this, "brief");
+		}
 
 		static int species(){
 			return ForkQuests.get("ochre_species");

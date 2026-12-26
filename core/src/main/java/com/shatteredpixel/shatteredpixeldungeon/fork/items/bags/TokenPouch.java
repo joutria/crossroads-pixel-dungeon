@@ -59,8 +59,7 @@ public class TokenPouch extends Bag {
 
 	public static boolean holds( Item item ){
 		return item instanceof Relic || item instanceof Gem || item instanceof EnchantEssence
-				|| item instanceof EchoShard || item instanceof DarkGold || item instanceof DwarfToken
-				|| item instanceof com.shatteredpixel.shatteredpixeldungeon.fork.personal.Keepsake;
+				|| item instanceof EchoShard || item instanceof DarkGold || item instanceof DwarfToken;
 	}
 
 	@Override

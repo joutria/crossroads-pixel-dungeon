@@ -54,6 +54,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.hero.CombatStyle;
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.Pressure;
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.PressureBar;
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.StyleIndicator;
+import com.shatteredpixel.shatteredpixeldungeon.fork.skills.SkillsIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.bags.TokenPouch;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.SummonStaff;
@@ -83,6 +84,7 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.ChangesScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
+import com.shatteredpixel.shatteredpixeldungeon.ui.Tag;
 import com.shatteredpixel.shatteredpixeldungeon.ui.QuickRecipe;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton;
@@ -139,9 +141,16 @@ public class ForkUi {
 		return PressureBar.shift(large);
 	}
 
-	//GameScene.layoutTags: combat styles
+	//GameScene.layoutTags: combat styles and abilities
 	public static float placeStyleTag( float left, float bottom, float width, boolean flipped ){
-		return StyleIndicator.place(left, bottom, width, flipped);
+		float style = StyleIndicator.place(left, bottom, width, flipped);
+		return SkillsIndicator.place(left, style, width, flipped);
+	}
+
+	//GameScene.layoutTags: the messages leave room for the abilities tag when it is beside the other one
+	public static void fitLog( Component log, float y, boolean tagsOnLeft ){
+		if (!SkillsIndicator.beside()) return;
+		log.setRect(log.left() + (tagsOnLeft ? Tag.SIZE : 0), y, log.width() - Tag.SIZE, 0);
 	}
 
 	//StatusPane
@@ -151,14 +160,6 @@ public class ForkUi {
 
 	public static float hudTextScale(){
 		return HudText.scale();
-	}
-
-	//BuffIndicator and WndHero: the abilities icon opens the list of abilities, any other buff its description
-	public static Window buffWindow( Buff buff ){
-		if (buff instanceof com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skills){
-			return new com.shatteredpixel.shatteredpixeldungeon.fork.skills.WndSkills((com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skills) buff);
-		}
-		return new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoBuff(buff);
 	}
 
 	//BuffIndicator: has its own meter
@@ -328,11 +329,14 @@ public class ForkUi {
 		return large ? 0 : PressureBar.shift(false);
 	}
 
-	//GameScene.create: combat styles
+	//GameScene.create: combat styles and abilities
 	public static void addStyleTag( Group scene, Camera camera ){
 		StyleIndicator style = new StyleIndicator();
 		style.camera = camera;
 		scene.add(style);
+		SkillsIndicator skills = new SkillsIndicator();
+		skills.camera = camera;
+		scene.add(skills);
 	}
 
 	//GameScene.addBlobSprite: puddles and ice lie on the floor, under creatures and items. False for the rest

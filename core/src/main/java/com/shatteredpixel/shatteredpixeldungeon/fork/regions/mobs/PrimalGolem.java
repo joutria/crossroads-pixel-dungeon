@@ -10,7 +10,6 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
-import com.watabou.utils.Random;
 
 /**
  * Boss of the Earthen Deep. Slow and armoured. Every few turns it stomps: everything
@@ -45,7 +44,7 @@ public class PrimalGolem extends RegionBoss {
 		PixelScene.shake(3, 0.5f);
 		for (Char ch : Actor.chars()){
 			if (ch != this && ch.alignment != alignment && Dungeon.level.distance(pos, ch.pos) <= 2){
-				ch.damage(Random.NormalIntRange(8, 16), this);
+				ch.damage(zapDamage(8, 16), this);
 				if (ch.isAlive()) Buff.prolong(ch, Cripple.class, 4f);
 				if (Dungeon.level.heroFOV[ch.pos]) CellEmitter.get(ch.pos).burst(Speck.factory(Speck.ROCK), 4);
 				if (ch == Dungeon.hero && !ch.isAlive()){

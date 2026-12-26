@@ -24,6 +24,8 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods;
 
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skill;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff;
@@ -31,7 +33,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
-import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
@@ -41,31 +42,22 @@ import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.audio.Sample;
-import java.util.ArrayList;
 
 /** The Rat King's crown: once he has won his crown, he picks here which subclass power he wears. */
-public class RoyalCrown extends Item {
-
-	public static final String AC_WEAR = "WEAR_POWER";
+public class RoyalCrown extends Skill {
 
 	{
 		image = ItemSpriteSheet.FORK_ROYAL_CROWN;
-		defaultAction = AC_WEAR;
-		unique = true;
-		bones = false;
 	}
 
 	@Override
-	public ArrayList<String> actions( Hero hero ){
-		ArrayList<String> actions = super.actions(hero);
-		actions.add(AC_WEAR);
-		return actions;
+	public boolean ready(){
+		Hero hero = Dungeon.hero;
+		return hero != null && hero.subClass != HeroSubClass.NONE && hero.buff(Settling.class) == null;
 	}
 
 	@Override
-	public void execute( Hero hero, String action ){
-		super.execute(hero, action);
-		if (!action.equals(AC_WEAR)) return;
+	protected void use( Hero hero ){
 		if (hero.heroClass != HeroClass.RAT_KING || hero.subClass == HeroSubClass.NONE){
 			GLog.w(Messages.get(this, "not_yet"));
 		} else if (hero.buff(Settling.class) != null){
@@ -114,16 +106,6 @@ public class RoyalCrown extends Item {
 		}
 		Sample.INSTANCE.play(Assets.Sounds.MASTERY);
 		hero.spendAndNext(1f);
-	}
-
-	@Override
-	public boolean isUpgradable(){
-		return false;
-	}
-
-	@Override
-	public boolean isIdentified(){
-		return true;
 	}
 
 	public static class Settling extends FlavourBuff {

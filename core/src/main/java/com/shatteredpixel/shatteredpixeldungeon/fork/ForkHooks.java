@@ -629,7 +629,9 @@ public class ForkHooks {
 	}
 
 	//Dungeon.loadGame, once there is a hero: a scroll or potion whose choice was never made
+	//and the abilities that were items in a pouch
 	public static void heroLoaded(){
+		com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skills.adopt(Dungeon.hero);
 		PendingUse.giveBack();
 	}
 

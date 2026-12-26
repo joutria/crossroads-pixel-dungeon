@@ -31,7 +31,6 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Button;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
-import com.shatteredpixel.shatteredpixeldungeon.windows.WndTitledMessage;
 
 /** What the current room asks for, always on screen. Tap it to read the whole explanation again. */
 public class TutorialBanner extends Button {
@@ -95,6 +94,6 @@ public class TutorialBanner extends Button {
 	@Override
 	protected void onClick(){
 		TutorialLevel level = Tutorial.level();
-		if (level != null) GameScene.show(new WndTitledMessage(Tutorial.icon(), level.title(), level.explanation()));
+		if (level != null) GameScene.show(new WndLesson(level.key(""), level.title(), level.explanation()));
 	}
 }

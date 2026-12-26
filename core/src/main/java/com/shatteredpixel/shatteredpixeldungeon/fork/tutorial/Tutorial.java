@@ -33,6 +33,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Fire;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hunger;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.watabou.noosa.Game;
@@ -169,6 +170,13 @@ public class Tutorial {
 		if (level != null) level.ordered();
 	}
 
+	//Chasm.heroJump: the chasm is only there to throw things over it
+	public static boolean noJump(){
+		if (!in()) return false;
+		GLog.w(Messages.get(Tutorial.class, "chasm_desc"));
+		return true;
+	}
+
 	//Hero.die: back to the start of the room instead
 	public static boolean saved( Hero hero ){
 		TutorialLevel level = level();
@@ -177,6 +185,8 @@ public class Tutorial {
 		hero.HP = hero.HT;
 		PotionOfHealing.cure(hero);
 		Buff.detach(hero, Burning.class);
+		Hunger hunger = hero.buff(Hunger.class);
+		if (hunger != null && hunger.isStarving()) hunger.satisfy(Hunger.HUNGRY);
 		Blob fire = level.blobs.get(Fire.class);
 		if (fire != null) fire.fullyClear();
 		level.restartRoom();
@@ -237,6 +247,7 @@ public class Tutorial {
 
 	//nothing of it is kept but the badge
 	static void leave(){
+		RetryButton.forget();
 		Dungeon.deleteGame(GamesInProgress.curSlot, true);
 		Dungeon.hero = null;
 		GamesInProgress.selectedClass = null;
@@ -244,11 +255,11 @@ public class Tutorial {
 		ShatteredPixelDungeon.switchScene(HeroSelectScene.class);
 	}
 
-	static void tell( final String title, final String text ){
+	static void tell( final String key, final String title, final String text ){
 		Game.runOnRenderThread(new Callback(){
 			@Override
 			public void call(){
-				if (ShatteredPixelDungeon.scene() instanceof GameScene) GameScene.show(new WndTitledMessage(icon(), title, text));
+				if (ShatteredPixelDungeon.scene() instanceof GameScene) GameScene.show(new WndLesson(key, title, text));
 			}
 		});
 	}

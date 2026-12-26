@@ -33,6 +33,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Fire;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hunger;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Gnoll;
@@ -103,6 +104,8 @@ public class TutorialLevel extends Level {
 	private boolean flag = false;     //examined, ordered
 	private boolean guards = false;   //the captive's jailers have come
 	private int oil = 0;              //cells of oil at first
+	private int kept = -1;            //the room that the retry button goes back to the start of
+	private boolean whole = false;    //it has been seen from its start by a version with that button
 
 	{
 		color1 = 0x48763c;
@@ -173,7 +176,8 @@ public class TutorialLevel extends Level {
 	}
 
 	private int gift( int r ){
-		return at(MID, middle(r));
+		//on the hero's side of the chasm
+		return at(MID, is(2, OIL) && r == OIL ? gateRow(r) + 6 : middle(r));
 	}
 
 	@Override
@@ -207,6 +211,7 @@ public class TutorialLevel extends Level {
 			corners(GEM, Terrain.PEDESTAL);
 			Painter.fill(this, 1, middle(CAPTIVE) - 1, 2, 3, Terrain.GRASS);
 			map[at(MID, gateRow(POT) + 2)] = Terrain.ALCHEMY;
+			chasm();
 			corners(GUARDIAN, Terrain.STATUE);
 			Painter.fill(this, 1, middle(GUARDIAN), 3, 4, Terrain.WATER);
 		}
@@ -221,6 +226,32 @@ public class TutorialLevel extends Level {
 		transitions.add(new LevelTransition(this, out, LevelTransition.Type.REGULAR_EXIT,
 				floor() + 1, Tutorial.BRANCH, LevelTransition.Type.REGULAR_ENTRANCE));
 		return true;
+	}
+
+	//between the hero and the rats on the oil. A bridge crosses it once the oil has burned
+	private void chasm(){
+		Painter.fill(this, 1, gateRow(OIL) + 4, W - 2, 2, Terrain.CHASM);
+	}
+
+	private void bridge(){
+		boolean laid = false;
+		for (int y = 4; y <= 5; y++){
+			int cell = at(MID, gateRow(OIL) + y);
+			if (map[cell] != Terrain.CHASM) continue;
+			set(cell, Terrain.EMPTY_SP);
+			GameScene.updateMap(cell);
+			laid = true;
+		}
+		if (!laid) return;
+		Dungeon.observe();
+		Sample.INSTANCE.play(Assets.Sounds.UNLOCK);
+		GLog.p(text("bridge"));
+	}
+
+	//nobody can fall into the chasm (Tutorial.noJump), and what falls short lands on the hero's side instead of being lost
+	@Override
+	public Heap drop( Item item, int cell ){
+		return super.drop(item, map[cell] == Terrain.CHASM ? free(at(cell % W, gateRow(OIL) + 6)) : cell);
 	}
 
 	private void corners( int r, int terrain ){
@@ -244,9 +275,28 @@ public class TutorialLevel extends Level {
 		captive.pos = at(MID, middle(CAPTIVE));
 		Captive.shackle(captive);
 		mobs.add(captive);
-		for (int x = -1; x <= 1; x++) sleeper(new Rat(), at(MID + 2*x, gateRow(OIL) + 2));
+		for (int x = -1; x <= 1; x++) sleeper(new Sleeper(), at(MID + 2*x, gateRow(OIL) + 2));
 		Guardian guardian = new Guardian();
 		sleeper(guardian, at(MID, gateRow(GUARDIAN) + 3));
+	}
+
+	//the rats on the oil: only fire or a blow wakes them up, so there is all the time in the world to aim
+	public static class Sleeper extends Rat {
+
+		@Override
+		protected boolean act(){
+			if (state == SLEEPING && buff(Burning.class) == null){
+				enemySeen = false;
+				spend(TICK);
+				return true;
+			}
+			return super.act();
+		}
+
+		@Override
+		public void beckon( int cell ){
+			if (state != SLEEPING) super.beckon(cell);
+		}
 	}
 
 	private void sleeper( Mob m, int cell ){
@@ -276,7 +326,26 @@ public class TutorialLevel extends Level {
 		drop(new PotionOfLiquidFlame().identify(), start(GUARDIAN) - W);
 		if (ForkSettings.on(ForkSettings.Feature.ELEMENT_COMBOS)){
 			for (int y = 1; y <= 3; y++) for (int x = MID - 3; x <= MID + 3; x++) pour(at(x, gateRow(OIL) + y));
-			for (int y = 0; y < 3; y++) for (int x = MID - 1; x <= MID + 1; x++) pour(at(x, middle(GUARDIAN) - 2 + y));
+			pourGuardianOil();
+		}
+	}
+
+	private void pourGuardianOil(){
+		if (!ForkSettings.on(ForkSettings.Feature.ELEMENT_COMBOS)) return;
+		Blob there = blobs.get(Oil.class);
+		for (int y = 0; y < 3; y++) for (int x = MID - 1; x <= MID + 1; x++){
+			int cell = at(x, middle(GUARDIAN) - 2 + y);
+			if (there == null || there.cur == null || there.cur[cell] == 0) pour(cell);
+		}
+	}
+
+	//floors made before there was a chasm, if the hero hasn't got there yet
+	private void addChasm(){
+		chasm();
+		buildFlagMaps();
+		for (Mob m : mobs.toArray(new Mob[0])) if (roomOf(m.pos) == OIL && m.state == m.SLEEPING && !(m instanceof Sleeper)){
+			mobs.remove(m);
+			sleeper(new Sleeper(), m.pos);
 		}
 	}
 
@@ -314,11 +383,65 @@ public class TutorialLevel extends Level {
 
 	// ---- the lessons ----
 
+	//RetryButton: a room is kept as soon as the hero can act in it
+	boolean toKeep(){
+		return told && whole && kept != room;
+	}
+
+	void keep(){
+		kept = room;
+	}
+
+	boolean isKept(){
+		return whole && kept == room;
+	}
+
+	//RetryButton: this floor made again, with the hero at the start of the same room and the ones before it done
+	void remake(){
+		Hero hero = Dungeon.hero;
+		Actor.fixTime();
+		Dungeon.level = null; //as in Dungeon.newLevel
+		Actor.clear();
+		TutorialLevel fresh = new TutorialLevel();
+		fresh.create();
+		fresh.room = room;
+		for (int r = 0; r < room; r++) fresh.map[gate(r)] = map[gate(r)] == Terrain.OPEN_DOOR ? Terrain.DOOR : map[gate(r)];
+		fresh.buildFlagMaps();
+		for (Heap h : fresh.heaps.valueList()) if (roomOf(h.pos) < room) fresh.heaps.remove(h.pos);
+		for (Mob m : fresh.mobs.toArray(new Mob[0])) if (roomOf(m.pos) < room) fresh.mobs.remove(m);
+
+		hero.pos = start(room);
+		hero.HP = hero.HT;
+		PotionOfHealing.cure(hero);
+		Buff.detach(hero, Burning.class);
+		Hunger hunger = hero.buff(Hunger.class);
+		if (hunger != null && hunger.isStarving()) hunger.satisfy(Hunger.HUNGRY);
+		//whoever was freed comes along, but not to the room where that is done
+		if (!is(2, CAPTIVE)){
+			int side = -1;
+			for (Mob m : mobs) if (m.isAlive() && m.alignment == Char.Alignment.ALLY){
+				m.pos = hero.pos + side;
+				fresh.mobs.add(m);
+				side = side < 0 ? -side : -side - 1;
+				if (side < -4) break;
+			}
+		}
+		//what the room asks for is still to be done
+		if (is(1, ARMORY)){
+			hero.belongings.weapon = null;
+			hero.belongings.armor = null;
+			Statistics.upgradesUsed = 0;
+		} else if (is(1, SUPPLIES)) Statistics.foodEaten = 0;
+		else if (is(2, POT)) Statistics.itemsCrafted = 0;
+		Dungeon.level = fresh;
+	}
+
 	boolean complete(){
 		return done && room == heights().length - 1;
 	}
 
-	private String key( String part ){
+	//of the room's texts and pictures
+	String key( String part ){
 		return "f" + floor() + "r" + room + (is(2, CAPTIVE) && second ? "b" : "") + part;
 	}
 
@@ -342,7 +465,7 @@ public class TutorialLevel extends Level {
 
 	void begin(){
 		if (told) return;
-		told = true;
+		told = whole = true;
 		Hero hero = Dungeon.hero;
 		if (is(1, FIGHT)){
 			//one of them has heard you
@@ -364,7 +487,7 @@ public class TutorialLevel extends Level {
 				BossHealthBar.assignBoss(m);
 			}
 		}
-		Tutorial.tell(title(), explanation());
+		Tutorial.tell(key(""), title(), explanation());
 	}
 
 	@Override
@@ -393,6 +516,7 @@ public class TutorialLevel extends Level {
 	void check(){
 		if (done || !told) return;
 		if (is(2, CAPTIVE)) captive();
+		if (is(2, OIL) && (enemies().isEmpty() || oilLeft() <= oil/2 && !burning())) bridge();
 		if (finished()) finish();
 		else restock();
 	}
@@ -413,7 +537,8 @@ public class TutorialLevel extends Level {
 			case GEM:       return !Gem.on() || socketed();
 			case CAPTIVE:   return guards && enemies().isEmpty();
 			case POT:       return Statistics.itemsCrafted > 0;
-			case OIL:       return enemies().isEmpty() && oilLeft() <= oil/2;
+			//however they died: one that wakes up may walk out of the oil
+			case OIL:       return enemies().isEmpty();
 			case GUARDIAN:  return enemies().isEmpty();
 		}
 		return false;
@@ -453,7 +578,7 @@ public class TutorialLevel extends Level {
 		if (!second && friend != null && AllyOrders.on()){
 			second = true;
 			friend.HP = friend.HT;
-			Tutorial.tell(title(), explanation());
+			Tutorial.tell(key(""), title(), explanation());
 			return;
 		}
 		//without a friend to command (nothing should kill it, but still) the fight is on
@@ -495,11 +620,11 @@ public class TutorialLevel extends Level {
 		GLog.i(text("again"), item.name());
 	}
 
-	//in the backpack or on the floor
+	//in the backpack or on the floor, up to this room: what waits in the next ones can't be reached yet
 	private int count( Class<? extends Item> cls ){
 		int n = 0;
 		for (Item i : Dungeon.hero.belongings) if (cls.isInstance(i)) n += i.quantity();
-		for (Heap h : heaps.valueList()) for (Item i : h.items) if (cls.isInstance(i)) n += i.quantity();
+		for (Heap h : heaps.valueList()) if (roomOf(h.pos) <= room) for (Item i : h.items) if (cls.isInstance(i)) n += i.quantity();
 		return n;
 	}
 
@@ -547,6 +672,12 @@ public class TutorialLevel extends Level {
 			if (!(m instanceof Dummy)) ScrollOfTeleportation.appear(m, free(at(m.pos % W, gateRow(room) + 2), m));
 		}
 		ScrollOfTeleportation.appear(Dungeon.hero, free(start(room), Dungeon.hero));
+		if (is(2, GUARDIAN)){
+			//what helps against it is there again for each attempt
+			pourGuardianOil();
+			give(new PotionOfLiquidFlame().identify(), 1);
+			give(new PotionOfHealing().identify(), 1);
+		}
 		Dungeon.observe();
 		GameScene.updateFog();
 	}
@@ -563,13 +694,14 @@ public class TutorialLevel extends Level {
 	@Override
 	public String tileDesc( int tile ){
 		if (tile == Terrain.CRYSTAL_DOOR) return text("gate_desc");
+		if (tile == Terrain.CHASM) return text("chasm_desc");
 		if (tile == Terrain.STATUE && floor() == 1) return text("statue_desc");
 		return super.tileDesc(tile);
 	}
 
 	// ---- saving ----
 
-	private static final String ROOM = "room", DONE = "done", TOLD = "told", SECOND = "second", FLAG = "flag", GUARDS = "guards", OIL_AT_FIRST = "oil";
+	private static final String ROOM = "room", DONE = "done", TOLD = "told", SECOND = "second", FLAG = "flag", GUARDS = "guards", OIL_AT_FIRST = "oil", KEPT = "kept", WHOLE = "whole";
 
 	@Override
 	public void storeInBundle( Bundle bundle ){
@@ -581,6 +713,8 @@ public class TutorialLevel extends Level {
 		bundle.put(FLAG, flag);
 		bundle.put(GUARDS, guards);
 		bundle.put(OIL_AT_FIRST, oil);
+		bundle.put(KEPT, kept);
+		bundle.put(WHOLE, whole);
 	}
 
 	@Override
@@ -593,5 +727,8 @@ public class TutorialLevel extends Level {
 		flag = bundle.getBoolean(FLAG);
 		guards = bundle.getBoolean(GUARDS);
 		oil = bundle.getInt(OIL_AT_FIRST);
+		kept = bundle.contains(KEPT) ? bundle.getInt(KEPT) : -1;
+		whole = bundle.getBoolean(WHOLE);
+		if (floor() == 2 && room < OIL && map[at(MID, gateRow(OIL) + 4)] != Terrain.CHASM) addChasm();
 	}
 }

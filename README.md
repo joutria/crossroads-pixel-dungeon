@@ -930,8 +930,20 @@ mensaje te da una pista, y el diario guarda lo que debes hacer. Puedes irte de c
 
 ### Habilidades aprendidas
 
-El grito Fus Ro Ya y las órdenes a tus aliados son habilidades, no objetos: no ocupan sitio en la mochila y no se pierden.
-Úsalas desde un acceso rápido o desde el icono de **habilidades**, entre tus efectos.
+<img align="right" hspace="8" src="docs/guia/pantallas/abilities.png" alt="El menú de habilidades, con las que se usan, las que se activan y las que siempre funcionan" width="26%">
+
+Lo que completas o aprendes para siempre no va en la mochila: es una **habilidad**. No ocupa sitio, no pesa y no se puede
+tirar ni perder. Toca el botón del **sol dorado**, al borde de la pantalla (tecla B en ordenador), para verlas todas:
+
+- **Se usan:** las órdenes a tus aliados, el grito Fus Ro Ya, el cañón Megamango, el GFB de 9 Mil, el Frasco de Estás, el
+  pase de impostor, la daga ceremonial, la corona del Rey Rata y la forma dorada del cacao. Muchas descansan después.
+- **Se activan y se apagan:** la linterna y el Dragón de Cinco Cabezotas. Siguen activadas hasta que las apagues.
+- **Siempre funcionan:** la tricuerda, las esmeraldas del cacao, los dos Dongfus y tu recuerdo de casa.
+
+Las que se usan o se activan caben en un acceso rápido. Toca el icono de una para leer qué hace. En una partida empezada, lo
+que llevabas en la mochila se convierte solo.
+
+<br clear="right">
 
 ### Bastones de invocación
 
@@ -1135,6 +1147,7 @@ azul en el suelo para que no los confundas con los salvajes.
 
 Cinco colgantes llaman a un pequeño dragón que crece contigo, obedece órdenes y tiene su propio árbol de habilidades. Aparecen
 desde el piso 5, y a veces los guarda un jefe. Si el dragón cae, su colgante lo llama de nuevo tras 250 turnos.
+Con los cinco fusionados, el dragón pasa a ser una habilidad que activas y apagas: si cae, vuelve solo al descansar.
 Cada colgante que encuentras hace más probable el siguiente.
 
 <table>
@@ -1220,7 +1233,7 @@ encuentras: hablan de ello, y lo que dicen cambia en cada visita, según a quié
 - **La misión personal:** cada uno de los 15 héroes tiene la suya, en tres etapas que empiezan a partir de los pisos 2, 11 y
   22. No va de matar: hay que encontrar cosas, compartir comida, aguantar, llegar a tiempo o responder a preguntas.
   Lo que averiguas queda escrito en el diario.
-- **El recuerdo de casa:** un objeto que ayuda más con cada etapa. Va en el bolso de tokens y no ocupa hueco.
+- **El recuerdo de casa:** un objeto que ayuda más con cada etapa. Es una habilidad: funciona sola y no ocupa hueco.
 - **El sueño:** al terminar la tercera etapa, el Amuleto te ofrece cumplir tu deseo. Si lo rechazas, el recuerdo llega a su
   máxima fuerza. Si lo aceptas, se rompe y te da 2 pergaminos de mejora.
 - **Dos finales:** usar el Amuleto abajo cumple tu deseo, a su manera. Subirlo a la superficie apaga el sueño, y cuenta
@@ -1295,7 +1308,7 @@ Cada pozo se reconoce por lo que lo rodea, y al examinarlo te dice cómo se usa:
 ### El piso cambia mientras lo recorres
 
 - **Clima:** a ratos hay humedad, aire seco o niebla.
-- **Día y noche:** de noche ves menos. Una linterna ayuda, pero te delata. Con el reloj de arena del tiempo lleno puedes gastar
+- **Día y noche:** de noche ves menos. La linterna, una habilidad que se activa y se apaga, ayuda, pero te delata. Con el reloj de arena del tiempo lleno puedes gastar
   toda su carga en traer el amanecer, que quema a los no muertos a la vista y despierta a todos, o el anochecer. Da hambre.
 - **Sucesos:** una manada de paso, un nido de plaga o un asalto a la tienda.
 - **Luz:** las antorchas y los rayos de sol te delatan y debilitan a los muertos vivientes.

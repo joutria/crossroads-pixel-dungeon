@@ -512,7 +512,7 @@ From ARranged, Cursed and Magic Ling Pixel Dungeon (GPL-3.0), rewritten for this
 - `VineRope`, `trinkets/ForkTrinkets` (15), `spells/` (Barricade, XRay, WeaponEvolution).
 - `gear/Parry`: button on every shield; stops 75% (50% with a slow or long weapon) and strikes back; 5 turns of rest. 8 shields. The shield stays up until the next action (`TargetActTriggerBuff`).
 - `wands/CursedWands` (6), `artifacts/cursed` (3), 5 more `fate/Uniques`, `DragonPendant` + `allies/Dragon` (uses AllyData).
-  The five pendants fuse into `DragonPendant.Five` (`Dragon.Kind.FIVE`, art in `custom/mods/dragon_five.png`); each one found adds 2% to the
+  The five pendants fuse into `DragonPendant.Five`, an ability (`Dragon.Kind.FIVE`, art in `custom/mods/dragon_five.png`); each one found adds 2% to the
   chance of the next (4% per floor at first).
 - `fork/temple`: `TempleLevel` (branch 8), floors 7-9 and 17-19 or the next new one; `Chambers` has 13 kinds; `TempleThread` always leads out.
 - `fork/rivals`: `RivalBoss` warns with red cells before strong blows; `RivalArena` is branch 8 at depths 5, 15, 20 and 25.
@@ -534,18 +534,24 @@ Items that wink at famous games, with our own names and drawings (never the orig
 - To add one: a line in `Nod`, its case in `NodRooms.place` (or a hook), its texts (`hint_`, `q_nod_`), and it shows in the dev menu and journal.
   A prize that is learnt rather than carried (the shout) extends `fork/skills/Skill`: `Nods.win` teaches it instead of dropping it.
 
-## Learned abilities (v2.2.1, Jose 2026-12-25: the shout "and similar" should be abilities, not items)
-Things the hero knows how to do, not things they carry: the Fus Ro Yah shout (`NodItems.WarCry`) and the orders to allies
-(`CommandWhistle`, which was a whistle). Fake gadgets, food and gear stay items.
-- `fork/skills/Skill` is still an `Item` so that a quickslot can hold it, but it never enters a bag: `collect()` teaches it
-  (`Skills.learn`) instead, so picking it up, a reward, the dev menu and old saves all end up in the same place. Its actions are only
-  Use and Quickslot; it has its own rest (`restAfterUse`, ticked by the buff) and is kept through a lost inventory.
-- `fork/skills/Skills` is the hero's buff that holds them for the run (revivePersists, saved with the hero, with their quickslot
-  positions, since buffs load outside `Belongings.bundleRestoring`). Its icon in the buff bar opens `WndSkills`
-  (`ForkUi.buffWindow`, hooks in `BuffIndicator` and `WndHero`). A new ability takes the first free quickslot. Not an heirloom.
+## Learned abilities (v2.2.1; kinds, button and most of the list since v2.4, Jose 2026-12-26)
+What is the hero's for good once completed is an ability, not an item. Food, gear, gadgets that can be lost, fed or spent (cardboard box,
+spellbooks), and Ilsa's compass (its price depends on carrying it) stay items.
+- `fork/skills/Skill.kind()`: `ACTIVE` (Use), `TOGGLE` (`isOn`, Turn on / Turn off) and `PASSIVE` (`PassiveSkill`, no buttons and no
+  quickslot). Active: `CommandWhistle`, `NodItems.WarCry/Cannon/Gfb/Flask/ImpostorPass`, `CeremonialDagger`, `RoyalCrown`, `NodRelics.Cacao`
+  once whole (passive before). Toggle: `Lantern`, `DragonPendant.Five`. Passive: `NodRelics.Rope/Dongfus/Ochre`, `Keepsake`.
+- It is still an `Item` so that a quickslot can hold it, but it never enters a bag: `collect()` teaches it (`Skills.learn`), so picking it
+  up, a reward, the dev menu and old saves all end up in the same place; learning it twice calls `absorb`. Rest: `restAfterUse`, `rested`;
+  once per floor: `useHere`, `usedHere`. `state()` is its line in the menu, `ready()` dims its button, `tick` runs each turn.
+- `fork/skills/Skills` is the hero's buff that holds them for the run (revivePersists, saved with their quickslot positions). It has no
+  buff icon. `SkillsIndicator` is the button at the edge of the screen (key B, `ForkUi.placeStyleTag`; beside the combat style's when the
+  screen is low, and `ForkUi.fitLog` narrows the messages then), hidden with no abilities. It opens `WndSkills`, one section per kind.
+- `fork/items/DragonBond`: the dragon's rest, level and tree, shared by the five pendants (items) and the fused one (ability).
 - Hook: `Belongings.contains` counts known abilities (`ForkHooks.knows`), so quickslots and `WndUseItem` accept them.
-- Old saves: the classes keep their names, so a v2.2 backpack with the shout or the whistle loads them as `Skill`s and
-  `Bag.restoreFromBundle -> Skill.collect` moves them to the abilities, with their rest and quickslot. Tested in `tools/checks` (`SkillsTest`).
+- Old saves: the classes keep their names, so `Bag.restoreFromBundle -> Skill.collect` moves them out of the backpack with their rest
+  and quickslot; `Skills.adopt` (`ForkHooks.heroLoaded`) picks up what was inside another bag, like the keepsake in the token pouch.
+- A new one: extend `Skill` or `PassiveSkill`, give it with `Skills.learn`, add it to `SkillsTest` (`tools/checks`), to the guide page
+  `ABILITIES` and to "Habilidades aprendidas" in the README.
 
 ## Combat styles (asked by Jose 2026-12-22)
 - `fork/hero/CombatStyle`, switch `COMBAT_STYLES`, on by default: one special attack per class, with a price and a recharge. It replaces

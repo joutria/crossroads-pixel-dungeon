@@ -351,6 +351,7 @@ public class Dragon extends DirectableAlly {
 			public Five(){
 				super();
 				setup("custom/mods/dragon_five.png", 32, 26, f(0, 0, 1, 1), 4, f(2, 3, 4, 3), f(5, 6, 7, 0), f(8, 9, 10, 11));
+				tallTop = 14/26f; //the five heads and their necks
 			}
 		}
 	}

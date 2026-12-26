@@ -1005,7 +1005,7 @@ public class ItemSpriteSheet {
 	public static final int FORK_ALLY_BARDING     = FORK_CLASSES+19;
 	public static final int FORK_ALLY_CHARM       = FORK_CLASSES+20;
 	static {
-		assignItemRect(FORK_WHISTLE, 13, 9);
+		assignItemRect(FORK_WHISTLE, 16, 16);
 		assignItemRect(FORK_ALLY_COLLAR, 12, 12);
 		assignItemRect(FORK_ALLY_BARDING, 14, 11);
 		assignItemRect(FORK_ALLY_CHARM, 9, 13);
@@ -1206,7 +1206,7 @@ public class ItemSpriteSheet {
 		assignItemRect(FORK_ALCHEMY+7, 15, 11);
 		assignItemRect(FORK_ALCHEMY+8, 12, 14);
 		assignItemRect(FORK_ALCHEMY+9, 12, 14);
-		assignItemRect(FORK_ALCHEMY+10, 10, 10);
+		assignItemRect(FORK_ALCHEMY+10, 16, 13);
 		assignItemRect(FORK_ALCHEMY+11, 12, 11);
 		assignItemRect(FORK_ALCHEMY+12, 8, 15);
 		assignItemRect(FORK_ALCHEMY+13, 8, 15);
@@ -1402,13 +1402,13 @@ public class ItemSpriteSheet {
 		assignItemRect(FORK_NODS+13, 12, 16);
 		assignItemRect(FORK_NODS+14, 16, 15);
 		assignItemRect(FORK_NODS+15, 15, 16);
-		assignItemRect(FORK_NODS+16, 16, 14);
+		assignItemRect(FORK_NODS+16, 16, 16);
 		assignItemRect(FORK_NODS+17, 15, 15);
 		assignItemRect(FORK_NODS+18, 16, 16);
 		assignItemRect(FORK_NODS+19, 12, 16);
-		assignItemRect(FORK_NODS+20, 15, 16);
+		assignItemRect(FORK_NODS+20, 16, 16);
 		assignItemRect(FORK_NODS+21, 16, 16);
-		assignItemRect(FORK_NODS+22, 16, 11);
+		assignItemRect(FORK_NODS+22, 16, 16);
 		assignItemRect(FORK_NODS+23, 16, 14);
 		assignItemRect(FORK_NODS+24, 11, 16);
 		assignItemRect(FORK_NODS+25, 16, 16);
@@ -1416,7 +1416,7 @@ public class ItemSpriteSheet {
 		assignItemRect(FORK_NODS+27, 13, 16);
 		assignItemRect(FORK_NODS+28, 13, 16);
 		assignItemRect(FORK_NODS+29, 12, 16);
-		assignItemRect(FORK_NODS+30, 14, 16);
+		assignItemRect(FORK_NODS+30, 16, 16);
 		assignItemRect(FORK_NODS+31, 10, 10);
 		assignItemRect(FORK_NODS+32, 16, 16);
 		assignItemRect(FORK_GAUNTLET, 14, 16);

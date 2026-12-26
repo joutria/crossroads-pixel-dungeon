@@ -44,4 +44,7 @@ public class ModArmors {
 	public static class RatKingArmor extends ClassArmor {
 		{ image = ItemSpriteSheet.FORK_ARMOR_RAT_KING; }
 	}
+	public static class TimeShifterArmor extends ClassArmor {
+		{ image = ItemSpriteSheet.FORK_ARMOR_TIME_SHIFTER; }
+	}
 }

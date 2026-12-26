@@ -2409,7 +2409,7 @@ public class Hero extends Char {
 		boolean hit = ForkHooks.heroAttack(this, attackTarget); //fork: combat styles
 		
 		Invisibility.dispel();
-		spend( attackDelay() );
+		spend( ForkHooks.blowTime(this, attackDelay()) ); //fork: time shifter
 
 		if (hit && subClass == HeroSubClass.GLADIATOR && wasEnemy){
 			Buff.affect( this, Combo.class ).hit(attackTarget);

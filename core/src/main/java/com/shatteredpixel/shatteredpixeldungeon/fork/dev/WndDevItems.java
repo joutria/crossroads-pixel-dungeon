@@ -284,6 +284,8 @@ public class WndDevItems extends Window {
 				com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.DoctorKit.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.Reliquary.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ConjurerBook.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.classes.time.MinuteHand.class,
+				com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModRemains.StoppedWatch.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.RoyalCrown.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.Tomahawk.class,
 				com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.BoneSaw.class,

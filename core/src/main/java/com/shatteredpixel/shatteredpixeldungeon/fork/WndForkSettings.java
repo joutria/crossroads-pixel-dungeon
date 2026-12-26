@@ -153,6 +153,13 @@ public class WndForkSettings extends Window {
 			pos = reset.bottom() + GAP;
 
 		} else {
+			if (group == ForkSettings.Group.INTERFACE){
+				RedButton style = ForkUi.styleButton();
+				style.setRect(0, pos, WIDTH, BTN_HEIGHT);
+				add(style);
+				pos = style.bottom() + 2*GAP;
+			}
+
 			boolean newGames = false;
 			for (final ForkSettings.Feature f : ForkSettings.Feature.values()) {
 				if (f.group != group) continue;

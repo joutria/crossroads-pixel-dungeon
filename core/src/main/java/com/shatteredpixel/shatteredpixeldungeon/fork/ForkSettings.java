@@ -271,6 +271,8 @@ public class ForkSettings extends GameSettings {
 		SLOW_HUNGER     ( "slow_hunger",    true, Group.SURVIVAL ),
 		//the hero is seen off by their own before going in, once the tutorial is done
 		FAREWELL        ( "farewell",       true, Group.NPCS ),
+		//the pages of the old expedition's log in the new regions, and what the Cartographer makes of them
+		EXPEDITION_PAGES ( "expedition_pages", true, Group.NPCS ),
 		//another adventurer goes down with you
 		RIVAL           ( "rival",          true, Group.NPCS ),
 		//short scenes acted by the characters at key moments of the story
@@ -323,6 +325,7 @@ public class ForkSettings extends GameSettings {
 	//after a backup is restored: read every switch from the preferences again
 	public static void forget(){
 		java.util.Arrays.fill( cache, null );
+		com.shatteredpixel.shatteredpixeldungeon.fork.ui.InterfaceStyle.reload();
 	}
 
 	public static int count( Group g, boolean onlyOn ){

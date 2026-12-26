@@ -1,6 +1,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.journal;
 
 import com.shatteredpixel.shatteredpixeldungeon.fork.cutscene.StoryScene;
+import com.shatteredpixel.shatteredpixeldungeon.fork.lore.Expedition;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
@@ -20,6 +21,7 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollPane;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndJournalItem;
 import com.watabou.noosa.ColorBlock;
 import com.watabou.noosa.Image;
@@ -323,6 +325,31 @@ public class NotesView extends Component {
 		}
 		int missing = StoryScene.values().length - seen.size();
 		if (missing > 0) row(new Line(Messages.get(NotesView.class, "scenes_missing", missing)));
+		expedition();
+	}
+
+	//the surveyor's log, kept across runs like SPD's lore pages
+	private void expedition(){
+		if (!Expedition.shown()) return;
+		int total = Expedition.pages().size(), found = Expedition.foundCount();
+		row(new Header(text("log_title") + " (" + found + "/" + total + ")", Window.TITLE_COLOR, ""));
+		if (found == 0){
+			row(new Line(text("log_none")));
+			return;
+		}
+		TreeSet<String> have = Expedition.found();
+		for (final String p : Expedition.pages()){
+			if (!have.contains(p)) continue;
+			final String name = Expedition.title(p);
+			row(new Entry(new ItemSprite(Expedition.image(p)), name){
+				@Override
+				boolean tap() {
+					GameScene.show(new WndJournalItem(new ItemSprite(Expedition.image(p)), name, Expedition.text(p)));
+					return true;
+				}
+			});
+		}
+		if (found < total) row(new Line(Messages.get(NotesView.class, "log_missing", total - found)));
 	}
 
 	//the journal around this view, which the note's window goes back to

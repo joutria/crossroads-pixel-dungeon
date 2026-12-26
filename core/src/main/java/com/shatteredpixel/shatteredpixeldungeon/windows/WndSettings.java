@@ -25,6 +25,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 import com.shatteredpixel.shatteredpixeldungeon.messages.ArabicUtils;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Languages;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -370,6 +371,7 @@ public class WndSettings extends WndTabbed {
 		OptionSlider optUIScale;
 		RedButton btnToolbarSettings;
 		CheckBox chkFlipTags;
+		RedButton btnStyle; //fork
 		ColorBlock sep2;
 		CheckBox chkFont;
 		CheckBox chkVibrate;
@@ -568,6 +570,9 @@ public class WndSettings extends WndTabbed {
 
 			}
 
+			btnStyle = ForkUi.styleButton(); //fork: look of the interface
+			add(btnStyle);
+
 			sep2 = new ColorBlock(1, 1, 0xFF000000);
 			add(sep2);
 
@@ -638,6 +643,16 @@ public class WndSettings extends WndTabbed {
 			} else {
 				chkFlipTags.setRect(0, height + GAP, width, BTN_HEIGHT);
 				height = chkFlipTags.bottom();
+			}
+
+			//fork: beside the last one, or under it
+			if (width > 200) {
+				if (btnToolbarSettings != null) btnToolbarSettings.setSize(width/2-1, BTN_HEIGHT);
+				else                            chkFlipTags.setSize(width/2-1, BTN_HEIGHT);
+				btnStyle.setRect(width/2+1, height - BTN_HEIGHT, width/2-1, BTN_HEIGHT);
+			} else {
+				btnStyle.setRect(0, height + GAP, width, BTN_HEIGHT);
+				height = btnStyle.bottom();
 			}
 
 			sep2.size(width, 1);

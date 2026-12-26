@@ -1423,6 +1423,18 @@ public class ItemSpriteSheet {
 		assignItemRect(FORK_RADIANT_ANKH, 14, 16);
 	}
 
+	//fork: time shifter. The slots before these are free for the updates made at the same time
+	public static final int FORK_TIME = CUSTOM_THRESHOLD+400;
+	public static final int FORK_MINUTE_HAND        = FORK_TIME;
+	public static final int FORK_SLOW               = FORK_TIME+1;
+	public static final int FORK_REWIND             = FORK_TIME+2;
+	public static final int FORK_SAND               = FORK_TIME+3;
+	public static final int FORK_ARMOR_TIME_SHIFTER = FORK_TIME+4;
+	public static final int FORK_REMAINS_WATCH      = FORK_TIME+5;
+	static {
+		for (int i = 0; i < 6; i++) assignItemRect(FORK_TIME+i, 16, 16);
+	}
+
 	//for smaller 8x8 icons that often accompany an item sprite
 	public static class Icons {
 

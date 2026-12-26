@@ -78,6 +78,12 @@ public class MissionSprites {
 
 	public static class Soldier extends Person { public Soldier(){ super(HeroClass.WARRIOR, 3); } }
 	public static class Scribe extends Person { public Scribe(){ super(HeroClass.MAGE, 1); } }
+	public static class Timekeeper extends Person {
+		public Timekeeper(){
+			super(HeroClass.MAGE, 5);
+			alpha(0.6f);
+		}
+	}
 	public static class Villager extends Person { public Villager(){ super(HeroClass.ROGUE, 1); } }
 	public static class Woman extends Person { public Woman(){ super(HeroClass.HUNTRESS, 1); } }
 	public static class Pilgrim extends Person { public Pilgrim(){ super(HeroClass.CLERIC, 1); } }

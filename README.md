@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="docs/guia/portada.png" alt="Crossroads Pixel Dungeon: el título del juego sobre unas ruinas, con sus quince héroes delante" width="100%">
+  <img src="docs/guia/portada.png" alt="Crossroads Pixel Dungeon: el título del juego sobre unas ruinas, con sus dieciséis héroes delante" width="100%">
 </p>
 
 <p align="center">
   Un roguelike de mazmorras basado en <a href="https://shatteredpixel.com/shatteredpd/">Shattered Pixel Dungeon</a>:<br>
-  <b>15 héroes, 11 regiones, 5 caminos alternos y un Abismo sin fondo.</b>
+  <b>16 héroes, 11 regiones, 5 caminos alternos y un Abismo sin fondo.</b>
 </p>
 
 <p align="center">
@@ -46,7 +46,7 @@ a SPD). Sirven también en una partida empezada, y después puedes cambiar cualq
 | Sección | Qué cuenta |
 |---|---|
 | [Primeros pasos](#primeros-pasos) | Controles y consejos para no morir en el piso 3 |
-| [Héroes](#héroes) | Los 15 héroes y sus subclases |
+| [Héroes](#héroes) | Los 16 héroes y sus subclases |
 | [El descenso](#el-descenso) | Las 11 regiones, sus enemigos y sus jefes |
 | [Caminos alternos](#caminos-alternos) | Cinco zonas opcionales y cómo abrirlas, el templo de acertijos, los rivales y el reto de jefes |
 | [El Abismo](#el-abismo) | Lo que hay detrás del Amuleto |
@@ -79,6 +79,21 @@ lo abres, y después está en la pantalla de héroes, en el engranaje.
 - **Mira el suelo.** El agua apaga el fuego, pero conduce la electricidad. El aceite y la hierba arden.
 - **La guía también está en el juego:** en el diario, en la pestaña de guía. Los botones de arriba
   separan lo básico, tu héroe y compañeros, el equipo y la mazmorra.
+
+### A tu gusto
+
+En _Opciones → Interfaz → Estilo_ eliges el aspecto de ventanas, botones, barras y casillas: _Piedra_ (el de siempre),
+_Darkest_, _Mármol_, _Madera_, _Real_, _Arcano_, _Infernal_, _Plano_ y _Contraste_, este último pensado para leer mejor.
+Cambia al momento y todo sigue en su sitio.
+
+Desde esa misma ventana eliges el **fondo del menú principal**: la superficie o cualquiera de las diez regiones, con capas
+que se mueven, criaturas que pasan y día y noche según la hora de tu móvil. _Cambiante_ enseña un lugar distinto cada vez y
+_Clásico_ es el de SPD.
+
+<p>
+  <img src="docs/guia/pantallas/styles.png" alt="La ventana para elegir el estilo de la interfaz" width="30%">
+  <img src="docs/guia/pantallas/backgrounds.png" alt="La ventana para elegir el fondo del menú" width="30%">
+</p>
 
 ## Héroes
 
@@ -123,8 +138,21 @@ talentos y tres habilidades de armadura. La subclase se elige tras vencer al jef
 </tr>
 <tr>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/heroes/rat_king.gif" alt="Rey Rata" width="80"><b>Rey Rata</b><br>El modo fácil: juega con las seis clases originales a la vez. <i>RKPD2.</i><br><img src="docs/guia/objetos/SUB_KING.png" alt="" width="18"> Corona</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/heroes/time_shifter.gif" alt="Cronomante" width="80"><b>Cronomante</b><br>Un relojero que frena y rebobina el tiempo. Las armas se deshacen en sus manos y le dejan arena. <i>Inspirado en Wakfu.</i><br><img src="docs/guia/objetos/SUB_TIMEBINDER.png" alt="" width="18"> Atatiempos &nbsp;<img src="docs/guia/objetos/SUB_SWIFTHAND.png" alt="" width="18"> Segundero</td>
 </tr>
 </table>
+
+**Cómo jugar con el Cronomante**
+
+- Su **Minutero** no se gasta nunca y alterna un golpe flojo (tic, 75 %) y uno fuerte (tac, 150 %). Si el próximo es un tac, el
+  reloj de tus efectos se pone dorado.
+- Cualquier otra arma pega un 25 % más fuerte, pero dura unos 40 golpes y no se repara. Al deshacerse deja **arena**, y mucha más si
+  tenía mejoras. Romperla antes de tiempo da la mitad.
+- Al **lanzar** un arma atraviesas a los enemigos en línea y apareces donde se detiene, hasta a 6 casillas. La gasta mucho; con el
+  Minutero cuesta 2 horas. Con «Solo lanzar» se lanza sin seguirla.
+- **Lentitud** cuesta 3 horas y **Rebobinar**, 8: vuelves adonde estabas hace 5 turnos, con hasta media vida recuperada.
+- La arena devuelve horas, da cuerda al Minutero (+1 cada 8 niveles) y llena o mejora el reloj de arena del tiempo. Si la mazmorra no
+  te da ninguno, puedes construirlo. Mientras el tiempo está parado, tus golpes no lo ponen en marcha y todos son tacs.
 
 ### Estilos de combate
 
@@ -148,6 +176,7 @@ cumple lo que pide, no se gasta. Mantén pulsado el botón para ver el tuyo o pa
 | Doctor | Corte preciso | Golpea al 75 % y debilita al enemigo 5 turnos | 12 |
 | Sacerdote | Golpe deslumbrante | Golpea al 75 % y aturde al enemigo y a los que tenga al lado | 15 |
 | Conjurador | Golpe de mando | Golpea al 75 % y dos aliados junto al enemigo lo golpean también | 15 |
+| Cronomante | Segundo robado | Un golpe normal que no gasta tiempo | 10 |
 | Rey Rata | El que elija | Uno de los seis primeros; se cambia manteniendo pulsado el botón | |
 
 Al empezar, un paquete en la mochila te deja elegir uno de tres objetos pensados para tu héroe.
@@ -936,7 +965,8 @@ Lo que completas o aprendes para siempre no va en la mochila: es una **habilidad
 tirar ni perder. Toca el botón del **sol dorado**, al borde de la pantalla (tecla B en ordenador), para verlas todas:
 
 - **Se usan:** las órdenes a tus aliados, el grito Fus Ro Ya, el cañón Megamango, el GFB de 9 Mil, el Frasco de Estás, el
-  pase de impostor, la daga ceremonial, la corona del Rey Rata y la forma dorada del cacao. Muchas descansan después.
+  pase de impostor, la daga ceremonial, la corona del Rey Rata, la forma dorada del cacao y las tres del Cronomante. Muchas
+  descansan después.
 - **Se activan y se apagan:** la linterna y el Dragón de Cinco Cabezotas. Siguen activadas hasta que las apagues.
 - **Siempre funcionan:** la tricuerda, las esmeraldas del cacao, los dos Dongfus y tu recuerdo de casa.
 
@@ -1179,7 +1209,7 @@ No salen todos en cada partida. Los reconoces por el **círculo verde** bajo sus
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/Chronicler.gif" alt="El Cronista" width="72"><b>El Cronista</b><br>Abre espejos a los jefes antiguos. Con sus cinco fragmentos hay un gran premio.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/Cartographer.gif" alt="Cartógrafa" width="72"><b>Cartógrafa</b><br>Vende mapas y sabe dónde se abren los caminos alternos.</td>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/Cartographer.gif" alt="Cartógrafa" width="72"><b>Cartógrafa</b><br>Vende mapas, sabe dónde se abren los caminos alternos y busca la bitácora de su bisabuelo.</td>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/personajes/Bard.gif" alt="Bardo" width="72"><b>Bardo</b><br>Tres canciones por partida. La primera es gratis.</td>
 </tr>
 <tr>
@@ -1240,11 +1270,15 @@ encuentras: hablan de ello, y lo que dicen cambia en cada visita, según a quié
   qué fue de quienes ayudaste, qué fue de quienes quedaron abajo y qué te espera en casa.
 - **Las escenas:** el sueño de cada héroe antes de partir, el final de varias misiones, el de tu misión personal y los dos
   finales se cuentan con escenas animadas. Avanzan con un toque y se pueden saltar. Para volver a verlas, abre el diario, en
-  notas de aventura, pestaña "Escenas": ahí están las de todo lo que ya has vivido, también en partidas empezadas. Se
+  notas de aventura, pestaña "Historia": ahí están las de todo lo que ya has vivido, también en partidas empezadas. Se
   apagan en "Contenido nuevo".
+- **La bitácora del agrimensor:** hace tres generaciones la ciudad mandó una expedición a dibujar la mazmorra. En las cinco regiones
+  nuevas quedan 15 páginas de su bitácora: las de Bram Ren, que se volvió en el hielo, y las de Ilsa, la dibujante, que siguió
+  bajando sola. Encuentras una por región y partida, y se quedan en el diario, en la pestaña "Historia", para siempre.
+  Llévaselas a la Cartógrafa, su bisnieta: las lee y te dibuja el piso gratis.
 
-Si pasas de largo de algo de tu misión, vuelve a aparecer unos pisos más abajo. La despedida y las misiones se apagan por
-separado en "Contenido nuevo", en "NPC y misiones".
+Si pasas de largo de algo de tu misión, vuelve a aparecer unos pisos más abajo. La despedida, las misiones y la bitácora se
+apagan por separado en "Contenido nuevo", en "NPC y misiones".
 
 ### Notas de aventura
 

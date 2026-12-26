@@ -4,6 +4,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
 import com.shatteredpixel.shatteredpixeldungeon.fork.farewell.FarewellScene;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.GnollSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
@@ -132,6 +133,15 @@ public class DreamScene {
 			stranger( s, people, new Role.HeroLook( HeroClass.CLERIC, 0 ), "neighbor", 3, 4 );
 			stranger( s, people, new Role.HeroLook( HeroClass.DUELIST, 1 ), "neighbor", 7, 4 );
 			stranger( s, people, new Role.HeroLook( HeroClass.MAGE, 1 ), "neighbor", 5, 3 );
+		} else if (cls == HeroClass.TIME_SHIFTER){
+			//those who say goodbye are not the ones he lost
+			FarewellScene place = FarewellScene.of( cls );
+			s.clear().place( place.tiles(), place.water(), 0, place.scenery() ).look( 5, 5 );
+			stranger( s, people, new Role.HeroLook( HeroClass.CLERIC, 1 ), "time_wife", 4, 5 );
+			CharSprite son = new Role.HeroLook( HeroClass.ROGUE, 1 );
+			son.scale.set( 0.75f );
+			stranger( s, people, son, "time_son", 3, 6 );
+			stranger( s, people, new Role.HeroLook( HeroClass.SORCERESS, 3 ), "time_sister", 7, 5 );
 		} else {
 			people = home( s, cls );
 			if (cls == HeroClass.WARRIOR) company( s, people, RANKS );
@@ -168,7 +178,7 @@ public class DreamScene {
 		}
 	}
 
-	private static void stranger( Script s, ArrayList<String> people, com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite sprite, String name, int x, int y ){
+	private static void stranger( Script s, ArrayList<String> people, CharSprite sprite, String name, int x, int y ){
 		String id = "s" + people.size();
 		s.named( id, sprite, Messages.get( DreamScene.class, name ), x, y );
 		people.add( id );
@@ -191,6 +201,7 @@ public class DreamScene {
 			case DOCTOR:      return "doctor_nurse";
 			case HIGH_PRIEST: return "high_priest_mother";
 			case CONJURER:    return "s3";
+			case TIME_SHIFTER: return "s0";
 			case RAT_KING: default: return "hero";
 		}
 	}

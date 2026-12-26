@@ -103,7 +103,8 @@ public enum HeroClass {
 	DOCTOR( HeroSubClass.SURGEON, HeroSubClass.PLAGUE_DOCTOR ),
 	HIGH_PRIEST( HeroSubClass.EXORCIST, HeroSubClass.ORACLE ),
 	CONJURER( HeroSubClass.REAVER, HeroSubClass.OCCULTIST ),
-	RAT_KING( HeroSubClass.KING );
+	RAT_KING( HeroSubClass.KING ),
+	TIME_SHIFTER( HeroSubClass.TIMEBINDER, HeroSubClass.SWIFTHAND ); //fork/classes/time
 
 	private HeroSubClass[] subClasses;
 
@@ -161,7 +162,7 @@ public enum HeroClass {
 				break;
 
 			case SORCERESS: case EXILE: case NECROMANCER: case ELF:
-			case GNOLL: case DOCTOR: case HIGH_PRIEST: case CONJURER: case RAT_KING:
+			case GNOLL: case DOCTOR: case HIGH_PRIEST: case CONJURER: case RAT_KING: case TIME_SHIFTER:
 				ForkHooks.initClass( hero );
 				break;
 		}
@@ -311,7 +312,7 @@ public enum HeroClass {
 			case WARRIOR: default:
 				return new ArmorAbility[]{new HeroicLeap(), new Shockwave(), new Endure()};
 			case SORCERESS: case EXILE: case NECROMANCER: case ELF: //fork
-			case GNOLL: case DOCTOR: case HIGH_PRIEST: case CONJURER: case RAT_KING:
+			case GNOLL: case DOCTOR: case HIGH_PRIEST: case CONJURER: case RAT_KING: case TIME_SHIFTER:
 				return ForkHooks.armorAbilities(this);
 			case MAGE:
 				return new ArmorAbility[]{new ElementalBlast(), new WildMagic(), new WarpBeacon()};
@@ -358,6 +359,8 @@ public enum HeroClass {
 				return Assets.Sprites.FORK_CONJURER;
 			case RAT_KING:
 				return Assets.Sprites.FORK_RAT_KING;
+			case TIME_SHIFTER:
+				return Assets.Sprites.FORK_TIME_SHIFTER;
 		}
 	}
 
@@ -393,6 +396,8 @@ public enum HeroClass {
 				return Assets.Splashes.FORK_CONJURER;
 			case RAT_KING:
 				return Assets.Splashes.FORK_RAT_KING;
+			case TIME_SHIFTER:
+				return Assets.Splashes.FORK_TIME_SHIFTER;
 		}
 	}
 	
@@ -414,7 +419,7 @@ public enum HeroClass {
 			case CLERIC:
 				return Badges.isUnlocked(Badges.Badge.UNLOCK_CLERIC);
 			case SORCERESS: case EXILE: case NECROMANCER: case ELF:
-			case GNOLL: case DOCTOR: case HIGH_PRIEST: case CONJURER: case RAT_KING:
+			case GNOLL: case DOCTOR: case HIGH_PRIEST: case CONJURER: case RAT_KING: case TIME_SHIFTER:
 				return ForkHooks.classUnlocked(this);
 		}
 	}

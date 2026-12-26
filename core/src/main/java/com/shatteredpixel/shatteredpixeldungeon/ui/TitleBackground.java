@@ -22,6 +22,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.ui;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 import com.watabou.gltextures.TextureCache;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Group;
@@ -42,6 +43,7 @@ public class TitleBackground extends Component {
 	public static float SCROLL_SPEED	= 15f;
 
 	private float density = 1f;
+	private Group scenery; //fork
 
 	//Arch back layer
 	private static final TextureFilm ARCH_FILM = new TextureFilm(Assets.Splashes.Title.ARCHS, 333, 100);
@@ -85,6 +87,7 @@ public class TitleBackground extends Component {
 		mids1 = null;
 		mids2 = null;
 		smallCloses = null;
+		ForkUi.leaveTitle(); //fork
 	}
 
 	public TitleBackground(int width, int height){
@@ -92,7 +95,10 @@ public class TitleBackground extends Component {
 		x = y = 0;
 		this.width = width;
 		this.height = height;
-		setupObjects();
+		//fork: a living place instead, unless the player prefers this one
+		scenery = ForkUi.titleScenery(width, height);
+		if (scenery != null) add(scenery);
+		else                 setupObjects();
 	}
 
 	protected void setupObjects() {
@@ -253,6 +259,7 @@ public class TitleBackground extends Component {
 	@Override
 	public synchronized void update() {
 		super.update();
+		if (scenery != null) return; //fork
 
 		float scale = height / 450f;
 		float shift = Game.elapsed * SCROLL_SPEED * scale;

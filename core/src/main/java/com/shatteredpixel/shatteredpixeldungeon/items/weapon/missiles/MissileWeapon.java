@@ -34,6 +34,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.quest.vault.VaultBossElemental;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag;
 import com.shatteredpixel.shatteredpixeldungeon.items.bags.MagicalHolster;
@@ -175,6 +176,7 @@ abstract public class MissileWeapon extends Weapon {
 	public ArrayList<String> actions( Hero hero ) {
 		ArrayList<String> actions = super.actions( hero );
 		actions.remove( AC_EQUIP );
+		ForkHooks.wearActions(hero, this, actions); //fork: time shifter
 		return actions;
 	}
 	
@@ -230,6 +232,13 @@ abstract public class MissileWeapon extends Weapon {
 		} else {
 			return 1.5f;
 		}
+	}
+
+	//fork: time shifter
+	@Override
+	public void execute(Hero hero, String action) {
+		super.execute(hero, action);
+		ForkHooks.wearExecute(hero, this, action);
 	}
 
 	@Override
@@ -410,6 +419,7 @@ abstract public class MissileWeapon extends Weapon {
 	
 	protected void rangedHit( Char enemy, int cell ){
 		decrementDurability();
+		ForkHooks.thrownWorn(this); //fork: time shifter
 		if (durability > 0 && !spawnedForEffect){
 			//ALL projectiles stick to the vault boss elemental, as it has custom logic for it
 			boolean doesStick = sticky || enemy instanceof VaultBossElemental;
@@ -472,6 +482,8 @@ abstract public class MissileWeapon extends Weapon {
 		if (enchantment instanceof Crystal){
 			usages = Math.min(usages/2f, 30); //cannot exceed 30 uses with crystal enchant
 		}
+
+		usages = ForkHooks.thrownUses(this, usages); //fork: time shifter
 
 		//at 100 uses, items just last forever.
 		if (usages >= 100f) return 0;
@@ -723,6 +735,7 @@ abstract public class MissileWeapon extends Weapon {
 			}
 		}
 		
+		info += ForkHooks.wearInfo(this); //fork: time shifter
 		return info;
 	}
 

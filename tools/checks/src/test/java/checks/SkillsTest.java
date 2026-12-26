@@ -5,6 +5,7 @@ import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.fork.classes.time.TimeSkills;
 import com.shatteredpixel.shatteredpixeldungeon.fork.allies.Dragon;
 import com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.RoyalCrown;
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.CeremonialDagger;
@@ -122,7 +123,8 @@ public class SkillsTest {
 		pouch.items.add(new Keepsake());
 		Skill[] old = {new NodRelics.Rope().whole(), new NodRelics.Cacao().whole(), new NodRelics.Dongfus(), new NodRelics.Ochre(), new NodItems.Cannon(),
 				new NodItems.Gfb(), new NodItems.Flask(), new NodItems.ImpostorPass(), new Lantern(), new CeremonialDagger(),
-				new RoyalCrown(), new DragonPendant.Five()};
+				new RoyalCrown(), new DragonPendant.Five(),
+				new TimeSkills.SlowTime(), new TimeSkills.Rewind(), new TimeSkills.SandPouch()};
 		for (Skill s : old) hero.belongings.backpack.items.add(s);
 		((Lantern) old[8]).lit = true;
 		setRest(old[4], 0);

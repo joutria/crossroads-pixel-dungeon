@@ -85,13 +85,13 @@ import java.util.Locale;
 /** The things of Nods you use, eat or throw. Weapons and the helmet are in NodGear, keepsakes in NodRelics. */
 public class NodItems {
 
-	/** Something with a button. It may need a rest between uses, or work once on each floor. */
+	/** Something with a button that is still a thing: it can be crushed, used up or put on the floor. It may need a rest
+	 * between uses. The ones that last for good are abilities (fork/skills). */
 	static abstract class Gadget extends Item implements Nods.Ticking {
 
 		public static final String AC_USE = "USE";
 
 		protected int rest = 0;
-		private int floor = 0;
 
 		{
 			unique = true;
@@ -118,21 +118,6 @@ public class NodItems {
 				curItem = this;
 				use(hero);
 			}
-		}
-
-		private static int here(){
-			return Dungeon.branch * 1000 + Dungeon.depth;
-		}
-
-		protected boolean usedHere(){
-			if (floor != here()) return false;
-			GLog.w(Messages.get(this, "once"));
-			return true;
-		}
-
-		protected void useHere(){
-			floor = here();
-			updateQuickslot();
 		}
 
 		@Override
@@ -166,14 +151,12 @@ public class NodItems {
 		public void storeInBundle( Bundle bundle ){
 			super.storeInBundle(bundle);
 			bundle.put("rest", rest);
-			bundle.put("used_floor", floor);
 		}
 
 		@Override
 		public void restoreFromBundle( Bundle bundle ){
 			super.restoreFromBundle(bundle);
 			rest = bundle.getInt("rest");
-			floor = bundle.getInt("used_floor");
 		}
 	}
 
@@ -650,13 +633,26 @@ public class NodItems {
 		}
 	}
 
-	public static class ImpostorPass extends Gadget {
+	public static class ImpostorPass extends Skill {
 
 		{ image = ItemSpriteSheet.NOD_PASS; }
 
 		@Override
+		public boolean ready(){
+			return !usedHere();
+		}
+
+		@Override
+		public String state(){
+			return usedHere() ? Messages.get(Skill.class, "state_floor") : super.state();
+		}
+
+		@Override
 		protected void use( Hero hero ){
-			if (usedHere()) return;
+			if (usedHere()){
+				GLog.w(Messages.get(Skill.class, "once"));
+				return;
+			}
 			useHere();
 			Buff.affect(hero, Disguise.class, Disguise.LENGTH);
 			hero.sprite.operate(hero.pos);
@@ -684,7 +680,7 @@ public class NodItems {
 	//------------------------------------------------------------------
 	// level 3
 
-	public static class Flask extends Gadget {
+	public static class Flask extends Skill {
 
 		public static final int SIPS = 3;
 		private int sips = SIPS;
@@ -715,6 +711,16 @@ public class NodItems {
 			updateQuickslot();
 			hero.busy();
 			hero.spend(1f);
+		}
+
+		@Override
+		public boolean ready(){
+			return sips > 0;
+		}
+
+		@Override
+		public String state(){
+			return Messages.get(this, "state", sips, SIPS);
 		}
 
 		boolean refill(){
@@ -822,7 +828,7 @@ public class NodItems {
 	//------------------------------------------------------------------
 	// level 4
 
-	public static class Cannon extends Gadget {
+	public static class Cannon extends Skill {
 
 		public static final int SHOTS = 3, EVERY = 40;
 
@@ -852,7 +858,17 @@ public class NodItems {
 		}
 
 		@Override
-		public void tick( Hero hero ){
+		public boolean ready(){
+			return shots > 0;
+		}
+
+		@Override
+		public String state(){
+			return Messages.get(this, "state", shots, SHOTS);
+		}
+
+		@Override
+		protected void tick( Hero hero ){
 			if (shots >= SHOTS || ++timer < EVERY) return;
 			timer = 0;
 			shots++;
@@ -927,12 +943,22 @@ public class NodItems {
 		}
 	}
 
-	public static class Gfb extends Gadget {
+	public static class Gfb extends Skill {
 
 		public static final int KILLS = 25;
 		private int kills = KILLS;
 
 		{ image = ItemSpriteSheet.NOD_GFB; }
+
+		@Override
+		public boolean ready(){
+			return kills >= KILLS;
+		}
+
+		@Override
+		public String state(){
+			return ready() ? super.state() : Messages.get(this, "state", kills, KILLS);
+		}
 
 		void kill(){
 			if (kills >= KILLS) return;

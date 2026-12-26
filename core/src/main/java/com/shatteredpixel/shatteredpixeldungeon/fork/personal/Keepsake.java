@@ -24,6 +24,8 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.personal;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.skills.PassiveSkill;
+import com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skills;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -38,7 +40,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
 import com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteMap;
 import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
-import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
@@ -47,18 +48,15 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.noosa.Image;
 import com.watabou.utils.Random;
 
-import java.util.ArrayList;
 
 /**
  * What each hero brought from home. It does nothing at first and gets a little stronger with every chapter of
  * their mission: level 1 and 2 after the first two, 3 for turning the dream down. The effects are small on purpose.
  */
-public class Keepsake extends Item {
+public class Keepsake extends PassiveSkill {
 
 	{
 		image = ItemSpriteSheet.MASTERY;
-		unique = true;
-		bones = false;
 	}
 
 	public Keepsake(){
@@ -75,7 +73,7 @@ public class Keepsake extends Item {
 	}
 
 	public static Keepsake carried(){
-		return Dungeon.hero == null ? null : Dungeon.hero.belongings.getItem(Keepsake.class);
+		return Skills.get(Dungeon.hero, Keepsake.class);
 	}
 
 	public static int strength(){
@@ -239,25 +237,9 @@ public class Keepsake extends Item {
 	}
 
 	@Override
-	public ArrayList<String> actions( Hero hero ) {
-		ArrayList<String> actions = super.actions(hero);
-		actions.remove(AC_DROP);
-		actions.remove(AC_THROW);
-		return actions;
-	}
-
-	@Override
-	public boolean isUpgradable() {
-		return false;
-	}
-
-	@Override
-	public boolean isIdentified() {
-		return true;
-	}
-
-	@Override
-	public int value() {
-		return 0;
+	public String state(){
+		HeroClass cls = Dungeon.hero.heroClass;
+		int l = strength();
+		return l == 0 ? Messages.get(this, "brief_asleep") : Messages.get(this, Missions.id(cls) + "_power", power(cls, l));
 	}
 }

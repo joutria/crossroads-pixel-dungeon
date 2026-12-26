@@ -80,6 +80,7 @@ public class SPDAction extends GameAction {
 	public static final GameAction TAG_ATTACK   = new SPDAction("tag_attack");
 	public static final GameAction TAG_ACTION   = new SPDAction("tag_action");
 	public static final GameAction TAG_STYLE    = new SPDAction("tag_style"); //fork: combat styles
+	public static final GameAction TAG_SKILLS   = new SPDAction("tag_skills"); //fork: abilities
 	public static final GameAction TAG_LOOT     = new SPDAction("tag_loot");
 	public static final GameAction TAG_RESUME   = new SPDAction("tag_resume");
 
@@ -139,6 +140,7 @@ public class SPDAction extends GameAction {
 		defaultBindings.put( Input.Keys.TAB,            SPDAction.CYCLE);
 		defaultBindings.put( Input.Keys.X,              SPDAction.TAG_ACTION );
 		defaultBindings.put( Input.Keys.V,              SPDAction.TAG_STYLE ); //fork: combat styles
+		defaultBindings.put( Input.Keys.B,              SPDAction.TAG_SKILLS ); //fork: abilities
 		defaultBindings.put( Input.Keys.C,              SPDAction.TAG_LOOT );
 		defaultBindings.put( Input.Keys.ENTER,          SPDAction.TAG_LOOT );
 		defaultBindings.put( Input.Keys.R,              SPDAction.TAG_RESUME );

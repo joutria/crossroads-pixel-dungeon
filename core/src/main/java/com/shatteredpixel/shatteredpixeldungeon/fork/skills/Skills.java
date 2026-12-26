@@ -30,11 +30,10 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Belongings;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.ui.QuickSlotButton;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
-import com.watabou.noosa.Image;
 import com.watabou.utils.Bundlable;
 import com.watabou.utils.Bundle;
 
@@ -43,8 +42,8 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * The abilities the hero has learnt this run. Its icon sits with the other buffs; tapping it opens WndSkills
- * (ForkUi.buffWindow). It lasts the whole run, through death and resurrection, and is saved with the hero.
+ * The abilities the hero has learnt this run. They have their own button on the edge of the screen (SkillsIndicator),
+ * which opens WndSkills, so this buff shows no icon. It lasts the whole run, through death and resurrection, and is saved with the hero.
  * Abilities are per run: like any other knowledge they are not heirlooms and don't go to the next hero.
  */
 public class Skills extends Buff {
@@ -78,19 +77,30 @@ public class Skills extends Buff {
 
 	/** Teaches it, once. While a save loads (an old one, with it in the backpack) it is only moved, quietly. */
 	public static void learn( Hero hero, Skill skill ){
-		boolean loading = Belongings.bundleRestoring;
+		teach(hero, skill, Belongings.bundleRestoring);
+	}
+
+	private static void teach( Hero hero, Skill skill, boolean loading ){
 		Skills s = Buff.affect(hero, Skills.class);
 		Skill same = null;
 		for (Skill k : s.known) if (k.getClass() == skill.getClass()) same = k;
 		if (same != null){
-			if (same != skill && Dungeon.quickslot.contains(skill)){
+			if (same == skill) return;
+			same.absorb(skill);
+			if (Dungeon.quickslot.contains(skill)){
 				Dungeon.quickslot.setSlot(Dungeon.quickslot.getSlot(skill), same);
 			}
 			return;
 		}
 		s.known.add(skill);
 		if (loading) return;
-		if (!Dungeon.quickslot.contains(skill)){
+		toFreeSlot(skill);
+		GLog.p(Messages.get(Skills.class, skill.kind() == Skill.Kind.PASSIVE ? "learned_passive" : "learned", Messages.titleCase(skill.name())));
+	}
+
+	//the first empty quickslot, for what has a button
+	public static void toFreeSlot( Skill skill ){
+		if (skill.kind() != Skill.Kind.PASSIVE && !Dungeon.quickslot.contains(skill)){
 			for (int i = 0; i < QuickSlotButton.lastVisible; i++){
 				if (Dungeon.quickslot.getItem(i) == null){
 					Dungeon.quickslot.setSlot(i, skill);
@@ -99,34 +109,35 @@ public class Skills extends Buff {
 			}
 		}
 		Item.updateQuickslot();
-		GLog.p(Messages.get(Skills.class, "learned", Messages.titleCase(skill.name())));
+	}
+
+	public static void forget( Hero hero, Class<? extends Skill> cls ){
+		Skills s = hero.buff(Skills.class);
+		Skill skill = get(hero, cls);
+		if (skill == null) return;
+		s.known.remove(skill);
+		Dungeon.quickslot.clearItem(skill);
+		Item.updateQuickslot();
+	}
+
+	//ForkHooks.heroLoaded: abilities that were items inside another bag of an old save, such as the token pouch
+	public static void adopt( Hero hero ){
+		for (Bag bag : hero.belongings.getBags()){
+			for (Item i : bag.items.toArray(new Item[0])){
+				if (!(i instanceof Skill)) continue;
+				bag.items.remove(i);
+				teach(hero, (Skill) i, true);
+			}
+		}
 	}
 
 	@Override
 	public boolean act(){
-		for (Skill k : known) k.tick();
+		if (target instanceof Hero && target.isAlive()){
+			for (Skill k : known.toArray(new Skill[0])) k.tick((Hero) target);
+		}
 		spend(TICK);
 		return true;
-	}
-
-	@Override
-	public int icon(){
-		return BuffIndicator.MANY_POWER;
-	}
-
-	@Override
-	public void tintIcon( Image icon ){
-		icon.hardlight(0xFFDD55);
-	}
-
-	@Override
-	public String desc(){
-		StringBuilder list = new StringBuilder();
-		for (Skill k : known){
-			list.append("\n_").append(Messages.titleCase(k.name())).append("_");
-			if (k.rest() > 0) list.append(": ").append(Messages.get(Skills.class, "resting", k.rest()));
-		}
-		return Messages.get(this, "desc", list.toString());
 	}
 
 	private static final String KNOWN = "known", SLOTS = "slots";

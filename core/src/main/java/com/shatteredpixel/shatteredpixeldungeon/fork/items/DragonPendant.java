@@ -26,16 +26,13 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.items;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
-import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
-import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
-import com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyProgress;
 import com.shatteredpixel.shatteredpixeldungeon.fork.allies.Dragon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skill;
+import com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skills;
+import com.shatteredpixel.shatteredpixeldungeon.levels.VaultLevel;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
-import com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestNPC;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -49,23 +46,16 @@ import com.watabou.utils.Random;
 import com.watabou.utils.Reflection;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 
-/** Calls a small dragon and remembers what it has learned. One dragon at a time. Five kinds, at most one of each per run. */
+/** Calls a small dragon and remembers what it has learned (DragonBond). One dragon at a time. Five kinds, at most one of
+ * each per run. The five fused are no longer a pendant but an ability of the hero, which keeps its old class name. */
 public abstract class DragonPendant extends Item {
 
 	public static final String AC_CALL = "CALL";
 	public static final String AC_FUSE = "FUSE";
-	//turns before a fallen dragon can come back
-	public static final int REST = 250;
-
 	public static final Class<?>[] ALL = { Fire.class, Water.class, Poison.class, Ice.class, Shadow.class };
 
-	private int rest = 0;
-	//what the dragon has learned
-	private int allyLvl = 1, allyXp = 0;
-	private String[] learned = new String[0];
-	private float health = 1f;
+	final DragonBond bond = new DragonBond(kind());
 
 	{
 		defaultAction = AC_CALL;
@@ -101,19 +91,14 @@ public abstract class DragonPendant extends Item {
 		return null;
 	}
 
-	public static Dragon out(){
-		if (Dungeon.level == null) return null;
-		for (Mob m : Dungeon.level.mobs) if (m instanceof Dragon && m.isAlive()) return (Dragon) m;
-		return null;
-	}
-
 	//Extras.Ticker
 	public static void pass( Hero hero, int turns ){
 		for (DragonPendant p : hero.belongings.getAllItems(DragonPendant.class)){
-			if (p.health < 1f) p.health = Math.min(1f, p.health + turns / 200f);
-			if (p.rest <= 0) continue;
-			p.rest = Math.max(0, p.rest - turns);
-			if (p.rest == 0) GLog.p(Messages.get(DragonPendant.class, "ready", p.name()));
+			if (p.bond.rest <= 0){
+				p.bond.pass(turns);
+				continue;
+			}
+			if (p.bond.pass(turns)) GLog.p(Messages.get(DragonPendant.class, "ready", p.name()));
 			updateQuickslot();
 		}
 	}
@@ -130,8 +115,7 @@ public abstract class DragonPendant extends Item {
 	public String actionName( String action, Hero hero ){
 		if (action.equals(AC_FUSE)) return Messages.get(DragonPendant.class, "ac_fuse");
 		if (!action.equals(AC_CALL)) return super.actionName(action, hero);
-		Dragon d = out();
-		return Messages.get(DragonPendant.class, d != null && d.kind() == kind() ? "ac_recall" : "ac_call");
+		return Messages.get(DragonPendant.class, bond.isOut() ? "ac_recall" : "ac_call");
 	}
 
 	@Override
@@ -139,9 +123,8 @@ public abstract class DragonPendant extends Item {
 		super.execute(hero, action);
 		if (action.equals(AC_FUSE) && canFuse(hero)) askFuse(hero);
 		if (!action.equals(AC_CALL)) return;
-		Dragon d = out();
-		if (d != null && d.kind() == kind()) recall(hero, d);
-		else call(hero);
+		if (bond.isOut()) bond.recall(hero);
+		else bond.call(hero);
 	}
 
 	//the five dragons, all different, become one
@@ -163,27 +146,22 @@ public abstract class DragonPendant extends Item {
 	//keeps what the most experienced of the five had learned
 	public static Five fuse( Hero hero ){
 		if (!canFuse(hero)) return null;
-		Dragon d = out();
+		Dragon d = DragonBond.out();
 		if (d != null){
 			DragonPendant p = carried(hero, d.kind());
-			if (p != null) p.putAway(hero, d);
+			if (p != null) p.bond.putAway(hero, d);
 		}
 		Five five = new Five();
-		DragonPendant best = null;
 		int slot = -1;
 		for (Dragon.Kind k : Dragon.HEADS){
 			DragonPendant p = carried(hero, k);
-			if (best == null || p.allyLvl > best.allyLvl || p.allyLvl == best.allyLvl && p.allyXp > best.allyXp) best = p;
+			five.bond.learnFrom(p.bond);
 			if (slot < 0) slot = Dungeon.quickslot.getSlot(p);
 			p.detachAll(hero.belongings.backpack);
 		}
-		DragonPendant pendant = five;
-		pendant.allyLvl = best.allyLvl;
-		pendant.allyXp = best.allyXp;
-		pendant.learned = best.learned;
-		if (!five.collect()) Dungeon.level.drop(five, hero.pos);
-		else if (slot >= 0) Dungeon.quickslot.setSlot(slot, five);
+		if (slot >= 0) Dungeon.quickslot.setSlot(slot, five);
 		GLog.p(Messages.get(DragonPendant.class, "fused"));
+		Skills.learn(hero, five);
 		if (hero.sprite != null){
 			hero.sprite.operate(hero.pos);
 			for (Dragon.Kind k : Dragon.HEADS) hero.sprite.burst(0xFF000000 | k.color(), 6);
@@ -194,83 +172,20 @@ public abstract class DragonPendant extends Item {
 		return five;
 	}
 
-	public boolean call( Hero hero ){
-		if (rest > 0){
-			GLog.w(Messages.get(DragonPendant.class, "resting", rest));
-			return false;
-		}
-		int cell = QuestNPC.freeNeighbour(Dungeon.level, hero.pos);
-		if (cell < 0){
-			GLog.w(Messages.get(DragonPendant.class, "no_room"));
-			return false;
-		}
-		Dragon other = out();
-		if (other != null){
-			DragonPendant p = carried(hero, other.kind());
-			if (p != null) p.putAway(hero, other);
-			else other.leave();
-		}
-		Dragon d = Dragon.of(kind());
-		d.HP = Math.max(1, Math.round(d.HT * health));
-		d.pos = cell;
-		GameScene.add(d, 1f);
-		if (AllyProgress.on()){
-			AllyProgress.AllyData data = AllyProgress.data(d);
-			data.lvl = allyLvl;
-			data.xp = allyXp;
-			data.learned.clear();
-			data.learned.addAll(Arrays.asList(learned));
-		}
-		Dungeon.level.occupyCell(d);
-		CellEmitter.get(cell).burst(Speck.factory(Speck.LIGHT), 8);
-		Sample.INSTANCE.play(Assets.Sounds.CHARGEUP);
-		if (hero.sprite != null) hero.sprite.operate(cell);
-		Invisibility.dispel(hero);
-		hero.spendAndNext(1f);
-		updateQuickslot();
-		return true;
-	}
-
-	private void recall( Hero hero, Dragon d ){
-		putAway(hero, d);
-		hero.sprite.operate(hero.pos);
-		hero.spendAndNext(1f);
-		updateQuickslot();
-	}
-
-	private void putAway( Hero hero, Dragon d ){
-		remember(d);
-		health = Math.max(0.1f, d.HP / (float) d.HT);
-		AllyProgress.AllyData data = d.buff(AllyProgress.AllyData.class);
-		if (data != null) for (Item i : data.dropAll()) if (!i.collect()) Dungeon.level.drop(i, hero.pos);
-		d.leave();
-	}
-
-	private void remember( Dragon d ){
-		AllyProgress.AllyData data = d.buff(AllyProgress.AllyData.class);
-		if (data == null) return;
-		allyLvl = data.lvl;
-		allyXp = data.xp;
-		learned = data.learned.toArray(new String[0]);
-	}
-
-	public void fallen( Dragon d ){
-		remember(d);
-		health = 1f;
-		rest = REST;
-		updateQuickslot();
-	}
-
 	@Override
 	public String status(){
-		return rest > 0 ? Integer.toString(rest) : null;
+		return bond.rest > 0 ? Integer.toString(bond.rest) : null;
 	}
 
 	@Override
 	public String info(){
-		return Messages.get(kind() == Dragon.Kind.FIVE ? Five.class : DragonPendant.class, "desc") + "\n\n" + Messages.get(Dragon.class, "breath_" + kind().key())
-				+ "\n\n" + (rest > 0 ? Messages.get(DragonPendant.class, "resting", rest) : Messages.get(DragonPendant.class, "level", allyLvl))
-				+ (kind() == Dragon.Kind.FIVE ? "" : "\n\n" + Messages.get(DragonPendant.class, Dungeon.hero != null && canFuse(Dungeon.hero) ? "fuse_ready" : "fuse_hint"));
+		return about(DragonPendant.class, bond) + "\n\n"
+				+ Messages.get(DragonPendant.class, Dungeon.hero != null && canFuse(Dungeon.hero) ? "fuse_ready" : "fuse_hint");
+	}
+
+	private static String about( Class<?> cls, DragonBond bond ){
+		return Messages.get(cls, "desc") + "\n\n" + Messages.get(Dragon.class, "breath_" + bond.kind.key()) + "\n\n"
+				+ (bond.rest > 0 ? Messages.get(cls, "resting", bond.rest) : Messages.get(DragonPendant.class, "level", bond.allyLvl));
 	}
 
 	@Override
@@ -291,21 +206,13 @@ public abstract class DragonPendant extends Item {
 	@Override
 	public void storeInBundle( Bundle bundle ){
 		super.storeInBundle(bundle);
-		bundle.put("rest", rest);
-		bundle.put("ally_lvl", allyLvl);
-		bundle.put("ally_xp", allyXp);
-		bundle.put("learned", learned);
-		bundle.put("health", health);
+		bond.store(bundle);
 	}
 
 	@Override
 	public void restoreFromBundle( Bundle bundle ){
 		super.restoreFromBundle(bundle);
-		rest = bundle.getInt("rest");
-		allyLvl = Math.max(1, bundle.getInt("ally_lvl"));
-		allyXp = bundle.getInt("ally_xp");
-		learned = bundle.getStringArray("learned");
-		health = bundle.getFloat("health");
+		bond.restore(bundle);
 	}
 
 	public static class Fire extends DragonPendant {
@@ -329,10 +236,109 @@ public abstract class DragonPendant extends Item {
 		@Override public Dragon.Kind kind(){ return Dragon.Kind.SHADOW; }
 	}
 
-	/** The other five in one. Never found: only fused. */
-	public static class Five extends DragonPendant {
+	/**
+	 * The five in one, an ability that is on or off. While it is on the dragon is with the hero: if it falls, it comes
+	 * back by itself once it has rested. Turning it on or off takes a turn, coming back takes none.
+	 */
+	public static class Five extends Skill {
+
+		final DragonBond bond = new DragonBond(Dragon.Kind.FIVE);
+		private boolean on = false;
+		//from a save where it was a pendant: whether it was on is seen on the first turn
+		private boolean unsure = false;
+
 		{ image = ItemSpriteSheet.FORK_PENDANT_FIVE; }
-		@Override public Dragon.Kind kind(){ return Dragon.Kind.FIVE; }
-		@Override public int value(){ return 5 * super.value(); }
+
+		@Override
+		public Kind kind(){
+			return Kind.TOGGLE;
+		}
+
+		@Override
+		public boolean isOn(){
+			return on || unsure && bond.isOut();
+		}
+
+		@Override
+		public int rest(){
+			return bond.rest;
+		}
+
+		//it can be turned on or off while the dragon rests
+		@Override
+		public boolean ready(){
+			return true;
+		}
+
+		@Override
+		public String state(){
+			return isOn() && bond.rest > 0 ? Messages.get(this, "back_in", bond.rest) : super.state();
+		}
+
+		@Override
+		protected void use( Hero hero ){
+			boolean was = isOn();
+			unsure = false;
+			if (was){
+				on = false;
+				if (bond.isOut()) bond.recall(hero);
+			} else if (bond.rest > 0){
+				on = true;
+				GLog.i(Messages.get(this, "resting", bond.rest));
+			} else {
+				on = bond.call(hero);
+			}
+			updateQuickslot();
+		}
+
+		@Override
+		protected void tick( Hero hero ){
+			if (unsure){
+				on = bond.isOut();
+				unsure = false;
+			}
+			int before = bond.rest;
+			bond.pass(1);
+			if (before > 0 && (bond.rest == 0 || bond.rest % 5 == 0)) updateQuickslot();
+			if (!on || bond.rest > 0) return;
+			Dragon out = DragonBond.out();
+			if (out != null){
+				//another pendant's dragon took its place
+				if (out.kind() != Dragon.Kind.FIVE){
+					on = false;
+					updateQuickslot();
+				}
+				return;
+			}
+			//it doesn't give away a hidden hero, and the vaults let no ally in
+			if (hero.invisible > 0 || hero.belongings.lostInventory() || Dungeon.level instanceof VaultLevel) return;
+			if (bond.appear(hero, true)) GLog.p(Messages.get(this, "back"));
+		}
+
+		@Override
+		public ItemSprite.Glowing glowing(){
+			return isOn() ? new ItemSprite.Glowing(0xF4CC5C, 1f) : null;
+		}
+
+		@Override
+		public String desc(){
+			return about(Five.class, bond);
+		}
+
+		@Override
+		public void storeInBundle( Bundle bundle ){
+			super.storeInBundle(bundle);
+			bond.store(bundle);
+			bundle.put("on", isOn());
+		}
+
+		@Override
+		public void restoreFromBundle( Bundle bundle ){
+			super.restoreFromBundle(bundle);
+			rest = 0; //the bond has its own, saved under the same name
+			bond.restore(bundle);
+			on = bundle.getBoolean("on");
+			unsure = !bundle.contains("on");
+		}
 	}
 }

@@ -31,6 +31,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LostInventory;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skills;
 import com.shatteredpixel.shatteredpixeldungeon.fork.cutscene.StoryScene;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fame;
@@ -149,7 +150,7 @@ public class Missions {
 			if (!fits(level)) return;
 			ForkQuests.set(STATE, 1);
 			ForkQuests.set(BEGAN, RouteMap.here());
-			new Keepsake().collect(hero.belongings.backpack);
+			Skills.learn(hero, new Keepsake());
 			GLog.p(txt("start", txt(id(hero.heroClass) + "_title")));
 		}
 		clearOld(level);
@@ -312,8 +313,7 @@ public class Missions {
 		final String c = id(hero.heroClass);
 		ForkQuests.set(STATE, accept ? ACCEPTED : REFUSED);
 		if (accept){
-			Keepsake k = hero.belongings.getItem(Keepsake.class);
-			if (k != null) k.detachAll(hero.belongings.backpack);
+			Skills.forget(hero, Keepsake.class);
 			Item up = new ScrollOfUpgrade().quantity(2);
 			up.identify();
 			if (!up.collect(hero.belongings.backpack)) Dungeon.level.drop(up, hero.pos);

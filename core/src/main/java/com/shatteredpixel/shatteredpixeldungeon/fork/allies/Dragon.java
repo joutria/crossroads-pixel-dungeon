@@ -42,7 +42,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
-import com.shatteredpixel.shatteredpixeldungeon.fork.items.DragonPendant;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.DragonBond;
 import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.ForkMobSprite;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
@@ -169,7 +169,7 @@ public class Dragon extends DirectableAlly {
 				leave();
 				return true;
 			}
-			if (hero != null && !hero.belongings.lostInventory() && DragonPendant.carried(hero, kind) == null){
+			if (hero != null && !hero.belongings.lostInventory() && DragonBond.of(hero, kind) == null){
 				GLog.i(Messages.get(this, "no_pendant", name()));
 				leave();
 				return true;
@@ -306,10 +306,10 @@ public class Dragon extends DirectableAlly {
 	@Override
 	public void die( Object cause ){
 		//the pendant keeps what it learned; its gear falls to the floor like any ally's
-		DragonPendant p = Dungeon.hero == null ? null : DragonPendant.carried(Dungeon.hero, kind);
-		if (p != null) p.fallen(this);
+		DragonBond b = Dungeon.hero == null ? null : DragonBond.of(Dungeon.hero, kind);
+		if (b != null) b.fallen(this);
 		super.die(cause);
-		GLog.n(Messages.get(this, "fell", name(), DragonPendant.REST));
+		GLog.n(Messages.get(this, kind == Kind.FIVE ? "fell_five" : "fell", name(), DragonBond.REST));
 	}
 
 	@Override

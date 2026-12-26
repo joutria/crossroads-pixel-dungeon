@@ -24,73 +24,53 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.hero;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skill;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.BloodParticle;
-import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.audio.Sample;
 
-import java.util.ArrayList;
 
 /**
  * Darkest PD's Ceremonial Dagger. Not a weapon: prick yourself with it to let off pressure.
  */
-public class CeremonialDagger extends Item {
+public class CeremonialDagger extends Skill {
 
-	public static final String AC_PRICK = "PRICK";
 	public static final float RELIEF = 25f;
 
 	{
 		image = ItemSpriteSheet.DARKEST_DAGGER;
-		unique = true;
-		defaultAction = AC_PRICK;
+	}
+
+	private static int price( Hero hero ){
+		return Math.max(1, hero.HT/20);
 	}
 
 	@Override
-	public ArrayList<String> actions( Hero hero ) {
-		ArrayList<String> actions = super.actions(hero);
-		actions.add(AC_PRICK);
-		return actions;
+	public boolean ready(){
+		return Dungeon.hero != null && Dungeon.hero.HP > price(Dungeon.hero);
 	}
 
 	@Override
-	public void execute( Hero hero, String action ) {
-		super.execute(hero, action);
-		if (action.equals(AC_PRICK)){
-			int dmg = Math.max(1, hero.HT/20);
-			if (hero.HP <= dmg){
-				GLog.w( Messages.get(this, "too_weak") );
-				return;
-			}
-			hero.damage(dmg, this);
-			hero.sprite.emitter().burst(BloodParticle.FACTORY, 6);
-			Sample.INSTANCE.play(Assets.Sounds.HIT_STAB);
-			Pressure p = Buff.affect(hero, Pressure.class);
-			p.add(-RELIEF);
-			GLog.i( Messages.get(this, "relief") );
-			hero.sprite.operate(hero.pos);
-			hero.spendAndNext(1f);
+	protected void use( Hero hero ) {
+		int dmg = price(hero);
+		if (hero.HP <= dmg){
+			GLog.w( Messages.get(this, "too_weak") );
+			return;
 		}
-	}
-
-	@Override
-	public boolean isUpgradable() {
-		return false;
-	}
-
-	@Override
-	public boolean isIdentified() {
-		return true;
-	}
-
-	@Override
-	public int value() {
-		return 15;
+		hero.damage(dmg, this);
+		hero.sprite.emitter().burst(BloodParticle.FACTORY, 6);
+		Sample.INSTANCE.play(Assets.Sounds.HIT_STAB);
+		Pressure p = Buff.affect(hero, Pressure.class);
+		p.add(-RELIEF);
+		GLog.i( Messages.get(this, "relief") );
+		hero.sprite.operate(hero.pos);
+		hero.spendAndNext(1f);
 	}
 
 	@Override

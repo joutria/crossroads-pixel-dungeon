@@ -747,3 +747,8 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
   only matters here if it changes `Terrain` or `StandardRoom.createRoom`.
 - `tools/checks` `UndergroundTest`: on many floors of every region the stairs down, every door of a nest or keep and every
   waterfall's pool are where they should be, each kind shows up, and nothing does with the switch off.
+
+## Credits and licenses
+
+- `fork/ForkCredits`: the other versions of Pixel Dungeon in the About screen (`AboutScene`). Everything, with its license and what
+  comes from each one, is in `CREDITS.md`; the license texts ship in `assets/licenses/`. Anything new taken from someone else goes there.

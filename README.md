@@ -1449,12 +1449,20 @@ apagado: se activa en "Contenido nuevo", en el menú principal.
   [versión oficial](https://shatteredpixel.com/shatteredpd/).
 - Basado a su vez en [Pixel Dungeon](https://github.com/00-Evan/pixel-dungeon-gradle), de
   [Watabou](https://watabou.itch.io/).
-- Ideas tomadas de otros forks de Pixel Dungeon (Darkest Pixel Dungeon, YAPD, Experienced Pixel Dungeon,
-  Skillful Pixel Dungeon, Remixed Dungeon), reescritas para la base actual de SPD.
-- Sprites de [Darkest Pixel Dungeon](https://github.com/egoal/darkest-pixel-dungeon) y
-  [Remixed Dungeon](https://github.com/NYRDS/remixed-dungeon) (ambos GPL-3.0).
-- Ideas y sprites de [Re-ARranged Pixel Dungeon](https://github.com/Hoto-Mocha/Re-ARranged-Pixel-Dungeon),
-  [Cursed Pixel Dungeon](https://github.com/Smujb/cursed-pixel-dungeon) y
-  [Magic Ling Pixel Dungeon](https://github.com/LingASDJ/Magic_Ling_Pixel_Dungeon) (los tres GPL-3.0).
+- Héroes, criaturas, objetos, sprites e ideas de otras versiones, todas GPL-3.0:
+  [Darkest Pixel Dungeon](https://github.com/egoal/darkest-pixel-dungeon),
+  [Remixed Dungeon](https://github.com/NYRDS/remixed-dungeon),
+  [Re-ARranged Pixel Dungeon](https://github.com/Hoto-Mocha/Re-ARranged-Pixel-Dungeon),
+  [Cursed Pixel Dungeon](https://github.com/Smujb/cursed-pixel-dungeon),
+  [Magic Ling Pixel Dungeon](https://github.com/LingASDJ/Magic_Ling_Pixel_Dungeon),
+  [Summoning Pixel Dungeon](https://github.com/TrashboxBobylev/Summoning-Pixel-Dungeon),
+  [Rat King Pixel Dungeon 2](https://github.com/Zrp200/rkpd2) (con la portada del Rey Rata, de
+  [Prolich Art](https://www.artstation.com/prolichart)),
+  [Renewed Pixel Dungeon](https://github.com/RetroDevXP/renewed-pixel-dungeon) y
+  [Yet Another Pixel Dungeon](https://github.com/ConsideredHamster/YetAnotherPixelDungeon).
+- Solo ideas: Experienced Pixel Dungeon y Skillful Pixel Dungeon.
+- Agradecimiento especial a **Mario Montalvo**, por probar el juego y proponer ideas.
+
+Quién hizo cada cosa y con qué licencia, también los sonidos, las letras y las bibliotecas: [CREDITS.md](CREDITS.md).
 
 Licencia GPL-3.0, igual que SPD. Ver [LICENSE.txt](LICENSE.txt).

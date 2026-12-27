@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes.time;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.fx.ForkFx;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -268,6 +269,7 @@ public class Hours extends Buff {
 				h.tock = !was;
 			}
 			if (was) h.tockLanded(enemy);
+			ForkFx.tick(enemy.pos, was);
 			if (h.heirloom != null){
 				damage = h.heirloom.proc((MinuteHand) wep, hero, enemy, damage);
 				if (--h.heirloomLeft <= 0) h.heirloom = null;

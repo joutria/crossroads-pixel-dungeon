@@ -36,8 +36,8 @@ public class Skins {
 
 	public enum Skin {
 
-		ELF     ( HeroClass.ELF, "custom/workshop/skin_elf.png", "splashes/skin_elf.jpg" ),
-		GRUMBLER( HeroClass.ROGUE, "custom/workshop/skin_grumbler.png", "splashes/skin_grumbler.jpg" );
+		ELF     ( HeroClass.ELF, "custom/workshop/skin_elf.png", "splashes/fork_skin_elf.png" ),
+		GRUMBLER( HeroClass.ROGUE, "custom/workshop/skin_grumbler.png", "splashes/fork_skin_grumbler.png" );
 
 		public final HeroClass cls;
 		public final String sheet, splash;
@@ -67,6 +67,14 @@ public class Skins {
 			}
 		}
 
+		//how far along the way to it, 0 to 1
+		public float progress(){
+			switch (this){
+				case ELF:  return Math.min(1f, Workshop.elves() / (float) Workshop.ELVES);
+				default:   return Math.min(1f, Workshop.catches() / (float) Workshop.CATCHES);
+			}
+		}
+
 		//what is missing to get it
 		public String goal(){
 			switch (this){
@@ -80,8 +88,35 @@ public class Skins {
 		return "fork_skin_" + cls.name();
 	}
 
+	//while true, every hero is asked for its own drawing (SkinsScene shows the usual look beside the others)
+	private static boolean own = false;
+
+	public static String ownSplash( HeroClass cls ){
+		own = true;
+		try { return cls.splashArt(); } finally { own = false; }
+	}
+
+	public static String ownSheet( HeroClass cls ){
+		own = true;
+		try { return cls.spritesheet(); } finally { own = false; }
+	}
+
+	//the heroes that have at least one other look, in the order of the looks
+	public static java.util.List<HeroClass> heroes(){
+		java.util.ArrayList<HeroClass> list = new java.util.ArrayList<>();
+		for (Skin s : Skin.values()) if (!list.contains(s.cls)) list.add(s.cls);
+		return list;
+	}
+
+	public static java.util.List<Skin> of( HeroClass cls ){
+		java.util.ArrayList<Skin> list = new java.util.ArrayList<>();
+		for (Skin s : Skin.values()) if (s.cls == cls) list.add(s);
+		return list;
+	}
+
 	//the look a hero wears, or null for the usual one. A debug build may try them all
 	public static Skin worn( HeroClass cls ){
+		if (own) return null;
 		String name = null;
 		for (Skin s : Skin.values()){
 			if (s.cls != cls) continue;

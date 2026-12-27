@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.allies;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.fx.ForkFx;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
@@ -65,6 +66,7 @@ public class CommandWhistle extends Skill {
 			return;
 		}
 		Sample.INSTANCE.play(Assets.Sounds.MELD, 0.6f, 1.6f);
+		ForkFx.whistle(hero.sprite);
 		//with one ally there is nobody to choose
 		GameScene.show(allies.size() == 1 ? new WndAllyOrders(allies.get(0)) : new WndAllies(allies));
 	}

@@ -42,6 +42,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.ArmorAbili
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
+import com.shatteredpixel.shatteredpixeldungeon.fork.fx.FxQueue;
 import com.shatteredpixel.shatteredpixeldungeon.fork.report.ErrorReports;
 import com.shatteredpixel.shatteredpixeldungeon.fork.report.Killswitch;
 import com.shatteredpixel.shatteredpixeldungeon.fork.report.Rescue;
@@ -196,6 +197,7 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.utils.Holiday;
+import com.watabou.noosa.Game;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
@@ -356,6 +358,7 @@ public class ForkHooks {
 	//GameScene.update, once a frame
 	public static void sceneUpdated(){
 		TurnQueue.frame();
+		FxQueue.frame(Game.elapsed);
 	}
 
 	//Dungeon.saveAll, after the run and its floor are written
@@ -697,6 +700,7 @@ public class ForkHooks {
 	//Dungeon.init, with the other quests
 	public static void resetRun(){
 		TurnQueue.reset();
+		FxQueue.reset();
 		ForkQuests.reset();
 		ForkRegions.newRun();
 	}
@@ -737,6 +741,7 @@ public class ForkHooks {
 	//and the abilities that were items in a pouch
 	public static void heroLoaded(){
 		TurnQueue.reset();
+		FxQueue.reset();
 		com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skills.adopt(Dungeon.hero);
 		PendingUse.giveBack();
 	}

@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.fx.ForkFx;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -52,6 +53,7 @@ public class SorceressStaff extends MeleeWeapon {
 	public int proc( Char attacker, Char defender, int damage ) {
 		if (Random.Int(4) == 0){
 			Buff.affect(defender, Poison.class).set(2 + buffedLvl());
+			ForkFx.venom(defender.pos);
 		}
 		return super.proc(attacker, defender, damage);
 	}

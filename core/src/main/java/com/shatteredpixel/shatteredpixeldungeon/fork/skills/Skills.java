@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.skills;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.fx.ForkFx;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -95,6 +96,7 @@ public class Skills extends Buff {
 		s.known.add(skill);
 		if (loading) return;
 		boolean slotted = toFreeSlot(skill);
+		ForkFx.learnt(hero.sprite);
 		GLog.p(Messages.get(Skills.class, skill.kind() == Skill.Kind.PASSIVE ? "learned_passive" : "learned", Messages.titleCase(skill.name())));
 		//with every quickslot taken it gets no button, and is easy to miss
 		if (!slotted && skill.kind() != Skill.Kind.PASSIVE && skill.wantsSlot()) GLog.i(Messages.get(Skills.class, "no_slot"));

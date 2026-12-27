@@ -27,68 +27,13 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.workshop;
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene;
-import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
-import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
-import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton;
-import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.watabou.noosa.Image;
-import com.watabou.utils.DeviceCompat;
 
-/** Each look, whose it is, how to get it, and a button to put it on. */
-public class WndSkins extends Window {
+/** The hero screen's button for the looks; they are chosen on their own screen, SkinsScene. */
+public class WndSkins {
 
-	private static final int WIDTH = 126, GAP = 3, BTN = 16;
-
-	public WndSkins(){
-		super();
-		RenderedTextBlock title = PixelScene.renderTextBlock(Messages.get(Skins.class, "title"), 9);
-		title.hardlight(TITLE_COLOR);
-		title.setPos((WIDTH - title.width()) / 2f, GAP);
-		PixelScene.align(title);
-		add(title);
-		RenderedTextBlock body = PixelScene.renderTextBlock(Messages.get(Skins.class, "body"), 6);
-		body.maxWidth(WIDTH);
-		body.setPos(0, title.bottom() + GAP);
-		add(body);
-		float y = body.bottom() + 2*GAP;
-
-		for (final Skins.Skin s : Skins.Skin.values()){
-			final boolean mine = s.unlocked() || DeviceCompat.isDebug(), on = Skins.worn(s.cls) == s;
-			Image look = new Image(s.sheet, 0, 90, 12, 15);
-			look.scale.set(2);
-			look.x = 1;
-			look.y = y;
-			if (!mine) look.hardlight(0.25f, 0.25f, 0.3f);
-			add(look);
-			RenderedTextBlock text = PixelScene.renderTextBlock("_" + s.title() + "_ (" + Messages.titleCase(s.cls.title()) + ")\n"
-					+ (mine ? s.desc() : s.goal()), 6);
-			text.maxWidth(WIDTH - 30);
-			text.setPos(29, y);
-			PixelScene.align(text);
-			add(text);
-			y = Math.max(y + 30, text.bottom()) + GAP;
-			if (!mine) {
-				y += GAP;
-				continue;
-			}
-			RedButton wear = new RedButton(Messages.get(Skins.class, on ? "take_off" : "wear"), 7){
-				@Override
-				protected void onClick(){
-					super.onClick();
-					Skins.wear(s.cls, on ? null : s);
-					//the heroes on this screen are drawn again
-					ShatteredPixelDungeon.switchNoFade(HeroSelectScene.class);
-				}
-			};
-			if (on) wear.textColor(TITLE_COLOR);
-			wear.setRect(0, y, WIDTH, BTN);
-			add(wear);
-			y = wear.bottom() + 2*GAP;
-		}
-		resize(WIDTH, (int) Math.ceil(y - GAP));
-	}
+	private WndSkins(){}
 
 	/** Among the options of the hero screen. */
 	public static class Button extends StyledButton {
@@ -101,7 +46,7 @@ public class WndSkins extends Window {
 
 		@Override
 		protected void onClick(){
-			ShatteredPixelDungeon.scene().addToFront(new WndSkins());
+			ShatteredPixelDungeon.switchNoFade(SkinsScene.class);
 		}
 	}
 }

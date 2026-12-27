@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.fx.ForkFx;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -64,6 +65,7 @@ public class Guandao extends MeleeWeapon {
 				Char ch = Actor.findChar(attacker.pos + n);
 				if (ch != null && ch != defender && ch.alignment == Char.Alignment.ENEMY && attacker.alignment == Char.Alignment.ALLY){
 					ch.damage(sweep, this);
+					ForkFx.sweep(attacker.pos, ch.pos);
 				}
 			}
 		}

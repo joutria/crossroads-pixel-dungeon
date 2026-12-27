@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.fx.ForkFx;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -53,6 +54,7 @@ public class Falx extends MeleeWeapon {
 	public int proc( Char attacker, Char defender, int damage ) {
 		//armor was already taken off the damage: give back half of a typical roll
 		damage += Math.round(defender.drRoll() * 0.5f);
+		ForkFx.hook(attacker.pos, defender.pos);
 		return super.proc(attacker, defender, damage);
 	}
 

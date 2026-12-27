@@ -670,7 +670,7 @@ rompas. Al final te mete en su cesto y camina hacia el fuego: tres golpes abren 
 - <img src="docs/guia/enemigos/Workshop_Grumbler.gif" alt="" width="32"> **Aspecto del Gruñón**, para el Pícaro: atrápalo _tres veces_. En cada piso huye con un regalo, y basta un golpe.
 - **La Noche de Krampus**, el mismo taller más difícil: vence una vez a Krampus.
 
-Los aspectos se eligen en la pantalla _Aspectos de héroe_, que se abre desde el engranaje: una barra dice cuánto te falta para cada uno. Solo cambian el dibujo, y valen para partidas ya empezadas.
+Los aspectos se eligen junto al dibujo del Pícaro o del Elfo en la pantalla de héroes, o en la pantalla _Aspectos de héroe_, que se abre desde el engranaje: una barra dice cuánto te falta para cada uno. Solo cambian el dibujo, y valen para partidas ya empezadas.
 Papá Noel y Krampus serán héroes en otra actualización, y si ya has cumplido su objetivo te contará.
 
 ### Mapa de rutas

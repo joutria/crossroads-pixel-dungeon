@@ -250,11 +250,11 @@ public class Assets {
 		public static final String HUNTRESS = "splashes/huntress.jpg";
 		public static final String DUELIST  = "splashes/duelist.jpg";
 		public static final String CLERIC   = "splashes/cleric.jpg";
-		public static final String FORK_SORCERESS   = "splashes/fork_sorceress.png";
-		public static final String FORK_EXILE       = "splashes/fork_exile.png";
-		public static final String FORK_NECROMANCER = "splashes/fork_necromancer.png";
-		public static final String FORK_ELF         = "splashes/fork_elf.png";
-		public static final String FORK_GNOLL = "splashes/fork_gnoll.png";
+		public static final String FORK_SORCERESS   = "splashes/painted_sorceress.jpg"; //fork: from Jose's concept (Dec 27), see tools/art/concepts
+		public static final String FORK_EXILE       = "splashes/painted_exile.jpg"; //fork: from Jose's concept (Dec 27), see tools/art/concepts
+		public static final String FORK_NECROMANCER = "splashes/painted_necromancer.jpg"; //fork: from Jose's concept (Dec 27), see tools/art/concepts
+		public static final String FORK_ELF         = "splashes/painted_elf.jpg"; //fork: from Jose's concept (Dec 27), see tools/art/concepts
+		public static final String FORK_GNOLL = "splashes/painted_gnoll.jpg"; //fork: from Jose's concept (Dec 27), see tools/art/concepts
 		public static final String FORK_DOCTOR = "splashes/fork_doctor.png";
 		public static final String FORK_HIGH_PRIEST = "splashes/fork_high_priest.png";
 		public static final String FORK_CONJURER = "splashes/fork_conjurer.png";

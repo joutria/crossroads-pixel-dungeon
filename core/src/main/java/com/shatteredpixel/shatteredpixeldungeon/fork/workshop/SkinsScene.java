@@ -116,7 +116,7 @@ public class SkinsScene extends PixelScene {
 		y += 18;
 
 		//the bottom of the column, from the bottom up: the row of looks, the wear button, the look's name
-		float rowH = 34, btnH = 20, infoH = 38;
+		float rowH = 38, btnH = 20, infoH = 38;
 		float bottom = top + height - 4;
 		float rowY = bottom - rowH;
 		float btnY = rowY - 6 - btnH;
@@ -283,8 +283,7 @@ public class SkinsScene extends PixelScene {
 			box.y = y;
 			add(box);
 			if (s == picked) border(cx, y, size, size);
-			Image look = new Image(s == null ? Skins.ownSheet(hero) : s.sheet, 0, 0, 12, 15);
-			look.scale.set(2);
+			Image look = Skins.portrait(hero, s);
 			look.x = cx + (size - look.width()) / 2f;
 			look.y = y + (size - look.height()) / 2f;
 			align(look);

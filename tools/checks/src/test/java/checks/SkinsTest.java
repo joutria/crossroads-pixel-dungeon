@@ -2,6 +2,7 @@ package checks;
 
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 import com.shatteredpixel.shatteredpixeldungeon.fork.fx.ForkFx;
+import com.shatteredpixel.shatteredpixeldungeon.fork.workshop.LooksStrip;
 import com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Skins;
 
 import org.junit.Assert;
@@ -72,6 +73,32 @@ public class SkinsTest extends Check {
 			float p = s.progress();
 			Assert.assertTrue(s + " progress " + p, p >= 0 && p <= 1);
 			Skins.wear(s.cls, null);
+		}
+	}
+
+	@Test
+	public void theHeroScreenShowsAHerosLooksOnlyWhenItHasOthers(){
+		for (com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass cls : com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass.values()){
+			java.util.List<Skins.Skin> looks = LooksStrip.looks(cls);
+			if (Skins.of(cls).isEmpty()){
+				Assert.assertTrue(cls + " shows looks it doesn't have", looks.isEmpty());
+			} else {
+				Assert.assertNull(cls + ": the usual look comes first", looks.get(0));
+				Assert.assertEquals(cls + " looks", Skins.of(cls).size() + 1, looks.size());
+				//the row fits a phone held upright at its smallest
+				Assert.assertTrue(cls + " row too wide", LooksStrip.widthFor(looks.size()) <= 128);
+			}
+		}
+	}
+
+	@Test
+	public void eachLookHasAPortraitLikeTheHeroes() throws Exception {
+		BufferedImage sheet = read(Skins.PORTRAITS);
+		for (Skins.Skin s : Skins.Skin.values()){
+			Assert.assertTrue(s + " portrait outside the sheet", (s.portrait + 1) * 24 <= sheet.getWidth() && sheet.getHeight() >= 32);
+			int filled = 0;
+			for (int y = 0; y < 32; y++) for (int x = 0; x < 24; x++) if ((sheet.getRGB(s.portrait * 24 + x, y) >>> 24) != 0) filled++;
+			Assert.assertTrue(s + " portrait is empty", filled > 200);
 		}
 	}
 

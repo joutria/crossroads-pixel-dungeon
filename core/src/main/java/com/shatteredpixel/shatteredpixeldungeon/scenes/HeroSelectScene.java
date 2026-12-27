@@ -91,6 +91,7 @@ public class HeroSelectScene extends PixelScene {
 	private IconButton infoButton;
 	private IconButton btnOptions;
 	private GameOptions optionsPane;
+	private com.shatteredpixel.shatteredpixeldungeon.fork.workshop.LooksStrip looks; //fork: the picked hero's looks
 	private IconButton btnExit;
 
 	private RectF insets;
@@ -199,6 +200,10 @@ public class HeroSelectScene extends PixelScene {
 			add(button);
 			heroBtns.add(button);
 		}
+
+		looks = new com.shatteredpixel.shatteredpixeldungeon.fork.workshop.LooksStrip(); //fork
+		looks.visible = looks.active = false;
+		add(looks);
 
 		optionsPane = new GameOptions();
 		optionsPane.visible = optionsPane.active = false;
@@ -458,6 +463,14 @@ public class HeroSelectScene extends PixelScene {
 
 			btnFade.visible = btnFade.active = true;
 
+			//fork: the hero's looks on the picture, at its bottom left corner beside the buttons
+			looks.column = false;
+			looks.show(cl);
+			if (looks.visible){
+				looks.setPos(insets.left + leftPortion + 6, Camera.main.height - insets.bottom - looks.height() - 6);
+				align(looks);
+			}
+
 			startBtn.visible = startBtn.active = true;
 
 			infoButton.visible = infoButton.active = true;
@@ -483,6 +496,16 @@ public class HeroSelectScene extends PixelScene {
 			btnOptions.visible = btnOptions.active = !SPDSettings.intro();
 			btnOptions.setPos(startBtn.left()-btnOptions.width(), startBtn.top());
 
+			//fork: the hero's looks in a column at the picture's right edge, level with the hero, so they never cover it
+			looks.column = true;
+			looks.show(cl);
+			if (looks.visible){
+				float right = Camera.main.width - insets.right - 4;
+				float mid = background.y + background.height() * 0.55f;
+				float top = Math.min(mid - looks.height()/2f, startBtn.top() - looks.height() - 4);
+				looks.setPos(right - looks.width(), Math.max(insets.top + 20, top));
+				align(looks);
+			}
 			optionsPane.setPos(heroBtns.get(0).left(), startBtn.top() - optionsPane.height() - 2);
 			align(optionsPane);
 		}
@@ -591,6 +614,7 @@ public class HeroSelectScene extends PixelScene {
 		}
 		startBtn.enable(alpha != 0);
 		startBtn.alpha(alpha);
+		if (looks != null) looks.alpha(alpha); //fork
 		btnExit.enable(btnExit.visible && alpha != 0);
 		btnExit.icon().alpha(alpha);
 		optionsPane.active = optionsPane.visible && alpha != 0;

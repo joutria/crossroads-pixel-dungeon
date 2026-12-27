@@ -22,6 +22,8 @@ dependencies {
     testImplementation project(':core')
     testImplementation project(':SPD-classes')
     testImplementation "com.badlogicgames.gdx:gdx-backend-headless:$gdxVersion"
+    testImplementation "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
+    testRuntimeOnly "com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-desktop"
     testRuntimeOnly "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.ow2.asm:asm-analysis:9.8'
@@ -31,6 +33,9 @@ test {
     useJUnit()
     workingDir = file('../../core/src/main/assets')
     jvmArgs '--add-opens=java.base/java.util=ALL-UNNAMED'
+    // sets of creatures are walked in the order of their hashes, which are different in every run unless all are equal:
+    // without this, the fights of FightTest could not be repeated
+    jvmArgs '-XX:+UnlockExperimentalVMOptions', '-XX:hashCode=2'
     maxHeapSize = '1500m'
     // the game keeps everything in static fields: each test class gets its own process
     forkEvery = 1

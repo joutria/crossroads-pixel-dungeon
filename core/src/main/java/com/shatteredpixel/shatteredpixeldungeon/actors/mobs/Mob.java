@@ -356,7 +356,7 @@ public abstract class Mob extends Char {
 			}
 
 			int range = swarmAlertRange();
-			for (Mob mob : Dungeon.level.mobs) {
+			for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) { //fork: a copy, as some call others when they notice
 				if (mob.alignment == Alignment.ENEMY
 						&& mob.paralysed <= 0
 						&& Dungeon.level.distance(pos, mob.pos) <= range
@@ -525,17 +525,19 @@ public abstract class Mob extends Char {
 							currDist = PathFinder.distance[curr.pos+i];
 						}
 					}
+					//fork: closestDist follows whoever is chosen. It kept the distance of the first one looked at, so
+					// enemies went for others farther away, and beside two targets the hero did not come first
+					boolean better;
 					if (closest == null){
+						better = true;
+					} else if (canAttack(curr) != canAttack(closest)){
+						better = canAttack(curr);
+					} else {
+						better = currDist < closestDist || (currDist == closestDist && curr == Dungeon.hero);
+					}
+					if (better){
 						closest = curr;
 						closestDist = currDist;
-					} else if (canAttack(closest) && !canAttack(curr)){
-						continue;
-					} else if ((canAttack(curr) && !canAttack(closest))
-							|| (currDist < closestDist)){
-						closest = curr;
-					} else if ( curr == Dungeon.hero &&
-							(currDist == closestDist) || (canAttack(curr) && canAttack(closest))){
-						closest = curr;
 					}
 				}
 				//if we were going to target the hero, but an afterimage exists, target that instead

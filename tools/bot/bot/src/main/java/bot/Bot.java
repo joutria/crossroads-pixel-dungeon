@@ -316,11 +316,18 @@ public class Bot extends ShatteredPixelDungeon {
 		HeroClass c = hc >= 0 ? classes[hc % classes.length] : classes[rnd.nextInt(classes.length)];
 		GamesInProgress.curSlot = 1;
 		GamesInProgress.selectedClass = c;
-		Dungeon.hero = null;
 		Dungeon.daily = Dungeon.dailyReplay = false;
 		Dungeon.initSeed();
 		InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
-		Game.switchScene(InterlevelScene.class);
+		Game.switchScene(InterlevelScene.class, new Game.SceneChangeCallback() {
+			@Override
+			public void beforeCreate(){
+				Dungeon.hero = null; //only once the floor is closed: a turn may still be going on, such as a landing
+			}
+
+			@Override
+			public void afterCreate(){}
+		});
 		floorsDone = 0;
 		handedOut = 0;
 		say("new game " + games + " as " + c + ", seed " + Dungeon.seed);

@@ -230,7 +230,7 @@ public class NodProps {
 			Sample.INSTANCE.play(Assets.Sounds.ROCKS, 1f, 1.2f);
 			PixelScene.shake(1, 0.2f);
 			CellEmitter.get(below()).burst(Speck.factory(Speck.ROCK), 2);
-			for (Mob m : Dungeon.level.mobs) if (m.alignment == Alignment.ENEMY && Dungeon.level.distance(m.pos, pos) <= 12) m.beckon(hero.pos);
+			for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])) if (m.alignment == Alignment.ENEMY && Dungeon.level.distance(m.pos, pos) <= 12) m.beckon(hero.pos);
 			if (blows <= 0) open();
 			else GLog.i(txt("noise"));
 			hero.spendAndNext(1f);

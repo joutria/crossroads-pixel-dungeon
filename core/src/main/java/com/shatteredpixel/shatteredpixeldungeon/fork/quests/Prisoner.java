@@ -41,7 +41,7 @@ public class Prisoner extends QuestNPC {
 		ForkQuests.log("prisoner", Dungeon.depth);
 		ForkQuests.finish("prisoner");
 		//the guards notice the noise
-		for (Mob m : Dungeon.level.mobs){
+		for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])){
 			if (m.alignment == Char.Alignment.ENEMY && Dungeon.level.distance(m.pos, pos) <= 6){
 				m.beckon(pos);
 			}

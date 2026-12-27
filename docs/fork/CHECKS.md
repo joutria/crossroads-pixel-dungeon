@@ -53,6 +53,8 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
 - **JournalPrizeTest** checks that every challenge's note names its prize and, once won, where it went, that the other quests
   say what they give, and that an ability learnt with full quickslots is announced. A new quest needs a `prize_` line in
   `QuestLog.PRIZES`, or a place in the test's `NO_PRIZE`.
+- **MessageHistoryTest** checks that every message of the run is kept with its colour, floor and repeats through saving and closing,
+  that saves from before the history load and start one, and that a new run starts empty.
 - **RewardTest** checks that a rival's reward, the temple's treasure and the lost adventurer's thanks are in the backpack by the end of the
   turn that earns them, that a bag used from two threads at once neither breaks nor loses items (`fork/PackList`), and that changes
   asked for while turns are played wait in order and are saved (`fork/TurnQueue`). Rule: change the run inside a turn; from the

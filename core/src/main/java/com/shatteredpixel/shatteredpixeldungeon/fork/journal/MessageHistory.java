@@ -37,7 +37,7 @@ import java.util.List;
 /**
  * Every message of the run, kept with the run. SPD's log only shows the last few lines on screen, so a message
  * that told the player something important (a prize, a quest step) was lost once it scrolled away. GLog.i hands
- * each message here; WndMessageHistory shows them. Saved with the fork quests, so it survives saving and closing
+ * each message here (ForkHooks.messageLogged); WndMessageHistory shows them. Saved with the fork quests, so it survives saving and closing
  * the game. Older saves have none: their history starts when they are loaded.
  */
 public class MessageHistory {

@@ -1356,6 +1356,11 @@ también dónde quedó el premio: las habilidades no van a la mochila, sino al b
   <img src="docs/guia/pantallas/notes.png" alt="La lista de misiones del diario, con lo que toca hacer en cada una" width="30%">
 </p>
 
+### Historial de mensajes
+
+¿Se fue un mensaje antes de que lo leyeras? El botón "Historial de mensajes" del menú de partida guarda los últimos 2500, con
+sus colores, el piso y el turno. Se abre por el más reciente.
+
 ### Medallas
 
 <p align="center">

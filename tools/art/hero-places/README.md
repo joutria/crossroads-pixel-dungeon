@@ -10,7 +10,7 @@ Regenerate (Python 3 + Pillow), from the repository root:
 
     python3 tools/art/hero-places/scenes.py core/src/main/assets/splashes doctor conjurer  # some
 
-Since Dec 27 the Sorceress, Exile, Necromancer, Elf and Gnoll use painted pictures from Jose's concepts instead
+Since v2.7.25 (Dec 27) the Sorceress, Exile, Necromancer, Elf and Gnoll use painted pictures from Jose's concepts instead
 (splashes/painted_*.jpg, made by tools/art/concepts/concepts.py); their scenes here are kept but no longer shown.
 
 Rules the scenes follow, so phones held upright still show the hero:

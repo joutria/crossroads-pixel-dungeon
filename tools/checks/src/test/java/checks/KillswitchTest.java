@@ -200,6 +200,48 @@ public class KillswitchTest extends Check {
 		Assert.assertTrue("no report of whose turn it was: " + report, report.contains("LOST_TURN") && report.contains("Forgetful"));
 	}
 
+	//an ability's blast can arrive when an enemy is already attacking: its dying cut the attack's animation short, and with it
+	//the end of its turn (a prison guard in the bot, Dec 2026)
+	@Test
+	public void whoDiesInTheMiddleOfAnAttackEndsTheirTurn() throws Exception {
+		Field current = Actor.class.getDeclaredField("current");
+		current.setAccessible(true);
+		Rat attacker = new Rat(), other = new Rat();
+		try {
+			for (boolean attacking : new boolean[]{ true, false }){
+				attacker.sprite = new Drawn(attacker);
+				if (attacking) attacker.sprite.attack(0);
+				current.set(null, attacker);
+				attacker.sprite.die();
+				if (attacking) Assert.assertNull("the turn of who died attacking never ends", Actor.turnOf());
+				else Assert.assertSame("only an attack cut short ends the turn", attacker, Actor.turnOf());
+			}
+			//and the turn of anyone else goes on
+			attacker.sprite = new Drawn(attacker);
+			attacker.sprite.attack(0);
+			current.set(null, other);
+			attacker.sprite.die();
+			Assert.assertSame("someone else's turn was ended", other, Actor.turnOf());
+		} finally {
+			current.set(null, null);
+		}
+	}
+
+	private static class Drawn extends CharSprite {
+		Drawn( Char who ){
+			ch = who;
+			idle = new Animation(1, true);
+			attack = new Animation(1, false);
+			die = new Animation(1, false);
+			for (Animation a : new Animation[]{ idle, attack, die }) a.frames(new com.watabou.utils.RectF(0, 0, 1, 1));
+			play(idle);
+		}
+		@Override
+		public void turnTo( int from, int to ){}
+		@Override
+		public void frame( com.watabou.utils.RectF frame ){} //no pictures without a screen
+	}
+
 	@Test
 	public void aFrameThatNeverEndsClosesTheGame() throws Exception {
 		set("Killswitch", "FRAME_MS", 1000L);

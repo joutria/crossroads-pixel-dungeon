@@ -24,7 +24,7 @@ class Ui {
 			"scenes.StartScene", "scenes.RankingsScene", "scenes.JournalScene", "scenes.BadgesScene", "scenes.NewsScene"};
 	static final String[] WINDOWS = {"windows.WndHero", "windows.WndJournal", "windows.WndSettings", "windows.WndGame",
 			"fork.skills.WndSkills", "fork.route.WndRouteMap", "fork.WndForkSettings", "fork.WndForkProfiles",
-			"fork.WndCombatStyle", "fork.report.WndBugReport", "fork.report.WndRunLog", "ally:orders", "ally:info", "ally:skills", "talents:replace", "spells:all", "item:big"};
+			"fork.WndCombatStyle", "fork.report.WndBugReport", "fork.report.WndRunLog", "fork.journal.WndMessageHistory", "history:full", "ally:orders", "ally:info", "ally:skills", "talents:replace", "spells:all", "item:big"};
 
 	static int step = 0, wait = 0, sceneIdx = 0, wndIdx = 0, itemIdx = 0, tab = 0;
 	static List<Item> items;
@@ -64,6 +64,20 @@ class Ui {
 				for (java.util.LinkedHashMap<com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent, Integer> tier : Dungeon.hero.talents)
 					for (com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent t : new ArrayList<>(tier.keySet())) tier.put(t, t.maxPoints());
 				return new com.shatteredpixel.shatteredpixeldungeon.windows.WndClericSpells(new com.shatteredpixel.shatteredpixeldungeon.items.artifacts.HolyTome(), Dungeon.hero, false);
+			case "history:full": //a long run's messages: pages, floors, colours, repeats and long lines
+				for (int i = 0; i < 150; i++){
+					if (i % 40 == 0) Dungeon.depth++;
+					String t = "Message " + i + (i % 7 == 0 ? ": a long one that has to wrap over more than one line on a small phone screen" : "");
+					switch (i % 5){
+						case 0: com.shatteredpixel.shatteredpixeldungeon.utils.GLog.i(t); break;
+						case 1: com.shatteredpixel.shatteredpixeldungeon.utils.GLog.p(t); break;
+						case 2: com.shatteredpixel.shatteredpixeldungeon.utils.GLog.n(t); break;
+						case 3: com.shatteredpixel.shatteredpixeldungeon.utils.GLog.w(t); break;
+						default: com.shatteredpixel.shatteredpixeldungeon.utils.GLog.h(t); com.shatteredpixel.shatteredpixeldungeon.utils.GLog.h(t);
+					}
+				}
+				Dungeon.depth -= 4;
+				return new com.shatteredpixel.shatteredpixeldungeon.fork.journal.WndMessageHistory();
 			case "talents:replace": //every class offers a talent here
 				Item scroll = new com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ScrollOfMetamorphosis();
 				setStatic(Item.class, "curItem", scroll);

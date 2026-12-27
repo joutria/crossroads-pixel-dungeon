@@ -49,6 +49,7 @@ public class GLog {
 		}
 		
 		DeviceCompat.log( TAG, text );
+		com.shatteredpixel.shatteredpixeldungeon.fork.journal.MessageHistory.add( text ); //fork: every message of the run, to read again
 		update.dispatch( text );
 	}
 	

@@ -81,6 +81,7 @@ public class ForkQuests {
 		com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets.reset();
 		PendingUse.used();
 		com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLog.reset();
+		com.shatteredpixel.shatteredpixeldungeon.fork.journal.MessageHistory.reset();
 	}
 
 	//every run gets Sister Ash, the Chronicler and the Fallen Echo, plus 2-3 of the other four
@@ -235,6 +236,7 @@ public class ForkQuests {
 		com.shatteredpixel.shatteredpixeldungeon.fork.allies.PetFlight.store(quests);
 		PendingUse.store(quests);
 		com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLog.store(quests);
+		com.shatteredpixel.shatteredpixeldungeon.fork.journal.MessageHistory.store(quests);
 	}
 
 	public static void restore( Bundle quests ){
@@ -242,6 +244,7 @@ public class ForkQuests {
 		com.shatteredpixel.shatteredpixeldungeon.fork.allies.PetFlight.restore(quests);
 		PendingUse.restore(quests);
 		com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLog.restore(quests);
+		com.shatteredpixel.shatteredpixeldungeon.fork.journal.MessageHistory.restore(quests);
 		if (quests == null || !quests.contains(NODE)) return;
 		Bundle b = quests.getBundle(NODE);
 		String[] keys = b.getStringArray("keys");

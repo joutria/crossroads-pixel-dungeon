@@ -123,6 +123,12 @@ public class RiftTest extends Check {
 			int far = level.distance(level.entrance(), ((com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RivalArena) level).bossCell());
 			Assert.assertTrue("the rival of " + boss + " waits " + far + " tiles from the door, out of the den's sight of " + level.viewDistance,
 					level.viewDistance >= far);
+			//really seen, past the pillars, and also at midnight, which takes 4 tiles of sight (DayNight.heroSight)
+			boolean[] seen = new boolean[level.length()];
+			int door = level.entrance(), waits = ((com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RivalArena) level).bossCell();
+			com.shatteredpixel.shatteredpixeldungeon.mechanics.ShadowCaster.castShadow(door % level.width(), door / level.width(), level.width(),
+					seen, level.losBlocking, level.viewDistance - 4);
+			Assert.assertTrue("the rival of " + boss + " can't be seen from the door at midnight", seen[waits]);
 			boolean rival = false;
 			for (Mob m : level.mobs) if (m instanceof com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RivalBoss) rival = true;
 			Assert.assertTrue("no rival in the den of " + boss, rival);

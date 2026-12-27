@@ -43,15 +43,22 @@ public class ForkUpdates extends UpdateService {
 
 	public interface ApkInstaller {
 		//starts downloading the build in the background, if it isn't downloading or downloaded already
-		void download( String url, int build );
+		// sha256: what the file must hash to, null if GitHub didn't say
+		void download( String url, int build, String sha256 );
 		//installs the build if it's downloaded, otherwise starts the download
-		void installOrDownload( String url, int build );
+		void installOrDownload( String url, int build, String sha256 );
+	}
+
+	//an update that knows the hash GitHub publishes for its APK
+	public static class ForkUpdateData extends AvailableUpdateData {
+		public String sha256;
 	}
 
 	//set by the Android launcher; without it the APK link is opened in the browser instead
 	public static ApkInstaller installer = null;
 
 	private static final Pattern tagPattern = Pattern.compile("build-([0-9]+)");
+	private static final Pattern digestPattern = Pattern.compile("sha256:([0-9a-f]{64})");
 	private static final Pattern descPattern = Pattern.compile("(.*?)(\r\n|\n|\r)---", Pattern.DOTALL);
 
 	@Override
@@ -87,12 +94,12 @@ public class ForkUpdates extends UpdateService {
 					}
 
 					Bundle release = Bundle.read( httpResponse.getResultAsStream() );
-					AvailableUpdateData update = parseRelease(release, currentBuild);
+					ForkUpdateData update = parseRelease(release, currentBuild);
 					if (update == null){
 						callback.onNoUpdateFound();
 					} else {
 						//download right away in the background, the player installs it when they want
-						if (installer != null) installer.download( update.URL, update.versionCode );
+						if (installer != null) installer.download( update.URL, update.versionCode, update.sha256 );
 						callback.onUpdateAvailable(update);
 					}
 				} catch (Exception e) {
@@ -119,24 +126,26 @@ public class ForkUpdates extends UpdateService {
 	}
 
 	//returns null if the release isn't a newer fork build with an APK attached
-	public static AvailableUpdateData parseRelease( Bundle release, int currentBuild ){
+	public static ForkUpdateData parseRelease( Bundle release, int currentBuild ){
 		Matcher tag = tagPattern.matcher(release.getString("tag_name"));
 		if (!tag.matches()) return null;
 		int build = Integer.parseInt(tag.group(1));
 		if (build <= currentBuild) return null;
 
-		String apkUrl = null;
+		String apkUrl = null, sha256 = null;
 		if (release.contains("assets")) {
 			for (Bundle asset : release.getBundleArray("assets")) {
 				if (asset.getString("name").endsWith(".apk")) {
 					apkUrl = asset.getString("browser_download_url");
+					Matcher digest = digestPattern.matcher(asset.getString("digest"));
+					if (digest.matches()) sha256 = digest.group(1);
 					break;
 				}
 			}
 		}
 		if (apkUrl == null) return null;
 
-		AvailableUpdateData update = new AvailableUpdateData();
+		ForkUpdateData update = new ForkUpdateData();
 		update.versionCode = build;
 		update.versionName = release.getString("name");
 		if (update.versionName.isEmpty()) update.versionName = "build " + build;
@@ -145,13 +154,15 @@ public class ForkUpdates extends UpdateService {
 		update.desc = (m.find() ? m.group(1) : body).trim();
 		if (update.desc.isEmpty()) update.desc = null;
 		update.URL = apkUrl;
+		update.sha256 = sha256;
 		return update;
 	}
 
 	@Override
 	public void initializeUpdate(AvailableUpdateData update) {
 		if (installer != null){
-			installer.installOrDownload( update.URL, update.versionCode );
+			installer.installOrDownload( update.URL, update.versionCode,
+					update instanceof ForkUpdateData ? ((ForkUpdateData) update).sha256 : null );
 		} else {
 			Game.platform.openURI( update.URL );
 		}

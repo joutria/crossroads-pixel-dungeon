@@ -21,6 +21,7 @@ compileTestJava.options.encoding = 'UTF-8'
 dependencies {
     testImplementation project(':core')
     testImplementation project(':SPD-classes')
+    testImplementation project(':forkUpdates')
     testImplementation "com.badlogicgames.gdx:gdx-backend-headless:$gdxVersion"
     testImplementation "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
     testRuntimeOnly "com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-desktop"

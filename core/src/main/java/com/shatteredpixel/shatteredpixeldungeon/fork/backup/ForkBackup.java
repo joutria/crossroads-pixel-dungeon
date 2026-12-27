@@ -3,7 +3,9 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.backup;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.fork.fate.Heirloom;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.FallenEcho;
+import com.shatteredpixel.shatteredpixeldungeon.fork.report.ErrorReports;
 import com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLog;
+import com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLogSender;
 import com.watabou.noosa.Game;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.FileUtils;
@@ -35,9 +37,10 @@ public class ForkBackup {
 
 	//never carried over: they belong to one install, not to the player.
 	// Tester and dev menu: a copy installed from Google Play starts without SPD's debug features (ForkSettings.keepTester).
-	// The anonymous run log: each copy asks the player itself before it sends anything (RunLogSender).
+	// The answers to what may be sent (run logs, error reports): each copy asks the player itself before it sends anything.
 	private static final Set<String> SKIPPED = new HashSet<>(Arrays.asList(
-			"fork_tester", "fork_dev_menu", "fork_run_log_asked", "fork_run_log_send"));
+			"fork_tester", "fork_dev_menu", "fork_run_log_asked", //the last one, from backups older than v2.7.15
+			RunLogSender.ASKED, RunLogSender.ALLOWED, ErrorReports.ASKED, ErrorReports.ALLOWED));
 
 	//a backup file can come from anywhere in the phone's storage: only plain setting names, and no huge texts
 	private static final Pattern NAME = Pattern.compile("[A-Za-z0-9_.\\-]{1,80}");

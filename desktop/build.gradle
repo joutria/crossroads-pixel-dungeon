@@ -58,6 +58,20 @@ installDist.dependsOn release
 startScripts.dependsOn release
 jpackageImage.dependsOn release
 
+//fork: the Java that goes inside the PC version must be the file we chose: its SHA-256 is checked after the download,
+// before anything in it runs. To change it, take the new one from the .sha256.txt beside the file in Temurin's release.
+def checkedJdk = { String platform, String sha256 ->
+    return { home ->
+        def archive = file("build/jdks/$platform").listFiles().find { it.name.endsWith('.zip') || it.name.endsWith('.tar.gz') }
+        def digest = java.security.MessageDigest.getInstance('SHA-256')
+        archive?.eachByte(1 << 16) { bytes, n -> digest.update(bytes, 0, n) }
+        if (archive == null || digest.digest().encodeHex().toString() != sha256) {
+            throw new GradleException("The Java downloaded for $platform is not the expected one: $archive")
+        }
+        return home
+    }
+}
+
 runtime {
     modules = ['java.base',
                'java.desktop',
@@ -80,10 +94,10 @@ runtime {
     if (osName.contains('windows')) {
         //May work on Windows 7 (2009), but that's old enough that I'm only officially supporting Windows 10 (2015)
         targetPlatform("win") {
-            jdkHome = jdkDownload("https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.20.1%2B1/OpenJDK17U-jdk_x64_windows_hotspot_17.0.20.1_1.zip")
-            javaHome = file("./build/jdks/win/jdk-17.0.20.1+1").getAbsolutePath()
+            jdkHome = jdkDownload("https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_windows_hotspot_17.0.21.1_2.zip").map(checkedJdk("win", "eafba0944f777abdc74d5aad16049c9b5a1275b6ce99e2939ba9f7f3e6f08c87"))
+            javaHome = file("./build/jdks/win/jdk-17.0.21.1+2").getAbsolutePath()
             jpackage {
-                jpackageHome = file("./build/jdks/win/jdk-17.0.20.1+1")
+                jpackageHome = file("./build/jdks/win/jdk-17.0.21.1+2")
                 imageOptions = ["--icon", file("./src/main/assets/icons/windows.ico"),
                                 "--java-options", "-XX:+IgnoreUnrecognizedVMOptions"]
             }
@@ -91,10 +105,10 @@ runtime {
     } else if (osName.contains('linux')) {
         //May work on glibc 2.12 (2010), but that's old enough that I'm only officially supporting glibc 2.17 (2012)
         targetPlatform("linux") {
-            jdkHome = jdkDownload("https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.20.1%2B1/OpenJDK17U-jdk_x64_linux_hotspot_17.0.20.1_1.tar.gz")
-            javaHome = file("./build/jdks/linux/jdk-17.0.20.1+1").getAbsolutePath()
+            jdkHome = jdkDownload("https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz").map(checkedJdk("linux", "0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4"))
+            javaHome = file("./build/jdks/linux/jdk-17.0.21.1+2").getAbsolutePath()
             jpackage {
-                jpackageHome = file("./build/jdks/linux/jdk-17.0.20.1+1")
+                jpackageHome = file("./build/jdks/linux/jdk-17.0.21.1+2")
                 imageOptions = ["--icon", file("./src/main/assets/icons/icon_256.png"),
                                 "--java-options", "-XX:+IgnoreUnrecognizedVMOptions"]
             }
@@ -102,10 +116,10 @@ runtime {
     } else if (osName.contains('mac')) {
         //This JDK officially supports MacOS 12 (2021), but internals suggest support for 10.12 (2016)
         targetPlatform("mac") {
-            jdkHome = jdkDownload("https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.20.1%2B1/OpenJDK17U-jdk_x64_mac_hotspot_17.0.20.1_1.tar.gz")
-            javaHome = file("./build/jdks/mac/jdk-17.0.20.1+1/Contents/Home/").getAbsolutePath()
+            jdkHome = jdkDownload("https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_mac_hotspot_17.0.21.1_2.tar.gz").map(checkedJdk("mac", "63a1469b52a8063a9f70e539f815093f3a33ef71e6f901b5f43545dbe4e72858"))
+            javaHome = file("./build/jdks/mac/jdk-17.0.21.1+2/Contents/Home/").getAbsolutePath()
             jpackage {
-                jpackageHome = file("./build/jdks/mac/jdk-17.0.20.1+1/Contents/Home/")
+                jpackageHome = file("./build/jdks/mac/jdk-17.0.21.1+2/Contents/Home/")
                 imageOptions = ["--icon", file("./src/main/assets/icons/mac.icns"),
                                 "--java-options", "-XstartOnFirstThread",
                                 "--java-options", "-XX:+IgnoreUnrecognizedVMOptions",

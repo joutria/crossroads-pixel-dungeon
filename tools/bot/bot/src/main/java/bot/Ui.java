@@ -21,7 +21,8 @@ class Ui {
 
 	static final String P = "com.shatteredpixel.shatteredpixeldungeon.";
 	static final String[] SCENES = {"scenes.TitleScene", "scenes.ChangesScene", "scenes.AboutScene", "scenes.HeroSelectScene",
-			"scenes.StartScene", "scenes.RankingsScene", "scenes.JournalScene", "scenes.BadgesScene", "scenes.NewsScene"};
+			"scenes.StartScene", "scenes.RankingsScene", "scenes.JournalScene", "scenes.BadgesScene", "scenes.NewsScene",
+			"fork.workshop.SkinsScene"};
 	static final String[] WINDOWS = {"windows.WndHero", "windows.WndJournal", "windows.WndSettings", "windows.WndGame",
 			"fork.skills.WndSkills", "fork.route.WndRouteMap", "fork.WndForkSettings", "fork.WndForkProfiles",
 			"fork.WndCombatStyle", "fork.report.WndBugReport", "fork.report.WndRunLog", "fork.journal.WndMessageHistory", "history:full", "ally:orders", "ally:info", "ally:skills", "talents:replace", "spells:all", "item:big"};

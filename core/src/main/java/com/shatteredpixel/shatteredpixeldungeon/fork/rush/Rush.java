@@ -68,8 +68,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
-import com.watabou.noosa.Game;
-import com.watabou.utils.Callback;
 import com.watabou.utils.Reflection;
 
 import java.util.ArrayList;
@@ -196,14 +194,7 @@ public class Rush {
 		int stage = stage();
 		beaten(stage);
 		GLog.p(Messages.get(Rush.class, stage == COUNT ? "all_done" : "cleared"));
-		final ArrayList<Item> rewards = TempleTreasure.rewards();
-		final String title = Messages.titleCase(mob.name()), text = Messages.get(RegionBoss.class, "reward");
-		Game.runOnRenderThread(new Callback(){
-			@Override
-			public void call(){
-				RewardParcel.offer(mob.sprite(), title, text, rewards);
-			}
-		});
+		RewardParcel.offer(mob::sprite, Messages.titleCase(mob.name()), Messages.get(RegionBoss.class, "reward"), TempleTreasure.rewards());
 	}
 
 	static void beaten( int stage ){

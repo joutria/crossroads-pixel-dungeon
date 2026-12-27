@@ -721,6 +721,7 @@ public class Dungeon {
 		if (ForkHooks.killswitchTripped()) return; //fork: after a stop, nothing saves over the last normal save
 		if (hero != null && (hero.isAlive() || WndResurrect.instance != null)) {
 			
+			ForkHooks.saving(); //fork: changes still waiting for their turn
 			Actor.fixTime();
 			updateLevelExplored();
 			saveGame( GamesInProgress.curSlot );

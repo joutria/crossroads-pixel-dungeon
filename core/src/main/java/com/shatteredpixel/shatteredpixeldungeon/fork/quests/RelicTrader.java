@@ -109,7 +109,7 @@ public class RelicTrader extends QuestNPC {
 		r.cursed = false;
 		r.upgrade();
 		rewards.add(r);
-		RewardParcel.offer(sprite(), Messages.titleCase(name()), txt("pick"), rewards);
+		RewardParcel.offer(this::sprite, Messages.titleCase(name()), txt("pick"), rewards);
 	}
 
 	private void artifact(){

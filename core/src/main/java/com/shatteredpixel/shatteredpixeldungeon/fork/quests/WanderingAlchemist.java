@@ -66,7 +66,7 @@ public class WanderingAlchemist extends QuestNPC {
 					rewards.add(Generator.random(Generator.Category.POTION).quantity(2));
 					ForkQuests.set("alchemist", 3);
 					ForkQuests.finish("alchemist");
-					RewardParcel.offer(sprite(), Messages.titleCase(name()), txt("reward"), rewards);
+					RewardParcel.offer(() -> sprite(), Messages.titleCase(name()), txt("reward"), rewards);
 				}
 			}
 		}, options);

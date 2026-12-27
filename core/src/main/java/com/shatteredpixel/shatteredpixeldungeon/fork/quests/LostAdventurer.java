@@ -37,7 +37,6 @@ public class LostAdventurer extends DirectableAlly {
 
 	public boolean escorting = false;
 	private boolean rewarded = false;
-	private boolean paying = false; //not saved: the reward is on its way
 
 	@Override
 	public float speed() {
@@ -51,17 +50,11 @@ public class LostAdventurer extends DirectableAlly {
 			return true;
 		}
 		//an older save could have closed the reward window: they still owe you
-		if (rewarded && !paying && !ForkQuests.finished("adventurer")) rewarded = false;
+		if (rewarded && !ForkQuests.finished("adventurer")) rewarded = false;
 		if (!rewarded && Dungeon.level.exit() >= 0 && Dungeon.level.distance(pos, Dungeon.level.exit()) <= 1){
 			rewarded = true;
-			paying = true;
-			Game.runOnRenderThread(new Callback() {
-				@Override
-				public void call() {
-					reward();
-				}
-			});
 			spend(TICK);
+			reward(); //in its own turn: the pack must not change while others play theirs
 			return true;
 		}
 		return super.act();
@@ -115,7 +108,7 @@ public class LostAdventurer extends DirectableAlly {
 		for (Item i : rewards) if (i != null) i.cursed = false;
 		ForkQuests.set("adventurer", 3);
 		ForkQuests.finish("adventurer");
-		RewardParcel.offer(sprite(), Messages.titleCase(name()), Messages.get(LostAdventurer.class, "thanks"), rewards);
+		RewardParcel.offer(this::sprite, Messages.titleCase(name()), Messages.get(LostAdventurer.class, "thanks"), rewards);
 		yell(Messages.get(LostAdventurer.class, "farewell"));
 		//over the reward's window, which waits behind it and is already in the pack
 		StoryScene.ADVENTURER.play(skipped -> {});

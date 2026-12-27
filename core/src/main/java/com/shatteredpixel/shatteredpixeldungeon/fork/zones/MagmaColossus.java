@@ -21,8 +21,6 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.GolemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
-import com.watabou.noosa.Game;
-import com.watabou.utils.Callback;
 import com.watabou.utils.Random;
 
 import java.util.ArrayList;
@@ -102,12 +100,7 @@ public class MagmaColossus extends Mob {
 		ForkQuests.finish("volcanic");
 		Dungeon.level.drop(new Relic().quantity(2), pos).sprite.drop();
 		GLog.p(Messages.get(this, "defeated"));
-		Game.runOnRenderThread(new Callback() {
-			@Override
-			public void call() {
-				offerReward();
-			}
-		});
+		offerReward();
 	}
 
 	public static void offerReward(){
@@ -123,7 +116,7 @@ public class MagmaColossus extends Mob {
 		a.upgrade();
 		rewards.add(a);
 		rewards.add(new Relic().quantity(3));
-		RewardParcel.offer(new Sprite(), Messages.titleCase(Messages.get(MagmaColossus.class, "name")),
+		RewardParcel.offer(Sprite::new, Messages.titleCase(Messages.get(MagmaColossus.class, "name")),
 				Messages.get(MagmaColossus.class, "reward"), rewards);
 	}
 

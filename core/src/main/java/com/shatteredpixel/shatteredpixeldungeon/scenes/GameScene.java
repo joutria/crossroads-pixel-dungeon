@@ -888,6 +888,8 @@ public class GameScene extends PixelScene {
 
 		super.update();
 
+		ForkHooks.sceneUpdated(); //fork: changes that waited for the turns to stop
+
 		if (notifyDelay > 0) notifyDelay -= Game.elapsed;
 
 		if (!Emitter.freezeEmitters) {

@@ -4,6 +4,8 @@
 # ICON or ITEM name | título | texto | title | text      is one change
 
 = v2.7 | 2026-12-26 | Fiestas y el taller | Holidays and the workshop
+== v2.7.26
+ICON RANKINGS | Retratos pintados más nítidos | Los dibujos del _Exiliado_, la _Hechicera_, el _Elfo_, el _Gnoll_ y el _Nigromante_ en la pantalla de héroes tenían demasiado grano. Ahora se ven _limpios y con más detalle_. | Sharper painted pictures | The pictures of the _Exile_, the _Sorceress_, the _Elf_, the _Gnoll_ and the _Necromancer_ on the hero screen were too grainy. They now look _clean, with more detail_.
 == v2.7.25
 ICON RANKINGS | Cinco héroes con retrato pintado | El _Exiliado_, la _Hechicera_, el _Elfo_, el _Gnoll_ y el _Nigromante_ tienen un dibujo nuevo en la pantalla de héroes: pintado, a tamaño grande y con el aire de los héroes de siempre. | Five heroes with a painted picture | The _Exile_, the _Sorceress_, the _Elf_, the _Gnoll_ and the _Necromancer_ have a new picture on the hero screen: painted, large and in the style of the original heroes.
 ITEM WORKSHOP_CANE | Cambia de aspecto sin salir de la pantalla de héroes | Al elegir al _Pícaro_ o al _Elfo_, sus _aspectos_ salen junto al dibujo: toca uno para ponértelo, y si aún no lo tienes te dice qué te falta. _El Gruñón_ y el _duende del taller_ también tienen retrato y lugar nuevos. | Change your look without leaving the hero screen | When you pick the _Rogue_ or the _Elf_, their _looks_ show beside the picture: tap one to wear it, and if you don't have it yet it says what is missing. _The Grumbler_ and the _workshop elf_ also have a new portrait and place.

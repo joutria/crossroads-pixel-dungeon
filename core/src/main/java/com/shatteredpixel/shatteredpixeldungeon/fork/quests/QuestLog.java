@@ -217,7 +217,23 @@ public class QuestLog {
 			n.step(text("twins"));
 			if (!over) n.state(State.OFFERED);
 		}
-		return n;
+		return n.prize(prize(q, over));
+	}
+
+	//the quests whose note says what they give: the rest are people who sell or trade, and the twin altars,
+	//whose swap is the whole quest. Zones share one line, except the Rifts, whose colossus has its own rewards
+	public static final java.util.List<String> PRIZES = java.util.Arrays.asList(
+			"ash", "hunter", "prisoner", "adventurer", "echo", "echo_", "chronicler", "oath", "tamer", "dwarf_exile",
+			"zone", "volcanic", "zq_cisterns", "zq_quarantine", "zq_volcanic", "zq_cold", "zq_veil");
+
+	//what a quest gives, and once it is done what was given: the note's title rarely names it
+	public static String prize( String q, boolean over ){
+		if (q.startsWith("nod_")) return Nods.prize(q, over);
+		String base = q.replaceAll("\\d+$", "");
+		Zone z = zone(q);
+		if (z != null && !q.equals("volcanic")) base = "zone";
+		if (!PRIZES.contains(base)) return "";
+		return text(over ? "prize_got" : "prize", text("prize_" + base));
 	}
 
 	private static QuestNote note( final String q, Kind kind ){

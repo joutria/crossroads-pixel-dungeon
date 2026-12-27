@@ -42,6 +42,8 @@ public abstract class QuestNote {
 	//the floor of the step to do now, as RouteMap.code(depth, branch)
 	public int floor = ANYWHERE;
 	public String hint = "";
+	//what it gives, and once it is done where that went; "" when there is nothing to say
+	public String prize = "";
 	//where it began, as RouteMap.code, or ANYWHERE
 	public int began = ANYWHERE;
 
@@ -62,6 +64,7 @@ public abstract class QuestNote {
 	public QuestNote at( int floor ){ this.floor = floor; return this; }
 	public QuestNote hint( String where ){ hint = where; return this; }
 	public QuestNote began( int floor ){ began = floor; return this; }
+	public QuestNote prize( String text ){ prize = text == null ? "" : text; return this; }
 
 	public boolean over(){
 		return state == State.DONE || state == State.FAILED;

@@ -42,6 +42,10 @@ public class WndQuestNote extends Window {
 		}
 
 		if (note.state == QuestNote.State.DONE) line(NotesView.text("done"), NotesView.HERE);
+		//what it gives, and once won, where it went: a prize can have another name than its quest
+		if (!note.prize.isEmpty() && note.state != QuestNote.State.FAILED){
+			line(note.prize, note.state == QuestNote.State.DONE ? 0xFFFFFF : NotesView.DIM);
+		}
 		if (note.state == QuestNote.State.FAILED) line(NotesView.text("failed"), 0xFF8866);
 
 		String where = NotesView.where(note);

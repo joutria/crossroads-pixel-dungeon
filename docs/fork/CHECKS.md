@@ -46,6 +46,8 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
 - **BagsTest** hands out random items and bags with a full backpack: nothing is lost or doubled, and it always ends.
 - **RushTest** checks that what the boss rush's bosses put on the floor (banner, crystals, portal, jar) is in the arena
   and not in the camp, also in fights already saved, and that a run lost to that bug goes back to its fight.
+- **RiftTest** checks that each rival's rift is there, can be walked to, is named, shows on a mapped floor and is on the route
+  map, also in runs begun before that, and that it closes once the rival is beaten.
 - **TextsTest** reads the compiled game for the text keys the code asks for, asks every item, creature, trap,
   plant and visible buff for its name and description, and compares `custom.properties` with
   `custom_es.properties` (same keys, same `%s` and `%d`). Keys built while playing can only be seen if they

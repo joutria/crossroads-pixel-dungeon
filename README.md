@@ -597,8 +597,9 @@ quedas encerrado**: el hilo del templo te lleva a la entrada cuando quieras.
 
 ### Rivales
 
-En el piso anterior a cuatro de los jefes de SPD hay una grieta oscura hacia la guarida de un rival. Es opcional y da una
-recompensa a elegir. Las casillas rojas avisan de sus ataques fuertes: apártate ese turno.
+En el piso anterior a cuatro de los jefes de SPD hay una grieta oscura que brilla en rojo: lleva a la guarida de un rival.
+Tócala para saber cuál, o búscala en el mapa de rutas. Es opcional y da una recompensa a elegir. Las casillas rojas
+avisan de sus ataques fuertes: apártate ese turno.
 
 <table>
 <tr>

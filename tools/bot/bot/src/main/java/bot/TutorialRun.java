@@ -39,6 +39,9 @@ class TutorialRun {
 	static final int FINGER = 7;
 
 	static int step = 0, wait = 0;
+	//frames in a row that the hero has been ready: the toolbar turns its buttons on a frame after the hero is, and a press
+	//in between is lost (no finger is that quick, but the bot was, now and then)
+	static int readyFor = 0;
 	static float until;
 	static PointF finger;
 	static final List<String> results = new ArrayList<>();
@@ -115,11 +118,12 @@ class TutorialRun {
 			if (seenFor >= 10) w.hide();
 			return false;
 		}
-		return Dungeon.hero != null && Dungeon.hero.ready;
+		return readyFor >= 3;
 	}
 
 	static void tick(Bot bot, Scene s) throws Exception {
 		wait++;
+		readyFor = Dungeon.hero != null && Dungeon.hero.ready ? readyFor + 1 : 0;
 		if (pendingUp){ pendingUp = false; up(); return; }
 		if (step > 0 && step < 99 && wait > 3000){
 			fail("stuck on step " + step);

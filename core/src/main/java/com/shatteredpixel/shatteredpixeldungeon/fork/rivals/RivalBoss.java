@@ -97,6 +97,7 @@ public abstract class RivalBoss extends RegionBoss {
 		level.transitions.add(new LevelTransition(level, cell, LevelTransition.Type.BRANCH_EXIT,
 				boss, TempleLevel.BRANCH, LevelTransition.Type.REGULAR_ENTRANCE));
 		Blob.seed(cell, 1, ForkPortal.Rival.class, level);
+		RiftMarks.remember(boss);
 		return true;
 	}
 

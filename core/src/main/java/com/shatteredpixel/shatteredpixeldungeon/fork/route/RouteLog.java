@@ -192,6 +192,8 @@ public class RouteLog {
 		if (!RouteMap.visited(floor)) return all;
 		int d = RouteMap.depth(floor), b = RouteMap.branch(floor);
 		for (QuestNote quest : QuestLog.at(floor, quests)) all.add(quest.title);
+		String rift = com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RiftMarks.waitingOn(floor);
+		if (rift != null) all.add(rift);
 		for (Notes.KeyRecord key : Notes.getRecords(Notes.KeyRecord.class)){
 			if (key.isFor(d, b)) all.add(Messages.titleCase(key.title()));
 		}

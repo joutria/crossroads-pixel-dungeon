@@ -97,10 +97,17 @@ public class Temple {
 			return;
 		}
 		for (LevelTransition t : Dungeon.level.transitions){
-			if (t.destBranch == TempleLevel.BRANCH && t.type == LevelTransition.Type.BRANCH_EXIT){
-				GLog.p(Messages.get(Temple.class, t.destDepth % 5 == 0 ? "rival_near" : "near"));
-			}
+			String line = announcement(t);
+			if (line != null) GLog.p(line);
 		}
+	}
+
+	//what entering a floor says about a way down to the temple or a rival's den; nothing for a rival already beaten
+	public static String announcement( LevelTransition t ){
+		if (t.destBranch != TempleLevel.BRANCH || t.type != LevelTransition.Type.BRANCH_EXIT) return null;
+		if (t.destDepth % 5 != 0) return Messages.get(Temple.class, "near");
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RiftMarks.beaten(t.destDepth)) return null;
+		return Messages.get(Temple.class, "rival_near");
 	}
 
 	static void finished(){

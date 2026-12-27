@@ -105,7 +105,7 @@ public class WorkshopProps {
 		void rescue(){
 			if (free) return;
 			open();
-			for (Mob m : Dungeon.level.mobs){
+			for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])){
 				if (m.alignment == Alignment.ENEMY && !(m instanceof WorkshopMobs.Grumbler) && Dungeon.level.distance(pos, m.pos) <= NOISE) m.beckon(pos);
 			}
 			Dungeon.hero.spendAndNext(1f);

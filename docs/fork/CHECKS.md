@@ -1,7 +1,7 @@
 # Automatic checks
 
 `.github/workflows/checks.yml` runs the tests in `tools/checks` on every pull request and on `master`.
-They need neither Android nor a screen, and take about a minute:
+They need neither Android nor a screen, and take about three minutes:
 
 ```
 ./gradlew -p tools/checks test
@@ -59,6 +59,15 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
   turn that earns them, that a bag used from two threads at once neither breaks nor loses items (`fork/PackList`), and that changes
   asked for while turns are played wait in order and are saved (`fork/TurnQueue`). Rule: change the run inside a turn; from the
   screen (`Game.runOnRenderThread`, an animation's callback), through `TurnQueue.run`.
+- **FightTest** plays real turns, with the real game screen that is never drawn (`Arena`): every creature of the developer
+  menu fights a warrior, every subclass fights with its talents and its combat style, and 60 random crowds fight on
+  random ground. After each turn, everyone must have health, stand on a free cell of their own and have had their turn.
+  More crowds: `--tests '*FightTest.crowds*' -Pruns=300 -Pseed=2000`. It also wakes every rival with every alarm.
+  Rule: `beckon` and `notice` can add creatures to the floor, so walk a copy (`level.mobs.toArray(new Mob[0])`).
+- **EnemyChoiceTest** checks who an enemy goes for (within reach, then the closest, then the hero) and that it steps closer.
+- **SightAndPathTest** compares what is seen, how shots fly and the paths found with slow and simple ways of working them out.
+- **DamageTest** checks the sums of an attack: hits, armor, shields, shared damage and death.
+- **TacticsTest** checks that enemies use the ground, avoid its dangers and get out of lava without harming themselves.
 - **TextsTest** reads the compiled game for the text keys the code asks for, asks every item, creature, trap,
   plant and visible buff for its name and description, and compares `custom.properties` with
   `custom_es.properties` (same keys, same `%s` and `%d`). Keys built while playing can only be seen if they

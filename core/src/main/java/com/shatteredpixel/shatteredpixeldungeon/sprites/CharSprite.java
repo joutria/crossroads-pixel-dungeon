@@ -47,6 +47,7 @@ import com.watabou.glwrap.Matrix;
 import com.watabou.glwrap.Vertexbuffer;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.Game;
+import com.watabou.noosa.Group;
 import com.watabou.noosa.MovieClip;
 import com.watabou.noosa.NoosaScript;
 import com.watabou.noosa.audio.Sample;
@@ -777,8 +778,13 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 		
 		hideEmo();
 		
-		for( State s : State.values()){
-			processStateRemoval(s);
+		//fork: the screen's group before the sprite, in the order that drawing takes them: a creature can leave in its own
+		//turn, and holding the sprite while waiting for the group (to take its ice away) can freeze the game for good
+		Group screen = parent;
+		synchronized (screen != null ? screen : this) {
+			for( State s : State.values()){
+				processStateRemoval(s);
+			}
 		}
 		
 		if (health != null){

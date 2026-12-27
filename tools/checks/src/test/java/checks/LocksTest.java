@@ -6,8 +6,10 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat;
+import com.shatteredpixel.shatteredpixeldungeon.effects.IceBlock;
 import com.shatteredpixel.shatteredpixeldungeon.effects.TargetedCell;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.watabou.noosa.Group;
 
 import org.junit.Assert;
@@ -98,6 +100,42 @@ public class LocksTest extends Check {
 		Actor.remove(rat);
 		Assert.assertTrue("the buff was not detached: this check no longer checks anything", buff.detached);
 		Assert.assertTrue("the creature is kept while its buffs go: the game can freeze", buff.couldBeDrawn);
+	}
+
+	/** A frozen creature is taken off the screen in its own turn (a summoned minion that fades), while the screen is drawing it. */
+	@Test(timeout = 30_000)
+	public void aFrozenCreatureLeavesWithoutBlockingTheScreen() throws Exception {
+		Group screen = new Group();
+		FrozenSprite sprite = new FrozenSprite();
+		screen.add(sprite);
+		sprite.freeze();
+		Thread leaving = new Thread(sprite::killAndErase, "creature");
+		Thread drawing = new Thread(() -> { synchronized (sprite) { sprite.drawn = true; } }, "its animation");
+		synchronized (screen) { //what drawing the creatures holds
+			leaving.start();
+			while (leaving.getState() != Thread.State.BLOCKED && leaving.isAlive()) Thread.sleep(5);
+			Assert.assertTrue("leaving didn't use the group of the screen: this check no longer checks anything", leaving.isAlive());
+			drawing.start(); //what its animation takes, while it is being drawn
+			drawing.join(3000);
+			Assert.assertFalse("a frozen creature that leaves keeps its sprite while waiting for the screen: the game can freeze", drawing.isAlive());
+		}
+		leaving.join(5000);
+		Assert.assertTrue(sprite.drawn);
+		Assert.assertFalse("the creature is still on the screen", leaving.isAlive() || sprite.alive || sprite.parent != null);
+		Assert.assertTrue("the ice didn't melt", sprite.melted());
+	}
+
+	public static class FrozenSprite extends CharSprite {
+		volatile boolean drawn;
+
+		void freeze(){
+			iceBlock = IceBlock.freeze(this);
+			iceBlock.visible = false; //no splash, there is no scene
+		}
+
+		boolean melted(){
+			return iceBlock == null;
+		}
 	}
 
 	public static class LastWords extends Buff {

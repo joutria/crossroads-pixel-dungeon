@@ -216,9 +216,16 @@ public class Workshop {
 	//the run ends here. What it unlocked was already kept
 	static void leave(){
 		Dungeon.deleteGame(GamesInProgress.curSlot, true);
-		Dungeon.hero = null;
 		GamesInProgress.selectedClass = null;
 		GamesInProgress.curSlot = GamesInProgress.firstEmpty();
-		ShatteredPixelDungeon.switchScene(HeroSelectScene.class);
+		ShatteredPixelDungeon.switchScene(HeroSelectScene.class, new Game.SceneChangeCallback() {
+			@Override
+			public void beforeCreate(){
+				Dungeon.hero = null; //only once the floor is closed: a turn may still be going on
+			}
+
+			@Override
+			public void afterCreate(){}
+		});
 	}
 }

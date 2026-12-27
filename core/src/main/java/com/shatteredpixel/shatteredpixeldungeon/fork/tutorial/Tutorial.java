@@ -255,10 +255,17 @@ public class Tutorial {
 	static void leave(){
 		RetryButton.forget();
 		Dungeon.deleteGame(GamesInProgress.curSlot, true);
-		Dungeon.hero = null;
 		GamesInProgress.selectedClass = null;
 		GamesInProgress.curSlot = GamesInProgress.firstEmpty();
-		ShatteredPixelDungeon.switchScene(HeroSelectScene.class);
+		ShatteredPixelDungeon.switchScene(HeroSelectScene.class, new Game.SceneChangeCallback() {
+			@Override
+			public void beforeCreate(){
+				Dungeon.hero = null; //only once the floor is closed: a turn may still be going on
+			}
+
+			@Override
+			public void afterCreate(){}
+		});
 	}
 
 	static void tell( final String key, final String title, final String text ){

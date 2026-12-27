@@ -1,5 +1,9 @@
 package checks;
 
+import com.watabou.noosa.Game;
+import com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop;
+import com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
@@ -66,6 +70,7 @@ import org.junit.Assert;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
+import java.lang.reflect.Method;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
@@ -247,6 +252,19 @@ public class FightTest extends Check {
 			mob.HT = mob.HP = 60;
 			Arena.hunting(mob, cell);
 			return;
+		}
+	}
+
+	/** Leaving the workshop or the tutorial in the middle of a turn: the hero is there until the floor is closed (v2.7.27). */
+	@Test
+	public void leavingWaitsForTheTurn() throws Exception {
+		for (Class<?> place : new Class<?>[]{ Workshop.class, Tutorial.class }){
+			Arena.open(HeroClass.WARRIOR, 3, 5);
+			Method leave = place.getDeclaredMethod("leave");
+			leave.setAccessible(true);
+			leave.invoke(null);
+			Assert.assertTrue("nothing changes the screen", Game.switchingScene());
+			Assert.assertSame("the hero is gone while the floor is still open: " + place.getSimpleName(), Arena.hero, Dungeon.hero);
 		}
 	}
 

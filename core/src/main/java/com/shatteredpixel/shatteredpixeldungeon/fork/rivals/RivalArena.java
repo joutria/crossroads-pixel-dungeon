@@ -36,6 +36,9 @@ public class RivalArena extends EchoLevel {
 	{
 		color1 = 0x40201a;
 		color2 = 0xff8a5c;
+		//the whole den is in sight from its entrance: with the echoes' 8 tiles the rival waited out of view at the far
+		//end and the den looked empty, so players left without the fight (Dec 2026). Not saved, so old dens get it too
+		viewDistance = 21;
 	}
 
 	@Override

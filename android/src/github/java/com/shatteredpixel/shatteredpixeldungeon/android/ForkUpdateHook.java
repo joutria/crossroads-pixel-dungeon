@@ -35,6 +35,7 @@ import android.provider.Settings;
 import android.widget.Toast;
 
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
+import com.shatteredpixel.shatteredpixeldungeon.fork.update.ApkHash;
 import com.shatteredpixel.shatteredpixeldungeon.fork.update.DownloadSpeed;
 import com.shatteredpixel.shatteredpixeldungeon.fork.update.ForkUpdateBar;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -52,6 +53,7 @@ public class ForkUpdateHook implements ForkUpdates.ApkInstaller, ForkUpdateBar.D
 	private static final String PREFS = "fork_update";
 	private static final String KEY_ID = "download_id";
 	private static final String KEY_BUILD = "build";
+	private static final String KEY_SHA256 = "sha256";
 
 	private final Activity activity;
 	private final DownloadManager dm;
@@ -59,6 +61,8 @@ public class ForkUpdateHook implements ForkUpdates.ApkInstaller, ForkUpdateBar.D
 
 	private volatile long downloadId = -1;
 	private volatile int build = 0;
+	private volatile String sha256 = null;
+	private volatile boolean opening = false;
 	private volatile boolean downloading = false;
 	private volatile boolean ready = false;
 	private volatile float progress = -1;
@@ -87,12 +91,15 @@ public class ForkUpdateHook implements ForkUpdates.ApkInstaller, ForkUpdateBar.D
 		int savedBuild = prefs.getInt(KEY_BUILD, 0);
 		if (id < 0) return;
 
-		if (savedBuild <= ForkUpdates.currentBuild){
-			//already installed (or older), free the space
+		if (savedBuild <= ForkUpdates.currentBuild || !prefs.contains(KEY_SHA256)){
+			//already installed (or older), free the space. Without a hash it can't be checked: it is downloaded again
 			try { dm.remove(id); } catch (Exception ignored){}
 			prefs.edit().clear().apply();
 			return;
 		}
+
+		sha256 = prefs.getString(KEY_SHA256, null);
+		if (sha256 != null && sha256.isEmpty()) sha256 = null;
 
 		int status = status(id);
 		if (status == DownloadManager.STATUS_SUCCESSFUL){
@@ -113,7 +120,7 @@ public class ForkUpdateHook implements ForkUpdates.ApkInstaller, ForkUpdateBar.D
 	}
 
 	@Override
-	public synchronized void download( String url, int newBuild ){
+	public synchronized void download( String url, int newBuild, String newSha256 ){
 		if (newBuild <= build && (downloading || ready)) return;
 
 		//a newer build replaces an older download
@@ -144,8 +151,10 @@ public class ForkUpdateHook implements ForkUpdates.ApkInstaller, ForkUpdateBar.D
 
 			downloadId = id;
 			build = newBuild;
+			sha256 = newSha256;
 			downloading = true;
-			prefs.edit().putLong(KEY_ID, id).putInt(KEY_BUILD, newBuild).apply();
+			prefs.edit().putLong(KEY_ID, id).putInt(KEY_BUILD, newBuild)
+					.putString(KEY_SHA256, newSha256 == null ? "" : newSha256).apply();
 			watch(id);
 		} catch (Exception e){
 			downloading = false;
@@ -154,13 +163,13 @@ public class ForkUpdateHook implements ForkUpdates.ApkInstaller, ForkUpdateBar.D
 	}
 
 	@Override
-	public void installOrDownload( String url, int newBuild ){
+	public void installOrDownload( String url, int newBuild, String newSha256 ){
 		if (ready && build >= newBuild){
 			install();
 		} else if (downloading && build >= newBuild){
 			toast("already");
 		} else {
-			download(url, newBuild);
+			download(url, newBuild, newSha256);
 			toast("downloading");
 		}
 	}
@@ -303,22 +312,48 @@ public class ForkUpdateHook implements ForkUpdates.ApkInstaller, ForkUpdateBar.D
 					return;
 				}
 
-				try {
-					Uri apk = dm.getUriForDownloadedFile(downloadId);
-					if (apk == null) throw new IllegalStateException("download missing");
-					Intent intent = new Intent(Intent.ACTION_VIEW);
-					intent.setDataAndType(apk, APK_MIME);
-					intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
-					activity.startActivity(intent);
-				} catch (Exception e) {
-					//the file was deleted or can't be opened, start over next check
-					ready = false;
-					downloadId = -1;
-					prefs.edit().clear().apply();
-					toast("failed_install");
-				}
+				if (opening) return;
+				opening = true;
+				checkAndOpen(downloadId, sha256);
 			}
 		});
+	}
+
+	//the file is checked right before the system installer opens it, away from the screen's thread: it is a big file
+	private void checkAndOpen( final long id, final String hash ){
+		new Thread(new Runnable() {
+			@Override
+			public void run() {
+				Uri checked = null;
+				try {
+					Uri apk = dm.getUriForDownloadedFile(id);
+					if (apk != null && ApkHash.matches(activity.getContentResolver().openInputStream(apk), hash)) checked = apk;
+				} catch (Exception ignored) {
+				}
+				final Uri apk = checked;
+				activity.runOnUiThread(new Runnable() {
+					@Override
+					public void run() {
+						opening = false;
+						if (downloadId != id) return; //a newer build took its place meanwhile
+						try {
+							if (apk == null) throw new IllegalStateException("download missing or changed");
+							Intent intent = new Intent(Intent.ACTION_VIEW);
+							intent.setDataAndType(apk, APK_MIME);
+							intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+							activity.startActivity(intent);
+						} catch (Exception e) {
+							//the file was deleted, isn't the published one or can't be opened: start over next check
+							ready = false;
+							downloadId = -1;
+							prefs.edit().clear().apply();
+							try { dm.remove(id); } catch (Exception ignored){}
+							toast("failed_install");
+						}
+					}
+				});
+			}
+		}).start();
 	}
 
 	private void toast( final String key ){

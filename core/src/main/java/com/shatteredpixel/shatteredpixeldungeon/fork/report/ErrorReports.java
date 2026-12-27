@@ -56,8 +56,8 @@ public class ErrorReports {
 	private static final int FRAMES = 25;
 
 	private static final String FOLDER = "fork_errors";
-	private static final String ASKED = "fork_errors_asked";
-	private static final String ALLOWED = "fork_errors_send";
+	public static final String ASKED = "fork_errors_asked";
+	public static final String ALLOWED = "fork_errors_send";
 
 	private static volatile boolean sending = false;
 	private static int added = 0;

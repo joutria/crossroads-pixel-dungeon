@@ -22,6 +22,7 @@ so never add another `.apk` to a Release.
 
 - **The first key**, `android/fork-signing.keystore`. It is in this public repository, so anybody can sign with it, and
   a phone would take an APK signed by somebody else as an update. Only install APKs from this repository's Releases.
+  The updater in the game checks the SHA-256 that GitHub publishes for the APK right before opening it (`fork/update/ApkHash`).
   It can't simply be replaced: phones that have the game only accept updates signed with it.
 - **The private key**. It lives in the secrets `FORK_KEY_P12` (the file, in base64) and `FORK_KEY_PASSWORD` of the
   `google-play` environment, which only `master` can use, plus the owner's own copies. GitHub does not show a secret once it is saved. Never put it in the repository, an issue
@@ -70,8 +71,8 @@ themselves with SPD's local backup, which the fork extends (`fork/backup/ForkBac
 - **Carried over:** rankings, badges, journal (SPD's backup), plus the fork's heirloom, last death and run log files and
   every setting (switches, profile, story scenes seen, heroes who reached the surface...).
 - **Not carried over:** runs in progress (as in SPD; restoring deletes the ones in the other copy), the tester flag and the
-  dev menu (the Google Play version starts without SPD's debug features), and the permission to send run logs (each copy
-  asks).
+  dev menu (the Google Play version starts without SPD's debug features), and the permission to send run logs and error reports
+  (each copy asks).
 - Each copy asks for the folder once with the system file picker. Choosing the same folder in both is what lets the
   Google Play version read the `backup.dat` the GitHub APK wrote.
 

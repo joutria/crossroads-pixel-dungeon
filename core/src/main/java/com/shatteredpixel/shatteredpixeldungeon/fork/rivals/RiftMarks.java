@@ -4,6 +4,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
 import com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteMap;
 import com.shatteredpixel.shatteredpixeldungeon.fork.temple.TempleLevel;
+import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -64,14 +65,26 @@ public class RiftMarks extends Group {
 		ForkQuests.set("rival_" + bossDepth + "_floor", RouteMap.code(Dungeon.depth, Dungeon.branch));
 	}
 
-	//RouteLog.unfinished: an open rift on this floor, by its rival's name (runs that opened their rift before this have none saved)
+	//RouteLog.unfinished: an open rift on this floor, by its rival's name
 	public static String waitingOn( int floor ){
 		for (int d : new int[]{ 5, 15, 20, 25 }){
-			if (ForkQuests.get("rival_" + d) != 1 || ForkQuests.get("rival_" + d + "_floor") != floor) continue;
+			if (ForkQuests.get("rival_" + d) != 1 || floorOf(d) != floor) continue;
 			RivalBoss boss = RivalBoss.of(d);
 			if (boss != null) return Messages.get(RiftMarks.class, "todo", boss.name());
 		}
 		return null;
+	}
+
+	//the floor that holds a rival's rift. Runs that opened it before v2.7.19 didn't save it, but RivalBoss.place always
+	//put it on the first floor made before that boss, on the main path or an alternate one
+	private static int floorOf( int bossDepth ){
+		int saved = ForkQuests.get("rival_" + bossDepth + "_floor");
+		if (saved > 0) return saved;
+		for (int code : Dungeon.generatedLevels){
+			int branch = RouteMap.branch(code);
+			if (RouteMap.depth(code) == bossDepth - 1 && (branch == 0 || ForkZones.ofBranch(branch) != null)) return code;
+		}
+		return -1;
 	}
 
 	// what the window for examining a cell shows; null where there is no rift

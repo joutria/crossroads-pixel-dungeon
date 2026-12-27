@@ -523,6 +523,7 @@ From ARranged, Cursed and Magic Ling Pixel Dungeon (GPL-3.0), rewritten for this
   chance of the next (4% per floor at first).
 - `fork/temple`: `TempleLevel` (branch 8), floors 7-9 and 17-19 or the next new one; `Chambers` has 13 kinds; `TempleThread` always leads out.
 - `fork/rivals`: `RivalBoss` warns with red cells before strong blows; `RivalArena` is branch 8 at depths 5, 15, 20 and 25.
+  `RiftMarks` draws the way in from the floor's transitions, names it and lists it on the route map (`rival_<depth>_floor`; older runs work it out).
 - `fork/rush` (branch 9, picked with `RushButton`): 19 stages, then endless with `Rush.mult`. A new boss is one line in `STAGES`.
 
 ## Nods to famous games (Jose, 2026-12-22: "Perfecto" to the list of 26)

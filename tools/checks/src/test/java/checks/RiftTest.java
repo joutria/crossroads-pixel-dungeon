@@ -12,7 +12,9 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RiftMarks;
 import com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteLog;
 import com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteMap;
 import com.shatteredpixel.shatteredpixeldungeon.fork.temple.Temple;
+import com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkPortal;
+import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -28,7 +30,7 @@ import java.util.List;
  * The rival's rift (Dec 2026): players walked past it, because it was one more floor tile with a few red drops. On the
  * floor before each SPD boss that has a rival there is exactly one, it can be walked to without keys or searching,
  * it is named and described as a rift, the route map lists it, the drops show on a mapped floor, and once the rival
- * is beaten the floor stops announcing it.
+ * is beaten the floor stops announcing it. Runs begun before that get the same.
  */
 public class RiftTest extends Check {
 
@@ -78,6 +80,34 @@ public class RiftTest extends Check {
 			}
 		}
 		Assert.assertTrue(String.join("\n", faults), faults.isEmpty());
+	}
+
+	//a run whose rifts were opened before v2.7.19 has no floor saved for them: the route map must still list each one,
+	//on the floor that has it and only there, also when that floor is on an alternate path
+	@Test
+	public void olderRunsListTheirRifts() throws Exception {
+		String todo = Messages.get(RiftMarks.class, "todo", "").trim();
+		for (int depth : FLOORS){
+			for (Zone path : new Zone[]{ null, Zone.values()[0] }){
+				newRun(9300);
+				int main = RouteMap.code(depth, 0);
+				int side = RouteMap.code(depth, Zone.values()[0].branch);
+				int region = RouteMap.code(depth, ForkRegions.branchOf(1)); //the new regions never hold one
+				int has = path == null ? main : side, hasNot = path == null ? side : main;
+				Dungeon.generatedLevels.add(region);
+				Dungeon.generatedLevels.add(has);
+				Dungeon.generatedLevels.add(hasNot);
+				ForkQuests.set("rival_" + (depth + 1), 1);
+				Assert.assertTrue("an older run's rift isn't listed on floor " + has, listed(has, todo));
+				Assert.assertFalse("an older run's rift is listed on floor " + hasNot, listed(hasNot, todo));
+				Assert.assertFalse("an older run's rift is listed in a new region", listed(region, todo));
+			}
+		}
+	}
+
+	private static boolean listed( int floor, String todo ){
+		for (String u : RouteLog.unfinished(floor)) if (u.startsWith(todo)) return true;
+		return false;
 	}
 
 	@Test

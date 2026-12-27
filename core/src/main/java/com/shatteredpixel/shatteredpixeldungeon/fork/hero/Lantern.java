@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.hero;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.fx.ForkFx;
 import com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skill;
 import com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skills;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
@@ -68,6 +69,7 @@ public class Lantern extends Skill {
 	@Override
 	protected void use( Hero hero ) {
 		lit = !lit;
+		ForkFx.lantern(hero.sprite, lit);
 		Sample.INSTANCE.play(Assets.Sounds.BURNING, lit ? 0.6f : 0.3f);
 		GLog.i( Messages.get(this, lit ? "lit" : "snuffed") );
 		hero.viewDistance = DayNight.heroSight(hero);

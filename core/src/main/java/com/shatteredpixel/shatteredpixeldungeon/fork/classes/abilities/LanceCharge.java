@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.fx.ForkFx;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -112,6 +113,7 @@ public class LanceCharge extends ForkAbility {
 		final int dest = path.path.get(destIdx);
 
 		pay(armor, hero);
+		ForkFx.dustTrail(path.path.subList(0, destIdx + 1));
 		hero.busy();
 		hero.sprite.jump(hero.pos, dest, 0.6f, 0.15f, new Callback() {
 			@Override

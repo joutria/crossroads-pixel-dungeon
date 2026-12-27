@@ -70,7 +70,10 @@ public class NewRunTest extends Check {
 			"fork.dev.WndDevSearch.topic", "fork.hero.PressureBar.barWidth", "fork.journal.NotesView.page",
 			"fork.report.RunLogSender.sending", "fork.report.ErrorReports.sending", "fork.report.ErrorReports.added", "fork.ui.ForkGuide.current", "fork.ui.InterfaceStyle.current",
 			"fork.ui.TitleScenery.clock", "fork.ui.TitleScenery.daysGone", "fork.ui.TitleScenery.place",
-			"fork.update.ForkUpdateBar.announcedBuild"));
+			"fork.update.ForkUpdateBar.announcedBuild",
+			//the screen's: the animation queue's clock and counters, and the looks screen's choice
+			"fork.fx.FxQueue.clock", "fork.fx.FxQueue.dropped", "fork.fx.FxQueue.failed", "fork.fx.FxQueue.reported",
+			"fork.workshop.Skins.own", "fork.workshop.SkinsScene.hero", "fork.workshop.SkinsScene.picked"));
 
 	@BeforeClass
 	public static void start() throws Exception {

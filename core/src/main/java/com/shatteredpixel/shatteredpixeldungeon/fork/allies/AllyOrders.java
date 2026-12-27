@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.allies;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.fx.ForkFx;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -202,6 +203,7 @@ public class AllyOrders {
 
 	private static void acknowledge( Mob m, String key ){
 		com.shatteredpixel.shatteredpixeldungeon.fork.tutorial.Tutorial.ordered();
+		ForkFx.heard(m.sprite);
 		if (m.sprite != null && m.sprite.visible){
 			m.sprite.showStatus(CharSprite.NEUTRAL, Messages.get(AllyOrders.class, key));
 		}

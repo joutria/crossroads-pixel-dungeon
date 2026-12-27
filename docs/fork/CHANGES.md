@@ -804,9 +804,9 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
   `workshop_nights` (wins on Krampus Night, everything x1.4). **The Santa and Krampus classes, when they exist, only have to look at
   `Workshop.wins() > 0` and `Workshop.nights() > 0`**, and the line `later` of `WndWorkshop.goals` goes away.
 - `Skins` = looks for a class, a sheet and a portrait (hooks in `HeroClass.spritesheet` and `splashArt`). A new one is a line in
-  `Skins.Skin`, its goal in `unlocked` and `goal`, and three texts. A debug build can wear them all.
+  `Skins.Skin`, its goal in `unlocked`, `progress` and `goal`, and three texts. They are chosen in `SkinsScene`. A debug build can wear them all.
 - `ForkHooks.loadingArt` and `noIntro`: the loading screen has the workshop's picture, without SPD's texts on its regions.
-- Pictures: `custom/workshop/`, slots 438 and 439 of `items_custom.png`, `splashes/skin_*.jpg` and `splashes/workshop.jpg`.
+- Pictures: `custom/workshop/`, slots 438 and 439 of `items_custom.png`, `splashes/fork_skin_*.png` (made with `tools/art/looks`) and `splashes/workshop.jpg`.
 - `tools/checks`: `FloorsTest.workshop` walks it by its stairs, `WorkshopTest` checks that elves, Grumbler, letters, belts and
   enough upgrades are always there and that each look opens when it should.
 
@@ -821,3 +821,10 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
 - `fork/journal/MessageHistory` keeps each message with its colour, shown floor and turn. Hook: `ForkHooks.messageLogged` in `GLog.i`.
   Repeats in a row on one floor are counted, and the newest 2500 are kept. Saved in the quests bundle (`fork_messages`).
 - `WndMessageHistory`: 60 messages a page, opened from the in-game menu (`ForkUi.menuTopButtons`).
+
+## Animation queue (approved by Jose 2026-12-27)
+- `fork/fx/FxQueue`: the fork's animations wait here for their turn. `play` can be called from any thread and never waits; they start
+  in `ForkHooks.sceneUpdated`, one at a time per tile. Too many, too old, out of sight or from another floor: dropped. A failing one is reported once.
+- `fork/fx/ForkFx`: the animations themselves. A new one is a method there that calls `play` and only draws, never changing the run.
+  Drawn strips are square frames side by side in `custom/fx/`, made with `tools/art/looks`.
+- `tools/checks`: `FxQueueTest` and `SkinsTest`. The bot's `ui` mode opens `SkinsScene`.

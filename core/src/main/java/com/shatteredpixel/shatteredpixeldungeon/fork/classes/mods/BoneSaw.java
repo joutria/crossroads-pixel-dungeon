@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.fx.ForkFx;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Bleeding;
@@ -53,7 +54,10 @@ public class BoneSaw extends MeleeWeapon {
 	public int proc( Char attacker, Char defender, int damage ){
 		float chance = 0.3f;
 		if (attacker instanceof Hero) chance += 0.1f*((Hero) attacker).pointsInTalent(Talent.DOC_ANATOMY);
-		if (Random.Float() < chance) Buff.affect(defender, Bleeding.class).set(Math.max(1, damage * 0.4f));
+		if (Random.Float() < chance){
+			Buff.affect(defender, Bleeding.class).set(Math.max(1, damage * 0.4f));
+			ForkFx.gash(attacker.pos, defender.pos);
+		}
 		return super.proc(attacker, defender, damage);
 	}
 }

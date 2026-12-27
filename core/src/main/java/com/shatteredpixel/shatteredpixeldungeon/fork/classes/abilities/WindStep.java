@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.fx.ForkFx;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -116,6 +117,12 @@ public class WindStep extends ForkAbility {
 		if (shaman) gust(hero, from);
 		CellEmitter.get(from).burst(Speck.factory(Speck.JET), 8);
 
+		ArrayList<Integer> way = new ArrayList<>();
+		for (int c : path.path){
+			way.add(c);
+			if (c == dest) break;
+		}
+		ForkFx.windTrail(way);
 		ScrollOfTeleportation.appear(hero, dest);
 		Dungeon.level.occupyCell(hero);
 		Dungeon.observe();

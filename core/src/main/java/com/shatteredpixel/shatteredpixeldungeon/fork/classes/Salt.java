@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.fx.ForkFx;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon;
@@ -53,9 +54,11 @@ public class Salt extends MissileWeapon {
 
 	@Override
 	public int proc( Char attacker, Char defender, int damage ) {
-		if (Char.hasProp(defender, Char.Property.UNDEAD) || Char.hasProp(defender, Char.Property.DEMONIC)){
+		boolean holy = Char.hasProp(defender, Char.Property.UNDEAD) || Char.hasProp(defender, Char.Property.DEMONIC);
+		if (holy){
 			damage *= 2;
 		}
+		ForkFx.salt(defender.pos, holy);
 		return super.proc(attacker, defender, damage);
 	}
 }

@@ -1349,7 +1349,8 @@ apagan por separado en "Contenido nuevo", en "NPC y misiones".
 ### Notas de aventura
 
 El diario separa las **misiones**, los **pisos** y **tus notas**. Cada misión dice qué toca hacer y a qué piso ir. Al
-tocarla ves todos sus pasos y un botón para encontrarla en el mapa de rutas.
+tocarla ves todos sus pasos, el premio que da y un botón para encontrarla en el mapa de rutas. En los retos ya ganados dice
+también dónde quedó el premio: las habilidades no van a la mochila, sino al botón de habilidades.
 
 <p align="center">
   <img src="docs/guia/pantallas/notes.png" alt="La lista de misiones del diario, con lo que toca hacer en cada una" width="30%">

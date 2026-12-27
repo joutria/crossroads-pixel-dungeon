@@ -40,7 +40,8 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
   last normal save untouched with the moment it stopped beside it, which can be put back. An enemy killed in the middle of its own attack ends its turn. It also checks that every
   crash, error message, caught error and stop becomes a report, that a death's run log says how the run ended.
 - **LocksTest** checks that an enemy marking cells never holds what the screen needs to draw older marks, and that
-  adding or removing a creature never holds the list of actors while it waits for that creature, nor the creature while its buffs go: enemies and
+  adding or removing a creature never holds the list of actors while it waits for that creature, nor the creature while its buffs go, and
+  that a frozen creature leaving the screen never holds its sprite while it waits for the screen: enemies and
   screen run in two threads, and waiting for each other freezes the game with no error. Rule: a group of the screen
   is taken before any list of ours, never after. The bot finds new ones with `locks=1`.
 - **BagsTest** hands out random items and bags with a full backpack: nothing is lost or doubled, and it always ends.
@@ -49,6 +50,9 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
 - **RiftTest** checks that each rival's rift is there, can be walked to, is named, shows on a mapped floor and is on the route
   map, also in runs begun before that, and that it closes once the rival is beaten. In the four dens, the rival is in
   sight from the door, also at midnight.
+- **JournalPrizeTest** checks that every challenge's note names its prize and, once won, where it went, that the other quests
+  say what they give, and that an ability learnt with full quickslots is announced. A new quest needs a `prize_` line in
+  `QuestLog.PRIZES`, or a place in the test's `NO_PRIZE`.
 - **RewardTest** checks that a rival's reward, the temple's treasure and the lost adventurer's thanks are in the backpack by the end of the
   turn that earns them, that a bag used from two threads at once neither breaks nor loses items (`fork/PackList`), and that changes
   asked for while turns are played wait in order and are saved (`fork/TurnQueue`). Rule: change the run inside a turn; from the

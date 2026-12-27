@@ -34,6 +34,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Gear;
 import com.shatteredpixel.shatteredpixeldungeon.fork.living.Living;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
 import com.shatteredpixel.shatteredpixeldungeon.fork.regions.ForkRegions;
+import com.shatteredpixel.shatteredpixeldungeon.fork.skills.PassiveSkill;
 import com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skill;
 import com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skills;
 import com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RivalBoss;
@@ -244,6 +245,8 @@ public class Nods {
 		//what is learnt goes straight to the hero's abilities: nothing falls on the floor
 		if (prize instanceof Skill && Dungeon.hero != null){
 			won(n);
+			//the ability has a name of its own: say which challenge it was for
+			GLog.p(Messages.get(Nods.class, "won_ability", ForkQuests.title(n.key())));
 			Skills.learn(Dungeon.hero, (Skill) prize);
 			Sample.INSTANCE.play(Assets.Sounds.MASTERY, 0.7f);
 			return;
@@ -476,6 +479,31 @@ public class Nods {
 			return com.shatteredpixel.shatteredpixeldungeon.fork.route.RouteMap.code(f[0], f[1]);
 		}
 		return -1;
+	}
+
+	//what a challenge gives, for the journal, and once it is over where that went. The prize has a name of its own,
+	//not the challenge's, and an ability never shows up in the pack, so the note has to say both
+	public static String prize( String key, boolean over ){
+		for (Nod n : Nod.values()){
+			if (!n.key().equals(key)) continue;
+			Item item = Reflection.newInstance(n.item);
+			String name = item == null ? "" : Messages.titleCase(item.name());
+			String kind = item instanceof PassiveSkill ? "passive"
+					: item instanceof Skill ? "ability" : "item";
+			boolean won = over || n.state() == WON;
+			switch (n){
+				//nothing to win but the creature you catch, and a drink you buy
+				case BALL: return Messages.get(Nods.class, won ? "prize_won_ball" : "prize_ball");
+				case COLA: return Messages.get(Nods.class, won ? "prize_won_cola" : "prize_item", name);
+				//handed over or picked up, never dropped
+				case ARROW: case BOX: if (won) return Messages.get(Nods.class, "prize_won_pack", name); break;
+				case ZENITH: if (won) return Messages.get(Nods.class, "prize_won_zenith", name); break;
+				case ROPE: if (won) return Messages.get(Nods.class, "prize_won_rope", name); break;
+				default:
+			}
+			return Messages.get(Nods.class, (won ? "prize_won_" : "prize_") + kind, name);
+		}
+		return "";
 	}
 
 	//how a challenge in several parts is going, for the journal

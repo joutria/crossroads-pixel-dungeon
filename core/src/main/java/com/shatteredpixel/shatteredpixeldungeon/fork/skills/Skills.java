@@ -94,21 +94,26 @@ public class Skills extends Buff {
 		}
 		s.known.add(skill);
 		if (loading) return;
-		toFreeSlot(skill);
+		boolean slotted = toFreeSlot(skill);
 		GLog.p(Messages.get(Skills.class, skill.kind() == Skill.Kind.PASSIVE ? "learned_passive" : "learned", Messages.titleCase(skill.name())));
+		//with every quickslot taken it gets no button, and is easy to miss
+		if (!slotted && skill.kind() != Skill.Kind.PASSIVE && skill.wantsSlot()) GLog.i(Messages.get(Skills.class, "no_slot"));
 	}
 
-	//the first empty quickslot, for what has a button
-	public static void toFreeSlot( Skill skill ){
-		if (skill.kind() != Skill.Kind.PASSIVE && skill.wantsSlot() && !Dungeon.quickslot.contains(skill)){
+	//the first empty quickslot, for what has a button. Whether it has one now
+	public static boolean toFreeSlot( Skill skill ){
+		boolean slotted = Dungeon.quickslot.contains(skill);
+		if (skill.kind() != Skill.Kind.PASSIVE && skill.wantsSlot() && !slotted){
 			for (int i = 0; i < QuickSlotButton.lastVisible; i++){
 				if (Dungeon.quickslot.getItem(i) == null){
 					Dungeon.quickslot.setSlot(i, skill);
+					slotted = true;
 					break;
 				}
 			}
 		}
 		Item.updateQuickslot();
+		return slotted;
 	}
 
 	public static void forget( Hero hero, Class<? extends Skill> cls ){

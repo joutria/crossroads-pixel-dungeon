@@ -343,6 +343,16 @@ public class ForkHooks {
 		Missions.windowsRestored();
 	}
 
+	//Dungeon.saveAll, before the run and its floor are written
+	public static void saving(){
+		TurnQueue.flush();
+	}
+
+	//GameScene.update, once a frame
+	public static void sceneUpdated(){
+		TurnQueue.frame();
+	}
+
 	//Dungeon.saveAll, after the run and its floor are written
 	public static void saved(){
 		Heirloom.saved();
@@ -353,6 +363,7 @@ public class ForkHooks {
 
 	//Actor.process, around each turn
 	public static void acting( Actor actor ){
+		TurnQueue.beforeTurn();
 		Killswitch.acting(actor);
 	}
 
@@ -680,6 +691,7 @@ public class ForkHooks {
 
 	//Dungeon.init, with the other quests
 	public static void resetRun(){
+		TurnQueue.reset();
 		ForkQuests.reset();
 		ForkRegions.newRun();
 	}
@@ -707,6 +719,7 @@ public class ForkHooks {
 	}
 
 	public static void resetQuests(){
+		TurnQueue.reset();
 		ForkQuests.reset();
 	}
 
@@ -718,6 +731,7 @@ public class ForkHooks {
 	//Dungeon.loadGame, once there is a hero: a scroll or potion whose choice was never made
 	//and the abilities that were items in a pouch
 	public static void heroLoaded(){
+		TurnQueue.reset();
 		com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skills.adopt(Dungeon.hero);
 		PendingUse.giveBack();
 	}

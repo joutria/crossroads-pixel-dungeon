@@ -9,10 +9,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
-import com.watabou.noosa.Game;
-import com.watabou.utils.Callback;
 
 import java.util.ArrayList;
 
@@ -43,20 +40,12 @@ public class ZoneHelper {
 	}
 
 	//on the mini boss's death: quest done, two relics on the floor, and a pick-one reward
-	public static void bossDied( final Mob boss, ForkZones.Zone zone, final ArrayList<Item> rewards ){
+	public static void bossDied( final Mob boss, ForkZones.Zone zone, ArrayList<Item> rewards ){
 		if (com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush.in()) return; //the rush has its own rewards
 		zone.beaten();
 		Dungeon.level.drop(new Relic().quantity(2), boss.pos).sprite.drop();
 		GLog.p(Messages.get(boss, "defeated"));
-		final String name = Messages.titleCase(boss.name());
-		final String text = Messages.get(boss, "reward");
-		Game.runOnRenderThread(new Callback() {
-			@Override
-			public void call() {
-				CharSprite icon = boss.sprite();
-				RewardParcel.offer(icon, name, text, rewards);
-			}
-		});
+		RewardParcel.offer(boss::sprite, Messages.titleCase(boss.name()), Messages.get(boss, "reward"), rewards);
 	}
 
 	//fork: keys work on every branch now, so side floors keep SPD's locked rooms with their keys.

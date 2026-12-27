@@ -809,3 +809,10 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
 - Pictures: `custom/workshop/`, slots 438 and 439 of `items_custom.png`, `splashes/skin_*.jpg` and `splashes/workshop.jpg`.
 - `tools/checks`: `FloorsTest.workshop` walks it by its stairs, `WorkshopTest` checks that elves, Grumbler, letters, belts and
   enough upgrades are always there and that each look opens when it should.
+
+## Queue for changes from the screen (asked by Jose 2026-12-27, after the crash on beating Cerberus)
+- The turns and the screen are two threads. SPD's answer is an `Actor` with `VFX_PRIO` that makes the change in its turn; it waits for
+  the player's next action when nobody else is playing. `TurnQueue.run` does the same without that wait: right before the next turn, or at
+  once if the turns are stopped. Hooks: `ForkHooks.acting`, `sceneUpdated` (GameScene.update) and `saving` (Dungeon.saveAll).
+- `PackList` = the list inside `Bag`: safe from both threads, and going through it sees the bag as it was at the start.
+- `RewardParcel.offer` hands the parcel over at once and takes a maker of the icon, because only the window waits for the screen.

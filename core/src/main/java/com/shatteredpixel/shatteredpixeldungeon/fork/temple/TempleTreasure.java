@@ -36,9 +36,7 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
-import com.watabou.noosa.Game;
 import com.watabou.noosa.audio.Sample;
-import com.watabou.utils.Callback;
 
 import java.util.ArrayList;
 
@@ -53,16 +51,9 @@ public class TempleTreasure extends Item {
 	public boolean doPickUp( Hero hero, int pos ){
 		GameScene.pickUp(this, pos);
 		Sample.INSTANCE.play(Assets.Sounds.MASTERY);
-		hero.spendAndNext(pickupDelay());
 		Temple.finished();
-		final ArrayList<Item> rewards = rewards();
-		final String title = Messages.titleCase(name()), text = Messages.get(this, "pick");
-		Game.runOnRenderThread(new Callback(){
-			@Override
-			public void call(){
-				RewardParcel.offer(new ItemSprite(ItemSpriteSheet.LOCKED_CHEST), title, text, rewards);
-			}
-		});
+		RewardParcel.offer(() -> new ItemSprite(ItemSpriteSheet.LOCKED_CHEST), Messages.titleCase(name()), Messages.get(this, "pick"), rewards());
+		hero.spendAndNext(pickupDelay());
 		return true;
 	}
 

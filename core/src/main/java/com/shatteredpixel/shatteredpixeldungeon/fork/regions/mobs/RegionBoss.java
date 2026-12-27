@@ -13,13 +13,10 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BossHealthBar;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
-import com.watabou.noosa.Game;
 import com.watabou.noosa.audio.Music;
 import com.watabou.utils.Bundle;
-import com.watabou.utils.Callback;
 
 import java.util.ArrayList;
 
@@ -97,20 +94,11 @@ public abstract class RegionBoss extends RegionMob {
 		Dungeon.level.drop(new Relic().quantity(2), pos).sprite.drop();
 		Dungeon.level.playLevelMusic();
 
-		final ArrayList<Item> rewards = new ArrayList<>();
+		ArrayList<Item> rewards = new ArrayList<>();
 		rewards.add(prize(Generator.Category.WAND, r));
 		rewards.add(prize(Generator.Category.RING, r));
 		rewards.add(prize(Generator.Category.ARTIFACT, r));
-		final RegionBoss boss = this;
-		final String name = Messages.titleCase(name());
-		final String text = Messages.get(RegionBoss.class, "reward");
-		Game.runOnRenderThread(new Callback() {
-			@Override
-			public void call() {
-				CharSprite icon = boss.sprite();
-				RewardParcel.offer(icon, name, text, rewards);
-			}
-		});
+		RewardParcel.offer(this::sprite, Messages.titleCase(name()), Messages.get(RegionBoss.class, "reward"), rewards);
 	}
 
 	//uncursed and identified; the last region's boss gives +2, the others +1

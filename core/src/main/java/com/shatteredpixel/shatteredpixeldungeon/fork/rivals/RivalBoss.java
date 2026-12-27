@@ -50,9 +50,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
-import com.watabou.noosa.Game;
 import com.watabou.utils.Bundle;
-import com.watabou.utils.Callback;
 import com.watabou.utils.Random;
 
 import java.util.ArrayList;
@@ -184,15 +182,7 @@ public abstract class RivalBoss extends RegionBoss {
 		if (!(Dungeon.level instanceof RivalArena)) return;
 		ForkQuests.set("rival_" + Dungeon.depth, 2);
 		Dungeon.level.drop(new Relic().quantity(2), pos).sprite.drop();
-		final ArrayList<Item> rewards = TempleTreasure.rewards();
-		final String title = Messages.titleCase(name()), text = Messages.get(RegionBoss.class, "reward");
-		final RivalBoss boss = this;
-		Game.runOnRenderThread(new Callback(){
-			@Override
-			public void call(){
-				RewardParcel.offer(boss.sprite(), title, text, rewards);
-			}
-		});
+		RewardParcel.offer(this::sprite, Messages.titleCase(name()), Messages.get(RegionBoss.class, "reward"), TempleTreasure.rewards());
 	}
 
 	@Override

@@ -26,6 +26,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LostInventory;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.fork.PackList;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndQuickBag;
@@ -49,7 +50,7 @@ public class Bag extends Item implements Iterable<Item> {
 	
 	public Char owner;
 
-	public ArrayList<Item> items = new ArrayList<>();
+	public ArrayList<Item> items = new PackList<>(); //fork: used from two threads
 
 	public int capacity(){
 		return 20; // default container size
@@ -215,16 +216,12 @@ public class Bag extends Item implements Iterable<Item> {
 	
 	private class ItemIterator implements Iterator<Item> {
 
-		private int index = 0;
+		private final Iterator<Item> own = items.iterator(); //fork: as the bag was, whatever another thread does to it
 		private Iterator<Item> nested = null;
 		
 		@Override
 		public boolean hasNext() {
-			if (nested != null) {
-				return nested.hasNext() || index < items.size();
-			} else {
-				return index < items.size();
-			}
+			return (nested != null && nested.hasNext()) || own.hasNext();
 		}
 
 		@Override
@@ -237,7 +234,7 @@ public class Bag extends Item implements Iterable<Item> {
 				
 				nested = null;
 				
-				Item item = items.get( index++ );
+				Item item = own.next();
 				if (item instanceof Bag) {
 					nested = ((Bag)item).iterator();
 				}
@@ -251,7 +248,7 @@ public class Bag extends Item implements Iterable<Item> {
 			if (nested != null) {
 				nested.remove();
 			} else {
-				items.remove( index );
+				own.remove();
 			}
 		}
 	}

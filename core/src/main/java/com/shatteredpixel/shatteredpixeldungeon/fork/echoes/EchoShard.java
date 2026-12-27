@@ -65,7 +65,7 @@ public class EchoShard extends Item {
 		ForkQuests.set("chronicler", 3);
 		ForkQuests.finish("chronicler");
 		GLog.p(Messages.get(Chronicler.class, "complete"));
-		RewardParcel.offer(new NpcSprites.Chronicler(),
+		RewardParcel.offer(NpcSprites.Chronicler::new,
 				Messages.titleCase(Messages.get(Chronicler.class, "name")),
 				Messages.get(Chronicler.class, "final_reward"), rewards);
 	}

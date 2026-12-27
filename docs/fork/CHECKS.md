@@ -48,6 +48,10 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
   and not in the camp, also in fights already saved, and that a run lost to that bug goes back to its fight.
 - **RiftTest** checks that each rival's rift is there, can be walked to, is named, shows on a mapped floor and is on the route
   map, also in runs begun before that, and that it closes once the rival is beaten.
+- **RewardTest** checks that a rival's reward, the temple's treasure and the lost adventurer's thanks are in the backpack by the end of the
+  turn that earns them, that a bag used from two threads at once neither breaks nor loses items (`fork/PackList`), and that changes
+  asked for while turns are played wait in order and are saved (`fork/TurnQueue`). Rule: change the run inside a turn; from the
+  screen (`Game.runOnRenderThread`, an animation's callback), through `TurnQueue.run`.
 - **TextsTest** reads the compiled game for the text keys the code asks for, asks every item, creature, trap,
   plant and visible buff for its name and description, and compares `custom.properties` with
   `custom_es.properties` (same keys, same `%s` and `%d`). Keys built while playing can only be seen if they

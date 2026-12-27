@@ -91,6 +91,7 @@ public class HeroSelectScene extends PixelScene {
 	private IconButton infoButton;
 	private IconButton btnOptions;
 	private GameOptions optionsPane;
+	private com.shatteredpixel.shatteredpixeldungeon.fork.workshop.LooksStrip looks; //fork: the picked hero's looks
 	private IconButton btnExit;
 
 	private RectF insets;
@@ -199,6 +200,10 @@ public class HeroSelectScene extends PixelScene {
 			add(button);
 			heroBtns.add(button);
 		}
+
+		looks = new com.shatteredpixel.shatteredpixeldungeon.fork.workshop.LooksStrip(); //fork
+		looks.visible = looks.active = false;
+		add(looks);
 
 		optionsPane = new GameOptions();
 		optionsPane.visible = optionsPane.active = false;
@@ -458,6 +463,13 @@ public class HeroSelectScene extends PixelScene {
 
 			btnFade.visible = btnFade.active = true;
 
+			//fork: the hero's looks on the picture, at its bottom left corner beside the buttons
+			looks.show(cl);
+			if (looks.visible){
+				looks.setPos(insets.left + leftPortion + 6, Camera.main.height - insets.bottom - looks.height() - 6);
+				align(looks);
+			}
+
 			startBtn.visible = startBtn.active = true;
 
 			infoButton.visible = infoButton.active = true;
@@ -483,7 +495,15 @@ public class HeroSelectScene extends PixelScene {
 			btnOptions.visible = btnOptions.active = !SPDSettings.intro();
 			btnOptions.setPos(startBtn.left()-btnOptions.width(), startBtn.top());
 
-			optionsPane.setPos(heroBtns.get(0).left(), startBtn.top() - optionsPane.height() - 2);
+			//fork: the hero's looks right above its name, the options pane above them
+			looks.show(cl);
+			float above = startBtn.top();
+			if (looks.visible){
+				looks.setPos((Camera.main.width - looks.width())/2f, startBtn.top() - looks.height() - 3);
+				align(looks);
+				above = looks.top();
+			}
+			optionsPane.setPos(heroBtns.get(0).left(), above - optionsPane.height() - 2);
 			align(optionsPane);
 		}
 
@@ -591,6 +611,7 @@ public class HeroSelectScene extends PixelScene {
 		}
 		startBtn.enable(alpha != 0);
 		startBtn.alpha(alpha);
+		if (looks != null) looks.alpha(alpha); //fork
 		btnExit.enable(btnExit.visible && alpha != 0);
 		btnExit.icon().alpha(alpha);
 		optionsPane.active = optionsPane.visible && alpha != 0;

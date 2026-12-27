@@ -36,16 +36,19 @@ public class Skins {
 
 	public enum Skin {
 
-		ELF     ( HeroClass.ELF, "custom/workshop/skin_elf.png", "splashes/fork_skin_elf.png" ),
-		GRUMBLER( HeroClass.ROGUE, "custom/workshop/skin_grumbler.png", "splashes/fork_skin_grumbler.png" );
+		ELF     ( HeroClass.ELF, "custom/workshop/skin_elf.png", "splashes/fork_skin_elf.png", 1 ),
+		GRUMBLER( HeroClass.ROGUE, "custom/workshop/skin_grumbler.png", "splashes/fork_skin_grumbler.png", 0 );
 
 		public final HeroClass cls;
 		public final String sheet, splash;
+		//its 24x32 portrait in PORTRAITS, like the heroes' own in their victory pictures
+		public final int portrait;
 
-		Skin( HeroClass cls, String sheet, String splash ){
+		Skin( HeroClass cls, String sheet, String splash, int portrait ){
 			this.cls = cls;
 			this.sheet = sheet;
 			this.splash = splash;
+			this.portrait = portrait;
 		}
 
 		private String id(){
@@ -86,6 +89,17 @@ public class Skins {
 
 	private static String key( HeroClass cls ){
 		return "fork_skin_" + cls.name();
+	}
+
+	public static final String PORTRAITS = "custom/workshop/skin_portraits.png";
+
+	//a look's 24x32 portrait, or the hero's own for the usual look (null)
+	public static com.watabou.noosa.Image portrait( HeroClass cls, Skin s ){
+		if (s != null) return new com.watabou.noosa.Image(PORTRAITS, s.portrait * 24, 0, 24, 32);
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.isForkClass(cls)){
+			return com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi.classAvatar(cls);
+		}
+		return new com.watabou.noosa.Image(com.shatteredpixel.shatteredpixeldungeon.Assets.Sprites.AVATARS, cls.ordinal() * 24, 0, 24, 32);
 	}
 
 	//while true, every hero is asked for its own drawing (SkinsScene shows the usual look beside the others)

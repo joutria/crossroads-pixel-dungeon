@@ -7,4 +7,5 @@ into hero-select pictures with the soft, grainy look of Shattered's own splash a
 
 CONCEPT_DIR holds exile.jpg, sorceress.jpg, elf.jpg, gnoll.jpg and necromancer.jpg. The figure fills the height in
 the middle, which is all a phone held upright shows; on a wide screen the sides are the concept's own edges,
-stretched outward, soft-focused and darkened. Then fewer colours, a dark frame and film grain.
+stretched outward, soft-focused and darkened. Then a little softer, a dark frame and a faint grain (a first try with
+fewer colours and heavy grain was too grainy).

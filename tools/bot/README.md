@@ -7,7 +7,7 @@ phone. The bot plays the real desktop game on a virtual phone screen, like a car
 
 - **play**: random but plausible moves on every floor, every item handed out and used, every window's buttons
   pressed, saving and continuing now and then. 10 minutes reach about 20 floors.
-- **ui**: opens the screens and windows on its list in `Ui.java` (most of SPD's, 9 of the fork's 28 window files)
+- **ui**: opens the screens and windows on its list in `Ui.java` (most of SPD's, 10 of the fork's 29 window files, the message history also with a long run's messages)
   and every item's window, and checks their layout. Random play reaches some of the rest; of the tutorial, only `tutorial` mode's statue and key rooms.
 - **scenario=mine** (with play): goes straight to the blacksmith's mine with the gnoll quest, digs to the gnoll
   geomancer, fights its sappers and kills it, then keeps playing. Added after a player's game froze there (v2.7, floor 22).

@@ -53,7 +53,7 @@ public class WndGame extends Window {
 
 		//fork: ordered by use, with the less used buttons in pairs so that the menu stays short
 		RedButton curBtn;
-		for (RedButton btn : ForkUi.menuTopButtons(this)) addButton( btn ); //fork: new version, route map
+		for (RedButton btn : ForkUi.menuTopButtons(this)) addButton( btn ); //fork: new version, route map, messages
 
 		//settings
 		RedButton settings = new RedButton( Messages.get(this, "settings") ) {

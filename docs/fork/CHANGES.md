@@ -816,3 +816,8 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
   once if the turns are stopped. Hooks: `ForkHooks.acting`, `sceneUpdated` (GameScene.update) and `saving` (Dungeon.saveAll).
 - `PackList` = the list inside `Bag`: safe from both threads, and going through it sees the bag as it was at the start.
 - `RewardParcel.offer` hands the parcel over at once and takes a maker of the icon, because only the window waits for the screen.
+
+## Message history (Jose's request, 2026-12-27: he missed that he had won an ability because the message scrolled away)
+- `fork/journal/MessageHistory` keeps each message with its colour, shown floor and turn. Hook: `ForkHooks.messageLogged` in `GLog.i`.
+  Repeats in a row on one floor are counted, and the newest 2500 are kept. Saved in the quests bundle (`fork_messages`).
+- `WndMessageHistory`: 60 messages a page, opened from the in-game menu (`ForkUi.menuTopButtons`).

@@ -517,6 +517,8 @@ public class ForkUi {
 		ArrayList<RedButton> buttons = new ArrayList<>();
 		if (ForkUpdateBar.pending()) buttons.add(ForkUpdateBar.menuButton(menu));
 		if (Dungeon.hero != null && RouteMap.on()) buttons.add(WndRouteMap.menuButton(menu));
+		//every message of the run, also the ones that scrolled away
+		if (Dungeon.hero != null) buttons.add(com.shatteredpixel.shatteredpixeldungeon.fork.journal.WndMessageHistory.button(menu));
 		return buttons;
 	}
 

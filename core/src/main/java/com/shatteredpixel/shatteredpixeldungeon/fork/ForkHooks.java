@@ -305,6 +305,11 @@ public class ForkHooks {
 		return water;
 	}
 
+	//GLog.i: every message of the run is kept, to read again
+	public static void messageLogged( String text ){
+		com.shatteredpixel.shatteredpixeldungeon.fork.journal.MessageHistory.add(text);
+	}
+
 	//Dungeon.switchLevel (also runs when a saved game is loaded): makes sure the hero has the fork's trackers
 	public static void levelSwitched( Hero hero ){
 		if (Farewell.in()){

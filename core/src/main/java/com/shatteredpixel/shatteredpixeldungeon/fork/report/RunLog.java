@@ -268,7 +268,8 @@ public class RunLog {
 		dev = b.getBoolean("dev");
 		since = b.getFloat("since");
 		synchronized (errors){
-			String[] e = b.getStringArray("errors");
+			//a run saved before v2.7.15 has none, and asking for it would be reported as an error of the game
+			String[] e = b.contains("errors") ? b.getStringArray("errors") : null;
 			if (e != null) java.util.Collections.addAll(errors, e);
 			errorCount = b.getInt("error_count");
 			lastError = b.contains("last_error") ? b.getFloat("last_error") : -1;

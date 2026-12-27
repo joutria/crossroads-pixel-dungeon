@@ -3,4 +3,6 @@
     <int name="version" value="937" />
     <boolean name="intro" value="false" />
     <boolean name="music" value="false" />
+    <boolean name="fork_errors_asked" value="true" />
+    <boolean name="fork_run_log_asked_2" value="true" />
 </map>

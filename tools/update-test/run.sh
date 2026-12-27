@@ -21,7 +21,7 @@ must_install(){ local r; r=$(install "$1"); [ "$r" = Success ] && say "ok   $2" 
 start(){ adb shell am force-stop $pkg; adb logcat -c; adb shell am start -W -n $pkg/com.shatteredpixel.shatteredpixeldungeon.android.AndroidLauncher > /dev/null; sleep "${1:-12}"
   adb shell pidof $pkg > /dev/null && ! adb logcat -d | grep -q "AndroidCrashHandler" && say "ok   starts" || fail "does not start"; }
 seed(){ #a player with two runs in progress
-  adb shell am force-stop $pkg; adb shell "rm -rf /data/local/tmp/save"; adb push "$here/save" /data/local/tmp/save > /dev/null; adb push "$here/settings.xml" /data/local/tmp/save/ > /dev/null
+  adb shell am force-stop $pkg; adb shell "rm -rf /data/local/tmp/save $data/files/fork_errors"; adb push "$here/save" /data/local/tmp/save > /dev/null; adb push "$here/settings.xml" /data/local/tmp/save/ > /dev/null
   adb shell "u=\$(stat -c %u $data); mkdir -p $data/files $data/shared_prefs; cp -r /data/local/tmp/save/game1 /data/local/tmp/save/game2 /data/local/tmp/save/journal.dat $data/files/
     cp /data/local/tmp/save/settings.xml $data/shared_prefs/ShatteredPixelDungeon.xml; chown -R \$u:\$u $data/files $data/shared_prefs; restorecon -R $data"; }
 sum(){ adb shell "md5sum $data/files/game2/game.dat" | cut -c1-32; }
@@ -33,7 +33,10 @@ keeps_run(){ #opens the first run of the list (game2) and leaves the game, which
   adb shell input keyevent HOME; sleep 4
   [ -n "$before" ] && [ "$before" != "$(sum)" ] && [ "$(adb shell "ls $data/files" | grep -c '^game[12]')" = 2 ] &&
     say "ok   the run is still there and loads" || fail "the run was lost or does not load"
-  if adb logcat -d | grep -q "AndroidCrashHandler"; then fail "closed while playing"; fi; }
+  if adb logcat -d | grep -q "AndroidCrashHandler"; then fail "closed while playing"; fi; no_errors; }
+no_errors(){ #the reports the game keeps of the errors it met, even those it went on from
+  local r; r=$(adb shell "cat $data/files/fork_errors/*.txt 2>/dev/null"); adb shell "rm -rf $data/files/fork_errors"
+  [ -z "$r" ] && say "ok   the game met no error" || { fail "the game met an error"; echo "$r" | cut -c1-300 | head -80; }; }
 tester(){ local t; t=$(adb shell "grep fork_tester $data/shared_prefs/ShatteredPixelDungeon.xml")
   [[ "$t" == *"\"$1\""* ]] && say "ok   dev menu by default: $1" || fail "dev menu by default should be $1: $t"; }
 

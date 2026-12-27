@@ -2,6 +2,7 @@ package checks;
 
 import com.shatteredpixel.shatteredpixeldungeon.fork.backup.ForkBackup;
 import com.shatteredpixel.shatteredpixeldungeon.fork.report.ErrorReports;
+import com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLog;
 import com.shatteredpixel.shatteredpixeldungeon.fork.report.RunLogSender;
 import com.shatteredpixel.shatteredpixeldungeon.fork.update.ApkHash;
 import com.shatteredpixel.shatteredpixeldungeon.services.updates.ForkUpdates;
@@ -51,6 +52,15 @@ public class SecurityTest extends Check {
 		assertEquals(ABC, release(",\"digest\":\"sha256:" + ABC + "\"").sha256);
 		assertNull(release("").sha256);
 		assertNull(release(",\"digest\":null").sha256);
+	}
+
+	//found by the update test on emulators: every run saved before v2.7.15 made the game say that it had an error
+	@Test
+	public void anOldRunLoadsWithoutReportingAnError() throws Exception {
+		Bundle old = Bundle.read(new ByteArrayInputStream("{\"fork_run_log\":{\"floors\":[],\"dev\":false,\"since\":0}}".getBytes("UTF-8")));
+		Headless.reported.clear();
+		RunLog.restore(old);
+		assertTrue(Headless.reported.toString(), Headless.reported.isEmpty());
 	}
 
 	@Test

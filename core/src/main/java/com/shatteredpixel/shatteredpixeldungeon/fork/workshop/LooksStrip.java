@@ -44,7 +44,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The picked hero's looks, in a row right under its picture on the hero screen: the usual one first, then the others.
+ * The picked hero's looks on the hero screen, the usual one first, then the others: in a row under the picture on a wide
+ * screen, and in a column at the picture's right edge on a phone held upright, so they never cover the hero.
  * Tapping a look that is earned puts it on at once, and the picture and the heroes are drawn again with it; tapping
  * one not yet earned says what is still missing. Heroes with no other look show no row.
  */
@@ -54,6 +55,8 @@ public class LooksStrip extends Component {
 	private static final int FRAME = 0xFFB8902C, PANEL = 0xCC23252B, DARK = 0xCC101114;
 
 	private HeroClass hero;
+	//true: one look above the other, at the side of the picture
+	public boolean column;
 	private final ArrayList<com.watabou.noosa.Gizmo> parts = new ArrayList<>();
 	private float alpha = 1;
 
@@ -121,14 +124,19 @@ public class LooksStrip extends Component {
 				parts.add(key);
 			}
 		}
-		width = Math.max(label.width(), widthFor(looks.size()));
-		height = LABEL + CELL_H;
+		width = Math.max(label.width(), column ? CELL : widthFor(looks.size()));
+		height = LABEL + (column ? heightFor(looks.size()) : CELL_H);
 		layout();
 	}
 
 	//how wide the row of n looks is
 	public static int widthFor( int n ){
 		return n * CELL + (n - 1) * GAP;
+	}
+
+	//how tall the column of n looks is
+	public static int heightFor( int n ){
+		return n * CELL_H + (n - 1) * GAP;
 	}
 
 	@Override
@@ -140,7 +148,7 @@ public class LooksStrip extends Component {
 		label.setPos(x + (width - label.width()) / 2f, y);
 		PixelScene.align(label);
 		int n = looks.size();
-		float cx = x + (width - (n * CELL + (n - 1) * GAP)) / 2f, cy = y + LABEL;
+		float cx = x + (width - (column ? CELL : widthFor(n))) / 2f, cy = y + LABEL;
 		for (Skins.Skin s : looks){
 			boolean mine = s == null || s.unlocked() || DeviceCompat.isDebug();
 			boolean on = Skins.worn(hero) == s;
@@ -164,7 +172,8 @@ public class LooksStrip extends Component {
 				key.x = cx + CELL - key.width() - 1;
 				key.y = cy + CELL_H - key.height() - 1;
 			}
-			cx += CELL + GAP;
+			if (column) cy += CELL_H + GAP;
+			else cx += CELL + GAP;
 		}
 		alpha(alpha);
 	}

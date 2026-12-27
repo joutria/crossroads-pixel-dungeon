@@ -464,6 +464,7 @@ public class HeroSelectScene extends PixelScene {
 			btnFade.visible = btnFade.active = true;
 
 			//fork: the hero's looks on the picture, at its bottom left corner beside the buttons
+			looks.column = false;
 			looks.show(cl);
 			if (looks.visible){
 				looks.setPos(insets.left + leftPortion + 6, Camera.main.height - insets.bottom - looks.height() - 6);
@@ -495,15 +496,17 @@ public class HeroSelectScene extends PixelScene {
 			btnOptions.visible = btnOptions.active = !SPDSettings.intro();
 			btnOptions.setPos(startBtn.left()-btnOptions.width(), startBtn.top());
 
-			//fork: the hero's looks right above its name, the options pane above them
+			//fork: the hero's looks in a column at the picture's right edge, level with the hero, so they never cover it
+			looks.column = true;
 			looks.show(cl);
-			float above = startBtn.top();
 			if (looks.visible){
-				looks.setPos((Camera.main.width - looks.width())/2f, startBtn.top() - looks.height() - 3);
+				float right = Camera.main.width - insets.right - 4;
+				float mid = background.y + background.height() * 0.55f;
+				float top = Math.min(mid - looks.height()/2f, startBtn.top() - looks.height() - 4);
+				looks.setPos(right - looks.width(), Math.max(insets.top + 20, top));
 				align(looks);
-				above = looks.top();
 			}
-			optionsPane.setPos(heroBtns.get(0).left(), above - optionsPane.height() - 2);
+			optionsPane.setPos(heroBtns.get(0).left(), startBtn.top() - optionsPane.height() - 2);
 			align(optionsPane);
 		}
 

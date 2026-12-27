@@ -495,6 +495,8 @@ public class Nods {
 				//nothing to win but the creature you catch, and a drink you buy
 				case BALL: return Messages.get(Nods.class, won ? "prize_won_ball" : "prize_ball");
 				case COLA: return Messages.get(Nods.class, won ? "prize_won_cola" : "prize_item", name);
+				//handed over or picked up, never dropped
+				case ARROW: case BOX: if (won) return Messages.get(Nods.class, "prize_won_pack", name); break;
 				case ZENITH: if (won) return Messages.get(Nods.class, "prize_won_zenith", name); break;
 				case ROPE: if (won) return Messages.get(Nods.class, "prize_won_rope", name); break;
 				default:

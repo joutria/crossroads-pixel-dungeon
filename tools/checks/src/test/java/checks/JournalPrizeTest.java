@@ -115,6 +115,10 @@ public class JournalPrizeTest extends Check {
 				String where = Messages.get(Nods.class, item instanceof PassiveSkill ? "prize_won_passive" : "prize_won_ability", name);
 				if (!done.prize.equals(where)) faults.add(n.key() + ": won, but the note doesn't say it is in the abilities: " + done.prize);
 			}
+			//these two are handed over or picked up: nothing falls on the floor
+			if ((n == Nods.Nod.ARROW || n == Nods.Nod.BOX) && !done.prize.equals(Messages.get(Nods.class, "prize_won_pack", name))){
+				faults.add(n.key() + ": won, but the note doesn't say it went to the pack: " + done.prize);
+			}
 		}
 		Assert.assertTrue(String.join("\n", faults), faults.isEmpty());
 	}

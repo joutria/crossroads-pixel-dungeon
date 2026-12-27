@@ -37,7 +37,7 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
 - **KillswitchTest** forces each way the game can get stuck on an actor thread like the game's: turns that never let
   time move on, an overflow, one turn that never ends, a frame that never ends (and one in the background, which must not
   count) and a sprite that never arrives, and a turn that nothing ends. Each must be stopped (the last two only put right), reported once, and leave the
-  last normal save untouched with the moment it stopped beside it, which can be put back. It also checks that every
+  last normal save untouched with the moment it stopped beside it, which can be put back. An enemy killed in the middle of its own attack ends its turn. It also checks that every
   crash, error message, caught error and stop becomes a report, that a death's run log says how the run ended.
 - **LocksTest** checks that an enemy marking cells never holds what the screen needs to draw older marks, and that
   adding or removing a creature never holds the list of actors while it waits for that creature, nor the creature while its buffs go: enemies and
@@ -47,7 +47,8 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
 - **RushTest** checks that what the boss rush's bosses put on the floor (banner, crystals, portal, jar) is in the arena
   and not in the camp, also in fights already saved, and that a run lost to that bug goes back to its fight.
 - **RiftTest** checks that each rival's rift is there, can be walked to, is named, shows on a mapped floor and is on the route
-  map, also in runs begun before that, and that it closes once the rival is beaten.
+  map, also in runs begun before that, and that it closes once the rival is beaten. In the four dens, the rival is in
+  sight from the door, also at midnight.
 - **RewardTest** checks that a rival's reward, the temple's treasure and the lost adventurer's thanks are in the backpack by the end of the
   turn that earns them, that a bag used from two threads at once neither breaks nor loses items (`fork/PackList`), and that changes
   asked for while turns are played wait in order and are saved (`fork/TurnQueue`). Rule: change the run inside a turn; from the

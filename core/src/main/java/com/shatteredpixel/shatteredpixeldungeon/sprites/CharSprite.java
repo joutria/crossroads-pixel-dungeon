@@ -326,7 +326,11 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	public void die() {
 		sleeping = false;
 		processStateRemoval( State.PARALYSED );
+		//fork: killed in the middle of its own attack, whose end is what ends its turn: the dying takes the place of that
+		//animation, so nobody would end the turn and the game would wait forever
+		boolean cutShort = (curAnim == attack || curAnim == operate) && curAnim != null && animCallback == null;
 		play( die );
+		if (cutShort && ch != null) ch.next();
 
 		hideEmo();
 		

@@ -30,7 +30,7 @@ import java.util.List;
  * The rival's rift (Dec 2026): players walked past it, because it was one more floor tile with a few red drops. On the
  * floor before each SPD boss that has a rival there is exactly one, it can be walked to without keys or searching,
  * it is named and described as a rift, the route map lists it, the drops show on a mapped floor, and once the rival
- * is beaten the floor stops announcing it. Runs begun before that get the same.
+ * is beaten the floor stops announcing it. Runs begun before that get the same. In the den, the rival is in sight from the door.
  */
 public class RiftTest extends Check {
 
@@ -108,6 +108,31 @@ public class RiftTest extends Check {
 	private static boolean listed( int floor, String todo ){
 		for (String u : RouteLog.unfinished(floor)) if (u.startsWith(todo)) return true;
 		return false;
+	}
+
+	//the rival is in sight from where the hero comes in, so the den never looks empty
+	@Test
+	public void theRivalIsSeenFromTheDoor() throws Exception {
+		newRun(9300);
+		for (int boss : new int[]{ 5, 15, 20, 25 }){
+			Headless.seedRandom(9300L + boss);
+			Dungeon.depth = boss;
+			Dungeon.branch = com.shatteredpixel.shatteredpixeldungeon.fork.temple.TempleLevel.BRANCH;
+			Level level = Dungeon.newLevel();
+			Assert.assertTrue("the den of " + boss + " is " + level.getClass().getSimpleName(), level instanceof com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RivalArena);
+			int far = level.distance(level.entrance(), ((com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RivalArena) level).bossCell());
+			Assert.assertTrue("the rival of " + boss + " waits " + far + " tiles from the door, out of the den's sight of " + level.viewDistance,
+					level.viewDistance >= far);
+			//really seen, past the pillars, and also at midnight, which takes 4 tiles of sight (DayNight.heroSight)
+			boolean[] seen = new boolean[level.length()];
+			int door = level.entrance(), waits = ((com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RivalArena) level).bossCell();
+			com.shatteredpixel.shatteredpixeldungeon.mechanics.ShadowCaster.castShadow(door % level.width(), door / level.width(), level.width(),
+					seen, level.losBlocking, level.viewDistance - 4);
+			Assert.assertTrue("the rival of " + boss + " can't be seen from the door at midnight", seen[waits]);
+			boolean rival = false;
+			for (Mob m : level.mobs) if (m instanceof com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RivalBoss) rival = true;
+			Assert.assertTrue("no rival in the den of " + boss, rival);
+		}
 	}
 
 	@Test

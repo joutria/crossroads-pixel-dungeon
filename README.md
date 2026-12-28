@@ -676,6 +676,32 @@ rompas. Al final te mete en su cesto y camina hacia el fuego: tres golpes abren 
 Los aspectos se eligen junto al dibujo del Pícaro o del Elfo en la pantalla de héroes, o en la pantalla _Aspectos de héroe_, que se abre desde el engranaje: una barra dice cuánto te falta para cada uno. Solo cambian el dibujo, y valen para partidas ya empezadas.
 Papá Noel y Krampus serán héroes en otra actualización, y si ya has cumplido su objetivo te contará.
 
+### La Noche de los Faroles
+
+En la última noche del año, Nian, la bestia que viene a por el final del año, ha apagado la calle de los faroles y ha
+encerrado a los doce animales del calendario en faroles de papel. Es una partida aparte de cinco pisos, desde el nivel 1
+y con el héroe que quieras: en la pantalla de héroes, toca el engranaje y luego el farol rojo. Está abierta para todos
+desde cuatro días antes del Año Nuevo Lunar hasta la Fiesta de los Faroles (en 2027, del 2 al 20 de febrero), y el resto
+del año desde que vences una vez al jefe de las alcantarillas. Aquí se prueban mecánicas que no hay en la mazmorra:
+
+- **La oscuridad.** Ves 2 casillas, y 4 mientras arde el farol de papel de Lin, que gasta aceite (puedes apagarlo para
+  ahorrar). Acércate a un farol rojo con él encendido para encenderlo: su luz te deja ver, y Nian no la pisa.
+- **Sobres rojos.** Cada uno muestra tres bendiciones; la que elijas dura toda la partida.
+- **Tu animal.** Cada animal que liberas camina contigo, de uno en uno, y cada uno tiene su poder: la Rata encuentra
+  puertas ocultas, el Conejo te cura, el Dragón echa fuego, el Caballo te muestra las escaleras...
+- **Cocina.** Con harina y un relleno, en un fogón, haces empanadillas, pescado al vapor o bolitas dulces de arroz.
+- **El animal del año.** Una regla para todo el evento, distinta cada año. En 2027, el año de la Cabra, los platos hacen el doble.
+
+1. **La calle de los faroles.** Cabezas de león sin bailarines y fuegos fríos que se beben tu aceite.
+2. **La cocina del reencuentro.** Espíritus de vapor y empanadillas fugitivas, de tres en tres.
+3. **El patio de los fuegos.** Diablillos de chispas, y petardos por todas partes.
+4. **Las doce puertas.** Guardianes de piedra que duermen hasta que te acercas.
+5. **La guarida de Nian.** Su piel aguanta la mitad de cada golpe hasta que lo asustas: con un petardo cerca, con
+   fuego o con luz roja. Marca la línea por la que saltará: apártate. Al rugir apaga los faroles y llama a sus cachorros.
+
+**Lo que se desbloquea** se guarda aunque mueras: el aspecto de **bailarín del león** para el Guerrero (libera a los doce
+animales) y la **túnica de año nuevo** para la Maga (echa a Nian), además de la **Noche de Nian**, el mismo evento más difícil.
+
 ### Mapa de rutas
 
 Toca el número de piso, junto al diario, para ver el camino que has tomado, los caminos alternos y los pisos que te

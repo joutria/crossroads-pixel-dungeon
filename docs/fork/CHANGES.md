@@ -901,3 +901,19 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
   workshop's button used to clear its own on the next frame, too late since v2.7.40 starts the run at once: workshop with no hero,
   then the boss rush, started the workshop. A new run of its own has to clear the others' picks, and they its.
 
+## Lantern Night (the Lunar New Year expedition, asked by Jose 2026-12-28)
+
+- `fork/lantern`, switch `LANTERN_NIGHT` (Heroes). A run of its own in branch **24**, on depths 2, 4, 6, 8 and 10 (floors 1 to 5),
+  started from the options of the hero screen (`WndLanternNight.Button`, `LanternNight.picked`), next to the workshop: picking one
+  puts the other back. Open to everybody from four days before Lunar New Year to the Lantern Festival (dates from SPD's
+  `Holiday.isLunarNewYear`), the rest of the year to whoever has beaten a first boss, drove Nian off, or keeps Lunar New Year on.
+- Jose asked to use it to try new mechanics, kept inside the event: the dark (`DayNight.heroSight` asks `LanternNight.sight`),
+  red envelope blessings (`Blessings`, also in `ForkHooks.resistedDamage`), an animal companion (`Spirit`), cooking (`Hearth`,
+  `LanternItems`) and one rule a year (`Animal`, `LanternNight.year()`). The story and the rules: `docs/fork/LANTERN.md`.
+- Hooks next to the workshop's: `ForkHooks` (runStarted, ownStart, statMulti, noIntro, regionIntro), `ForkWorld` (branchLevel, closed),
+  `ForkRegions` (fallTarget, displayDepth), `RegionStrength`, `RouteLog`, `RunLog`, `WndRouteMap`, `Extras.floorEntered`, `ForkUi`
+  (beforeDungeon, openRouteMap, hero screen), `Comeback`, `Tutorial`, `Farewell`, `ForkBestiary`, `WndDevMobs`; the firecrackers of
+  `SeasonItems` call `LanternNight.bang`.
+- Two hero looks in `Skins` (lion dancer for the Warrior, new year robe for the Mage) and four `StoryScene`s.
+- Art polished from Jose's Gemini pictures (`tools/art/lantern/gemini.py`): every creature, Nian, the twelve animals, the items,
+  the looks' portraits and hero-select pictures, and the floors' colours. The hero sheets keep their recoloured frames.

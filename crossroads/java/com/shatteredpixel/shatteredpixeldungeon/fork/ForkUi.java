@@ -144,7 +144,7 @@ public class ForkUi {
 
 	//GameScene: not in the dungeon yet
 	public static boolean beforeDungeon(){
-		return Farewell.in() || Workshop.in();
+		return Farewell.in() || Workshop.in() || com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.in();
 	}
 
 	//GameScene.examineObject: ally orders
@@ -448,6 +448,10 @@ public class ForkUi {
 			Workshop.showGoals();
 			return true;
 		}
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.in()){
+			com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.showGoals();
+			return true;
+		}
 		if (!RouteMap.on() || ForkHooks.ownStart()) return false;
 		GameScene.show(new WndRouteMap());
 		return true;
@@ -674,6 +678,14 @@ public class ForkUi {
 			StyledButton workshop = new WndWorkshop.Button();
 			options.add(workshop);
 			buttons.add(workshop);
+		}
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.on()){
+			StyledButton lantern = new com.shatteredpixel.shatteredpixeldungeon.fork.lantern.WndLanternNight.Button();
+			options.add(lantern);
+			buttons.add(lantern);
+		}
+		//the looks those two unlock
+		if (Workshop.on() || com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.on()){
 			StyledButton skins = new WndSkins.Button();
 			options.add(skins);
 			buttons.add(skins);

@@ -385,6 +385,7 @@ public class SeasonItems {
 			}
 			Seasons.noise(cell, 16);
 			dazzle(cell, RADIUS, DAZZLE);
+			com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.bang(cell); //Nian and its cubs fear the noise
 		}
 	}
 

@@ -392,6 +392,7 @@ public class RunLog {
 		if (Rush.in()) return "boss rush";
 		if (Tutorial.in()) return "tutorial";
 		if (Workshop.in()) return "workshop";
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.in()) return "lantern night";
 		if (Farewell.in()) return "farewell";
 		return "normal";
 	}

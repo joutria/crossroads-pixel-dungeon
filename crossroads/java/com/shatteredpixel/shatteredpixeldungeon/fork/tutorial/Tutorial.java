@@ -113,6 +113,7 @@ public class Tutorial {
 		picked = floor;
 		Rush.picked = false;
 		com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.picked = com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.NOT;
+		com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.picked = com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.NOT;
 		Dungeon.hero = null;
 		Dungeon.daily = Dungeon.dailyReplay = false;
 		Dungeon.initSeed();

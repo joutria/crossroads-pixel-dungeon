@@ -696,6 +696,7 @@ public class ForkHooks {
 		Tutorial.newRun();
 		Rush.newRun();
 		Workshop.newRun();
+		com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.newRun();
 		Farewell.newRun();
 	}
 
@@ -723,7 +724,7 @@ public class ForkHooks {
 
 	//InterlevelScene: are we in one of those runs, or before the dungeon?
 	public static boolean ownStart(){
-		return Rush.in() || Workshop.in() || Tutorial.in() || Farewell.in();
+		return Rush.in() || Workshop.in() || com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.in() || Tutorial.in() || Farewell.in();
 	}
 
 	//Dungeon.saveGame and loadGame: fork quests
@@ -953,13 +954,14 @@ public class ForkHooks {
 	public static float resistedDamage( Char ch, Object src, float damage ){
 		damage *= ElementWeakness.multiplier(ch, src);
 		damage *= Living.takenMulti(ch, src);
+		damage *= com.shatteredpixel.shatteredpixeldungeon.fork.lantern.Blessings.damageMulti(ch, src);
 		return damage;
 	}
 
 	//AscensionChallenge.statModifier: enemies you have outgrown get tougher, and so do those of deeper regions,
 	//the Abyss and the boss rush
 	public static float statMulti( Char ch ){
-		return ForkOverlevel.withRegion(ch) * Abyss.mult(ch) * Rush.mult(ch) * Workshop.mult(ch);
+		return ForkOverlevel.withRegion(ch) * Abyss.mult(ch) * Rush.mult(ch) * Workshop.mult(ch) * com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.mult(ch);
 	}
 
 	//Mob.act: special enemies step out of hazards or run for water when burning, and allies leave the lava. -1 for no step
@@ -1139,7 +1141,7 @@ public class ForkHooks {
 
 	//InterlevelScene: places where SPD's texts about its regions make no sense
 	public static boolean noIntro( int branch ){
-		return regionBranch(branch) || branch == Workshop.BRANCH;
+		return regionBranch(branch) || branch == Workshop.BRANCH || branch == com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.BRANCH;
 	}
 
 	//Dungeon.bossLevel: is that branch one of the new regions?
@@ -1185,6 +1187,7 @@ public class ForkHooks {
 	//InterlevelScene: the new regions have texts of their own, null for the rest
 	public static String regionIntro( LevelTransition t ){
 		if (Workshop.starting()) return Messages.get(Workshop.class, "intro");
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.starting()) return Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.class, "intro");
 		return ForkRegions.intro(t);
 	}
 

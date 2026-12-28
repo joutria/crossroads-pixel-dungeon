@@ -70,8 +70,20 @@ Status means what is true at the start of a run. A person's arc may change it du
 | Rodney | (SPD) | Everything, and got it | The dwarf King the hero defeats; the example of a granted wish | |
 | Hollow soul | `hollowrose$hollowsoul` (v2.2.2) | Nothing it can name | The dried rose's ghost (the sad ghost, whose love stayed on the surface) and the abyss warrior, forced into one by the hero with the hollow rose. Keeps scraps: a flower, the cold below, someone waiting above. Fights out of habit, forgets one order in three | Says a whole sentence, remembers a name, is split apart again |
 
-Names already used: Aldo, Varo, Sela, Rodney, Bram Ren, Ilsa Marn, Nell. Check `git grep -w <Name> -- core/src/main/assets/messages`
+Names already used: Aldo, Varo, Sela, Rodney, Bram Ren, Ilsa Marn, Nell, Lin. Check `git grep -w <Name> -- core/src/main/assets/messages`
 before naming anyone new, in both languages.
+
+### Apart from the descent
+
+Santa's workshop and Lantern Night (`docs/fork/LANTERN.md`) are runs of their own, not part of the way down: nothing in
+them touches the Amulet's story, and none of the dungeon's people appear in them. Lantern Night happens in the city's
+old quarter on the last night of the year (the city is still never named).
+
+| Who | Key | Wants | Secret or arc | Never |
+|---|---|---|---|---|
+| Lin | `lantern.lanternprops$lin` | The street lit before midnight | The last lantern maker of the street; her family's table is laid and every chair is empty | Leaves the street |
+| Nian | `lantern.nian` | The last night to go on for ever | The beast of the old story: fears noise, fire and red | Dies (it runs back into the old year) |
+| The twelve animals | `lantern.lanternprops$cagedspirit` | To hand the year on | The old year's animal can't leave until it hands its lantern to the new one | Walk with anyone after another takes its place |
 
 ## Rules of the world
 

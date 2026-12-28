@@ -136,6 +136,7 @@ public class DayNight extends Buff {
 
 	//how far the hero should see right now
 	public static int heroSight( Hero hero ){
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.in()) return com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.sight(hero); //Lantern Night is dark: you see what your light reaches
 		int base = Dungeon.level.viewDistance;
 		if (hero.buff(Light.class) != null) base = Math.max(Light.DISTANCE, base);
 		int sight = base;

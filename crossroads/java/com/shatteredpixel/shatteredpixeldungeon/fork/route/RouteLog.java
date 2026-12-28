@@ -62,7 +62,7 @@ public class RouteLog {
 
 	//the boss rush and the workshop have no route to remember
 	private static boolean ownRun(){
-		return Rush.in() || Workshop.in();
+		return Rush.in() || Workshop.in() || com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.in();
 	}
 
 	//--- taking note ---

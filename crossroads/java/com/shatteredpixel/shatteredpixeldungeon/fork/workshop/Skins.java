@@ -24,6 +24,8 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.workshop;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight;
+
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.watabou.utils.DeviceCompat;
@@ -37,7 +39,10 @@ public class Skins {
 	public enum Skin {
 
 		ELF     ( HeroClass.ELF, "custom/workshop/skin_elf.png", "splashes/fork_skin_elf.png", 1 ),
-		GRUMBLER( HeroClass.ROGUE, "custom/workshop/skin_grumbler.png", "splashes/fork_skin_grumbler.png", 0 );
+		GRUMBLER( HeroClass.ROGUE, "custom/workshop/skin_grumbler.png", "splashes/fork_skin_grumbler.png", 0 ),
+		//Lantern Night's two (fork/lantern)
+		LION_DANCER( HeroClass.WARRIOR, "custom/lantern/skin_liondancer.png", "splashes/fork_skin_liondancer.png", 2 ),
+		NEW_YEAR( HeroClass.MAGE, "custom/lantern/skin_newyear.png", "splashes/fork_skin_newyear.png", 3 );
 
 		public final HeroClass cls;
 		public final String sheet, splash;
@@ -66,6 +71,8 @@ public class Skins {
 		public boolean unlocked(){
 			switch (this){
 				case ELF:  return Workshop.elves() >= Workshop.ELVES;
+				case LION_DANCER: return LanternNight.spirits() >= SPIRITS;
+				case NEW_YEAR:    return LanternNight.wins() > 0;
 				default:   return Workshop.catches() >= Workshop.CATCHES;
 			}
 		}
@@ -74,6 +81,8 @@ public class Skins {
 		public float progress(){
 			switch (this){
 				case ELF:  return Math.min(1f, Workshop.elves() / (float) Workshop.ELVES);
+				case LION_DANCER: return Math.min(1f, LanternNight.spirits() / (float) SPIRITS);
+				case NEW_YEAR:    return LanternNight.wins() > 0 ? 1f : 0f;
 				default:   return Math.min(1f, Workshop.catches() / (float) Workshop.CATCHES);
 			}
 		}
@@ -82,10 +91,15 @@ public class Skins {
 		public String goal(){
 			switch (this){
 				case ELF:  return Messages.get(Skins.class, "elf_goal", Workshop.elves(), Workshop.ELVES);
+				case LION_DANCER: return Messages.get(Skins.class, "lion_dancer_goal", LanternNight.spirits(), SPIRITS);
+				case NEW_YEAR:    return Messages.get(Skins.class, "new_year_goal");
 				default:   return Messages.get(Skins.class, "grumbler_goal", Workshop.catches(), Workshop.CATCHES);
 			}
 		}
 	}
+
+	//the twelve animals of Lantern Night
+	private static final int SPIRITS = 12;
 
 	private static String key( HeroClass cls ){
 		return "fork_skin_" + cls.name();

@@ -197,11 +197,20 @@ public class WndDevMobs extends Window {
 					com.shatteredpixel.shatteredpixeldungeon.fork.workshop.WorkshopMobs.CoalImp.class,
 					com.shatteredpixel.shatteredpixeldungeon.fork.workshop.WorkshopMobs.Helper.class,
 					com.shatteredpixel.shatteredpixeldungeon.fork.workshop.WorkshopMobs.Grumbler.class,
-					com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Krampus.class }
+					com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Krampus.class },
+			//Lantern Night
+			{ com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternMobs.LionHead.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternMobs.ColdWisp.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternMobs.SteamSpirit.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternMobs.Dumpling.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternMobs.SparkImp.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternMobs.StoneGuardian.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternMobs.Cub.class,
+					com.shatteredpixel.shatteredpixeldungeon.fork.lantern.Nian.class }
 	};
 
 	static final String[] GROUP_KEYS = new String[]{
-			"mobs_sewers", "mobs_prison", "mobs_caves", "mobs_city", "mobs_halls", "mobs_other", "mobs_fork", "mobs_variants", "mobs_regional", "mobs_new_zones", "mobs_zones", "mobs_abyss", "mobs_nods", "mobs_npcs", "mobs_rivals", "mobs_workshop"
+			"mobs_sewers", "mobs_prison", "mobs_caves", "mobs_city", "mobs_halls", "mobs_other", "mobs_fork", "mobs_variants", "mobs_regional", "mobs_new_zones", "mobs_zones", "mobs_abyss", "mobs_nods", "mobs_npcs", "mobs_rivals", "mobs_workshop", "mobs_lantern"
 	};
 
 	public WndDevMobs(){

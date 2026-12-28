@@ -152,6 +152,76 @@ public class KillswitchTest extends Check {
 		Assert.assertNotNull("no copy of the run was kept", pending());
 	}
 
+	//the turn waits for a lock that another thread never lets go: the thread isn't running, but the turn is stuck all the same
+	@Test
+	public void aTurnStuckOnALockIsStopped() throws Exception {
+		byte[] good = slotFiles();
+		Thread turns;
+		synchronized (Locked.HELD){
+			Actor.add(new Locked());
+			turns = actorThread(0);
+			Killswitch.startWatchdog();
+			stateIs(turns, Thread.State.BLOCKED);
+			drawUntilTripped();
+		}
+		turns.interrupt();
+		turns.join(5_000);
+		Thread.sleep(200); //the report is written on a thread of its own
+		String report = stopped("STUCK_TURN", "Locked");
+		Assert.assertTrue("the report should say the turn was blocked on a lock:\n" + report, report.contains("BLOCKED"));
+		Dungeon.saveAll();
+		Assert.assertArrayEquals("a save went over the last normal save after the stop", good, slotFiles());
+		Assert.assertNotNull("no copy of the run was kept", pending());
+	}
+
+	//the turn waits for a signal that never comes (as an actor waiting on a sprite inside its own turn does)
+	@Test
+	public void aTurnWaitingForeverIsStopped() throws Exception {
+		Waiting waiting = new Waiting();
+		Actor.add(waiting);
+		Thread turns = actorThread(0);
+		Killswitch.startWatchdog();
+		stateIs(turns, Thread.State.WAITING);
+		drawUntilTripped();
+		synchronized (waiting.signal){
+			waiting.signal.notifyAll();
+		}
+		turns.interrupt();
+		turns.join(5_000);
+		Thread.sleep(200);
+		String report = stopped("STUCK_TURN", "Waiting");
+		Assert.assertTrue("the report should say the turn was waiting:\n" + report, report.contains("WAITING"));
+		Assert.assertNotNull("no copy of the run was kept", pending());
+	}
+
+	//texts are cut to fit the database: an emoji is two halves in Java, and a cut between them used to send half a letter
+	@Test
+	public void aCutReportNeverSplitsALetter() throws Exception {
+		Method json = Class.forName(PKG + "Firebase").getDeclaredMethod("json", String.class, String.class,
+				String.class, int.class, String.class, String.class);
+		json.setAccessible(true);
+		String smile = new String(Character.toChars(0x1F600));
+		Assert.assertEquals("the cut split the emoji in two", "ab",
+				log((String) json.invoke(null, "reports", "rgates", "ab" + smile + "cd", 3, "0123456789abcdef", "r2")));
+		Assert.assertEquals("the emoji that fits was not kept whole", "ab\\ud83d\\ude00",
+				log((String) json.invoke(null, "reports", "rgates", "ab" + smile + "cd", 4, "0123456789abcdef", "r2")));
+		//reports cut by older versions wait on the phone with half a letter: it goes as "unknown", never alone
+		Assert.assertEquals("half a letter alone was sent", "x\\ufffdy\\ufffd",
+				log((String) json.invoke(null, "reports", "rgates", "x\ud83dy\ude00", 100, "0123456789abcdef", "r2")));
+
+		//the reports themselves and every other cut of a report text keep whole letters too
+		Method cut = Class.forName(PKG + "TextCut").getDeclaredMethod("cut", String.class, int.class);
+		cut.setAccessible(true);
+		for (int max = 0; max <= 7; max++){
+			String c = (String) cut.invoke(null, "a" + smile + smile + "b", max);
+			Assert.assertTrue("longer than " + max + ": " + c, c.length() <= max);
+			for (int i = 0; i < c.length(); i++){
+				Assert.assertFalse("half a letter at " + i + " of a text cut to " + max, Character.isSurrogate(c.charAt(i))
+						&& (Character.isHighSurrogate(c.charAt(i)) ? i + 1 >= c.length() : i == 0));
+			}
+		}
+	}
+
 	@Test
 	public void aSpriteThatNeverArrivesIsPutRight() throws Exception {
 		Walker walker = new Walker();
@@ -395,6 +465,39 @@ public class KillswitchTest extends Check {
 		}
 	}
 
+	//one turn that waits for a lock the test holds
+	private static class Locked extends Actor {
+		static final Object HELD = new Object();
+		{ actPriority = VFX_PRIO; }
+		@Override
+		protected boolean act(){
+			synchronized (HELD){
+				spend(1);
+			}
+			keepActorThreadAlive = false;
+			return false;
+		}
+	}
+
+	//one turn that waits for a signal until the test gives it
+	private static class Waiting extends Actor {
+		final Object signal = new Object();
+		{ actPriority = VFX_PRIO; }
+		@Override
+		protected boolean act(){
+			synchronized (signal){
+				try {
+					signal.wait();
+				} catch (InterruptedException e){
+					Thread.currentThread().interrupt();
+				}
+			}
+			spend(1);
+			keepActorThreadAlive = false;
+			return false;
+		}
+	}
+
 	//its sprite never finishes moving
 	private static class Walker extends Char {
 		{ actPriority = VFX_PRIO; }
@@ -433,6 +536,28 @@ public class KillswitchTest extends Check {
 		t.setDaemon(true);
 		t.start();
 		return t;
+	}
+
+	//the actor thread got to where the case wants it
+	private static void stateIs( Thread t, Thread.State state ) throws InterruptedException {
+		long end = System.currentTimeMillis() + 10_000;
+		while (t.getState() != state && System.currentTimeMillis() < end) Thread.sleep(10);
+		Assert.assertEquals("the turn never got stuck as the case wants", state, t.getState());
+	}
+
+	//draws frames, as a game still on screen, until the watchdog stops the game or long after it should have
+	private static void drawUntilTripped() throws InterruptedException {
+		long end = System.currentTimeMillis() + 10_000;
+		while (!Killswitch.tripped() && System.currentTimeMillis() < end){
+			drawFrame();
+			Thread.sleep(20);
+		}
+	}
+
+	//the text of a report in the body sent to the database
+	private static String log( String body ){
+		int start = body.indexOf("\"log\":\"") + 7;
+		return body.substring(start, body.indexOf("\",\"gate\"", start));
 	}
 
 	private static void drawFrame(){

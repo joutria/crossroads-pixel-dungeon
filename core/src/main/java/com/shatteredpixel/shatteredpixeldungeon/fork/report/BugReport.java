@@ -200,7 +200,7 @@ public class BugReport {
 				place = i+1 < lines.length && lines[i+1].startsWith("  ") ? " (" + lines[i+1].trim() + ")" : "";
 			}
 		}
-		if (title.length() > 90) title = title.substring(0, 90) + "...";
+		if (title.length() > 90) title = TextCut.cut(title, 90) + "...";
 		return url(title + place, report);
 	}
 
@@ -221,7 +221,7 @@ public class BugReport {
 			body = encode(head + "\n```\n" + report + "\n...\n```\n");
 		}
 		if (body.length() > MAX_BODY){
-			body = encode(head + "\n```\n" + report.substring(0, Math.min(report.length(), 500)) + "\n...\n```\n");
+			body = encode(head + "\n```\n" + TextCut.cut(report, 500) + "\n...\n```\n");
 		}
 		return ForkLinks.NEW_ISSUE + "?title=" + encode(title) + "&body=" + body;
 	}

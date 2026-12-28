@@ -92,7 +92,7 @@ public class ErrorReports {
 			data = "?";
 		}
 		String text = head + "\n" + what + "\n\n" + data;
-		return text.length() > MAX_LENGTH ? text.substring(0, MAX_LENGTH) : text;
+		return TextCut.cut(text, MAX_LENGTH);
 	}
 
 	// ---- the other errors players see ----

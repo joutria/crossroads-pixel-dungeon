@@ -46,7 +46,8 @@ import com.watabou.noosa.Scene;
  * - ENDLESS_TURNS: the actors keep acting without game time moving on (an actor that acts again and again without
  *   spending time). Seen by counting, on the actor thread itself, so it stops at once and cleanly.
  * - OVERFLOW: a StackOverflowError (or another error of the machine, like running out of memory) in a turn or a frame.
- * - STUCK_TURN: one turn has run for TURN_MS while the screen kept drawing: a loop inside an actor. Seen by the watchdog.
+ * - STUCK_TURN: one turn has run for TURN_MS while the screen kept drawing: a loop inside an actor, or a turn stuck on a
+ *   lock or a wait that never ends. Seen by the watchdog.
  * - STUCK_SCREEN: a frame has not finished for FRAME_MS while the app was in front. Seen by the watchdog.
  * - STUCK_SPRITE: the turns wait for a sprite that never finishes moving. That one is put right (the sprite is told it
  *   has arrived) and only reported, the run goes on.
@@ -227,6 +228,15 @@ public class Killswitch {
 		return whose;
 	}
 
+	//what the actor thread was doing: its stack says where, this says whether it was waiting for someone else
+	private static String stuckHow( Thread.State state ){
+		switch (state){
+			case BLOCKED: return ", its thread blocked on a lock that another thread holds (BLOCKED)";
+			case WAITING: case TIMED_WAITING: return ", its thread waiting for something that never came (" + state + ")";
+			default: return "";
+		}
+	}
+
 	private static String describe( Actor actor ){
 		if (!(actor instanceof Char)) return name(actor);
 		CharSprite sprite = ((Char) actor).sprite;
@@ -263,10 +273,12 @@ public class Killswitch {
 					}
 				}
 
-				//a turn that doesn't end, counted only while the screen keeps drawing
+				//a turn that doesn't end, counted only while the screen keeps drawing. Whatever the actor thread does in it:
+				//a loop (running), a lock that another thread never lets go (blocked) or a wait that nothing ends (waiting)
+				//keep the turn from ending all the same. Only a thread that is gone has no turn left to end
 				Thread actor = S.actorThread;
-				boolean busy = S.acting != null && actor != null && actor.isAlive()
-						&& actor.getState() == Thread.State.RUNNABLE;
+				Thread.State actorState = actor == null ? Thread.State.TERMINATED : actor.getState();
+				boolean busy = S.acting != null && actorState != Thread.State.NEW && actorState != Thread.State.TERMINATED;
 				if (!busy || S.acts != seenActs){
 					seenActs = S.acts;
 					busyMs = 0;
@@ -275,7 +287,7 @@ public class Killswitch {
 					if (busyMs >= TURN_MS && !S.tripped){
 						Actor stuckOn = S.acting;
 						Stopped s = new Stopped(Kind.STUCK_TURN, "one turn of " + name(stuckOn) + " ran for "
-								+ busyMs / 1000 + " seconds", actor);
+								+ busyMs / 1000 + " seconds" + stuckHow(actorState), actor);
 						tripAside(Kind.STUCK_TURN, s);
 						//the turn can't be stopped from outside: the game closes through its crash screen
 						Game.runOnRenderThread(() -> { throw s; });

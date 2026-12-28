@@ -275,10 +275,12 @@ public class Killswitch {
 
 				//a turn that doesn't end, counted only while the screen keeps drawing. Whatever the actor thread does in it:
 				//a loop (running), a lock that another thread never lets go (blocked) or a wait that nothing ends (waiting)
-				//keep the turn from ending all the same. Only a thread that is gone has no turn left to end
+				//keep the turn from ending all the same. Only a thread that is gone has no turn left to end.
+				//Waiting for the player, an open window or an animation is never counted: act() has returned by then, so nobody is
+				//acting. A turn waiting for a sprite to arrive is not counted either: that is put right below
 				Thread actor = S.actorThread;
 				Thread.State actorState = actor == null ? Thread.State.TERMINATED : actor.getState();
-				boolean busy = S.acting != null && actorState != Thread.State.NEW && actorState != Thread.State.TERMINATED;
+				boolean busy = S.acting != null && S.waitingFor == null && actorState != Thread.State.NEW && actorState != Thread.State.TERMINATED;
 				if (!busy || S.acts != seenActs){
 					seenActs = S.acts;
 					busyMs = 0;

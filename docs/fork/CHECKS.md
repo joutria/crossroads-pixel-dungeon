@@ -43,7 +43,8 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
   count), a turn blocked on a lock or waiting forever, a sprite that never arrives, and a turn that nothing ends. Each must be stopped (the last two only put right), reported once, and leave the
   last normal save untouched with the moment it stopped beside it, which can be put back. An enemy killed in the middle of its own attack ends its turn. It also checks that every
   crash, error message, caught error and stop becomes a report, that a death's run log says how the run ended.
-  Cut reports never split an emoji in two.
+  Cut reports never split an emoji in two. Waiting for the player, or in the background, never counts as stuck, and gravity chaos
+  never waits forever for someone to land.
 - **ActorIdsTest** checks that an actor added again while it was being removed (by its own removal or by the other
   thread) can still be found by its id.
 - **LocksTest** checks that an enemy marking cells never holds what the screen needs to draw older marks, and that

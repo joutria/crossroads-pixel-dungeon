@@ -4,6 +4,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GravityChaosTracker;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
@@ -192,6 +193,67 @@ public class KillswitchTest extends Check {
 		String report = stopped("STUCK_TURN", "Waiting");
 		Assert.assertTrue("the report should say the turn was waiting:\n" + report, report.contains("WAITING"));
 		Assert.assertNotNull("no copy of the run was kept", pending());
+	}
+
+	//the player thinks, reads a window or watches a long animation: the turn's act has returned, so nothing is stuck
+	@Test
+	public void waitingForThePlayerIsNeverStuck() throws Exception {
+		Dungeon.hero.ready = true;
+		Patient patient = new Patient();
+		Actor.add(patient);
+		Thread turns = actorThread(0);
+		Killswitch.startWatchdog();
+		stateIs(turns, Thread.State.WAITING);
+		drawFor(4000);
+		Assert.assertTrue("the turn never began", patient.asked);
+		neverStopped(turns);
+	}
+
+	//the game left in the background in the middle of a turn that waits: the time away doesn't count
+	@Test
+	public void aTurnWaitingInTheBackgroundIsNotStopped() throws Exception {
+		Actor.add(new Waiting());
+		ForkHooks.appPaused(true);
+		try {
+			Thread turns = actorThread(0);
+			Killswitch.startWatchdog();
+			stateIs(turns, Thread.State.WAITING);
+			drawFor(4000);
+			neverStopped(turns);
+		} finally {
+			ForkHooks.appPaused(false);
+		}
+	}
+
+	//gravity chaos waits inside its own turn for everyone to land: a sprite that never does is put right, and the run goes on
+	@Test
+	public void gravityChaosNeverWaitsForever() throws Exception {
+		Walker[] flying = { new Walker(), new Walker(), new Walker() };
+		for (Walker w : flying){
+			w.sprite = new CharSprite();
+			w.sprite.isMoving = true;
+			w.pos = Dungeon.hero.pos;
+			w.properties().add(Char.Property.IMMOVABLE); //only the wait matters here, nobody is thrown
+			Actor.addDelayed(w, 1000);
+		}
+		Chaos chaos = new Chaos();
+		Actor.add(chaos);
+		Thread turns = actorThread(0);
+		Killswitch.startWatchdog();
+		//three in a row take longer than a stuck turn is given
+		long end = System.currentTimeMillis() + 20_000;
+		while (!chaos.done && !Killswitch.tripped() && System.currentTimeMillis() < end){
+			drawFrame();
+			Thread.sleep(20);
+		}
+		turns.interrupt();
+		turns.join(5_000);
+		Assert.assertFalse("sprites that can be put right must not stop the game", Killswitch.tripped());
+		Assert.assertTrue("gravity chaos still waits for a sprite", chaos.done);
+		Assert.assertEquals("each sprite should be reported, nothing else", 3, Headless.reported.size());
+		Headless.reported.clear();
+		for (String name : reports()) Assert.assertTrue(read(name).contains("STUCK_SPRITE"));
+		Assert.assertNull("nothing had to be rescued", pending());
 	}
 
 	//texts are cut to fit the database: an emoji is two halves in Java, and a cut between them used to send half a letter
@@ -498,6 +560,29 @@ public class KillswitchTest extends Check {
 		}
 	}
 
+	//its turn waits for the player to choose, as the hero's does
+	private static class Patient extends Actor {
+		{ actPriority = VFX_PRIO; }
+		volatile boolean asked;
+		@Override
+		protected boolean act(){
+			asked = true;
+			return false;
+		}
+	}
+
+	private static class Chaos extends GravityChaosTracker {
+		{ actPriority = VFX_PRIO; }
+		volatile boolean done;
+		@Override
+		public boolean act(){
+			super.act();
+			done = true;
+			keepActorThreadAlive = false;
+			return false;
+		}
+	}
+
 	//its sprite never finishes moving
 	private static class Walker extends Char {
 		{ actPriority = VFX_PRIO; }
@@ -552,6 +637,23 @@ public class KillswitchTest extends Check {
 			drawFrame();
 			Thread.sleep(20);
 		}
+	}
+
+	private static void drawFor( long ms ) throws InterruptedException {
+		long end = System.currentTimeMillis() + ms;
+		while (System.currentTimeMillis() < end){
+			drawFrame();
+			Thread.sleep(20);
+		}
+	}
+
+	private static void neverStopped( Thread turns ) throws Exception {
+		boolean stopped = Killswitch.tripped();
+		Actor.keepActorThreadAlive = false;
+		turns.interrupt();
+		turns.join(5_000);
+		Assert.assertFalse("a turn that only waits was taken for a stuck one", stopped);
+		Assert.assertTrue("a turn that only waits was reported", reports().isEmpty() && Headless.reported.isEmpty());
 	}
 
 	//the text of a report in the body sent to the database

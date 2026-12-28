@@ -56,6 +56,15 @@ public class FireRefund {
 
 	//Dungeon.loadGame, once there is a hero
 	public static void onLoad( int save ){
+		try {
+			refund(save);
+		} catch (Exception e){
+			//every older run passes here once: whatever goes wrong with the refund, the run itself must still open
+			Game.reportException(e);
+		}
+	}
+
+	private static void refund( int save ){
 		if (Dungeon.hero == null || ForkQuests.noted(DONE) > 0) return;
 		ForkQuests.set(DONE, 1);
 		//with the water rule off, or before the potion is known, none could have been wasted on water

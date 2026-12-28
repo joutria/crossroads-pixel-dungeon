@@ -15,6 +15,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.StorageRoom;
 import com.watabou.utils.Bundle;
+import com.watabou.utils.FileUtils;
 import com.watabou.utils.PathFinder;
 
 import org.junit.Assert;
@@ -138,6 +139,29 @@ public class FireRefundTest extends Check {
 		saveAndLoad();
 		Assert.assertEquals("and only once", had + expected, potions());
 		System.out.println("Older run: " + expected + " barricades by water on 2 floors, " + expected + " potions back, once");
+	}
+
+	//a missing, damaged or half-empty floor file gives nothing back, but the run still opens and the other floors count
+	@Test
+	public void aFloorFileThatCantBeReadDoesNotStopTheLoad() throws Exception {
+		String[] contents = { null, "", "not a saved floor", "{}", "{\"level\":{\"map\":[1,99999,13],\"width\":3}}" };
+		for (String content : contents){
+			newRun(7100);
+			floorsWithBarricades();
+			new PotionOfLiquidFlame().identify();
+			int second = FireRefund.count(bundleOf(Dungeon.level), 2, 0);
+			ForkQuests.set(FireRefund.DONE, 0);
+			int had = potions();
+			Dungeon.saveAll();
+			com.badlogic.gdx.files.FileHandle first = FileUtils.getFileHandle(GamesInProgress.depthFile(GamesInProgress.curSlot, 1, 0));
+			Assert.assertTrue("floor 1 has a file", first.exists());
+			if (content == null) first.delete();
+			else first.writeString(content, false);
+			Dungeon.loadGame(GamesInProgress.curSlot);
+			Headless.reported.clear(); //the damaged file is reported, as it should be
+			Assert.assertNotNull("the run opens with floor 1 as: " + content, Dungeon.hero);
+			Assert.assertEquals("floor 2 still counts with floor 1 as: " + content, had + second, potions());
+		}
 	}
 
 	@Test

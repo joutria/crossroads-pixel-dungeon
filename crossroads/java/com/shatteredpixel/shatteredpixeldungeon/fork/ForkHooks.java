@@ -1875,4 +1875,10 @@ public class ForkHooks {
 	public static String skinSplash( HeroClass cls ){
 		return Skins.splash(cls);
 	}
+
+	//Hero.actInteract: the hero is about to talk to someone. Shattered's own people (the ghost, the wand maker, the troll
+	//blacksmith) say what they think of the Amulet in a window of their own, since their talk is Shattered's code
+	public static void talkingTo( Char ch ){
+		com.shatteredpixel.shatteredpixeldungeon.fork.story.AmuletTalk.spdTalk( ch );
+	}
 }

@@ -25,6 +25,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.quests.SisterAsh;
 import com.shatteredpixel.shatteredpixeldungeon.fork.lore.Expedition;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Cartographer;
 import com.shatteredpixel.shatteredpixeldungeon.fork.regions.Region;
+import com.shatteredpixel.shatteredpixeldungeon.fork.story.AmuletTalk;
 import com.shatteredpixel.shatteredpixeldungeon.fork.story.Rumors;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose;
@@ -270,6 +271,8 @@ public class TextsTest extends Check {
 		}
 		for (String k : new String[]{ "opt_log", "hello_log_done", "log_none", "log_known_all", "ilsa_compass", "ilsa_compass_hint", "ilsa_compass_page", "opt_show_page" }) text("log talk " + k, Messages.get(Cartographer.class, k));
 		text("bard verse expedition", Messages.get(Bard.class, "verse_expedition"));
+		//what everyone says when the hero carries the Amulet
+		for (String id : AmuletTalk.IDS) text("amulet talk " + id, Messages.get(AmuletTalk.class, id));
 		//what each trinket gives, for the abilities menu
 		Set<Class<?>> trinkets = new LinkedHashSet<>(Arrays.asList(Generator.Category.TRINKET.classes));
 		trinkets.addAll(Arrays.asList(ForkTrinkets.ALL));

@@ -81,6 +81,13 @@ before naming anyone new, in both languages.
 - The city is never named, and nobody from the surface has seen the bottom and returned.
 - Souls forced together lose themselves. A fusion of souls (the hollow rose) is a cost, never a gift: stronger, and no one.
 - Rewards follow the story, never the other way round: the Cartographer maps the floor because the page matters to her.
+- Everyone knows the Amulet when they see it in the hero's pack, and nobody wants it: each person says so in their own
+  voice (`fork.story.amulettalk.<id>`, `fork/story/AmuletTalk`). A new person who can be met on the way up gets a line
+  there too.
+- Shattered's own people (the ghost, the wand maker, the troll blacksmith...) can get new lines, but never by editing
+  Shattered's files: the text goes in `messages/custom/` (which Shattered never changes) and the code in `fork/`, reached
+  from at most one hook line. Their own talk stays Shattered's, so new Shattered versions merge cleanly. Jose, Dec 28:
+  "This should be the approach for shattered related content."
 
 ## Items that join
 

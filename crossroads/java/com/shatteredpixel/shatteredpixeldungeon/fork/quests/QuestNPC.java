@@ -66,10 +66,23 @@ public abstract class QuestNPC extends NPC {
 		Game.runOnRenderThread(new Callback() {
 			@Override
 			public void call() {
+				opening = true;
 				talk();
+				opening = false;
 			}
 		});
 		return true;
+	}
+
+	//true while talk() hasn't shown its first window yet
+	private boolean opening = false;
+
+	//the first window of a talk: their line about the Amulet goes after it while the hero carries it (AmuletTalk).
+	//ask() and say() already use it; a talk that makes its own window passes its text through here
+	protected String opening( String text ){
+		if (!opening) return text;
+		opening = false;
+		return com.shatteredpixel.shatteredpixeldungeon.fork.story.AmuletTalk.after(this, text);
 	}
 
 	//altars, panels and other things that only work like an NPC: no green ring under them (AllyMark)
@@ -85,7 +98,7 @@ public abstract class QuestNPC extends NPC {
 	}
 
 	protected void say( String key, Object... args ){
-		GameScene.show(new WndQuest(this, txt(key, args)));
+		GameScene.show(new WndQuest(this, opening(txt(key, args))));
 	}
 
 	//why each option of the next ask() can't be picked, or null where it can; options past the end always can.
@@ -100,7 +113,10 @@ public abstract class QuestNPC extends NPC {
 	protected void ask( String text, final OptionHandler handler, String... options ){
 		final String[] why = whyNot;
 		whyNot = new String[0];
-		GameScene.show(new WndOptions(sprite(), Messages.titleCase(name()), com.shatteredpixel.shatteredpixeldungeon.fork.story.Rumors.after(this, text), options){
+		//with the Amulet carried, that is the news: no rumor on top of it
+		String withAmulet = opening(text);
+		final String shown = !withAmulet.equals(text) ? withAmulet : com.shatteredpixel.shatteredpixeldungeon.fork.story.Rumors.after(this, text);
+		GameScene.show(new WndOptions(sprite(), Messages.titleCase(name()), shown, options){
 			//called while the window is being made: may only use captured variables
 			@Override
 			protected boolean enabled( int index ) {

@@ -89,6 +89,11 @@ below says that a system has a hook in an SPD file, that hook goes through one o
   second shrine) and `QuestPiece.scatter` (three things to find on the floor; the Ward, the Veil, and the Hunter's 2nd and 4th bounties,
   whose beast appears at the last one). `QuestLog.target` words the journal's step. `fork/story/Rumors.java` adds one line to a greeting:
   the last boss beaten, or a friend of the speaker you helped. Store keys: `<quest>_left`, `<quest>_group`, `rumor_*`.
+- **People recognize the Amulet** (`fork/story/AmuletTalk.java`, v2.8): with the Amulet in the pack, the first window of each
+  talk gets that person's line (`QuestNPC.opening`, used by `ask` and `say`; Recruiter and ZoneQuestGiver pass their own windows
+  through it), and no rumor on top. Also the rival's greeting. Shattered's ghost, wand maker and troll blacksmith keep their own
+  talk untouched: one hook in `Hero.actInteract` (`ForkHooks.talkingTo`) opens their line once per run in a window of its own,
+  over their usual one. SPD's imp and shopkeepers keep their own lines. Texts `fork.story.amulettalk.<id>`; `AmuletTalkTest`.
 - **Pieces always within reach** (v2.1.3): `QuestPiece.pieceCell` picks among every cell walkable from the stairs
   (`Placement.reachable`), away from the giver if it can, never behind a locked or hidden door. The Veil's shards of light
   glow and are revealed on the map. Talking to the Ward's or the Veil's giver while the errand is open calls

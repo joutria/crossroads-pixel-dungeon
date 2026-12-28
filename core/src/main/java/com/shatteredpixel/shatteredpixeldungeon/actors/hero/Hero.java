@@ -1058,6 +1058,7 @@ public class Hero extends Char {
 			
 			ready();
 			sprite.turnTo( pos, ch.pos );
+			com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.talkingTo( ch ); //fork: Shattered's people notice the Amulet (fork/story/AmuletTalk)
 			return ch.interact(this);
 			
 		} else {

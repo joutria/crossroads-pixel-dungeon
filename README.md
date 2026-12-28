@@ -1348,6 +1348,8 @@ encuentras: hablan de ello, y lo que dicen cambia en cada visita, según a quié
   bajando sola. Encuentras una por región y partida, y se quedan en el diario, en la pestaña "Historia", para siempre.
   Llévaselas a la Cartógrafa, su bisnieta: las lee y te dibuja el piso gratis.
 
+Si subes con el Amuleto en la mochila, cada personaje que encuentres te dice algo de él.
+
 Si pasas de largo de algo de tu misión, vuelve a aparecer unos pisos más abajo. La despedida, las misiones y la bitácora se
 apagan por separado en "Contenido nuevo", en "NPC y misiones".
 

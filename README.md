@@ -155,7 +155,7 @@ talentos y tres habilidades de armadura. La subclase se elige tras vencer al jef
   _Hacha de Thonoth_ y el último rango de la maestría de puños no le dan su golpe extra.
 - **Lentitud** cuesta 3 horas y **Rebobinar**, 8: vuelves adonde estabas hace 5 turnos, con hasta media vida recuperada
   y la arena corriendo hacia atrás.
-- La arena devuelve horas, da cuerda al Minutero (+1 cada 8 niveles) y llena o mejora el reloj de arena del tiempo. Si la mazmorra no
+- La arena devuelve horas, da cuerda al Minutero (+1 cada vez, por 8, 12, 16… granos) y llena o mejora el reloj de arena del tiempo. Si la mazmorra no
   te da ninguno, puedes construirlo. Mientras el tiempo está parado, tus golpes no lo ponen en marcha y todos son tacs.
 
 ### Estilos de combate

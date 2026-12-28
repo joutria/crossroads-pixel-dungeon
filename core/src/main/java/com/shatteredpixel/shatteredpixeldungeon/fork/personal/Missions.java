@@ -212,12 +212,15 @@ public class Missions {
 		if (t.kind != Task.Kind.RESCUE) GLog.h(txt(t.id.startsWith(ERRAND) ? "near_errand" : "near"));
 	}
 
+	//in a room a bit closer rather than in a corridor farther away
 	private static int cell( Level level ){
+		int corridor = -1;
 		for (int dist = 10; dist >= 2; dist -= 4){
 			int cell = QuestNPC.freeCell(level, Dungeon.hero.pos, dist);
-			if (cell >= 0) return cell;
+			if (cell >= 0 && com.shatteredpixel.shatteredpixeldungeon.fork.quests.Placement.inRoom(level, cell)) return cell;
+			if (corridor < 0) corridor = cell;
 		}
-		return -1;
+		return corridor;
 	}
 
 	//--- progress ---

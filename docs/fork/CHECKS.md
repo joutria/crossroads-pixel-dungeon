@@ -76,6 +76,8 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
 - **TacticsTest** checks that enemies use the ground, avoid its dangers and get out of lava without harming themselves.
 - **SecurityTest** checks that only the published APK is installed, that a backup never carries the permission to send, and
   that the actions of others in the workflows are pinned to a commit.
+- **JsonTest** checks that a damaged file nested without end is refused by the PC version's org.json instead of closing the
+  game, that saves keep their numbers and texts, and that the game only calls org.json methods that Android has.
 - **TextsTest** reads the compiled game for the text keys the code asks for, asks every item, creature, trap,
   plant and visible buff for its name and description, and compares `custom.properties` with
   `custom_es.properties` (same keys, same `%s` and `%d`). Keys built while playing can only be seen if they

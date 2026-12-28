@@ -6,6 +6,7 @@ allprojects {
 	ext {
 		gdxVersion = versionOf('gdxVersion')
 		gdxControllersVersion = versionOf('gdxControllersVersion')
+		pcJsonVersion = versionOf('pcJsonVersion')
 		appJavaCompatibility = JavaVersion.VERSION_11
 		appName = 'Crossroads'
 		appPackageName = 'com.shatteredpixel.shatteredpixeldungeon'

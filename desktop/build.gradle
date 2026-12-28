@@ -148,6 +148,9 @@ dependencies {
     implementation "org.lwjgl:lwjgl-tinyfd:3.3.3:natives-linux"
     implementation "org.lwjgl:lwjgl-tinyfd:3.3.3:natives-linux-arm64"
 
+    //fork: the current org.json, without the faults of the one the game is compiled with (see SPD-classes/build.gradle)
+    runtimeOnly "org.json:json:$pcJsonVersion"
+
     //fork: no update checks on PC (SPD's would offer the official game), news from the fork's releases
     implementation project(':services:updates:debugUpdates')
     implementation project(':services:news:forkNews')

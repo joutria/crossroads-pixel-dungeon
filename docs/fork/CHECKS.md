@@ -18,6 +18,7 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
   nowhere, on a floor that changes when it is loaded or is never finished, and if the way down stops having 51 floors.
 - **PlacementTest** walks whole runs and fails if a quest giver, altar or prop that never moves stands in a corridor, right in
   front of any door (locked, crystal and secret ones and barricades too) or where it cuts off part of the floor.
+  It also puts each of them in front of a door, as older versions did, and checks that it makes way when the hero comes in.
   More floors: `--tests '*PlacementTest*' -Pruns=40 -Pseed=7000`.
 - **NewRunTest** checks that nothing of one run reaches the next. It finds every static field of `fork/` that the game
   writes while playing, gives it a value no run would leave, then starts a new run and continues a saved one: a field

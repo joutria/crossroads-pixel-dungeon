@@ -75,7 +75,7 @@ public class NodProps {
 			FIRE = 8, FIRE_OUT = 10, SANDS = 11, SANDS_OUT = 12, STONE = 13, STONE_EMPTY = 14, CUBE = 15, PIECE = 16,
 			PIECE_FIXED = 17, MACHINE = 18, CACAO = 19, SEAL = 20;
 
-	/** Something you tap. It may be in a wall, so Placement leaves it where it is. */
+	/** Something you tap. It may be in a wall or part of a room, so Placement leaves it where it is unless it is loose. */
 	public static abstract class Prop extends QuestNPC {
 
 		@Override
@@ -88,6 +88,11 @@ public class NodProps {
 		{
 			spriteClass = Sprite.class;
 			properties.add(Property.INORGANIC);
+		}
+
+		//stands wherever there was space, so Placement.onSwitch may move it out of the way on floors of older versions
+		public boolean loose(){
+			return false;
 		}
 
 		//the hero touched it, on the actors' thread
@@ -317,6 +322,11 @@ public class NodProps {
 		{ frame = MACHINE; }
 
 		@Override
+		public boolean loose(){
+			return true;
+		}
+
+		@Override
 		protected void touch( Hero hero ){
 			final NodItems.Cap caps = hero.belongings.getItem(NodItems.Cap.class);
 			final int has = caps == null ? 0 : caps.quantity();
@@ -338,6 +348,11 @@ public class NodProps {
 	public static class Bonfire extends Prop {
 
 		{ frame = FIRE_OUT; }
+
+		@Override
+		public boolean loose(){
+			return true;
+		}
 
 		@Override
 		protected void touch( Hero hero ){
@@ -382,6 +397,12 @@ public class NodProps {
 		private boolean won = false;
 
 		{ frame = SANDS; }
+
+		//a race under way remembers where its hourglass is
+		@Override
+		public boolean loose(){
+			return Dungeon.hero.buff(NodRelics.Race.class) == null;
+		}
 
 		void turned( boolean won ){
 			this.won = won;
@@ -532,6 +553,11 @@ public class NodProps {
 		private int wave = 0;
 
 		{ frame = SEAL; }
+
+		@Override
+		public boolean loose(){
+			return true;
+		}
 
 		@Override
 		protected void touch( Hero hero ){

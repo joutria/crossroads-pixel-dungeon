@@ -5,6 +5,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Tengu;
+import com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodProps;
 import com.shatteredpixel.shatteredpixeldungeon.fork.regions.CapturedShopkeeper;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
@@ -206,17 +207,18 @@ public class Placement {
 		com.shatteredpixel.shatteredpixeldungeon.fork.zones.LavaWalk.onSwitch(level);
 		boolean moved = false;
 		for (Mob m : level.mobs.toArray(new Mob[0])){
-			boolean npc = m instanceof QuestNPC && !(m instanceof PetDisplay) && !(m instanceof ZoneGates.Altar)
+			boolean npc = m instanceof QuestNPC && !(m instanceof PetDisplay)
 					&& !(m instanceof com.shatteredpixel.shatteredpixeldungeon.fork.zones.GasPanel)
-					&& !(m instanceof CapturedShopkeeper)
-					&& !(m instanceof com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodProps.Prop)
+					&& !(m instanceof NodProps.Prop && !((NodProps.Prop) m).loose())
 					&& !(m instanceof Tamer && inSpecialRoom(level, m.pos));
 			boolean lost = m instanceof LostAdventurer && !((LostAdventurer) m).escorting;
 			if (!npc && !lost || good(level, m.pos)) continue;
 			//look with them already gone, or the new spot could block the one they leave
 			int before = m.pos;
 			m.pos = -1;
-			int cell = nearHero(level);
+			//a gate's altar stays by its gate and the captive by the jailers
+			boolean stays = m instanceof ZoneGates.Altar || m instanceof CapturedShopkeeper;
+			int cell = stays ? QuestNPC.closestCell(level, before) : nearHero(level);
 			m.pos = cell < 0 ? before : cell;
 			moved |= cell >= 0;
 		}

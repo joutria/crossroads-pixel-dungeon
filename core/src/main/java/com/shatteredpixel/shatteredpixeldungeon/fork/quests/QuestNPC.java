@@ -166,6 +166,20 @@ public abstract class QuestNPC extends NPC {
 		return cells.isEmpty() ? -1 : com.watabou.utils.Random.element(cells);
 	}
 
+	//the closest cell to another where an NPC is in nobody's way, in a room if there is one; -1 if the floor has none
+	public static int closestCell( Level level, int from ){
+		int hero = com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero.pos;
+		for (int strict = 3; strict >= 1; strict--){
+			int best = -1;
+			for (int cell = 0; cell < level.length(); cell++){
+				if (best >= 0 && level.trueDistance(cell, from) >= level.trueDistance(best, from)) continue;
+				if (fits(level, cell, hero, 2, strict)) best = cell;
+			}
+			if (best >= 0) return best;
+		}
+		return -1;
+	}
+
 	private static int walkableCell( Level level, int awayFrom, int minDist, int strict ){
 		for (int dist : new int[]{ minDist, minDist / 2, 0 }){
 			java.util.ArrayList<Integer> cells = new java.util.ArrayList<>();

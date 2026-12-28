@@ -533,7 +533,7 @@ Items that wink at famous games, with our own names and drawings (never the orig
   2 placed, 3 won; `nodat_<id>` is the display floor it waits for) and every hook. The draw is lazy, so saved runs get theirs on the floors ahead.
 - `NodRooms` places at most one challenge per new main-path floor (`Living.mainFloor`); no room means the next floor. `Dig` lays rooms out from
   their door and shares the digging with `GasControl.dig`.
-- `NodProps`: things you tap (they may sit in a wall cell: `Dig.faces`) and people. `Placement.onSwitch` leaves `Prop` alone.
+- `NodProps`: things you tap (they may sit in a wall cell: `Dig.faces`) and people. `Placement.onSwitch` moves a `Prop` only if it is `loose()`.
 - `NodMobs`: `Foe` scales with `Dungeon.scalingDepth()`; `tough() >= 1` is a mini boss; `prize()` drops the first time.
 - `NodItems` (used, eaten, thrown), `NodGear` (weapons, helmet), `NodRelics` (work from the backpack; `Nods.look` reads the pack once a turn).
 - The cacao race: `NodRelics.Race` works out the way (no traps) each turn, and `RaceMark` draws it over the fog with the floating emerald

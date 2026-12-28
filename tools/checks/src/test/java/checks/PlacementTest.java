@@ -10,7 +10,12 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.ForkProfile;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings.Feature;
 import com.shatteredpixel.shatteredpixeldungeon.fork.abyss.Abyss;
+import com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodProps;
+import com.shatteredpixel.shatteredpixeldungeon.fork.nods.NodRelics;
+import com.shatteredpixel.shatteredpixeldungeon.fork.oaths.OathAltar;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.Placement;
+import com.shatteredpixel.shatteredpixeldungeon.fork.regions.CapturedShopkeeper;
+import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ZoneGates;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.ForkZones.Zone;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel;
@@ -114,6 +119,66 @@ public class PlacementTest extends Check {
 		}
 		System.out.println(doorways + " cells in front of a door looked at");
 		finish();
+	}
+
+	//floors made before the rule: whatever stood in front of a door makes way when the hero comes in, props, gate altars
+	//and the captive shopkeeper too; what belongs to a wall, a room or a race under way stays
+	@Test
+	public void savedFloorsMakeWay() throws Exception {
+		features(true);
+		ForkSettings.set(Feature.RUN_LOG, false);
+		newRun("saved floors", 0);
+		int moved = 0;
+		for (int depth = 1; depth <= 24; depth++){
+			if (depth % 5 == 0) continue;
+			Headless.seedRandom(Dungeon.seed * 31 + depth);
+			Dungeon.depth = depth;
+			Dungeon.branch = 0;
+			Level level = Dungeon.newLevel();
+			floors++;
+			Dungeon.switchLevel(level, level.getTransition(null).cell());
+			int spot = doorway(level);
+			if (spot < 0) continue;
+			for (Mob m : new Mob[]{ new NodProps.ColaMachine(), new NodProps.Bonfire(), new NodProps.Hourglass(), new NodProps.Seal(),
+					new ZoneGates.BloodAltar(), new ZoneGates.OfferingAltar(), new CapturedShopkeeper(), new OathAltar() }){
+				settle(level, m, spot);
+				String name = m.getClass().getSimpleName();
+				if (m.pos == spot || !Placement.good(level, m.pos)) fault("still in the way", name, run + ", floor " + depth + " cell " + m.pos);
+				moved++;
+			}
+			settle(level, new NodProps.QuestionBlock(), spot);
+			if (level.findMob(spot) == null) fault("moved, but it belongs where it is", "QuestionBlock", run + ", floor " + depth);
+			level.mobs.remove(level.findMob(spot));
+			NodRelics.Race race = new NodRelics.Race();
+			race.attachTo(Dungeon.hero);
+			NodProps.Hourglass glass = new NodProps.Hourglass();
+			settle(level, glass, spot);
+			race.detach();
+			if (glass.pos != spot) fault("moved in the middle of its race", "Hourglass", run + ", floor " + depth);
+		}
+		Assert.assertTrue("no doorway to try", moved > 0);
+		finish();
+	}
+
+	private static void settle( Level level, Mob m, int cell ){
+		m.pos = cell;
+		level.mobs.add(m);
+		Placement.onSwitch(level);
+		//gone before the next one is tried, unless it stayed: a wall's block is looked for afterwards
+		if (!(m instanceof NodProps.QuestionBlock)) level.mobs.remove(m);
+	}
+
+	//a free cell right in front of a door that the hero can walk to
+	private static int doorway( Level level ){
+		int w = level.width();
+		for (int door = 0; door < level.length(); door++){
+			if (!way(level, door)) continue;
+			for (int n : new int[]{-1, 1, -w, w}){
+				int c = door + n;
+				if (Placement.reachable(level)[c] && !way(level, c) && level.findMob(c) == null && c != Dungeon.hero.pos) return c;
+			}
+		}
+		return -1;
 	}
 
 	//------------------------------------------------------------------

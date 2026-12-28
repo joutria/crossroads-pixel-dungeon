@@ -194,6 +194,51 @@ public class FireRefundTest extends Check {
 		System.out.println("Unknown at first: " + expected + " owed, given when identified, once");
 	}
 
+	//winning identifies the whole backpack while going through it: nothing may be added to it then
+	@Test
+	public void winningWithPotionsStillOwedAddsNothing() throws Exception {
+		newRun(7300);
+		floorsWithBarricades();
+		ForkQuests.set(FireRefund.DONE, 0);
+		saveAndLoad();
+		//first in the backpack, with something after it
+		Dungeon.hero.belongings.backpack.items.add(0, new PotionOfLiquidFlame());
+		Assert.assertTrue("potions are owed", ForkQuests.noted(FireRefund.OWED) > 0);
+		com.shatteredpixel.shatteredpixeldungeon.Statistics.gameWon = true; //as Dungeon.win does
+		try {
+			Dungeon.hero.belongings.identify();
+		} finally {
+			com.shatteredpixel.shatteredpixeldungeon.Statistics.gameWon = false;
+		}
+		Assert.assertTrue(new PotionOfLiquidFlame().isKnown());
+		Assert.assertEquals("nothing added at the end of the run", 1, potions());
+	}
+
+	//the shown message must keep starting as FireRefund looks for it, in the language the player had
+	@Test
+	public void aRunPaidInTheOtherLanguageIsRecognised() throws Exception {
+		com.shatteredpixel.shatteredpixeldungeon.messages.Languages before = com.shatteredpixel.shatteredpixeldungeon.messages.Messages.lang();
+		for (String code : new String[]{ "en", "es" }){
+			try {
+				newRun(7360);
+				floorsWithBarricades();
+				new PotionOfLiquidFlame().identify();
+				com.shatteredpixel.shatteredpixeldungeon.messages.Messages.setup(
+						com.shatteredpixel.shatteredpixeldungeon.messages.Languages.matchCode(code));
+				com.shatteredpixel.shatteredpixeldungeon.utils.GLog.p(
+						com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(FireRefund.class, "given", 3));
+				com.shatteredpixel.shatteredpixeldungeon.messages.Messages.setup(
+						com.shatteredpixel.shatteredpixeldungeon.messages.Languages.matchCode(code.equals("en") ? "es" : "en"));
+				ForkQuests.set(FireRefund.DONE, 1);
+				int had = potions();
+				saveAndLoad();
+				Assert.assertEquals("paid in " + code + ", then changed language: nothing more", had, potions());
+			} finally {
+				com.shatteredpixel.shatteredpixeldungeon.messages.Messages.setup(before);
+			}
+		}
+	}
+
 	//runs that v2.7.34 or v2.7.35 marked as handled while the potion was unknown get counted again
 	@Test
 	public void runsMarkedBeforeTheFixAreRepaired() throws Exception {

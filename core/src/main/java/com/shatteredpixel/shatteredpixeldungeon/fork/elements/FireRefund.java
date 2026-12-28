@@ -26,6 +26,7 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.elements;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
+import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.fork.journal.MessageHistory;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
@@ -75,6 +76,9 @@ public class FireRefund {
 	//Potion.setKnown: the fire potion was just identified
 	public static void potionKnown( Item potion ){
 		if (!(potion instanceof PotionOfLiquidFlame)) return;
+		//a won run and the rankings identify the whole backpack while going through it: nothing may be added to it then,
+		//and the rankings show another run than the one these potions are owed to
+		if (Dungeon.level == null || Statistics.gameWon) return;
 		try {
 			payOwed();
 		} catch (Exception e){
@@ -111,13 +115,15 @@ public class FireRefund {
 		ForkQuests.set(OWED, count);
 	}
 
+	//how the message that came with the potions starts, in both languages: the player may have changed it since
+	private static final String[] GIVEN = {
+			"Fire potions now burn wooden barricades next to water",
+			"Las pociones de fuego ya queman las barricadas de madera junto al agua" };
+
 	//the message that came with the potions, in the run's saved message history
 	private static boolean givenBefore(){
-		String given = Messages.get(FireRefund.class, "given", 1);
-		int end = given.indexOf('.');
-		String start = end > 0 ? given.substring(0, end) : given;
 		for (MessageHistory.Entry e : MessageHistory.range(0, MessageHistory.size())){
-			if (e.text.contains(start)) return true;
+			for (String start : GIVEN) if (e.text.startsWith(start)) return true;
 		}
 		return false;
 	}

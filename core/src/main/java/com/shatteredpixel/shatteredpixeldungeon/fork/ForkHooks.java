@@ -715,6 +715,7 @@ public class ForkHooks {
 
 	//Dungeon.init, once there is a hero: the runs that start on floors of their own
 	public static void runStarted(){
+		com.shatteredpixel.shatteredpixeldungeon.fork.elements.FireRefund.newRun();
 		Tutorial.newRun();
 		Rush.newRun();
 		Workshop.newRun();
@@ -745,13 +746,14 @@ public class ForkHooks {
 		return com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skills.knows(hero, item);
 	}
 
-	//Dungeon.loadGame, once there is a hero: a scroll or potion whose choice was never made
-	//and the abilities that were items in a pouch
-	public static void heroLoaded(){
+	//Dungeon.loadGame, once there is a hero: a scroll or potion whose choice was never made,
+	//the abilities that were items in a pouch, and fire potions lost on water beside barricades
+	public static void heroLoaded( int save ){
 		TurnQueue.reset();
 		FxQueue.reset();
 		com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skills.adopt(Dungeon.hero);
 		PendingUse.giveBack();
+		com.shatteredpixel.shatteredpixeldungeon.fork.elements.FireRefund.onLoad(save);
 	}
 
 	//Dungeon.shopOnLevel, outside of SPD's own floors: the new regions have a shop on their first floor

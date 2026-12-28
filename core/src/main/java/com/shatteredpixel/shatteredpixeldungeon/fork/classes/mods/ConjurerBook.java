@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Adrenaline;
@@ -42,7 +43,7 @@ public class ConjurerBook extends ClassArtifact {
 	public static final String AC_ROUSE = "ROUSE";
 
 	{
-		image = ItemSpriteSheet.FORK_CONJURER_BOOK;
+		image = ForkItemSprites.FORK_CONJURER_BOOK;
 		defaultAction = AC_ROUSE;
 	}
 

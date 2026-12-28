@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -53,7 +54,7 @@ public class CrackedCoin extends DarkestArtifact {
 	public static final String AC_SHIELD = "SHIELD";
 
 	{
-		image = ItemSpriteSheet.DARKEST_CRACKED_COIN;
+		image = ForkItemSprites.DARKEST_CRACKED_COIN;
 		levelCap = 10;
 		chargeCap = 0;
 		charge = 0;

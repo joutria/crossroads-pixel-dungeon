@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.hero;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skill;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -44,7 +45,7 @@ public class CeremonialDagger extends Skill {
 	public static final float RELIEF = 25f;
 
 	{
-		image = ItemSpriteSheet.DARKEST_DAGGER;
+		image = ForkItemSprites.DARKEST_DAGGER;
 	}
 
 	private static int price( Hero hero ){

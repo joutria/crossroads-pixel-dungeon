@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.fork.classes.time.Hours;
 import com.shatteredpixel.shatteredpixeldungeon.fork.classes.time.MinuteHand;
 import com.shatteredpixel.shatteredpixeldungeon.fork.classes.time.TimeAbilities;
@@ -184,23 +185,23 @@ public class ModClasses {
 
 	public static int classIcon( HeroClass cls ){
 		switch (cls){
-			case GNOLL: default: return ItemSpriteSheet.FORK_WAR_HORN;
-			case DOCTOR:         return ItemSpriteSheet.FORK_DOCTOR_KIT;
-			case HIGH_PRIEST:    return ItemSpriteSheet.FORK_RELIQUARY;
-			case CONJURER:       return ItemSpriteSheet.FORK_CONJURER_BOOK;
-			case RAT_KING:       return ItemSpriteSheet.FORK_ROYAL_CROWN;
-			case TIME_SHIFTER:   return ItemSpriteSheet.FORK_REWIND;
+			case GNOLL: default: return ForkItemSprites.FORK_WAR_HORN;
+			case DOCTOR:         return ForkItemSprites.FORK_DOCTOR_KIT;
+			case HIGH_PRIEST:    return ForkItemSprites.FORK_RELIQUARY;
+			case CONJURER:       return ForkItemSprites.FORK_CONJURER_BOOK;
+			case RAT_KING:       return ForkItemSprites.FORK_ROYAL_CROWN;
+			case TIME_SHIFTER:   return ForkItemSprites.FORK_REWIND;
 		}
 	}
 
 	private static int weaponIcon( HeroClass cls ){
 		switch (cls){
-			case GNOLL: default: return ItemSpriteSheet.FORK_TOMAHAWK;
-			case DOCTOR:         return ItemSpriteSheet.FORK_BONE_SAW;
-			case HIGH_PRIEST:    return ItemSpriteSheet.FORK_PILGRIM_STAFF;
-			case CONJURER:       return ItemSpriteSheet.FORK_STAFF_RAT;
+			case GNOLL: default: return ForkItemSprites.FORK_TOMAHAWK;
+			case DOCTOR:         return ForkItemSprites.FORK_BONE_SAW;
+			case HIGH_PRIEST:    return ForkItemSprites.FORK_PILGRIM_STAFF;
+			case CONJURER:       return ForkItemSprites.FORK_STAFF_RAT;
 			case RAT_KING:       return ItemSpriteSheet.SEAL;
-			case TIME_SHIFTER:   return ItemSpriteSheet.FORK_MINUTE_HAND;
+			case TIME_SHIFTER:   return ForkItemSprites.FORK_MINUTE_HAND;
 		}
 	}
 
@@ -208,7 +209,7 @@ public class ModClasses {
 	public static Image[] infoIcons( HeroClass cls ){
 		if (cls == HeroClass.TIME_SHIFTER){
 			return new Image[]{ new ItemSprite(classIcon(cls)), new ItemSprite(weaponIcon(cls)), Icons.TALENT.get(),
-					new ItemSprite(ItemSpriteSheet.FORK_REMAINS_WATCH), new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ) };
+					new ItemSprite(ForkItemSprites.FORK_REMAINS_WATCH), new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ) };
 		}
 		return new Image[]{ new ItemSprite(classIcon(cls)), new ItemSprite(weaponIcon(cls)), Icons.TALENT.get(), new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ) };
 	}

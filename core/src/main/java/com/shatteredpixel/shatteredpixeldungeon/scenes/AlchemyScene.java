@@ -22,6 +22,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.scenes;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
+import com.shatteredpixel.shatteredpixeldungeon.fork.alchemy.AlchemySceneFork;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
@@ -206,7 +207,7 @@ public class AlchemyScene extends PixelScene {
 		desc.text( Messages.get(AlchemyScene.class, "text") );
 		desc.setPos(left + (pw - desc.width())/2, pos);
 		add(desc);
-		placeText(desc, pos, pw, w); //fork
+		descBottom = AlchemySceneFork.placeText(this.desc = desc, pos, pw, w, alchGuide != null); showText(null); //fork: can be wider, and change later
 		
 		pos += desc.height() + 6;
 
@@ -393,7 +394,7 @@ public class AlchemyScene extends PixelScene {
 			add(combines[i]);
 			add(outputs[i]);
 		}
-		placeColumns(inputBG, left, pw); //fork
+		AlchemySceneFork.placeColumns(inputBG, left, pw, BTN_SIZE, ROWS, inputs, cancel, repeat, combines[0], outputs[0]); //fork: room for the second column
 
 		smokeEmitter = new Emitter();
 		smokeEmitter.pos(outputs[0].left() + (BTN_SIZE-16)/2f, outputs[0].top() + (BTN_SIZE-16)/2f, 16, 16);
@@ -599,44 +600,8 @@ public class AlchemyScene extends PixelScene {
 		return filtered;
 	}
 	
-	//fork: the text can be wider than SPD's and change later
-	private void placeText( RenderedTextBlock text, int top, int pw, int w ){
-		desc = text;
-		desc.maxWidth(alchGuide == null ? Math.max(pw, Math.min(w - 10, 200)) : pw);
-		descBottom = top + (int)Math.ceil(desc.height());
-		showText(null);
-	}
-
-	//fork: SPD places everything for one column of three slots, this makes room for the second one
-	private void placeColumns( NinePatch inputBG, int left, int pw ){
-		int edge = Math.max(0, Math.min(6, (pw - 132)/3));
-		inputBG.x = left + edge;
-		inputBG.size(2*BTN_SIZE + 2 + 8, ROWS*BTN_SIZE + 4 + 8);
-
-		float top = inputBG.y + 4;
-		for (int i = 0; i < inputs.length; i++){
-			int col = i / ROWS, row = i % ROWS;
-			//the second column has one less, so it sits half a slot lower
-			inputs[i].setRect(left + edge + 4 + col*(BTN_SIZE + 2),
-					top + row*(BTN_SIZE + 2) + col*(BTN_SIZE + 2)/2f, BTN_SIZE, BTN_SIZE);
-		}
-
-		cancel.setPos(left + edge + 2, cancel.top());
-		repeat.setPos(left + edge + 18, repeat.top());
-
-		float outLeft = left + pw - BTN_SIZE - Math.min(10, edge + 1);
-		float inRight = inputBG.x + inputBG.width();
-		combines[0].setRect((inRight + outLeft - 30)/2f, inputs[1].top()+5, 30, inputs[1].height()-10);
-		outputs[0].setRect(outLeft, inputs[1].top(), BTN_SIZE, BTN_SIZE);
-	}
-
-	//fork: the line above the slots, null for the usual one. Longer texts grow upwards
-	private void showText( String text ){
-		desc.text(text == null ? Messages.get(AlchemyScene.class, "text") : text);
-		desc.hardlight(text == null ? 0xFFFFFF : 0xFFFF44);
-		desc.setPos(Math.max(0, (alchGuide == null ? Camera.main.width/2f : centerW) - desc.width()/2f), descBottom - desc.height());
-		align(desc);
-	}
+	//fork: the line above the slots, null for the usual one (fork/alchemy/AlchemySceneFork)
+	private void showText( String text ){ AlchemySceneFork.showText(desc, descBottom, text, alchGuide == null ? Camera.main.width/2f : centerW); }
 
 	private void updateState(){
 

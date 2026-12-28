@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -45,7 +46,7 @@ public class WarHorn extends ClassArtifact {
 	public static final String AC_ROAR = "ROAR";
 
 	{
-		image = ItemSpriteSheet.FORK_WAR_HORN;
+		image = ForkItemSprites.FORK_WAR_HORN;
 		defaultAction = AC_ROAR;
 	}
 

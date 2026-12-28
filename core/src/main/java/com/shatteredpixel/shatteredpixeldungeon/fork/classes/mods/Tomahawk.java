@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
@@ -31,7 +32,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 /** The Gnoll's axe, from Remixed PD: tier 1, and as good thrown as it is in the hand. */
 public class Tomahawk extends MeleeWeapon {
 	{
-		image = ItemSpriteSheet.FORK_TOMAHAWK;
+		image = ForkItemSprites.FORK_TOMAHAWK;
 		hitSound = Assets.Sounds.HIT_SLASH;
 		hitSoundPitch = 1.1f;
 		tier = 1;

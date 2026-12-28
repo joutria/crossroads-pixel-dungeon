@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.BlastParticle;
@@ -16,7 +17,7 @@ public class GateCharge extends Bomb {
 	private static final ItemSprite.Glowing DUST = new ItemSprite.Glowing( 0xC0A070 );
 
 	{
-		image = ItemSpriteSheet.FORK_BOMB_DEMOLITION;
+		image = ForkItemSprites.FORK_BOMB_DEMOLITION;
 	}
 
 	@Override

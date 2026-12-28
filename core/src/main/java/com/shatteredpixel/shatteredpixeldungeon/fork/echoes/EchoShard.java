@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.echoes;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
@@ -26,7 +27,7 @@ public class EchoShard extends Item {
 	public static final int NEEDED = 5;
 
 	{
-		image = ItemSpriteSheet.FORK_ECHO_SHARD;
+		image = ForkItemSprites.FORK_ECHO_SHARD;
 		stackable = true;
 		unique = true;
 	}

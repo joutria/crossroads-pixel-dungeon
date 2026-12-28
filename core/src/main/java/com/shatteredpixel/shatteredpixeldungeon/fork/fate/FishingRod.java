@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.fate;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -34,7 +35,7 @@ public class FishingRod extends Item {
 	public static final int CATCHES_PER_FLOOR = 4;
 
 	{
-		image = ItemSpriteSheet.FORK_FISHING_ROD;
+		image = ForkItemSprites.FORK_FISHING_ROD;
 		defaultAction = AC_FISH;
 		unique = true;
 	}

@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.alchemy;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
@@ -24,7 +25,7 @@ public class WeatherBottle extends Item {
 	private FloorWeather.Weather weather = FloorWeather.Weather.FOG;
 
 	{
-		image = ItemSpriteSheet.FORK_WEATHER_BOTTLE + 2;
+		image = ForkItemSprites.FORK_WEATHER_BOTTLE + 2;
 		stackable = true;
 		defaultAction = AC_OPEN;
 	}
@@ -37,7 +38,7 @@ public class WeatherBottle extends Item {
 
 	private void weather( FloorWeather.Weather w ){
 		weather = w;
-		image = ItemSpriteSheet.FORK_WEATHER_BOTTLE
+		image = ForkItemSprites.FORK_WEATHER_BOTTLE
 				+ (w == FloorWeather.Weather.HUMID ? 0 : w == FloorWeather.Weather.DRY ? 1 : 2);
 	}
 

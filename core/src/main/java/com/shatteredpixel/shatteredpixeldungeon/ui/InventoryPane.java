@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.ui;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ui.InventoryGrid;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
@@ -84,40 +85,9 @@ public class InventoryPane extends Component {
 
 	public static final int WIDTH = 187;
 	public static final int HEIGHT = 82;
-	private static final int COLS = 10;
-	private static final int MAX_SLOTS = 40;
-	//fork: rows of slots for the bigger backpack, which grow as it fills up
+	//fork: rows of slots for the bigger backpack, which grow as it fills up (fork/ui/InventoryGrid)
 	private int rows; //no initial value: createChildren sets it before field initializers would run
-	private int paneHeight(){
-		return HEIGHT + (rows - 2) * (SLOT_HEIGHT + 1);
-	}
-	//helmet and shield take the end of the third row
-	private static boolean gearSlot( int cell ){
-		return ForkUi.gearSlots() && (cell == 3*COLS-2 || cell == 3*COLS-1);
-	}
-	private static int neededRows( Bag bag ){
-		boolean big = ForkHooks.extraBackpackSlots() > 0;
-		boolean gear = ForkUi.gearSlots();
-		int min = big || gear ? 3 : 2;
-		//always a free slot in sight, up to the last one
-		int cells = Math.min(MAX_SLOTS, ForkUi.bagSlots(bag) + (big ? 1 : 0));
-		if (gear && cells > 3*COLS - 2) cells += 2;
-		return Math.max(min, (cells + COLS - 1) / COLS);
-	}
-	//slots of the bag on screen. The other bags are as big as the backpack
-	private int shownSlots( Bag bag ){
-		boolean gear = ForkUi.gearSlots();
-		return Math.min(Math.max(slotCount(), ForkUi.bagSlots(bag)), rows*COLS - (gear && rows >= 3 ? 2 : 0));
-	}
-	//puts a slot in its cell of the grid and tells which one is next
-	private int placeSlot( InventorySlot slot, int cell ){
-		while (gearSlot(cell)) cell++;
-		slot.setRect(x + 4 + (cell % COLS)*(SLOT_WIDTH+1), y + 4 + (1 + cell / COLS)*(SLOT_HEIGHT+1), SLOT_WIDTH, SLOT_HEIGHT);
-		return cell + 1;
-	}
-	private static int slotCount(){
-		return 20 + ForkHooks.extraBackpackSlots();
-	}
+	private int paneHeight(){ return InventoryGrid.paneHeight(HEIGHT, rows, SLOT_HEIGHT); }
 
 	private static final int SLOT_WIDTH = 17;
 	private static final int SLOT_HEIGHT = 24;
@@ -212,7 +182,7 @@ public class InventoryPane extends Component {
 		add(promptTxt);
 
 		bagItems = new ArrayList<>();
-		for (int i = 0; i < MAX_SLOTS; i++){ //fork: room for the bigger backpack
+		for (int i = 0; i < InventoryGrid.MAX_SLOTS; i++){ //fork: room for the bigger backpack
 			InventorySlot btn = new InventoryPaneSlot(null);
 			bagItems.add(btn);
 			add(btn);
@@ -251,11 +221,7 @@ public class InventoryPane extends Component {
 
 		float left = x+4;
 		for (InventorySlot i : equipped){
-			int n = equipped.indexOf(i);
-			if (n >= 5){ //fork: helmet and shield
-				i.setRect(x + 4 + (n+3)*(SLOT_WIDTH+1), y + 4 + 3*(SLOT_HEIGHT+1), SLOT_WIDTH, SLOT_HEIGHT);
-				continue;
-			}
+			if (InventoryGrid.placeGear(i, equipped.indexOf(i), x, y, SLOT_WIDTH, SLOT_HEIGHT)) continue; //fork: helmet and shield
 			i.setRect(left, y+4, SLOT_WIDTH, SLOT_HEIGHT);
 			left = i.right()+1;
 		}
@@ -297,7 +263,7 @@ public class InventoryPane extends Component {
 				left = x+4;
 				top += SLOT_HEIGHT+1;
 			}
-			cell = placeSlot(b, cell); //fork
+			cell = InventoryGrid.placeSlot(b, cell, x, y, SLOT_WIDTH, SLOT_HEIGHT); //fork
 		}
 
 		super.layout();
@@ -347,10 +313,7 @@ public class InventoryPane extends Component {
 		equipped.get(2).item(stuff.artifact == null ? new WndBag.Placeholder( ItemSpriteSheet.ARTIFACT_HOLDER ) : stuff.artifact);
 		equipped.get(3).item(stuff.misc == null ? new WndBag.Placeholder( ItemSpriteSheet.SOMETHING ) : stuff.misc);
 		equipped.get(4).item(stuff.ring == null ? new WndBag.Placeholder( ItemSpriteSheet.RING_HOLDER ) : stuff.ring);
-		//fork: helmet and shield
-		equipped.get(5).item(stuff.helmet == null ? new WndBag.Placeholder( ItemSpriteSheet.FORK_HELMET_HOLDER ) : stuff.helmet);
-		equipped.get(6).item(stuff.shield == null ? new WndBag.Placeholder( ItemSpriteSheet.FORK_SHIELD_HOLDER ) : stuff.shield);
-		equipped.get(5).visible = equipped.get(5).active = equipped.get(6).visible = equipped.get(6).active = ForkUi.gearSlots();
+		InventoryGrid.showGear(equipped.get(5), equipped.get(6), stuff); //fork: helmet and shield
 
 		ArrayList<Item> items = (ArrayList<Item>) lastBag.items.clone();
 
@@ -359,19 +322,12 @@ public class InventoryPane extends Component {
 		}
 
 		int oldHeight = paneHeight(); //fork
-		rows = neededRows(lastBag);
-		int shownSlots = shownSlots(lastBag);
+		rows = InventoryGrid.neededRows(lastBag);
+		int shownSlots = InventoryGrid.shownSlots(lastBag, rows);
 
 		int j = 0;
 		for (int i = 0; i < bagItems.size(); i++){
-			//fork: the extra rows, with the bigger backpack on
-			boolean shown = i < 20 || i < shownSlots;
-			bagItems.get(i).visible = bagItems.get(i).active = shown;
-			if (!shown){
-				bagItems.get(i).item(null);
-				continue;
-			}
-			bagItems.get(i).burden(lastBag == stuff.backpack ? ForkUi.slotLoad(i) : 0);
+			if (!InventoryGrid.showSlot(bagItems.get(i), i, shownSlots, lastBag == stuff.backpack)) continue; //fork: the extra rows, and each slot's load
 			if (i == 0 && lastBag != stuff.backpack){
 				bagItems.get(i).item(lastBag);
 				continue;

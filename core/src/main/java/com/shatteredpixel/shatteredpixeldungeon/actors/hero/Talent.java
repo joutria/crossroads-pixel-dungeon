@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.hero;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
+import com.shatteredpixel.shatteredpixeldungeon.fork.spd.TalentFork;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -1191,7 +1192,7 @@ public enum Talent {
 		ArrayList<Talent> tierTalents = new ArrayList<>();
 
 		//tier 1
-		switch (cls){
+		if (!TalentFork.classTalents(cls, 1, tierTalents)) switch (cls){ //fork: the fork's classes, fork/spd/TalentFork
 			case WARRIOR: default:
 				Collections.addAll(tierTalents, HEARTY_MEAL, VETERANS_INTUITION, PROVOKED_ANGER, IRON_WILL);
 				break;
@@ -1210,36 +1211,6 @@ public enum Talent {
 			case CLERIC:
 				Collections.addAll(tierTalents, SATIATED_SPELLS, HOLY_INTUITION, SEARING_LIGHT, SHIELD_OF_LIGHT);
 				break;
-			case SORCERESS:
-				Collections.addAll(tierTalents, SORC_HERBAL_MEAL, SORC_ALCHEMIST_EYE, SORC_SEED_HARVEST, SORC_QUICK_BREW);
-				break;
-			case EXILE:
-				Collections.addAll(tierTalents, EXILE_HARD_DRINKER, EXILE_POLEARM_GRIP, EXILE_SALTED_MEAL, EXILE_MAGIC_SCORN);
-				break;
-			case NECROMANCER:
-				Collections.addAll(tierTalents, NECRO_SOUL_HARVEST, NECRO_BONE_ARMOR, NECRO_GRAVE_MEAL, NECRO_DEATH_SENSE);
-				break;
-			case ELF:
-				Collections.addAll(tierTalents, ELF_FOREST_GRACE, ELF_KEEN_EYES, ELF_LIGHT_MEAL, ELF_FIRST_SHOT);
-				break;
-			case GNOLL:
-				Collections.addAll(tierTalents, GNOLL_RAW_MEAL, GNOLL_NOSE, GNOLL_PACK_HUNTER, GNOLL_THICK_HIDE);
-				break;
-			case DOCTOR:
-				Collections.addAll(tierTalents, DOC_BROTH, DOC_DIAGNOSIS, DOC_STEADY_HANDS, DOC_BANDAGE);
-				break;
-			case HIGH_PRIEST:
-				Collections.addAll(tierTalents, HP_FAST_MEAL, HP_DISCERN, HP_ZEAL, HP_FAITH);
-				break;
-			case CONJURER:
-				Collections.addAll(tierTalents, CONJ_MEAL, CONJ_SCHOLAR, CONJ_BOND, CONJ_SHIELD);
-				break;
-			case TIME_SHIFTER:
-				Collections.addAll(tierTalents, TIME_BITE, TIME_APPRAISER, TIME_SHRAPNEL, TIME_HEAD_START);
-				break;
-			case RAT_KING:
-				Collections.addAll(tierTalents, ROYAL_MEAL, ROYAL_INTUITION, ROYAL_TEMPER, ROYAL_BARRIER);
-				break;
 		}
 		for (Talent talent : tierTalents){
 			if (replacements.containsKey(talent)){
@@ -1250,7 +1221,7 @@ public enum Talent {
 		tierTalents.clear();
 
 		//tier 2
-		switch (cls){
+		if (!TalentFork.classTalents(cls, 2, tierTalents)) switch (cls){ //fork: the fork's classes, fork/spd/TalentFork
 			case WARRIOR: default:
 				Collections.addAll(tierTalents, IRON_STOMACH, LIQUID_WILLPOWER, RUNIC_TRANSFERENCE, LETHAL_MOMENTUM, IMPROVISED_PROJECTILES);
 				break;
@@ -1269,36 +1240,6 @@ public enum Talent {
 			case CLERIC:
 				Collections.addAll(tierTalents, ENLIGHTENING_MEAL, RECALL_INSCRIPTION, SUNRAY, DIVINE_SENSE, BLESS);
 				break;
-			case SORCERESS:
-				Collections.addAll(tierTalents, SORC_TONIC_MEAL, SORC_VENOM_RESIDUE, SORC_MIASMA_WALKER, SORC_ACRID_STRIKE, SORC_FUME_BURST);
-				break;
-			case EXILE:
-				Collections.addAll(tierTalents, EXILE_CAMP_MEAL, EXILE_KEEP_BACK, EXILE_SCAVENGER, EXILE_SURVIVOR, EXILE_GRIT);
-				break;
-			case NECROMANCER:
-				Collections.addAll(tierTalents, NECRO_MARROW_MEAL, NECRO_BONE_SPIKES, NECRO_GRAVE_SILENCE, NECRO_COMMANDER, NECRO_DARK_PACT);
-				break;
-			case ELF:
-				Collections.addAll(tierTalents, ELF_MOON_MEAL, ELF_NATURE_TOUCH, ELF_FOOTWORK, ELF_THROWER, ELF_THORN_ARROW);
-				break;
-			case GNOLL:
-				Collections.addAll(tierTalents, GNOLL_FEAST, GNOLL_THROWER, GNOLL_BLOODLUST, GNOLL_RUNNER, GNOLL_LOOTER);
-				break;
-			case DOCTOR:
-				Collections.addAll(tierTalents, DOC_TONIC, DOC_VACCINE, DOC_ANATOMY, DOC_DISTILL, DOC_AUTOPSY);
-				break;
-			case HIGH_PRIEST:
-				Collections.addAll(tierTalents, HP_COMMUNION, HP_SCRIPTURE, HP_GUIDANCE, HP_ASYLUM, HP_PILGRIM);
-				break;
-			case CONJURER:
-				Collections.addAll(tierTalents, CONJ_STUDY_MEAL, CONJ_HASTE, CONJ_VIGOR, CONJ_ECHO, CONJ_LINK);
-				break;
-			case TIME_SHIFTER:
-				Collections.addAll(tierTalents, TIME_LONG_LUNCH, TIME_GOOD_STEEL, TIME_SECOND_WIND, TIME_BACKSTEP, TIME_LOUD_TOCK);
-				break;
-			case RAT_KING:
-				Collections.addAll(tierTalents, ROYAL_BANQUET, ROYAL_BREW, ROYAL_TREASURE, ROYAL_SENSES, ROYAL_ARMS);
-				break;
 		}
 		for (Talent talent : tierTalents){
 			if (replacements.containsKey(talent)){
@@ -1309,7 +1250,7 @@ public enum Talent {
 		tierTalents.clear();
 
 		//tier 3
-		switch (cls){
+		if (!TalentFork.classTalents(cls, 3, tierTalents)) switch (cls){ //fork: the fork's classes, fork/spd/TalentFork
 			case WARRIOR: default:
 				Collections.addAll(tierTalents, HOLD_FAST, STRONGMAN);
 				break;
@@ -1327,36 +1268,6 @@ public enum Talent {
 				break;
 			case CLERIC:
 				Collections.addAll(tierTalents, CLEANSE, LIGHT_READING);
-				break;
-			case SORCERESS:
-				Collections.addAll(tierTalents, SORC_TOXIC_TOUCH, SORC_NOXIOUS_AURA);
-				break;
-			case EXILE:
-				Collections.addAll(tierTalents, EXILE_LONG_REACH, EXILE_SUNDER);
-				break;
-			case NECROMANCER:
-				Collections.addAll(tierTalents, NECRO_HARDY_MINIONS, NECRO_CORPSE_BLIGHT);
-				break;
-			case ELF:
-				Collections.addAll(tierTalents, ELF_TRUE_SHOT, ELF_SYLVAN_VEIL);
-				break;
-			case GNOLL:
-				Collections.addAll(tierTalents, GNOLL_ECHO, GNOLL_SKULLCRACKER);
-				break;
-			case DOCTOR:
-				Collections.addAll(tierTalents, DOC_LONG_SLEEP, DOC_TRANSFUSION);
-				break;
-			case HIGH_PRIEST:
-				Collections.addAll(tierTalents, HP_LONG_BLESSING, HP_HOLY_FIRE);
-				break;
-			case CONJURER:
-				Collections.addAll(tierTalents, CONJ_LEGION, CONJ_RECHARGE);
-				break;
-			case TIME_SHIFTER:
-				Collections.addAll(tierTalents, TIME_THIRTEENTH, TIME_HEIRLOOM);
-				break;
-			case RAT_KING:
-				Collections.addAll(tierTalents, ROYAL_MIGHT, ROYAL_REACH);
 				break;
 		}
 		for (Talent talent : tierTalents){
@@ -1385,7 +1296,7 @@ public enum Talent {
 		ArrayList<Talent> tierTalents = new ArrayList<>();
 
 		//tier 3
-		switch (cls){
+		if (!TalentFork.subclassTalents(cls, tierTalents)) switch (cls){ //fork: the fork's subclasses, fork/spd/TalentFork
 			case BERSERKER: default:
 				Collections.addAll(tierTalents, ENDLESS_RAGE, DEATHLESS_FURY, ENRAGED_CATALYST);
 				break;
@@ -1421,75 +1332,6 @@ public enum Talent {
 				break;
 			case PALADIN:
 				Collections.addAll(tierTalents, LAY_ON_HANDS, AURA_OF_PROTECTION, WALL_OF_LIGHT);
-				break;
-			case ASTROLOGER:
-				Collections.addAll(tierTalents, ASTRO_STARLIGHT, ASTRO_OMEN, ASTRO_CONSTELLATION);
-				break;
-			case WITCH:
-				Collections.addAll(tierTalents, WITCH_HEX_BREW, WITCH_DOUBLE_DISTILL, WITCH_CURSED_BLOOD);
-				break;
-			case LANCER:
-				Collections.addAll(tierTalents, LANCER_PIERCE, LANCER_BRACE, LANCER_IMPALE);
-				break;
-			case DRUNKARD:
-				Collections.addAll(tierTalents, DRUNK_BRAWLER, DRUNK_DEEP_GOURD, DRUNK_STAGGER);
-				break;
-			case LICH:
-				Collections.addAll(tierTalents, LICH_LIFE_DRAIN, LICH_COLD_TOUCH, LICH_GRAVE_WARD);
-				break;
-			case BONELORD:
-				Collections.addAll(tierTalents, BONELORD_LEGION, BONELORD_BONE_BURST, BONELORD_CRIPPLING_BONES);
-				break;
-			case SCOUT:
-				Collections.addAll(tierTalents, SCOUT_SWIFT, SCOUT_TRAILBLAZER, SCOUT_HIT_AND_RUN);
-				break;
-			case SHAMAN:
-				Collections.addAll(tierTalents, SHAMAN_STORM, SHAMAN_SPIRIT_MEND, SHAMAN_CHAIN);
-				break;
-			case KNIGHT:
-				Collections.addAll(tierTalents, KNIGHT_DUEL, KNIGHT_BULWARK, KNIGHT_RIPOSTE);
-				break;
-			case SCRIBE:
-				Collections.addAll(tierTalents, SCRIBE_RUNES, SCRIBE_WARD, SCRIBE_INK);
-				break;
-			case CRAWLER:
-				Collections.addAll(tierTalents, CRAWLER_LONG, CRAWLER_AMBUSH, CRAWLER_SLIP);
-				break;
-			case CHASER:
-				Collections.addAll(tierTalents, CHASER_SCENT, CHASER_SECOND_WIND, CHASER_TROPHY);
-				break;
-			case GUARDIAN:
-				Collections.addAll(tierTalents, GUARD_WALL, GUARD_RETALIATE, GUARD_BROTHERS);
-				break;
-			case WITCHDOCTOR:
-				Collections.addAll(tierTalents, WD_CURSE, WD_SPIRITS, WD_TOTEM);
-				break;
-			case SURGEON:
-				Collections.addAll(tierTalents, SURG_PRECISION, SURG_ARTERY, SURG_FIELD);
-				break;
-			case PLAGUE_DOCTOR:
-				Collections.addAll(tierTalents, PLAGUE_SPREAD, PLAGUE_WEAKEN, PLAGUE_HARVEST);
-				break;
-			case EXORCIST:
-				Collections.addAll(tierTalents, EXO_BANISH, EXO_BRAND, EXO_WRATH);
-				break;
-			case ORACLE:
-				Collections.addAll(tierTalents, ORA_MENDING, ORA_GUARD, ORA_FORESIGHT);
-				break;
-			case REAVER:
-				Collections.addAll(tierTalents, REAV_FRENZY, REAV_BLOOD, REAV_STEP);
-				break;
-			case OCCULTIST:
-				Collections.addAll(tierTalents, OCC_BLAST, OCC_SOULS, OCC_HEX);
-				break;
-			case TIMEBINDER:
-				Collections.addAll(tierTalents, TIME_HEAVY, TIME_BORROWED, TIME_FROZEN);
-				break;
-			case SWIFTHAND:
-				Collections.addAll(tierTalents, TIME_OVERWOUND, TIME_JUGGLER, TIME_DOUBLE_TOCK);
-				break;
-			case KING:
-				Collections.addAll(tierTalents, CROWN_FIRST, CROWN_SECOND, CROWN_THIRD);
 				break;
 		}
 		for (Talent talent : tierTalents){

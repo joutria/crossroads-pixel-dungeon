@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.allies;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -454,7 +455,7 @@ public class AllyProgress {
 	}
 
 	public static class Collar extends AllyGear {
-		{ image = ItemSpriteSheet.FORK_ALLY_COLLAR; }
+		{ image = ForkItemSprites.FORK_ALLY_COLLAR; }
 		@Override public int slot(){ return 0; }
 		//a gem set in the alchemy pot gives its effect to the ally's hits
 		private Gem.Kind gem = null;
@@ -505,13 +506,13 @@ public class AllyProgress {
 	}
 
 	public static class Barding extends AllyGear {
-		{ image = ItemSpriteSheet.FORK_ALLY_BARDING; }
+		{ image = ForkItemSprites.FORK_ALLY_BARDING; }
 		@Override public int slot(){ return 1; }
 		@Override public String desc() { return Messages.get(this, "desc", 2 + 2 * buffedLvl()); }
 	}
 
 	public static class BondCharm extends AllyGear {
-		{ image = ItemSpriteSheet.FORK_ALLY_CHARM; }
+		{ image = ForkItemSprites.FORK_ALLY_CHARM; }
 		@Override public int slot(){ return 2; }
 		@Override public String desc() { return Messages.get(this, "desc", Math.max(2, 7 - buffedLvl())); }
 	}

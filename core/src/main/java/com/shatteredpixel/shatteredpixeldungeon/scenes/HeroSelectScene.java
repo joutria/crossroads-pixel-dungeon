@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.scenes;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
+import com.shatteredpixel.shatteredpixeldungeon.fork.spd.HeroSelectSceneFork;
 
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
@@ -247,7 +248,7 @@ public class HeroSelectScene extends PixelScene {
 		}
 
 		if (landscape()){
-			float leftArea = Math.max(manyHeroes() ? 126 : 100, w/3f); //fork: was always 100
+			float leftArea = Math.max(HeroSelectSceneFork.manyHeroes(heroBtns) ? 126 : 100, w/3f); //fork: was always 100
 			float uiHeight = Math.min(h-20, 300);
 			float uiSpacing = (uiHeight-120)/2f;
 
@@ -256,7 +257,7 @@ public class HeroSelectScene extends PixelScene {
 
 			background.x += insets.left + leftArea/6f;
 
-			float fadeLeftScale = (manyHeroes() ? 62 : 47) * (leftArea - background.x)/leftArea;
+			float fadeLeftScale = (HeroSelectSceneFork.manyHeroes(heroBtns) ? 62 : 47) * (leftArea - background.x)/leftArea; //fork
 			fadeLeft.scale = new PointF(3 + Math.max(0, fadeLeftScale), background.height());
 
 			title.setPos(insets.left + (leftArea - title.width())/2f, (h-uiHeight)/2f);
@@ -288,7 +289,7 @@ public class HeroSelectScene extends PixelScene {
 				}
 			}
 
-			rowsInLandscape(leftArea, btnHeight, title.bottom() + uiSpacing); //fork
+			HeroSelectSceneFork.rowsInLandscape(heroBtns, insets, leftArea, btnHeight, title.bottom() + uiSpacing, HeroBtn.MIN_WIDTH, HeroBtn.HEIGHT); //fork
 
 			heroName = renderTextBlock(9);
 			heroName.setPos(insets.left, heroBtns.get(heroBtns.size()-1).bottom()+5);
@@ -362,7 +363,7 @@ public class HeroSelectScene extends PixelScene {
 
 			btnOptions.setRect(heroBtns.get(0).left() + 16, Camera.main.height-HeroBtn.HEIGHT-16, 20, 21);
 			optionsPane.setPos(heroBtns.get(0).left(), 0);
-			rowsInPortrait(w, h); //fork
+			HeroSelectSceneFork.rowsInPortrait(heroBtns, insets, w, h, HeroBtn.MIN_WIDTH, HeroBtn.HEIGHT, title, btnOptions, optionsPane); //fork
 		}
 
 		btnExit = new ExitButton();
@@ -463,13 +464,7 @@ public class HeroSelectScene extends PixelScene {
 
 			btnFade.visible = btnFade.active = true;
 
-			//fork: the hero's looks on the picture, at its bottom left corner beside the buttons
-			looks.column = false;
-			looks.show(cl);
-			if (looks.visible){
-				looks.setPos(insets.left + leftPortion + 6, Camera.main.height - insets.bottom - looks.height() - 6);
-				align(looks);
-			}
+			looks.showBeside(cl, insets, leftPortion); //fork: the hero's looks, at the picture's bottom left corner
 
 			startBtn.visible = startBtn.active = true;
 
@@ -496,86 +491,12 @@ public class HeroSelectScene extends PixelScene {
 			btnOptions.visible = btnOptions.active = !SPDSettings.intro();
 			btnOptions.setPos(startBtn.left()-btnOptions.width(), startBtn.top());
 
-			//fork: the hero's looks in a column at the picture's right edge, level with the hero, so they never cover it
-			looks.column = true;
-			looks.show(cl);
-			if (looks.visible){
-				float right = Camera.main.width - insets.right - 4;
-				float mid = background.y + background.height() * 0.55f;
-				float top = Math.min(mid - looks.height()/2f, startBtn.top() - looks.height() - 4);
-				looks.setPos(right - looks.width(), Math.max(insets.top + 20, top));
-				align(looks);
-			}
+			looks.showInColumn(cl, insets, background, startBtn); //fork: the hero's looks, at the picture's right edge
 			optionsPane.setPos(heroBtns.get(0).left(), startBtn.top() - optionsPane.height() - 2);
 			align(optionsPane);
 		}
 
 		updateOptionsColor();
-	}
-
-	//fork: more classes than SPD has go in smaller buttons and more rows. SPD places its buttons first, then these move them
-	private boolean manyHeroes(){
-		return heroBtns.size() > 12;
-	}
-
-	private void rowsInLandscape( float leftArea, int btnHeight, float curY ){
-		boolean many = manyHeroes();
-		int cols = (int)Math.ceil(heroBtns.size()/(many ? 3f : 2f));
-		int btnWidth = Math.max(HeroBtn.MIN_WIDTH, Math.min(HeroBtn.MIN_WIDTH + 15, (int)((leftArea - 4) / cols) - 1));
-		if (many) btnHeight -= HeroBtn.HEIGHT - 20;
-
-		float curX = insets.left + (leftArea - btnWidth * cols + (cols-1))/2f;
-		int count = 0;
-		for (int i = 0; i < heroBtns.size(); i++){
-			StyledButton button = heroBtns.get(i);
-			button.setRect(curX, curY, btnWidth, btnHeight);
-			align(button);
-			curX += btnWidth+1;
-			count++;
-			if (count >= cols){
-				curX -= btnWidth*count + count;
-				curY += btnHeight+1;
-				int left = heroBtns.size() - i - 1;
-				if (left < cols){
-					curX += (cols - left) * (btnWidth+1)/2f;
-				}
-				count = 0;
-			}
-		}
-	}
-
-	private void rowsInPortrait( float w, float h ){
-		int fit = Math.max(6, (int)(w / HeroBtn.MIN_WIDTH));
-		int rows = heroBtns.size() > 6 ? Math.max(2, (heroBtns.size() + fit - 1) / fit) : 1;
-		int perRow = (heroBtns.size() + rows - 1) / rows;
-
-		int btnWidth = HeroBtn.MIN_WIDTH;
-		float curX = insets.left + (w - btnWidth * perRow) / 2f;
-		if (curX > 0) {
-			btnWidth += Math.min(curX / (perRow / 2f), 15);
-			curX = insets.left + (w - btnWidth * perRow) / 2f;
-		}
-		float rowStartX = curX;
-		float curY = insets.top + h - HeroBtn.HEIGHT * rows + 3;
-
-		int inRow = 0;
-		for (int i = 0; i < heroBtns.size(); i++){
-			boolean lastRow = curY >= insets.top + h - HeroBtn.HEIGHT;
-			heroBtns.get(i).setRect(curX, curY, btnWidth, HeroBtn.HEIGHT + (lastRow ? insets.bottom : 0));
-			curX += btnWidth;
-			inRow++;
-			if (inRow >= perRow){
-				inRow = 0;
-				curY += HeroBtn.HEIGHT;
-				int left = Math.min(perRow, heroBtns.size() - i - 1);
-				curX = rowStartX + (perRow - left) * btnWidth / 2f;
-			}
-		}
-
-		StyledButton first = heroBtns.get(0);
-		title.setPos(insets.left + (w - title.width()) / 2f, first.top() - title.height() - 4);
-		btnOptions.setRect(first.left() + 16, first.top()-16, 20, 21);
-		optionsPane.setPos(first.left(), 0);
 	}
 
 	private float uiAlpha;
@@ -630,11 +551,11 @@ public class HeroSelectScene extends PixelScene {
 
 			background.x = insets.left + (w - background.width())/2f;
 
-			float leftPortion = Math.max(manyHeroes() ? /*fork*/ 126 : 100, w/3f);
+			float leftPortion = Math.max(HeroSelectSceneFork.manyHeroes(heroBtns) ? /*fork*/ 126 : 100, w/3f);
 
 			background.x += (leftPortion/2f)*alpha;
 
-			float fadeLeftScale = (manyHeroes() ? 62 : 47) * (leftPortion - (background.x - insets.left))/leftPortion;
+			float fadeLeftScale = (HeroSelectSceneFork.manyHeroes(heroBtns) ? 62 : 47) * (leftPortion - (background.x - insets.left))/leftPortion; //fork
 			fadeLeft.scale.x = 3 + Math.max(fadeLeftScale, 0)*alpha;
 			fadeLeft.x = background.x-4;
 			fadeRight.x = background.x + background.width() + 4;

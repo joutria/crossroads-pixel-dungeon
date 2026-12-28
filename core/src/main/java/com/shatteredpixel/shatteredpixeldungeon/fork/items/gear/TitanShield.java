@@ -24,13 +24,14 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.gear;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
 /** From Cursed Pixel Dungeon: a wall you carry. Stops almost half of all blows, but you walk slower. */
 public class TitanShield extends Shield {
 	public static final int SLOWER = 15;
 
-	{ image = ItemSpriteSheet.FORK_SHIELD_TITAN; }
+	{ image = ForkItemSprites.FORK_SHIELD_TITAN; }
 
 	@Override
 	public int DRMax( int lvl ){

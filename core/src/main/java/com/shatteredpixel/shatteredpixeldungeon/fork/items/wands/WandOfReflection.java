@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.wands;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -51,7 +52,7 @@ import java.util.HashMap;
 public class WandOfReflection extends DamageWand {
 
 	{
-		image = ItemSpriteSheet.FORK_WAND_REFLECTION;
+		image = ForkItemSprites.FORK_WAND_REFLECTION;
 		collisionProperties = Ballistica.STOP_SOLID;
 	}
 

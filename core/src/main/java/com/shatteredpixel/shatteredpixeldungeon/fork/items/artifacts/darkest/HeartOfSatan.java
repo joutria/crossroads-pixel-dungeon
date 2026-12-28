@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -42,7 +43,7 @@ import com.watabou.noosa.audio.Sample;
 public class HeartOfSatan extends DarkestArtifact {
 
 	{
-		image = ItemSpriteSheet.DARKEST_HEART_SATAN;
+		image = ForkItemSprites.DARKEST_HEART_SATAN;
 		levelCap = 10;
 		chargeCap = 0;
 	}

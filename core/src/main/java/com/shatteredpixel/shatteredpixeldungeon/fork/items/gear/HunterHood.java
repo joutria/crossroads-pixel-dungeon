@@ -24,12 +24,13 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.gear;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
 /** Stronger thrown weapons and arrows. */
 public class HunterHood extends Helmet {
 	{
-		image = ItemSpriteSheet.FORK_HELM_HOOD;
+		image = ForkItemSprites.FORK_HELM_HOOD;
 	}
 
 	@Override

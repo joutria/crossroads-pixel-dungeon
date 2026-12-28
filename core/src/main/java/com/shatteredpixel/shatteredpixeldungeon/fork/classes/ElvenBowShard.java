@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -37,7 +38,7 @@ import com.watabou.noosa.audio.Sample;
 public class ElvenBowShard extends RemainsItem {
 
 	{
-		image = ItemSpriteSheet.FORK_REMAINS_BOW;
+		image = ForkItemSprites.FORK_REMAINS_BOW;
 	}
 
 	@Override

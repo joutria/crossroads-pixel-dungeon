@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.relics;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -64,7 +65,7 @@ public class IlsaCompass extends Item {
 	public static final String SOLD = "ilsa_compass";
 
 	{
-		image = ItemSpriteSheet.FORK_COMPASS;
+		image = ForkItemSprites.FORK_COMPASS;
 		unique = true;
 	}
 

@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.seasons;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -156,7 +157,7 @@ public class WndSeasons extends Window {
 				ShatteredPixelDungeon.scene().addToFront(new WndSeasons());
 			}
 		};
-		btn.icon(new ItemSprite(ItemSpriteSheet.SEASON_CALENDAR));
+		btn.icon(new ItemSprite(ForkItemSprites.SEASON_CALENDAR));
 		return btn;
 	}
 }

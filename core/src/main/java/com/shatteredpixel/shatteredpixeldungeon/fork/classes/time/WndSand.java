@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes.time;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.TimekeepersHourglass;
@@ -121,7 +122,7 @@ public class WndSand {
 		String[] labels = new String[uses.size()];
 		for (int i = 0; i < labels.length; i++) labels[i] = uses.get(i).label(hero);
 
-		GameScene.show(new WndOptions(new ItemSprite(ItemSpriteSheet.FORK_SAND), Messages.get(WndSand.class, "title"), text(hero), labels){
+		GameScene.show(new WndOptions(new ItemSprite(ForkItemSprites.FORK_SAND), Messages.get(WndSand.class, "title"), text(hero), labels){
 			@Override
 			protected boolean enabled( int index ){
 				return uses.get(index).possible(hero);

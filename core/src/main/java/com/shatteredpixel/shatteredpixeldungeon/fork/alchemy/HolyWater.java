@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.alchemy;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -22,7 +23,7 @@ import java.util.ArrayList;
 public class HolyWater extends Brew {
 
 	{
-		image = ItemSpriteSheet.FORK_HOLY_WATER;
+		image = ForkItemSprites.FORK_HOLY_WATER;
 		talentChance = 1 / (float) ForkRecipes.HOLY_QUANTITY;
 	}
 

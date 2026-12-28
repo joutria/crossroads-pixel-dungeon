@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -53,7 +54,7 @@ public class HandleOfAbyss extends DarkestArtifact {
 	public static final String AC_DIRECT = "DIRECT";
 
 	{
-		image = ItemSpriteSheet.DARKEST_HANDLE_ABYSS;
+		image = ForkItemSprites.DARKEST_HANDLE_ABYSS;
 		levelCap = 10;
 		chargeCap = 1;
 		charge = 1;

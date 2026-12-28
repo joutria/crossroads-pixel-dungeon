@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.living.weapons;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Spear;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
@@ -7,7 +8,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 public class Pike extends Spear {
 
 	{
-		image = ItemSpriteSheet.FORK_PIKE;
+		image = ForkItemSprites.FORK_PIKE;
 		tier = 3;
 	}
 }

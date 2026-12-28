@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.wands;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -52,7 +53,7 @@ import com.watabou.utils.Random;
 public class WandOfStench extends Wand {
 
 	{
-		image = ItemSpriteSheet.FORK_WAND_STENCH;
+		image = ForkItemSprites.FORK_WAND_STENCH;
 		collisionProperties = Ballistica.STOP_TARGET | Ballistica.STOP_SOLID;
 	}
 

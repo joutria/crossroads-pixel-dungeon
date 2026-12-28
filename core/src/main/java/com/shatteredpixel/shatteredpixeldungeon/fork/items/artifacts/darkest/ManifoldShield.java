@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -45,7 +46,7 @@ import com.watabou.noosa.audio.Sample;
 public class ManifoldShield extends Artifact {
 
 	{
-		image = ItemSpriteSheet.DARKEST_MANIFOLD_SHIELD;
+		image = ForkItemSprites.DARKEST_MANIFOLD_SHIELD;
 		levelCap = 10;
 		chargeCap = 100;
 		charge = 0;

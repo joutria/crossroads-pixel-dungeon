@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.bags;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LostInventory;
@@ -54,7 +55,7 @@ import java.util.ArrayList;
 public class TokenPouch extends Bag {
 
 	{
-		image = ItemSpriteSheet.FORK_TOKEN_POUCH;
+		image = ForkItemSprites.FORK_TOKEN_POUCH;
 	}
 
 	public static boolean holds( Item item ){
@@ -90,7 +91,7 @@ public class TokenPouch extends Bag {
 
 	//small icon for tabs and buttons
 	public static Image icon(){
-		return new ItemSprite(ItemSpriteSheet.FORK_TOKEN_ICON);
+		return new ItemSprite(ForkItemSprites.FORK_TOKEN_ICON);
 	}
 
 	//ForkHooks.levelSwitched. Nothing is added inside the vault, where the hero's own things are put away

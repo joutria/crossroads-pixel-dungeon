@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.gear;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Poison;
@@ -32,7 +33,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
 /** From Cursed Pixel Dungeon: whoever hits it is poisoned. */
 public class PlagueShield extends Shield {
-	{ image = ItemSpriteSheet.FORK_SHIELD_PLAGUE; }
+	{ image = ForkItemSprites.FORK_SHIELD_PLAGUE; }
 
 	@Override
 	public float effect( int lvl ){

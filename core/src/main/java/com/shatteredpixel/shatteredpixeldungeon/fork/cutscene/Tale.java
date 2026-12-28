@@ -105,14 +105,14 @@ public class Tale {
 		boolean allHeroes = true;
 		for (FarewellScene s : FarewellScene.values()) allHeroes &= heroes.contains( s.cls.name() );
 
-		Badges.validateStory( surface ? Badges.Badge.ENDING_SURFACE : Badges.Badge.ENDING_USED );
-		if (allHeroes) Badges.validateStory( Badges.Badge.ALL_HEROES_HOME );
+		com.shatteredpixel.shatteredpixeldungeon.fork.badges.BadgeGrants.validateStory( surface ? Badges.Badge.ENDING_SURFACE : Badges.Badge.ENDING_USED );
+		if (allHeroes) com.shatteredpixel.shatteredpixeldungeon.fork.badges.BadgeGrants.validateStory( Badges.Badge.ALL_HEROES_HOME );
 		if (surface){
 			TreeSet<String> saved = set( SAVED );
 			saved.addAll( RoseEnding.people( tale.helped ) );
 			GameSettings.put( SAVED, String.join( ",", saved ) );
-			if (RoseEnding.people( tale.left ).isEmpty() && RoseEnding.people( tale.helped ).size() >= CROWD) Badges.validateStory( Badges.Badge.SAVED_ALL_RUN );
-			if (saved.containsAll( Arrays.asList( PEOPLE ) )) Badges.validateStory( Badges.Badge.SAVED_EVERYONE );
+			if (RoseEnding.people( tale.left ).isEmpty() && RoseEnding.people( tale.helped ).size() >= CROWD) com.shatteredpixel.shatteredpixeldungeon.fork.badges.BadgeGrants.validateStory( Badges.Badge.SAVED_ALL_RUN );
+			if (saved.containsAll( Arrays.asList( PEOPLE ) )) com.shatteredpixel.shatteredpixeldungeon.fork.badges.BadgeGrants.validateStory( Badges.Badge.SAVED_EVERYONE );
 		}
 		Badges.saveGlobal();
 		return tale;

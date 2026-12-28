@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.alchemy;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -28,7 +29,7 @@ public class BladeOil extends Item {
 	private Gem.Kind kind = Gem.Kind.RUBY;
 
 	{
-		image = ItemSpriteSheet.FORK_BLADE_OIL;
+		image = ForkItemSprites.FORK_BLADE_OIL;
 		stackable = true;
 		defaultAction = AC_APPLY;
 	}
@@ -41,7 +42,7 @@ public class BladeOil extends Item {
 
 	private void kind( Gem.Kind k ){
 		kind = k;
-		image = ItemSpriteSheet.FORK_BLADE_OIL + k.ordinal();
+		image = ForkItemSprites.FORK_BLADE_OIL + k.ordinal();
 	}
 
 	public Gem.Kind kind(){

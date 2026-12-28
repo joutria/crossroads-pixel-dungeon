@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.fork.fx.ForkFx;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -38,7 +39,7 @@ import com.watabou.utils.Random;
 /** The Doctor's saw, from Remixed PD: weak, but the wounds keep bleeding. */
 public class BoneSaw extends MeleeWeapon {
 	{
-		image = ItemSpriteSheet.FORK_BONE_SAW;
+		image = ForkItemSprites.FORK_BONE_SAW;
 		hitSound = Assets.Sounds.HIT_SLASH;
 		hitSoundPitch = 1.2f;
 		tier = 1;

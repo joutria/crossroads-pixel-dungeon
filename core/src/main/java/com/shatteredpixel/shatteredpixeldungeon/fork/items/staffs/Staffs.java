@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
 /** The fifteen summoning staffs. */
@@ -37,7 +38,7 @@ public class Staffs {
 
 	public static class Crab extends SummonStaff {
 		{
-			image = ItemSpriteSheet.FORK_STAFF_CRAB;
+			image = ForkItemSprites.FORK_STAFF_CRAB;
 			tier = 2;
 		}
 
@@ -49,7 +50,7 @@ public class Staffs {
 
 	public static class Rat extends SummonStaff {
 		{
-			image = ItemSpriteSheet.FORK_STAFF_RAT;
+			image = ForkItemSprites.FORK_STAFF_RAT;
 			tier = 2;
 		}
 
@@ -61,7 +62,7 @@ public class Staffs {
 
 	public static class Slime extends SummonStaff {
 		{
-			image = ItemSpriteSheet.FORK_STAFF_SLIME;
+			image = ForkItemSprites.FORK_STAFF_SLIME;
 			tier = 2;
 		}
 
@@ -73,7 +74,7 @@ public class Staffs {
 
 	public static class Sheep extends SummonStaff {
 		{
-			image = ItemSpriteSheet.FORK_STAFF_SHEEP;
+			image = ForkItemSprites.FORK_STAFF_SHEEP;
 			tier = 2;
 		}
 
@@ -85,7 +86,7 @@ public class Staffs {
 
 	public static class Skeleton extends SummonStaff {
 		{
-			image = ItemSpriteSheet.FORK_STAFF_SKELETON;
+			image = ForkItemSprites.FORK_STAFF_SKELETON;
 			tier = 3;
 		}
 
@@ -97,7 +98,7 @@ public class Staffs {
 
 	public static class Gnoll extends SummonStaff {
 		{
-			image = ItemSpriteSheet.FORK_STAFF_GNOLL;
+			image = ForkItemSprites.FORK_STAFF_GNOLL;
 			tier = 3;
 		}
 
@@ -109,7 +110,7 @@ public class Staffs {
 
 	public static class Chicken extends SummonStaff {
 		{
-			image = ItemSpriteSheet.FORK_STAFF_CHICKEN;
+			image = ForkItemSprites.FORK_STAFF_CHICKEN;
 			tier = 3;
 		}
 
@@ -121,7 +122,7 @@ public class Staffs {
 
 	public static class Sentry extends SummonStaff {
 		{
-			image = ItemSpriteSheet.FORK_STAFF_SENTRY;
+			image = ForkItemSprites.FORK_STAFF_SENTRY;
 			tier = 3;
 		}
 
@@ -133,7 +134,7 @@ public class Staffs {
 
 	public static class Wizard extends SummonStaff {
 		{
-			image = ItemSpriteSheet.FORK_STAFF_WIZARD;
+			image = ForkItemSprites.FORK_STAFF_WIZARD;
 			tier = 4;
 		}
 
@@ -145,7 +146,7 @@ public class Staffs {
 
 	public static class Rose extends SummonStaff {
 		{
-			image = ItemSpriteSheet.FORK_STAFF_ROSE;
+			image = ForkItemSprites.FORK_STAFF_ROSE;
 			tier = 4;
 		}
 
@@ -157,7 +158,7 @@ public class Staffs {
 
 	public static class Robot extends SummonStaff {
 		{
-			image = ItemSpriteSheet.FORK_STAFF_ROBOT;
+			image = ForkItemSprites.FORK_STAFF_ROBOT;
 			tier = 4;
 		}
 
@@ -169,7 +170,7 @@ public class Staffs {
 
 	public static class Frost extends SummonStaff {
 		{
-			image = ItemSpriteSheet.FORK_STAFF_FROST;
+			image = ForkItemSprites.FORK_STAFF_FROST;
 			tier = 4;
 		}
 
@@ -181,7 +182,7 @@ public class Staffs {
 
 	public static class Goo extends SummonStaff {
 		{
-			image = ItemSpriteSheet.FORK_STAFF_GOO;
+			image = ForkItemSprites.FORK_STAFF_GOO;
 			tier = 5;
 		}
 
@@ -193,7 +194,7 @@ public class Staffs {
 
 	public static class Imp extends SummonStaff {
 		{
-			image = ItemSpriteSheet.FORK_STAFF_IMP;
+			image = ForkItemSprites.FORK_STAFF_IMP;
 			tier = 5;
 		}
 
@@ -205,7 +206,7 @@ public class Staffs {
 
 	public static class Storm extends SummonStaff {
 		{
-			image = ItemSpriteSheet.FORK_STAFF_STORM;
+			image = ForkItemSprites.FORK_STAFF_STORM;
 			tier = 5;
 		}
 

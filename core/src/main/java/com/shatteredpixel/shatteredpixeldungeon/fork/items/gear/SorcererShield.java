@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.gear;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Recharging;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -31,7 +32,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
 /** From Cursed Pixel Dungeon: every blow it stops recharges your wands for a while. */
 public class SorcererShield extends Shield {
-	{ image = ItemSpriteSheet.FORK_SHIELD_SORCERER; }
+	{ image = ForkItemSprites.FORK_SHIELD_SORCERER; }
 
 	@Override
 	public float effect( int lvl ){

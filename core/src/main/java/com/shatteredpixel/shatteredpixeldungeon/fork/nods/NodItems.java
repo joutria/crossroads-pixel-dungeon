@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.nods;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -225,7 +226,7 @@ public class NodItems {
 
 	public static class Mushroom extends Treat {
 
-		{ image = ItemSpriteSheet.NOD_MUSHROOM; }
+		{ image = ForkItemSprites.NOD_MUSHROOM; }
 
 		@Override
 		protected void eaten( Hero hero ){
@@ -252,7 +253,7 @@ public class NodItems {
 
 	public static class WallChicken extends Treat {
 
-		{ image = ItemSpriteSheet.NOD_CHICKEN; }
+		{ image = ForkItemSprites.NOD_CHICKEN; }
 
 		@Override
 		protected void eaten( Hero hero ){
@@ -265,7 +266,7 @@ public class NodItems {
 
 	public static class Cola extends Treat {
 
-		{ image = ItemSpriteSheet.NOD_COLA; }
+		{ image = ForkItemSprites.NOD_COLA; }
 
 		@Override
 		protected void eaten( Hero hero ){
@@ -280,7 +281,7 @@ public class NodItems {
 	public static class Cap extends Item {
 
 		{
-			image = ItemSpriteSheet.NOD_CAP;
+			image = ForkItemSprites.NOD_CAP;
 			stackable = true;
 			bones = false;
 		}
@@ -307,7 +308,7 @@ public class NodItems {
 		public static final float WEAK = 0.25f;
 
 		{
-			image = ItemSpriteSheet.NOD_BALL;
+			image = ForkItemSprites.NOD_BALL;
 			stackable = true;
 			defaultAction = AC_THROW;
 			usesTargeting = true;
@@ -375,7 +376,7 @@ public class NodItems {
 	public static class KneeArrow extends MissileWeapon {
 
 		{
-			image = ItemSpriteSheet.NOD_ARROW;
+			image = ForkItemSprites.NOD_ARROW;
 			hitSound = Assets.Sounds.HIT_ARROW;
 			tier = 2;
 			baseUses = 5;
@@ -399,7 +400,7 @@ public class NodItems {
 
 	public static class CardboardBox extends Gadget {
 
-		{ image = ItemSpriteSheet.NOD_BOX; }
+		{ image = ForkItemSprites.NOD_BOX; }
 
 		//lifting it from under its guards' noses is the whole challenge
 		@Override
@@ -489,7 +490,7 @@ public class NodItems {
 		private int left = 3;
 
 		{
-			image = ItemSpriteSheet.NOD_PIECE;
+			image = ForkItemSprites.NOD_PIECE;
 			usesTargeting = true;
 		}
 
@@ -555,7 +556,7 @@ public class NodItems {
 
 	public static class DotPill extends Treat {
 
-		{ image = ItemSpriteSheet.NOD_PILL; }
+		{ image = ForkItemSprites.NOD_PILL; }
 
 		@Override
 		protected void eaten( Hero hero ){
@@ -591,7 +592,7 @@ public class NodItems {
 
 		float health = 1f;
 
-		{ image = ItemSpriteSheet.NOD_CUBE; }
+		{ image = ForkItemSprites.NOD_CUBE; }
 
 		@Override
 		protected void use( Hero hero ){
@@ -635,7 +636,7 @@ public class NodItems {
 
 	public static class ImpostorPass extends Skill {
 
-		{ image = ItemSpriteSheet.NOD_PASS; }
+		{ image = ForkItemSprites.NOD_PASS; }
 
 		@Override
 		public boolean ready(){
@@ -685,11 +686,11 @@ public class NodItems {
 		public static final int SIPS = 3;
 		private int sips = SIPS;
 
-		{ image = ItemSpriteSheet.NOD_FLASK; }
+		{ image = ForkItemSprites.NOD_FLASK; }
 
 		@Override
 		public int image(){
-			return sips > 0 ? ItemSpriteSheet.NOD_FLASK : ItemSpriteSheet.NOD_FLASK_EMPTY;
+			return sips > 0 ? ForkItemSprites.NOD_FLASK : ForkItemSprites.NOD_FLASK_EMPTY;
 		}
 
 		@Override
@@ -750,7 +751,7 @@ public class NodItems {
 
 	public static class HoneyCake extends Treat {
 
-		{ image = ItemSpriteSheet.NOD_CAKE; }
+		{ image = ForkItemSprites.NOD_CAKE; }
 
 		@Override
 		protected void eaten( Hero hero ){
@@ -773,7 +774,7 @@ public class NodItems {
 		public static final int REST = 80, RANGE = 5;
 
 		{
-			image = ItemSpriteSheet.NOD_SHOUT;
+			image = ForkItemSprites.NOD_SHOUT;
 			usesTargeting = true;
 		}
 
@@ -838,7 +839,7 @@ public class NodItems {
 		private int shots = SHOTS, timer = 0;
 
 		{
-			image = ItemSpriteSheet.NOD_CANNON;
+			image = ForkItemSprites.NOD_CANNON;
 			usesTargeting = true;
 		}
 
@@ -948,7 +949,7 @@ public class NodItems {
 		public static final int KILLS = 25;
 		private int kills = KILLS;
 
-		{ image = ItemSpriteSheet.NOD_GFB; }
+		{ image = ForkItemSprites.NOD_GFB; }
 
 		@Override
 		public boolean ready(){

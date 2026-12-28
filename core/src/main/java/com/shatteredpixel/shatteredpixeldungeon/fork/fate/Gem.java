@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.fate;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -384,27 +385,27 @@ public abstract class Gem extends Item {
 	}
 
 	public static class Ruby extends Gem {
-		{ image = ItemSpriteSheet.FORK_GEM_RUBY; }
+		{ image = ForkItemSprites.FORK_GEM_RUBY; }
 		@Override public Kind kind() { return Kind.RUBY; }
 	}
 
 	public static class Sapphire extends Gem {
-		{ image = ItemSpriteSheet.FORK_GEM_SAPPHIRE; }
+		{ image = ForkItemSprites.FORK_GEM_SAPPHIRE; }
 		@Override public Kind kind() { return Kind.SAPPHIRE; }
 	}
 
 	public static class Emerald extends Gem {
-		{ image = ItemSpriteSheet.FORK_GEM_EMERALD; }
+		{ image = ForkItemSprites.FORK_GEM_EMERALD; }
 		@Override public Kind kind() { return Kind.EMERALD; }
 	}
 
 	public static class Topaz extends Gem {
-		{ image = ItemSpriteSheet.FORK_GEM_TOPAZ; }
+		{ image = ForkItemSprites.FORK_GEM_TOPAZ; }
 		@Override public Kind kind() { return Kind.TOPAZ; }
 	}
 
 	public static class Amethyst extends Gem {
-		{ image = ItemSpriteSheet.FORK_GEM_AMETHYST; }
+		{ image = ForkItemSprites.FORK_GEM_AMETHYST; }
 		@Override public Kind kind() { return Kind.AMETHYST; }
 	}
 }

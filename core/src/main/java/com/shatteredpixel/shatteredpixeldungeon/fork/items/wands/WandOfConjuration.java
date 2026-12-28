@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.wands;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -47,7 +48,7 @@ import java.util.ArrayList;
 public class WandOfConjuration extends Wand {
 
 	{
-		image = ItemSpriteSheet.FORK_WAND_CONJURATION;
+		image = ForkItemSprites.FORK_WAND_CONJURATION;
 		collisionProperties = Ballistica.STOP_TARGET | Ballistica.STOP_SOLID;
 	}
 

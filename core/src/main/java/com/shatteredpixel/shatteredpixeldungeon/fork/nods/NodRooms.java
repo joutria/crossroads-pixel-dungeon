@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.nods;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -356,7 +357,7 @@ class NodRooms {
 		public static final float SCARE = 8f;
 
 		{
-			image = ItemSpriteSheet.NOD_DOT;
+			image = ForkItemSprites.NOD_DOT;
 			unique = true;
 			bones = false;
 		}

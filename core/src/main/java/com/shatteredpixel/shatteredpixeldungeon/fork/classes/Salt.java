@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.fork.fx.ForkFx;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -34,7 +35,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 public class Salt extends MissileWeapon {
 
 	{
-		image = ItemSpriteSheet.FORK_SALT;
+		image = ForkItemSprites.FORK_SALT;
 		hitSound = Assets.Sounds.HIT_MAGIC;
 		tier = 1;
 		baseUses = 1;

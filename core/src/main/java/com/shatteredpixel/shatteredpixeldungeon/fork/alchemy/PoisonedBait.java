@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.alchemy;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Poison;
@@ -11,7 +12,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 public class PoisonedBait extends Item {
 
 	{
-		image = ItemSpriteSheet.FORK_POISONED_BAIT;
+		image = ForkItemSprites.FORK_POISONED_BAIT;
 		stackable = true;
 		defaultAction = AC_THROW;
 		usesTargeting = true;

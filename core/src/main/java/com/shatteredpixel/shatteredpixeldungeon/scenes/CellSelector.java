@@ -29,7 +29,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
-import com.shatteredpixel.shatteredpixeldungeon.ui.Button;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ui.HoldSelector;
 import com.watabou.input.ControllerHandler;
 import com.watabou.input.GameAction;
 import com.watabou.input.KeyBindings;
@@ -163,7 +163,7 @@ public class CellSelector extends ScrollArea {
 				case PointerEvent.RIGHT:
 					listener.onRightClick( cell );
 					break;
-				case HOLD: //fork
+				case HoldSelector.HOLD: //fork: pressing and holding, fork/ui/HoldSelector
 					listener.onHold( cell );
 					break;
 			}
@@ -176,34 +176,9 @@ public class CellSelector extends ScrollArea {
 		}
 	}
 	
-	//fork: pressing and holding on the map, as right click doesn't exist on a phone
-	private static final int HOLD = -2;
-	private PointerEvent holdEvent;
-	private float holdTime;
-
-	private void updateHold(){
-		if (curEvent == null || curEvent.type != PointerEvent.Type.DOWN || curEvent.button != PointerEvent.LEFT
-				|| dragging || pinching){
-			holdEvent = null;
-			return;
-		}
-		if (holdEvent != curEvent){
-			holdEvent = curEvent;
-			holdTime = 0;
-		}
-		holdTime += Game.elapsed;
-		//while aiming, holding does nothing special: what counts is where the finger is lifted
-		if (holdTime < Button.longClick || !enabled || Dungeon.hero == null || !Dungeon.hero.ready
-				|| GameScene.interfaceBlockingHero() || !GameScene.freeToSelect()) return;
-
-		PointF at = curEvent.current;
-		int id = curEvent.id;
-		//so that lifting the finger isn't a tap as well
-		reset();
-		camera.edgeScroll.set(1);
-		if (SPDSettings.vibration()) Game.vibrate( 50 );
-		onClick( new PointerEvent( (int)at.x, (int)at.y, id, PointerEvent.Type.UP, HOLD ) );
-	}
+	//fork: pressing and holding on the map, as right click doesn't exist on a phone. Done by fork/ui/HoldSelector
+	protected void updateHold(){}
+	protected boolean draggingOrPinching(){ return dragging || pinching; }
 
 	private boolean pinching = false;
 	private PointerEvent another;

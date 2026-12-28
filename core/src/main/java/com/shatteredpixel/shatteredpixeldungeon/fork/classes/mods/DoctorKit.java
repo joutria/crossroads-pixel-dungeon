@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -54,7 +55,7 @@ public class DoctorKit extends ClassArtifact {
 	public static final String AC_TREAT = "TREAT";
 
 	{
-		image = ItemSpriteSheet.FORK_DOCTOR_KIT;
+		image = ForkItemSprites.FORK_DOCTOR_KIT;
 		defaultAction = AC_TREAT;
 	}
 

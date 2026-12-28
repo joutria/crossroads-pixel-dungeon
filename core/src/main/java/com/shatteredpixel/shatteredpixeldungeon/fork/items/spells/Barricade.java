@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.spells;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -49,7 +50,7 @@ public class Barricade extends Spell {
 	public static final int TURNS = 40;
 
 	{
-		image = ItemSpriteSheet.FORK_BARRICADE;
+		image = ForkItemSprites.FORK_BARRICADE;
 		usesTargeting = false;
 	}
 

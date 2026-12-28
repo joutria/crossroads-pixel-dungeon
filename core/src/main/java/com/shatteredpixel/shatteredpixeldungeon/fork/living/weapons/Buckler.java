@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.living.weapons;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RoundShield;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
@@ -8,7 +9,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 public class Buckler extends RoundShield {
 
 	{
-		image = ItemSpriteSheet.FORK_BUCKLER;
+		image = ForkItemSprites.FORK_BUCKLER;
 		tier = 2;
 	}
 

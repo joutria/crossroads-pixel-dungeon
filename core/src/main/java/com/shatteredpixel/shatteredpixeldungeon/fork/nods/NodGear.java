@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.nods;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -77,7 +78,7 @@ public class NodGear {
 		private int floor = 0;
 
 		{
-			image = ItemSpriteSheet.NOD_CROWBAR;
+			image = ForkItemSprites.NOD_CROWBAR;
 			hitSound = Assets.Sounds.HIT_CRUSH;
 			hitSoundPitch = 1.2f;
 			DLY = 0.8f;
@@ -156,7 +157,7 @@ public class NodGear {
 		private int floor = 0, dug = 0;
 
 		{
-			image = ItemSpriteSheet.NOD_PICK;
+			image = ForkItemSprites.NOD_PICK;
 			unique = true;
 			bones = false;
 		}
@@ -249,7 +250,7 @@ public class NodGear {
 		public static final float GRUDGE = 0.4f;
 
 		{
-			image = ItemSpriteSheet.NOD_WHIP;
+			image = ForkItemSprites.NOD_WHIP;
 			unique = true;
 			bones = false;
 		}
@@ -268,7 +269,7 @@ public class NodGear {
 	public static class RabbitHat extends Helmet {
 
 		{
-			image = ItemSpriteSheet.NOD_HAT;
+			image = ForkItemSprites.NOD_HAT;
 			unique = true;
 		}
 
@@ -291,7 +292,7 @@ public class NodGear {
 		public static final int BEAM = 5;
 
 		{
-			image = ItemSpriteSheet.NOD_SWORD;
+			image = ForkItemSprites.NOD_SWORD;
 			unique = true;
 			bones = false;
 		}
@@ -317,7 +318,7 @@ public class NodGear {
 		public static final int SOCKETS = 5;
 
 		{
-			image = ItemSpriteSheet.NOD_BUSTER;
+			image = ForkItemSprites.NOD_BUSTER;
 			unique = true;
 			bones = false;
 		}
@@ -333,7 +334,7 @@ public class NodGear {
 		private int[] swords = new int[0];
 
 		{
-			image = ItemSpriteSheet.NOD_ZENITH;
+			image = ForkItemSprites.NOD_ZENITH;
 			unique = true;
 			bones = false;
 		}

@@ -181,7 +181,7 @@ public class GasControl {
 			Blob b = level.blobs.get(c);
 			if (b != null) b.fullyClear();
 		}
-		com.shatteredpixel.shatteredpixeldungeon.Badges.validateStory(com.shatteredpixel.shatteredpixeldungeon.Badges.Badge.GAS_SHUT);
+		com.shatteredpixel.shatteredpixeldungeon.fork.badges.BadgeGrants.validateStory(com.shatteredpixel.shatteredpixeldungeon.Badges.Badge.GAS_SHUT);
 		GameScene.updateFog();
 	}
 

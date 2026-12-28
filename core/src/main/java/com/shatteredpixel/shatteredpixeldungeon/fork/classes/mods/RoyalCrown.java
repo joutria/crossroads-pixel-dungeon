@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skill;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
@@ -47,7 +48,7 @@ import com.watabou.noosa.audio.Sample;
 public class RoyalCrown extends Skill {
 
 	{
-		image = ItemSpriteSheet.FORK_ROYAL_CROWN;
+		image = ForkItemSprites.FORK_ROYAL_CROWN;
 	}
 
 	@Override

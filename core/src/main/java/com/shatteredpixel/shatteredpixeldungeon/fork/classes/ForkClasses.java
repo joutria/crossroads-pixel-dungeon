@@ -24,6 +24,8 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkAssets;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -161,10 +163,10 @@ public class ForkClasses {
 	public static int classIcon( HeroClass cls ){
 		if (ModClasses.is(cls)) return ModClasses.classIcon(cls);
 		switch (cls){
-			case SORCERESS: default: return ItemSpriteSheet.FORK_FLASK;
-			case EXILE:              return ItemSpriteSheet.FORK_GOURD;
-			case NECROMANCER:        return ItemSpriteSheet.FORK_GRIMOIRE;
-			case ELF:                return ItemSpriteSheet.FORK_ELVEN_BOW;
+			case SORCERESS: default: return ForkItemSprites.FORK_FLASK;
+			case EXILE:              return ForkItemSprites.FORK_GOURD;
+			case NECROMANCER:        return ForkItemSprites.FORK_GRIMOIRE;
+			case ELF:                return ForkItemSprites.FORK_ELVEN_BOW;
 		}
 	}
 
@@ -173,24 +175,24 @@ public class ForkClasses {
 		if (ModClasses.is(cls)) return ModClasses.infoIcons(cls);
 		switch (cls){
 			case SORCERESS: default:
-				return new Image[]{ new ItemSprite(ItemSpriteSheet.FORK_FLASK),
-						new ItemSprite(ItemSpriteSheet.FORK_SORCERESS_STAFF),
-						new ItemSprite(ItemSpriteSheet.FORK_SALT),
+				return new Image[]{ new ItemSprite(ForkItemSprites.FORK_FLASK),
+						new ItemSprite(ForkItemSprites.FORK_SORCERESS_STAFF),
+						new ItemSprite(ForkItemSprites.FORK_SALT),
 						new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
 			case EXILE:
-				return new Image[]{ new ItemSprite(ItemSpriteSheet.FORK_GOURD),
-						new ItemSprite(ItemSpriteSheet.FORK_SHORT_SPEAR),
-						new ItemSprite(ItemSpriteSheet.FORK_FLY_CUTTER),
+				return new Image[]{ new ItemSprite(ForkItemSprites.FORK_GOURD),
+						new ItemSprite(ForkItemSprites.FORK_SHORT_SPEAR),
+						new ItemSprite(ForkItemSprites.FORK_FLY_CUTTER),
 						new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
 			case NECROMANCER:
-				return new Image[]{ new ItemSprite(ItemSpriteSheet.FORK_GRIMOIRE),
+				return new Image[]{ new ItemSprite(ForkItemSprites.FORK_GRIMOIRE),
 						new ItemSprite(ItemSpriteSheet.DAGGER),
 						Icons.TALENT.get(),
 						new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
 			case ELF:
-				return new Image[]{ new ItemSprite(ItemSpriteSheet.FORK_ELVEN_BOW),
+				return new Image[]{ new ItemSprite(ForkItemSprites.FORK_ELVEN_BOW),
 						Icons.GRASS.get(),
-						new ItemSprite(ItemSpriteSheet.FORK_ELVEN_DAGGER),
+						new ItemSprite(ForkItemSprites.FORK_ELVEN_DAGGER),
 						new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
 		}
 	}
@@ -717,7 +719,7 @@ public class ForkClasses {
 
 	//SurfaceScene avatar art for the borrowed classes, from their own forks
 	public static com.watabou.noosa.Image avatar( HeroClass cls ){
-		com.watabou.noosa.Image img = new com.watabou.noosa.Image(com.shatteredpixel.shatteredpixeldungeon.Assets.Custom.FORK_AVATARS);
+		com.watabou.noosa.Image img = new com.watabou.noosa.Image(com.shatteredpixel.shatteredpixeldungeon.fork.ForkAssets.Custom.FORK_AVATARS);
 		img.frame(new com.watabou.noosa.TextureFilm(img.texture, 24, 32).get(cls.ordinal() - HeroClass.SORCERESS.ordinal()));
 		return img;
 	}

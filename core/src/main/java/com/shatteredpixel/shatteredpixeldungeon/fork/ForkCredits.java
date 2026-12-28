@@ -24,6 +24,12 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork;
 
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
+import com.watabou.noosa.Image;
+import com.watabou.noosa.ui.Component;
+
 /**
  * Who the fork's borrowed art and mechanics come from, for the About screen. The full list, with what comes from
  * each one and under which license, is CREDITS.md. All of these are GPL-3.0.
@@ -32,6 +38,73 @@ public class ForkCredits {
 
 	public static final String LICENSE = "https://www.gnu.org/licenses/gpl-3.0.html";
 	public static final String DETAILS = ForkLinks.REPO + "/blob/master/CREDITS.md";
+
+	//AboutScene's CreditsBlock constructor, which is private to that scene
+	public interface Block {
+		Component make( boolean large, int highlight, String title, Image avatar, String body, String linkText, String linkUrl );
+	}
+
+	//The fork's credits at the top of the About screen, which used to be written inside AboutScene.
+	//Returns where SPD's own credits start, under them
+	public static float addCredits( Component content, float left, float top, float colWidth, Block block ){
+		Component fork = block.make(true, Window.TITLE_COLOR,
+				"Crossroads Pixel Dungeon",
+				new Image(ForkAssets.Custom.ICON_CROSSROADS),
+				Messages.get(ForkLinks.class, "about"),
+				Messages.get(ForkLinks.class, "code"),
+				ForkLinks.REPO);
+		fork.setRect(left, top, colWidth, 0);
+		content.add(fork);
+
+		Component license = block.make(true, Window.TITLE_COLOR,
+				null,
+				null,
+				Messages.get(ForkCredits.class, "license"),
+				"gnu.org/licenses/gpl-3.0",
+				ForkCredits.LICENSE);
+		license.setRect(fork.left(), fork.bottom() + 6, colWidth, 0);
+		content.add(license);
+
+		Component thanks = block.make(true, Window.TITLE_COLOR,
+				Messages.get(ForkCredits.class, "thanks"),
+				null,
+				Messages.get(ForkCredits.class, "thanks_desc"),
+				null,
+				null);
+		thanks.setRect(fork.left(), license.bottom() + 8, colWidth, 0);
+		content.add(thanks);
+
+		Component versions = block.make(true, Window.TITLE_COLOR,
+				Messages.get(ForkCredits.class, "versions"),
+				null,
+				Messages.get(ForkCredits.class, "versions_desc"),
+				Messages.get(ForkCredits.class, "details"),
+				ForkCredits.DETAILS);
+		versions.setRect(fork.left(), thanks.bottom() + 8, colWidth, 0);
+		content.add(versions);
+
+		//two in each row, and each row under the tallest of the one before
+		float rowTop = versions.bottom() + 6, rowBottom = rowTop;
+		for (int i = 0; i < ForkCredits.VERSIONS.length; i++){
+			String[] v = ForkCredits.VERSIONS[i];
+			if (i % 2 == 0) rowTop = i == 0 ? rowTop : rowBottom + 6;
+			Component version = block.make(false, Window.TITLE_COLOR, v[0], null, v[1], v[2], v[3]);
+			version.setRect(fork.left() + (i % 2)*(colWidth/2f + 2), rowTop, colWidth/2f - 2, 0);
+			content.add(version);
+			rowBottom = Math.max(i % 2 == 0 ? 0 : rowBottom, version.bottom());
+		}
+
+		Component nods = block.make(true, Window.TITLE_COLOR,
+				null,
+				null,
+				Messages.get(ForkCredits.class, "nods"),
+				null,
+				null);
+		nods.setRect(fork.left(), rowBottom + 8, colWidth, 0);
+		content.add(nods);
+
+		return nods.bottom() + 4;
+	}
 
 	//title, people, text of the link, address. Two in each row of the screen
 	public static final String[][] VERSIONS = {

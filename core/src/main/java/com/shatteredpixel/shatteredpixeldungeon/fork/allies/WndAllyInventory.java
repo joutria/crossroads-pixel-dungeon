@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.allies;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -130,7 +131,7 @@ public class WndAllyInventory extends WndTabbed {
 		title.setPos(0, (TITLE - title.height()) / 2f - 1);
 		add(title);
 
-		int[] holders = {ItemSpriteSheet.FORK_ALLY_COLLAR, ItemSpriteSheet.FORK_ALLY_BARDING, ItemSpriteSheet.FORK_ALLY_CHARM};
+		int[] holders = {ForkItemSprites.FORK_ALLY_COLLAR, ForkItemSprites.FORK_ALLY_BARDING, ForkItemSprites.FORK_ALLY_CHARM};
 		for (int i = 0; i < 3; i++){
 			final AllyProgress.AllyGear g = d.slot(i);
 			final int index = i;

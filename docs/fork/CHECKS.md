@@ -7,6 +7,10 @@ They need neither Android nor a screen, and take about three minutes:
 ./gradlew -p tools/checks test
 ```
 
+Before them, the workflow runs `tools/fork/spd_footprint.py`: our code stays in our own files, with blocks of at most 3
+lines of code in Shattered's files, except where `tools/fork/spd-footprint.txt` says why (see [UPDATING.md](UPDATING.md)).
+It needs Python and git only: `python3 tools/fork/spd_footprint.py --list`.
+
 Every check extends `Check`: **anything the game catches and reports while a check runs fails it**. On a phone those
 errors become a crash report, a window that does nothing or a broken text, and the game keeps going, so a check
 that ignored them would pass while the game breaks (`Headless.reported` holds them).

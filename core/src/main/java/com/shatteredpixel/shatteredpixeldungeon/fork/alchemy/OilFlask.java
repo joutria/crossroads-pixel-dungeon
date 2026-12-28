@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.alchemy;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
@@ -17,7 +18,7 @@ import com.watabou.utils.PathFinder;
 public class OilFlask extends Brew {
 
 	{
-		image = ItemSpriteSheet.FORK_OIL_FLASK;
+		image = ForkItemSprites.FORK_OIL_FLASK;
 		talentChance = 1 / (float) ForkRecipes.OIL_QUANTITY;
 	}
 

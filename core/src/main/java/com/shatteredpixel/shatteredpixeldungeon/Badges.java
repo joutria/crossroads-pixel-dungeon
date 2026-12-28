@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
+import com.shatteredpixel.shatteredpixeldungeon.fork.badges.BadgeGrants;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AscensionChallenge;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
@@ -265,7 +266,7 @@ public class Badges {
 		HIGH_SCORE_4                ( 110 ),
 		CHAMPION_1                  ( 111 ),
 
-		//fork. The endings and those saved are granted by the story, see validateStory
+		//fork. The endings and those saved are granted by the story, see fork/badges/BadgeGrants
 		ABYSS_3                     ( CUST+32 ),
 		GAUNTLET_SNAP               ( CUST+33 ),
 		ENDING_USED                 ( CUST+34 ),
@@ -1045,39 +1046,8 @@ public class Badges {
 		unlock(badge);
 	}
 
-	//fork: finishing the tutorial
-	public static void validateTutorial(){
-		displayBadge(Badge.TUTORIAL);
-	}
-
-	//fork: badges of the story, granted once however often it is called
-	public static void validateStory( Badge badge ){
-		validateFork(java.util.EnumSet.of(badge));
-	}
-
-	//fork: grants those that are still missing. When a run from before they existed brings many at once,
-	//only the first few get their banner
-	public static void validateFork( java.util.Set<Badge> earned ){
-		int banners = 0;
-		boolean places = false;
-		for (Badge badge : earned){
-			if (badge.type == BadgeType.HIDDEN){
-				places |= !isUnlocked(badge);
-				unlock(badge);
-			} else if (badge.type == BadgeType.LOCAL ? local.add(badge) : !isUnlocked(badge)){
-				if (!isUnlocked(badge) && ++banners > 2) announce(badge);
-				else displayBadge(badge);
-			}
-		}
-		if (!places) return;
-		for (Badge all : new Badge[]{ Badge.ALL_ZONES, Badge.ALL_REGIONS }){
-			boolean complete = true;
-			for (String part : ForkHooks.badgeParts(all)){
-				complete &= isUnlocked(Badge.valueOf(part));
-			}
-			if (complete) displayBadge(all);
-		}
-	}
+	//fork: the fork's badges (story, tutorial, places), granted in fork/badges/BadgeGrants
+	public static void validateFork( java.util.Set<Badge> earned ){ BadgeGrants.validate(earned, local, Badges::displayBadge); }
 
 	public static void validateRatmogrify(){
 		unlock(Badge.FOUND_RATMOGRIFY);
@@ -1302,19 +1272,13 @@ public class Badges {
 			
 		} else {
 			
-			announce(badge);
+			unlock(badge);
+			ForkHooks.badgeEarned(badge); //fork
+			
+			GLog.h( Messages.get(Badges.class, "new", badge.title() + " (" + badge.desc() + ")") );
+			GLog.newLine();
 			PixelScene.showBadge( badge );
 		}
-	}
-
-	//fork: split from displayBadge
-	private static void announce( Badge badge ){
-		if (badge.type != BadgeType.JOURNAL && !Dungeon.customSeedText.isEmpty()) return;
-		unlock(badge);
-		ForkHooks.badgeEarned(badge);
-
-		GLog.h( Messages.get(Badges.class, "new", badge.title() + " (" + badge.desc() + ")") );
-		GLog.newLine();
 	}
 	
 	public static boolean isUnlocked( Badge badge ) {
@@ -1516,16 +1480,8 @@ public class Badges {
 			return result;
 		}
 
-		//fork
-		String[] parts = ForkHooks.badgeParts(badge);
-		if (parts != null){
-			for (int i = 0; i < parts.length; i++){
-				//places the player hasn't been to keep their secret
-				result += isUnlocked(Badge.valueOf(parts[i]))
-						? "\n_" + ForkHooks.badgePartName(badge, i) + "_" : "\n???";
-			}
-			return result;
-		}
+		String forkParts = BadgeGrants.partsDesc(badge, result); //fork: the places of the fork's "all of them" badges
+		if (forkParts != null) return forkParts;
 
 		return null;
 	}

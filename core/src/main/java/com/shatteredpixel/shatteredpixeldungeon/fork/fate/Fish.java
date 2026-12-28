@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.fate;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -117,33 +118,33 @@ public abstract class Fish extends Food {
 	}
 
 	public static class River extends Fish {
-		{ image = ItemSpriteSheet.FORK_FISH_RIVER; }
+		{ image = ForkItemSprites.FORK_FISH_RIVER; }
 		@Override protected Pet.Form form() { return null; }
 	}
 
 	public static class Armored extends Fish {
-		{ image = ItemSpriteSheet.FORK_FISH_ARMORED; }
+		{ image = ForkItemSprites.FORK_FISH_ARMORED; }
 		@Override protected Pet.Form form() { return Pet.Form.CRAB; }
 	}
 
 	public static class Night extends Fish {
-		{ image = ItemSpriteSheet.FORK_FISH_NIGHT; }
+		{ image = ForkItemSprites.FORK_FISH_NIGHT; }
 		@Override protected Pet.Form form() { return Pet.Form.BAT; }
 	}
 
 	public static class Lava extends Fish {
-		{ image = ItemSpriteSheet.FORK_FISH_LAVA; }
+		{ image = ForkItemSprites.FORK_FISH_LAVA; }
 		@Override protected Pet.Form form() { return Pet.Form.SALAMANDER; }
 	}
 
 	public static class Cave extends Fish {
-		{ image = ItemSpriteSheet.FORK_FISH_CAVE; }
+		{ image = ForkItemSprites.FORK_FISH_CAVE; }
 		@Override protected Pet.Form form() { return Pet.Form.SPIDER; }
 	}
 
 	//keeps the pet's current shape for good
 	public static class Golden extends Fish {
-		{ image = ItemSpriteSheet.FORK_FISH_GOLDEN; }
+		{ image = ForkItemSprites.FORK_FISH_GOLDEN; }
 		@Override protected Pet.Form form() { return null; }
 
 		@Override

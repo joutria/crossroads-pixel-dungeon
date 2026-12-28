@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -50,7 +51,7 @@ public class Grimoire extends ClassArtifact {
 	public static final String AC_SUMMON = "SUMMON";
 
 	{
-		image = ItemSpriteSheet.FORK_GRIMOIRE;
+		image = ForkItemSprites.FORK_GRIMOIRE;
 		defaultAction = AC_SUMMON;
 	}
 

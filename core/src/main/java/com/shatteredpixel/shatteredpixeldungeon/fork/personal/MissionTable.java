@@ -25,6 +25,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.personal;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.fork.personal.Task.Kind;
 import com.shatteredpixel.shatteredpixeldungeon.fork.personal.Task.Want;
@@ -114,24 +115,24 @@ public class MissionTable {
 				find(3, ItemSpriteSheet.PARCHMENT_SCRAP),
 				calm(20).image(ItemSpriteSheet.TOMB),
 				riddle(3).look(GhostSprite.class));
-		hero(HeroClass.ELF, ItemSpriteSheet.FORK_WHISTLE,
+		hero(HeroClass.ELF, ForkItemSprites.FORK_WHISTLE,
 				find(3, ItemSpriteSheet.STONE_SHOCK),
 				riddle(3).look(NpcSprites.Altar.class).thing(),
 				calm(25).image(ItemSpriteSheet.MOSSY_CLUMP));
-		hero(HeroClass.GNOLL, ItemSpriteSheet.FORK_UNIQUE_RAT_FANG,
+		hero(HeroClass.GNOLL, ForkItemSprites.FORK_UNIQUE_RAT_FANG,
 				offer(Want.FOOD, 1).times(2).look(GnollSprite.class),
 				rescue(ShamanSprite.Purple.class),
-				vigil().image(ItemSpriteSheet.FORK_WAR_HORN));
+				vigil().image(ForkItemSprites.FORK_WAR_HORN));
 		hero(HeroClass.DOCTOR, ItemSpriteSheet.GUIDE_PAGE,
 				riddle(1).times(3).look(MissionSprites.Patient.class),
 				offer(Want.HEALING, 1).look(MissionSprites.Villager.class),
 				rescue(MissionSprites.Patient.class));
-		hero(HeroClass.HIGH_PRIEST, ItemSpriteSheet.FORK_NECKLACE,
+		hero(HeroClass.HIGH_PRIEST, ForkItemSprites.FORK_NECKLACE,
 				find(3, ItemSpriteSheet.RING_ONYX),
 				calm(20).image(ItemSpriteSheet.TOMB),
 				offer(Want.SCROLL, 1).look(NpcSprites.Altar.class).thing());
 		hero(HeroClass.TIME_SHIFTER, ItemSpriteSheet.GUIDE_PAGE,
-				find(3, ItemSpriteSheet.FORK_REMAINS_WATCH),
+				find(3, ForkItemSprites.FORK_REMAINS_WATCH),
 				calm(20).image(ItemSpriteSheet.SUNDIAL),
 				riddle(3).look(MissionSprites.Timekeeper.class));
 		hero(HeroClass.CONJURER, ItemSpriteSheet.CLOAK_SCRAP,
@@ -150,10 +151,10 @@ public class MissionTable {
 		errand(HeroClass.DUELIST, 7, vigil().amount(17).image(ItemSpriteSheet.LONGSWORD));
 		errand(HeroClass.CLERIC, 12, offer(Want.FOOD, 1).look(MissionSprites.Soldier.class));
 		errand(HeroClass.SORCERESS, 6, box(ItemSpriteSheet.POTION_JADE));
-		errand(HeroClass.EXILE, 3, find(1, ItemSpriteSheet.FORK_CLUB));
+		errand(HeroClass.EXILE, 3, find(1, ForkItemSprites.FORK_CLUB));
 		errand(HeroClass.NECROMANCER, 4, calm(15).look(SkeletonSprite.class));
 		errand(HeroClass.ELF, 3, find(1, ItemSpriteSheet.NOISEMAKER));
-		errand(HeroClass.GNOLL, 3, find(1, ItemSpriteSheet.FORK_NECKLACE));
+		errand(HeroClass.GNOLL, 3, find(1, ForkItemSprites.FORK_NECKLACE));
 		errand(HeroClass.DOCTOR, 6, box(ItemSpriteSheet.CHEST));
 		errand(HeroClass.TIME_SHIFTER, 4, find(1, ItemSpriteSheet.CHEST));
 		errand(HeroClass.HIGH_PRIEST, 6, find(1, ItemSpriteSheet.CANDLE));

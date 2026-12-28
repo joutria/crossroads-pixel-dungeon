@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -44,7 +45,7 @@ import java.util.ArrayList;
 public class GrimoirePage extends RemainsItem {
 
 	{
-		image = ItemSpriteSheet.FORK_REMAINS_PAGE;
+		image = ForkItemSprites.FORK_REMAINS_PAGE;
 	}
 
 	@Override

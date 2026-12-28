@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.wands;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -50,7 +51,7 @@ import com.watabou.utils.Random;
 public class WandOfTeleportation extends Wand {
 
 	{
-		image = ItemSpriteSheet.WAND_TELEPORTATION;
+		image = ForkItemSprites.WAND_TELEPORTATION;
 
 		collisionProperties = Ballistica.MAGIC_BOLT;
 	}

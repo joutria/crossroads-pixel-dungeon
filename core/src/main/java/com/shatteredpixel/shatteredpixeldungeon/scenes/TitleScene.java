@@ -20,7 +20,9 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.scenes;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkAssets;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ui.TitleButtons;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
@@ -214,7 +216,7 @@ public class TitleScene extends PixelScene {
 				ShatteredPixelDungeon.switchScene( AboutScene.class );
 			}
 		};
-		btnAbout.icon(new Image(Assets.Custom.ICON_CROSSROADS)); //fork
+		btnAbout.icon(new Image(ForkAssets.Custom.ICON_CROSSROADS)); //fork
 		add(btnAbout);
 		
 		final int BTN_HEIGHT = 20;
@@ -253,17 +255,8 @@ public class TitleScene extends PixelScene {
 		version.y = insets.top + h - version.height() - (DeviceCompat.isDesktop() ? 2 : 4);
 		add( version );
 
-		//fork: bug report, in the free corner opposite the version
-		btnReport = ForkUi.titleReportButton(GREY_TR);
-		btnReport.setRect(insets.left + 2, insets.top + h - 16, btnReport.reqWidth() + 4, 14);
-		align(btnReport);
-		add(btnReport);
-
-		//fork: new version, between the title and the buttons. Only seen while there is one
-		btnUpdate = ForkUi.titleUpdateButton(GREY_TR);
-		btnUpdate.setRect(insets.left + (w - 110) / 2f, btnPlay.top() - 18, 110, 16);
-		align(btnUpdate);
-		add(btnUpdate);
+		btnReport = TitleButtons.report(this, GREY_TR, insets.left + 2, insets.top + h - 16); //fork: bug report, in the free corner opposite the version
+		btnUpdate = TitleButtons.update(this, GREY_TR, insets.left + (w - 110) / 2f, btnPlay.top() - 18); //fork: new version, only seen while there is one
 
 		btnFade = new IconButton(Icons.CHEVRON.get()){
 			@Override

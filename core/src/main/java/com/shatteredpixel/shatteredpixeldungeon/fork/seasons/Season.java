@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.seasons;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -287,31 +288,31 @@ public enum Season {
 	//what stands for it in the calendar
 	public int image(){
 		switch (this){
-			case NEW_YEAR: return ItemSpriteSheet.SEASON_DOLL;
-			case LUNAR: return ItemSpriteSheet.SEASON_FIRECRACKERS;
-			case CARNIVAL: return ItemSpriteSheet.SEASON_CORNSTARCH;
-			case EASTER: return ItemSpriteSheet.SEASON_EGG;
-			case FRIENDSHIP: return ItemSpriteSheet.SEASON_SWEET;
-			case HALLOWEEN: return ItemSpriteSheet.SEASON_MASK;
-			case CANDLES: return ItemSpriteSheet.SEASON_CANDLE;
-			case CHRISTMAS: return ItemSpriteSheet.SEASON_PRESENT;
-			case SETSUBUN: return ItemSpriteSheet.SEASON_BEANS;
-			case EID: return ItemSpriteSheet.SEASON_COOKIES;
-			case NOWRUZ: return ItemSpriteSheet.SEASON_SPROUTS;
-			case HOLI: return ItemSpriteSheet.SEASON_POWDER;
-			case SONGKRAN: return ItemSpriteSheet.SEASON_WATER;
-			case MIDSUMMER: return ItemSpriteSheet.SEASON_FLOWERS;
-			case MATARIKI: return ItemSpriteSheet.SEASON_KITE;
-			case ENKUTATASH: return ItemSpriteSheet.SEASON_DAISIES;
-			case MID_AUTUMN: return ItemSpriteSheet.SEASON_MOONCAKE;
-			case DIWALI: return ItemSpriteSheet.SEASON_LAMP;
-			case DAY_OF_DEAD: return ItemSpriteSheet.SEASON_PETALS;
-			case HANUKKAH: return ItemSpriteSheet.SEASON_TOP;
+			case NEW_YEAR: return ForkItemSprites.SEASON_DOLL;
+			case LUNAR: return ForkItemSprites.SEASON_FIRECRACKERS;
+			case CARNIVAL: return ForkItemSprites.SEASON_CORNSTARCH;
+			case EASTER: return ForkItemSprites.SEASON_EGG;
+			case FRIENDSHIP: return ForkItemSprites.SEASON_SWEET;
+			case HALLOWEEN: return ForkItemSprites.SEASON_MASK;
+			case CANDLES: return ForkItemSprites.SEASON_CANDLE;
+			case CHRISTMAS: return ForkItemSprites.SEASON_PRESENT;
+			case SETSUBUN: return ForkItemSprites.SEASON_BEANS;
+			case EID: return ForkItemSprites.SEASON_COOKIES;
+			case NOWRUZ: return ForkItemSprites.SEASON_SPROUTS;
+			case HOLI: return ForkItemSprites.SEASON_POWDER;
+			case SONGKRAN: return ForkItemSprites.SEASON_WATER;
+			case MIDSUMMER: return ForkItemSprites.SEASON_FLOWERS;
+			case MATARIKI: return ForkItemSprites.SEASON_KITE;
+			case ENKUTATASH: return ForkItemSprites.SEASON_DAISIES;
+			case MID_AUTUMN: return ForkItemSprites.SEASON_MOONCAKE;
+			case DIWALI: return ForkItemSprites.SEASON_LAMP;
+			case DAY_OF_DEAD: return ForkItemSprites.SEASON_PETALS;
+			case HANUKKAH: return ForkItemSprites.SEASON_TOP;
 			case KINGS: return ItemSpriteSheet.CROWN;
-			case INDEPENDENCE: return ItemSpriteSheet.SEASON_CALENDAR;
+			case INDEPENDENCE: return ForkItemSprites.SEASON_CALENDAR;
 			case APRIL_FOOLS: return ItemSpriteSheet.AMULET;
 			case PRIDE: return ItemSpriteSheet.PASTY;
-			default: return ItemSpriteSheet.SEASON_CALENDAR;
+			default: return ForkItemSprites.SEASON_CALENDAR;
 		}
 	}
 

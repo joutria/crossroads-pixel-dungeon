@@ -24,13 +24,14 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.gear;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
 /** Also blocks magic, and stopped magic recharges wands. */
 public class RuneShield extends Shield {
 	{
-		image = ItemSpriteSheet.FORK_SHIELD_RUNE;
+		image = ForkItemSprites.FORK_SHIELD_RUNE;
 	}
 
 	@Override

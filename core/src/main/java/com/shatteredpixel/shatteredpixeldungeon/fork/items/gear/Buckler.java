@@ -24,12 +24,13 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.gear;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
 /** Light: more evasion, less armor. */
 public class Buckler extends Shield {
 	{
-		image = ItemSpriteSheet.FORK_SHIELD_BUCKLER;
+		image = ForkItemSprites.FORK_SHIELD_BUCKLER;
 	}
 
 	@Override

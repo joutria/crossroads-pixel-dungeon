@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.gear;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Regeneration;
@@ -35,7 +36,7 @@ import com.watabou.utils.Bundle;
 /** Heals a share of max health every few turns. The clock only exists while it is worn. */
 public class FeatherHeaddress extends Helmet {
 	{
-		image = ItemSpriteSheet.FORK_HELM_HEADDRESS;
+		image = ForkItemSprites.FORK_HELM_HEADDRESS;
 	}
 
 	public static final int EVERY = 20;

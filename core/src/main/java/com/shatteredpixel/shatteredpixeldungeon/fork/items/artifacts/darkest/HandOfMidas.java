@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -44,7 +45,7 @@ import com.watabou.noosa.audio.Sample;
 public class HandOfMidas extends DarkestArtifact {
 
 	{
-		image = ItemSpriteSheet.DARKEST_HAND_MIDAS;
+		image = ForkItemSprites.DARKEST_HAND_MIDAS;
 		levelCap = 5;
 		chargeCap = 2;
 		charge = chargeCap;

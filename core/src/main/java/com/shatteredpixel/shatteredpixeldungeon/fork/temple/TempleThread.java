@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.temple;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
@@ -42,7 +43,7 @@ public class TempleThread extends Item {
 	private static final String AC_PULL = "PULL";
 
 	{
-		image = ItemSpriteSheet.FORK_VINE_ROPE;
+		image = ForkItemSprites.FORK_VINE_ROPE;
 		unique = true;
 		defaultAction = AC_PULL;
 	}

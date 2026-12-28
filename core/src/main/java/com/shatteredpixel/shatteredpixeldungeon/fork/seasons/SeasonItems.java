@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.seasons;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -138,7 +139,7 @@ public class SeasonItems {
 
 		private int region = 0;
 
-		{ image = ItemSpriteSheet.SEASON_PRESENT; }
+		{ image = ForkItemSprites.SEASON_PRESENT; }
 
 		public WrappedPresent from( int region ){
 			this.region = region;
@@ -219,7 +220,7 @@ public class SeasonItems {
 
 		static final float LIGHT = 100f;
 
-		{ image = ItemSpriteSheet.SEASON_COAL; }
+		{ image = ForkItemSprites.SEASON_COAL; }
 
 		@Override
 		protected void use( Hero hero ){
@@ -240,7 +241,7 @@ public class SeasonItems {
 	/** Left on the floor it lights what is around it, and shadows keep away. */
 	public static class Candle extends Festive {
 
-		{ image = ItemSpriteSheet.SEASON_CANDLE; }
+		{ image = ForkItemSprites.SEASON_CANDLE; }
 
 		@Override
 		protected void use( Hero hero ){
@@ -268,7 +269,7 @@ public class SeasonItems {
 		int stuffed = 0;
 
 		{
-			image = ItemSpriteSheet.SEASON_DOLL;
+			image = ForkItemSprites.SEASON_DOLL;
 			stackable = false;
 			usesTargeting = true;
 		}
@@ -362,7 +363,7 @@ public class SeasonItems {
 		static final float DAZZLE = 5f;
 
 		{
-			image = ItemSpriteSheet.SEASON_FIRECRACKERS;
+			image = ForkItemSprites.SEASON_FIRECRACKERS;
 			usesTargeting = true;
 		}
 
@@ -405,7 +406,7 @@ public class SeasonItems {
 
 		static final float BLIND = 6f;
 
-		{ image = ItemSpriteSheet.SEASON_CORNSTARCH; }
+		{ image = ForkItemSprites.SEASON_CORNSTARCH; }
 
 		@Override
 		protected void use( Hero hero ){
@@ -422,7 +423,7 @@ public class SeasonItems {
 	/** Three of them hatch. */
 	public static class PaintedEgg extends Festive {
 
-		{ image = ItemSpriteSheet.SEASON_EGG; }
+		{ image = ForkItemSprites.SEASON_EGG; }
 
 		@Override
 		protected void use( Hero hero ){
@@ -457,7 +458,7 @@ public class SeasonItems {
 	/** From somebody who won't say who they are until the region is behind. */
 	public static class Sweet extends Festive {
 
-		{ image = ItemSpriteSheet.SEASON_SWEET; }
+		{ image = ForkItemSprites.SEASON_SWEET; }
 
 		@Override
 		protected void use( Hero hero ){
@@ -481,7 +482,7 @@ public class SeasonItems {
 	/** One kind of enemy takes you for one of theirs, until you attack them. */
 	public static class Mask extends Festive {
 
-		{ image = ItemSpriteSheet.SEASON_MASK; }
+		{ image = ForkItemSprites.SEASON_MASK; }
 
 		@Override
 		protected void use( Hero hero ){

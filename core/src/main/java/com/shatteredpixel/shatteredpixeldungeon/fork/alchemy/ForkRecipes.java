@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.alchemy;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyProgress;
@@ -480,7 +481,7 @@ public class ForkRecipes {
 
 		private final int grade;
 
-		{ image = ItemSpriteSheet.FORK_RANDOM_GEM; }
+		{ image = ForkItemSprites.FORK_RANDOM_GEM; }
 
 		public RandomGem(){
 			this(2);
@@ -721,13 +722,13 @@ public class ForkRecipes {
 	}
 
 	public static class AnyStaff extends Item {
-		{ image = ItemSpriteSheet.FORK_STAFF_SKELETON; }
+		{ image = ForkItemSprites.FORK_STAFF_SKELETON; }
 		@Override public boolean isSimilar( Item item ){ return item instanceof SummonStaff && usable(item); }
 		@Override public String info(){ return ""; }
 	}
 
 	public static class AnyGear extends Item {
-		{ image = ItemSpriteSheet.FORK_HELM_GUARD; }
+		{ image = ForkItemSprites.FORK_HELM_GUARD; }
 		@Override public boolean isSimilar( Item item ){ return item instanceof Gear && usable(item); }
 		@Override public String info(){ return ""; }
 	}

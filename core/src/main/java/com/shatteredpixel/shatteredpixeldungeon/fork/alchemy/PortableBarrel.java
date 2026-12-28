@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.alchemy;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -21,7 +22,7 @@ public class PortableBarrel extends Item {
 	public static final String AC_PLACE = "PLACE";
 
 	{
-		image = ItemSpriteSheet.FORK_PORTABLE_BARREL;
+		image = ForkItemSprites.FORK_PORTABLE_BARREL;
 		stackable = true;
 		defaultAction = AC_PLACE;
 	}

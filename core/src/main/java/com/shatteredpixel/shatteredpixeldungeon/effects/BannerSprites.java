@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.effects;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkAssets;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.watabou.noosa.Image;
 
@@ -38,7 +39,7 @@ public class BannerSprites {
 	public static Image get( Type type ) {
 		//fork: the title has its own texture
 		boolean title = type != Type.BOSS_SLAIN && type != Type.GAME_OVER;
-		Image icon = new Image( title ? Assets.Custom.TITLE : Assets.Interfaces.BANNERS );
+		Image icon = new Image( title ? ForkAssets.Custom.TITLE : Assets.Interfaces.BANNERS );
 		switch (type) {
 			case TITLE_PORT:
 				icon.frame( icon.texture.uvRect( 0, 0, 139, 100 ) );

@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.hero;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Electricity;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.ToxicGas;
@@ -102,7 +103,7 @@ public class HeroDetails extends StatList {
 		int gear = Gear.armorMax(hero);
 		if (gear > 0) stat("gear", BuffIndicator.SEAL_SHIELD, "0-" + gear);
 		int allies = AllyOrders.allies().size();
-		if (allies > 0) cell(item(ItemSpriteSheet.FORK_WHISTLE), t("allies"), Integer.toString(allies), t("allies_info"));
+		if (allies > 0) cell(item(ForkItemSprites.FORK_WHISTLE), t("allies"), Integer.toString(allies), t("allies_info"));
 
 		boolean titled = false;
 		for (GearSet set : GearSet.values()){
@@ -173,7 +174,7 @@ public class HeroDetails extends StatList {
 
 	private static int icon( Factions.Faction f ){
 		switch (f){
-			case GNOLLS:    return ItemSpriteSheet.FORK_TOMAHAWK;
+			case GNOLLS:    return ForkItemSprites.FORK_TOMAHAWK;
 			case DWARVES:   return ItemSpriteSheet.CROWN;
 			default:        return ItemSpriteSheet.BONES;
 		}

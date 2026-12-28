@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.workshop;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
@@ -228,7 +229,7 @@ public class Workshop {
 	}
 
 	public static ItemSprite icon(){
-		return new ItemSprite(ItemSpriteSheet.WORKSHOP_BELL);
+		return new ItemSprite(ForkItemSprites.WORKSHOP_BELL);
 	}
 
 	//the run ends here. What it unlocked was already kept

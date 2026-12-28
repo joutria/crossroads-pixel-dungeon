@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Bless;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -36,7 +37,7 @@ import com.watabou.noosa.audio.Sample;
 public class CrackedGourd extends RemainsItem {
 
 	{
-		image = ItemSpriteSheet.FORK_REMAINS_GOURD;
+		image = ForkItemSprites.FORK_REMAINS_GOURD;
 	}
 
 	@Override

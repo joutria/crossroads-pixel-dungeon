@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.gear;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Bleeding;
@@ -33,7 +34,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
 /** From Cursed Pixel Dungeon: whoever hits it bleeds. */
 public class ThornShield extends Shield {
-	{ image = ItemSpriteSheet.FORK_SHIELD_THORNS; }
+	{ image = ForkItemSprites.FORK_SHIELD_THORNS; }
 
 	@Override
 	public float effect( int lvl ){

@@ -375,9 +375,29 @@ public class Bot extends ShatteredPixelDungeon {
 		return w;
 	}
 
+	//a copy to walk through: the bot looks from the screen's thread, and a turn may be adding or removing somebody
+	static List<Mob> mobs(Level l){
+		while (true){
+			try {
+				List<Mob> all = new ArrayList<>();
+				for (Mob m : l.mobs) all.add(m);
+				return all;
+			} catch (java.util.ConcurrentModificationException busy){
+				Thread.yield();
+			}
+		}
+	}
+
 	void play(Scene s) throws Exception {
 		if (freezeOutside(s)) return;
 		if (!(s instanceof GameScene)){
+			//the bot took the Amulet and chose to end the run there: that is a win, not a game it can't get back to
+			if (s instanceof com.shatteredpixel.shatteredpixeldungeon.scenes.RankingsScene){
+				say("the run was won after " + lastAction);
+				notReady = 0;
+				newGame();
+				return;
+			}
 			notReady++;
 			if (notReady % 300 == 0 && s != null){
 				//a scene waiting for a tap, like the first visit to a region
@@ -541,7 +561,7 @@ public class Bot extends ShatteredPixelDungeon {
 			useSkill(hero);
 		} else {
 			Mob near = null;
-			for (Mob m : Dungeon.level.mobs){
+			for (Mob m : mobs(Dungeon.level)){
 				if (m.alignment == Char.Alignment.ENEMY && Dungeon.level.heroFOV[m.pos] && m.isAlive()){
 					if (near == null || Dungeon.level.distance(hero.pos, m.pos) < Dungeon.level.distance(hero.pos, near.pos)) near = m;
 				}
@@ -557,7 +577,7 @@ public class Bot extends ShatteredPixelDungeon {
 			} else if (roll < 84){
 				//talk to whoever is not an enemy
 				List<Mob> npcs = new ArrayList<>();
-				for (Mob m : Dungeon.level.mobs) if (m.alignment != Char.Alignment.ENEMY) npcs.add(m);
+				for (Mob m : mobs(Dungeon.level)) if (m.alignment != Char.Alignment.ENEMY) npcs.add(m);
 				if (npcs.isEmpty()) return;
 				Mob m = npcs.get(rnd.nextInt(npcs.size()));
 				cell = m.pos;
@@ -593,7 +613,7 @@ public class Bot extends ShatteredPixelDungeon {
 	int pickTarget(Hero hero){
 		Level l = Dungeon.level;
 		List<Integer> mobs = new ArrayList<>();
-		for (Mob m : l.mobs) if (l.heroFOV[m.pos]) mobs.add(m.pos);
+		for (Mob m : mobs(l)) if (l.heroFOV[m.pos]) mobs.add(m.pos);
 		if (!mobs.isEmpty() && rnd.nextInt(3) > 0) return mobs.get(rnd.nextInt(mobs.size()));
 		if (rnd.nextInt(10) == 0) return hero.pos;
 		for (int i = 0; i < 200; i++){

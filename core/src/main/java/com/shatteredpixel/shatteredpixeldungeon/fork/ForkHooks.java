@@ -190,6 +190,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.Chasm;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.Room;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.ToxicGasRoom;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -720,6 +721,28 @@ public class ForkHooks {
 		Rush.newRun();
 		Workshop.newRun();
 		Farewell.newRun();
+	}
+
+	//Hero.actTransition: stairs that were reached but don't take the hero anywhere say why (fork/ui/Locks)
+	public static void stairsRefused( LevelTransition t, int pos, boolean rooted ){
+		if (t == null || !t.inside(pos)) return;
+		if (rooted) Locks.say(Messages.get(Locks.class, "rooted"));
+		else if (Dungeon.level.locked) Locks.say(Messages.get(Locks.class, "floor_sealed"));
+	}
+
+	//CityLevel: the Imp's vault, when he doesn't let the hero in
+	public static void impVaultShut( Hero hero ){
+		String key;
+		if (hero.buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AscensionChallenge.class) != null) key = "vault_ascension";
+		else if (hero.buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LostInventory.class) != null) key = "vault_lost_inventory";
+		else if (!com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Imp.Quest.given()) key = "vault_not_given";
+		else key = "vault_done";
+		Locks.say(Messages.get(Locks.class, key));
+	}
+
+	//VaultLevel: its stairs are left with the Imp's crystal
+	public static void vaultStairs(){
+		Locks.say(Messages.get(Locks.class, "vault_crystal"));
 	}
 
 	//InterlevelScene: are we in one of those runs, or before the dungeon?

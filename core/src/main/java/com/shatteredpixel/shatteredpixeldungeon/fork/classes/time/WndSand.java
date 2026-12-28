@@ -25,6 +25,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes.time;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.TimekeepersHourglass;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -57,6 +58,30 @@ public class WndSand {
 				case REFILL: return h.sand() >= TimeGlass.REFILL && !glass.cursed && !glass.isFullyCharged();
 				case BAG:    return h.sand() >= TimeGlass.BAG && TimeGlass.canGrow(glass);
 				case BUILD:  return h.sand() >= TimeGlass.BUILD;
+			}
+		}
+
+		//why it can't be done now, and what it needs; null when it can
+		String whyNot( Hero hero ){
+			if (possible(hero)) return null;
+			Hours h = Hours.of(hero);
+			TimekeepersHourglass glass = TimeGlass.carried(hero);
+			switch (this){
+				case ONE: case FILL: default:
+					return Messages.get(WndSand.class, h.sand() <= 0 ? "why_no_sand" : "why_full", h.max());
+				case WIND:
+					if (hero.belongings.getItem(MinuteHand.class) == null) return Messages.get(WndSand.class, "why_no_hand");
+					return Locks.need(h.sand(), h.windingCost(), Messages.get(WndSand.class, "sand"));
+				case REFILL:
+					if (glass.cursed) return Messages.get(WndSand.class, "why_cursed");
+					if (glass.isFullyCharged()) return Messages.get(WndSand.class, "why_charged");
+					return Locks.need(h.sand(), TimeGlass.REFILL, Messages.get(WndSand.class, "sand"));
+				case BAG:
+					if (glass.cursed) return Messages.get(WndSand.class, "why_cursed");
+					if (!TimeGlass.canGrow(glass)) return Messages.get(WndSand.class, "why_biggest");
+					return Locks.need(h.sand(), TimeGlass.BAG, Messages.get(WndSand.class, "sand"));
+				case BUILD:
+					return Locks.need(h.sand(), TimeGlass.BUILD, Messages.get(WndSand.class, "sand"));
 			}
 		}
 
@@ -100,6 +125,11 @@ public class WndSand {
 			@Override
 			protected boolean enabled( int index ){
 				return uses.get(index).possible(hero);
+			}
+
+			@Override
+			protected String lockedReason( int index ){
+				return uses.get(index).whyNot(hero);
 			}
 
 			@Override

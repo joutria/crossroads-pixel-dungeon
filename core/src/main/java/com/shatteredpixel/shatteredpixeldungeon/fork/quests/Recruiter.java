@@ -78,6 +78,14 @@ public class Recruiter extends QuestNPC {
 			}
 
 			@Override
+			protected String lockedReason( int index ){
+				Mercenary.Kind k = kinds[index];
+				return com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.first(Fame.on() && k.rank > Fame.rank() ? txt("no_fame", Fame.title(k.rank)) : null,
+						Mercenary.count() >= Mercenary.limit() ? txt(Mercenary.limit() >= 3 ? "too_many_max" : "too_many") : null,
+						com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.gold(Mercenary.price(k)));
+			}
+
+			@Override
 			protected boolean hasInfo( int index ){
 				return index < Mercenary.Kind.values().length;
 			}

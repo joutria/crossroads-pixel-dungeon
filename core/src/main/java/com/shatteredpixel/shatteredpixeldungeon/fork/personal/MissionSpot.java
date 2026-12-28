@@ -347,7 +347,7 @@ public class MissionSpot extends QuestNPC {
 			String what = line("want_" + t.want.name().toLowerCase(java.util.Locale.ENGLISH));
 			rule = t.amount - given > 1 ? line("rule_offer_many", t.amount - given, what) : line("rule_offer", what);
 		}
-		onlyIf(can);
+		lockIf(com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.unless(can, rule));
 		ask(t.text("intro") + "\n\n" + rule, index -> {
 			if (index != 0 || Missions.active(taskId) == null) return;
 			if (t.want == Task.Want.GOLD){

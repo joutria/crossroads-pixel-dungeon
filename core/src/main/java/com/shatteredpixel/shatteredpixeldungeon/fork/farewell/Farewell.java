@@ -67,9 +67,11 @@ public class Farewell {
 				&& com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.picked == com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.NOT && !Tutorial.starting() && on(GamesInProgress.selectedClass);
 	}
 
-	//Dungeon.init, once the hero is ready
+	//Dungeon.init, once the hero is ready. It goes last (ForkHooks.runStarted) and only takes a run that starts in the
+	//dungeon: one that another start already sent elsewhere (tutorial, boss rush, workshop, any new one) stays there.
+	//Until v2.7.39 it named the starts it left alone, missed the workshop, and sent every workshop run here instead
 	public static void newRun(){
-		if (!Tutorial.in() && !Rush.in() && on(Dungeon.hero.heroClass)) Dungeon.branch = BRANCH;
+		if (Dungeon.branch == 0 && Dungeon.depth == 1 && on(Dungeon.hero.heroClass)) Dungeon.branch = BRANCH;
 	}
 
 	//ForkHooks.levelSwitched, in place of the trackers of the dungeon

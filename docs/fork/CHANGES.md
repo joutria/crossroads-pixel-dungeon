@@ -854,3 +854,24 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
 - Report texts: every cut (`Firebase`, `ErrorReports`, `BugReport`, `RunLog`) goes through `fork/report/TextCut`, which never splits
   an emoji or other two-half letter. Half a letter left by an older cut is sent as U+FFFD.
 - Checks: `KillswitchTest` (a turn blocked on a lock, a turn waiting forever, cut reports) and `ActorIdsTest`.
+
+## Nothing locks the player out without saying why (asked by Jose 2026-12-28)
+- `fork/ui/Locks`: a locked button still answers a tap, with why it is locked and what opens it. `Button.lock(why)` (hook in
+  SPD's `Button`: the tap and the key show the reason instead of doing nothing; `enable(true)` takes it off), `Locks.set(button,
+  open, why)`, `WndOptions.lockedReason(index)` (and `WndOptionsCondensed`), and `QuestNPC.lockIf(why...)` in place of `onlyIf`.
+  Reasons: `Locks.gold`, `need`, `relics`, `first`, `unless`; texts `fork.ui.locks.*`.
+- Given reasons: SPD's shop buyback, trade window, troll blacksmith, combo moves, monk abilities, Trinity, alchemy energy, ring and
+  artifact swap, Divine Inspiration, item picker (`WndBag`); the fork's NPC deals (all `lockIf`), route map travel, gem extraction,
+  factions, rivals, the Time Shifter's sand, the tamer's pet shop, the recruiter, combat style, ally packs, hero looks, Krampus Night.
+- Stairs (`ForkHooks.stairsRefused`, from `Hero.actTransition`): a floor sealed by its boss and a rooted hero say so. The Imp's vault
+  says why it won't open (`ForkHooks.impVaultShut`) and the vault's own stairs point to the crystal (`ForkHooks.vaultStairs`).
+- `tools/checks` ExplainedLocksTest keeps it that way. In fork code, `.enable(...)` with anything but `true` must be a `Locks.set` or
+  carry `//not a lock: why`.
+
+## Santa's workshop until December 31, and its way in (asked by Jose 2026-12-28)
+- Open to everybody from December 15 to 31 (`Workshop.OPEN_FROM`, `OPEN_TO`) by the device's date and time zone, whatever holiday is
+  kept on all year; keeping Christmas on all year opens it too. Before, it followed SPD's winter holidays (December 15 to 26).
+- `Workshop.whyShut`: shut, it says when it opens and what opens it; the holiday calendar is named only while the holidays are on.
+- `Farewell.newRun` only takes a run that no other start has sent elsewhere (`Dungeon.branch == 0`). It used to list the starts it
+  left alone and missed the workshop, so after the tutorial every workshop run went to the farewell without a word.
+

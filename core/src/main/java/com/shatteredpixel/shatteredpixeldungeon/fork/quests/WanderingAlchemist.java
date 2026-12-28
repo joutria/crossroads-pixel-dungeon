@@ -47,8 +47,8 @@ public class WanderingAlchemist extends QuestNPC {
 				? new String[]{ txt("opt_might", mightPrice()), txt("opt_infusion", infusionPrice()),
 						txt("opt_relics", Relic.carried(Dungeon.hero), RELICS_WANTED), txt("opt_bye") }
 				: new String[]{ txt("opt_might", mightPrice()), txt("opt_infusion", infusionPrice()), txt("opt_bye") };
-		if (canTrade) onlyIf(Dungeon.gold >= mightPrice(), Dungeon.gold >= infusionPrice(), Relic.carried(Dungeon.hero) >= RELICS_WANTED);
-		else onlyIf(Dungeon.gold >= mightPrice(), Dungeon.gold >= infusionPrice());
+		if (canTrade) lockIf(com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.gold(mightPrice()), com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.gold(infusionPrice()), com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.relics(Relic.carried(Dungeon.hero), RELICS_WANTED));
+		else lockIf(com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.gold(mightPrice()), com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.gold(infusionPrice()));
 		ask(text, new OptionHandler() {
 			@Override
 			public void onPick( int index ) {

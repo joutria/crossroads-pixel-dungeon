@@ -109,7 +109,7 @@ public class WndBlacksmith extends Window {
 				});
 			}
 		};
-		pickaxe.enable(Blacksmith.Quest.pickaxe != null && Blacksmith.Quest.favor >= pickaxeCost);
+		com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.set(pickaxe, Blacksmith.Quest.pickaxe != null && Blacksmith.Quest.favor >= pickaxeCost, com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi.pickaxeLocked(pickaxeCost)); //fork: says why
 		buttons.add(pickaxe);
 
 		int reforgecost = 500 + 1000*Blacksmith.Quest.reforges;
@@ -119,7 +119,7 @@ public class WndBlacksmith extends Window {
 				GameScene.show(new WndReforge(troll, WndBlacksmith.this));
 			}
 		};
-		reforge.enable(Blacksmith.Quest.favor >= reforgecost);
+		com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.set(reforge, Blacksmith.Quest.favor >= reforgecost, com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi.favor(reforgecost)); //fork: says why
 		buttons.add(reforge);
 
 		int hardenCost = 500 + 1000*Blacksmith.Quest.hardens;
@@ -129,7 +129,7 @@ public class WndBlacksmith extends Window {
 				GameScene.selectItem(new HardenSelector());
 			}
 		};
-		harden.enable(Blacksmith.Quest.favor >= hardenCost);
+		com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.set(harden, Blacksmith.Quest.favor >= hardenCost, com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi.favor(hardenCost)); //fork: says why
 		buttons.add(harden);
 
 		int upgradeCost = 1000 + 1000*Blacksmith.Quest.upgrades;
@@ -139,7 +139,7 @@ public class WndBlacksmith extends Window {
 				GameScene.selectItem(new UpgradeSelector());
 			}
 		};
-		upgrade.enable(Blacksmith.Quest.favor >= upgradeCost);
+		com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.set(upgrade, Blacksmith.Quest.favor >= upgradeCost, com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi.favor(upgradeCost)); //fork: says why
 		buttons.add(upgrade);
 
 		RedButton smith = new RedButton(Messages.get(this, "smith", 2000), 6){
@@ -164,7 +164,7 @@ public class WndBlacksmith extends Window {
 				});
 			}
 		};
-		smith.enable(Blacksmith.Quest.favor >= 2000);
+		com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.set(smith, Blacksmith.Quest.favor >= 2000, com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi.favor(2000)); //fork: says why
 		buttons.add(smith);
 
 		ForkUi.addSmithButtons(this, buttons); //fork: gem sockets, and moving enchantments
@@ -190,7 +190,7 @@ public class WndBlacksmith extends Window {
 				});
 			}
 		};
-		cashOut.enable(Blacksmith.Quest.favor > 0);
+		com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.set(cashOut, Blacksmith.Quest.favor > 0, com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi.favor(1)); //fork: says why
 		buttons.add(cashOut);
 
 		float pos = message.bottom() + 3*GAP;
@@ -199,7 +199,7 @@ public class WndBlacksmith extends Window {
 			b.multiline = true;
 			b.setSize(width, b.reqHeight());
 			b.setRect(0, pos, width, b.reqHeight());
-			b.enable(b.active); //so that it's visually reflected
+			if (!b.locked()) b.enable(b.active); //so that it's visually reflected //fork: a locked one keeps its reason
 			add(b);
 			pos = b.bottom() + GAP;
 		}

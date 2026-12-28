@@ -45,7 +45,7 @@ public class Cartographer extends QuestNPC {
 			return;
 		}
 		final boolean pages = Expedition.shown();
-		onlyIf(Dungeon.gold >= mapPrice(), Dungeon.gold >= scrollPrice());
+		lockIf(com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.gold(mapPrice()), com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.gold(scrollPrice()));
 		String hello = pages && Expedition.complete() ? txt("hello_log_done") : txt("hello");
 		ask(hello + "\n\n" + txt("gold", Dungeon.gold), new OptionHandler() {
 			@Override

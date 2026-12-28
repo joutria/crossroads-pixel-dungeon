@@ -23,6 +23,7 @@
  */
 package com.shatteredpixel.shatteredpixeldungeon.fork.hero;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -111,7 +112,7 @@ public class WndCombatStyle extends Window {
 			pos = auto.bottom() + GAP;
 		}
 
-		use.enable(left == 0);
+		Locks.set(use, left == 0, Messages.get(this, "left", left));
 		use.setRect(0, pos, WIDTH, BTN);
 		add(use);
 

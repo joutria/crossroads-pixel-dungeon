@@ -44,7 +44,7 @@ public class PetDisplay extends QuestNPC {
 		String text = Messages.get(Pet.class, "desc_" + form().name().toLowerCase()) + "\n\n"
 				+ Messages.get(Tamer.class, "skill", Tamer.skillName(form())) + "\n\n"
 				+ Messages.get(Tamer.class, "gold", Dungeon.gold);
-		onlyIf(Dungeon.gold >= Tamer.petPrice(species) && Pet.count() < 2);
+		lockIf(com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.first(Tamer.petsFull(), com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.gold(Tamer.petPrice(species))));
 		ask(text, new OptionHandler() {
 			@Override
 			public void onPick( int index ) {

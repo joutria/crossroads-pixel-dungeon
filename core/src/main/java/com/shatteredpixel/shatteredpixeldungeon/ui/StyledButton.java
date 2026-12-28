@@ -112,6 +112,7 @@ public class StyledButton extends Button {
 	
 	public void enable( boolean value ) {
 		active = value;
+		if (value) lockedWhy = null; //fork: opened again
 		text.alpha( value ? 1.0f : 0.3f );
 		if (icon != null) icon.alpha( value ? 1.0f : 0.3f );
 	}

@@ -44,8 +44,8 @@ public class Bard extends QuestNPC {
 			return;
 		}
 		String priceText = price() == 0 ? txt("free") : txt("price", price());
-		boolean paid = Dungeon.gold >= price();
-		onlyIf(paid, paid, paid, paid);
+		String unpaid = com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.gold(price());
+		lockIf(unpaid, unpaid, unpaid, unpaid);
 		String verse = verse(played);
 		ask(txt("hello", MAX_SONGS - played) + (verse == null ? "" : "\n\n" + txt("verse_" + verse)) + "\n\n" + priceText, new OptionHandler() {
 			@Override

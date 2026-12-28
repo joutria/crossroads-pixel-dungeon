@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks;
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
@@ -617,7 +618,7 @@ public class ForkUi {
 					GameScene.selectItem(SmithSockets.extractSelector(wnd));
 				}
 			};
-			gold.enable(SmithSockets.hasGemsToExtract(Dungeon.hero));
+			Locks.set(gold, SmithSockets.hasGemsToExtract(Dungeon.hero), Messages.get(SmithSockets.class, "extract_none"));
 			buttons.add(gold);
 		}
 		int cost = SmithSockets.TRANSFER_COST;
@@ -632,8 +633,61 @@ public class ForkUi {
 				onClick.run();
 			}
 		};
-		button.enable(Blacksmith.Quest.favor >= cost);
+		Locks.set(button, Blacksmith.Quest.favor >= cost, favor(cost));
 		return button;
+	}
+
+	//------------------------------------------------------------------
+	// what each locked button and option of SPD's own windows says (fork/ui/Locks)
+
+	//WndBlacksmith: favor the troll asks for
+	public static String favor( int cost ){
+		return Locks.need(Blacksmith.Quest.favor, cost, Messages.get(Locks.class, "favor"));
+	}
+
+	public static String pickaxeLocked( int cost ){
+		return Blacksmith.Quest.pickaxe == null ? Messages.get(Locks.class, "pickaxe_gone") : favor(cost);
+	}
+
+	//WndCombo
+	public static String comboLocked( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Combo combo,
+	                                  com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Combo.ComboMove move ){
+		if (move.comboReq <= combo.getComboCount()) return Messages.get(Locks.class, "combo_used");
+		return Messages.get(Locks.class, "combo", move.comboReq, combo.getComboCount());
+	}
+
+	//WndMonkAbilities
+	public static String monkLocked( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MonkEnergy buff,
+	                                 com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MonkEnergy.MonkAbility abil ){
+		if (buff.energy >= abil.energyCost()) return Messages.get(Locks.class, "flurry_cooldown");
+		return Messages.get(Locks.class, "monk_energy", abil.energyCost(), (int) buff.energy);
+	}
+
+	//WndBag: an item the window is not asking for
+	public static String notSelectable( com.shatteredpixel.shatteredpixeldungeon.windows.WndBag.ItemSelector selector ){
+		String asked = selector == null ? null : selector.textPrompt();
+		return asked == null ? Messages.get(Locks.class, "not_this") : Messages.get(Locks.class, "not_this_for", asked);
+	}
+
+	//Trinity
+	public static String trinityLocked( boolean magicImmune, float charge, float cost ){
+		if (magicImmune) return Messages.get(Locks.class, "magic_immune");
+		return Messages.get(Locks.class, "charge", Messages.decimalFormat("#.#", cost), Messages.decimalFormat("#.#", charge));
+	}
+
+	//AlchemyScene
+	public static String energyWord(){
+		return Messages.get(Locks.class, "energy");
+	}
+
+	//KindofMisc: which ring or artifact to swap out
+	public static String miscSwapLocked( boolean empty ){
+		return Messages.get(Locks.class, empty ? "slot_empty" : "same_kind");
+	}
+
+	//PotionOfDivineInspiration
+	public static String inspirationLocked(){
+		return Messages.get(Locks.class, "tier_boosted");
 	}
 
 	//WndBlacksmith.WndReforge: what happens to the gems

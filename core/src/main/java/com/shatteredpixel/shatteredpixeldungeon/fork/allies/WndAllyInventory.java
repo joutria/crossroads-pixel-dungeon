@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.allies;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
@@ -133,7 +134,7 @@ public class WndAllyInventory extends WndTabbed {
 		for (int i = 0; i < 3; i++){
 			final AllyProgress.AllyGear g = d.slot(i);
 			final int index = i;
-			slot(g != null ? g : new WndBag.Placeholder(holders[i]), g != null, i * step, TITLE, slot,
+			slot(g != null ? g : new WndBag.Placeholder(holders[i]), g != null, null, i * step, TITLE, slot,
 					() -> AllyProgress.takeOff(Dungeon.hero, ally, index), g);
 		}
 
@@ -155,7 +156,7 @@ public class WndAllyInventory extends WndTabbed {
 		int packCols = side ? SIDE_COLS : cols;
 		for (int i = 0; i < packSlots; i++){
 			final Item it = i < d.pack.size() ? d.pack.get(i) : null;
-			slot(it, it != null, (i % packCols) * step, y + (i / packCols) * step, slot,
+			slot(it, it != null, null, (i % packCols) * step, y + (i / packCols) * step, slot,
 					() -> AllyProgress.takeBack(Dungeon.hero, ally, it), it);
 		}
 
@@ -203,7 +204,7 @@ public class WndAllyInventory extends WndTabbed {
 
 		for (int i = 0; i < bagSlots; i++){
 			final Item it = i < mine.size() ? mine.get(i) : null;
-			slot(it, AllyProgress.canGive(Dungeon.hero, ally, it), left + (i % cols) * step, top + HEADER + (i / cols) * step, slot,
+			slot(it, AllyProgress.canGive(Dungeon.hero, ally, it), AllyProgress.whyNotGive(Dungeon.hero, ally, it), left + (i % cols) * step, top + HEADER + (i / cols) * step, slot,
 					() -> AllyProgress.give(Dungeon.hero, ally, it), it)
 					.burden(bag == Dungeon.hero.belongings.backpack ? Burden.slotTier(i + (Dungeon.hero.belongings.secondWep != null ? 1 : 0)) : 0);
 		}
@@ -267,7 +268,8 @@ public class WndAllyInventory extends WndTabbed {
 	private interface Move { boolean run(); }
 
 	//a slot that passes its item to the other side; info is what a long press explains, if anything
-	private InventorySlot slot( Item shown, boolean active, float x, float y, int size, final Move move, final Item info ){
+	//an empty place has nothing to say; an item that can't be given says why when tapped
+	private InventorySlot slot( Item shown, boolean active, String why, float x, float y, int size, final Move move, final Item info ){
 		InventorySlot s = new InventorySlot(shown){
 			@Override
 			protected void onClick() {
@@ -283,7 +285,8 @@ public class WndAllyInventory extends WndTabbed {
 			}
 		};
 		s.setRect(x, y, size, size);
-		if (!active) s.enable(false);
+		if (!active && (shown == null || why == null)) s.enable(false); //not a lock: an empty place
+		else if (!active) Locks.set(s, false, why);
 		add(s);
 		return s;
 	}

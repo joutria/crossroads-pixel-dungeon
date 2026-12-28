@@ -1457,6 +1457,7 @@ public class Hero extends Char {
 
 		if (rooted) {
 			PixelScene.shake(1, 1f);
+			ForkHooks.stairsRefused(transition, pos, true); //fork: says why
 			ready();
 			return false;
 
@@ -1476,6 +1477,7 @@ public class Hero extends Char {
 			return true;
 
 		} else {
+			ForkHooks.stairsRefused(transition, pos, false); //fork: a sealed floor says why
 			ready();
 			return false;
 		}

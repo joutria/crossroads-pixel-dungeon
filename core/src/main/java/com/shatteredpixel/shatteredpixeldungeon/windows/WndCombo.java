@@ -76,7 +76,7 @@ public class WndCombo extends Window {
 			moveBtn.multiline = true;
 			moveBtn.setSize(width, moveBtn.reqHeight());
 			moveBtn.setRect(0, pos, width, moveBtn.reqHeight());
-			moveBtn.enable(combo.canUseMove(move));
+			com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.set(moveBtn, combo.canUseMove(move), com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi.comboLocked(combo, move)); //fork: says why
 			add(moveBtn);
 			pos = moveBtn.bottom() + MARGIN;
 		}

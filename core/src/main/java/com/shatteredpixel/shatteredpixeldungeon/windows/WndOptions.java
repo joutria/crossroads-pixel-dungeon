@@ -115,6 +115,7 @@ public class WndOptions extends Window {
 			}
 
 			btn.enable(enabled(i));
+			if (!enabled(i)) btn.lock(lockedReason(i)); //fork: a locked option says why when tapped (fork/ui/Locks)
 
 			pos += btnHeight + MARGIN;
 		}
@@ -124,6 +125,12 @@ public class WndOptions extends Window {
 
 	protected boolean enabled( int index ){
 		return true;
+	}
+
+	//fork: why an option that can't be picked is locked, and what opens it. Each window that locks options gives its own
+	//(tools/checks ExplainedLocksTest); this one is only for one that doesn't
+	protected String lockedReason( int index ){
+		return com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.unavailable();
 	}
 	
 	protected void onSelect( int index ) {}

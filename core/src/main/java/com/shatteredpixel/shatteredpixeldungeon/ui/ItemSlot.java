@@ -339,6 +339,7 @@ public class ItemSlot extends Button {
 	public void enable( boolean value ) {
 		
 		active = value;
+		if (value) lockedWhy = null; //fork: opened again
 		//reset properties if was pressed
 		if (!active && pressedButton == this){
 			hotArea.reset();

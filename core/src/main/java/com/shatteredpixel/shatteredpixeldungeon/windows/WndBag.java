@@ -406,6 +406,7 @@ public class WndBag extends WndTabbed {
 
 		if (item == null || (selector != null && !selector.itemSelectable(item))){
 			slot.enable(false);
+			if (item != null) slot.lock(com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi.notSelectable(selector)); //fork: says why it can't be picked
 		}
 		
 		if (++col >= nCols) {

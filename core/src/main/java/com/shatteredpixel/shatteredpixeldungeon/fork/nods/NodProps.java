@@ -330,7 +330,7 @@ public class NodProps {
 		protected void touch( Hero hero ){
 			final NodItems.Cap caps = hero.belongings.getItem(NodItems.Cap.class);
 			final int has = caps == null ? 0 : caps.quantity();
-			onlyIf(has >= PRICE);
+			lockIf(com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.need(has, PRICE, Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.class, "caps")));
 			window(() -> ask(txt("intro", PRICE, has), index -> {
 				if (index != 0) return;
 				if (has == PRICE) caps.detachAll(hero.belongings.backpack);
@@ -796,7 +796,7 @@ public class NodProps {
 				return;
 			}
 			final Food food = Dungeon.hero.belongings.getItem(Food.class);
-			onlyIf(food != null);
+			lockIf(com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.unless(food != null, Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.class, "food")));
 			ask(txt("intro"), index -> {
 				if (index != 0) return;
 				food.detach(Dungeon.hero.belongings.backpack);

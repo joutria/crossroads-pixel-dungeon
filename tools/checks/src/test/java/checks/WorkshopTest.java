@@ -1,5 +1,6 @@
 package checks;
 
+import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
@@ -146,12 +147,75 @@ public class WorkshopTest extends Check {
 	@Test
 	public void openAtChristmasOrOnceEarned(){
 		Assert.assertFalse("in May, with nothing beaten", Workshop.open());
+		Season.today = new GregorianCalendar(2026, 11, 15, 12, 0);
+		Assert.assertTrue("the first day", Workshop.open());
 		Season.today = new GregorianCalendar(2026, 11, 26, 12, 0);
 		Assert.assertTrue("at Christmas", Workshop.open());
-		Season.today = new GregorianCalendar(2026, 11, 27, 12, 0);
-		Assert.assertFalse("the day after", Workshop.open());
+		//Jose, 2026-12-28: open to everybody until the 31st
+		Season.today = new GregorianCalendar(2026, 11, 28, 12, 0);
+		Assert.assertTrue("after Christmas", Workshop.open());
+		Season.today = new GregorianCalendar(2026, 11, 31, 23, 59);
+		Assert.assertTrue("the last minute of the 31st", Workshop.open());
+		Season.today = new GregorianCalendar(2027, 0, 1, 0, 0);
+		Assert.assertFalse("the new year", Workshop.open());
+		Season.today = new GregorianCalendar(2026, 11, 14, 23, 59);
+		Assert.assertFalse("the day before", Workshop.open());
+
+		//another holiday kept on all year, or the holidays switched off, don't shut it at Christmas
+		Season.today = new GregorianCalendar(2026, 11, 20, 12, 0);
+		Season.choose(Season.HALLOWEEN);
+		Assert.assertTrue("Halloween kept on", Workshop.open());
+		Season.choose(null);
+		ForkSettings.set(ForkSettings.Feature.SEASONS, false);
+		Assert.assertTrue("holidays switched off", Workshop.open());
+		ForkSettings.set(ForkSettings.Feature.SEASONS, true);
+
+		//Christmas kept on all year opens it in May
+		Season.today = new GregorianCalendar(2026, 4, 20, 12, 0);
+		Season.choose(Season.CHRISTMAS);
+		Assert.assertTrue("Christmas kept on", Workshop.open());
+		Season.choose(null);
+
 		GameSettings.put("workshop_wins", 1);
 		Assert.assertTrue("whoever beat Krampus", Workshop.open());
+	}
+
+	//shut, it says so, until when, and what opens it, in both languages
+	@Test
+	public void shutSaysWhy(){
+		String why = Workshop.whyShut();
+		text(why);
+		Assert.assertTrue(why, why.contains(String.valueOf(Workshop.OPEN_FROM)) && why.contains(String.valueOf(Workshop.OPEN_TO)));
+		Assert.assertTrue("the calendar is named while the holidays are on", why.contains(Messages.get(Workshop.class, "shut_calendar")));
+		ForkSettings.set(ForkSettings.Feature.SEASONS, false);
+		Assert.assertFalse("no calendar to point to", Workshop.whyShut().contains(Messages.get(Workshop.class, "shut_calendar")));
+		ForkSettings.set(ForkSettings.Feature.SEASONS, true);
+	}
+
+	//Dec 28 2026: once the tutorial was completed, the farewell took every new run, the workshop's too, so picking the
+	//workshop led to the hero's farewell without a word. A run that another start sends elsewhere stays there
+	@Test
+	public void expeditionStartsThereAfterTheTutorial() throws Exception {
+		Badges.loadGlobal();
+		boolean had = Badges.isUnlocked(Badges.Badge.TUTORIAL);
+		Badges.unlock(Badges.Badge.TUTORIAL);
+		try {
+			for (HeroClass c : HeroClass.values()){
+				GamesInProgress.selectedClass = c;
+				run(4000 + c.ordinal());
+				Assert.assertEquals("workshop picked with " + Dungeon.hero.heroClass + ": branch", Workshop.BRANCH, Dungeon.branch);
+				Assert.assertEquals("workshop picked with " + Dungeon.hero.heroClass + ": depth", 2, Dungeon.depth);
+			}
+			//and a plain new run still starts at the farewell
+			GamesInProgress.selectedClass = HeroClass.WARRIOR;
+			Dungeon.hero = null;
+			Dungeon.level = null;
+			Workshop.picked = Workshop.NOT;
+			Dungeon.init();
+			Assert.assertEquals("a plain run", com.shatteredpixel.shatteredpixeldungeon.fork.farewell.Farewell.BRANCH, Dungeon.branch);
+		} finally {
+			if (!had) Badges.disown(Badges.Badge.TUTORIAL);
+		}
 	}
 
 	//lines put together while playing

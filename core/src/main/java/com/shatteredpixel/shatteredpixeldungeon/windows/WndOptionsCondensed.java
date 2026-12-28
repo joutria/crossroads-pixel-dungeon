@@ -63,6 +63,7 @@ public class WndOptionsCondensed extends WndOptions {
 			};
 			if (hasIcon(i)) btn.icon(getIcon(i));
 			btn.enable(enabled(i));
+			if (!enabled(i)) btn.lock(lockedReason(i)); //fork: a locked option says why when tapped
 			btn.setSize(btn.reqWidth(), BUTTON_HEIGHT);
 			add( btn );
 			buttons.add(btn);

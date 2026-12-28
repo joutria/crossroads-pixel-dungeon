@@ -162,8 +162,8 @@ public class WndRunLog extends Window {
 	private void show( int index ){
 		shown = Math.max(0, Math.min(runs.size() - 1, index));
 		if (older != null){
-			older.enable(shown < runs.size() - 1);
-			newer.enable(shown > 0);
+			older.enable(shown < runs.size() - 1); //not a lock: page arrows
+			newer.enable(shown > 0); //not a lock: page arrows
 		}
 		preview.text(runs.get(shown));
 		preview.setPos(0, 0);

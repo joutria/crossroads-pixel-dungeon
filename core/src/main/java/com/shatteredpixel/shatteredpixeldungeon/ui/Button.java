@@ -51,6 +51,18 @@ public class Button extends Component {
 	}
 	protected boolean clickReady;
 
+	//fork: a locked button still answers a tap, with why it is locked (fork/ui/Locks). Call after enable(false)
+	protected String lockedWhy = null;
+
+	public void lock( String why ){
+		lockedWhy = why;
+		if (why != null) active = true;
+	}
+
+	public boolean locked(){
+		return lockedWhy != null;
+	}
+
 	@Override
 	protected void createChildren() {
 		hotArea = new PointerArea( 0, 0, 0, 0 ) {
@@ -75,6 +87,10 @@ public class Button extends Component {
 			protected void onClick( PointerEvent event ) {
 				if (clickReady) {
 					killTooltip();
+					if (lockedWhy != null){ //fork: says why instead of doing nothing
+						com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.explain(lockedWhy);
+						return;
+					}
 					switch (event.button){
 						case PointerEvent.LEFT: default:
 							Button.this.onClick();
@@ -137,7 +153,8 @@ public class Button extends Component {
 						Button.this.onPointerUp();
 						if (pressedButton == Button.this) {
 							pressedButton = null;
-							if (clickReady) onClick();
+							if (clickReady && lockedWhy != null) com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.explain(lockedWhy); //fork
+							else if (clickReady) onClick();
 						}
 					}
 					return true;

@@ -152,6 +152,11 @@ public class Factions {
 				}
 
 				@Override
+				protected String lockedReason( int index ) {
+					return com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.gold(price());
+				}
+
+				@Override
 				protected void onSelect( int index ) {
 					if (!sells) index++;
 					if (index == 0) buy(hero);

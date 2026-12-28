@@ -287,6 +287,11 @@ public class Shopkeeper extends NPC {
 					}
 
 					@Override
+					protected String lockedReason(int index) { //fork: says why
+						return index > 1 ? com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.gold(buybackItems.get(index-2).value()) : super.lockedReason(index);
+					}
+
+					@Override
 					protected boolean hasIcon(int index) {
 						return index > 1;
 					}

@@ -51,6 +51,8 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
 - **BagsTest** hands out random items and bags with a full backpack: nothing is lost or doubled, and it always ends.
 - **RushTest** checks that what the boss rush's bosses put on the floor (banner, crystals, portal, jar) is in the arena
   and not in the camp, also in fights already saved, and that a run lost to that bug goes back to its fight.
+- **EelMotherTest** checks that the Eel Mother is always put in water (cisterns, saved floors, boss rush), never leaves it
+  on her own, dies when dragged onto dry ground or levitating, and swims back if an older save left her on land.
 - **RiftTest** checks that each rival's rift is there, can be walked to, is named, shows on a mapped floor and is on the route
   map, also in runs begun before that, and that it closes once the rival is beaten. In the four dens, the rival is in
   sight from the door, also at midnight.

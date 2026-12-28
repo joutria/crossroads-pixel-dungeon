@@ -13,6 +13,10 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 
 import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.nio.file.Files;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -61,6 +65,23 @@ public class SecurityTest extends Check {
 		Headless.reported.clear();
 		RunLog.restore(old);
 		assertTrue(Headless.reported.toString(), Headless.reported.isEmpty());
+	}
+
+	//a tag can be moved to other code by whoever controls the action, a commit can't
+	@Test
+	public void actionsOfOthersArePinnedToACommit() throws Exception {
+		int found = 0;
+		//tests run in core/src/main/assets
+		for (File workflow : new File("../../../../.github/workflows").listFiles()) {
+			Matcher uses = Pattern.compile("uses:\\s*(\\S+)").matcher(new String(Files.readAllBytes(workflow.toPath()), "UTF-8"));
+			while (uses.find()) {
+				String action = uses.group(1);
+				if (action.startsWith("actions/") || action.startsWith("gradle/")) continue; //GitHub's and Gradle's own
+				found++;
+				assertTrue(workflow.getName() + ": " + action, action.matches("[^@]+@[0-9a-f]{40}"));
+			}
+		}
+		assertTrue(found > 0);
 	}
 
 	@Test

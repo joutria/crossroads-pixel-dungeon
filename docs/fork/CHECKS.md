@@ -74,6 +74,8 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
 - **SightAndPathTest** compares what is seen, how shots fly and the paths found with slow and simple ways of working them out.
 - **DamageTest** checks the sums of an attack: hits, armor, shields, shared damage and death.
 - **TacticsTest** checks that enemies use the ground, avoid its dangers and get out of lava without harming themselves.
+- **SecurityTest** checks that only the published APK is installed, that a backup never carries the permission to send, and
+  that the actions of others in the workflows are pinned to a commit.
 - **TextsTest** reads the compiled game for the text keys the code asks for, asks every item, creature, trap,
   plant and visible buff for its name and description, and compares `custom.properties` with
   `custom_es.properties` (same keys, same `%s` and `%d`). Keys built while playing can only be seen if they

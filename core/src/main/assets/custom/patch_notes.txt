@@ -4,6 +4,8 @@
 # ICON or ITEM name | título | texto | title | text      is one change
 
 = v2.7 | 2026-12-26 | Fiestas y el taller | Holidays and the workshop
+== v2.7.32
+ICON DATA | Pruebas de actualización más seguras | Una herramienta externa con la que probamos las actualizaciones en móviles simulados queda _fijada a una versión exacta_, para que nadie pueda cambiarla sin que lo veamos. _En el juego no cambia nada_ y no tienes que hacer nada. | Safer update tests | An outside tool we use to test updates on simulated phones is now _fixed to one exact version_, so nobody can change it without us noticing. _Nothing changes in the game_ and you don't need to do anything.
 == v2.7.31
 ICON TALENT | Las horas del Cronomante, a la vista | En el móvil, el _reloj azul_ del Cronomante solo se iba apagando, sin decir cuántas _horas_ quedaban. Ahora el número está _junto al reloj_ y también en el reloj de arena de _Lentitud_ de los accesos rápidos, que mientras se recarga muestra los turnos que le faltan. | The Time Shifter's hours in plain sight | On phones, the Time Shifter's _blue clock_ only greyed out, without saying how many _hours_ were left. The number now stands _beside the clock_, and also on the _Slow_ hourglass in the quick slots, which shows the turns left while it recharges.
 == v2.7.30

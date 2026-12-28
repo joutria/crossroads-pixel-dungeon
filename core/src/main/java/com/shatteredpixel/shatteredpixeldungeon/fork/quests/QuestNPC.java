@@ -132,15 +132,19 @@ public abstract class QuestNPC extends NPC {
 	}
 
 	//finds a free cell for an NPC: passable, empty and away from the stairs
-	//and, if the floor allows it, where the hero can walk to and without getting in the way
+	//and, if the floor allows it, where the hero can walk to and without getting in the way:
+	//inside an ordinary room first, then out of the corridors' way, and never in a doorway or where it cuts the floor
 	public static int freeCell( Level level, int awayFrom, int minDist ){
-		for (int strict = 2; strict >= 1; strict--){
+		for (int strict = 3; strict >= 1; strict--){
 			int cell = freeCell(level, awayFrom, minDist, strict);
+			//random tries can miss the few cells of a room: look at all of them before settling for a corridor
+			if (cell < 0 && strict == 3) cell = anyCell(level, awayFrom, minDist, strict);
 			if (cell >= 0) return cell;
 		}
 		//the random tries missed: every cell the hero can walk to, closer to awayFrom if it must be. It used to take any
 		//free cell here, also behind a locked or hidden door, which could leave a quest giver or a reward out of reach
-		int cell = walkableCell(level, awayFrom, minDist);
+		int cell = walkableCell(level, awayFrom, minDist, 3);
+		if (cell < 0) cell = walkableCell(level, awayFrom, minDist, 1);
 		if (cell >= 0) return cell;
 		//a floor whose way in isn't known yet
 		return freeCell(level, awayFrom, minDist, 0);
@@ -154,11 +158,19 @@ public abstract class QuestNPC extends NPC {
 		return -1;
 	}
 
-	private static int walkableCell( Level level, int awayFrom, int minDist ){
+	private static int anyCell( Level level, int awayFrom, int minDist, int strict ){
+		java.util.ArrayList<Integer> cells = new java.util.ArrayList<>();
+		for (int cell = 0; cell < level.length(); cell++){
+			if (fits(level, cell, awayFrom, minDist, strict)) cells.add(cell);
+		}
+		return cells.isEmpty() ? -1 : com.watabou.utils.Random.element(cells);
+	}
+
+	private static int walkableCell( Level level, int awayFrom, int minDist, int strict ){
 		for (int dist : new int[]{ minDist, minDist / 2, 0 }){
 			java.util.ArrayList<Integer> cells = new java.util.ArrayList<>();
 			for (int cell = 0; cell < level.length(); cell++){
-				if (fits(level, cell, awayFrom, dist, 1)) cells.add(cell);
+				if (fits(level, cell, awayFrom, dist, strict)) cells.add(cell);
 			}
 			if (!cells.isEmpty()) return com.watabou.utils.Random.element(cells);
 		}
@@ -175,6 +187,7 @@ public abstract class QuestNPC extends NPC {
 		if (level.plants.get(cell) != null || level.traps.get(cell) != null) return false;
 		if (strict > 0 && !Placement.good(level, cell)) return false;
 		if (strict > 1 && Placement.inSpecialRoom(level, cell)) return false;
+		if (strict > 2 && !Placement.inRoom(level, cell)) return false;
 		return true;
 	}
 

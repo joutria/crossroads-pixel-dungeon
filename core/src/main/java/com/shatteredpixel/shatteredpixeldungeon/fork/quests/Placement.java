@@ -13,6 +13,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.Room;
+import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.connection.ConnectionRoom;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.SpecialRoom;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
@@ -24,7 +25,8 @@ import java.util.HashSet;
 
 /**
  * Where the fork may put characters that never move: somewhere the hero can walk to from the stairs
- * without a key or a secret door, and never in a spot that closes off part of the floor.
+ * without a key or a secret door, and never in a spot that closes off part of the floor, a doorway included:
+ * locked, crystal and secret doors and barricades are ways through too, they only open later.
  * Floors saved before this rule are put right when the hero enters them.
  */
 public class Placement {
@@ -70,6 +72,35 @@ public class Placement {
 		return level.map[cell] == Terrain.DOOR || level.map[cell] == Terrain.OPEN_DOOR;
 	}
 
+	//a way through that may still be shut: a key, a crystal key, searching or fire opens it later. Nobody may stand
+	//in front of one, and it can only be used straight on, like any door
+	public static boolean isWay( Level level, int cell ){
+		switch (level.map[cell]){
+			case Terrain.DOOR: case Terrain.OPEN_DOOR: case Terrain.LOCKED_DOOR: case Terrain.HERO_LKD_DR:
+			case Terrain.CRYSTAL_DOOR: case Terrain.SECRET_DOOR: case Terrain.BARRICADE:
+				return true;
+			default:
+				return false;
+		}
+	}
+
+	//inside a room, not in a corridor: on floors made of rooms, any room but the passages between them;
+	//elsewhere (rooms the fork digs, floors of its own) any cell that isn't squeezed between two walls
+	public static boolean inRoom( Level level, int cell ){
+		if (level instanceof RegularLevel && ((RegularLevel) level).rooms() != null){
+			Room r = ((RegularLevel) level).room(cell);
+			if (r != null) return !(r instanceof ConnectionRoom);
+		}
+		int w = level.width();
+		boolean across = shut(level, cell - 1) && shut(level, cell + 1);
+		boolean along = shut(level, cell - w) && shut(level, cell + w);
+		return !across && !along;
+	}
+
+	private static boolean shut( Level level, int cell ){
+		return cell < 0 || cell >= level.length() || !walkable(level, cell) && !isWay(level, cell);
+	}
+
 	//true if something standing here for good leaves every way around it open: the free cells around
 	//it all touch each other, so nobody ever needs this one to get through
 	public static boolean leavesWayOpen( Level level, int cell ){
@@ -80,10 +111,11 @@ public class Placement {
 		for (int i = 0; i < 8; i++){
 			int c = ring[i];
 			if (c < 0 || c >= level.length()) continue;
+			//a door can only be used straight on, so nobody may stand right in front of one; that goes for doors
+			//that are still locked or hidden too, or the room behind them is lost once they open
+			if (i % 2 == 1 && isWay(level, c)) return false;
 			Mob m = level.findMob(c);
-			free[i] = walkable(level, c) && (m == null || !Char.hasProp(m, Char.Property.IMMOVABLE));
-			//a door can only be used straight on, so nobody may stand right in front of one
-			if (free[i] && i % 2 == 1 && isDoor(level, c)) return false;
+			free[i] = (walkable(level, c) || isWay(level, c)) && (m == null || !Char.hasProp(m, Char.Property.IMMOVABLE));
 			if (free[i]){ count++; first = i; }
 		}
 		if (count == 0) return false;
@@ -99,7 +131,7 @@ public class Placement {
 				if (!free[j] || seen[j] || !level.adjacent(ring[i], ring[j])) continue;
 				boolean straight = ring[i] - ring[j] == 1 || ring[j] - ring[i] == 1
 						|| Math.abs(ring[i] - ring[j]) == w;
-				if (straight || !isDoor(level, ring[i]) && !isDoor(level, ring[j])){
+				if (straight || !isWay(level, ring[i]) && !isWay(level, ring[j])){
 					seen[j] = true;
 					queue.add(j);
 				}

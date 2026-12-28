@@ -763,6 +763,8 @@ Engarzar no quita ni el encantamiento ni las mejoras.
 - **Fundir:** tres gemas iguales del mismo grado dan una del siguiente (tallada, pulida, perfecta).
 - **Sacarlas:** a mano, la gema baja un grado o se rompe. El herrero troll las saca intactas y puede abrir un hueco más. Fundir
   la pieza en la olla de alquimia también las devuelve intactas.
+- **Sacarlas por oro:** al herrero también puedes pagarle con oro, una gema o todas: 100 por cada tallada, 200 por cada pulida y
+  400 por cada perfecta. No gasta favor. Lo ofrece desde que aceptas su misión, y sigue ahí cuando se te acaba el favor.
 - **Mover un encantamiento:** el herrero troll lo pasa de una pieza a otra del mismo tipo por 750 de favor. También vale
   para los glifos.
 

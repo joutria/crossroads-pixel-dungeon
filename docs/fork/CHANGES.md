@@ -581,6 +581,8 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
 - `LeapFx`: how that looks. He crumbles into sand, leaves fading copies in the free cells of the line and forms again; Rewind is the same run backwards over the cells he walked (`Hours.wayBack`). It only draws, so it never decides or delays anything.
 - `TimeSkills` (learned abilities), `WndSand` (what sand buys), `TimeGlass` (the hourglass: refills, bags, building one, blows that don't end
   the freeze through `Invisibility.dispel`), `TimeAbilities` (armor), `Timekeeper` (the notes of the hourglass's maker, in the journal).
+- The hours stand beside the small clock on phones (`Hours.smallIconText`, drawn by `BuffIndicator`, where that icon takes two places) and on
+  the Slow quickslot (`SlowTime.status`). Check: `HoursDisplayTest`.
 - Rewind forgets the past when the floor changes or a boss room locks or opens. Hours don't come back where health doesn't.
 - Story: the clockmaker's sister was the Necromancer's wife. Each appears in the other's farewell, mission or ending; keep both in step.
 - Sprites: Remixed Pixel Dungeon's layers and SPD's items, recoloured (`custom/time_shifter.png`).

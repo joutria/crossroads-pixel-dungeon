@@ -264,6 +264,8 @@ public class BuffIndicator extends Component {
 			pos++;
 
 			lastIconRight = icon.right()-1;
+			//fork: an icon with its number beside it takes a second place
+			if (icon.besideText()){ pos++; lastIconRight += size + 1; }
 
 			//if we're out of overall width but have more height, or this row has hits its limit
 			if ((rowTop+2*size+2 <= height && (pos * (size + 1) + size > width))
@@ -351,6 +353,11 @@ public class BuffIndicator extends Component {
 			add( text );
 		}
 
+		//fork: a small icon that shows its number beside it
+		boolean besideText(){
+			return !large && !ForkUi.smallIconText(buff).isEmpty();
+		}
+
 		public void updateIcon(){
 			((BuffIcon)icon).refresh(buff);
 			//round up to the nearest pixel if <50% faded, otherwise round down
@@ -363,6 +370,15 @@ public class BuffIndicator extends Component {
 					grey.scale.set(icon.width(), (float) Math.ceil(zoom * fadeHeight) / zoom);
 				} else {
 					grey.scale.set(icon.width(), (float) Math.floor(zoom * fadeHeight) / zoom);
+				}
+				//fork: a few small icons carry their number too (the Time Shifter's hours)
+				String small = large ? "" : ForkUi.smallIconText(buff);
+				if (!small.isEmpty()){
+					text.visible = true;
+					text.hardlight(1f, 1f, 1f);
+					text.alpha(ForkUi.hudTextAlpha());
+					text.text(small);
+					text.measure();
 				}
 			} else if (!buff.iconTextDisplay().isEmpty()) {
 				text.visible = true;
@@ -382,6 +398,13 @@ public class BuffIndicator extends Component {
 			grey.x = icon.x = this.x + (large ? 0 : 1);
 			grey.y = icon.y = this.y + (large ? 0 : 2) + topOffset;
 
+			if (!large){ //fork: the small icon's number sits beside it, as big as the health bar's
+				text.scale.set(PixelScene.align(ForkUi.hudTextScale()));
+				text.x = icon.x + icon.width() + 1;
+				text.y = icon.y + (icon.height() - text.baseLine()) / 2f;
+				PixelScene.align(text);
+				return;
+			}
 			if (text.width > width()){
 				text.scale.set(PixelScene.align(0.5f));
 			} else {

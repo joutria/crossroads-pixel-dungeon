@@ -16,8 +16,39 @@ permissions:
   contents: read
 
 jobs:
+  # builds the bot once and hands it to every game below. When each game built it for itself, ten jobs downloaded
+  # the same libraries from Maven Central at the same moment, and it answered "too many requests" (HTTP 429):
+  # three play checks failed that way on Dec 28 2026 without the game ever starting
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
+      # a refused download is tried again a little later, three times at most
+      - name: Build the bot
+        run: |
+          for try in 1 2 3; do
+            ./gradlew --no-daemon -p tools/bot bot:installDist && exit 0
+            [ $try -lt 3 ] && sleep $((try * 30))
+          done
+          exit 1
+      # what play.sh runs: the bot with its libraries, the lock watcher and the game's classes
+      - name: Pack the bot
+        run: tar -czf "$RUNNER_TEMP/bot-build.tgz" tools/bot/bot/build/install tools/bot/locks/build/libs core/build/classes/java/main
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: bot-build
+          path: ${{ runner.temp }}/bot-build.tgz
+          retention-days: 1
+
   play:
     name: ${{ matrix.name }}
+    needs: bot
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -45,18 +76,22 @@ jobs:
           - name: tutorial-es-135x240
             args: mode=tutorial lang=es w=675 h=1200 scale=5 minutes=5
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-java@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
           distribution: temurin
           java-version: 21
-      - uses: gradle/actions/setup-gradle@v6
       - name: A screen without a screen
         run: sudo apt-get install -y -q xvfb libgl1-mesa-dri > /dev/null
-      - run: ./gradlew --no-daemon -p tools/bot bot:installDist
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: bot-build
+          path: ${{ runner.temp }}
+      - name: Unpack the bot
+        run: tar -xzf "$RUNNER_TEMP/bot-build.tgz"
       - name: Play
         run: tools/bot/play.sh "$RUNNER_TEMP/bot" ${{ matrix.args }} seed=${{ github.run_number }}
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:
           name: bot-${{ matrix.name }}

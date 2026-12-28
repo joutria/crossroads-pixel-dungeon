@@ -101,6 +101,11 @@ public class PotionOfDivineInspiration extends ExoticPotion {
 			}
 
 			@Override
+			protected String lockedReason(int index) { //fork: says why
+				return com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi.inspirationLocked();
+			}
+
+			@Override
 			protected void onSelect(int index) {
 				super.onSelect(index);
 

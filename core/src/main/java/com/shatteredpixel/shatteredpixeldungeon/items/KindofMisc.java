@@ -128,6 +128,11 @@ public abstract class KindofMisc extends EquipableItem {
 						protected boolean enabled(int index) {
 							return enabled[index];
 						}
+
+						@Override
+						protected String lockedReason(int index) { //fork: says why
+							return com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi.miscSwapLocked(miscs[index] == null);
+						}
 					});
 
 			return false;

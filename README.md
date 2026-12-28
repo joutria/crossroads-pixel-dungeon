@@ -623,7 +623,7 @@ de cada combate hay un campamento con un pozo que cura, una olla y botín, y al 
 
 Krampus ha encerrado a Papá Noel en su taller y quiere juzgar él a todo el mundo. Es una expedición de _cinco pisos_ con
 partida propia, desde el nivel 1 y con el héroe que quieras: en la pantalla de héroes, toca el engranaje y luego la campana.
-Del 15 al 26 de diciembre está abierta para todos, y el resto del año desde que vences una vez al jefe de las alcantarillas.
+Del 15 al 31 de diciembre está abierta para todos, y el resto del año desde que vences una vez al jefe de las alcantarillas.
 
 <p>
 <img src="docs/guia/pantallas/taller-menu.png" alt="La ventana del taller, con lo que desbloquea" width="24%">

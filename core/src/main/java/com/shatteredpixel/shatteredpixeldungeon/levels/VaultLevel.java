@@ -205,6 +205,7 @@ public class VaultLevel extends CityLevel {
 	@Override
 	public boolean activateTransition(Hero hero, LevelTransition transition) {
 		//walking onto transitions does nothing, need to use crystal
+		com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.vaultStairs(); //fork: says so
 		return false;
 	}
 

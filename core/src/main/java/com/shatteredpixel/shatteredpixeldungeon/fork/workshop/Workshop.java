@@ -84,10 +84,28 @@ public class Workshop {
 		return Math.max(1, Math.min(FLOORS, (depth + 1) / 2));
 	}
 
-	//at Christmas it is open to everybody, and the rest of the year to whoever has beaten a first boss once
+	//open to everybody from December 15 to 31 by the device's date and time zone (Jose, 2026-12-28: "until 31st dec"),
+	//or all year to whoever keeps Christmas on in the holiday calendar; the rest of the year, to whoever has beaten a
+	//first boss once. By the date itself, so that keeping another holiday on all year doesn't shut it at Christmas
+	public static final int OPEN_FROM = 15, OPEN_TO = 31; //days of December
+
+	public static boolean christmas(){
+		if (Season.on() && Season.chosen() == Season.CHRISTMAS) return true;
+		java.util.GregorianCalendar d = Season.date();
+		int day = d.get(java.util.Calendar.DAY_OF_MONTH);
+		return d.get(java.util.Calendar.MONTH) == java.util.Calendar.DECEMBER && day >= OPEN_FROM && day <= OPEN_TO;
+	}
+
 	public static boolean open(){
-		if (DeviceCompat.isDebug() || ForkSettings.devMenu() || wins() > 0 || Season.active().contains(Season.CHRISTMAS)) return true;
+		if (DeviceCompat.isDebug() || ForkSettings.devMenu() || wins() > 0 || christmas()) return true;
 		return Badges.isUnlocked(Badges.Badge.BOSS_SLAIN_1);
+	}
+
+	//why it is shut, and what opens it (fork/ui/Locks)
+	public static String whyShut(){
+		String why = Messages.get(Workshop.class, "shut", OPEN_FROM, OPEN_TO);
+		if (Season.on()) why += "\n\n" + Messages.get(Workshop.class, "shut_calendar");
+		return why;
 	}
 
 	//--- what is kept between attempts ---

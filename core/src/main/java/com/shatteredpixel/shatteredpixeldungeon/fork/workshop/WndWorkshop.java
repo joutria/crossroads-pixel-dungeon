@@ -64,6 +64,11 @@ public class WndWorkshop extends WndOptions {
 	}
 
 	@Override
+	protected String lockedReason( int index ){
+		return text("night_why");
+	}
+
+	@Override
 	protected void onSelect( int index ){
 		Workshop.picked = index == 0 ? Workshop.EXPEDITION : index == 1 ? Workshop.KRAMPUS_NIGHT : Workshop.NOT;
 		if (Workshop.picked != Workshop.NOT) Rush.picked = false;
@@ -98,7 +103,7 @@ public class WndWorkshop extends WndOptions {
 		@Override
 		protected void onClick(){
 			ShatteredPixelDungeon.scene().addToFront(Workshop.open() ? new WndWorkshop(this::show)
-					: new WndTitledMessage(Workshop.icon(), WndWorkshop.text("title"), WndWorkshop.text("shut")));
+					: new WndTitledMessage(Workshop.icon(), WndWorkshop.text("title"), Workshop.whyShut()));
 		}
 	}
 }

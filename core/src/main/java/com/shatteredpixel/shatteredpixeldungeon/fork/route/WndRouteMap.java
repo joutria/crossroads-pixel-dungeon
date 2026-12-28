@@ -612,6 +612,11 @@ public class WndRouteMap extends Window {
 			}
 
 			@Override
+			protected String lockedReason( int index ) {
+				return com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.first(blocked, MapTravel.blocked(items.get(index)));
+			}
+
+			@Override
 			protected boolean hasIcon( int index ) {
 				return true;
 			}

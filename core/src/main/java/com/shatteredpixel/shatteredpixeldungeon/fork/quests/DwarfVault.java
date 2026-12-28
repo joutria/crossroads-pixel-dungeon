@@ -88,7 +88,7 @@ public class DwarfVault extends QuestNPC {
 			return;
 		}
 		boolean canHelp = ForkQuests.get(QUEST) != 1;
-		onlyIf(canHelp, true);
+		lockIf(com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.unless(canHelp, txt("already")), null);
 		ask(txt("open") + (canHelp ? "" : "\n\n" + txt("already")), new OptionHandler() {
 			@Override
 			public void onPick( int index ) {

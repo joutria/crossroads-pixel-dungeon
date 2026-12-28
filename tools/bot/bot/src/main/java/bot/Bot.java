@@ -407,7 +407,7 @@ public class Bot extends ShatteredPixelDungeon {
 				try { cont = get(s, "btnContinue"); } catch (NoSuchFieldException none) {}
 				if (cont instanceof Button && ((Button) cont).active){
 					lastAction = "press continue in " + s.getClass().getSimpleName();
-					Method click = Button.class.getDeclaredMethod("onClick"); click.setAccessible(true); click.invoke(cont);
+					tap((Button) cont);
 				} else if (notReady % 900 == 0 && !(s instanceof InterlevelScene)){
 					lastAction = "back out of " + s.getClass().getSimpleName();
 					Method back = Scene.class.getDeclaredMethod("onBackPressed"); back.setAccessible(true); back.invoke(s);
@@ -415,7 +415,7 @@ public class Bot extends ShatteredPixelDungeon {
 					Button b = bs.get(0);
 					for (Button x : bs) if (x.width() > b.width()) b = x;
 					lastAction = "press " + Layout.label(b) + " in " + s.getClass().getSimpleName();
-					Method click = Button.class.getDeclaredMethod("onClick"); click.setAccessible(true); click.invoke(b);
+					tap(b);
 				}
 			}
 			if (notReady % 600 == 0) say("not in the game for " + notReady + " frames: " + (s == null ? null : s.getClass().getSimpleName()));
@@ -672,6 +672,17 @@ public class Bot extends ShatteredPixelDungeon {
 		sel.onSelect(pick);
 	}
 
+	//a tap as the game takes it (Button's hot area): a locked button says why it is locked and does nothing else
+	static void tap(Button b) throws Exception {
+		if (b.locked()){
+			com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.explain((String) get(b, "lockedWhy"));
+			return;
+		}
+		Method click = Button.class.getDeclaredMethod("onClick");
+		click.setAccessible(true);
+		click.invoke(b);
+	}
+
 	void window(Window w) throws Exception {
 		if (w != currentWnd){
 			currentWnd = w; wndFrames = 0; wndActions = 0;
@@ -705,9 +716,7 @@ public class Bot extends ShatteredPixelDungeon {
 		}
 		Button b = buttons.get(rnd.nextInt(buttons.size()));
 		lastAction = "press " + Layout.label(b) + " in " + w.getClass().getName();
-		Method click = Button.class.getDeclaredMethod("onClick");
-		click.setAccessible(true);
-		click.invoke(b);
+		tap(b);
 	}
 
 	void dumpInventory(Hero hero, String file){
@@ -832,7 +841,7 @@ public class Bot extends ShatteredPixelDungeon {
 				shot("freeze-title-" + (label.equals(moment) ? "rescue" : "reports"));
 				lastAction = "press " + label + " on the title";
 				if (label.equals(moment)) freezePhase = 2;
-				Method click = Button.class.getDeclaredMethod("onClick"); click.setAccessible(true); click.invoke(b);
+				tap(b);
 				return true;
 			}
 		}

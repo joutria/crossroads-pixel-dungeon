@@ -43,20 +43,18 @@ public class RelicTrader extends QuestNPC {
 		//the options shown, in order; Ilsa's compass only until it is sold, once a run
 		final ArrayList<String> picks = new ArrayList<>();
 		ArrayList<String> labels = new ArrayList<>();
-		ArrayList<Boolean> can = new ArrayList<>();
-		picks.add("gold");     labels.add(txt("opt_gold", goldFor()));              can.add(relics >= 1);
+		ArrayList<String> can = new ArrayList<>();
+		picks.add("gold");     labels.add(txt("opt_gold", goldFor()));              can.add(com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.relics(relics, 1));
 		if (gems){
-			picks.add("gem");  labels.add(txt("opt_gem", GEM_COST));                can.add(relics >= GEM_COST);
+			picks.add("gem");  labels.add(txt("opt_gem", GEM_COST));                can.add(com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.relics(relics, GEM_COST));
 		}
-		picks.add("gear");     labels.add(txt("opt_gear", GEAR_COST));              can.add(relics >= GEAR_COST);
-		picks.add("artifact"); labels.add(txt("opt_artifact", ARTIFACT_COST));      can.add(relics >= ARTIFACT_COST);
+		picks.add("gear");     labels.add(txt("opt_gear", GEAR_COST));              can.add(com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.relics(relics, GEAR_COST));
+		picks.add("artifact"); labels.add(txt("opt_artifact", ARTIFACT_COST));      can.add(com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.relics(relics, ARTIFACT_COST));
 		if (ForkQuests.get(IlsaCompass.SOLD) == 0){
-			picks.add("compass"); labels.add(txt("opt_compass", IlsaCompass.PRICE)); can.add(relics >= IlsaCompass.PRICE);
+			picks.add("compass"); labels.add(txt("opt_compass", IlsaCompass.PRICE)); can.add(com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.relics(relics, IlsaCompass.PRICE));
 		}
 		labels.add(txt("opt_bye"));
-		boolean[] enabled = new boolean[can.size()];
-		for (int i = 0; i < enabled.length; i++) enabled[i] = can.get(i);
-		onlyIf(enabled);
+		lockIf(can.toArray(new String[0]));
 		ask(text, new OptionHandler() {
 			@Override
 			public void onPick( int index ) {

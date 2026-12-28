@@ -62,6 +62,7 @@ public class IconButton extends Button {
 	}
 	
 	public void enable( boolean value ) {
+		if (value) lockedWhy = null; //fork: opened again
 		active = value;
 		if (icon != null) icon.alpha( value ? 1.0f : 0.3f );
 	}

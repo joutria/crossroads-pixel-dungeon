@@ -88,22 +88,27 @@ public abstract class QuestNPC extends NPC {
 		GameScene.show(new WndQuest(this, txt(key, args)));
 	}
 
-	//which options of the next ask() can be picked; options past the end always can
-	private boolean[] canPick = new boolean[0];
+	//why each option of the next ask() can't be picked, or null where it can; options past the end always can.
+	//A lock always comes with its reason, which the player gets by tapping it (fork/ui/Locks)
+	private String[] whyNot = new String[0];
 
-	protected void onlyIf( boolean... can ){
-		canPick = can;
+	protected void lockIf( String... why ){
+		whyNot = why;
 	}
 
 	//shows a window with choices; index of the picked option goes to onPick
 	protected void ask( String text, final OptionHandler handler, String... options ){
-		final boolean[] can = canPick;
-		canPick = new boolean[0];
+		final String[] why = whyNot;
+		whyNot = new String[0];
 		GameScene.show(new WndOptions(sprite(), Messages.titleCase(name()), com.shatteredpixel.shatteredpixeldungeon.fork.story.Rumors.after(this, text), options){
 			//called while the window is being made: may only use captured variables
 			@Override
 			protected boolean enabled( int index ) {
-				return index >= can.length || can[index];
+				return index >= why.length || why[index] == null;
+			}
+			@Override
+			protected String lockedReason( int index ) {
+				return why[index];
 			}
 			@Override
 			protected void onSelect( int index ) {

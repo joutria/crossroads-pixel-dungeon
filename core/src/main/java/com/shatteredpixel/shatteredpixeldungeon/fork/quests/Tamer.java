@@ -36,7 +36,7 @@ public class Tamer extends QuestNPC {
 			}, txt("opt_adopt"), txt("opt_later"));
 			return;
 		}
-		onlyIf(Dungeon.gold >= RIVER_PRICE, Dungeon.gold >= rarePrice());
+		lockIf(com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.gold(RIVER_PRICE), com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.gold(rarePrice()));
 		ask(txt("hello") + "\n\n" + txt("gold", Dungeon.gold), new OptionHandler() {
 			@Override
 			public void onPick( int index ) {
@@ -68,6 +68,10 @@ public class Tamer extends QuestNPC {
 				return index >= SPECIES.length || (Dungeon.gold >= petPrice(index) && Pet.count() < 2);
 			}
 			@Override
+			protected String lockedReason( int index ) {
+				return com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.first(petsFull(), com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.gold(petPrice(index)));
+			}
+			@Override
 			protected boolean hasInfo( int index ) {
 				return index < SPECIES.length;
 			}
@@ -91,6 +95,11 @@ public class Tamer extends QuestNPC {
 		java.util.ArrayList<com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllySkills.Skill> s =
 				com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllySkills.skillsOf(Pet.ofSpecies(f));
 		return s.get(0).title() + ": " + s.get(0).desc();
+	}
+
+	//why one more companion can't be had, or null
+	public static String petsFull(){
+		return Pet.count() >= 2 ? Messages.get(Tamer.class, "too_many_pets") : null;
 	}
 
 	public void buyPet( int i ){

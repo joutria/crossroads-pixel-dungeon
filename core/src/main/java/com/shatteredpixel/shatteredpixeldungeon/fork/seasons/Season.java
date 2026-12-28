@@ -131,6 +131,11 @@ public enum Season {
 		return today != null ? today : (GregorianCalendar) GregorianCalendar.getInstance();
 	}
 
+	//the device's date, in its own time zone (or the tests' day)
+	public static GregorianCalendar date(){
+		return day();
+	}
+
 	//------------------------------------------------------------------
 	// dates
 

@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.workshop;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks;
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
@@ -177,7 +178,7 @@ public class SkinsScene extends PixelScene {
 			}
 		};
 		wear.textColor(on || !mine ? GREY : GOLD);
-		wear.enable(mine && !on);
+		Locks.set(wear, mine && !on, on ? Messages.get(Skins.class, "already_worn") : picked == null ? null : picked.goal());
 		wear.setRect(left + 22, btnY, width - 44, btnH);
 		add(wear);
 

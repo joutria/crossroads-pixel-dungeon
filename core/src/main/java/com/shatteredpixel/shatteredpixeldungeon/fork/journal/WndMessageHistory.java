@@ -142,8 +142,8 @@ public class WndMessageHistory extends Window {
 	private void show( int index ){
 		page = Math.max(0, Math.min(pages - 1, index));
 		if (older != null){
-			older.enable(page < pages - 1);
-			newer.enable(page > 0);
+			older.enable(page < pages - 1); //not a lock: page arrows
+			newer.enable(page > 0); //not a lock: page arrows
 			int[] b = bounds(total, page);
 			info.text(Messages.get(this, "range", b[0] + 1, b[1], total));
 		}

@@ -29,6 +29,13 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
 - **SeasonsTest** checks the dates of the holidays of `fork/seasons`, and that each leaves its things on new floors, within reach.
 - **WorkshopTest** checks that every run of Santa's workshop has its six elves, Grumblers, letters, belts and upgrades within reach,
   and when each hero look opens.
+  It also checks that the workshop is open to everybody from December 15 to 31 (also with another holiday kept on all year or the
+  holidays switched off), that its shut message says when it opens and what opens it, and that picking it after the tutorial
+  starts the run there and not at the farewell (Dec 28 2026).
+- **ExplainedLocksTest** reads the game's source so that nothing locks the player out in silence: every window that locks options
+  (`WndOptions.enabled`) gives a `lockedReason`, every button that fork code switches off goes through `Locks.set` or is marked
+  `//not a lock: why`, and NPCs lock their options only with `lockIf` and a reason. It also checks what the stairs say when the floor is
+  sealed by its boss or the hero is rooted, and the Imp's vault.
 - **IceTest** checks that the hero can pick up an item on ice from anywhere around it, stops on items and stairs, and still slides otherwise.
 - **UndergroundTest** checks that the underground look never closes a way, and that its switch turns it off.
 - **TutorialTest** checks that no enemy of the tutorial is cunning or calls for help (and that one still does in a real run),

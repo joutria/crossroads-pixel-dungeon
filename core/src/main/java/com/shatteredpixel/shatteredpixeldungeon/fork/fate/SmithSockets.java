@@ -210,6 +210,11 @@ public class SmithSockets {
 			}
 
 			@Override
+			protected String lockedReason( int index ){
+				return com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.gold(extractCost(item, all && index == gems.size() ? -1 : index));
+			}
+
+			@Override
 			protected void onSelect( int index ) {
 				if (index >= cancel) return;
 				int which = all && index == gems.size() ? -1 : index;

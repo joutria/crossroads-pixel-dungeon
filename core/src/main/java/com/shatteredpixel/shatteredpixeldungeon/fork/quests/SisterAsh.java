@@ -67,7 +67,7 @@ public class SisterAsh extends QuestNPC {
 		opts.add(txt("opt_rest"));
 		if (hasQuest) opts.add(questOpt);
 		opts.add(txt("opt_bye"));
-		onlyIf(true, canRest);
+		lockIf(null, com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.relics(Relic.carried(Dungeon.hero), 1));
 		ask(text, new OptionHandler() {
 			@Override
 			public void onPick( int index ) {

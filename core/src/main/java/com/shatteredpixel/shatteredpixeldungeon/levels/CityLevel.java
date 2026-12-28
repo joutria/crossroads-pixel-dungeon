@@ -146,6 +146,7 @@ public class CityLevel extends RegularLevel {
 			if ( Imp.Quest.isOld() || Imp.Quest.isCompleted() || !Imp.Quest.given()
 					|| hero.buff(AscensionChallenge.class) != null
 					|| hero.buff(LostInventory.class) != null){
+				ForkHooks.impVaultShut(hero); //fork: says why
 				return false;
 			}
 

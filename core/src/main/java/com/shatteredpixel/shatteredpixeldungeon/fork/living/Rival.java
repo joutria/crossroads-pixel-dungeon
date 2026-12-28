@@ -300,6 +300,12 @@ public class Rival extends DirectableAlly {
 			}
 
 			@Override
+			protected String lockedReason( int index ) {
+				int i = sells ? index : index + 1;
+				return com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.gold(i == 0 ? salePrice() : hirePrice());
+			}
+
+			@Override
 			protected void onSelect( int index ) {
 				if (alignment != Alignment.NEUTRAL || !isAlive()) return;
 				if (!sells) index++;

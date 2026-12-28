@@ -701,6 +701,7 @@ public class AlchemyScene extends PixelScene {
 			combines[i].visible = true;
 			combines[i].setRect(combines[0].left(), outputs[i].top()+5, 30, 20);
 			combines[i].enable(cost <= availableEnergy, cost);
+			if (cost > availableEnergy) combines[i].button.lock(com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.need(availableEnergy, cost, com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi.energyWord())); //fork: says why
 
 			if (cost > availableEnergy && recipe instanceof TrinketCatalyst.Recipe){
 				promptToAddEnergy = true;

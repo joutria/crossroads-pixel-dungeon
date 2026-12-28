@@ -102,7 +102,7 @@ public class TrinketForge extends QuestNPC {
 		final ArrayList<Trinket> trinkets = new ArrayList<>();
 		for (Trinket t : TrinketSkill.all(Dungeon.hero)) if (accepts(t)) trinkets.add(t);
 		boolean any = !trinkets.isEmpty();
-		onlyIf(any);
+		lockIf(com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.unless(any, txt("none")));
 		ask(txt("intro") + (any ? "" : "\n\n" + txt("none")), new OptionHandler() {
 			@Override
 			public void onPick( int index ) {

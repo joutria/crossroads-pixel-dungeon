@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.allies;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -417,6 +418,17 @@ public class AllyProgress {
 		AllyData d = data(ally);
 		int size = packSize(d.lvl);
 		return size > 0 && (d.pack.size() < size || stackFor(d, it) != null);
+	}
+
+	//why canGive says no, for an item that is there
+	public static String whyNotGive( Hero hero, Mob ally, Item it ){
+		if (it == null || canGive(hero, ally, it)) return null;
+		if (it.isEquipped(hero)) return Messages.get(Locks.class, "ally_equipped");
+		if (it instanceof CommandWhistle || it instanceof com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag)
+			return Messages.get(Locks.class, "ally_keep");
+		AllyData d = data(ally);
+		if (packSize(d.lvl) <= 0) return Messages.get(WndAllyInventory.class, "pack_locked", PACK_LEVEL);
+		return Messages.get(Locks.class, "ally_full");
 	}
 
 	public static boolean give( Hero hero, Mob ally, Item it ){

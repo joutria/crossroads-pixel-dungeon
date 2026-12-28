@@ -178,7 +178,7 @@ public class WndForkUpdate extends Window {
 
 		//while it downloads there is nothing to press
 		main.text(Messages.get(this, ready ? "install" : downloading ? (d.state().equals("downloading") ? "wait" : "paused") : "download"));
-		main.enable(ready || (!downloading && Updates.updateAvailable()));
+		main.enable(ready || (!downloading && Updates.updateAvailable())); //not a lock: its own label says it is downloading
 	}
 
 	private static String mb( long bytes ){

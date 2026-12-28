@@ -830,7 +830,7 @@ public class Dungeon {
 		
 		hero = null;
 		hero = (Hero)bundle.get( HERO );
-		if (fullLoad) ForkHooks.heroLoaded(); //fork: a scroll or potion whose choice was never made
+		if (fullLoad) ForkHooks.heroLoaded( save ); //fork: a scroll or potion whose choice was never made, fire potions back
 		
 		depth = bundle.getInt( DEPTH );
 		branch = bundle.getInt( BRANCH );

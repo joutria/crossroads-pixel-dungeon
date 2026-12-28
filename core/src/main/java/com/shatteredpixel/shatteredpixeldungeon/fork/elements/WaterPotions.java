@@ -38,7 +38,7 @@ import com.watabou.utils.PathFinder;
 
 /**
  * YAPD-style water-aware potions:
- * liquid flame fizzles on water and burns weaker next to it, storm clouds thrown on water
+ * liquid flame fizzles on water (though a barricade beside it still catches) and burns weaker next to it, storm clouds thrown on water
  * electrify it, and any other potion thrown onto fire puts the flames out around it.
  */
 public class WaterPotions {
@@ -52,13 +52,31 @@ public class WaterPotions {
 		if (!on()) return normal;
 		if (Dungeon.level.water[cell]){
 			GameScene.add(Blob.seed(cell, 40, Steam.class));
-			if (Dungeon.level.heroFOV[cell]) GLog.i( Messages.get(WaterPotions.class, "fizzle") );
+			boolean caught = igniteBlockers(cell);
+			if (Dungeon.level.heroFOV[cell]) GLog.i( Messages.get(WaterPotions.class, caught ? "fizzle_barricade" : "fizzle") );
 			return 0;
 		}
 		for (int n : PathFinder.NEIGHBOURS8){
 			if (Dungeon.level.water[cell+n]) return Math.max(1, normal/2);
 		}
 		return normal;
+	}
+
+	//the water puts out the flames, but what burns and stands in the way right beside it (a wooden barricade, a
+	//bookshelf) still catches. Drinking the potion, or throwing it at a barricade next to you, breaks it on your own
+	//tile: standing in water, nothing could open a barricade otherwise
+	private static boolean igniteBlockers( int cell ){
+		boolean caught = false;
+		for (int n : PathFinder.NEIGHBOURS8){
+			int c = cell + n;
+			if (!Dungeon.level.insideMap(c)) continue;
+			if (Dungeon.level.flamable[c] && Dungeon.level.solid[c] && !Dungeon.level.water[c]){
+				//1 burns it through on the fire's next turn, before humid weather can put the flame out
+				GameScene.add(Blob.seed(c, 1, Fire.class));
+				caught = true;
+			}
+		}
+		return caught;
 	}
 
 	//PotionOfStormClouds.shatter: storms over water electrify it

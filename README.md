@@ -1392,6 +1392,7 @@ una constelación a otra.
 | Fuego y gas tóxico | Explota |
 | Fuego y aceite | Arde toda la mancha |
 | Fuego junto al agua o al hielo | Sale vapor que quema |
+| Poción de fuego sobre el agua, con una barricada al lado | El agua apaga las llamas, pero la barricada se quema |
 | Frío y agua | Hielo: quien lo pisa puede resbalar |
 | Electricidad y agua | +50 % de daño a todo lo que esté dentro, tú incluido |
 | Un golpe o una chispa y un barril | Explota |

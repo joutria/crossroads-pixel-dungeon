@@ -49,6 +49,11 @@ public enum Animal {
 		return Messages.get(Animal.class, id());
 	}
 
+	//a text with an animal's name in it: Spanish joins "a el" and "de el" ("al Buey", "del Mono")
+	public static String join( String text ){
+		return text.replaceAll("(^|[^\\p{L}])([Dd]e|[Aa]) el (?=\\p{Lu})", "$1$2l ");
+	}
+
 	//what it does when it walks with you
 	public String power(){
 		return Messages.get(Animal.class, id() + "_power");

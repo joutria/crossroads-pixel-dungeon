@@ -56,8 +56,13 @@ public class LanternProps {
 		}
 
 		@Override
+		protected String txt( String key, Object... args ){
+			return Animal.join(super.txt(key, args));
+		}
+
+		@Override
 		public String name(){
-			return free ? animal.title() : Messages.get(this, "name", animal.title());
+			return free ? animal.title() : txt("name", animal.title());
 		}
 
 		@Override

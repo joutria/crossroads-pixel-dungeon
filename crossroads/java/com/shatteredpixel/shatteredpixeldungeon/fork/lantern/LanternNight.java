@@ -163,6 +163,11 @@ public class LanternNight {
 		return Animal.ofLunarYear(d >= ny - BEFORE ? year : year - 1);
 	}
 
+	//"The year of the Goat: ..."
+	static String yearRule( Animal a ){
+		return Animal.join(Messages.get(LanternNight.class, "year_rule", a.title(), a.rule()));
+	}
+
 	public static boolean isYear( Animal a ){
 		return in() && year() == a;
 	}
@@ -264,7 +269,7 @@ public class LanternNight {
 			ForkQuests.set(KIT, 1);
 			LanternItems.kit(hero);
 			GLog.p(Messages.get(LanternNight.class, night() ? "welcome_night" : "welcome"));
-			GLog.i(Messages.get(LanternNight.class, "year_rule", year().title(), year().rule()));
+			GLog.i(yearRule(year()));
 		}
 		GLog.w(Messages.get(LanternNight.class, "floor" + floor));
 		String seen = "lantern_floor_" + floor;
@@ -337,7 +342,14 @@ public class LanternNight {
 	public static void showGoals(){
 		GameScene.show(new WndTitledMessage(icon(), Messages.get(LanternNight.class, "title"),
 				"_" + Messages.get(LanternNight.class, "floor" + floor()) + "_ (" + floor() + "/" + FLOORS + ")\n\n"
-						+ Messages.get(LanternNight.class, "year_rule", year().title(), year().rule()) + "\n\n" + WndLanternNight.goals()));
+						+ yearRule(year()) + "\n\n" + WndLanternNight.goals()));
+	}
+
+	//ForkHooks.loadingArt: Jose's pictures of the two looks, the lantern street and, from the fireworks yard on, the rooftops
+	public static String loadingArt(){
+		if (starting()) return "splashes/fork_skin_liondancer.png";
+		if (Dungeon.hero == null || !in()) return null;
+		return floor() < YARD ? "splashes/fork_skin_liondancer.png" : "splashes/fork_skin_newyear.png";
 	}
 
 	public static ItemSprite icon(){

@@ -39,7 +39,7 @@ public class WndLanternNight extends WndOptions {
 
 	public WndLanternNight( Runnable after ){
 		super(LanternNight.icon(), text("title"), text("explain") + "\n\n"
-				+ text("year_rule", LanternNight.coming().title(), LanternNight.coming().rule()) + "\n\n" + goals(), options());
+				+ LanternNight.yearRule(LanternNight.coming()) + "\n\n" + goals(), options());
 		this.after = after;
 	}
 

@@ -1193,7 +1193,8 @@ public class ForkHooks {
 
 	//InterlevelScene: the picture behind the text, null for that of the region
 	public static String loadingArt(){
-		return Workshop.starting() || Dungeon.hero != null && Workshop.in() ? "splashes/workshop.jpg" : null;
+		if (Workshop.starting() || Dungeon.hero != null && Workshop.in()) return "splashes/workshop.jpg";
+		return com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.loadingArt();
 	}
 
 	//InterlevelScene: SPD's first text waits until the hero goes into the dungeon

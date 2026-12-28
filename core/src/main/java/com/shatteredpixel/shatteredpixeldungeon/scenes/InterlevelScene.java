@@ -219,7 +219,7 @@ public class InterlevelScene extends PixelScene {
 		String own = ForkHooks.loadingArt();
 		if (own != null){
 			loadingAsset = own;
-			loadingCenter = 400;
+			loadingCenter = (int)new Image(own).width/2;
 		}
 
 		if (DeviceCompat.isDebug()){

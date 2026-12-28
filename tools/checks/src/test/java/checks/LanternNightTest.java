@@ -404,6 +404,87 @@ public class LanternNightTest extends Check {
 		}
 	}
 
+	/** Spanish says "al Buey" and "del Mono", never "a el" or "de el", wherever an animal's name goes into a text. */
+	@Test
+	public void spanishJoinsTheArticle() throws Exception {
+		com.shatteredpixel.shatteredpixeldungeon.messages.Languages before = Messages.lang();
+		try {
+			Messages.setup(com.shatteredpixel.shatteredpixeldungeon.messages.Languages.matchCode("es"));
+			Method rule = LanternNight.class.getDeclaredMethod("yearRule", Animal.class);
+			rule.setAccessible(true);
+			Method txt = LanternProps.CagedSpirit.class.getDeclaredMethod("txt", String.class, Object[].class);
+			txt.setAccessible(true);
+			Class<?> scenes = com.shatteredpixel.shatteredpixeldungeon.fork.cutscene.LanternScene.class;
+			java.lang.reflect.Constructor<?> make = Class.forName(scenes.getName() + "$Lines").getDeclaredConstructor();
+			make.setAccessible(true);
+			Object lines = make.newInstance();
+			Method say = lines.getClass().getDeclaredMethod("txt", String.class, Object[].class);
+			say.setAccessible(true);
+			for (Animal a : Animal.values()){
+				LanternProps.CagedSpirit s = new LanternProps.CagedSpirit();
+				s.animal = a;
+				joined((String) rule.invoke(null, a));
+				joined(s.name());
+				for (String key : CAGED) joined((String) txt.invoke(s, key, new Object[]{ a.title(), 1, 12 }));
+				for (String key : SCENES)
+					joined((String) say.invoke(lines, key, new Object[]{ a.title(), a.title() }));
+			}
+			Assert.assertEquals("el farol del Buey", Animal.join("el farol de el Buey"));
+			Assert.assertEquals("para el Mono", Animal.join("para el Mono"));
+		} finally {
+			Messages.setup(before);
+		}
+	}
+
+	//the texts that put an animal's name after "a" or "de", each filled in by code that goes through Animal.join
+	private static final String[] CAGED = { "freed", "again" }, SCENES = { "o_lin_5", "g_dark", "g_old", "g_old_missing", "e_hand", "e_lin_2" };
+
+	/** A new Spanish line of the event that says "a %s" or "de %s" has to join the list above, or it would say "a el Buey". */
+	@Test
+	public void noOtherLineNeedsJoining() throws Exception {
+		Set<String> known = new HashSet<>();
+		known.add("fork.lantern.lanternnight.year_rule");
+		known.add("fork.lantern.lanternprops$cagedspirit.name");
+		for (String key : CAGED) known.add("fork.lantern.lanternprops$cagedspirit." + key);
+		for (String key : SCENES) known.add("fork.cutscene.lanternscene." + key);
+		java.util.Properties es = new java.util.Properties();
+		try (java.io.Reader in = new java.io.InputStreamReader(new java.io.FileInputStream("messages/custom/custom_es.properties"), "UTF-8")){
+			es.load(in);
+		}
+		int seen = 0;
+		for (String key : es.stringPropertyNames()){
+			if (!key.startsWith("fork.lantern.") && !key.startsWith("fork.cutscene.lanternscene.")) continue;
+			seen++;
+			String t = es.getProperty(key);
+			Assert.assertFalse(key + ": " + t, t.matches("(?s).*\\b([Aa]|[Dd]e) el .*"));
+			if (t.matches("(?s).*\\b([Aa]|[Dd]e) _?%(\\d\\$)?s.*")) Assert.assertTrue(key + " needs Animal.join, and a place in the list: " + t, known.contains(key));
+		}
+		Assert.assertTrue("only " + seen + " texts read", seen > 200);
+	}
+
+	private static void joined( String t ){
+		text(t);
+		Assert.assertFalse(t, t.matches("(?s).*\\b([Aa]|[Dd]e) el .*"));
+	}
+
+	/** The loading screens show the lantern street, not SPD's regions, before the run and between its floors. */
+	@Test
+	public void itsOwnLoadingPicture() throws Exception {
+		Dungeon.hero = null;
+		LanternNight.picked = LanternNight.EXPEDITION;
+		String art = com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.loadingArt();
+		Assert.assertNotNull("starting", art);
+		Assert.assertTrue(art, new java.io.File(art).exists());
+		run(4400, day(2027, 2, 6));
+		Assert.assertEquals("between floors", art, com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.loadingArt());
+		Dungeon.depth = 2 * LanternNight.YARD;
+		String later = com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.loadingArt();
+		Assert.assertNotEquals("another one further down", art, later);
+		Assert.assertTrue(later, new java.io.File(later).exists());
+		Dungeon.branch = 0;
+		Assert.assertNull("only there", com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.loadingArt());
+	}
+
 	/** The four scenes can be made for every hero, and every line they say is there in both languages. */
 	@Test
 	public void scenes() throws Exception {

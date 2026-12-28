@@ -91,6 +91,18 @@ public class LanternScene {
 	//the street's lanterns, from the near end to the far one
 	private static final int[] POSTS = { 3, 6, 9, 12, 15, 18 };
 
+	private static class Lines extends Script {
+
+		Lines(){
+			super( LanternScene.class );
+		}
+
+		@Override
+		String txt( String key, Object... args ){
+			return Animal.join( super.txt( key, args ) );
+		}
+	}
+
 	private static Candle red( int x, int y ){
 		return new Candle( new ItemSprite( ForkItemSprites.LANTERN_RED ), x, y, 1, RED, 30, 0.45f );
 	}
@@ -101,7 +113,7 @@ public class LanternScene {
 
 	/** The last night: the street, Lin, the lights going out, and what Lin gives you. */
 	public static Script opening( HeroClass cls, int tier, Animal year ){
-		Script s = new Script( LanternScene.class );
+		Script s = new Lines();
 		s.fade( 0, 1, 0 ).tint( NIGHT, 0.25f, 0 );
 		place( s, STREET_TILES, STREET );
 		s.look( 6, 4 );
@@ -134,7 +146,7 @@ public class LanternScene {
 
 	/** Lin's family kitchen: the table laid for the reunion dinner, and every chair empty. */
 	public static Script kitchen( HeroClass cls, int tier ){
-		Script s = new Script( LanternScene.class );
+		Script s = new Lines();
 		s.fade( 0, 1, 0 ).tint( NIGHT, 0.4f, 0 );
 		place( s, KITCHEN_TILES, KITCHEN );
 		s.look( 7, 4 );
@@ -158,7 +170,7 @@ public class LanternScene {
 
 	/** The twelve gates: those freed this run wait at theirs, and the year's own gate is dark. */
 	public static Script gates( HeroClass cls, int tier, Animal year, List<Animal> freed ){
-		Script s = new Script( LanternScene.class );
+		Script s = new Lines();
 		s.fade( 0, 1, 0 ).tint( NIGHT, 0.45f, 0 );
 		place( s, GATES_TILES, GATES );
 		s.look( 5, 3 );
@@ -178,7 +190,7 @@ public class LanternScene {
 		s.narrate( "g_dark", year.title() );
 		Animal old = year.previous();
 		if (freed.contains( old )){
-			s.tell( old.id(), com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get( LanternScene.class, "g_old", year.title() ) );
+			s.tell( old.id(), s.txt( "g_old", year.title() ) );
 		} else {
 			s.narrate( "g_old_missing", old.title() );
 		}
@@ -187,7 +199,7 @@ public class LanternScene {
 
 	/** Midnight: Nian runs into the old year, the year's animal is free, and the old animal hands it the lantern. */
 	public static Script ending( HeroClass cls, int tier, Animal year, boolean night ){
-		Script s = new Script( LanternScene.class );
+		Script s = new Lines();
 		Animal old = year.previous();
 		s.fade( 0, 1, 0 ).tint( NIGHT, 0.4f, 0 );
 		place( s, DEN_TILES, DEN );

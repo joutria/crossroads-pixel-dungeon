@@ -82,6 +82,8 @@ public class RushLevel extends EchoLevel {
 		if (boss instanceof EchoGoo || boss instanceof EelMother){
 			Painter.fill(this, 3, 10, 5, 5, Terrain.WATER);
 			Painter.fill(this, W - 8, 10, 5, 5, Terrain.WATER);
+			//she lives in the water and comes up at bossCell(): a pool there too, or she starts on dry ground
+			if (boss instanceof EelMother) Painter.fill(this, W/2 - 2, 4, 5, 5, Terrain.WATER);
 		} else if (boss instanceof EchoDM300){
 			for (int[] v : new int[][]{{4, 4}, {W - 5, 4}, {4, 20}, {W - 5, 20}}) map[at(v[0], v[1])] = Terrain.INACTIVE_TRAP;
 		} else if (boss instanceof EchoKing){

@@ -241,6 +241,14 @@ public class ForkHooks {
 		return BrokenShackle.pullCost(chains, pulled, cost);
 	}
 
+	//Level.occupyCell, after SPD's own rule for piranhas: the Eel Mother lives in the water too, and dragged or
+	//thrown onto dry ground (Ethereal Chains, a blast, a teleport) she dies there as a piranha does
+	public static void cellOccupied( com.shatteredpixel.shatteredpixeldungeon.levels.Level level, Char ch ){
+		if (ch.isAlive() && ch instanceof com.shatteredpixel.shatteredpixeldungeon.fork.zones.EelMother && !level.water[ch.pos]){
+			((com.shatteredpixel.shatteredpixeldungeon.fork.zones.EelMother) ch).dieOnLand();
+		}
+	}
+
 	//EtherealChains.chainEnemy, before the pull
 	public static void chainsRescue( Item chains, Char pulled ){
 		BrokenShackle.rescue(chains, pulled);

@@ -8,8 +8,10 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Electricity;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Chill;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Frost;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Levitation;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SparkParticle;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ai.Smart;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.relics.Relic;
@@ -25,8 +27,10 @@ import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.PiranhaSprite;
 import com.watabou.utils.BArray;
+import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 
 /**
@@ -84,6 +88,21 @@ public class EelMother extends Caster implements Smart {
 
 	@Override
 	protected boolean act() {
+		//like a piranha, she lives in the water. Levitating she is out of it and dies; dragged or thrown onto dry
+		//ground (Ethereal Chains, a blast) she dies as she lands, in Level.occupyCell (ForkHooks.cellOccupied)
+		if (flying){
+			if (sprite != null && buff(Levitation.class) != null){
+				sprite.emitter().burst(Speck.factory(Speck.JET), 10);
+			}
+			dieOnLand();
+			return true;
+		}
+		//on dry ground with nothing having dragged her there (a floor saved by an older version, the boss rush's arena
+		//up to v2.7.29, water gone from under her): she goes back to the closest water, or dies if there is none
+		if (!Dungeon.level.water[pos]){
+			if (!backToWater()) dieOnLand();
+			return true;
+		}
 		if (state == HUNTING){
 			pulseTimer -= 1f;
 			if (pulseTimer == 1f && Dungeon.level.heroFOV[pos]){
@@ -97,6 +116,40 @@ public class EelMother extends Caster implements Smart {
 			}
 		}
 		return super.act();
+	}
+
+	public void dieOnLand(){
+		die(null);
+	}
+
+	//the closest free water cell she can get to over the floor; false if there is none
+	private boolean backToWater(){
+		boolean[] seen = new boolean[Dungeon.level.length()];
+		ArrayDeque<Integer> queue = new ArrayDeque<>();
+		seen[pos] = true;
+		queue.add(pos);
+		int found = -1;
+		while (!queue.isEmpty() && found < 0){
+			int cell = queue.poll();
+			for (int n : PathFinder.NEIGHBOURS8){
+				int c = cell + n;
+				if (!Dungeon.level.insideMap(c) || seen[c] || !Dungeon.level.passable[c]) continue; //doors are solid, but she can be put back past one
+				seen[c] = true;
+				if (Dungeon.level.water[c] && Actor.findChar(c) == null){
+					found = c;
+					break;
+				}
+				queue.add(c);
+			}
+		}
+		if (found < 0) return false;
+		pos = found;
+		if (sprite != null){
+			sprite.place(found);
+			if (Dungeon.level.heroFOV[found]) CellEmitter.center(found).burst(SparkParticle.FACTORY, 6);
+		}
+		spend(TICK);
+		return true;
 	}
 
 	//electrifies the water within 3 tiles

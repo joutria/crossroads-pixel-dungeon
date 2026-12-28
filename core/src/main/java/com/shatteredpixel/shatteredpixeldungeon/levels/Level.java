@@ -1235,6 +1235,7 @@ public abstract class Level implements Bundlable {
 		if (ch.isAlive() && ch instanceof Piranha && !water[ch.pos]){
 			((Piranha) ch).dieOnLand();
 		}
+		ForkHooks.cellOccupied(this, ch); //fork: the Eel Mother dies on dry ground too
 	}
 	
 	//public method for forcing the hard press of a cell. e.g. when an item lands on it

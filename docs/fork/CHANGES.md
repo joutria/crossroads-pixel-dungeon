@@ -314,6 +314,11 @@ below says that a system has a hook in an SPD file, that hook goes through one o
 - `SocketMarks`: per-socket squares at the bottom left of item slots (`ItemSlot`).
 - `SmithSockets`: troll blacksmith options "open a socket" (500 + 500 per use, favor) and "take gems out intact"
   (250). Reforge moves the destroyed item's gems and extra socket to the kept item (`WndBlacksmith`).
+- Gems out for gold (Jose, 2026-12-28): the troll takes gems out intact for 100 gold a rough gem, 200 a polished one
+  and 400 a flawless one, one gem or all at once, charged per gem (`SmithSockets.extract`, `extractWindow`). It is a
+  lasting service: a gold button in `WndBlacksmith`, and while his quest is under way or after his favor runs out,
+  talking to him offers it if you carry socketed gems (`SmithSockets.talk`, two hooks in `Blacksmith.interact`).
+  It spends no favor. The favor option above and the free take-out (which drops a grade) stay. Check: `GemExtractionTest`.
 - Scroll/Water of Transmutation: gems follow the weapon (`ScrollOfTransmutation.changeItem`), and gems themselves
   can be transmuted into another kind of the same grade. Class armor keeps the armor's gems (`ClassArmor.upgrade`).
 
@@ -604,6 +609,9 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
 - `fork/hero/CombatStyle`, switch `COMBAT_STYLES`, on by default: one special attack per class, with a price and a recharge. It replaces
   `DualStrike`: the Champion's second weapon is now part of the Duelist's style.
 - The buff holds the state (`armed`, `cooldown`, `automatic`, and the Rat King's `chosen`). It is made on the first tap, so old saves need nothing.
+- "Ready it when recharged" (`automatic`) readies it each time it recharges, and at once when ticked. Putting it away by hand sets `held`,
+  which keeps it away until it is readied by hand. Ready, not held and not armed is never left alone: `act` readies it (runs saved
+  when the explanation's button still said "Ready it" after the box had readied it, and so put it away). Check: `StyleAutomaticTest`.
 - Melee styles go through `CombatStyle.attack` in `Hero.onAttackComplete`, so abilities never use them; bows through `arrowLanded` in
   `SpiritArrow.onThrow`; wands through `startZap`, `overloadLevels` and `endZap` in `Wand`.
 - A style is only spent when it hits and its condition is met. Additional blows (`extraBlow`) have weaker enchantments and don't spend empowers.

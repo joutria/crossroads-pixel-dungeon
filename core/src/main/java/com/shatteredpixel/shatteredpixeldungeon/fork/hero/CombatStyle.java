@@ -153,6 +153,7 @@ public class CombatStyle extends Buff {
 	private Style chosen; //only the Rat King chooses
 	private boolean armed;
 	private boolean automatic;
+	private boolean held; //put away by hand: "ready it when recharged" leaves it alone until it is readied by hand again
 	private int cooldown;
 
 	// *** state ***
@@ -202,12 +203,14 @@ public class CombatStyle extends Buff {
 	public static void choose( Hero hero, Style style ){
 		CombatStyle s = Buff.affect(hero, CombatStyle.class);
 		s.chosen = style;
+		s.held = false;
 		s.armed = s.cooldown == 0 && automatic(hero);
 	}
 
 	public static void automatic( Hero hero, boolean value ){
 		CombatStyle s = Buff.affect(hero, CombatStyle.class);
 		s.automatic = value;
+		s.held = false;
 		s.armed = s.cooldown == 0 && automatic(hero);
 	}
 
@@ -220,6 +223,7 @@ public class CombatStyle extends Buff {
 			return;
 		}
 		s.armed = !s.armed;
+		s.held = !s.armed;
 		if (!s.armed) return;
 
 		Sample.INSTANCE.play(Assets.Sounds.MISS, 1f, 0.8f);
@@ -247,8 +251,12 @@ public class CombatStyle extends Buff {
 
 	@Override
 	public boolean act() {
-		if (cooldown > 0 && --cooldown == 0){
-			armed = target instanceof Hero && automatic((Hero) target);
+		if (cooldown > 0){
+			if (--cooldown == 0) armed = target instanceof Hero && automatic((Hero) target);
+		//ready and not put away by hand, but not armed: a run saved before "held" existed, when the explanation's button
+		//could put away what ticking "ready it when recharged" had just readied, and nothing ever readied it again
+		} else if (!armed && !held && target instanceof Hero && automatic((Hero) target)){
+			armed = true;
 		}
 		spend(TICK);
 		return true;
@@ -257,6 +265,7 @@ public class CombatStyle extends Buff {
 	private static final String CHOSEN    = "chosen";
 	private static final String ARMED     = "armed";
 	private static final String AUTOMATIC = "automatic";
+	private static final String HELD      = "held";
 	private static final String COOLDOWN  = "cooldown";
 
 	@Override
@@ -265,6 +274,7 @@ public class CombatStyle extends Buff {
 		if (chosen != null) bundle.put(CHOSEN, chosen);
 		bundle.put(ARMED, armed);
 		bundle.put(AUTOMATIC, automatic);
+		bundle.put(HELD, held);
 		bundle.put(COOLDOWN, cooldown);
 	}
 
@@ -274,6 +284,7 @@ public class CombatStyle extends Buff {
 		chosen = bundle.contains(CHOSEN) ? bundle.getEnum(CHOSEN, Style.class) : null;
 		armed = bundle.getBoolean(ARMED);
 		automatic = bundle.getBoolean(AUTOMATIC);
+		held = bundle.getBoolean(HELD);
 		cooldown = bundle.getInt(COOLDOWN);
 	}
 

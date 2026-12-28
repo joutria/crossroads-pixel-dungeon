@@ -12,7 +12,11 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndBag;
+import com.watabou.noosa.Game;
 import com.watabou.noosa.audio.Sample;
+import com.watabou.utils.Callback;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
@@ -25,6 +29,8 @@ import java.util.ArrayList;
  * The troll blacksmith's socket work, paid with favor like his other services:
  * open one extra socket in a weapon or armor (once per item), or take all gems out
  * of an item without damaging them. Reforging also moves gems; see ForkHooks.reforged.
+ * He also takes gems out intact for gold, priced by grade (EXTRACT_GOLD), whenever you
+ * talk to him: before, during and after his quest, with or without favor (Jose, Dec 2026).
  */
 public class SmithSockets {
 
@@ -103,6 +109,149 @@ public class SmithSockets {
 				done(parent);
 			}
 		};
+	}
+
+	//------- taking gems out intact for gold, at any time -------
+
+	//rough, polished, flawless (Jose: 100, 200 and 400 gold)
+	private static final int[] EXTRACT_GOLD = {100, 200, 400};
+
+	public static int extractCost( int grade ){
+		return EXTRACT_GOLD[Math.max(1, Math.min(Gem.MAX_GRADE, grade)) - 1];
+	}
+
+	//all gems of the item
+	public static int extractCost( Item item ){
+		int sum = 0;
+		for (Sockets.Slot s : Sockets.gems(item)) sum += extractCost(s.grade);
+		return sum;
+	}
+
+	//index of a gem, or -1 for all of them
+	public static int extractCost( Item item, int index ){
+		if (index < 0) return extractCost(item);
+		java.util.List<Sockets.Slot> gems = Sockets.gems(item);
+		return index < gems.size() ? extractCost(gems.get(index).grade) : 0;
+	}
+
+	public static boolean hasGemsToExtract( Hero hero ){
+		if (!Gem.on() || hero == null) return false;
+		for (Item i : hero.belongings){
+			if (Sockets.used(i) > 0) return true;
+		}
+		return false;
+	}
+
+	/**
+	 * Takes one gem (index) or all of them (-1) out of the item, intact, and charges the gold.
+	 * Nothing happens if the gold is not enough. Returns the gold paid (0 if nothing was done).
+	 */
+	public static int extract( Item item, int index ){
+		if (item == null || Sockets.used(item) == 0) return 0;
+		if (index >= Sockets.used(item)) return 0;
+		int cost = extractCost(item, index);
+		if (Dungeon.gold < cost) return 0;
+		ArrayList<Sockets.Slot> out = new ArrayList<>();
+		if (index < 0){
+			out.addAll(Sockets.removeAll(item));
+		} else {
+			Sockets.Slot s = Sockets.remove(item, index);
+			if (s != null) out.add(s);
+		}
+		if (out.isEmpty()) return 0;
+		Dungeon.gold -= cost;
+		Sockets.giveBack(out);
+		return cost;
+	}
+
+	public static WndBag.ItemSelector extractSelector( final Window parent ){
+		return new WndBag.ItemSelector() {
+			@Override
+			public String textPrompt() {
+				return Messages.get(SmithSockets.class, "extract_prompt");
+			}
+
+			@Override
+			public Class<? extends Bag> preferredBag() {
+				return Belongings.Backpack.class;
+			}
+
+			@Override
+			public boolean itemSelectable( Item item ) {
+				return Sockets.used(item) > 0;
+			}
+
+			@Override
+			public void onSelect( final Item item ) {
+				if (item == null || Sockets.used(item) == 0) return;
+				GameScene.show(extractWindow(parent, item));
+			}
+		};
+	}
+
+	//one line per gem with its price, one more for all of them when there are several
+	static WndOptions extractWindow( final Window smithWindow, final Item item ){
+		final java.util.List<Sockets.Slot> gems = new ArrayList<>(Sockets.gems(item));
+		final boolean all = gems.size() > 1;
+		ArrayList<String> options = new ArrayList<>();
+		for (Sockets.Slot s : gems){
+			options.add(Messages.get(SmithSockets.class, "extract_one", s.name(), extractCost(s.grade)));
+		}
+		if (all) options.add(Messages.get(SmithSockets.class, "extract_all", extractCost(item)));
+		options.add(Messages.get(Gem.class, "opt_cancel"));
+		final int cancel = options.size() - 1;
+		return new WndOptions(Messages.titleCase(item.name()),
+				Messages.get(SmithSockets.class, "extract_msg", Dungeon.gold),
+				options.toArray(new String[0])){
+			@Override
+			protected boolean enabled( int index ){
+				if (index >= cancel) return true;
+				return Dungeon.gold >= extractCost(item, all && index == gems.size() ? -1 : index);
+			}
+
+			@Override
+			protected void onSelect( int index ) {
+				if (index >= cancel) return;
+				int which = all && index == gems.size() ? -1 : index;
+				int cost = extractCost(item, which);
+				if (Dungeon.gold < cost){
+					GLog.w(Messages.get(SmithSockets.class, "extract_poor", cost));
+					return;
+				}
+				int paid = extract(item, which);
+				if (paid > 0){
+					GLog.p(Messages.get(SmithSockets.class, "extracted", paid));
+					//no favor is spent, so the troll's mark in the journal stays as it is
+					Sample.INSTANCE.play(Assets.Sounds.GOLD);
+					Item.evoke(Dungeon.hero);
+					Item.updateQuickslot();
+					if (smithWindow != null) smithWindow.hide();
+				}
+			}
+		};
+	}
+
+	/**
+	 * Talking to the troll while his quest is under way or after his favor ran out: if the hero has socketed gems,
+	 * what he says comes with a button for the gold service. Returns false when there is nothing to offer.
+	 */
+	public static boolean talk( final Mob smith, final String text ){
+		if (!hasGemsToExtract(Dungeon.hero)) return false;
+		Game.runOnRenderThread(new Callback() {
+			@Override
+			public void call() {
+				GameScene.show(new WndOptions(Messages.titleCase(smith.name()),
+						text + "\n\n" + Messages.get(SmithSockets.class, "talk_gems"),
+						Messages.get(SmithSockets.class, "extract_button"),
+						Messages.get(SmithSockets.class, "talk_leave")){
+					@Override
+					protected void onSelect( int index ) {
+						if (index == 0) GameScene.selectItem(extractSelector(null));
+					}
+				});
+			}
+		});
+		return true;
 	}
 
 	//------- moving an enchantment or glyph from one piece to another -------

@@ -155,7 +155,7 @@ talentos y tres habilidades de armadura. La subclase se elige tras vencer al jef
   _Hacha de Thonoth_ y el último rango de la maestría de puños no le dan su golpe extra.
 - **Lentitud** cuesta 3 horas y **Rebobinar**, 8: vuelves adonde estabas hace 5 turnos, con hasta media vida recuperada
   y la arena corriendo hacia atrás.
-- La arena devuelve horas, da cuerda al Minutero (+1 cada 8 niveles) y llena o mejora el reloj de arena del tiempo. Si la mazmorra no
+- La arena devuelve horas, da cuerda al Minutero (+1 cada vez, por 8, 12, 16… granos) y llena o mejora el reloj de arena del tiempo. Si la mazmorra no
   te da ninguno, puedes construirlo. Mientras el tiempo está parado, tus golpes no lo ponen en marcha y todos son tacs.
 
 ### Estilos de combate
@@ -763,6 +763,8 @@ Engarzar no quita ni el encantamiento ni las mejoras.
 - **Fundir:** tres gemas iguales del mismo grado dan una del siguiente (tallada, pulida, perfecta).
 - **Sacarlas:** a mano, la gema baja un grado o se rompe. El herrero troll las saca intactas y puede abrir un hueco más. Fundir
   la pieza en la olla de alquimia también las devuelve intactas.
+- **Sacarlas por oro:** al herrero también puedes pagarle con oro, una gema o todas: 100 por cada tallada, 200 por cada pulida y
+  400 por cada perfecta. No gasta favor. Lo ofrece desde que aceptas su misión, y sigue ahí cuando se te acaba el favor.
 - **Mover un encantamiento:** el herrero troll lo pasa de una pieza a otra del mismo tipo por 750 de favor. También vale
   para los glifos.
 

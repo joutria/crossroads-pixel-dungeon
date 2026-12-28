@@ -609,6 +609,9 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
 - `fork/hero/CombatStyle`, switch `COMBAT_STYLES`, on by default: one special attack per class, with a price and a recharge. It replaces
   `DualStrike`: the Champion's second weapon is now part of the Duelist's style.
 - The buff holds the state (`armed`, `cooldown`, `automatic`, and the Rat King's `chosen`). It is made on the first tap, so old saves need nothing.
+- "Ready it when recharged" (`automatic`) readies it each time it recharges, and at once when ticked. Putting it away by hand sets `held`,
+  which keeps it away until it is readied by hand. Ready, not held and not armed is never left alone: `act` readies it (runs saved
+  when the explanation's button still said "Ready it" after the box had readied it, and so put it away). Check: `StyleAutomaticTest`.
 - Melee styles go through `CombatStyle.attack` in `Hero.onAttackComplete`, so abilities never use them; bows through `arrowLanded` in
   `SpiritArrow.onThrow`; wands through `startZap`, `overloadLevels` and `endZap` in `Wand`.
 - A style is only spent when it hits and its condition is met. Additional blows (`extraBlow`) have weaker enchantments and don't spend empowers.

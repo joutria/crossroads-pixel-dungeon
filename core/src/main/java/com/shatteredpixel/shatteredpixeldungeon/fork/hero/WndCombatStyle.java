@@ -87,12 +87,22 @@ public class WndCombatStyle extends Window {
 		add(body);
 		pos = body.bottom() + 2*GAP;
 
+		final RedButton use = new RedButton(useText(hero)){
+			@Override
+			protected void onClick() {
+				hide();
+				if (hero.ready && hero.isAlive()) CombatStyle.toggle(hero);
+			}
+		};
+
 		if (style.canBeAutomatic()){
 			CheckBox auto = new CheckBox(Messages.get(this, "automatic")){
 				@Override
 				protected void onClick() {
 					super.onClick();
 					CombatStyle.automatic(hero, checked());
+					//ticking it readies the style at once: the button below must not put it away again
+					use.text(useText(hero));
 				}
 			};
 			auto.checked(CombatStyle.automatic(hero));
@@ -101,17 +111,14 @@ public class WndCombatStyle extends Window {
 			pos = auto.bottom() + GAP;
 		}
 
-		RedButton use = new RedButton(Messages.get(this, CombatStyle.armed(hero) ? "put_away" : "ready")){
-			@Override
-			protected void onClick() {
-				hide();
-				if (hero.ready && hero.isAlive()) CombatStyle.toggle(hero);
-			}
-		};
 		use.enable(left == 0);
 		use.setRect(0, pos, WIDTH, BTN);
 		add(use);
 
 		resize(WIDTH, (int) use.bottom());
+	}
+
+	private String useText( Hero hero ){
+		return Messages.get(this, CombatStyle.armed(hero) ? "put_away" : "ready");
 	}
 }

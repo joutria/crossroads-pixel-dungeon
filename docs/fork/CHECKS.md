@@ -56,7 +56,7 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
 - **BarricadeFireTest** checks that a fire potion opens a wooden barricade next to water from every tile it can land on, drunk or
   thrown, and that open water still doesn't burn. More floors: `--tests '*BarricadeFireTest*' -Pruns=60 -Pseed=9000`.
 - **FireRefundTest** checks that runs from before that fix get their fire potions back once, only for barricades still
-  standing, and that a missing or damaged floor file never stops a run from opening.
+  standing, waiting until the potion is identified, and that a missing or damaged floor file never stops a run from opening.
 - **RiftTest** checks that each rival's rift is there, can be walked to, is named, shows on a mapped floor and is on the route
   map, also in runs begun before that, and that it closes once the rival is beaten. In the four dens, the rival is in
   sight from the door, also at midnight.

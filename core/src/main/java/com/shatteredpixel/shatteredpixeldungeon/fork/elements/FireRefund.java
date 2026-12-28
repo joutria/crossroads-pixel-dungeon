@@ -26,8 +26,11 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.elements;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
+import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
+import com.shatteredpixel.shatteredpixeldungeon.fork.journal.MessageHistory;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.ForkQuests;
+import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfLiquidFlame;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -42,34 +45,60 @@ import java.util.TreeSet;
 /**
  * Before this fix a fire potion breaking on water only made steam, even when a wooden barricade stood right beside it,
  * so a hero standing in water could neither drink nor throw one to open it, and lost the potions trying.
- * The first time a run from before the fix is opened, it gets one potion of liquid flame back for every wooden
- * barricade next to water still standing on the floors it has been to. Once per run; new runs never get one.
+ * A run from before the fix is counted once, the first time it is opened: one potion of liquid flame for every wooden
+ * barricade next to water still standing on the floors it has been to. The potions are owed until the run knows the
+ * fire potion, and handed over then (on loading, or the moment it is identified), so nothing is lost by not knowing it
+ * yet. New runs never get any.
  */
 public class FireRefund {
 
-	public static final String DONE = "fire_refund";
+	public static final String DONE = "fire_refund";   //0 never counted, 1 marked by v2.7.34/35, 2 new run, 3 counted
+	public static final String OWED = "fire_refund_owed";
+
+	private static final int MARKED_BEFORE = 1, NEW_RUN = 2, COUNTED = 3;
 
 	//Dungeon.init: a run that starts with the fix never lost a potion to it
 	public static void newRun(){
-		ForkQuests.set(DONE, 1);
+		ForkQuests.set(DONE, NEW_RUN);
 	}
 
 	//Dungeon.loadGame, once there is a hero
 	public static void onLoad( int save ){
 		try {
-			refund(save);
+			count(save);
+			payOwed();
 		} catch (Exception e){
-			//every older run passes here once: whatever goes wrong with the refund, the run itself must still open
+			//every older run passes here: whatever goes wrong with the refund, the run itself must still open
 			Game.reportException(e);
 		}
 	}
 
-	private static void refund( int save ){
-		if (Dungeon.hero == null || ForkQuests.noted(DONE) > 0) return;
-		ForkQuests.set(DONE, 1);
-		//with the water rule off, or before the potion is known, none could have been wasted on water
+	//Potion.setKnown: the fire potion was just identified
+	public static void potionKnown( Item potion ){
+		if (!(potion instanceof PotionOfLiquidFlame)) return;
+		//a won run and the rankings identify the whole backpack while going through it: nothing may be added to it then,
+		//and the rankings show another run than the one these potions are owed to
+		if (Dungeon.level == null || Statistics.gameWon) return;
+		try {
+			payOwed();
+		} catch (Exception e){
+			Game.reportException(e);
+		}
+	}
+
+	private static void count( int save ){
+		if (Dungeon.hero == null) return;
+		int done = ForkQuests.noted(DONE);
+		if (done == NEW_RUN || done == COUNTED) return;
+		//v2.7.34 and v2.7.35 marked a run handled on its first load even when they gave nothing because the potion
+		//wasn't known yet: those runs are counted again, unless the history shows the potions were given
+		if (done == MARKED_BEFORE && givenBefore()){
+			ForkQuests.set(DONE, COUNTED);
+			return;
+		}
+		ForkQuests.set(DONE, COUNTED);
+		//with the water rule off, none could have been wasted on water
 		if (!ForkSettings.on(ForkSettings.Feature.WATER_POTIONS)) return;
-		if (!new PotionOfLiquidFlame().isKnown()) return;
 
 		int count = 0;
 		for (int id : Dungeon.generatedLevels.toArray(new Integer[0])){
@@ -83,7 +112,29 @@ public class FireRefund {
 				Game.reportException(e);
 			}
 		}
-		give(count);
+		ForkQuests.set(OWED, count);
+	}
+
+	//how the message that came with the potions starts, in both languages: the player may have changed it since
+	private static final String[] GIVEN = {
+			"Fire potions now burn wooden barricades next to water",
+			"Las pociones de fuego ya queman las barricadas de madera junto al agua" };
+
+	//the message that came with the potions, in the run's saved message history
+	private static boolean givenBefore(){
+		for (MessageHistory.Entry e : MessageHistory.range(0, MessageHistory.size())){
+			for (String start : GIVEN) if (e.text.startsWith(start)) return true;
+		}
+		return false;
+	}
+
+	//what is owed goes to the hero once the run knows the fire potion
+	static void payOwed(){
+		int owed = ForkQuests.noted(OWED);
+		if (owed <= 0 || Dungeon.hero == null || !Dungeon.hero.isAlive()) return;
+		if (!new PotionOfLiquidFlame().isKnown()) return;
+		ForkQuests.set(OWED, 0);
+		give(owed);
 	}
 
 	static void give( int count ){

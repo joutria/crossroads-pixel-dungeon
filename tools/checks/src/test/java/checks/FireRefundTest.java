@@ -174,17 +174,97 @@ public class FireRefundTest extends Check {
 		Assert.assertEquals("a run that started with the fix lost nothing", had, potions());
 	}
 
+	//an older run that hasn't identified the fire potion yet keeps what it's owed until it does: then it gets the potions
+	//at once, without waiting for another load, and only once (Pixel dungeon found v2.7.34 dropped them for good)
 	@Test
-	public void noneBeforeThePotionIsKnown() throws Exception {
+	public void itWaitsUntilThePotionIsKnown() throws Exception {
 		newRun(7300);
-		floorsWithBarricades();
+		int expected = floorsWithBarricades();
 		ForkQuests.set(FireRefund.DONE, 0);
 		Assert.assertFalse("the run must not know the potion yet", new PotionOfLiquidFlame().isKnown());
 		saveAndLoad();
-		Assert.assertEquals("no potion was ever thrown on water: nothing back", 0, potions());
-		new PotionOfLiquidFlame().identify();
+		Assert.assertEquals("not known yet: nothing given yet", 0, potions());
 		saveAndLoad();
-		Assert.assertEquals("and the run counts as handled", 0, potions());
+		Assert.assertEquals("still not known: still owed, nothing given", 0, potions());
+		new PotionOfLiquidFlame().identify();
+		Assert.assertEquals("identified: the potions come at once", expected, potions());
+		saveAndLoad();
+		saveAndLoad();
+		Assert.assertEquals("and only once", expected, potions());
+		System.out.println("Unknown at first: " + expected + " owed, given when identified, once");
+	}
+
+	//winning identifies the whole backpack while going through it: nothing may be added to it then
+	@Test
+	public void winningWithPotionsStillOwedAddsNothing() throws Exception {
+		newRun(7300);
+		floorsWithBarricades();
+		ForkQuests.set(FireRefund.DONE, 0);
+		saveAndLoad();
+		//first in the backpack, with something after it
+		Dungeon.hero.belongings.backpack.items.add(0, new PotionOfLiquidFlame());
+		Assert.assertTrue("potions are owed", ForkQuests.noted(FireRefund.OWED) > 0);
+		com.shatteredpixel.shatteredpixeldungeon.Statistics.gameWon = true; //as Dungeon.win does
+		try {
+			Dungeon.hero.belongings.identify();
+		} finally {
+			com.shatteredpixel.shatteredpixeldungeon.Statistics.gameWon = false;
+		}
+		Assert.assertTrue(new PotionOfLiquidFlame().isKnown());
+		Assert.assertEquals("nothing added at the end of the run", 1, potions());
+	}
+
+	//the shown message must keep starting as FireRefund looks for it, in the language the player had
+	@Test
+	public void aRunPaidInTheOtherLanguageIsRecognised() throws Exception {
+		com.shatteredpixel.shatteredpixeldungeon.messages.Languages before = com.shatteredpixel.shatteredpixeldungeon.messages.Messages.lang();
+		for (String code : new String[]{ "en", "es" }){
+			try {
+				newRun(7360);
+				floorsWithBarricades();
+				new PotionOfLiquidFlame().identify();
+				com.shatteredpixel.shatteredpixeldungeon.messages.Messages.setup(
+						com.shatteredpixel.shatteredpixeldungeon.messages.Languages.matchCode(code));
+				com.shatteredpixel.shatteredpixeldungeon.utils.GLog.p(
+						com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(FireRefund.class, "given", 3));
+				com.shatteredpixel.shatteredpixeldungeon.messages.Messages.setup(
+						com.shatteredpixel.shatteredpixeldungeon.messages.Languages.matchCode(code.equals("en") ? "es" : "en"));
+				ForkQuests.set(FireRefund.DONE, 1);
+				int had = potions();
+				saveAndLoad();
+				Assert.assertEquals("paid in " + code + ", then changed language: nothing more", had, potions());
+			} finally {
+				com.shatteredpixel.shatteredpixeldungeon.messages.Messages.setup(before);
+			}
+		}
+	}
+
+	//runs that v2.7.34 or v2.7.35 marked as handled while the potion was unknown get counted again
+	@Test
+	public void runsMarkedBeforeTheFixAreRepaired() throws Exception {
+		newRun(7350);
+		int expected = floorsWithBarricades();
+		ForkQuests.set(FireRefund.DONE, 1); //what v2.7.34 left after a first load with the potion unknown
+		saveAndLoad();
+		Assert.assertEquals("not known yet: nothing given yet", 0, potions());
+		new PotionOfLiquidFlame().identify();
+		Assert.assertEquals("identified: the potions come", expected, potions());
+		saveAndLoad();
+		Assert.assertEquals("and only once", expected, potions());
+	}
+
+	//a run v2.7.34 or v2.7.35 already paid (its message history shows it) gets nothing more
+	@Test
+	public void runsAlreadyPaidGetNothingMore() throws Exception {
+		newRun(7360);
+		floorsWithBarricades();
+		new PotionOfLiquidFlame().identify();
+		com.shatteredpixel.shatteredpixeldungeon.utils.GLog.p(
+				com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(FireRefund.class, "given", 3));
+		ForkQuests.set(FireRefund.DONE, 1);
+		int had = potions();
+		saveAndLoad();
+		Assert.assertEquals("paid before: nothing more", had, potions());
 	}
 
 	@Test

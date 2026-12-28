@@ -293,7 +293,10 @@ public class DevMenu {
 	}
 
 	public static void identifyAll(){
-		for (Item item : Dungeon.hero.belongings){
+		//a copy: identifying a fire potion can put the ones owed to an older run in the backpack (FireRefund)
+		java.util.ArrayList<Item> all = new java.util.ArrayList<>();
+		for (Item item : Dungeon.hero.belongings) all.add(item);
+		for (Item item : all){
 			item.identify();
 		}
 		GLog.i(Messages.get(DevMenu.class, "identified"));

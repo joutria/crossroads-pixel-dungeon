@@ -361,6 +361,7 @@ public class Potion extends Item {
 			if (!isKnown()) {
 				handler.know(this);
 				updateQuickslot();
+				ForkHooks.potionKnown(this); //fork: fire potions owed to an older run
 			}
 			
 			if (Dungeon.hero.isAlive()) {

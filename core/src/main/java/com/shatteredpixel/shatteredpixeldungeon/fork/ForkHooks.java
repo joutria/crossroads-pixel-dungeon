@@ -732,6 +732,11 @@ public class ForkHooks {
 		ForkQuests.store(quests);
 	}
 
+	//Potion.setKnown, the moment a potion is identified: fire potions owed to a run from before the water fix
+	public static void potionKnown( com.shatteredpixel.shatteredpixeldungeon.items.Item potion ){
+		com.shatteredpixel.shatteredpixeldungeon.fork.elements.FireRefund.potionKnown(potion);
+	}
+
 	public static void restoreQuests( Bundle quests ){
 		ForkQuests.restore(quests);
 	}

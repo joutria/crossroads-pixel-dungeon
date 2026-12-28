@@ -71,7 +71,7 @@ public class WndWorkshop extends WndOptions {
 	@Override
 	protected void onSelect( int index ){
 		Workshop.picked = index == 0 ? Workshop.EXPEDITION : index == 1 ? Workshop.KRAMPUS_NIGHT : Workshop.NOT;
-		if (Workshop.picked != Workshop.NOT) Rush.picked = false;
+		Rush.picked = false; //whatever was chosen here, a boss rush chosen before and still waiting for a hero is off
 		after.run();
 		//going is going: the run starts now, or the player is told to pick a hero first
 		if (Workshop.picked != Workshop.NOT) com.shatteredpixel.shatteredpixeldungeon.fork.ui.NewRun.start();
@@ -87,7 +87,10 @@ public class WndWorkshop extends WndOptions {
 			show();
 		}
 
+		private int shown = Workshop.NOT;
+
 		private void show(){
+			shown = Workshop.picked;
 			if (Workshop.picked != Workshop.NOT) icon().hardlight(1f, 1.5f, 0.67f);
 			else icon().resetColor();
 		}
@@ -96,10 +99,7 @@ public class WndWorkshop extends WndOptions {
 		@Override
 		public void update(){
 			super.update();
-			if (Rush.picked && Workshop.picked != Workshop.NOT){
-				Workshop.picked = Workshop.NOT;
-				show();
-			}
+			if (shown != Workshop.picked) show();
 		}
 
 		@Override

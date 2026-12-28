@@ -1,5 +1,6 @@
 package checks;
 
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
@@ -21,6 +22,7 @@ import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Group;
 import com.watabou.noosa.PointerArea;
 import com.watabou.noosa.Scene;
+import com.watabou.utils.GameSettings;
 
 import org.junit.After;
 import org.junit.Assert;
@@ -128,23 +130,69 @@ public class WorkshopStartTest extends Check {
 	@Test
 	public void bossRushStartsToo() throws Exception {
 		GamesInProgress.selectedClass = HeroClass.WARRIOR;
-		HeroSelectScene screen = heroScreen();
-		RushButton button = null;
-		for (Gizmo g : everything(screen)) if (g instanceof RushButton) button = (RushButton) g;
-		Assert.assertNotNull("the hero screen has the boss rush button", button);
-		tap(button);
-		RedButton go = null;
-		for (Gizmo g : everything(screen)){
-			if (g instanceof RedButton && ((RedButton) g).text().equals(Messages.get(Rush.class, "rush"))) go = (RedButton) g;
-		}
-		Assert.assertNotNull("the boss rush window", go);
-		tap(go);
+		tap(rushOption("rush"));
 		Assert.assertTrue(Rush.picked);
 		Assert.assertEquals("tapping the boss rush starts the run", InterlevelScene.class, requested());
 		Rush.picked = false;
 	}
 
+	//Dec 28 2026: workshop with no hero yet, then a hero and the boss rush: the workshop started. The last choice counts,
+	//in every order, and "play the dungeon" in either window takes back what was chosen in the other
+	@Test
+	public void theLastChoiceCounts() throws Exception {
+		String[] choices = { "go", "go_night", "rush", "workshop: normal", "rush: normal" };
+		int wins = GameSettings.getInt("workshop_wins", 0);
+		GameSettings.put("workshop_wins", 1); //opens Krampus Night
+		try {
+			for (String first : choices) for (String last : choices){
+				String order = first + ", then " + last;
+				Workshop.picked = Workshop.NOT;
+				Rush.picked = false;
+				GamesInProgress.selectedClass = null; //the first choice waits for a hero
+				choose(first);
+				GamesInProgress.selectedClass = HeroClass.WARRIOR;
+				choose(last);
+
+				Assert.assertEquals(order + ": boss rush", last.equals("rush"), Rush.picked);
+				Assert.assertEquals(order + ": workshop", last.equals("go") ? Workshop.EXPEDITION
+						: last.equals("go_night") ? Workshop.KRAMPUS_NIGHT : Workshop.NOT, Workshop.picked);
+
+				//and that is the run that is made
+				Dungeon.hero = null;
+				Dungeon.level = null;
+				Dungeon.daily = false;
+				Dungeon.init();
+				Assert.assertEquals(order + ": in the boss rush", last.equals("rush"), Rush.in());
+				Assert.assertEquals(order + ": in the workshop", last.equals("go") || last.equals("go_night"), Workshop.in());
+				Assert.assertEquals(order + ": Krampus Night", last.equals("go_night"), Workshop.night());
+			}
+		} finally {
+			GameSettings.put("workshop_wins", wins);
+			Rush.picked = false;
+			Dungeon.hero = null;
+		}
+	}
+
+	private static void choose( String choice ) throws Exception {
+		if (choice.startsWith("rush")) tap(rushOption(choice.equals("rush") ? "rush" : "normal"));
+		else tap(option(openWindow(), choice.startsWith("workshop") ? "normal" : choice));
+	}
+
 	//----
+
+	//opens the boss rush's window from the hero screen and finds one of its options
+	private static RedButton rushOption( String key ) throws Exception {
+		HeroSelectScene screen = heroScreen();
+		RushButton button = null;
+		for (Gizmo g : everything(screen)) if (g instanceof RushButton) button = (RushButton) g;
+		Assert.assertNotNull("the hero screen has the boss rush button", button);
+		tap(button);
+		for (Gizmo g : everything(screen)){
+			if (g instanceof RedButton && ((RedButton) g).text().equals(Messages.get(Rush.class, key))) return (RedButton) g;
+		}
+		Assert.fail("the boss rush window has no option " + key);
+		return null;
+	}
 
 	private static RedButton option( Group wnd, String key ) throws Exception {
 		String label = Messages.get(Workshop.class, key);

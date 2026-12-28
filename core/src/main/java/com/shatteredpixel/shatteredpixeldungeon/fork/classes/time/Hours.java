@@ -488,6 +488,11 @@ public class Hours extends Buff {
 		return Integer.toString(hours);
 	}
 
+	//the small icons on phones have no room for numbers, but the hours are what this clock is for
+	public static String smallIconText( Buff buff ){
+		return buff instanceof Hours ? buff.iconTextDisplay() : "";
+	}
+
 	@Override
 	public String desc(){
 		String txt = Messages.get(this, "desc", hours, max(), TURNS_PER_HOUR, sand);

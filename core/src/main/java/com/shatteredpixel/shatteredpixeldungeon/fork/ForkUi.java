@@ -39,6 +39,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyMark;
 import com.shatteredpixel.shatteredpixeldungeon.fork.allies.AllyOrders;
 import com.shatteredpixel.shatteredpixeldungeon.fork.badges.BadgeSky;
 import com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses;
+import com.shatteredpixel.shatteredpixeldungeon.fork.classes.time.Hours;
 import com.shatteredpixel.shatteredpixeldungeon.fork.dev.DevMenu;
 import com.shatteredpixel.shatteredpixeldungeon.fork.dev.DevTag;
 import com.shatteredpixel.shatteredpixeldungeon.fork.echoes.EchoMirrors;
@@ -182,6 +183,11 @@ public class ForkUi {
 	//BuffIndicator: has its own meter
 	public static boolean hiddenBuff( Buff buff ){
 		return Pressure.hiddenInBuffBar(buff);
+	}
+
+	//BuffIndicator: the number a small icon shows too, "" for none
+	public static String smallIconText( Buff buff ){
+		return Hours.smallIconText(buff);
 	}
 
 	//Window: only when taller than the screen

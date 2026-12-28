@@ -6,6 +6,7 @@ allprojects {
     ext {
         gdxVersion = versionOf('gdxVersion')
         gdxControllersVersion = versionOf('gdxControllersVersion')
+        pcJsonVersion = versionOf('pcJsonVersion')
         appJavaCompatibility = JavaVersion.VERSION_11
     }
     repositories {
@@ -18,7 +19,11 @@ apply plugin: 'java'
 
 compileTestJava.options.encoding = 'UTF-8'
 
+configurations { androidJson }
+
 dependencies {
+    testRuntimeOnly "org.json:json:$pcJsonVersion" // the one of the PC version
+    androidJson 'com.vaadin.external.google:android-json:0.0.20131108.vaadin1' // Android's own org.json, only to look at its methods
     testImplementation project(':core')
     testImplementation project(':SPD-classes')
     testImplementation project(':forkUpdates')
@@ -44,6 +49,8 @@ test {
     systemProperty 'checks.runs', project.findProperty('runs') ?: ''
     systemProperty 'checks.seed', project.findProperty('seed') ?: ''
     systemProperty 'checks.classes', files(project(':core').layout.buildDirectory.dir('classes/java/main')).asPath
+    systemProperty 'checks.engine', files(project(':SPD-classes').layout.buildDirectory.dir('classes/java/main')).asPath
+    doFirst { systemProperty 'checks.androidJson', configurations.androidJson.asPath }
     inputs.dir('../../core/src/main/assets')
     testLogging {
         events 'failed'

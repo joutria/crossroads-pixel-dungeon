@@ -9,5 +9,8 @@ dependencies {
     implementation "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
 
     //noinspection GradleDependency , later JSON versions cause crashes on old versions of android
+    //fork: phones never run this library, they use the org.json inside Android. A later one adds methods that no Android has
+    // (put(String, float)), and code compiled with it stops with NoSuchMethodError. So we compile with this one, and only
+    // the PC version, which does run it, takes the current one (pcJsonVersion).
     implementation "org.json:json:20170516"
 }

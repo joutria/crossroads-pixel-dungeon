@@ -4,6 +4,8 @@
 # ICON or ITEM name | título | texto | title | text      is one change
 
 = v2.7 | 2026-12-26 | Fiestas y el taller | Holidays and the workshop
+== v2.7.33
+ICON WARNING | Un archivo dañado ya no cierra el juego en PC | La versión de _PC_ leía las partidas con una pieza de 2017 que podía _bloquearse o cerrar el juego_ con un archivo manipulado. Ahora lleva la actual. Si juegas en PC, _descarga la versión nueva_: no se actualiza sola. En el móvil no cambia nada, porque Android usa la suya. | A damaged file no longer closes the game on PC | The _PC_ version read saved games with a part from 2017 that could _hang or close the game_ on a tampered file. It now carries the current one. If you play on PC, _download the new version_: it does not update itself. Nothing changes on phones, because Android uses its own.
 == v2.7.32
 ICON DATA | Pruebas de actualización más seguras | Una herramienta externa con la que probamos las actualizaciones en móviles simulados queda _fijada a una versión exacta_, para que nadie pueda cambiarla sin que lo veamos. _En el juego no cambia nada_ y no tienes que hacer nada. | Safer update tests | An outside tool we use to test updates on simulated phones is now _fixed to one exact version_, so nobody can change it without us noticing. _Nothing changes in the game_ and you don't need to do anything.
 == v2.7.31

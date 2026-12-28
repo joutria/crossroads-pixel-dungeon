@@ -72,7 +72,7 @@ Lemon,Squeeze,Squishy,Fruit by Filipe Chagas.
   2014, Apache 2.0). **Droid Sans Fallback** (Ascender Corporation and Google, Apache 2.0).
 - **libGDX** and **gdx-controllers**, Apache 2.0.
 - **FreeType**: portions of this software are copyright © The FreeType Project (www.freetype.org). All rights reserved.
-- **JSON-java** (org.json), copyright © 2002 JSON.org, JSON License.
+- **JSON-java** (org.json), copyright © 2002 JSON.org, JSON License. The PC version carries a later one, in the public domain.
 - PC version only: **LWJGL 3**, BSD 3-Clause, with the libraries it brings.
 
 The texts of the GPL, Apache and LWJGL licenses are in

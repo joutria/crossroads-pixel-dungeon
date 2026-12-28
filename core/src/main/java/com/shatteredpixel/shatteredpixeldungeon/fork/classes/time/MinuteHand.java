@@ -36,7 +36,7 @@ import java.util.ArrayList;
 /**
  * The Time Shifter's own weapon, the only one that doesn't age: the minute hand of a tower clock.
  * Its blows alternate between a weak tick and a strong tock (Hours), it grows with the hero up to tier 3,
- * and from there only scrolls and the sand of other weapons make it better.
+ * and from there only scrolls and the sand of other weapons make it better (Hours.wind: no level gate, a rising price).
  */
 public class MinuteHand extends MeleeWeapon {
 
@@ -104,6 +104,6 @@ public class MinuteHand extends MeleeWeapon {
 
 	@Override
 	public String statsInfo(){
-		return Messages.get(this, "stats_desc", TIER_2, TIER_3);
+		return Messages.get(this, "stats_desc", TIER_2, TIER_3, Hours.WINDING_MORE);
 	}
 }

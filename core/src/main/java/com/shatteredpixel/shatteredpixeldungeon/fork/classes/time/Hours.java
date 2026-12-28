@@ -66,8 +66,8 @@ public class Hours extends Buff {
 
 	public static final float TICK_POWER = 0.75f, TOCK_POWER = 1.5f;
 
-	//winding the Minute Hand with sand
-	public static final int WINDING = 8, WINDING_MORE = 4, LEVELS_PER_WINDING = 8;
+	//winding the Minute Hand with sand: no level to wait for, each one costs more than the last
+	public static final int WINDING = 8, WINDING_MORE = 4;
 
 	public static final int PAST = 5; //turns that Rewind goes back
 
@@ -195,12 +195,8 @@ public class Hours extends Buff {
 		return WINDING + WINDING_MORE*windings;
 	}
 
-	public int windingsAllowed(){
-		return hero().lvl / LEVELS_PER_WINDING;
-	}
-
 	public boolean canWind(){
-		return windings < windingsAllowed() && sand >= windingCost() && hero().belongings.getItem(MinuteHand.class) != null;
+		return sand >= windingCost() && hero().belongings.getItem(MinuteHand.class) != null;
 	}
 
 	//hours can't pay for this, only sand: hours come back by waiting

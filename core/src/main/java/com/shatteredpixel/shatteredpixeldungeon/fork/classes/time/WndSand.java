@@ -114,10 +114,6 @@ public class WndSand {
 	private static String text( Hero hero ){
 		Hours h = Hours.of(hero);
 		String txt = Messages.get(WndSand.class, "text", h.sand(), h.hours(), h.max());
-		//say why the winding is not there yet
-		if (h.windings() >= h.windingsAllowed()){
-			txt += "\n\n" + Messages.get(WndSand.class, "level", (h.windings() + 1)*Hours.LEVELS_PER_WINDING);
-		}
 		if (TimeGlass.carried(hero) != null) txt += "\n\n" + Messages.get(WndSand.class, "glass");
 		return txt;
 	}

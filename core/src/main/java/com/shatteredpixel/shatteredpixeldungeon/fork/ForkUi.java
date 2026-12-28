@@ -600,7 +600,7 @@ public class ForkUi {
 		}
 	}
 
-	//WndBlacksmith: open one more socket, take gems out without damage, and move an enchantment or glyph to another piece
+	//WndBlacksmith: open one more socket, take gems out without damage (for favor or for gold), and move an enchantment or glyph to another piece
 	public static void addSmithButtons( Window wnd, ArrayList<RedButton> buttons ){
 		if (Gem.on()){
 			int cost = SmithSockets.openCost();
@@ -609,6 +609,16 @@ public class ForkUi {
 			cost = SmithSockets.REMOVE_COST;
 			buttons.add(smithButton(Messages.get(SmithSockets.class, "remove", cost), cost,
 					() -> GameScene.selectItem(SmithSockets.removeSelector(wnd))));
+			//paid with gold, not favor: always there (the window checks the gold of each gem)
+			RedButton gold = new RedButton(Messages.get(SmithSockets.class, "extract",
+					SmithSockets.extractCost(1), SmithSockets.extractCost(2), SmithSockets.extractCost(3)), 6){
+				@Override
+				protected void onClick() {
+					GameScene.selectItem(SmithSockets.extractSelector(wnd));
+				}
+			};
+			gold.enable(SmithSockets.hasGemsToExtract(Dungeon.hero));
+			buttons.add(gold);
 		}
 		int cost = SmithSockets.TRANSFER_COST;
 		buttons.add(smithButton(Messages.get(SmithSockets.class, "transfer", cost), cost,

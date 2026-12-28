@@ -26,6 +26,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AscensionChallenge;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.fork.fate.SmithSockets;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
@@ -144,7 +145,7 @@ public class Blacksmith extends NPC {
 				case Quest.GNOLL:   msg += Messages.get(Blacksmith.this, "reminder_gnoll"); break;
 				case Quest.FUNGI:   msg += Messages.get(Blacksmith.this, "reminder_fungi"); break;
 			}
-			tell(msg);
+			if (!SmithSockets.talk(this, msg)) tell(msg); //fork: gems out for gold at any time
 
 		} else if (Quest.rewardsAvailable()) {
 
@@ -162,7 +163,7 @@ public class Blacksmith extends NPC {
 
 		} else {
 			
-			tell( Messages.get(this, "get_lost") );
+			if (!SmithSockets.talk(this, Messages.get(this, "get_lost"))) tell( Messages.get(this, "get_lost") ); //fork: gems out for gold at any time
 			
 		}
 

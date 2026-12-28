@@ -314,6 +314,11 @@ below says that a system has a hook in an SPD file, that hook goes through one o
 - `SocketMarks`: per-socket squares at the bottom left of item slots (`ItemSlot`).
 - `SmithSockets`: troll blacksmith options "open a socket" (500 + 500 per use, favor) and "take gems out intact"
   (250). Reforge moves the destroyed item's gems and extra socket to the kept item (`WndBlacksmith`).
+- Gems out for gold (Jose, 2026-12-28): the troll takes gems out intact for 100 gold a rough gem, 200 a polished one
+  and 400 a flawless one, one gem or all at once, charged per gem (`SmithSockets.extract`, `extractWindow`). It is a
+  lasting service: a gold button in `WndBlacksmith`, and while his quest is under way or after his favor runs out,
+  talking to him offers it if you carry socketed gems (`SmithSockets.talk`, two hooks in `Blacksmith.interact`).
+  It spends no favor. The favor option above and the free take-out (which drops a grade) stay. Check: `GemExtractionTest`.
 - Scroll/Water of Transmutation: gems follow the weapon (`ScrollOfTransmutation.changeItem`), and gems themselves
   can be transmuted into another kind of the same grade. Class armor keeps the armor's gems (`ClassArmor.upgrade`).
 

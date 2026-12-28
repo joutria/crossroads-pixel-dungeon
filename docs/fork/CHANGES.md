@@ -877,4 +877,7 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
 - v2.7.40: "Go to the workshop" (and the boss rush's "Play the boss rush") start the run at once, like the Start button
   (`fork/ui/NewRun.start`); with no hero picked they say so (`fork.ui.newrun.pick_hero`) and keep the choice. Before, they only set
   `Workshop.picked` / `Rush.picked` and closed, so tapping them seemed to do nothing (Jose, 2026-12-28).
+- v2.7.41: every choice in the workshop's or the boss rush's window, "play the dungeon" included, clears the other one's pick. The
+  workshop's button used to clear its own on the next frame, too late since v2.7.40 starts the run at once: workshop with no hero,
+  then the boss rush, started the workshop. A new run of its own has to clear the others' picks, and they its.
 

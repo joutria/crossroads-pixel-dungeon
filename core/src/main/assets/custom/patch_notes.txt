@@ -4,6 +4,8 @@
 # ICON or ITEM name | título | texto | title | text      is one change
 
 = v2.7 | 2026-12-26 | Fiestas y el taller | Holidays and the workshop
+== v2.7.41
+ICON SKULL | La última elección es la que cuenta | Si elegías el _taller de Papá Noel_ antes de escoger héroe y luego cambiabas al _desafío de jefes_, empezaba _el taller_. Y elegir la partida normal no siempre quitaba lo que habías elegido antes. Ahora _siempre empieza lo último que eliges_. | Your last choice is the one that counts | If you chose _Santa's workshop_ before picking a hero and then changed to the _boss rush_, _the workshop_ started. And choosing the normal game didn't always undo what you had chosen before. Now _the last thing you choose is always what starts_.
 == v2.7.40
 ITEM WORKSHOP_BELL | Ir al taller te lleva al taller | En la pantalla de héroes, _Ir al taller_ y _Jugar el desafío de jefes_ solo marcaban la siguiente partida y cerraban la ventana, así que parecía que no pasaba nada. Ahora _empiezan la partida al momento_ con el héroe elegido, y si aún no has elegido uno te lo dicen. | Go to the workshop takes you there | On the hero screen, _Go to the workshop_ and _Play the boss rush_ only marked the next run and closed the window, so nothing seemed to happen. Now they _start the run at once_ with the hero you picked, and if you haven't picked one yet they tell you.
 == v2.7.39

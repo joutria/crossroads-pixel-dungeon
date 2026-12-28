@@ -73,6 +73,8 @@ public class WndWorkshop extends WndOptions {
 		Workshop.picked = index == 0 ? Workshop.EXPEDITION : index == 1 ? Workshop.KRAMPUS_NIGHT : Workshop.NOT;
 		if (Workshop.picked != Workshop.NOT) Rush.picked = false;
 		after.run();
+		//going is going: the run starts now, or the player is told to pick a hero first
+		if (Workshop.picked != Workshop.NOT) com.shatteredpixel.shatteredpixeldungeon.fork.ui.NewRun.start();
 	}
 
 	/** Among the options of the hero screen. */

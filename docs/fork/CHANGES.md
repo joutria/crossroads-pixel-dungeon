@@ -874,4 +874,7 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
 - `Workshop.whyShut`: shut, it says when it opens and what opens it; the holiday calendar is named only while the holidays are on.
 - `Farewell.newRun` only takes a run that no other start has sent elsewhere (`Dungeon.branch == 0`). It used to list the starts it
   left alone and missed the workshop, so after the tutorial every workshop run went to the farewell without a word.
+- v2.7.40: "Go to the workshop" (and the boss rush's "Play the boss rush") start the run at once, like the Start button
+  (`fork/ui/NewRun.start`); with no hero picked they say so (`fork.ui.newrun.pick_hero`) and keep the choice. Before, they only set
+  `Workshop.picked` / `Rush.picked` and closed, so tapping them seemed to do nothing (Jose, 2026-12-28).
 

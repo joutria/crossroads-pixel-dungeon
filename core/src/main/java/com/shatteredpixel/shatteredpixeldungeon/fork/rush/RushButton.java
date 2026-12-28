@@ -71,6 +71,8 @@ public class RushButton extends StyledButton {
 				}
 				Rush.picked = index == 0;
 				show();
+				//going is going: the run starts now, or the player is told to pick a hero first
+				if (Rush.picked) com.shatteredpixel.shatteredpixeldungeon.fork.ui.NewRun.start();
 			}
 		});
 	}

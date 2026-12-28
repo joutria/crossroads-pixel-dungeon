@@ -432,7 +432,7 @@ public class RunLog {
 		for (int i = lines.length - 1; i >= 0 && out.size() < 6; i--){
 			String l = lines[i].trim();
 			if (l.isEmpty()) continue;
-			out.add(0, l.length() > 90 ? l.substring(0, 90) + "..." : l);
+			out.add(0, l.length() > 90 ? TextCut.cut(l, 90) + "..." : l);
 		}
 		return String.join(" / ", out);
 	}

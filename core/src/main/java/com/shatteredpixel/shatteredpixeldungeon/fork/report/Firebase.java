@@ -111,10 +111,12 @@ class Firebase {
 	}
 
 	private static String escaped( String text, int maxLength ){
-		if (text.length() > maxLength) text = text.substring(0, maxLength);
+		text = TextCut.cut(text, maxLength);
 		StringBuilder sb = new StringBuilder();
 		for (int i = 0; i < text.length(); i++){
 			char c = text.charAt(i);
+			//half a letter alone isn't a letter: a server may refuse the whole text for it or keep it garbled. It becomes "unknown"
+			if (TextCut.lonelyHalf(text, i)) c = '\ufffd';
 			if (c == '"' || c == '\\') sb.append('\\').append(c);
 			else if (c < 32 || c > 126) sb.append(String.format(java.util.Locale.ENGLISH, "\\u%04x", (int) c));
 			else sb.append(c);

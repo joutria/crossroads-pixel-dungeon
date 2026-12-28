@@ -840,3 +840,17 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
 - `fork/fx/ForkFx`: the animations themselves. A new one is a method there that calls `play` and only draws, never changing the run.
   Drawn strips are square frames side by side in `custom/fx/`, made with `tools/art/looks`.
 - `tools/checks`: `FxQueueTest` and `SkinsTest`. The bot's `ui` mode opens `SkinsScene`.
+
+## Fixes from the weekly review of 2026-12-28 (asked by Jose 2026-12-28: "Fix the 3 bugs")
+- `Killswitch`: the stuck-turn guard counted a turn only while its thread was running, so a turn stuck on a lock that another
+  thread never lets go (BLOCKED) or on a wait that nothing ends (WAITING, like `GravityChaosTracker` waiting on a sprite) was never
+  stopped. Any live state of the actor thread now counts, and the report says whether it was blocked or waiting. Waiting for the
+  player, a window or an animation never counts, as `act()` has returned by then.
+- `GravityChaosTracker` tells the killswitch which sprite it waits for (hook), so one that never lands is put right after 10 s and
+  the run goes on instead of closing.
+- `Actor.remove`: `onRemove` runs without the lock, and an actor added again in that moment (by `onRemove` or by the screen's thread)
+  lost its id, so `findById` gave nothing while it still played. The id is dropped only if it still names that actor and the actor
+  is gone. Hook in `actors/Actor.java`.
+- Report texts: every cut (`Firebase`, `ErrorReports`, `BugReport`, `RunLog`) goes through `fork/report/TextCut`, which never splits
+  an emoji or other two-half letter. Half a letter left by an older cut is sent as U+FFFD.
+- Checks: `KillswitchTest` (a turn blocked on a lock, a turn waiting forever, cut reports) and `ActorIdsTest`.

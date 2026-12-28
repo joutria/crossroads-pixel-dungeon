@@ -399,7 +399,9 @@ public abstract class Actor implements Bundlable {
 			actor.onRemove();
 
 			synchronized (Actor.class) {
-				if (actor.id > 0) {
+				//fork: onRemove ran without the lock, so the actor may have been added again meanwhile (by onRemove itself
+				//or by another thread). Its id then stays: only an id that still names this actor, now gone, is dropped
+				if (actor.id > 0 && !all.contains( actor ) && ids.get( actor.id ) == actor) {
 					ids.remove( actor.id );
 				}
 			}

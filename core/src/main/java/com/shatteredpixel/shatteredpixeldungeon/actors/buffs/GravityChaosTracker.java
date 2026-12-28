@@ -26,6 +26,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.CursedWand;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
@@ -77,12 +78,14 @@ public class GravityChaosTracker extends Buff {
 			try {
 				synchronized (ch.sprite) {
 					if (ch.sprite.isMoving) {
+						ForkHooks.waitingFor(ch.sprite); //fork: killswitch, a sprite that never arrives is put right
 						ch.sprite.wait();
 					}
 				}
 			} catch (InterruptedException e) {
 
 			}
+			ForkHooks.waitingFor(null); //fork
 		}
 
 		if (!blocked.isEmpty()){

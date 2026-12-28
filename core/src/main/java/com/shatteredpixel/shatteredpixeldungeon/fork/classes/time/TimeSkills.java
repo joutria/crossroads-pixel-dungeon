@@ -127,6 +127,15 @@ public class TimeSkills {
 			if (canPay(hero)) GameScene.selectCell(aim);
 		}
 
+		//the hourglass in the quickslot shows the hours left, as the pouch shows the sand
+		@Override
+		public String status(){
+			String rest = super.status();
+			if (rest != null) return rest;
+			Hours h = Hours.of(Dungeon.hero);
+			return h == null ? null : Integer.toString(h.hours());
+		}
+
 		private void slow( Hero hero, int cell ){
 			Char target = Actor.findChar(cell);
 			if (target == null || target.alignment != Char.Alignment.ENEMY || !Dungeon.level.heroFOV[cell]){

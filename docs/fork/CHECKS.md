@@ -46,6 +46,9 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
 - **WorkshopStartTest** builds the real hero screen and taps its workshop and boss rush buttons the way a finger does: choosing to go
   starts the run at once, and with no hero picked it says what to do (Dec 28 2026: "Go to the workshop does nothing").
   It also goes through every order of choices (one waiting for a hero, then another): the last one is what the new run is.
+- **MinuteHandTierTest**: the Minute Hand's tier doesn't grow with the hero's level; it costs +1, +2, +3 and +4 upgrades for tiers
+  2 to 5, keeps its enchantment, says why when it can't move on, and survives a save. A Minute Hand saved before (no tier saved)
+  keeps the tier its hero's level gave it, waits until it reaches its hero to decide, and pays from the next step on (Dec 29 2026).
 - **ExplainedLocksTest** reads the game's source so that nothing locks the player out in silence: every window that locks options
   (`WndOptions.enabled`) gives a `lockedReason`, every button that fork code switches off goes through `Locks.set` or is marked
   `//not a lock: why`, and NPCs lock their options only with `lockIf` and a reason. It also checks what the stairs say when the floor is

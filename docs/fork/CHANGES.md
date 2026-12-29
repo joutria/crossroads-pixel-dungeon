@@ -585,8 +585,13 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
 - `Decay`: every weapon that isn't `unique` deals 25% more and wears out (`Weapon.forkWear`, 0 to 1), thrown ones through their own
   durability. It breaks in `Hours.blowTime`, when the blow is over: never in the middle of an attack. No repair. Sand grows with tier and level.
 - `Leap`: throwing (`EquipableItem.cast`) pierces and carries the hero along. Never onto a trap, fire or a chasm. "Just throw" skips it.
-- `MinuteHand`: unique, tier 1 to 3 with the hero's level, can't be transmuted (`ForkHooks.keepsShape`). Its icon is dark before a tick and
+- `MinuteHand`: unique, can't be transmuted (`ForkHooks.keepsShape`). Its icon is dark before a tick and
   blue before a tock: `image()` asks `Hours.showsTock`, so anything that changes `nextIsTock()` must call `refresh()`.
+  Its tier (1 to 5) is bought by giving up upgrades (`advance`, `TIER_COST` 1, 2, 3, 4; Jose 2026-12-29: "not increasing the
+  tier with levels but sacrificing upgrades"); strength stays 10 and the enchantment stays. The tier is saved
+  (`minute_tier`). Up to v2.7.41 it was tier 2 at hero level 6 and 3 at 12, for free: a saved Minute Hand without the
+  field settles once on that tier (`settle`, when the hero carrying it exists) and pays from the next step on.
+  Check: `MinuteHandTierTest`.
 - No critical hits (`Hours.canCrit`), surprise attacks stay. Any new effect that makes a hit stronger at random must ask it (today: `Uniques.Power.CRITICAL` and the fist mastery).
 - `LeapFx`: how that looks. He crumbles into sand, leaves fading copies in the free cells of the line and forms again; Rewind is the same run backwards over the cells he walked (`Hours.wayBack`). It only draws, so it never decides or delays anything.
 - `TimeSkills` (learned abilities), `WndSand` (what sand buys), `TimeGlass` (the hourglass: refills, bags, building one, blows that don't end
@@ -597,6 +602,9 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
 - Story: the clockmaker's sister was the Necromancer's wife. Each appears in the other's farewell, mission or ending; keep both in step.
 - Sprites: Remixed Pixel Dungeon's layers and SPD's items, recoloured (`custom/time_shifter.png`).
 - Floor loot leaves about 19 sand every 5 floors. With the same upgrades the Minute Hand hits like the Warrior's found weapons.
+  Measured Dec 29 2026 (30 runs, 60% of upgrade scrolls on the hand, plus windings): the free tiers made it 13-15% stronger than a
+  found weapon on floors 6 to 12 (38 vs 33 average per blow on floor 12). Buying tiers at 1, 2, 3, 4 upgrades: 29 on floor 12,
+  44 on floor 18, 59 on floor 25 (found weapons: 33, 64, 80; the Time Shifter's own found weapons hit 25% harder).
 
 ## Interface styles and menu backgrounds (asked by Jose 2026-12-26: "more interface designs so players can choose", "kind of what Terraria does")
 - **Styles** (`fork/ui/InterfaceStyle`, 9 with SPD's): only pictures and slot colours change, every piece stays where it was. SPD keeps asking

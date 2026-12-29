@@ -143,14 +143,9 @@ public class WndInfoItem extends Window {
 		}
 		add( title );
 
+		info.setPos(title.left(), title.bottom() + GAP);
 		//fork: experience of items that grow, and comparison with what you wear
-		com.shatteredpixel.shatteredpixeldungeon.fork.ui.ItemPanel panel = ForkUi.itemPanel(item, width);
-		if (panel != null){
-			panel.moveTo(title.bottom() + GAP);
-			add( panel );
-		}
-
-		info.setPos(title.left(), panel != null ? panel.bottom() + GAP : title.bottom() + GAP);
+		if (panelled) info.setPos(title.left(), ForkUi.addItemPanel(this, item, width, title.bottom() + GAP) + GAP);
 		add( info );
 
 		resize( width, (int)(info.bottom() + 2) );

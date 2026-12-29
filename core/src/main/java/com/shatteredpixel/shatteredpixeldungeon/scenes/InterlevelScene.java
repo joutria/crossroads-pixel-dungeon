@@ -285,10 +285,8 @@ public class InterlevelScene extends PixelScene {
 		add(loadingText);
 
 		final String forkIntro = mode == Mode.DESCEND ? ForkHooks.regionIntro(curTransition) : null; //fork: the new regions have texts of their own
-		if (mode == Mode.DESCEND && (lastRegion <= 5 || forkIntro != null) && !DeviceCompat.isDebug()
-				&& !ForkHooks.farewellNext()){ //fork: it waits until the hero goes into the dungeon
-			if (Dungeon.hero == null || forkIntro != null || (loadingDepth > Statistics.deepestFloor && loadingDepth % 5 == 1
-					&& (curTransition == null || !ForkHooks.noIntro(curTransition.destBranch)))){ //fork: no SPD intro for the new regions
+		if (mode == Mode.DESCEND && ForkHooks.introComes(forkIntro, lastRegion <= 5) && !DeviceCompat.isDebug()){
+			if (Dungeon.hero == null || ForkHooks.introNow(forkIntro, curTransition, loadingDepth > Statistics.deepestFloor && loadingDepth % 5 == 1)){
 					storyMessage = PixelScene.renderTextBlock(forkIntro != null ? forkIntro : Document.INTROS.pageBody(region), 6);
 					storyMessage.maxWidth( PixelScene.landscape() ? 180 : 125);
 					storyMessage.setPos(insets.left+(w-storyMessage.width())/2f, insets.top+(h-storyMessage.height())/2f);
@@ -694,9 +692,8 @@ public class InterlevelScene extends PixelScene {
 		Dungeon.saveAll();
 
 		Level level;
-		int fallDepth = ForkHooks.fallTarget(Dungeon.depth, Dungeon.branch); //fork: new regions
-		Dungeon.branch = fallBranch;
-		Dungeon.depth = fallDepth;
+		Dungeon.depth++;
+		ForkHooks.fell(fallBranch); //fork: new regions
 		if (Dungeon.levelHasBeenGenerated(Dungeon.depth, Dungeon.branch)) {
 			level = Dungeon.loadLevel( GamesInProgress.curSlot );
 		} else {

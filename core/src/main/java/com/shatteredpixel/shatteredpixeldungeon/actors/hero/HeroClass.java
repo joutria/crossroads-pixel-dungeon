@@ -162,11 +162,8 @@ public enum HeroClass {
 				initCleric( hero );
 				break;
 
-			case SORCERESS: case EXILE: case NECROMANCER: case ELF:
-			case GNOLL: case DOCTOR: case HIGH_PRIEST: case CONJURER: case RAT_KING: case TIME_SHIFTER:
-				ForkHooks.initClass( hero );
-				break;
 		}
+		if (ForkHooks.isForkClass(this)) ForkHooks.initClass( hero ); //fork
 
 		if (SPDSettings.quickslotWaterskin()) {
 			for (int s = 0; s < QuickSlot.SIZE; s++) {
@@ -309,12 +306,10 @@ public enum HeroClass {
 	}
 
 	public ArmorAbility[] armorAbilities(){
+		if (ForkHooks.isForkClass(this)) return ForkHooks.armorAbilities(this); //fork
 		switch (this) {
 			case WARRIOR: default:
 				return new ArmorAbility[]{new HeroicLeap(), new Shockwave(), new Endure()};
-			case SORCERESS: case EXILE: case NECROMANCER: case ELF: //fork
-			case GNOLL: case DOCTOR: case HIGH_PRIEST: case CONJURER: case RAT_KING: case TIME_SHIFTER:
-				return ForkHooks.armorAbilities(this);
 			case MAGE:
 				return new ArmorAbility[]{new ElementalBlast(), new WildMagic(), new WarpBeacon()};
 			case ROGUE:
@@ -369,6 +364,7 @@ public enum HeroClass {
 	public boolean isUnlocked(){
 		//always unlock on debug builds
 		if (DeviceCompat.isDebug()) return true;
+		if (ForkHooks.isForkClass(this)) return ForkHooks.classUnlocked(this); //fork
 
 		switch (this){
 			case WARRIOR: default:
@@ -383,9 +379,6 @@ public enum HeroClass {
 				return Badges.isUnlocked(Badges.Badge.UNLOCK_DUELIST);
 			case CLERIC:
 				return Badges.isUnlocked(Badges.Badge.UNLOCK_CLERIC);
-			case SORCERESS: case EXILE: case NECROMANCER: case ELF:
-			case GNOLL: case DOCTOR: case HIGH_PRIEST: case CONJURER: case RAT_KING: case TIME_SHIFTER:
-				return ForkHooks.classUnlocked(this);
 		}
 	}
 	

@@ -33,8 +33,24 @@ import com.watabou.noosa.Group;
 //The title screen's buttons of the fork, placed and added. Used to be written inside TitleScene.
 public class TitleButtons {
 
+	private final StyledButton report, update;
+
+	//left, bottom and width of the screen without its cutouts, and where SPD's first button starts
+	public TitleButtons( Group scene, Chrome.Type type, float left, float bottom, float width, float firstButton ){
+		report = report(scene, type, left + 2, bottom - 16);
+		update = update(scene, type, left + (width - 110) / 2f, firstButton - 18);
+	}
+
+	//they come and go with SPD's
+	public void fade( float alpha ){
+		report.enable(alpha != 0); //not a lock: faded out with the rest of the menu
+		update.enable(alpha != 0); //not a lock: faded out with the rest of the menu
+		report.alpha(alpha);
+		update.alpha(alpha);
+	}
+
 	//bug report, in the free corner opposite the version
-	public static StyledButton report( Group scene, Chrome.Type type, float x, float y ){
+	private static StyledButton report( Group scene, Chrome.Type type, float x, float y ){
 		StyledButton btn = ForkUi.titleReportButton(type);
 		btn.setRect(x, y, btn.reqWidth() + 4, 14);
 		PixelScene.align(btn);
@@ -43,7 +59,7 @@ public class TitleButtons {
 	}
 
 	//new version, between the title and the buttons. Only seen while there is one
-	public static StyledButton update( Group scene, Chrome.Type type, float x, float y ){
+	private static StyledButton update( Group scene, Chrome.Type type, float x, float y ){
 		StyledButton btn = ForkUi.titleUpdateButton(type);
 		btn.setRect(x, y, 110, 16);
 		PixelScene.align(btn);

@@ -66,7 +66,7 @@ public class AboutScene extends PixelScene {
 		content.clear();
 
 		//*** fork: Crossroads Pixel Dungeon Credits, in fork/ForkCredits. Everything below starts under them ***
-		final float top = ForkCredits.addCredits(content, (w - colWidth)/2f, insets.top + 6, colWidth, CreditsBlock::new);
+		insets.top = ForkCredits.addCredits(content, (w - colWidth)/2f, insets.top + 6, colWidth, CreditsBlock::new);
 
 		//*** Shattered Pixel Dungeon Credits ***
 
@@ -77,13 +77,13 @@ public class AboutScene extends PixelScene {
 				"ShatteredPixel.com",
 				"https://ShatteredPixel.com");
 		if (landscape()){
-			shpx.setRect((w - fullWidth)/2f - 6, top + 26, 120, 0);
+			shpx.setRect((w - fullWidth)/2f - 6, insets.top + 26, 120, 0);
 		} else {
-			shpx.setRect((w - fullWidth)/2f, top + 6, 120, 0);
+			shpx.setRect((w - fullWidth)/2f, insets.top + 6, 120, 0);
 		}
 		content.add(shpx);
 
-		addLine(top, content);
+		addLine(insets.top, content);
 
 		CreditsBlock aleks = new CreditsBlock(false, Window.SHPX_COLOR,
 				"Splash & Dungeon Art:",
@@ -93,7 +93,7 @@ public class AboutScene extends PixelScene {
 				"https://www.alekskomitov.com/");
 		aleks.setSize(colWidth/2f, 0);
 		if (landscape()){
-			aleks.setPos(shpx.right(), top+6);
+			aleks.setPos(shpx.right(), insets.top+6);
 		} else {
 			aleks.setPos(w/2f - colWidth/2f, shpx.bottom()+6);
 		}

@@ -32,6 +32,7 @@ import com.badlogic.gdx.utils.SharedLibraryLoader;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.fork.CrossroadsGame;
+import com.shatteredpixel.shatteredpixeldungeon.fork.spd.DesktopLauncherFork;
 import com.shatteredpixel.shatteredpixeldungeon.services.news.News;
 import com.shatteredpixel.shatteredpixeldungeon.services.news.NewsImpl;
 import com.shatteredpixel.shatteredpixeldungeon.services.updates.UpdateImpl;
@@ -100,31 +101,29 @@ public class DesktopLauncher {
 		}
 		vendor = vendor.split("\\.")[1];
 
-		//fork: the game used to be called "Shattered Pixel Dungeon INDEV", keep using that folder so no save is lost
-		final String saveTitle = title.equals("Crossroads Pixel Dungeon INDEV") ? "Shattered Pixel Dungeon INDEV" : title;
-
 		String basePath = "";
 		Files.FileType baseFileType = null;
 		if (SharedLibraryLoader.os == Os.Windows) {
 			if (System.getProperties().getProperty("os.name").equals("Windows XP")) {
-				basePath = "Application Data/." + vendor + "/" + saveTitle + "/";
+				basePath = "Application Data/." + vendor + "/" + title + "/";
 			} else {
-				basePath = "AppData/Roaming/." + vendor + "/" + saveTitle + "/";
+				basePath = "AppData/Roaming/." + vendor + "/" + title + "/";
 			}
 			baseFileType = Files.FileType.External;
 		} else if (SharedLibraryLoader.os == Os.MacOsX) {
-			basePath = "Library/Application Support/" + saveTitle + "/";
+			basePath = "Library/Application Support/" + title + "/";
 			baseFileType = Files.FileType.External;
 		} else if (SharedLibraryLoader.os == Os.Linux) {
 			String XDGHome = System.getenv("XDG_DATA_HOME");
 			if (XDGHome == null) XDGHome = System.getProperty("user.home") + "/.local/share";
 
-			String titleLinux = saveTitle.toLowerCase(Locale.ROOT).replace(" ", "-");
+			String titleLinux = title.toLowerCase(Locale.ROOT).replace(" ", "-");
 			basePath = XDGHome + "/." + vendor + "/" + titleLinux + "/";
 
 			baseFileType = Files.FileType.Absolute;
 		}
 
+		basePath = DesktopLauncherFork.saveFolder(basePath); //fork: the folder of the old name
 		config.setPreferencesConfig( basePath, baseFileType );
 		SPDSettings.set( new Lwjgl3Preferences( new Lwjgl3FileHandle(basePath + SPDSettings.DEFAULT_PREFS_FILE, baseFileType) ));
 		FileUtils.setDefaultFileProperties( baseFileType, basePath );

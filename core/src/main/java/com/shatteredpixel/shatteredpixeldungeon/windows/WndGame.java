@@ -56,15 +56,15 @@ public class WndGame extends Window {
 		for (RedButton btn : ForkUi.menuTopButtons(this)) addButton( btn ); //fork: new version, route map, messages
 
 		//settings
-		RedButton settings = new RedButton( Messages.get(this, "settings") ) {
+		addButton( curBtn = new RedButton( Messages.get(this, "settings") ) {
 			@Override
 			protected void onClick() {
 				hide();
 				GameScene.show(new WndSettings());
 			}
-		};
-		settings.icon(Icons.get(Icons.PREFS));
-		addButtons( settings, ForkUi.settingsButton(this) ); //fork: feature switches
+		});
+		curBtn.icon(Icons.get(Icons.PREFS));
+		ForkUi.shareRow( this, curBtn, ForkUi.settingsButton(this), GAP ); //fork: feature switches
 
 		// Challenges window
 		if (Dungeon.challenges > 0) {
@@ -102,14 +102,11 @@ public class WndGame extends Window {
 			curBtn.icon(Icons.get(Icons.RANKINGS));
 		}
 
-		//fork: dev menu and bug report
-		RedButton dev = ForkUi.devButton(this);
-		RedButton report = ForkUi.reportButton(this, dev != null);
-		if (dev != null)    addButtons( dev, report );
-		else                addButton( report );
-
-		RedButton runLog = ForkUi.runLogButton(this); //fork: notes of this run
-		if (runLog != null) addButton( runLog );
+		//fork: dev menu and bug report in one row, and notes of this run
+		for (RedButton[] row : ForkUi.menuToolRows(this)) {
+			if (row.length == 2) addButtons( row[0], row[1] );
+			else                 addButton( row[0] );
+		}
 
 		// Main menu
 		addButton(curBtn = new RedButton(Messages.get(this, "menu")) {

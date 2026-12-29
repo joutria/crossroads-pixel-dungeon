@@ -24,6 +24,10 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Shield;
+import com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Helmet;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Belongings;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Badges.Badge;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -250,6 +254,7 @@ public class ForkHooks {
 
 	//TimekeepersHourglass, third option: all its charge spent
 	public static void hourglassTurnsSky( Hero hero ){
+		Item.updateQuickslot();
 		DayNight.turnSky(hero);
 		hero.spendAndNext(1f);
 	}
@@ -1065,6 +1070,13 @@ public class ForkHooks {
 		return item instanceof Gem || item instanceof Gear;
 	}
 
+	//ScrollOfTransmutation.changeItem: gems and gear their own way, and the rest as SPD does. Gems and sockets follow
+	public static Item changeItem( Item item, java.util.function.UnaryOperator<Item> spd ){
+		Item result = transmutesItself(item) ? transmute(item) : spd.apply(item);
+		transmuted(item, result);
+		return result;
+	}
+
 	//ScrollOfTransmutation: a class's own weapon that nothing could replace
 	public static boolean keepsShape( Item item ){
 		return item instanceof MinuteHand;
@@ -1186,9 +1198,20 @@ public class ForkHooks {
 		return Farewell.next();
 	}
 
-	//InterlevelScene.fall: the depth under this floor
-	public static int fallTarget( int depth, int branch ){
-		return ForkRegions.fallTarget(depth, branch);
+	//InterlevelScene.create: is there a text at all? SPD's, or ours for the new regions
+	public static boolean introComes( String own, boolean spd ){
+		return (spd || own != null) && !farewellNext();
+	}
+
+	//InterlevelScene.create: is it shown on this floor? SPD's isn't for the new regions
+	public static boolean introNow( String own, LevelTransition t, boolean spd ){
+		return own != null || (spd && (t == null || !noIntro(t.destBranch)));
+	}
+
+	//InterlevelScene.fall, after SPD's depth++: the floor under this one, in its branch
+	public static void fell( int branch ){
+		Dungeon.depth = ForkRegions.fallTarget(Dungeon.depth - 1, Dungeon.branch);
+		Dungeon.branch = branch;
 	}
 
 	//Dungeon.fail and Dungeon.win: run log
@@ -1254,6 +1277,46 @@ public class ForkHooks {
 	//Badges and SurfaceScene: classes SPD has no badges or avatar for
 	public static boolean isForkClass( HeroClass cls ){
 		return ForkClasses.isForkClass(cls);
+	}
+
+	//MeleeWeapon: other classes' starting weapons have no ability, and the Rat King can carry any of them
+	public static boolean hasAbility( MeleeWeapon weapon ){
+		if (weapon instanceof MagesStaff) return false;
+		String info = weapon.abilityInfo();
+		return !info.isEmpty() && !info.equals(Messages.NO_TEXT_FOUND);
+	}
+
+	// *** Helmet and shield, the slots that Belongings has besides SPD's ***
+
+	public static void storeGear( Belongings worn, Bundle bundle ){
+		bundle.put( "fork_helmet", worn.helmet );
+		bundle.put( "fork_shield", worn.shield );
+	}
+
+	//saves from before these slots simply have them empty
+	public static void restoreGear( Belongings worn, Hero owner, Bundle bundle ){
+		worn.helmet = (Helmet) bundle.get("fork_helmet");
+		if (worn.helmet() != null) worn.helmet().activate(owner);
+		worn.shield = (Shield) bundle.get("fork_shield");
+		if (worn.shield() != null) worn.shield().activate(owner);
+	}
+
+	public static void clearGear( Belongings worn ){
+		worn.helmet = null;
+		worn.shield = null;
+	}
+
+	public static void identifyGear( Belongings worn ){
+		if (worn.helmet() != null) worn.helmet().identify();
+		if (worn.shield() != null) worn.shield().identify();
+	}
+
+	//WndRanking: what is worn there
+	public static ArrayList<Item> wornGear( Belongings worn ){
+		ArrayList<Item> gear = new ArrayList<>();
+		if (worn.helmet != null) gear.add(worn.helmet);
+		if (worn.shield != null) gear.add(worn.shield);
+		return gear;
 	}
 
 	//HeroClass.isUnlocked, for the borrowed classes
@@ -1780,24 +1843,14 @@ public class ForkHooks {
 	}
 
 	//Bestiary: the fork's creatures
-	public static Class<?>[] regionalCreatures(){
-		return ForkBestiary.regional();
-	}
-
-	public static Class<?>[] rareCreatures(){
-		return ForkBestiary.rare();
-	}
-
-	public static Class<?>[] questCreatures(){
-		return ForkBestiary.quest();
-	}
-
-	public static Class<?>[] bossCreatures(){
-		return ForkBestiary.bosses();
-	}
-
-	public static Class<?>[] neutralCreatures(){
-		return ForkBestiary.neutral();
+	//no switch: it runs while Bestiary is still being loaded
+	public static Class<?>[] creaturesOf( Bestiary part ){
+		if (part == Bestiary.REGIONAL) return ForkBestiary.regional();
+		if (part == Bestiary.RARE)     return ForkBestiary.rare();
+		if (part == Bestiary.QUEST)    return ForkBestiary.quest();
+		if (part == Bestiary.BOSSES)   return ForkBestiary.bosses();
+		if (part == Bestiary.NEUTRAL)  return ForkBestiary.neutral();
+		return new Class<?>[0];
 	}
 
 	//WndJournal: what is known of a creature after so many kills

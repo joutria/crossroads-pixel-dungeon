@@ -1,0 +1,21 @@
+# What Shattered writes one way and we always write another, word for word. Read by tools/fork/resolve_merge.py when a release
+# of Shattered changes lines that hold one of these: its new lines get our wording, instead of a conflict to settle by hand.
+# One per line: a pattern (Python's regular expressions), "  =>  ", and ours. Only wordings that mean the same wherever
+# they stand: a rule is used in a conflict only if it turns Shattered's old lines into the ones we have there.
+
+# the Rat King counts as each of Shattered's six classes (HeroClass.is)
+heroClass == HeroClass\.(WARRIOR|MAGE|ROGUE|HUNTRESS|DUELIST|CLERIC)\b  =>  heroClass.is(HeroClass.\1)
+((?:\(\(Hero\) ?\w+\)|\b[\w.]+)\.|\b)heroClass != HeroClass\.(WARRIOR|MAGE|ROGUE|HUNTRESS|DUELIST|CLERIC)\b  =>  !\1heroClass.is(HeroClass.\2)
+# keys work in our own regions and alternate paths
+Dungeon\.branch != 0 \|\| Notes  =>  ForkHooks.keysStop() || Notes
+Dungeon\.branch == 0 && Notes  =>  !ForkHooks.keysStop() && Notes
+if \(Dungeon\.branch != 0\)  =>  if (ForkHooks.keysStop())
+# the looks of each floor: our regions use those of one of Shattered's
+\(Dungeon\.depth ?- ?1\)  =>  (ForkHooks.visualDepth()-1)
+chances\[Dungeon\.depth\]  =>  chances[ForkHooks.visualDepth()]
+# a copy of the creatures, as some call others when they notice
+: Dungeon\.level\.mobs\)  =>  : Dungeon.level.mobs.toArray(new Mob[0]))
+# the creature's lock isn't kept while its buffs go (LocksTest)
+protected synchronized void onRemove\(\)  =>  protected void onRemove()
+# enemies don't get the ferret tuft's evasion once it is reforged
+FerretTuft\.evasionMultiplier\(\)  =>  FerretTuft.evasionMultiplier(defender)

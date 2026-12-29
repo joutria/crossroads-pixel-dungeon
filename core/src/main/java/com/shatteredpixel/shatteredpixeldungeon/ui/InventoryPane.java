@@ -21,7 +21,6 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.ui;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ui.InventoryGrid;
-import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
@@ -394,13 +393,10 @@ public class InventoryPane extends Component {
 		energyTxt.alpha( lastEnabled ? 1f : 0.3f );
 		energy.alpha( lastEnabled ? 1f : 0.3f );
 
-		if (height > 0 && paneHeight() != oldHeight){ //fork: it grows upward, and pushes the toolbar
-			y += oldHeight - paneHeight();
-			layout();
-			GameScene.invPaneResized();
-		} else {
-			layout();
-		}
+		boolean resized = height > 0 && paneHeight() != oldHeight;
+		if (resized) y += oldHeight - paneHeight(); //fork: it grows upward, and pushes the toolbar
+		layout();
+		if (resized) GameScene.invPaneResized(); //fork
 	}
 
 	public void setSelector(WndBag.ItemSelector selector){

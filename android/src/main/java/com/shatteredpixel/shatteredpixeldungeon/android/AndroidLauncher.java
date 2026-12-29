@@ -69,7 +69,7 @@ public class AndroidLauncher extends AndroidApplication {
 			FreeType.initFreeType();
 		} catch (Exception e){
 			GdxNativesLoader.disableNativesLoading = true;
-			Intent intent = new Intent(this, AndroidCrashHandler.class);
+			Intent intent = new Intent(this, ForkCrashHandler.class);
 			intent.putExtra(AndroidCrashHandler.EXCEPTION, e);
 			intent.putExtra(AndroidCrashHandler.TYPE, AndroidCrashHandler.TYPE_NATIVES);
 			startActivity(intent);
@@ -115,14 +115,10 @@ public class AndroidLauncher extends AndroidApplication {
 				Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
 					@Override
 					public void uncaughtException(Thread t, Throwable e) {
-						Intent intent = new Intent(AndroidLauncher.this, AndroidCrashHandler.class);
+						Intent intent = new Intent(AndroidLauncher.this, ForkCrashHandler.class);
 						intent.putExtra(AndroidCrashHandler.EXCEPTION, e);
 						intent.putExtra(AndroidCrashHandler.TYPE, AndroidCrashHandler.TYPE_CRASH);
-						//fork: the crash screen runs in a new process, so the report is written here while the run is still in memory
-						String report = BugReport.crashed(e);
-						intent.putExtra(AndroidCrashHandler.REPORT, report);
-						intent.putExtra(AndroidCrashHandler.REPORT_URL, BugReport.crashUrl(report));
-						intent.putExtra(AndroidCrashHandler.REPORT_LABEL, BugReport.text("crash_button", "Report on GitHub"));
+						ForkCrashHandler.addReport(intent, e); //fork
 						startActivity(intent);
 						finish();
 						android.os.Process.killProcess(android.os.Process.myPid());

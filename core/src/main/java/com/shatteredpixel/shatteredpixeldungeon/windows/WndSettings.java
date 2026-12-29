@@ -646,14 +646,7 @@ public class WndSettings extends WndTabbed {
 			}
 
 			//fork: beside the last one, or under it
-			if (width > 200) {
-				if (btnToolbarSettings != null) btnToolbarSettings.setSize(width/2-1, BTN_HEIGHT);
-				else                            chkFlipTags.setSize(width/2-1, BTN_HEIGHT);
-				btnStyle.setRect(width/2+1, height - BTN_HEIGHT, width/2-1, BTN_HEIGHT);
-			} else {
-				btnStyle.setRect(0, height + GAP, width, BTN_HEIGHT);
-				height = btnStyle.bottom();
-			}
+			height = ForkUi.placeStyleButton(btnStyle, btnToolbarSettings != null ? btnToolbarSettings : chkFlipTags, width, height, GAP);
 
 			sep2.size(width, 1);
 			sep2.y = height + GAP;

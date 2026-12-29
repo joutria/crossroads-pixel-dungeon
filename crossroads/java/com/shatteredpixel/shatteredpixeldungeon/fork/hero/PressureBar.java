@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.hero;
 
+import com.watabou.noosa.Group;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ui.HudText;
@@ -66,6 +67,14 @@ public class PressureBar extends Component {
 
 	//width of the meter in the current game scene, 0 if there is none
 	private static int barWidth = 0;
+
+	//StatusPane.createChildren: null when there is no pressure meter
+	public static PressureBar addTo( Group pane, boolean large ){
+		if (!shown()) return null;
+		PressureBar bar = new PressureBar( large );
+		pane.add( bar );
+		return bar;
+	}
 
 	//GameScene.create, before the status pane is made. The cutout is null or in ui pixels
 	public static void setup( boolean large, RectF cutout ){

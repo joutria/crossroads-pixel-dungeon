@@ -41,7 +41,9 @@ git push
 
 When git finds conflicts, the script runs `tools/fork/resolve_merge.py`, which settles the harmless ones: files where
 only our version counts (README, icons, `custom/` assets and texts), and lines where SPD and we changed different
-words. **Read `build/merge-report.txt` before committing**: it shows each of those with both versions and the result.
+words. In Java it also puts our fixed wordings (`tools/fork/wordings.txt`, such as `heroClass.is(MAGE)` for
+`heroClass == MAGE`) on SPD's new lines, and keeps whole lines of ours beside the ones SPD changed.
+**Read `build/merge-report.txt` before committing**: it shows each of those with both versions and the result.
 Fix the files it leaves listed (keep both SPD's change and ours), then `git add` them, `git commit`, and `git push`.
 `git merge --abort` cancels. To count conflicts without merging anything:
 `tools/fork/resolve_merge.py --simulate v4.1.0 v4.0.4` (the new release and the last one merged).
@@ -65,7 +67,7 @@ shattered while keeping our changes in the future. This should be the approach f
   shows every larger block.
 - **Where moved code lives:** what used to be written inside an SPD file now sits in a fork class beside the system it
   belongs to, or in `fork/spd/<SpdFile>Fork.java` when it is about that file alone (`TalentFork`, `HeroClassFork`,
-  `MobFork`, `MessagesFork`, `HeroSelectSceneFork`). Our item pictures are numbered in `fork/ForkItemSprites`
+  `MobFork`, `MessagesFork`, `HeroSelectSceneFork`, `HeroWindowFork`). Our item pictures are numbered in `fork/ForkItemSprites`
   (not in `ItemSpriteSheet`), our asset paths in `fork/ForkAssets` (not in `Assets`), and the launchers start
   `fork/CrossroadsGame`, SPD's game with our watch over frames and errors.
 - **When a private part of SPD's class is needed**, pass it to the fork method (`HeroSelectSceneFork.rowsInPortrait`
@@ -82,7 +84,8 @@ shattered while keeping our changes in the future. This should be the approach f
 - **Leave SPD's lines as they are and correct the result afterwards.** Instead of rewriting a block of theirs, let it
   run and add one line after it that moves, resizes or replaces what it made (`HeroSelectScene`, `AlchemyScene`,
   `WndBag`). When we replace a whole piece, keep theirs untouched even if unused, write ours beside it and change
-  only the line that creates it (`WndHero.ForkStatsTab`, `NotesView`, `ForkCrashHandler`).
+  only the line that creates it (`WndHero.ForkStatsTab`, `NotesView`, `ForkCrashHandler` on PC and Android).
+- **The same small change in many SPD lines** goes in `tools/fork/wordings.txt`, so that a merge repeats it by itself.
 - **Use what SPD already has** for our content before writing our own: `TargetActTriggerBuff` for effects that last
   until the next action, `GameScene.targetedCell` to warn of an attack, `Blob.onUpdateCellFlags` and
   `onBuildFlagMaps` for blobs that close or open cells.

@@ -105,10 +105,7 @@ public class StatusPane extends Component {
 		add( bg );
 
 		//fork: pressure meter under the health bar
-		if (PressureBar.shown()){
-			pressure = new PressureBar( large );
-			add( pressure );
-		}
+		pressure = PressureBar.addTo( this, large );
 
 		heroPaneCutout = new NinePatch(asset, 0, 0, 5, 36, 4, 0, 0, 0);
 		heroPaneCutout.visible = false;

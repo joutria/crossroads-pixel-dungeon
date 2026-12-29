@@ -371,15 +371,7 @@ public class BuffIndicator extends Component {
 				} else {
 					grey.scale.set(icon.width(), (float) Math.floor(zoom * fadeHeight) / zoom);
 				}
-				//fork: a few small icons carry their number too (the Time Shifter's hours)
-				String small = large ? "" : ForkUi.smallIconText(buff);
-				if (!small.isEmpty()){
-					text.visible = true;
-					text.hardlight(1f, 1f, 1f);
-					text.alpha(ForkUi.hudTextAlpha());
-					text.text(small);
-					text.measure();
-				}
+				if (!large) ForkUi.showSmallIconText(buff, text); //fork: a few small icons carry their number too (the Time Shifter's hours)
 			} else if (!buff.iconTextDisplay().isEmpty()) {
 				text.visible = true;
 				grey.visible = false;
@@ -399,10 +391,7 @@ public class BuffIndicator extends Component {
 			grey.y = icon.y = this.y + (large ? 0 : 2) + topOffset;
 
 			if (!large){ //fork: the small icon's number sits beside it, as big as the health bar's
-				text.scale.set(PixelScene.align(ForkUi.hudTextScale()));
-				text.x = icon.x + icon.width() + 1;
-				text.y = icon.y + (icon.height() - text.baseLine()) / 2f;
-				PixelScene.align(text);
+				ForkUi.placeSmallIconText(text, icon);
 				return;
 			}
 			if (text.width > width()){

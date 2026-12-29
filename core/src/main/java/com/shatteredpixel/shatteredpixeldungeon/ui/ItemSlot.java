@@ -20,7 +20,6 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.ui;
-import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
@@ -59,8 +58,7 @@ public class ItemSlot extends Button {
 	protected BitmapText extra;
 	protected Image      itemIcon;
 	protected BitmapText level;
-	protected com.shatteredpixel.shatteredpixeldungeon.fork.fate.SocketMarks sockets; //fork: gem sockets
-	protected com.shatteredpixel.shatteredpixeldungeon.fork.ui.GrowthBar growth; //fork: experience of items that level up, made when needed
+	private com.shatteredpixel.shatteredpixeldungeon.fork.ui.SlotMarks marks; //fork: gem sockets, and experience of items that level up
 	
 	private static final String TXT_STRENGTH	= ":%d";
 	private static final String TXT_TYPICAL_STR	= "%d?";
@@ -121,8 +119,7 @@ public class ItemSlot extends Button {
 		level = new BitmapText( PixelScene.pixelFont);
 		add(level);
 
-		sockets = new com.shatteredpixel.shatteredpixeldungeon.fork.fate.SocketMarks();
-		add(sockets);
+		marks = new com.shatteredpixel.shatteredpixeldungeon.fork.ui.SlotMarks(this); //fork
 	}
 	
 	@Override
@@ -169,13 +166,7 @@ public class ItemSlot extends Button {
 			PixelScene.align(itemIcon);
 		}
 		
-		if (sockets != null) {
-			sockets.place( x + margin.left, y + height - margin.bottom - sockets.height() );
-		}
-
-		if (growth != null) {
-			growth.setRect( x + margin.left + 1, y + height - margin.bottom - 1, width - margin.left - margin.right - 2, 1 );
-		}
+		if (marks != null) marks.place( x + margin.left, y + height - margin.bottom, width - margin.left - margin.right ); //fork
 
 		if (level != null) {
 			level.x = x + (width - level.width()) - margin.right;
@@ -192,8 +183,7 @@ public class ItemSlot extends Button {
 		if (status != null)     status.alpha(value);
 		if (itemIcon != null)   itemIcon.alpha(value);
 		if (level != null)      level.alpha(value);
-		if (sockets != null)    sockets.alpha(value);
-		if (growth != null)     growth.alpha(value);
+		if (marks != null)      marks.alpha(value); //fork
 	}
 
 	public void clear(){
@@ -239,8 +229,7 @@ public class ItemSlot extends Button {
 			itemIcon = null;
 		}
 
-		if (sockets != null){ sockets.item(item); sockets.alpha(active ? ENABLED : DISABLED); }
-		growth = com.shatteredpixel.shatteredpixeldungeon.fork.ui.GrowthBar.update(this, growth, item, active ? ENABLED : DISABLED); //fork: experience of items that level up
+		if (marks != null) marks.item(item, active ? ENABLED : DISABLED); //fork
 
 		if (item == null){
 			status.visible = extra.visible = level.visible = false;
@@ -340,7 +329,7 @@ public class ItemSlot extends Button {
 		extra.alpha( alpha );
 		level.alpha( alpha );
 		if (itemIcon != null) itemIcon.alpha( alpha );
-		if (sockets != null) sockets.alpha( alpha );
+		if (marks != null) marks.enable( alpha ); //fork
 	}
 
 	public void showExtraInfo( boolean show ){
@@ -358,12 +347,12 @@ public class ItemSlot extends Button {
 			add(status);
 			add(extra);
 			add(level);
-			if (sockets != null) add(sockets);
+			if (marks != null) marks.show(true); //fork
 		} else {
 			remove(status);
 			remove(extra);
 			remove(level);
-			if (sockets != null) remove(sockets);
+			if (marks != null) marks.show(false); //fork
 		}
 	}
 

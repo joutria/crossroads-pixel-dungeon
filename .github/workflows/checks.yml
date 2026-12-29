@@ -33,6 +33,9 @@ jobs:
       - name: Shattered, addons and our code stay apart
         run: python3 tools/fork/layers.py --list
 
+      - name: What the merge script settles by itself
+        run: python3 tools/fork/test_resolve_merge.py
+
       - uses: actions/setup-java@v6
         with:
           distribution: temurin

@@ -208,6 +208,7 @@ switch ROUTE_MAP = route_map true INTERFACE
 switch ITEM_GROWTH = item_growth true INTERFACE
 switch ITEM_COMPARE = item_compare true INTERFACE
 switch BIG_NUMBERS = big_numbers false INTERFACE
+switch SPEEDRUN_TIMER = speedrun_timer false INTERFACE
 hero WARRIOR = 20 health, 10 strength, [WornShortsword, ClothArmor, ThrowingStone x3, Food, Waterskin, RewardParcel, VelvetPouch, TokenPouch], [BrokenSeal$WarriorShield, Burden, DayNight, Extras$Ticker, Hunger, Pressure, Regeneration, Skills]
 talents WARRIOR = [{HEARTY_MEAL=0, VETERANS_INTUITION=0, PROVOKED_ANGER=0, IRON_WILL=0}, {IRON_STOMACH=0, LIQUID_WILLPOWER=0, RUNIC_TRANSFERENCE=0, LETHAL_MOMENTUM=0, IMPROVISED_PROJECTILES=0}, {HOLD_FAST=0, STRONGMAN=0}, {}]
 abilities WARRIOR = HeroicLeap Shockwave Endure

@@ -681,7 +681,7 @@ public class Hero extends Char {
 		int dmg;
 
 		if (!RingOfForce.fightingUnarmed(this)) {
-			dmg = wep.damageRoll( this );
+			dmg = ForkHooks.weaponRolled(this, wep, wep.damageRoll( this )); //fork: more challenges
 
 			int forceDmg = RingOfForce.armedDamageBonus(this, wep);
 			if (wep instanceof MeleeWeapon && ((MeleeWeapon) wep).augment != null){

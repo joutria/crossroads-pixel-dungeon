@@ -917,3 +917,22 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
 - Two hero looks in `Skins` (lion dancer for the Warrior, new year robe for the Mage) and four `StoryScene`s.
 - Art polished from Jose's Gemini pictures (`tools/art/lantern/gemini.py`): every creature, Nian, the twelve animals, the items,
   the looks' portraits and hero-select pictures, and the floors' colours. The hero sheets keep their recoloured frames.
+
+## More challenges and a speedrun timer (Jose, 2026-12-29)
+- Jose: "For the run mutators, make sure to compare them to the existent challenges, and the ones that differ add them along
+  as additional challenges." Too Cruel Pixel Dungeon Trials has about 100 run modifiers. Ten are what we already had
+  (Shattered's nine challenges and the boss rush), many make the game easier, and some need whole systems of their own.
+  `fork/challenges/MoreChallenges` adds the 23 harder ones that differ, written for this game: horde, colosseum, invasion,
+  great migration, mutagen, hydra, insomnia, in your face, repopulation, prepared enemies, revenge, rotten luck, bloodbag,
+  arrowhead, straight lines, low ceiling (+3), cursed loot, mimic chests, drought, minefield, repeater, parting gifts and
+  bombers. Button "More challenges" under Shattered's nine (`WndMoreChallenges`, four groups). Kept for new runs like
+  Shattered's (setting `fork_more_challenges`), saved with the run (quests bundle), +10% score each (Shattered's +25%), not
+  counted for Shattered's challenge badges. Hooks: one line each in `Level`, `RegularLevel`, `RegularPainter`, `Trap`, `Mob`,
+  `Hero`, `ScrollOfUpgrade`, `MagicalInfusion`, `Rankings`, `MenuPane`, `WndGame`, `WndChallenges`, `HeroSelectScene`.
+  Checks: `MoreChallengesTest` (26).
+- Jose: "The speed run timer as an optional feature you can enable from settings. It starts off and has a separate
+  leaderboard where points doesn't matter but time does." Switch `SPEEDRUN_TIMER` (Interface, off). `fork/speedrun`:
+  real time with the run on screen (menus included, background not), only for runs started with it on, kept in the save;
+  won runs go on `speedrun_times.dat`, the 20 fastest. Clock under the menu (`SpeedrunClock`), board from a button on the
+  rankings screen (`WndSpeedrunTimes`). Checks: `SpeedrunTest` (9).
+

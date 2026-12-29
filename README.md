@@ -621,6 +621,21 @@ En la pantalla de héroes, toca el engranaje y luego la calavera para empezar un
 de cada combate hay un campamento con un pozo que cura, una olla y botín, y al ganar eliges una recompensa. Después del
 último vuelven más fuertes, hasta que caigas.
 
+### Más desafíos
+
+Desde que ganas una vez, la ventana de desafíos de la pantalla de héroes tiene, bajo los nueve de Shattered, el botón
+**Más desafíos**: 23 reglas más, en cuatro grupos (enemigos, combate, objetos, pisos y trampas). Algunos ejemplos: _Horda_
+(el doble de enemigos), _Coliseo_ (todos son campeones), _Hidra_ (cada muerte trae dos más), _Techo bajo_ (nada pasa de +3)
+o _Regalos de despedida_ (cada enemigo deja una trampa donde muere). Cada uno suma un 10 % a la puntuación y no cuentan para
+las medallas de ganar con desafíos. Son ideas de Too Cruel Pixel Dungeon Trials, escritas de nuevo para este juego.
+
+### Cronómetro de speedrun
+
+En _Contenido nuevo_, _Interfaz_, enciende el **cronómetro de speedrun** antes de empezar una partida (viene apagado). Bajo
+el menú verás el tiempo real de la partida, con los menús incluidos y sin contar el tiempo con el juego en segundo plano.
+Las partidas que ganas así van a su propia tabla, **Victorias más rápidas**, que se abre con el botón amarillo de la pantalla de
+clasificación: ahí solo cuenta el tiempo, no los puntos.
+
 ### El taller de Papá Noel
 
 Krampus ha encerrado a Papá Noel en su taller y quiere juzgar él a todo el mundo. Es una expedición de _cinco pisos_ con

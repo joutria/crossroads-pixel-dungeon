@@ -434,6 +434,8 @@ com.shatteredpixel.shatteredpixeldungeon.fork.allies.Captive$Freed
 com.shatteredpixel.shatteredpixeldungeon.fork.allies.Captive$Shackles
 com.shatteredpixel.shatteredpixeldungeon.fork.allies.CommandWhistle
 com.shatteredpixel.shatteredpixeldungeon.fork.allies.Dragon
+com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges$Arrowhead
+com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges$RevengeFury
 com.shatteredpixel.shatteredpixeldungeon.fork.classes.BoneMinion
 com.shatteredpixel.shatteredpixeldungeon.fork.classes.ClassArtifact$Recharge
 com.shatteredpixel.shatteredpixeldungeon.fork.classes.ClassArtifact

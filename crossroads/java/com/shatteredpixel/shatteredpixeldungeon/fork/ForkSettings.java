@@ -299,7 +299,9 @@ public class ForkSettings extends GameSettings {
 		//weapons and armor are compared with the ones you wear
 		ITEM_COMPARE    ( "item_compare",   true, Group.INTERFACE ),
 		//larger numbers on the health, pressure and experience bars
-		BIG_NUMBERS     ( "big_numbers",    false, Group.INTERFACE );
+		BIG_NUMBERS     ( "big_numbers",    false, Group.INTERFACE ),
+		//a speedrun clock on screen, and a board of the fastest wins (Jose, Dec 29 2026: it starts off)
+		SPEEDRUN_TIMER  ( "speedrun_timer", false, Group.INTERFACE );
 
 		public final String key;
 		public final boolean defaultOn;

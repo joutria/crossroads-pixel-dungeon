@@ -97,7 +97,7 @@ public abstract class Trap implements Bundlable {
 			if (Dungeon.level.heroFOV[pos]) {
 				Sample.INSTANCE.play(Assets.Sounds.TRAP);
 			}
-			if (disarmedByActivation) disarm();
+			if (disarmedByActivation && ForkHooks.trapDisarms()) disarm(); //fork: more challenges
 			Dungeon.level.discover(pos);
 			Bestiary.setSeen(getClass());
 			Bestiary.countEncounter(getClass());

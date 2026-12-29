@@ -1521,8 +1521,8 @@ apagado: se activa en "Contenido nuevo", en el menú principal.
 
 ### El código
 
-- **Organización del código:** todo lo del fork vive en
-  `core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/fork/`. Los archivos de SPD solo llevan
+- **Organización del código:** en capas. `core/` es Shattered, `addons/` lo que viene de cada una de las otras versiones y
+  `crossroads/` lo nuestro, que decide qué piezas entran y en qué orden ([docs/fork/LAYERS.md](docs/fork/LAYERS.md)). Los archivos de SPD solo llevan
   enganches de una línea marcados con `//fork:`, para que las actualizaciones de SPD den pocos conflictos.
   Los interruptores de cada función están en `fork/ForkSettings.java`, los textos en
   `core/src/main/assets/messages/custom/` y los sprites en `core/src/main/assets/custom/`.

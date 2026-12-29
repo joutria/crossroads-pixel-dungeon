@@ -4,7 +4,7 @@
 Jose (Dec 28 2026): "Create a separate file with additional dialogs, in that way you can bring shattered while keeping
 our changes in the future. This should be the approach for shattered related content."
 
-Our changes live in our own files (core/.../fork/), and Shattered's files only call them with small hooks. A block of
+Our changes live in our own files (crossroads/ and addons/), and Shattered's files only call them with small hooks. A block of
 our code inside one of Shattered's files is where an SPD update collides with us, so this keeps them small:
  - it compares every Java file that Shattered has (at the release named in tools/fork/spd-footprint.txt) with ours;
  - it counts the lines of code we added or changed there, block by block (blank lines, comments, imports and lines that
@@ -145,7 +145,7 @@ def main():
 
     if problems:
         print()
-        print('Our code goes in our own files (core/.../fork/), and Shattered\'s files only call it, so that its updates')
+        print('Our code goes in our own files (crossroads/ and addons/), and Shattered\'s files only call it, so that its updates')
         print('merge cleanly (docs/fork/UPDATING.md). Move these into a fork class and leave a call of a line or two:')
         for p in problems:
             print('  ' + p)

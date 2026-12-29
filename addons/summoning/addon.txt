@@ -1,0 +1,8 @@
+# What this folder is: docs/fork/LAYERS.md
+name      Summoning Pixel Dungeon
+by        Trashbox Bobylev
+source    https://github.com/TrashboxBobylev/Summoning-Pixel-Dungeon
+license   GPL-3.0
+# the last commit of theirs we looked at: tools/fork/addon_news.py lists what came after
+reviewed  5ac5fcdf40afe4477db1e48a916a54b278e25ced 2026-12-22
+brings    the Conjurer, summoning staffs, five wands, three bombs and the endless Abyss

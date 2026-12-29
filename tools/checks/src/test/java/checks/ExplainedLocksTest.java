@@ -30,11 +30,25 @@ import java.util.regex.Pattern;
 public class ExplainedLocksTest extends Check {
 
 	//the tests run in core/src/main/assets
-	private static final File SOURCE = new File("../java/com/shatteredpixel/shatteredpixeldungeon");
+	private static final File ROOT = new File("../../../..");
+	private static final String GAME = "com/shatteredpixel/shatteredpixeldungeon";
 
 	@BeforeClass
 	public static void start() throws Exception {
 		Headless.start();
+	}
+
+	//our own code: the addons and crossroads
+	private static List<File> ours(){
+		List<File> all = javaFiles(new File(ROOT, "crossroads/java/" + GAME));
+		for (File addon : new File(ROOT, "addons").listFiles()) all.addAll(javaFiles(new File(addon, "java/" + GAME)));
+		return all;
+	}
+
+	private static List<File> everything(){
+		List<File> all = javaFiles(new File(ROOT, "core/src/main/java/" + GAME));
+		all.addAll(ours());
+		return all;
 	}
 
 	private static List<File> javaFiles( File dir ){
@@ -61,7 +75,7 @@ public class ExplainedLocksTest extends Check {
 
 	@Test
 	public void sourceIsThere(){
-		Assert.assertTrue("source not found at " + SOURCE.getAbsolutePath(), javaFiles(SOURCE).size() > 1000);
+		Assert.assertTrue("source not found in " + ROOT.getAbsolutePath(), everything().size() > 1500 && ours().size() > 500);
 	}
 
 	//WndOptions: every window that locks some of its options gives the reason for them
@@ -70,7 +84,7 @@ public class ExplainedLocksTest extends Check {
 		Pattern enabled = Pattern.compile("boolean\\s+enabled\\s*\\(\\s*int\\s+\\w+\\s*\\)\\s*\\{");
 		Pattern reason = Pattern.compile("String\\s+lockedReason\\s*\\(\\s*int\\s+\\w+\\s*\\)\\s*\\{");
 		List<String> silent = new ArrayList<>();
-		for (File f : javaFiles(SOURCE)){
+		for (File f : everything()){
 			String s = read(f);
 			int locks = count(enabled, s), reasons = count(reason, s);
 			if (locks > reasons) silent.add(f.getPath() + " (" + locks + " lock, " + reasons + " reasons)");
@@ -83,7 +97,7 @@ public class ExplainedLocksTest extends Check {
 	public void forkButtonsSayWhy() throws IOException {
 		Pattern off = Pattern.compile("\\.enable\\s*\\((?!\\s*true\\s*\\))");
 		List<String> silent = new ArrayList<>();
-		for (File f : javaFiles(new File(SOURCE, "fork"))){
+		for (File f : ours()){
 			if (f.getName().equals("Locks.java")) continue;
 			String[] lines = read(f).split("\n");
 			for (int i = 0; i < lines.length; i++){
@@ -98,7 +112,7 @@ public class ExplainedLocksTest extends Check {
 	//the old way to lock an NPC's options had no room for a reason
 	@Test
 	public void npcOptionsSayWhy() throws IOException {
-		for (File f : javaFiles(new File(SOURCE, "fork"))){
+		for (File f : ours()){
 			Assert.assertFalse(f.getName() + " locks NPC options without reasons: use lockIf", read(f).contains("onlyIf("));
 		}
 	}

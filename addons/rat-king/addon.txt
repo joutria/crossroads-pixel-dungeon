@@ -1,0 +1,10 @@
+# What this folder is: docs/fork/LAYERS.md
+name      Rat King Pixel Dungeon 2
+by        Zrp200
+source    https://github.com/Zrp200/rkpd2
+license   GPL-3.0
+# the last commit of theirs we looked at: tools/fork/addon_news.py lists what came after
+reviewed  27ef1ee97a58c10f517266b55238373bd1351996 2026-12-22
+# other addons whose code this one may use
+needs     summoning renewed
+brings    the Rat King as a hero, made of parts of the other heroes

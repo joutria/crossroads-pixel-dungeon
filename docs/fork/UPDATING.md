@@ -51,6 +51,9 @@ To see what a release changed before merging: `git log --oneline master..v4.1.0`
 
 ## Keeping our changes easy to merge
 
+SPD's code is in `core/` and `SPD-classes/`, what comes from other versions in `addons/`, and ours in `crossroads/`: see
+[LAYERS.md](LAYERS.md). Below, `fork/` is the package `...shatteredpixeldungeon.fork`, in either of the last two.
+
 Conflicts only happen where we and SPD edit the same lines. To keep them rare, **our content lives in our own files, and
 SPD's files only call it** (Jose, Dec 28 2026: "Create a separate file with additional dialogs, in that way you can bring
 shattered while keeping our changes in the future. This should be the approach for shattered related content.").
@@ -86,10 +89,10 @@ shattered while keeping our changes in the future. This should be the approach f
 - **SPD files only call `ForkHooks`, `ForkUi`** (scenes, windows, interface) **and their own companion in `fork/spd`**,
   never one of our systems by its name. A new system that acts where another already does goes inside the existing hook, not on a second line; the
   order inside a hook matters. Only a type that an SPD file has to declare (a field such as `Belongings.helmet`)
-  is named there. To see what is left: `git grep "shatteredpixeldungeon\.fork\." -- core/src/main/java ':!*/fork/*'`.
+  is named there. To see what is left: `git grep "shatteredpixeldungeon\.fork\." -- core/src/main/java`.
 - **New text goes in new message files** or at the end of existing `.properties` files.
 - **Restored/removed SPD content:** copy the old class back in from an older tag
-  (for example `git show v0.9.4:core/src/.../Foo.java`) into a new file, rather than
+  (for example `git show v0.9.4:core/src/.../Foo.java`) into a new file of `addons/old-shattered/`, rather than
   reverting SPD commits.
 - **Patch notes:** a change players can notice gets a version and a line in the in-game notes, see
   [PATCH_NOTES.md](PATCH_NOTES.md).

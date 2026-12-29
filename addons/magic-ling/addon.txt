@@ -1,0 +1,8 @@
+# What this folder is: docs/fork/LAYERS.md
+name      Magic Ling Pixel Dungeon
+by        JDSA Ling and Tianscar
+source    https://github.com/LingASDJ/Magic_Ling_Pixel_Dungeon
+license   GPL-3.0
+# the last commit of theirs we looked at: tools/fork/addon_news.py lists what came after
+reviewed  df5f37b1ebdeea6bae85a5d333fff6ab106185e1 2026-12-22
+brings    the four rivals and their dens

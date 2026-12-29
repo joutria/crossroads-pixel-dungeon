@@ -11,6 +11,8 @@ Before them, the workflow runs `tools/fork/spd_footprint.py`: our code stays in 
 lines of code in Shattered's files, except where `tools/fork/spd-footprint.txt` says why (see [UPDATING.md](UPDATING.md)).
 It needs Python and git only: `python3 tools/fork/spd_footprint.py --list`.
 
+It also runs `tools/fork/layers.py`: Shattered, the addons and our own code stay apart (see [LAYERS.md](LAYERS.md)).
+
 Every check extends `Check`: **anything the game catches and reports while a check runs fails it**. On a phone those
 errors become a crash report, a window that does nothing or a broken text, and the game keeps going, so a check
 that ignored them would pass while the game breaks (`Headless.reported` holds them).
@@ -106,6 +108,26 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
   follow a list that `textsOfLists` goes through: heroes, subclasses, talents, feature switches, option profiles, interface styles
   and menu backgrounds. A thing that can't give its name or description on its own fails, unless it is one of the
   few in `NEED_OWNER` (buffs that only exist on someone): a description that crashes is what closed the journal twice.
+
+## The game plays as it was recorded
+
+Work on the code must not change the way the game plays unless that is the point (Jose, Dec 29 2026). `tools/checks/src/test/resources/recorded/`
+holds how it plays, first recorded with the code as it was before it was split in layers:
+
+- **ConsistencyTest**: the names saved games look for (`saved-classes`); loot and its chances, recipes, bombs, enchantments, badges, switches, and what
+  each hero starts with (`contents`); price, damage, armor and health of every item and creature (`numbers`); and every floor of four
+  whole runs: walls, creatures, things, traps and stairs (`floors`).
+- **RecordedFightsTest**: how each fight of FightTest ends (`fights`).
+
+A red one says which lines changed. If the change is not on purpose, it is a bug. If it is (a new item, another number, or anything that
+takes a random number while floors are made or turns are played), record it again and commit the files, so that the pull request shows
+exactly what changes for the player:
+
+```
+./gradlew -p tools/checks test --tests '*ConsistencyTest*' --tests '*RecordedFightsTest*' -Precord
+```
+
+A line that disappears from `saved-classes` is never on purpose: it breaks the runs that hold that thing.
 
 ## Every fix comes with its check
 

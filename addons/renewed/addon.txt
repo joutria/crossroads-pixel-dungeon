@@ -1,0 +1,8 @@
+# What this folder is: docs/fork/LAYERS.md
+name      Renewed Pixel Dungeon
+by        RetroDevXP
+source    https://github.com/RetroDevXP/renewed-pixel-dungeon
+license   GPL-3.0
+# the last commit of theirs we looked at: tools/fork/addon_news.py lists what came after
+reviewed  7ffec2b2bb942c0dbe9fbb19c304ebe89215d4cc 2026-12-22
+brings    seven weapons, enchantments, the dizzy bomb, thrown melee weapons and four third subclasses

@@ -1,0 +1,10 @@
+# What this folder is: docs/fork/LAYERS.md
+name      Remixed Dungeon
+by        NYRDS
+source    https://github.com/NYRDS/remixed-dungeon
+license   GPL-3.0
+# the last commit of theirs we looked at: tools/fork/addon_news.py lists what came after
+reviewed  689b1332bd61e325fcf9b9ca5811a7e3c73ec4d6 2026-12-22
+# other addons whose code this one may use
+needs     summoning
+brings    the Necromancer, the Elf, the Gnoll, the Doctor and the High Priest, and the enemies of the five new regions

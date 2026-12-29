@@ -1,0 +1,8 @@
+# What this folder is: docs/fork/LAYERS.md
+name      Re-ARranged Pixel Dungeon
+by        Cocoa (Hoto-Mocha)
+source    https://github.com/Hoto-Mocha/Re-ARranged-Pixel-Dungeon
+license   GPL-3.0
+# the last commit of theirs we looked at: tools/fork/addon_news.py lists what came after
+reviewed  84f341dac07aebb87ba2b4a34494da350db98432 2026-12-22
+brings    spellbooks, the vine rope, barricade, x-ray and weapon evolution spells, and the temple of riddles

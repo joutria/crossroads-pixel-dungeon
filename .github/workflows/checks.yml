@@ -3,6 +3,8 @@
 #  - texts: no text the game asks for is missing, and the fork's texts are in English and Spanish.
 #  - release: only a new version becomes the latest release (tools/release).
 #  - Shattered's files: our code stays in our own files, with small hooks in Shattered's (tools/fork/spd_footprint.py).
+#  - layers: Shattered, the addons and our own code stay apart (tools/fork/layers.py).
+#  - consistency: what the game holds, its floors and its fights are as they were recorded (ConsistencyTest).
 # The tests are in tools/checks. By hand: ./gradlew -p tools/checks test
 name: Check floors and texts
 
@@ -27,6 +29,9 @@ jobs:
 
       - name: Our code stays out of Shattered's files
         run: python3 tools/fork/spd_footprint.py --list
+
+      - name: Shattered, addons and our code stay apart
+        run: python3 tools/fork/layers.py --list
 
       - uses: actions/setup-java@v6
         with:

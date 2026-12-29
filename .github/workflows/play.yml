@@ -35,7 +35,9 @@ jobs:
       - name: Build the bot
         run: |
           for try in 1 2 3; do
-            ./gradlew --no-daemon -p tools/bot bot:installDist && exit 0
+            # Google's mirror of Maven Central first; Central itself if the mirror fails twice
+            [ $try -lt 3 ] && from="-I $PWD/tools/ci/maven-mirror.gradle" || from=
+            ./gradlew --no-daemon $from -p tools/bot bot:installDist && exit 0
             [ $try -lt 3 ] && sleep $((try * 30))
           done
           exit 1

@@ -164,3 +164,8 @@ trusting the check. To look for rare faults with other seeds:
 When a check fails: a missing text is fixed in the `.properties` files. `KNOWN` and `SHELLS` in TextsTest are only
 for classes whose text the player can never see. A new way down or a new number of floors has to be told to
 FloorsTest.
+
+## Downloads refused on GitHub (HTTP 429)
+
+Maven Central limits how much GitHub's shared machines may download. The checks and the play bot take the same libraries from
+Google's mirror of it (`tools/ci/maven-mirror.gradle`); the builds of the APK and the PC version still use Central itself.

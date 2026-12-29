@@ -47,7 +47,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
 
       - name: Floors and texts
-        run: ./gradlew --no-daemon -p tools/checks test
+        run: ./gradlew --no-daemon -I "$PWD/tools/ci/maven-mirror.gradle" -p tools/checks test
 
       - uses: actions/upload-artifact@v7
         if: failure()

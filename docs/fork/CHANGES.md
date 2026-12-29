@@ -587,8 +587,9 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
 - `Leap`: throwing (`EquipableItem.cast`) pierces and carries the hero along. Never onto a trap, fire or a chasm. "Just throw" skips it.
 - `MinuteHand`: unique, can't be transmuted (`ForkHooks.keepsShape`). Its icon is dark before a tick and
   blue before a tock: `image()` asks `Hours.showsTock`, so anything that changes `nextIsTock()` must call `refresh()`.
-  Its tier (1 to 5) is bought by giving up upgrades (`advance`, `TIER_COST` 1, 2, 3, 4; Jose 2026-12-29: "not increasing the
-  tier with levels but sacrificing upgrades"); strength stays 10 and the enchantment stays. The tier is saved
+  Its tier (1 to 5) is bought by giving up upgrades (`advance`, `TIER_COST` 2, 3, 4, 5; Jose 2026-12-29: "not increasing the
+  tier with levels but sacrificing upgrades"; v2.7.42 had 1, 2, 3, 4 and he asked for "an additional upgrade" the same day,
+  tiers already bought stay); strength stays 10 and the enchantment stays. The tier is saved
   (`minute_tier`). Up to v2.7.41 it was tier 2 at hero level 6 and 3 at 12, for free: a saved Minute Hand without the
   field settles once on that tier (`settle`, when the hero carrying it exists) and pays from the next step on.
   Check: `MinuteHandTierTest`.
@@ -604,7 +605,8 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
 - Floor loot leaves about 19 sand every 5 floors. With the same upgrades the Minute Hand hits like the Warrior's found weapons.
   Measured Dec 29 2026 (30 runs, 60% of upgrade scrolls on the hand, plus windings): the free tiers made it 13-15% stronger than a
   found weapon on floors 6 to 12 (38 vs 33 average per blow on floor 12). Buying tiers at 1, 2, 3, 4 upgrades: 29 on floor 12,
-  44 on floor 18, 59 on floor 25 (found weapons: 33, 64, 80; the Time Shifter's own found weapons hit 25% harder).
+  44 on floor 18, 59 on floor 25; at 2, 3, 4, 5 (now): 25, 39, 52, and most runs stay at tier 3 (found weapons: 33, 64, 80;
+  the Time Shifter's own found weapons hit 25% harder).
 
 ## Interface styles and menu backgrounds (asked by Jose 2026-12-26: "more interface designs so players can choose", "kind of what Terraria does")
 - **Styles** (`fork/ui/InterfaceStyle`, 9 with SPD's): only pictures and slot colours change, every piece stays where it was. SPD keeps asking

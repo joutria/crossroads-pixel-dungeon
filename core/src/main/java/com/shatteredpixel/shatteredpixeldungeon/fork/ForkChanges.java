@@ -214,12 +214,21 @@ public class ForkChanges {
 		}
 	}
 
-	//"ICON <name in Icons>" or "ITEM <name in ItemSpriteSheet>"
+	//the picture of an item by its name: ours are in ForkItemSprites, SPD's in ItemSpriteSheet
+	public static int itemImage( String name ) throws ReflectiveOperationException {
+		try {
+			return ForkItemSprites.class.getField(name).getInt(null);
+		} catch (NoSuchFieldException e){
+			return ItemSpriteSheet.class.getField(name).getInt(null);
+		}
+	}
+
+	//"ICON <name in Icons>" or "ITEM <name in ForkItemSprites or ItemSpriteSheet>"
 	private static Image icon( String name ){
 		try {
 			String[] parts = name.split(" ");
 			if (parts[0].equals("ITEM")){
-				return new ItemSprite( ItemSpriteSheet.class.getField(parts[1]).getInt(null) );
+				return new ItemSprite( itemImage(parts[1]) );
 			}
 			return Icons.valueOf(parts[1]).get();
 		} catch (Exception e){

@@ -46,7 +46,7 @@ because the updater compares them.
 ## Rules
 
 - Keep version names under about 25 letters, so that they fit in one line. Leave out empty sections.
-- The icon is `ICON <name in ui/Icons.java>` or `ITEM <name in sprites/ItemSpriteSheet.java>`.
+- The icon is `ICON <name in ui/Icons.java>` or `ITEM <name in fork/ForkItemSprites.java or sprites/ItemSpriteSheet.java>`.
 - `\n` starts a new line and `_text_` highlights. Don't use `|` inside the texts.
 - Write for players: what changes for them, not how it was done. One to three sentences.
 - Mention it if the change also applies to runs already in progress.

@@ -108,6 +108,7 @@ public class ForkChanges {
 		add(changes, Icons.SKULL.get(), "enemies");
 		add(changes, Icons.COMPASS.get(), "living");
 		add(changes, new ItemSprite(ForkItemSprites.FORK_FISHING_ROD), "fate");
+		add(changes, Icons.CHALLENGE_COLOR.get(), "runs");
 		add(changes, Icons.DISPLAY_PORT.get(), "interface");
 	}
 

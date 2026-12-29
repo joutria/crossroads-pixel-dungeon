@@ -111,7 +111,7 @@ public class Temple {
 	}
 
 	static void finished(){
-		com.shatteredpixel.shatteredpixeldungeon.Badges.validateStory(com.shatteredpixel.shatteredpixeldungeon.Badges.Badge.TEMPLE_CLEARED);
+		com.shatteredpixel.shatteredpixeldungeon.fork.badges.BadgeGrants.validateStory(com.shatteredpixel.shatteredpixeldungeon.Badges.Badge.TEMPLE_CLEARED);
 		GLog.p(Messages.get(Temple.class, "finished"));
 		com.shatteredpixel.shatteredpixeldungeon.fork.nods.Nods.templeFinished();
 	}

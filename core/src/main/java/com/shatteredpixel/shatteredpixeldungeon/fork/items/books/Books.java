@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.books;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vulnerable;
@@ -131,7 +132,7 @@ public class Books {
 			Buff.prolong(hero, Weakness.class, 20f);
 		}
 
-		{ image = ItemSpriteSheet.FORK_BOOK_MAGIC; }
+		{ image = ForkItemSprites.FORK_BOOK_MAGIC; }
 		@Override protected void read( Hero hero ){
 			Buff.affect(hero, Recharging.class, duration());
 			SpellSprite.show(hero, SpellSprite.CHARGE);
@@ -144,7 +145,7 @@ public class Books {
 			SpellBook.bleed(hero, 8);
 		}
 
-		{ image = ItemSpriteSheet.FORK_BOOK_FIRE; }
+		{ image = ForkItemSprites.FORK_BOOK_FIRE; }
 		@Override protected void read( Hero hero ){
 			Buff.affect(hero, FireImbue.class).set(duration());
 		}
@@ -156,7 +157,7 @@ public class Books {
 			Buff.prolong(hero, Cripple.class, 6f);
 		}
 
-		{ image = ItemSpriteSheet.FORK_BOOK_FROST; }
+		{ image = ForkItemSprites.FORK_BOOK_FROST; }
 		@Override protected void read( Hero hero ){
 			Buff.affect(hero, FrostImbue.class, duration());
 		}
@@ -168,7 +169,7 @@ public class Books {
 			Buff.prolong(hero, Vulnerable.class, 12f);
 		}
 
-		{ image = ItemSpriteSheet.FORK_BOOK_THUNDER; }
+		{ image = ForkItemSprites.FORK_BOOK_THUNDER; }
 		@Override protected int duration(){
 			return 3 + power() / 3;
 		}
@@ -183,7 +184,7 @@ public class Books {
 			Buff.prolong(hero, Hex.class, 12f);
 		}
 
-		{ image = ItemSpriteSheet.FORK_BOOK_DISINTEGRATION; }
+		{ image = ForkItemSprites.FORK_BOOK_DISINTEGRATION; }
 		@Override protected int duration(){
 			return 10;
 		}
@@ -201,7 +202,7 @@ public class Books {
 			for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])) if (m.alignment == Char.Alignment.ENEMY) m.beckon(hero.pos);
 		}
 
-		{ image = ItemSpriteSheet.FORK_BOOK_LIGHT; }
+		{ image = ForkItemSprites.FORK_BOOK_LIGHT; }
 		private static int blind(){
 			return 2 + power() / 6;
 		}
@@ -224,7 +225,7 @@ public class Books {
 			Buff.prolong(hero, Degrade.class, 20f);
 		}
 
-		{ image = ItemSpriteSheet.FORK_BOOK_CORROSION; }
+		{ image = ForkItemSprites.FORK_BOOK_CORROSION; }
 		private static int strength(){
 			return 2 + Dungeon.scalingDepth() / 5;
 		}
@@ -244,7 +245,7 @@ public class Books {
 			Buff.prolong(hero, Cripple.class, 10f);
 		}
 
-		{ image = ItemSpriteSheet.FORK_BOOK_EARTH; }
+		{ image = ForkItemSprites.FORK_BOOK_EARTH; }
 		@Override protected Object[] numbers(){
 			return new Object[]{ armor(), power() / 2 + 1 };
 		}
@@ -265,7 +266,7 @@ public class Books {
 			Buff.prolong(hero, Daze.class, 8f);
 		}
 
-		{ image = ItemSpriteSheet.FORK_BOOK_BLAST; }
+		{ image = ForkItemSprites.FORK_BOOK_BLAST; }
 		private static int tiles(){
 			return 2 + power() / 5;
 		}
@@ -291,7 +292,7 @@ public class Books {
 			SpellBook.bleed(hero, 12);
 		}
 
-		{ image = ItemSpriteSheet.FORK_BOOK_CORRUPTION; }
+		{ image = ForkItemSprites.FORK_BOOK_CORRUPTION; }
 		//an enemy at this share of its health or less may turn
 		private static float bonus(){
 			return 0.1f + power() * 0.005f;
@@ -323,7 +324,7 @@ public class Books {
 			Buff.prolong(hero, Vulnerable.class, 12f);
 		}
 
-		{ image = ItemSpriteSheet.FORK_BOOK_WARDING; }
+		{ image = ForkItemSprites.FORK_BOOK_WARDING; }
 		private static int images(){
 			return 1 + power() / 10;
 		}
@@ -341,7 +342,7 @@ public class Books {
 			Buff.prolong(hero, Weakness.class, 20f);
 		}
 
-		{ image = ItemSpriteSheet.FORK_BOOK_REGROWTH; }
+		{ image = ForkItemSprites.FORK_BOOK_REGROWTH; }
 		private static int plants(){
 			return 1 + power() / 10;
 		}
@@ -378,7 +379,7 @@ public class Books {
 			Buff.affect(hero, Hunger.class).affectHunger(-60);
 		}
 
-		{ image = ItemSpriteSheet.FORK_BOOK_TRANSFUSION; }
+		{ image = ForkItemSprites.FORK_BOOK_TRANSFUSION; }
 		private static int radius(){
 			return 3 + power() / 8;
 		}

@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.hero;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
+import com.shatteredpixel.shatteredpixeldungeon.fork.spd.HeroClassFork;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
@@ -328,7 +329,7 @@ public enum HeroClass {
 	}
 
 	public String spritesheet() {
-		String skin = ForkHooks.skinSheet(this); //fork: other looks
+		String skin = HeroClassFork.spritesheet(this); //fork: other looks, and the fork classes' own (fork/spd/HeroClassFork)
 		if (skin != null) return skin;
 		switch (this) {
 			case WARRIOR: default:
@@ -343,31 +344,11 @@ public enum HeroClass {
 				return Assets.Sprites.DUELIST;
 			case CLERIC:
 				return Assets.Sprites.CLERIC;
-			case SORCERESS:
-				return Assets.Sprites.FORK_SORCERESS;
-			case EXILE:
-				return Assets.Sprites.FORK_EXILE;
-			case NECROMANCER:
-				return Assets.Sprites.FORK_NECROMANCER;
-			case ELF:
-				return Assets.Sprites.FORK_ELF;
-			case GNOLL:
-				return Assets.Sprites.FORK_GNOLL;
-			case DOCTOR:
-				return Assets.Sprites.FORK_DOCTOR;
-			case HIGH_PRIEST:
-				return Assets.Sprites.FORK_HIGH_PRIEST;
-			case CONJURER:
-				return Assets.Sprites.FORK_CONJURER;
-			case RAT_KING:
-				return Assets.Sprites.FORK_RAT_KING;
-			case TIME_SHIFTER:
-				return Assets.Sprites.FORK_TIME_SHIFTER;
 		}
 	}
 
 	public String splashArt(){
-		String skin = ForkHooks.skinSplash(this); //fork: other looks
+		String skin = HeroClassFork.splashArt(this); //fork: other looks, and the fork classes' own (fork/spd/HeroClassFork)
 		if (skin != null) return skin;
 		switch (this) {
 			case WARRIOR: default:
@@ -382,26 +363,6 @@ public enum HeroClass {
 				return Assets.Splashes.DUELIST;
 			case CLERIC:
 				return Assets.Splashes.CLERIC;
-			case SORCERESS:
-				return Assets.Splashes.FORK_SORCERESS;
-			case EXILE:
-				return Assets.Splashes.FORK_EXILE;
-			case NECROMANCER:
-				return Assets.Splashes.FORK_NECROMANCER;
-			case ELF:
-				return Assets.Splashes.FORK_ELF;
-			case GNOLL:
-				return Assets.Splashes.FORK_GNOLL;
-			case DOCTOR:
-				return Assets.Splashes.FORK_DOCTOR;
-			case HIGH_PRIEST:
-				return Assets.Splashes.FORK_HIGH_PRIEST;
-			case CONJURER:
-				return Assets.Splashes.FORK_CONJURER;
-			case RAT_KING:
-				return Assets.Splashes.FORK_RAT_KING;
-			case TIME_SHIFTER:
-				return Assets.Splashes.FORK_TIME_SHIFTER;
 		}
 	}
 	

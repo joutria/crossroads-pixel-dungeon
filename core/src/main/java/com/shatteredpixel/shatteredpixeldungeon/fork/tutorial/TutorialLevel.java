@@ -563,7 +563,7 @@ public class TutorialLevel extends Level {
 		}
 		if (room == heights().length - 1){
 			if (floor() == Tutorial.FLOORS){
-				Badges.validateTutorial();
+				com.shatteredpixel.shatteredpixeldungeon.fork.badges.BadgeGrants.validateTutorial();
 				GLog.p(text("complete"));
 			}
 			return;

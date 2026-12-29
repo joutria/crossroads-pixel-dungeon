@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -40,7 +41,7 @@ import java.util.ArrayList;
 public class EyeOfElderRight extends DarkestArtifact {
 
 	{
-		image = ItemSpriteSheet.DARKEST_EYE_RIGHT;
+		image = ForkItemSprites.DARKEST_EYE_RIGHT;
 		levelCap = 0;
 		chargeCap = 3;
 		charge = chargeCap;

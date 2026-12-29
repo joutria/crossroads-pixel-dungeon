@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -118,13 +119,13 @@ public class ForkTrinkets {
 	// from ARranged
 
 	public static class MagicalCompass extends ForkTrinket {
-		{ image = ItemSpriteSheet.FORK_COMPASS; energy = 4; }
+		{ image = ForkItemSprites.FORK_COMPASS; energy = 4; }
 		static float chance( int lvl ){ return 25 + 25 * lvl; }
 		@Override protected float[] effect( int lvl ){ return new float[]{ chance(lvl) }; }
 	}
 
 	public static class CrystalBall extends ForkTrinket {
-		{ image = ItemSpriteSheet.FORK_CRYSTAL_BALL; energy = 8; energyStep = 3; }
+		{ image = ForkItemSprites.FORK_CRYSTAL_BALL; energy = 8; energyStep = 3; }
 		static float items( int lvl ){ return 15 + 15 * lvl; }
 		static float floor( int lvl ){ return 3 + 3 * lvl; }
 		@Override protected float[] effect( int lvl ){ return new float[]{ items(lvl), floor(lvl) }; }
@@ -136,28 +137,28 @@ public class ForkTrinkets {
 	}
 
 	public static class BrokenGlass extends ForkTrinket {
-		{ image = ItemSpriteSheet.FORK_BROKEN_GLASS; }
+		{ image = ForkItemSprites.FORK_BROKEN_GLASS; }
 		static float doors( int lvl ){ return 25 + 15 * lvl; }
 		static float traps( int lvl ){ return 20 - 5 * lvl; }
 		@Override protected float[] effect( int lvl ){ return new float[]{ doors(lvl), traps(lvl) }; }
 	}
 
 	public static class SuspiciousKey extends ForkTrinket {
-		{ image = ItemSpriteSheet.FORK_SUSPICIOUS_KEY; }
+		{ image = ForkItemSprites.FORK_SUSPICIOUS_KEY; }
 		static float rooms( int lvl ){ return 15 + 15 * lvl; }
 		static float hidden( int lvl ){ return 10 + 10 * lvl; }
 		@Override protected float[] effect( int lvl ){ return new float[]{ rooms(lvl), hidden(lvl) }; }
 	}
 
 	public static class PinkGem extends ForkTrinket {
-		{ image = ItemSpriteSheet.FORK_PINK_GEM; energy = 12; energyStep = 4; }
+		{ image = ForkItemSprites.FORK_PINK_GEM; energy = 12; energyStep = 4; }
 		static float drops( int lvl ){ return 4 + 3 * lvl; }
 		static float usual( int lvl ){ return 80 - 20 * lvl; }
 		@Override protected float[] effect( int lvl ){ return new float[]{ drops(lvl), usual(lvl) }; }
 	}
 
 	public static class Grindstone extends ForkTrinket {
-		{ image = ItemSpriteSheet.FORK_GRINDSTONE; energy = 4; }
+		{ image = ForkItemSprites.FORK_GRINDSTONE; energy = 4; }
 		//percent of every armor roll that is ignored, so that it matters as much on floor 60 as on floor 5
 		static float cut( int lvl ){ return 15 + 10 * lvl; }
 		@Override protected float[] effect( int lvl ){ return new float[]{ cut(lvl) }; }
@@ -168,7 +169,7 @@ public class ForkTrinkets {
 		public static final String AC_INSERT = "INSERT";
 		private Ring ring;
 
-		{ image = ItemSpriteSheet.FORK_NECKLACE; energy = 12; energyStep = 6; }
+		{ image = ForkItemSprites.FORK_NECKLACE; energy = 12; energyStep = 6; }
 
 		@Override protected float[] effect( int lvl ){ return new float[]{ lvl + 1 }; }
 
@@ -251,19 +252,19 @@ public class ForkTrinkets {
 	// from Magic Ling
 
 	public static class LuckyGlove extends ForkTrinket {
-		{ image = ItemSpriteSheet.FORK_LUCKY_GLOVE; }
+		{ image = ForkItemSprites.FORK_LUCKY_GLOVE; }
 		static float free( int lvl ){ return 8 + 4 * lvl; }
 		@Override protected float[] effect( int lvl ){ return new float[]{ free(lvl) }; }
 	}
 
 	public static class KillerEye extends ForkTrinket {
-		{ image = ItemSpriteSheet.FORK_KILLER_EYE; energy = 10; energyStep = 4; }
+		{ image = ForkItemSprites.FORK_KILLER_EYE; energy = 10; energyStep = 4; }
 		static int wait( int lvl ){ return 25 - 4 * lvl; }
 		@Override protected float[] effect( int lvl ){ return new float[]{ wait(lvl) }; }
 	}
 
 	public static class NewStem extends ForkTrinket {
-		{ image = ItemSpriteSheet.FORK_NEW_STEM; energy = 8; }
+		{ image = ForkItemSprites.FORK_NEW_STEM; energy = 8; }
 		static int turns( int lvl ){ return 20 - 3 * lvl; }
 		@Override protected float[] effect( int lvl ){ return new float[]{ heal(), turns(lvl) }; }
 	}
@@ -273,31 +274,31 @@ public class ForkTrinkets {
 	}
 
 	public static class Monocular extends ForkTrinket {
-		{ image = ItemSpriteSheet.FORK_MONOCULAR; }
+		{ image = ForkItemSprites.FORK_MONOCULAR; }
 		static float perTile( int lvl ){ return 2 + lvl; }
 		@Override protected float[] effect( int lvl ){ return new float[]{ perTile(lvl), 8 * perTile(lvl) }; }
 	}
 
 	public static class SharedSorrow extends ForkTrinket {
-		{ image = ItemSpriteSheet.FORK_SHARED_SORROW; energy = 10; energyStep = 4; }
+		{ image = ForkItemSprites.FORK_SHARED_SORROW; energy = 10; energyStep = 4; }
 		static float ignore( int lvl ){ return 4 + 2 * lvl; }
 		@Override protected float[] effect( int lvl ){ return new float[]{ ignore(lvl) }; }
 	}
 
 	public static class FateDie extends ForkTrinket {
-		{ image = ItemSpriteSheet.FORK_FATE_DIE; }
+		{ image = ForkItemSprites.FORK_FATE_DIE; }
 		static float more( int lvl ){ return 10 + 5 * lvl; }
 		@Override protected float[] effect( int lvl ){ return new float[]{ more(lvl) }; }
 	}
 
 	public static class FineRecipe extends ForkTrinket {
-		{ image = ItemSpriteSheet.FORK_FINE_RECIPE; energy = 8; energyStep = 4; }
+		{ image = ForkItemSprites.FORK_FINE_RECIPE; energy = 8; energyStep = 4; }
 		static int saved( int lvl ){ return 1 + lvl; }
 		@Override protected float[] effect( int lvl ){ return new float[]{ saved(lvl) }; }
 	}
 
 	public static class StabbingSword extends ForkTrinket {
-		{ image = ItemSpriteSheet.FORK_STABBING_SWORD; energy = 8; energyStep = 3; }
+		{ image = ForkItemSprites.FORK_STABBING_SWORD; energy = 8; energyStep = 3; }
 		static float chance( int lvl ){ return 25 + 10 * lvl; }
 		@Override protected float[] effect( int lvl ){ return new float[]{ chance(lvl) }; }
 	}

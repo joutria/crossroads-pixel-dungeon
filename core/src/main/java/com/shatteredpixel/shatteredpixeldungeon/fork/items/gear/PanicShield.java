@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.gear;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -40,7 +41,7 @@ import com.watabou.noosa.audio.Sample;
 public class PanicShield extends Shield {
 	public static final int WAIT = 200;
 
-	{ image = ItemSpriteSheet.FORK_SHIELD_PANIC; }
+	{ image = ForkItemSprites.FORK_SHIELD_PANIC; }
 
 	//shielding given, in percent of the hero's health
 	@Override

@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.fate;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -260,7 +261,7 @@ public class Uniques {
 	// the items
 
 	public static class RatFang extends Dagger implements Unique {
-		{ image = ItemSpriteSheet.FORK_UNIQUE_RAT_FANG; }
+		{ image = ForkItemSprites.FORK_UNIQUE_RAT_FANG; }
 		public RatFang(){ super(); prepare(this, 2); enchant(new Venomous()); }
 		public Power power(){ return Power.LIFESTEAL; }
 		public int tier(){ return 1; }
@@ -269,7 +270,7 @@ public class Uniques {
 	}
 
 	public static class WinterSpear extends Spear implements Unique {
-		{ image = ItemSpriteSheet.FORK_UNIQUE_WINTER_SPEAR; }
+		{ image = ForkItemSprites.FORK_UNIQUE_WINTER_SPEAR; }
 		public WinterSpear(){ super(); prepare(this, 2); enchant(new Chilling()); }
 		public Power power(){ return Power.EXECUTE; }
 		public int tier(){ return 2; }
@@ -278,7 +279,7 @@ public class Uniques {
 	}
 
 	public static class DawnBlade extends Sword implements Unique {
-		{ image = ItemSpriteSheet.FORK_UNIQUE_DAWN_BLADE; }
+		{ image = ForkItemSprites.FORK_UNIQUE_DAWN_BLADE; }
 		public DawnBlade(){ super(); prepare(this, 2); enchant(new Blazing()); }
 		public Power power(){ return Power.SLAYER; }
 		public int tier(){ return 3; }
@@ -287,7 +288,7 @@ public class Uniques {
 	}
 
 	public static class Bonebreaker extends Mace implements Unique {
-		{ image = ItemSpriteSheet.FORK_UNIQUE_BONEBREAKER; }
+		{ image = ForkItemSprites.FORK_UNIQUE_BONEBREAKER; }
 		public Bonebreaker(){ super(); prepare(this, 2); enchant(new Stunning()); }
 		public Power power(){ return Power.BERSERK; }
 		public int tier(){ return 3; }
@@ -296,7 +297,7 @@ public class Uniques {
 	}
 
 	public static class Whisper extends AssassinsBlade implements Unique {
-		{ image = ItemSpriteSheet.FORK_UNIQUE_WHISPER; }
+		{ image = ForkItemSprites.FORK_UNIQUE_WHISPER; }
 		public Whisper(){ super(); prepare(this, 3); enchant(new Vorpal()); }
 		public Power power(){ return Power.LIFESTEAL; }
 		public int tier(){ return 4; }
@@ -305,7 +306,7 @@ public class Uniques {
 	}
 
 	public static class Reaper extends WarScythe implements Unique {
-		{ image = ItemSpriteSheet.FORK_UNIQUE_REAPER; }
+		{ image = ForkItemSprites.FORK_UNIQUE_REAPER; }
 		public Reaper(){ super(); prepare(this, 3); enchant(new Grim()); }
 		public Power power(){ return Power.EXECUTE; }
 		public int tier(){ return 5; }
@@ -314,7 +315,7 @@ public class Uniques {
 	}
 
 	public static class KingsHammer extends WarHammer implements Unique {
-		{ image = ItemSpriteSheet.FORK_UNIQUE_KINGS_HAMMER; }
+		{ image = ForkItemSprites.FORK_UNIQUE_KINGS_HAMMER; }
 		public KingsHammer(){ super(); prepare(this, 3); enchant(new Shocking()); }
 		public Power power(){ return Power.SLAYER; }
 		public int tier(){ return 5; }
@@ -323,7 +324,7 @@ public class Uniques {
 	}
 
 	public static class YogsEdge extends Greatsword implements Unique {
-		{ image = ItemSpriteSheet.FORK_UNIQUE_YOGS_EDGE; }
+		{ image = ForkItemSprites.FORK_UNIQUE_YOGS_EDGE; }
 		public YogsEdge(){ super(); prepare(this, 3); enchant(new Eldritch()); }
 		public Power power(){ return Power.BERSERK; }
 		public int tier(){ return 5; }
@@ -333,7 +334,7 @@ public class Uniques {
 
 	// weapons from Cursed Pixel Dungeon
 	public static class ThonothsAxe extends BattleAxe implements Unique {
-		{ image = ItemSpriteSheet.FORK_UNIQUE_THONOTH; }
+		{ image = ForkItemSprites.FORK_UNIQUE_THONOTH; }
 		public ThonothsAxe(){ super(); prepare(this, 2); enchant(new Vorpal()); }
 		public Power power(){ return Power.CRITICAL; }
 		public int tier(){ return 4; }
@@ -342,7 +343,7 @@ public class Uniques {
 	}
 
 	public static class LorsionsGreataxe extends Greataxe implements Unique {
-		{ image = ItemSpriteSheet.FORK_UNIQUE_LORSION; }
+		{ image = ForkItemSprites.FORK_UNIQUE_LORSION; }
 		public LorsionsGreataxe(){ super(); prepare(this, 3); enchant(new Grim()); }
 		public Power power(){ return Power.WRATH; }
 		public int tier(){ return 5; }
@@ -351,7 +352,7 @@ public class Uniques {
 	}
 
 	public static class MaracarsBlades extends Sai implements Unique {
-		{ image = ItemSpriteSheet.FORK_UNIQUE_MARACAR; }
+		{ image = ForkItemSprites.FORK_UNIQUE_MARACAR; }
 		public MaracarsBlades(){ super(); prepare(this, 2); enchant(new Blazing()); }
 		public Power power(){ return Power.PYRE; }
 		public int tier(){ return 3; }
@@ -360,7 +361,7 @@ public class Uniques {
 	}
 
 	public static class NeptunesTrident extends Glaive implements Unique {
-		{ image = ItemSpriteSheet.FORK_UNIQUE_NEPTUNE; }
+		{ image = ForkItemSprites.FORK_UNIQUE_NEPTUNE; }
 		public NeptunesTrident(){ super(); prepare(this, 3); enchant(new Shocking()); }
 		public Power power(){ return Power.TIDE; }
 		public int tier(){ return 5; }
@@ -369,7 +370,7 @@ public class Uniques {
 	}
 
 	public static class NahusSword extends Longsword implements Unique {
-		{ image = ItemSpriteSheet.FORK_UNIQUE_NAHU; }
+		{ image = ForkItemSprites.FORK_UNIQUE_NAHU; }
 		public NahusSword(){ super(); prepare(this, 2); enchant(new Lucky()); }
 		public Power power(){ return Power.DRAW_IN; }
 		public int tier(){ return 4; }
@@ -378,7 +379,7 @@ public class Uniques {
 	}
 
 	public static class ThiefCloak extends LeatherArmor implements Unique {
-		{ image = ItemSpriteSheet.FORK_UNIQUE_THIEF_CLOAK; }
+		{ image = ForkItemSprites.FORK_UNIQUE_THIEF_CLOAK; }
 		public ThiefCloak(){ super(); prepare(this, 2); inscribe(new Camouflage()); }
 		public Power power(){ return Power.DAMPEN; }
 		public int tier(){ return 2; }
@@ -387,7 +388,7 @@ public class Uniques {
 	}
 
 	public static class ThornMail extends MailArmor implements Unique {
-		{ image = ItemSpriteSheet.FORK_UNIQUE_THORN_MAIL; }
+		{ image = ForkItemSprites.FORK_UNIQUE_THORN_MAIL; }
 		public ThornMail(){ super(); prepare(this, 2); inscribe(new Thorns()); }
 		public Power power(){ return Power.REFLECT; }
 		public int tier(){ return 3; }
@@ -396,7 +397,7 @@ public class Uniques {
 	}
 
 	public static class DragonScales extends ScaleArmor implements Unique {
-		{ image = ItemSpriteSheet.FORK_UNIQUE_DRAGON_SCALES; }
+		{ image = ForkItemSprites.FORK_UNIQUE_DRAGON_SCALES; }
 		public DragonScales(){ super(); prepare(this, 3); inscribe(new Brimstone()); }
 		public Power power(){ return Power.BULWARK; }
 		public int tier(){ return 4; }
@@ -405,7 +406,7 @@ public class Uniques {
 	}
 
 	public static class DwarvenWall extends PlateArmor implements Unique {
-		{ image = ItemSpriteSheet.FORK_UNIQUE_DWARVEN_WALL; }
+		{ image = ForkItemSprites.FORK_UNIQUE_DWARVEN_WALL; }
 		public DwarvenWall(){ super(); prepare(this, 3); inscribe(new Stone()); }
 		public Power power(){ return Power.DAMPEN; }
 		public int tier(){ return 5; }

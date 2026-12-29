@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.scenes;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ui.HoldSelector;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
@@ -381,7 +382,7 @@ public class GameScene extends PixelScene {
 		
 		add( emoicons );
 		
-		add( cellSelector = new CellSelector( tiles ) );
+		add( cellSelector = new HoldSelector( tiles ) ); //fork: press and hold on the map, fork/ui/HoldSelector
 
 		int uiSize = SPDSettings.interfaceSize();
 
@@ -1684,7 +1685,7 @@ public class GameScene extends PixelScene {
 	}
 	
 	//fork: not choosing a target nor what to examine
-	static boolean freeToSelect() {
+	public static boolean freeToSelect() {
 		return cellSelector.listener == defaultCellListener;
 	}
 

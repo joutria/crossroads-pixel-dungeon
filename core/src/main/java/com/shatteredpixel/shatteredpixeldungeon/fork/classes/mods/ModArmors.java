@@ -24,27 +24,28 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.ClassArmor;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
 /** Class armors of the classes borrowed from Remixed, Summoning and Rat King PD. */
 public class ModArmors {
 	public static class GnollArmor extends ClassArmor {
-		{ image = ItemSpriteSheet.FORK_ARMOR_GNOLL; }
+		{ image = ForkItemSprites.FORK_ARMOR_GNOLL; }
 	}
 	public static class DoctorArmor extends ClassArmor {
-		{ image = ItemSpriteSheet.FORK_ARMOR_DOCTOR; }
+		{ image = ForkItemSprites.FORK_ARMOR_DOCTOR; }
 	}
 	public static class HighPriestArmor extends ClassArmor {
-		{ image = ItemSpriteSheet.FORK_ARMOR_HIGH_PRIEST; }
+		{ image = ForkItemSprites.FORK_ARMOR_HIGH_PRIEST; }
 	}
 	public static class ConjurerArmor extends ClassArmor {
-		{ image = ItemSpriteSheet.FORK_ARMOR_CONJURER; }
+		{ image = ForkItemSprites.FORK_ARMOR_CONJURER; }
 	}
 	public static class RatKingArmor extends ClassArmor {
-		{ image = ItemSpriteSheet.FORK_ARMOR_RAT_KING; }
+		{ image = ForkItemSprites.FORK_ARMOR_RAT_KING; }
 	}
 	public static class TimeShifterArmor extends ClassArmor {
-		{ image = ItemSpriteSheet.FORK_ARMOR_TIME_SHIFTER; }
+		{ image = ForkItemSprites.FORK_ARMOR_TIME_SHIFTER; }
 	}
 }

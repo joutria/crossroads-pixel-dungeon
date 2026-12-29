@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
+import com.shatteredpixel.shatteredpixeldungeon.fork.spd.MobFork;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
@@ -301,33 +302,9 @@ public abstract class Mob extends Char {
 			return true;
 		}
 
-		//fork: special enemies step out of hazards or run for water when burning
-		int hazardStep = ForkHooks.hazardStep(this);
-		if (hazardStep != -1){
-			enemySeen = enemyInFOV;
-			int oldPos = pos;
-			move( hazardStep );
-			spend( 1 / speed() );
-			return moveSprite( oldPos, pos );
-		}
-		//fork: hungry beasts go for the bait you threw
-		int bait = ForkHooks.baitStep(this);
-		if (bait != ForkHooks.NO_BAIT){
-			enemySeen = false;
-			if (bait == ForkHooks.EATING_BAIT){
-				spend( TICK );
-				return true;
-			}
-			int oldPos = pos;
-			move( bait );
-			spend( 1 / speed() );
-			return moveSprite( oldPos, pos );
-		}
-		//fork: an enemy that picked up a wand zaps it, and clever ones use the terrain against the hero
-		if (ForkHooks.mobActed(this)){
-			spend( TICK );
-			return true;
-		}
+		//fork: hazards, bait, wands and tricks before SPD's own turn (fork/spd/MobFork). Null lets SPD's turn go on
+		Boolean forkTurn = MobFork.turn(this, enemyInFOV, TICK);
+		if (forkTurn != null) return forkTurn;
 
 		AiState curState = state;
 		boolean result = state.act( enemyInFOV, justAlerted );
@@ -596,6 +573,8 @@ public abstract class Mob extends Char {
 	public int forkTargetCell(){ return target; }
 	public void forkSpend( float time ){ spend(time); }
 	public Char forkEnemy(){ return enemy; }
+	public void forkEnemySeen( boolean seen ){ enemySeen = seen; }
+	public boolean forkMoveSprite( int from, int to ){ return moveSprite(from, to); }
 
 	protected boolean canAttack( Char enemy ) {
 		if (Dungeon.level.adjacent( pos, enemy.pos )){
@@ -1380,14 +1359,7 @@ public abstract class Mob extends Char {
 		protected boolean continueWandering(){
 			enemySeen = false;
 
-			//fork: allies with orders follow, hold their spot or retreat instead of roaming
-			int ordered = ForkHooks.wanderTarget(Mob.this);
-			if (ordered == ForkHooks.ALLY_STAYS){
-				spend( TICK );
-				return true;
-			} else if (ordered >= 0){
-				target = ordered;
-			}
+			if (MobFork.wander(Mob.this, TICK)) return true; //fork: allies with orders follow, hold their spot or retreat instead of roaming
 
 			int oldPos = pos;
 			if (target != -1 && getCloser( target )) {

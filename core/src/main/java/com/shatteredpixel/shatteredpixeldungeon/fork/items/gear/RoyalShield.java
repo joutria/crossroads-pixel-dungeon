@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.gear;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -32,7 +33,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 /** Blocks more often, and each block shields the hero. */
 public class RoyalShield extends Shield {
 	{
-		image = ItemSpriteSheet.FORK_SHIELD_ROYAL;
+		image = ForkItemSprites.FORK_SHIELD_ROYAL;
 	}
 
 	@Override

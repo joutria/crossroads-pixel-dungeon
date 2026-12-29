@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.hero;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.fork.fx.ForkFx;
 import com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skill;
 import com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skills;
@@ -46,7 +47,7 @@ import com.watabou.utils.Bundle;
 public class Lantern extends Skill {
 
 	{
-		image = ItemSpriteSheet.DARKEST_LANTERN;
+		image = ForkItemSprites.DARKEST_LANTERN;
 	}
 
 	public boolean lit = false;

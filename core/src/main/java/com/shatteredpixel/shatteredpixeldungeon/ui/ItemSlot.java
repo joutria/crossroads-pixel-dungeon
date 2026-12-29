@@ -232,20 +232,6 @@ public class ItemSlot extends Button {
 		}
 	}
 
-	//fork: experience of items that level up
-	private void updateGrowth(){
-		float fill = ForkUi.growthFill(item);
-		if (fill >= 0 && growth == null){
-			growth = new com.shatteredpixel.shatteredpixeldungeon.fork.ui.GrowthBar();
-			add(growth);
-		}
-		if (growth != null){
-			growth.visible = fill >= 0;
-			growth.value(Math.max(0, fill));
-			growth.alpha(active ? ENABLED : DISABLED);
-		}
-	}
-
 	public void updateText(){
 
 		if (itemIcon != null){
@@ -254,7 +240,7 @@ public class ItemSlot extends Button {
 		}
 
 		if (sockets != null){ sockets.item(item); sockets.alpha(active ? ENABLED : DISABLED); }
-		updateGrowth();
+		growth = com.shatteredpixel.shatteredpixeldungeon.fork.ui.GrowthBar.update(this, growth, item, active ? ENABLED : DISABLED); //fork: experience of items that level up
 
 		if (item == null){
 			status.visible = extra.visible = level.visible = false;

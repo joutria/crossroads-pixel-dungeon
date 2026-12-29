@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.alchemy;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -21,7 +22,7 @@ public class PactSap extends Item {
 	public static final String AC_APPLY = "APPLY";
 
 	{
-		image = ItemSpriteSheet.FORK_PACT_SAP;
+		image = ForkItemSprites.FORK_PACT_SAP;
 		stackable = true;
 		defaultAction = AC_APPLY;
 	}

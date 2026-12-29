@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.living.weapons;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.BattleAxe;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
@@ -7,7 +8,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 public class BeardedAxe extends BattleAxe {
 
 	{
-		image = ItemSpriteSheet.FORK_BEARDED_AXE;
+		image = ForkItemSprites.FORK_BEARDED_AXE;
 		tier = 3;
 	}
 }

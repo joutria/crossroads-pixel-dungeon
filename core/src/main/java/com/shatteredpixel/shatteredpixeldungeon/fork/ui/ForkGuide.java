@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.ui;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.fork.skills.SkillsIndicator;
@@ -32,7 +33,7 @@ public class ForkGuide {
 		Image icon(){
 			switch (this){
 				case HERO:  return Icons.get(Icons.TALENT);
-				case GEAR:  return new ItemSprite(ItemSpriteSheet.FORK_HALBERD);
+				case GEAR:  return new ItemSprite(ForkItemSprites.FORK_HALBERD);
 				case WORLD: return Icons.get(Icons.STAIRS);
 				case BASICS: default: return new ItemSprite(ItemSpriteSheet.MASTERY);
 			}
@@ -86,28 +87,28 @@ public class ForkGuide {
 				case ABILITIES:     return SkillsIndicator.icon();
 				case PRESSURE:      return Icons.get(Icons.WARNING);
 				case LOAD:          return new ItemSprite(ItemSpriteSheet.BACKPACK);
-				case TOKENS:        return new ItemSprite(ItemSpriteSheet.FORK_TOKEN_POUCH);
+				case TOKENS:        return new ItemSprite(ForkItemSprites.FORK_TOKEN_POUCH);
 				case NIGHT:         return new ItemSprite(ItemSpriteSheet.TORCH);
 				case ELEMENTS:      return new ItemSprite(ItemSpriteSheet.POTION_CRIMSON);
-				case GEMS:          return new ItemSprite(ItemSpriteSheet.FORK_GEM_RUBY);
-				case ALCHEMY:       return new ItemSprite(ItemSpriteSheet.FORK_FISHER_STEW);
-				case RELICS:        return new ItemSprite(ItemSpriteSheet.FORK_RELIC);
+				case GEMS:          return new ItemSprite(ForkItemSprites.FORK_GEM_RUBY);
+				case ALCHEMY:       return new ItemSprite(ForkItemSprites.FORK_FISHER_STEW);
+				case RELICS:        return new ItemSprite(ForkItemSprites.FORK_RELIC);
 				case OATHS:         return QuestIcons.icon("oath");
-				case ALLIES:        return new ItemSprite(ItemSpriteSheet.FORK_WHISTLE);
-				case GEAR:          return new ItemSprite(ItemSpriteSheet.FORK_SHIELD_ROYAL);
-				case DRAGONS:       return new ItemSprite(ItemSpriteSheet.FORK_PENDANT_FIRE);
-				case PARRY:         return new ItemSprite(ItemSpriteSheet.FORK_PARRYING_DAGGER);
-				case BOOKS:         return new ItemSprite(ItemSpriteSheet.FORK_BOOK_FIRE);
+				case ALLIES:        return new ItemSprite(ForkItemSprites.FORK_WHISTLE);
+				case GEAR:          return new ItemSprite(ForkItemSprites.FORK_SHIELD_ROYAL);
+				case DRAGONS:       return new ItemSprite(ForkItemSprites.FORK_PENDANT_FIRE);
+				case PARRY:         return new ItemSprite(ForkItemSprites.FORK_PARRYING_DAGGER);
+				case BOOKS:         return new ItemSprite(ForkItemSprites.FORK_BOOK_FIRE);
 				case TEMPLE:        return Icons.get(Icons.STAIRS_GRASS);
-				case SEASONS:       return new ItemSprite(ItemSpriteSheet.SEASON_CALENDAR);
-				case WORKSHOP:      return new ItemSprite(ItemSpriteSheet.WORKSHOP_BELL);
+				case SEASONS:       return new ItemSprite(ForkItemSprites.SEASON_CALENDAR);
+				case WORKSHOP:      return new ItemSprite(ForkItemSprites.WORKSHOP_BELL);
 				case RIVALS:        return Icons.get(Icons.SKULL);
-				case NODS:          return new ItemSprite(ItemSpriteSheet.NOD_ROPE + 2);
-				case STAFFS:        return new ItemSprite(ItemSpriteSheet.FORK_STAFF_SKELETON);
+				case NODS:          return new ItemSprite(ForkItemSprites.NOD_ROPE + 2);
+				case STAFFS:        return new ItemSprite(ForkItemSprites.FORK_STAFF_SKELETON);
 				case FAME:          return new ItemSprite(ItemSpriteSheet.GOLD);
 				case ABYSS:         return Icons.get(Icons.STAIRS_CHASM);
 				case LIVING:        return Icons.get(Icons.COMPASS);
-				case MASTERY:       return new ItemSprite(ItemSpriteSheet.FORK_HALBERD);
+				case MASTERY:       return new ItemSprite(ForkItemSprites.FORK_HALBERD);
 				case PATHS: default: return Icons.get(Icons.STAIRS);
 			}
 		}

@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -40,7 +41,7 @@ import com.watabou.utils.Bundle;
 public class GoldPlatedStatue extends DarkestArtifact {
 
 	{
-		image = ItemSpriteSheet.DARKEST_GOLD_STATUE;
+		image = ForkItemSprites.DARKEST_GOLD_STATUE;
 		levelCap = 10;
 		chargeCap = 0;
 	}

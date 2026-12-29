@@ -13,6 +13,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.CrossroadsGame;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hunger;
@@ -73,7 +74,7 @@ import java.util.Set;
  *                              scenario=mine (the blacksmith's gnoll quest: dig to the geomancer and kill it)
  *                              minutes=10 floors=99 items=all|none saveAt=FLOOR (save and quit there)
  */
-public class Bot extends ShatteredPixelDungeon {
+public class Bot extends CrossroadsGame { //the game as the launchers start it, with the fork's watch over frames and errors
 
 	static final Map<String, String> arg = new HashMap<>();
 	static File out;

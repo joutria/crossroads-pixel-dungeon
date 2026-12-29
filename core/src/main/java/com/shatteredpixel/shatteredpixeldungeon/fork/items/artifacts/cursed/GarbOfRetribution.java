@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.cursed;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -45,7 +46,7 @@ public class GarbOfRetribution extends DarkestArtifact {
 	private float harm = 0;
 
 	{
-		image = ItemSpriteSheet.FORK_GARB_RETRIBUTION;
+		image = ForkItemSprites.FORK_GARB_RETRIBUTION;
 		levelCap = 10;
 		charge = 0;
 		chargeCap = 100;

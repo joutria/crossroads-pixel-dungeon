@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.windows;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ui.SpellRows;
 
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -112,17 +113,12 @@ public class WndClericSpells extends Window {
 				spellBtns.add(spellBtn);
 			}
 
-			//fork: the rat king knows more spells of one tier than fit side by side: the rest go on in another row
-			int perRow = WIDTH / (BTN_SIZE + 4);
-			for (int first = 0; first < spellBtns.size(); first += perRow) {
-				if (first > 0) top += BTN_SIZE + 2;
-				int last = Math.min(first + perRow, spellBtns.size());
-				int left = 2 + (WIDTH - (last - first) * (BTN_SIZE + 4)) / 2;
-				for (IconButton btn : spellBtns.subList(first, last)) {
-					btn.setRect(left, top, BTN_SIZE, BTN_SIZE);
-					left += btn.width() + 4;
-				}
+			int left = 2 + (WIDTH - spellBtns.size() * (BTN_SIZE + 4)) / 2;
+			for (IconButton btn : spellBtns) {
+				btn.setRect(left, top, BTN_SIZE, BTN_SIZE);
+				left += btn.width() + 4;
 			}
+			top = SpellRows.place(spellBtns, top, WIDTH, BTN_SIZE); //fork: the rat king's spells that don't fit go on in another row
 
 		}
 

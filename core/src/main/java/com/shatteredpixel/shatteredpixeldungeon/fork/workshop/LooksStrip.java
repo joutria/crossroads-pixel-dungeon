@@ -179,6 +179,29 @@ public class LooksStrip extends Component {
 	}
 
 	//fades with the rest of the hero screen
+	//HeroSelectScene, landscape: on the picture, at its bottom left corner beside the buttons
+	public void showBeside( HeroClass cl, com.watabou.utils.RectF insets, float leftPortion ){
+		column = false;
+		show(cl);
+		if (visible){
+			setPos(insets.left + leftPortion + 6, com.watabou.noosa.Camera.main.height - insets.bottom - height() - 6);
+			PixelScene.align(this);
+		}
+	}
+
+	//HeroSelectScene, upright: in a column at the picture's right edge, level with the hero, so they never cover it
+	public void showInColumn( HeroClass cl, com.watabou.utils.RectF insets, Image background, Component startBtn ){
+		column = true;
+		show(cl);
+		if (visible){
+			float right = com.watabou.noosa.Camera.main.width - insets.right - 4;
+			float mid = background.y + background.height() * 0.55f;
+			float top = Math.min(mid - height()/2f, startBtn.top() - height() - 4);
+			setPos(right - width(), Math.max(insets.top + 20, top));
+			PixelScene.align(this);
+		}
+	}
+
 	public void alpha( float a ){
 		alpha = a;
 		for (com.watabou.noosa.Gizmo g : parts){

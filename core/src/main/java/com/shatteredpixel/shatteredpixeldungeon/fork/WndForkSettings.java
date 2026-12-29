@@ -288,10 +288,10 @@ public class WndForkSettings extends Window {
 	private static Image groupIcon( ForkSettings.Group g ){
 		switch (g){
 			case HEROES:    return Icons.get(Icons.TALENT);
-			case GEAR:      return new ItemSprite(ItemSpriteSheet.FORK_HALBERD);
-			case MAGIC:     return new ItemSprite(ItemSpriteSheet.FORK_BOOK_FIRE);
+			case GEAR:      return new ItemSprite(ForkItemSprites.FORK_HALBERD);
+			case MAGIC:     return new ItemSprite(ForkItemSprites.FORK_BOOK_FIRE);
 			case ITEMS:     return Icons.get(Icons.BACKPACK_LRG);
-			case ALLIES:    return new ItemSprite(ItemSpriteSheet.FORK_WHISTLE);
+			case ALLIES:    return new ItemSprite(ForkItemSprites.FORK_WHISTLE);
 			case SURVIVAL:  return new ItemSprite(ItemSpriteSheet.TORCH);
 			case ENEMIES:   return Icons.get(Icons.SKULL);
 			case FLOORS:    return Icons.get(Icons.STAIRS);

@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -52,7 +53,7 @@ import com.watabou.noosa.audio.Sample;
 public class CloakOfSheep extends DarkestArtifact {
 
 	{
-		image = ItemSpriteSheet.DARKEST_CLOAK_SHEEP;
+		image = ForkItemSprites.DARKEST_CLOAK_SHEEP;
 		levelCap = 5;
 		chargeCap = 3;
 		charge = chargeCap;

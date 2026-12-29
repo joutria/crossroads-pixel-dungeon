@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -134,7 +135,7 @@ public abstract class DragonPendant extends Item {
 	}
 
 	private static void askFuse( final Hero hero ){
-		GameScene.show(new WndOptions(new ItemSprite(ItemSpriteSheet.FORK_PENDANT_FIVE), Messages.titleCase(Messages.get(Five.class, "name")),
+		GameScene.show(new WndOptions(new ItemSprite(ForkItemSprites.FORK_PENDANT_FIVE), Messages.titleCase(Messages.get(Five.class, "name")),
 				Messages.get(DragonPendant.class, "fuse_ask"), Messages.get(DragonPendant.class, "fuse_yes"), Messages.get(DragonPendant.class, "fuse_no")){
 			@Override
 			protected void onSelect( int index ){
@@ -216,23 +217,23 @@ public abstract class DragonPendant extends Item {
 	}
 
 	public static class Fire extends DragonPendant {
-		{ image = ItemSpriteSheet.FORK_PENDANT_FIRE; }
+		{ image = ForkItemSprites.FORK_PENDANT_FIRE; }
 		@Override public Dragon.Kind kind(){ return Dragon.Kind.FIRE; }
 	}
 	public static class Water extends DragonPendant {
-		{ image = ItemSpriteSheet.FORK_PENDANT_WATER; }
+		{ image = ForkItemSprites.FORK_PENDANT_WATER; }
 		@Override public Dragon.Kind kind(){ return Dragon.Kind.WATER; }
 	}
 	public static class Poison extends DragonPendant {
-		{ image = ItemSpriteSheet.FORK_PENDANT_POISON; }
+		{ image = ForkItemSprites.FORK_PENDANT_POISON; }
 		@Override public Dragon.Kind kind(){ return Dragon.Kind.POISON; }
 	}
 	public static class Ice extends DragonPendant {
-		{ image = ItemSpriteSheet.FORK_PENDANT_ICE; }
+		{ image = ForkItemSprites.FORK_PENDANT_ICE; }
 		@Override public Dragon.Kind kind(){ return Dragon.Kind.ICE; }
 	}
 	public static class Shadow extends DragonPendant {
-		{ image = ItemSpriteSheet.FORK_PENDANT_SHADOW; }
+		{ image = ForkItemSprites.FORK_PENDANT_SHADOW; }
 		@Override public Dragon.Kind kind(){ return Dragon.Kind.SHADOW; }
 	}
 
@@ -247,7 +248,7 @@ public abstract class DragonPendant extends Item {
 		//from a save where it was a pendant: whether it was on is seen on the first turn
 		private boolean unsure = false;
 
-		{ image = ItemSpriteSheet.FORK_PENDANT_FIVE; }
+		{ image = ForkItemSprites.FORK_PENDANT_FIVE; }
 
 		@Override
 		public Kind kind(){

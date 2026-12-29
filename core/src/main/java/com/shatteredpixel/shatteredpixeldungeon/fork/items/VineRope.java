@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -56,7 +57,7 @@ public class VineRope extends Item {
 	public static final String AC_USE = "USE";
 
 	{
-		image = ItemSpriteSheet.FORK_VINE_ROPE;
+		image = ForkItemSprites.FORK_VINE_ROPE;
 		stackable = true;
 		defaultAction = AC_USE;
 		usesTargeting = true;

@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.living.weapons;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Crossbow;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
@@ -7,7 +8,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 public class HandCrossbow extends Crossbow {
 
 	{
-		image = ItemSpriteSheet.FORK_HAND_CROSSBOW;
+		image = ForkItemSprites.FORK_HAND_CROSSBOW;
 		tier = 3;
 	}
 

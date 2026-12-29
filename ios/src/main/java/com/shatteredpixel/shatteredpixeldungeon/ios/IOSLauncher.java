@@ -30,6 +30,7 @@ import com.badlogic.gdx.backends.iosrobovm.bindings.metalangle.MGLDrawableDepthF
 import com.badlogic.gdx.graphics.glutils.HdpiMode;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.CrossroadsGame;
 import com.shatteredpixel.shatteredpixeldungeon.services.news.News;
 import com.shatteredpixel.shatteredpixeldungeon.services.news.NewsImpl;
 import com.shatteredpixel.shatteredpixeldungeon.services.updates.UpdateImpl;
@@ -184,7 +185,7 @@ public class IOSLauncher extends IOSApplication.Delegate {
 		config.addIosDevice("SIMULATOR_64",     "x86_64", 460);
 		config.addIosDevice("SIMULATOR_ARM64",  "arm64", 460);
 
-		return new IOSApplication(new ShatteredPixelDungeon(new IOSPlatformSupport()), config);
+		return new IOSApplication(new CrossroadsGame(new IOSPlatformSupport()), config); //fork: SPD's game with the fork's watch, fork/CrossroadsGame
 	}
 
 	@Override

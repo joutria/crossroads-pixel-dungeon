@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
@@ -42,7 +43,7 @@ public class Brandistock extends MeleeWeapon {
 	private boolean retracted = false;
 
 	{
-		image = ItemSpriteSheet.FORK_BRANDISTOCK;
+		image = ForkItemSprites.FORK_BRANDISTOCK;
 		hitSound = Assets.Sounds.HIT_STAB;
 		hitSoundPitch = 1f;
 
@@ -54,7 +55,7 @@ public class Brandistock extends MeleeWeapon {
 		this.retracted = retracted;
 		DLY = retracted ? 0.75f : 1.25f;
 		RCH = retracted ? 1 : 2;
-		image = retracted ? ItemSpriteSheet.FORK_BRANDISTOCK_RETRACTED : ItemSpriteSheet.FORK_BRANDISTOCK;
+		image = retracted ? ForkItemSprites.FORK_BRANDISTOCK_RETRACTED : ForkItemSprites.FORK_BRANDISTOCK;
 	}
 
 	@Override

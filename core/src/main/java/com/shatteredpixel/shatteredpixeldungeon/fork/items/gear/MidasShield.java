@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.gear;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest.MidasSet;
@@ -34,7 +35,7 @@ import com.watabou.utils.Random;
 
 /** From Cursed Pixel Dungeon: what you defeat may leave gold. */
 public class MidasShield extends Shield {
-	{ image = ItemSpriteSheet.FORK_SHIELD_MIDAS; }
+	{ image = ForkItemSprites.FORK_SHIELD_MIDAS; }
 
 	@Override
 	public float effect( int lvl ){

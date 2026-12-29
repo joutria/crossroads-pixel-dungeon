@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -96,7 +97,7 @@ public class HandOfElder extends DarkestArtifact {
 	private ArrayList<Class<? extends FlavourBuff>> learned = new ArrayList<>();
 
 	{
-		image = ItemSpriteSheet.DARKEST_HAND_ELDER;
+		image = ForkItemSprites.DARKEST_HAND_ELDER;
 		levelCap = 10;
 		chargeCap = 3;
 		charge = chargeCap;

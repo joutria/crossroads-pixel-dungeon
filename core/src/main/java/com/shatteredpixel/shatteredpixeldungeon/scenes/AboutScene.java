@@ -21,11 +21,8 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.scenes;
 
-import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkCredits;
-import com.shatteredpixel.shatteredpixeldungeon.fork.ForkLinks;
-import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Flare;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ExitButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
@@ -68,66 +65,8 @@ public class AboutScene extends PixelScene {
 		Component content = list.content();
 		content.clear();
 
-		//*** fork: Crossroads Pixel Dungeon Credits ***
-
-		CreditsBlock fork = new CreditsBlock(true, Window.TITLE_COLOR,
-				"Crossroads Pixel Dungeon",
-				new Image(Assets.Custom.ICON_CROSSROADS),
-				Messages.get(ForkLinks.class, "about"),
-				Messages.get(ForkLinks.class, "code"),
-				ForkLinks.REPO);
-		fork.setRect((w - colWidth)/2f, insets.top + 6, colWidth, 0);
-		content.add(fork);
-
-		CreditsBlock license = new CreditsBlock(true, Window.TITLE_COLOR,
-				null,
-				null,
-				Messages.get(ForkCredits.class, "license"),
-				"gnu.org/licenses/gpl-3.0",
-				ForkCredits.LICENSE);
-		license.setRect(fork.left(), fork.bottom() + 6, colWidth, 0);
-		content.add(license);
-
-		CreditsBlock thanks = new CreditsBlock(true, Window.TITLE_COLOR,
-				Messages.get(ForkCredits.class, "thanks"),
-				null,
-				Messages.get(ForkCredits.class, "thanks_desc"),
-				null,
-				null);
-		thanks.setRect(fork.left(), license.bottom() + 8, colWidth, 0);
-		content.add(thanks);
-
-		CreditsBlock versions = new CreditsBlock(true, Window.TITLE_COLOR,
-				Messages.get(ForkCredits.class, "versions"),
-				null,
-				Messages.get(ForkCredits.class, "versions_desc"),
-				Messages.get(ForkCredits.class, "details"),
-				ForkCredits.DETAILS);
-		versions.setRect(fork.left(), thanks.bottom() + 8, colWidth, 0);
-		content.add(versions);
-
-		//two in each row, and each row under the tallest of the one before
-		float rowTop = versions.bottom() + 6, rowBottom = rowTop;
-		for (int i = 0; i < ForkCredits.VERSIONS.length; i++){
-			String[] v = ForkCredits.VERSIONS[i];
-			if (i % 2 == 0) rowTop = i == 0 ? rowTop : rowBottom + 6;
-			CreditsBlock version = new CreditsBlock(false, Window.TITLE_COLOR, v[0], null, v[1], v[2], v[3]);
-			version.setRect(fork.left() + (i % 2)*(colWidth/2f + 2), rowTop, colWidth/2f - 2, 0);
-			content.add(version);
-			rowBottom = Math.max(i % 2 == 0 ? 0 : rowBottom, version.bottom());
-		}
-
-		CreditsBlock nods = new CreditsBlock(true, Window.TITLE_COLOR,
-				null,
-				null,
-				Messages.get(ForkCredits.class, "nods"),
-				null,
-				null);
-		nods.setRect(fork.left(), rowBottom + 8, colWidth, 0);
-		content.add(nods);
-
-		//everything below starts under the fork's block
-		final float top = nods.bottom() + 4;
+		//*** fork: Crossroads Pixel Dungeon Credits, in fork/ForkCredits. Everything below starts under them ***
+		final float top = ForkCredits.addCredits(content, (w - colWidth)/2f, insets.top + 6, colWidth, CreditsBlock::new);
 
 		//*** Shattered Pixel Dungeon Credits ***
 

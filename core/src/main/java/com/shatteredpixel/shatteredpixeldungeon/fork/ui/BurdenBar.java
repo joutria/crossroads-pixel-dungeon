@@ -106,4 +106,27 @@ public class BurdenBar extends Button {
 	protected String hoverText() {
 		return Messages.titleCase(Messages.get(BurdenBar.class, "title"));
 	}
+
+	//The line on an inventory slot that weighs the hero down, made when needed. Used to be written inside InventorySlot.
+	//Returns the line, null while it isn't needed
+	public static com.watabou.noosa.ColorBlock slotLine( com.shatteredpixel.shatteredpixeldungeon.ui.InventorySlot slot,
+														 com.watabou.noosa.ColorBlock line, int tier ){
+		if (tier > 0 && line == null){
+			line = new com.watabou.noosa.ColorBlock( 1, 1, 0xFFFFFFFF );
+			slot.add( line );
+			layoutSlotLine( slot, line );
+		}
+		if (line != null){
+			line.visible = tier > 0;
+			line.hardlight( com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi.loadColor( tier ) );
+		}
+		return line;
+	}
+
+	public static void layoutSlotLine( com.shatteredpixel.shatteredpixeldungeon.ui.InventorySlot slot, com.watabou.noosa.ColorBlock line ){
+		if (line == null) return;
+		line.size(slot.width(), 1);
+		line.x = slot.left();
+		line.y = slot.top();
+	}
 }

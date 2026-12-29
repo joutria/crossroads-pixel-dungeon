@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.alchemy;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.fork.fate.Fish;
@@ -17,7 +18,7 @@ public class SpeciesTreat extends Fish {
 	private Pet.Form shape = Pet.Form.CRAB;
 
 	{
-		image = ItemSpriteSheet.FORK_TREAT_CRAB;
+		image = ForkItemSprites.FORK_TREAT_CRAB;
 		defaultAction = AC_FEED;
 	}
 
@@ -30,10 +31,10 @@ public class SpeciesTreat extends Fish {
 	private void shape( Pet.Form form ){
 		shape = form;
 		switch (form){
-			case BAT:        image = ItemSpriteSheet.FORK_TREAT_BAT; break;
-			case SALAMANDER: image = ItemSpriteSheet.FORK_TREAT_SALAMANDER; break;
-			case SPIDER:     image = ItemSpriteSheet.FORK_TREAT_SPIDER; break;
-			default:         image = ItemSpriteSheet.FORK_TREAT_CRAB;
+			case BAT:        image = ForkItemSprites.FORK_TREAT_BAT; break;
+			case SALAMANDER: image = ForkItemSprites.FORK_TREAT_SALAMANDER; break;
+			case SPIDER:     image = ForkItemSprites.FORK_TREAT_SPIDER; break;
+			default:         image = ForkItemSprites.FORK_TREAT_CRAB;
 		}
 	}
 

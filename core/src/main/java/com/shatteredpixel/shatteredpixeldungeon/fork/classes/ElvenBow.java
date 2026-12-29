@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Skins;
@@ -33,14 +34,14 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 public class ElvenBow extends SpiritBow {
 
 	{
-		image = ItemSpriteSheet.FORK_ELVEN_BOW;
+		image = ForkItemSprites.FORK_ELVEN_BOW;
 	}
 
 	//the workshop's elf shoots candy canes
 	@Override
 	public SpiritArrow knockArrow(){
 		SpiritArrow arrow = super.knockArrow();
-		if (Skins.worn(HeroClass.ELF) != null) arrow.image = ItemSpriteSheet.WORKSHOP_CANE;
+		if (Skins.worn(HeroClass.ELF) != null) arrow.image = ForkItemSprites.WORKSHOP_CANE;
 		return arrow;
 	}
 }

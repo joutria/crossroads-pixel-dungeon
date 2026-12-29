@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.windows;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
@@ -310,7 +311,7 @@ public class WndJournal extends WndTabbed {
 				ItemSpriteSheet.MISSILE_HOLDER,
 				ItemSpriteSheet.ELIXIR_HOLDER,
 				ItemSpriteSheet.SPELL_HOLDER,
-				ItemSpriteSheet.FORK_FISHER_STEW //fork
+				ForkItemSprites.FORK_FISHER_STEW //fork
 		};
 		
 		public static int currentPageIdx   = 0;

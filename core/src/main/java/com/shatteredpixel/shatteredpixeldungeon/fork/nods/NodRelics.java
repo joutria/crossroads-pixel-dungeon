@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.nods;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -111,7 +112,7 @@ public class NodRelics {
 		public static final float HEALTH = 0.12f, SHIELD = 0.03f;
 		static final int EVERY = 5;
 
-		{ image = ItemSpriteSheet.NOD_DONGFUS; }
+		{ image = ForkItemSprites.NOD_DONGFUS; }
 
 		@Override
 		public String state(){
@@ -140,7 +141,7 @@ public class NodRelics {
 
 		private int strands = 0;
 
-		{ image = ItemSpriteSheet.NOD_ROPE; }
+		{ image = ForkItemSprites.NOD_ROPE; }
 
 		int strands(){
 			return strands;
@@ -208,9 +209,9 @@ public class NodRelics {
 		@Override
 		public int image(){
 			switch (Integer.bitCount(strands)){
-				case 3:  return ItemSpriteSheet.NOD_ROPE + 2;
-				case 2:  return ItemSpriteSheet.NOD_ROPE + 1;
-				default: return ItemSpriteSheet.NOD_ROPE;
+				case 3:  return ForkItemSprites.NOD_ROPE + 2;
+				case 2:  return ForkItemSprites.NOD_ROPE + 1;
+				default: return ForkItemSprites.NOD_ROPE;
 			}
 		}
 
@@ -253,7 +254,7 @@ public class NodRelics {
 
 		private int pieces = 1;
 
-		{ image = ItemSpriteSheet.NOD_CACAO; }
+		{ image = ForkItemSprites.NOD_CACAO; }
 
 		int pieces(){
 			return pieces;
@@ -325,7 +326,7 @@ public class NodRelics {
 
 		@Override
 		public int image(){
-			return pieces >= ALL ? ItemSpriteSheet.NOD_CACAO_GOLD : ItemSpriteSheet.NOD_CACAO;
+			return pieces >= ALL ? ForkItemSprites.NOD_CACAO_GOLD : ForkItemSprites.NOD_CACAO;
 		}
 
 		@Override
@@ -500,7 +501,7 @@ public class NodRelics {
 
 		private static int actions = 0;
 
-		{ image = ItemSpriteSheet.NOD_OCHRE; }
+		{ image = ForkItemSprites.NOD_OCHRE; }
 
 		@Override
 		public String state(){

@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Bless;
@@ -41,7 +42,7 @@ import com.watabou.noosa.audio.Sample;
 public class ModRemains {
 
 	public static class BrokenHorn extends RemainsItem {
-		{ image = ItemSpriteSheet.FORK_REMAINS_HORN; }
+		{ image = ForkItemSprites.FORK_REMAINS_HORN; }
 		@Override
 		protected void doEffect( Hero hero ){
 			for (Char ch : ModClasses.enemiesNear(hero.pos, 5)){
@@ -52,7 +53,7 @@ public class ModRemains {
 	}
 
 	public static class EmptyVial extends RemainsItem {
-		{ image = ItemSpriteSheet.FORK_REMAINS_VIAL; }
+		{ image = ForkItemSprites.FORK_REMAINS_VIAL; }
 		@Override
 		protected void doEffect( Hero hero ){
 			PotionOfHealing.cure(hero);
@@ -62,7 +63,7 @@ public class ModRemains {
 	}
 
 	public static class DimRelic extends RemainsItem {
-		{ image = ItemSpriteSheet.FORK_REMAINS_RELIC; }
+		{ image = ForkItemSprites.FORK_REMAINS_RELIC; }
 		@Override
 		protected void doEffect( Hero hero ){
 			Buff.prolong(hero, Bless.class, 20f);
@@ -71,7 +72,7 @@ public class ModRemains {
 	}
 
 	public static class TornPages extends RemainsItem {
-		{ image = ItemSpriteSheet.FORK_REMAINS_BOOK; }
+		{ image = ForkItemSprites.FORK_REMAINS_BOOK; }
 		@Override
 		protected void doEffect( Hero hero ){
 			ModClasses.callAllies(hero, Summon.RAT, 2, 30, 0);
@@ -80,7 +81,7 @@ public class ModRemains {
 	}
 
 	public static class ChippedCrown extends RemainsItem {
-		{ image = ItemSpriteSheet.FORK_ROYAL_CROWN; }
+		{ image = ForkItemSprites.FORK_ROYAL_CROWN; }
 		@Override
 		protected void doEffect( Hero hero ){
 			ModClasses.callAllies(hero, Summon.RAT, 3, 30, 0);
@@ -89,7 +90,7 @@ public class ModRemains {
 	}
 
 	public static class StoppedWatch extends RemainsItem {
-		{ image = ItemSpriteSheet.FORK_REMAINS_WATCH; }
+		{ image = ForkItemSprites.FORK_REMAINS_WATCH; }
 		@Override
 		protected void doEffect( Hero hero ){
 			for (Char ch : ModClasses.enemiesNear(hero.pos, 5)) Hours.slow(ch, 8f);

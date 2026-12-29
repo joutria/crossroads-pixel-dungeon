@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -40,7 +41,7 @@ import com.watabou.utils.Random;
 public class DemolitionBomb extends Bomb {
 
 	{
-		image = ItemSpriteSheet.FORK_BOMB_DEMOLITION;
+		image = ForkItemSprites.FORK_BOMB_DEMOLITION;
 	}
 
 	@Override

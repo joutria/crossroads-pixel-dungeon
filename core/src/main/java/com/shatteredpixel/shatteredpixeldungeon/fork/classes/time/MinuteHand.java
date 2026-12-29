@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes.time;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -46,7 +47,7 @@ public class MinuteHand extends MeleeWeapon {
 	public static final String AC_WIND = "TIME_WIND";
 
 	{
-		image = ItemSpriteSheet.FORK_MINUTE_HAND;
+		image = ForkItemSprites.FORK_MINUTE_HAND;
 		hitSound = Assets.Sounds.HIT_SLASH;
 		hitSoundPitch = 0.9f;
 		tier = 1;
@@ -57,7 +58,7 @@ public class MinuteHand extends MeleeWeapon {
 	//it lights up when the next blow is a tock. Hours refreshes the slots each time that changes
 	@Override
 	public int image(){
-		return Hours.showsTock(Dungeon.hero) ? ItemSpriteSheet.FORK_MINUTE_HAND_TOCK : super.image();
+		return Hours.showsTock(Dungeon.hero) ? ForkItemSprites.FORK_MINUTE_HAND_TOCK : super.image();
 	}
 
 	private void grow(){

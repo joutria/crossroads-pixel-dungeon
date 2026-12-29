@@ -95,19 +95,19 @@ public class ForkChanges {
 
 		add(changes, Icons.STAIRS.get(), "regions");
 		add(changes, Icons.STAIRS_CHASM.get(), "zones");
-		add(changes, new ItemSprite(ItemSpriteSheet.FORK_GRIMOIRE), "classes");
-		add(changes, new ItemSprite(ItemSpriteSheet.FORK_ROYAL_CROWN), "mods");
+		add(changes, new ItemSprite(ForkItemSprites.FORK_GRIMOIRE), "classes");
+		add(changes, new ItemSprite(ForkItemSprites.FORK_ROYAL_CROWN), "mods");
 		add(changes, Icons.TALENT.get(), "styles");
 		add(changes, Icons.STAIRS_SECRETS.get(), "abyss");
-		add(changes, new ItemSprite(ItemSpriteSheet.FORK_WHISTLE), "allies");
+		add(changes, new ItemSprite(ForkItemSprites.FORK_WHISTLE), "allies");
 		add(changes, new ItemSprite(ItemSpriteSheet.AMULET), "story");
-		add(changes, new ItemSprite(ItemSpriteSheet.FORK_RELIC), "npcs");
-		add(changes, new ItemSprite(ItemSpriteSheet.WAND_BLINK), "items");
-		add(changes, new ItemSprite(ItemSpriteSheet.FORK_GEM_RUBY), "gems");
-		add(changes, new ItemSprite(ItemSpriteSheet.FORK_BOOK_FIRE), "crossmods");
+		add(changes, new ItemSprite(ForkItemSprites.FORK_RELIC), "npcs");
+		add(changes, new ItemSprite(ForkItemSprites.WAND_BLINK), "items");
+		add(changes, new ItemSprite(ForkItemSprites.FORK_GEM_RUBY), "gems");
+		add(changes, new ItemSprite(ForkItemSprites.FORK_BOOK_FIRE), "crossmods");
 		add(changes, Icons.SKULL.get(), "enemies");
 		add(changes, Icons.COMPASS.get(), "living");
-		add(changes, new ItemSprite(ItemSpriteSheet.FORK_FISHING_ROD), "fate");
+		add(changes, new ItemSprite(ForkItemSprites.FORK_FISHING_ROD), "fate");
 		add(changes, Icons.DISPLAY_PORT.get(), "interface");
 	}
 
@@ -194,7 +194,7 @@ public class ForkChanges {
 
 	private static ArrayList<String> lines(){
 		ArrayList<String> lines = new ArrayList<>();
-		for (String line : Gdx.files.internal(Assets.Custom.PATCH_NOTES).readString("UTF-8").split("\\r?\\n")){
+		for (String line : Gdx.files.internal(ForkAssets.Custom.PATCH_NOTES).readString("UTF-8").split("\\r?\\n")){
 			line = line.trim();
 			if (!line.isEmpty() && !line.startsWith("#")) lines.add(line);
 		}
@@ -214,12 +214,21 @@ public class ForkChanges {
 		}
 	}
 
-	//"ICON <name in Icons>" or "ITEM <name in ItemSpriteSheet>"
+	//the picture of an item by its name: ours are in ForkItemSprites, SPD's in ItemSpriteSheet
+	public static int itemImage( String name ) throws ReflectiveOperationException {
+		try {
+			return ForkItemSprites.class.getField(name).getInt(null);
+		} catch (NoSuchFieldException e){
+			return ItemSpriteSheet.class.getField(name).getInt(null);
+		}
+	}
+
+	//"ICON <name in Icons>" or "ITEM <name in ForkItemSprites or ItemSpriteSheet>"
 	private static Image icon( String name ){
 		try {
 			String[] parts = name.split(" ");
 			if (parts[0].equals("ITEM")){
-				return new ItemSprite( ItemSpriteSheet.class.getField(parts[1]).getInt(null) );
+				return new ItemSprite( itemImage(parts[1]) );
 			}
 			return Icons.valueOf(parts[1]).get();
 		} catch (Exception e){

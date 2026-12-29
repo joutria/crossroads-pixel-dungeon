@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.wands;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -110,7 +111,7 @@ public class CursedWands {
 	/** Burns what it hits and leaves a puddle that eats at enemies. */
 	public static class WandOfAcid extends DamageWand {
 		{
-			image = ItemSpriteSheet.FORK_WAND_ACID;
+			image = ForkItemSprites.FORK_WAND_ACID;
 			collisionProperties = Ballistica.STOP_TARGET | Ballistica.STOP_SOLID;
 		}
 
@@ -229,7 +230,7 @@ public class CursedWands {
 
 	/** Part of the damage comes back as health. */
 	public static class WandOfLifeDrain extends DamageWand {
-		{ image = ItemSpriteSheet.FORK_WAND_LIFE_DRAIN; }
+		{ image = ForkItemSprites.FORK_WAND_LIFE_DRAIN; }
 
 		@Override public int min( int lvl ){ return 2 + lvl; }
 		@Override public int max( int lvl ){ return 7 + 4 * lvl; }
@@ -284,7 +285,7 @@ public class CursedWands {
 
 	/** Ties you to an enemy, who then suffers half of what hurts you; or mends an ally. */
 	public static class WandOfBonds extends DamageWand {
-		{ image = ItemSpriteSheet.FORK_WAND_BINDING; }
+		{ image = ForkItemSprites.FORK_WAND_BINDING; }
 
 		@Override public int min( int lvl ){ return 1 + lvl; }
 		@Override public int max( int lvl ){ return 4 + 3 * lvl; }
@@ -391,7 +392,7 @@ public class CursedWands {
 
 	/** Leaves its target charged; every bolt also jumps between charged enemies. */
 	public static class WandOfVoltage extends DamageWand {
-		{ image = ItemSpriteSheet.FORK_WAND_VOLTAGE; }
+		{ image = ForkItemSprites.FORK_WAND_VOLTAGE; }
 
 		@Override public int min( int lvl ){ return 2 + lvl; }
 		@Override public int max( int lvl ){ return 7 + 4 * lvl; }
@@ -459,7 +460,7 @@ public class CursedWands {
 	/** Plants a vine that lashes at enemies near it. */
 	public static class WandOfThornvine extends Wand {
 		{
-			image = ItemSpriteSheet.FORK_WAND_THORNVINE;
+			image = ForkItemSprites.FORK_WAND_THORNVINE;
 			collisionProperties = Ballistica.STOP_TARGET | Ballistica.STOP_SOLID | Ballistica.STOP_CHARS;
 		}
 
@@ -634,7 +635,7 @@ public class CursedWands {
 
 		private Wand spell;
 
-		{ image = ItemSpriteSheet.FORK_WAND_CHAOS; }
+		{ image = ForkItemSprites.FORK_WAND_CHAOS; }
 
 		//Wand.zapper asks for this right before it aims, so the spell is picked here
 		@Override

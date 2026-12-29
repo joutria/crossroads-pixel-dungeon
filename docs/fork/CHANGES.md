@@ -11,6 +11,11 @@ Base: SPD v4.0.4
   Its only hook in the game is `Random.fixed`, never set while playing.
 - `tools/sync-upstream.sh` and `docs/fork/UPDATING.md` for merging new SPD releases.
   `tools/fork/resolve_merge.py` settles the harmless conflicts of a merge and reports what it did.
+- Our code lives in our own files and SPD's files only call it (Dec 28 2026): item picture numbers in
+  `fork/ForkItemSprites`, asset paths in `fork/ForkAssets`, the launchers start `fork/CrossroadsGame`, and what used to
+  be written inside an SPD file sits beside our system or in `fork/spd/<SpdFile>Fork.java`.
+  `tools/fork/spd_footprint.py` (checks workflow) fails on a block of more than 3 lines of ours in an SPD file, except
+  those `tools/fork/spd-footprint.txt` explains (enum values, fixes to SPD's code, fields SPD's objects must keep).
 
 ## Name, logo and main menu
 - The game is "Crossroads Pixel Dungeon" (`appName` in `build.gradle`). What must **not** change: the Android

@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
@@ -39,7 +40,7 @@ import com.watabou.utils.PathFinder;
 public class ShockBomb extends Bomb {
 
 	{
-		image = ItemSpriteSheet.FORK_BOMB_SHOCK;
+		image = ForkItemSprites.FORK_BOMB_SHOCK;
 	}
 
 	@Override

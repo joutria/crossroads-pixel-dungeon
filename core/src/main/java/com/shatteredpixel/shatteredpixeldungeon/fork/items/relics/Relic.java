@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.relics;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -59,7 +60,7 @@ public class Relic extends Item {
 	public static final float DROP_CHANCE = 0.02f;
 
 	{
-		image = ItemSpriteSheet.FORK_RELIC;
+		image = ForkItemSprites.FORK_RELIC;
 		stackable = true;
 		defaultAction = AC_THROW;
 	}

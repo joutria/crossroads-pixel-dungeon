@@ -24,12 +24,13 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.gear;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
 /** The most armor of all helmets. */
 public class GuardHelm extends Helmet {
 	{
-		image = ItemSpriteSheet.FORK_HELM_GUARD;
+		image = ForkItemSprites.FORK_HELM_GUARD;
 	}
 
 	@Override

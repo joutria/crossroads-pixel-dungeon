@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.ui;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ui.TalentButtonRows;
 
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -307,26 +308,16 @@ public class TalentsPane extends ScrollPane {
 				random.setRect(width - 16, y-2, 16, 14);
 			}
 
-			//fork: in rows if they don't fit side by side, the fork has more classes to pick from
-			int perRow = buttons.size();
-			if (width >= TalentButton.WIDTH && perRow*TalentButton.WIDTH > width){
-				int rows = (int)Math.ceil(perRow / (float)(int)(width/TalentButton.WIDTH));
-				perRow = (int)Math.ceil(perRow / (float)rows);
-			}
-			float rowTop = title.bottom() + 4;
-			for (int first = 0; first < buttons.size(); first += perRow){
-				int inRow = Math.min(perRow, buttons.size() - first);
-				float gap = (width - inRow*TalentButton.WIDTH)/(inRow+1);
-				left = x + gap;
-				for (TalentButton btn : buttons.subList(first, first + inRow)){
-					btn.setPos(left, rowTop);
-					PixelScene.align(btn);
-					left += btn.width() + gap;
-				}
-				rowTop += TalentButton.HEIGHT + 2;
+			float gap = (width - buttons.size()*TalentButton.WIDTH)/(buttons.size()+1);
+			left = x + gap;
+			for (TalentButton btn : buttons){
+				btn.setPos(left, title.bottom() + 4);
+				PixelScene.align(btn);
+				left += btn.width() + gap;
 			}
 
-			height = buttons.get(buttons.size()-1).bottom() - y;
+			height = buttons.get(0).bottom() - y;
+			height = TalentButtonRows.place(buttons, x, width, title.bottom() + 4) - y; //fork: in rows if they don't fit side by side
 
 		}
 

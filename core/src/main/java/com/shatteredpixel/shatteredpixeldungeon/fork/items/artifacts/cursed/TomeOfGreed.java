@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.cursed;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -47,7 +48,7 @@ import com.watabou.utils.Random;
 /** From Cursed Pixel Dungeon: put a price on an enemy's head, paid when it falls. */
 public class TomeOfGreed extends DarkestArtifact {
 	{
-		image = ItemSpriteSheet.FORK_TOME_GREED;
+		image = ForkItemSprites.FORK_TOME_GREED;
 		levelCap = 10;
 		charge = 1;
 		chargeCap = 1;

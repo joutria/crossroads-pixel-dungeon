@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.ui;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ui.RecipeFill;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -234,26 +235,7 @@ public class QuickRecipe extends Component {
 		width += padding;
 	}
 	
-	//fork
-	private void tapped( Item item ){
-		if (fillable) fillPot();
-		else ShatteredPixelDungeon.scene().addToFront(new WndInfoItem(item));
-	}
-
-	private void fillPot(){
-		//find the window this is inside of and close it
-		Group parent = this.parent;
-		while (parent != null){
-			if (parent instanceof Window){
-				((Window) parent).hide();
-				break;
-			} else {
-				parent = parent.parent;
-			}
-		}
-
-		((AlchemyScene)ShatteredPixelDungeon.scene()).fill(ingredients);
-	}
+	private void tapped( Item item ){ RecipeFill.tapped(this, fillable, item, ingredients); } //fork: at a pot, fills it
 
 	//used to ensure that un-IDed items are not spoiled
 	private void anonymize(Item item){

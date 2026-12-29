@@ -24,12 +24,13 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.gear;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
 /** Allies hit harder. */
 public class DwarvenCrown extends Helmet {
 	{
-		image = ItemSpriteSheet.FORK_HELM_CROWN;
+		image = ForkItemSprites.FORK_HELM_CROWN;
 	}
 
 	@Override

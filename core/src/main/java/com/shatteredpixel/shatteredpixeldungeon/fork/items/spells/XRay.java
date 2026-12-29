@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.spells;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Awareness;
@@ -45,7 +46,7 @@ import com.watabou.utils.PathFinder;
 public class XRay extends Spell {
 
 	{
-		image = ItemSpriteSheet.FORK_XRAY;
+		image = ForkItemSprites.FORK_XRAY;
 		usesTargeting = false;
 	}
 

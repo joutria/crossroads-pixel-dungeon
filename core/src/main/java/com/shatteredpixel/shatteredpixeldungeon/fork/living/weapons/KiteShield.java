@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.living.weapons;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RoundShield;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
@@ -8,7 +9,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 public class KiteShield extends RoundShield {
 
 	{
-		image = ItemSpriteSheet.FORK_KITE_SHIELD;
+		image = ForkItemSprites.FORK_KITE_SHIELD;
 		tier = 4;
 	}
 

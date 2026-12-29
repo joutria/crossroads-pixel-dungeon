@@ -23,6 +23,7 @@
  */
 package com.shatteredpixel.shatteredpixeldungeon.fork.seasons;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -102,7 +103,7 @@ public class WorldItems {
 		static final float FEAR = 8f;
 
 		{
-			image = ItemSpriteSheet.SEASON_BEANS;
+			image = ForkItemSprites.SEASON_BEANS;
 			usesTargeting = true;
 		}
 
@@ -132,7 +133,7 @@ public class WorldItems {
 
 		static final float FOOD = 75f, BLESSED = 20f;
 
-		{ image = ItemSpriteSheet.SEASON_COOKIES; }
+		{ image = ForkItemSprites.SEASON_COOKIES; }
 
 		@Override
 		protected void use( Hero hero ){
@@ -150,7 +151,7 @@ public class WorldItems {
 
 		static final float BLESSED = 30f;
 
-		{ image = ItemSpriteSheet.SEASON_SPROUTS; }
+		{ image = ForkItemSprites.SEASON_SPROUTS; }
 
 		static int water( int pos ){
 			for (int i : PathFinder.NEIGHBOURS9) if (Dungeon.level.insideMap(pos + i) && Dungeon.level.water[pos + i]) return pos + i;
@@ -194,7 +195,7 @@ public class WorldItems {
 		private static final int[] COLORS = { 0xE67FAE, 0xF2C94C, 0x39B7B0, 0x8E44AD, 0x6CC070 };
 
 		{
-			image = ItemSpriteSheet.SEASON_POWDER;
+			image = ForkItemSprites.SEASON_POWDER;
 			usesTargeting = true;
 		}
 
@@ -228,7 +229,7 @@ public class WorldItems {
 
 		static final int RADIUS = 2;
 
-		{ image = ItemSpriteSheet.SEASON_WATER; }
+		{ image = ForkItemSprites.SEASON_WATER; }
 
 		@Override
 		protected void use( Hero hero ){
@@ -264,7 +265,7 @@ public class WorldItems {
 		static final int SLEEP = 5;
 		static final float VISION = 40f;
 
-		{ image = ItemSpriteSheet.SEASON_FLOWERS; }
+		{ image = ForkItemSprites.SEASON_FLOWERS; }
 
 		@Override
 		protected void use( Hero hero ){
@@ -288,7 +289,7 @@ public class WorldItems {
 
 		static final int RADIUS = 14;
 
-		{ image = ItemSpriteSheet.SEASON_KITE; }
+		{ image = ForkItemSprites.SEASON_KITE; }
 
 		@Override
 		protected void use( Hero hero ){
@@ -307,7 +308,7 @@ public class WorldItems {
 
 		static final float BLESSED = 30f;
 
-		{ image = ItemSpriteSheet.SEASON_DAISIES; }
+		{ image = ForkItemSprites.SEASON_DAISIES; }
 
 		@Override
 		protected void use( Hero hero ){
@@ -354,7 +355,7 @@ public class WorldItems {
 	/** Mid-Autumn: cut in as many pieces as there are people. */
 	public static class Mooncake extends SeasonItems.Festive {
 
-		{ image = ItemSpriteSheet.SEASON_MOONCAKE; }
+		{ image = ForkItemSprites.SEASON_MOONCAKE; }
 
 		@Override
 		protected void use( Hero hero ){
@@ -373,7 +374,7 @@ public class WorldItems {
 		static final int RADIUS = 8;
 		static final float LIGHT = 60f;
 
-		{ image = ItemSpriteSheet.SEASON_LAMP; }
+		{ image = ForkItemSprites.SEASON_LAMP; }
 
 		@Override
 		protected void use( Hero hero ){
@@ -400,7 +401,7 @@ public class WorldItems {
 	/** Day of the Dead: a path of petals so that nobody gets lost. */
 	public static class Petals extends SeasonItems.Festive {
 
-		{ image = ItemSpriteSheet.SEASON_PETALS; }
+		{ image = ForkItemSprites.SEASON_PETALS; }
 
 		//cells from the hero to the stairs down, through closed and hidden doors; null if there are none
 		static ArrayList<Integer> path( Level l, int from ){
@@ -457,7 +458,7 @@ public class WorldItems {
 		static final int NUN = 0, GIMEL = 1, HEI = 2, SHIN = 3;
 		private static final String[] LETTERS = { "nun", "gimel", "hei", "shin" };
 
-		{ image = ItemSpriteSheet.SEASON_TOP; }
+		{ image = ForkItemSprites.SEASON_TOP; }
 
 		static int pot(){
 			return 40 + 20 * Dungeon.scalingDepth();

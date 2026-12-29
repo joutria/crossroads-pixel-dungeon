@@ -24,12 +24,13 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.gear;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
 /** The most armor of all shields. */
 public class BracedShield extends Shield {
 	{
-		image = ItemSpriteSheet.FORK_SHIELD_BRACED;
+		image = ForkItemSprites.FORK_SHIELD_BRACED;
 	}
 
 	@Override

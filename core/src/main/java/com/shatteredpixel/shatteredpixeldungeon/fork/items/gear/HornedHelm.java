@@ -24,12 +24,13 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.gear;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
 /** More damage while badly hurt. */
 public class HornedHelm extends Helmet {
 	{
-		image = ItemSpriteSheet.FORK_HELM_HORNED;
+		image = ForkItemSprites.FORK_HELM_HORNED;
 	}
 
 	@Override

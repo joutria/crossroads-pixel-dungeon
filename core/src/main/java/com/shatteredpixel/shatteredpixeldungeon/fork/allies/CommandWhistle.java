@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.allies;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.fork.fx.ForkFx;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -51,7 +52,7 @@ import java.util.ArrayList;
 public class CommandWhistle extends Skill {
 
 	{
-		image = ItemSpriteSheet.FORK_WHISTLE;
+		image = ForkItemSprites.FORK_WHISTLE;
 	}
 
 	@Override
@@ -82,7 +83,7 @@ public class CommandWhistle extends Skill {
 			super();
 			this.allies = allies;
 
-			IconTitle title = new IconTitle(new ItemSprite(ItemSpriteSheet.FORK_WHISTLE), Messages.get(CommandWhistle.class, "wnd_title"));
+			IconTitle title = new IconTitle(new ItemSprite(ForkItemSprites.FORK_WHISTLE), Messages.get(CommandWhistle.class, "wnd_title"));
 			title.setRect(0, 0, WndAllyOrders.WIDTH, 0);
 			add(title);
 

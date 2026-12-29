@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.relics;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -53,7 +54,7 @@ public class BrokenShackle extends Item {
 	public static final String AC_FORGE = "FORGE";
 
 	{
-		image = ItemSpriteSheet.FORK_CHAIN;
+		image = ForkItemSprites.FORK_CHAIN;
 		unique = true;
 		defaultAction = AC_FORGE;
 	}

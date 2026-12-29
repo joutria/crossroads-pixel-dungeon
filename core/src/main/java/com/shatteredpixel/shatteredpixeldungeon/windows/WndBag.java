@@ -20,7 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.windows;
-import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ui.BagGrid;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -126,10 +126,9 @@ public class WndBag extends WndTabbed {
 			}
 		}
 
-		//fork: as many columns as it takes for the slots to be as big as possible on this screen
-		fitSlots();
-		windowWidth = slotWidth * nCols + SLOT_MARGIN * (nCols - 1);
-		windowHeight = gridTop() + slotHeight * nRows + SLOT_MARGIN * (nRows - 1);
+		//fork: as many columns as it takes for the slots to be as big as possible on this screen (fork/ui/BagGrid)
+		int[] fit = BagGrid.fit(new int[]{nCols, nRows, slotWidth, slotHeight}, SLOT_WIDTH_L, SLOT_WIDTH_P, SLOT_HEIGHT_L, SLOT_HEIGHT_P, COLS_L, COLS_P, SLOT_MARGIN, chrome.marginHor(), chrome.marginVer() + tabHeight(), gridTop());
+		nCols = fit[0]; nRows = fit[1]; slotWidth = fit[2]; slotHeight = fit[3]; windowWidth = fit[4]; windowHeight = fit[5];
 
 		placeTitle( bag, windowWidth );
 		ForkUi.addLoadBar(this, windowWidth, gridTop()); //fork: how loaded the hero is
@@ -154,36 +153,7 @@ public class WndBag extends WndTabbed {
 		layoutTabs();
 	}
 
-	//fork: room for the load bar, under the title
-	private static int gridTop(){
-		return TITLE_HEIGHT + ForkUi.loadBarHeight();
-	}
-
-	//fork: picks columns, rows and slot size. The same for every bag, so that the window doesn't change between tabs
-	private void fitSlots(){
-		boolean land = PixelScene.landscape();
-		boolean gear = ForkUi.gearSlots();
-		//more items than slots happen when the bigger backpack is switched off during a run
-		int slots = 5 + (gear ? 2 : 0) + Math.max(20 + ForkHooks.extraBackpackSlots(),
-				ForkUi.mostBagSlots());
-		int maxWidth = land ? SLOT_WIDTH_L : SLOT_WIDTH_P;
-		int maxHeight = land ? SLOT_HEIGHT_L : SLOT_HEIGHT_P;
-		//a wide screen fits all the worn items in one row
-		int from = land ? (gear ? 7 : COLS_L) : COLS_P;
-		int best = 0;
-		for (int cols = from; cols <= (land ? 12 : 7); cols++){
-			int rows = (slots + cols - 1) / cols;
-			int w = Math.min(maxWidth, (PixelScene.uiCamera.width - chrome.marginHor() - SLOT_MARGIN * (cols - 1)) / cols);
-			int h = Math.min(maxHeight, (PixelScene.uiCamera.height - chrome.marginVer() - tabHeight() - gridTop() - SLOT_MARGIN * (rows - 1)) / rows);
-			if (Math.min(w, h) > best){
-				best = Math.min(w, h);
-				nCols = cols;
-				nRows = rows;
-				slotWidth = w;
-				slotHeight = h;
-			}
-		}
-	}
+	private static int gridTop(){ return BagGrid.gridTop(TITLE_HEIGHT); } //fork: room for the load bar, under the title
 
 	public ItemSelector getSelector() {
 		return selector;
@@ -295,11 +265,7 @@ public class WndBag extends WndTabbed {
 
 		int equipped = 5;
 
-		if (ForkUi.gearSlots()){ //fork: helmet and shield slots
-			placeItem( stuff.helmet != null ? stuff.helmet : new Placeholder( ItemSpriteSheet.FORK_HELMET_HOLDER ) );
-			placeItem( stuff.shield != null ? stuff.shield : new Placeholder( ItemSpriteSheet.FORK_SHIELD_HOLDER ) );
-			equipped += 2;
-		}
+		equipped += BagGrid.placeGear(stuff, this::placeItem); //fork: helmet and shield slots
 
 		bagIndex = container == stuff.backpack ? 0 : -1; //fork
 

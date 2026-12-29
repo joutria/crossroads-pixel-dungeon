@@ -24,11 +24,12 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.gear;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
 /** From Cursed Pixel Dungeon: hardly any armor, but it parries more often and answers harder. */
 public class ParryingDagger extends Shield {
-	{ image = ItemSpriteSheet.FORK_PARRYING_DAGGER; }
+	{ image = ForkItemSprites.FORK_PARRYING_DAGGER; }
 
 	@Override
 	public int DRMax( int lvl ){

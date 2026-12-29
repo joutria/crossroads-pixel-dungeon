@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.alchemy;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -33,7 +34,7 @@ public class ForkFoods {
 		public static final int CALM = 30;
 
 		{
-			image = ItemSpriteSheet.FORK_FISHER_STEW;
+			image = ForkItemSprites.FORK_FISHER_STEW;
 			energy = 300f;
 		}
 
@@ -59,7 +60,7 @@ public class ForkFoods {
 		public static final int CALM = 40, RANGE = 8;
 
 		{
-			image = ItemSpriteSheet.FORK_CAMP_FEAST;
+			image = ForkItemSprites.FORK_CAMP_FEAST;
 			energy = 600f;
 		}
 
@@ -91,7 +92,7 @@ public class ForkFoods {
 		public static final int CALM = 60;
 
 		{
-			image = ItemSpriteSheet.FORK_CALM_TEA;
+			image = ForkItemSprites.FORK_CALM_TEA;
 			stackable = true;
 			defaultAction = AC_DRINK;
 		}

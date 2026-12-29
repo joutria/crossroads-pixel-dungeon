@@ -51,7 +51,25 @@ To see what a release changed before merging: `git log --oneline master..v4.1.0`
 
 ## Keeping our changes easy to merge
 
-Conflicts only happen where we and SPD edit the same lines. To keep them rare:
+Conflicts only happen where we and SPD edit the same lines. To keep them rare, **our content lives in our own files, and
+SPD's files only call it** (Jose, Dec 28 2026: "Create a separate file with additional dialogs, in that way you can bring
+shattered while keeping our changes in the future. This should be the approach for shattered related content.").
+
+- **A block of ours inside an SPD file has at most 3 lines of code.** `tools/fork/spd_footprint.py` checks it on every
+  pull request (checks workflow): it compares each SPD file with the SPD release we last merged and fails on a larger
+  block, unless `tools/fork/spd-footprint.txt` names that file with the reason (an enum's values, a fix to SPD's own
+  code, a field SPD's class must hold). It also keeps the total under a ceiling, today's count with room for a few dozen more one-line hooks. `--list`
+  shows every larger block.
+- **Where moved code lives:** what used to be written inside an SPD file now sits in a fork class beside the system it
+  belongs to, or in `fork/spd/<SpdFile>Fork.java` when it is about that file alone (`TalentFork`, `HeroClassFork`,
+  `MobFork`, `MessagesFork`, `HeroSelectSceneFork`). Our item pictures are numbered in `fork/ForkItemSprites`
+  (not in `ItemSpriteSheet`), our asset paths in `fork/ForkAssets` (not in `Assets`), and the launchers start
+  `fork/CrossroadsGame`, SPD's game with our watch over frames and errors.
+- **When a private part of SPD's class is needed**, pass it to the fork method (`HeroSelectSceneFork.rowsInPortrait`
+  gets the buttons and sizes), hand over a method reference (`ForkItemSprites.assign(ItemSpriteSheet::assignItemRect)`,
+  `ForkCredits.addCredits(..., CreditsBlock::new)`), or add a one-line accessor named `fork...` (`Mob.forkSpend`).
+- **To replace what SPD lays out**, let SPD's lines run untouched and move the result on the next line
+  (`TalentButtonRows.place`, `SpellRows.place`), instead of rewriting SPD's loop.
 
 - **Add, don't rewrite.** Put new items, mobs, and mechanics in new files where possible.
   Prefer a new `Foo.java` over reworking SPD's existing classes.
@@ -65,8 +83,8 @@ Conflicts only happen where we and SPD edit the same lines. To keep them rare:
 - **Use what SPD already has** for our content before writing our own: `TargetActTriggerBuff` for effects that last
   until the next action, `GameScene.targetedCell` to warn of an attack, `Blob.onUpdateCellFlags` and
   `onBuildFlagMaps` for blobs that close or open cells.
-- **SPD files only call `ForkHooks` and `ForkUi`** (scenes, windows, interface), never one of our systems by its
-  name. A new system that acts where another already does goes inside the existing hook, not on a second line; the
+- **SPD files only call `ForkHooks`, `ForkUi`** (scenes, windows, interface) **and their own companion in `fork/spd`**,
+  never one of our systems by its name. A new system that acts where another already does goes inside the existing hook, not on a second line; the
   order inside a hook matters. Only a type that an SPD file has to declare (a field such as `Belongings.helmet`)
   is named there. To see what is left: `git grep "shatteredpixeldungeon\.fork\." -- core/src/main/java ':!*/fork/*'`.
 - **New text goes in new message files** or at the end of existing `.properties` files.

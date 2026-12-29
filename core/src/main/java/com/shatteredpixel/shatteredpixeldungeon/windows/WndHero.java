@@ -28,6 +28,7 @@ import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.fork.hero.ForkStatsTab;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
@@ -57,7 +58,7 @@ import java.util.Locale;
 public class WndHero extends WndTabbed {
 	
 	private static final int WIDTH		= 120;
-	private final int HEIGHT = height(); //fork: was always 120
+	private final int HEIGHT = ForkStatsTab.windowHeight(); //fork: was always 120
 	
 	private ForkStatsTab stats; //fork: was StatsTab
 	private TalentsTab talents;
@@ -66,18 +67,13 @@ public class WndHero extends WndTabbed {
 
 	public static int lastIdx = 0;
 
-	//fork: tall phones have room for more, which saves scrolling
-	private static int height(){
-		return PixelScene.landscape() ? 120 : Math.max(120, Math.min(160, PixelScene.uiCamera.height - 90));
-	}
-
 	public WndHero() {
 		
 		super();
 		
 		resize( WIDTH, HEIGHT );
 		
-		stats = new ForkStatsTab(); //fork
+		stats = new ForkStatsTab(WIDTH, HEIGHT); //fork: icons, bars and explanations, fork/hero/ForkStatsTab
 		add( stats );
 		stats.initialize(); //fork: it needs to know its window first
 
@@ -266,64 +262,6 @@ public class WndHero extends WndTabbed {
 		
 		public float height() {
 			return pos;
-		}
-	}
-
-	//fork: icons, bars and explanations instead of SPD's plain text (StatsTab above, no longer shown)
-	private class ForkStatsTab extends Group {
-
-		private com.shatteredpixel.shatteredpixeldungeon.fork.hero.HeroOverview overview;
-
-		public void initialize(){
-
-			for (Gizmo g : members){
-				if (g != null) g.destroy();
-			}
-			clear();
-
-			Hero hero = Dungeon.hero;
-
-			IconTitle title = new IconTitle();
-			title.icon( HeroSprite.avatar(hero) );
-			if (hero.name().equals(hero.className()))
-				title.label( Messages.get(StatsTab.class, "title", hero.lvl, hero.className() ).toUpperCase( Locale.ENGLISH ) );
-			else
-				title.label((hero.name() + "\n" + Messages.get(StatsTab.class, "title", hero.lvl, hero.className())).toUpperCase(Locale.ENGLISH));
-			title.color(Window.TITLE_COLOR);
-			title.setRect( 0, 0, WIDTH-16, 0 );
-			add(title);
-
-			IconButton infoButton = new IconButton(Icons.get(Icons.INFO)){
-				@Override
-				protected void onClick() {
-					super.onClick();
-					if (ShatteredPixelDungeon.scene() instanceof GameScene){
-						GameScene.show(new WndHeroInfo(hero.heroClass));
-					} else {
-						ShatteredPixelDungeon.scene().addToFront(new WndHeroInfo(hero.heroClass));
-					}
-				}
-
-				@Override
-				protected String hoverText() {
-					return Messages.titleCase(Messages.get(WndKeyBindings.class, "hero_info"));
-				}
-
-			};
-			infoButton.setRect(title.right(), 0, 16, 16);
-			add(infoButton);
-
-			overview = new com.shatteredpixel.shatteredpixeldungeon.fork.hero.HeroOverview();
-			add(overview);
-			float top = Math.max(title.bottom(), 16) + 3;
-			//the rows share the space there is, and scroll if it is too little
-			overview.rowHeight(Math.max(18, Math.min(24, (int)((HEIGHT - top) / 5))));
-			overview.setRect(0, top, WIDTH, HEIGHT - top);
-			overview.refresh();
-		}
-
-		public void layoutList(){
-			overview.setPos(overview.left(), overview.top());
 		}
 	}
 

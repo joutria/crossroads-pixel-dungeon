@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.spells;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
@@ -46,7 +47,7 @@ import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 public class WeaponEvolution extends InventorySpell {
 
 	{
-		image = ItemSpriteSheet.FORK_EVOLUTION;
+		image = ForkItemSprites.FORK_EVOLUTION;
 	}
 
 	@Override

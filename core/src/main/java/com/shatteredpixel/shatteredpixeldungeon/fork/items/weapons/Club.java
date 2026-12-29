@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Mace;
@@ -35,7 +36,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 public class Club extends MeleeWeapon {
 
 	{
-		image = ItemSpriteSheet.FORK_CLUB;
+		image = ForkItemSprites.FORK_CLUB;
 		hitSound = Assets.Sounds.HIT_CRUSH;
 		hitSoundPitch = 0.9f;
 

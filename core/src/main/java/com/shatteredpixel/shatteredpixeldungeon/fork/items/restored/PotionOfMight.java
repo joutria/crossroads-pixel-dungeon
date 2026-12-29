@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.restored;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -48,7 +49,7 @@ public class PotionOfMight extends Item {
 	public static final int HT_BONUS = 5;
 
 	{
-		image = ItemSpriteSheet.FORK_POTION_MIGHT;
+		image = ForkItemSprites.FORK_POTION_MIGHT;
 		stackable = true;
 		defaultAction = AC_DRINK;
 	}

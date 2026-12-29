@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.weapons;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.fork.fx.ForkFx;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -39,7 +40,7 @@ import com.watabou.utils.PathFinder;
 public class Guandao extends MeleeWeapon {
 
 	{
-		image = ItemSpriteSheet.FORK_GUANDAO;
+		image = ForkItemSprites.FORK_GUANDAO;
 		hitSound = Assets.Sounds.HIT_SLASH;
 		hitSoundPitch = 0.7f;
 

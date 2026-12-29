@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.gear;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Blindness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -41,7 +42,7 @@ import com.watabou.utils.Random;
 /** Blocks answer with a random element, and the shield grows by itself up to four times. */
 public class ChaosShield extends Shield {
 	{
-		image = ItemSpriteSheet.FORK_SHIELD_CHAOS;
+		image = ForkItemSprites.FORK_SHIELD_CHAOS;
 	}
 
 	private static final int[] BLOCKS = { 10, 25, 50, 90 };
@@ -51,7 +52,7 @@ public class ChaosShield extends Shield {
 
 	@Override
 	public int image(){
-		return ItemSpriteSheet.FORK_SHIELD_CHAOS + growth;
+		return ForkItemSprites.FORK_SHIELD_CHAOS + growth;
 	}
 
 	@Override

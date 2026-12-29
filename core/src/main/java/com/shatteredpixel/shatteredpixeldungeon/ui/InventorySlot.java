@@ -20,7 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.ui;
-import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ui.BurdenBar;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -59,30 +59,13 @@ public class InventorySlot extends ItemSlot {
 		bg.size(width, height);
 		bg.x = x;
 		bg.y = y;
-		layoutBurden();
+		BurdenBar.layoutSlotLine(this, burden); //fork
 
 		super.layout();
 	}
 
-	private void layoutBurden(){
-		if (burden == null) return;
-		burden.size(width, 1);
-		burden.x = x;
-		burden.y = y;
-	}
-
-	//fork: tier of Burden that filling this slot brings, 0 for none
-	public void burden( int tier ){
-		if (tier > 0 && burden == null){
-			burden = new ColorBlock( 1, 1, 0xFFFFFFFF );
-			add( burden );
-			layoutBurden();
-		}
-		if (burden != null){
-			burden.visible = tier > 0;
-			burden.hardlight( ForkUi.loadColor( tier ) );
-		}
-	}
+	//fork: tier of Burden that filling this slot brings, 0 for none (fork/ui/BurdenBar)
+	public void burden( int tier ){ burden = BurdenBar.slotLine(this, burden, tier); }
 
 	@Override
 	public void alpha(float value) {

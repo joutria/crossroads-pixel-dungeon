@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.artifacts.darkest;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
@@ -38,7 +39,7 @@ public class EyeOfElderLeft extends DarkestArtifact {
 	public static final String AC_MERGE = "MERGE";
 
 	{
-		image = ItemSpriteSheet.DARKEST_EYE_LEFT;
+		image = ForkItemSprites.DARKEST_EYE_LEFT;
 		levelCap = 10;
 		chargeCap = 3;
 		charge = 1;

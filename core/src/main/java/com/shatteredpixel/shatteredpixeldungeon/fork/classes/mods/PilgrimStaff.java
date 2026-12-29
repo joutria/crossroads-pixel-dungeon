@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
@@ -32,7 +33,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 /** The High Priest's walking staff: a light quarterstaff that parries a little. */
 public class PilgrimStaff extends MeleeWeapon {
 	{
-		image = ItemSpriteSheet.FORK_PILGRIM_STAFF;
+		image = ForkItemSprites.FORK_PILGRIM_STAFF;
 		hitSound = Assets.Sounds.HIT_CRUSH;
 		tier = 1;
 		bones = false;

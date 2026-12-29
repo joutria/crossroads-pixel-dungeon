@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.items.bombs;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.ConfusionGas;
@@ -36,7 +37,7 @@ import com.watabou.noosa.audio.Sample;
 public class DizzyBomb extends Bomb {
 
 	{
-		image = ItemSpriteSheet.FORK_BOMB_DIZZY;
+		image = ForkItemSprites.FORK_BOMB_DIZZY;
 	}
 
 	@Override

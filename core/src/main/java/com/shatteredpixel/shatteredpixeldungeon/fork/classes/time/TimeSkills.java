@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes.time;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -113,7 +114,7 @@ public class TimeSkills {
 		public static final int COST = 3, TURNS = 6;
 
 		{
-			image = ItemSpriteSheet.FORK_SLOW;
+			image = ForkItemSprites.FORK_SLOW;
 			usesTargeting = true;
 		}
 
@@ -183,7 +184,7 @@ public class TimeSkills {
 				Vertigo.class, Slow.class, Chill.class, Roots.class, Charm.class, Terror.class };
 
 		{
-			image = ItemSpriteSheet.FORK_REWIND;
+			image = ForkItemSprites.FORK_REWIND;
 		}
 
 		@Override
@@ -243,7 +244,7 @@ public class TimeSkills {
 	public static class SandPouch extends Skill {
 
 		{
-			image = ItemSpriteSheet.FORK_SAND;
+			image = ForkItemSprites.FORK_SAND;
 		}
 
 		@Override

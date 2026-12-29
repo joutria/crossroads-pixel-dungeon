@@ -250,16 +250,6 @@ public class Assets {
 		public static final String HUNTRESS = "splashes/huntress.jpg";
 		public static final String DUELIST  = "splashes/duelist.jpg";
 		public static final String CLERIC   = "splashes/cleric.jpg";
-		public static final String FORK_SORCERESS   = "splashes/painted_sorceress.jpg"; //fork: from Jose's concept (Dec 27), see tools/art/concepts
-		public static final String FORK_EXILE       = "splashes/painted_exile.jpg"; //fork: from Jose's concept (Dec 27), see tools/art/concepts
-		public static final String FORK_NECROMANCER = "splashes/painted_necromancer.jpg"; //fork: from Jose's concept (Dec 27), see tools/art/concepts
-		public static final String FORK_ELF         = "splashes/painted_elf.jpg"; //fork: from Jose's concept (Dec 27), see tools/art/concepts
-		public static final String FORK_GNOLL = "splashes/painted_gnoll.jpg"; //fork: from Jose's concept (Dec 27), see tools/art/concepts
-		public static final String FORK_DOCTOR = "splashes/fork_doctor.png";
-		public static final String FORK_HIGH_PRIEST = "splashes/fork_high_priest.png";
-		public static final String FORK_CONJURER = "splashes/fork_conjurer.png";
-		public static final String FORK_RAT_KING = "splashes/fork_rat_king.png";
-		public static final String FORK_TIME_SHIFTER = "splashes/fork_time_shifter.png";
 
 		public static final String SEWERS   = "splashes/sewers.jpg";
 		public static final String PRISON   = "splashes/prison.jpg";
@@ -285,18 +275,6 @@ public class Assets {
 		public static final String HUNTRESS = "sprites/huntress.png";
 		public static final String DUELIST  = "sprites/duelist.png";
 		public static final String CLERIC   = "sprites/cleric.png";
-		//fork: borrowed classes (Darkest PD and Remixed PD art)
-		public static final String FORK_SORCERESS   = "custom/dpd_sorceress.png";
-		public static final String FORK_EXILE       = "custom/dpd_exile.png";
-		public static final String FORK_NECROMANCER = "custom/rmx_necromancer.png";
-		public static final String FORK_ELF         = "custom/rmx_elf.png";
-		//fork: Remixed, Summoning and Rat King PD art
-		public static final String FORK_GNOLL = "custom/mods/cls_gnoll.png";
-		public static final String FORK_DOCTOR = "custom/mods/cls_doctor.png";
-		public static final String FORK_HIGH_PRIEST = "custom/mods/cls_high_priest.png";
-		public static final String FORK_CONJURER = "custom/mods/cls_conjurer.png";
-		public static final String FORK_RAT_KING = "custom/mods/cls_rat_king.png";
-		public static final String FORK_TIME_SHIFTER = "custom/time_shifter.png"; //fork
 		public static final String AVATARS  = "sprites/avatars.png";
 		public static final String PET      = "sprites/pet.png";
 		public static final String AMULET   = "sprites/amulet.png";
@@ -378,10 +356,6 @@ public class Assets {
 		public static final String CHANGE_ICONS_CUSTOM = "custom/change_icons_custom.png";
 		public static final String TALENT_ICONS_CUSTOM = "custom/talent_icons_custom.png";
 		public static final String HERO_ICONS_CUSTOM = "custom/hero_icons_custom.png";
-		public static final String FORK_AVATARS = "custom/avatars_fork.png"; //fork: victory avatars of the borrowed classes
-		public static final String TITLE = "custom/title_crossroads.png"; //fork: title in the layout of banners.png
-		public static final String ICON_CROSSROADS = "custom/icon_crossroads.png"; //fork: menu-sized game icon
-		public static final String PATCH_NOTES = "custom/patch_notes.txt"; //fork: see docs/fork/PATCH_NOTES.md
 		public static final String BUFFS_SMALL_CUSTOM  = "custom/buffs_custom.png";
 		public static final String BUFFS_LARGE_CUSTOM = "custom/large_buffs_custom.png";
 

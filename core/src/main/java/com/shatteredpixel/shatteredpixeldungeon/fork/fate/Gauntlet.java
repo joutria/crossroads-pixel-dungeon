@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.fate;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -65,7 +66,7 @@ public class Gauntlet extends DarkestArtifact {
 	static final float TOUGH_SHARE = 0.1f;
 
 	{
-		image = ItemSpriteSheet.FORK_GAUNTLET;
+		image = ForkItemSprites.FORK_GAUNTLET;
 		levelCap = MAX_LEVEL;
 		chargeCap = 100;
 		charge = chargeCap;
@@ -199,7 +200,7 @@ public class Gauntlet extends DarkestArtifact {
 		hero.HP -= cost;
 		if (cost > 0 && hero.sprite != null) hero.sprite.showStatus(CharSprite.NEGATIVE, Integer.toString(cost));
 
-		com.shatteredpixel.shatteredpixeldungeon.Badges.validateStory(com.shatteredpixel.shatteredpixeldungeon.Badges.Badge.GAUNTLET_SNAP);
+		com.shatteredpixel.shatteredpixeldungeon.fork.badges.BadgeGrants.validateStory(com.shatteredpixel.shatteredpixeldungeon.Badges.Badge.GAUNTLET_SNAP);
 		GLog.p(Messages.get(this, "snap", chosen, mobs.size()));
 		for (Mob m : mobs.subList(0, chosen)){
 			if (m.sprite != null) m.sprite.emitter().burst(ShadowParticle.UP, 12);

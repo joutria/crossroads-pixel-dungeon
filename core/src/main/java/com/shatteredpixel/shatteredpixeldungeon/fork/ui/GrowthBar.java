@@ -37,4 +37,20 @@ public class GrowthBar extends Component {
 		bg.scale.set(width, height);
 		fill.scale.set(width * value, height);
 	}
+
+	//An item slot's bar, made when its item grows. Used to be written inside ItemSlot. Returns the bar, null until needed
+	public static GrowthBar update( com.shatteredpixel.shatteredpixeldungeon.ui.ItemSlot slot, GrowthBar growth,
+									com.shatteredpixel.shatteredpixeldungeon.items.Item item, float alpha ){
+		float fill = com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi.growthFill(item);
+		if (fill >= 0 && growth == null){
+			growth = new GrowthBar();
+			slot.add(growth);
+		}
+		if (growth != null){
+			growth.visible = fill >= 0;
+			growth.value(Math.max(0, fill));
+			growth.alpha(alpha);
+		}
+		return growth;
+	}
 }

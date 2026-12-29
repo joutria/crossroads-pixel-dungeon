@@ -4,6 +4,7 @@
 #  - release: only a new version becomes the latest release (tools/release).
 #  - Shattered's files: our code stays in our own files, with small hooks in Shattered's (tools/fork/spd_footprint.py).
 #  - layers: Shattered, the addons and our own code stay apart (tools/fork/layers.py).
+#  - redirects: Shattered's calls to what we changed go to ours, as the build compiles them (tools/fork/redirects.txt).
 #  - consistency: what the game holds, its floors and its fights are as they were recorded (ConsistencyTest).
 # The tests are in tools/checks. By hand: ./gradlew -p tools/checks test
 name: Check floors and texts
@@ -39,6 +40,9 @@ jobs:
       - name: What the report of a new Shattered release finds
         run: python3 tools/fork/test_release_report.py
 
+      - name: Shattered's calls to what we changed go to ours
+        run: python3 tools/fork/test_redirects.py && python3 tools/fork/redirects.py
+
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -48,6 +52,9 @@ jobs:
 
       - name: Floors and texts
         run: ./gradlew --no-daemon -p tools/checks test
+
+      - name: The build redirected Shattered's calls as the checks above read them
+        run: python3 tools/fork/redirects.py --same-as core/build/redirected/java
 
       - uses: actions/upload-artifact@v7
         if: failure()

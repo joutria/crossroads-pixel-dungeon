@@ -67,7 +67,7 @@ public class TrapsRoom extends SpecialRoom {
 				trapClass = null;
 				break;
 			default:
-				trapClass = Random.oneOf(levelTraps[Math.min(levelTraps.length-1, ForkHooks.visualDepth()/5)]);
+				trapClass = Random.oneOf(levelTraps[Dungeon.depth/5]);
 				break;
 		}
 

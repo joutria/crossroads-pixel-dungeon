@@ -1,0 +1,152 @@
+// Our layer's "!important" (Jose, Dec 29 2026): Shattered's calls to what we have changed go to our version, wherever Shattered
+// writes them, also in what a new release brings. Shattered's files in core/src/main/java keep Shattered's words; this applies
+// tools/fork/redirects.txt to a copy of them in core/build/redirected/java, and that copy is what gets compiled, together with the
+// addons and our own code. Every line stays where it was, so crash reports point at the right line of Shattered's file.
+// tools/fork/redirects.py reads the list the same way (the checks compare both). What to do when this stops the build:
+// docs/fork/UPDATING.md, "Redirects".
+import java.util.regex.Matcher
+import java.util.regex.Pattern
+
+def shattered = file('src/main/java')
+def rulesFile = file('../tools/fork/redirects.txt')
+def redirected = layout.buildDirectory.dir('redirected/java')
+def reportFile = layout.buildDirectory.file('redirected/report.txt')
+final String SPD = 'com/shatteredpixel/shatteredpixeldungeon/'
+
+// a line without its comment at the end: rules never look at comments
+def codeOf = { String line ->
+    StringBuilder out = new StringBuilder()
+    Character quote = null
+    int i = 0
+    while (i < line.length()) {
+        char c = line.charAt(i)
+        if (quote != null) {
+            if (c == '\\' as char) {
+                out.append(line, i, Math.min(line.length(), i + 2))
+                i += 2
+                continue
+            }
+            if (c == quote) quote = null
+        } else if (c == '"' as char || c == '\'' as char) {
+            quote = c
+        } else if (line.startsWith('//', i)) {
+            break
+        }
+        out.append(c)
+        i++
+    }
+    return out.toString()
+}
+
+def readRules = { File file, List<String> trinkets ->
+    def imports = [], rules = []
+    file.readLines('UTF-8').eachWithIndex { String line, int index ->
+        int n = index + 1
+        if (line.trim().isEmpty() || line.startsWith('#')) return
+        if (line.startsWith('import ')) { imports << line.substring(7).trim(); return }
+        if (line.startsWith('  except ')) {
+            def parts = line.substring(9).split(': ', 2)
+            if (parts.length < 2 || rules.isEmpty() || rules[-1].kind != 'everywhere')
+                throw new GradleException("redirects.txt:$n: \"  except FILE: TEXT\" goes under an \"everywhere:\" rule")
+            rules[-1].excepts << [where: parts[0].trim(), text: parts[1].trim(), line: n, used: 0]
+            return
+        }
+        def head = line.split(': ', 2)
+        def sides = head.length < 2 ? [] : head[1].split('  =>  ', 2)
+        if (sides.size() < 2)
+            throw new GradleException("redirects.txt:$n: write \"everywhere: PATTERN  =>  OURS\" or \"in FILE: SHATTERED'S LINE  =>  OURS\", got: $line")
+        def rule = [old: sides[0].trim(), ours: sides[1].trim(), line: n, found: 0, excepts: []]
+        if (head[0] == 'everywhere') {
+            rule.kind = 'everywhere'
+            rule.pattern = Pattern.compile(rule.old.replace('{trinket}', '(?:' + trinkets.join('|') + ')'))
+        } else if (head[0].startsWith('in ')) {
+            rule.kind = 'in'
+            rule.where = head[0].substring(3).trim()
+        } else {
+            throw new GradleException("redirects.txt:$n: a rule starts with \"everywhere:\" or \"in FILE:\", got: $line")
+        }
+        rules << rule
+    }
+    return [imports, rules]
+}
+
+def redirectShattered = tasks.register('redirectShattered') {
+    description = 'Copies Shattered\'s code with our redirects (tools/fork/redirects.txt), for compileJava'
+    inputs.dir(shattered)
+    inputs.file(rulesFile)
+    outputs.dir(redirected)
+    outputs.file(reportFile)
+    doLast {
+        File out = redirected.get().asFile
+        project.delete(out)
+        def trinketDir = new File(shattered, SPD + 'items/trinkets')
+        def trinkets = (trinketDir.listFiles() ?: []).findAll { it.name.endsWith('.java') }
+                .collect { it.name[0..-6] }.findAll { !(it in ['Trinket', 'TrinketCatalyst']) }.sort()
+        def (imports, rules) = readRules(rulesFile, trinkets)
+        def report = []
+        shattered.eachFileRecurse(groovy.io.FileType.FILES) { File source ->
+            String path = shattered.toPath().relativize(source.toPath()).toString().replace('\\', '/')
+            File target = new File(out, path)
+            target.parentFile.mkdirs()
+            if (!path.endsWith('.java')) { target.bytes = source.bytes; return }
+            String rel = path.startsWith(SPD) ? path.substring(SPD.length()) : path
+            def lines = source.getText('UTF-8').split('\n', -1) as List
+            def used = []
+            lines.eachWithIndex { String line, int i ->
+                String stripped = line.trim()
+                def exact = rules.find { it.kind == 'in' && it.where == rel && stripped == it.old }
+                if (exact != null) {
+                    String indent = line.substring(0, line.length() - line.replaceAll('^\\s+', '').length())
+                    lines[i] = indent + exact.ours
+                    exact.found++
+                    used << exact.ours
+                    report << "$rel:${i + 1} (redirects.txt:${exact.line})\n    $stripped\n    -> ${exact.ours}"
+                    return
+                }
+                if (stripped.startsWith('//') || stripped.startsWith('*') || stripped.startsWith('/*')) return
+                String code = codeOf(line)
+                String rest = line.substring(code.length())
+                rules.findAll { it.kind == 'everywhere' }.each { rule ->
+                    if (!rule.pattern.matcher(code).find()) return
+                    def excused = rule.excepts.findAll { it.where == rel && stripped.contains(it.text) }
+                    if (excused) { excused.each { it.used++ }; return }
+                    String after = rule.pattern.matcher(code).replaceAll(rule.ours)
+                    if (after != code) {
+                        rule.found++
+                        used << after
+                        report << "$rel:${i + 1} (redirects.txt:${rule.line})\n    ${code.trim()}\n    -> ${after.trim()}"
+                        code = after
+                    }
+                }
+                lines[i] = code + rest
+            }
+            if (used) {
+                String all = used.join(' ')
+                def needed = imports.findAll { all =~ ('\\b' + Pattern.quote(it.substring(it.lastIndexOf('.') + 1)) + '\\b') }
+                int pkg = lines.findIndexOf { it.startsWith('package ') }
+                if (needed && pkg >= 0) lines[pkg] = lines[pkg] + needed.collect { " import $it;" }.join('')
+            }
+            target.setText(lines.join('\n'), 'UTF-8')
+        }
+        def problems = []
+        rules.each { rule ->
+            if (rule.kind == 'in' && rule.found == 0)
+                problems << "redirects.txt:${rule.line}: Shattered no longer has the line `${rule.old}` in ${rule.where}, which we send to `${rule.ours}`.\n" +
+                        "    Read what Shattered did with it, then write this rule for its new line, or remove it if the call is gone.\n" +
+                        "    Until then the game would run Shattered's line there. docs/fork/UPDATING.md, \"Redirects\", says how."
+            rule.excepts.each { ex ->
+                if (ex.used == 0) problems << "redirects.txt:${ex.line}: nothing in ${ex.where} holds `${ex.text}` any more. Remove this exception."
+            }
+        }
+        reportFile.get().asFile.setText("${report.size()} lines of Shattered's code redirected to ours (tools/fork/redirects.txt):\n\n" +
+                report.join('\n') + '\n', 'UTF-8')
+        if (problems) throw new GradleException('Our redirects of Shattered\'s calls need a look:\n' + problems.join('\n'))
+    }
+}
+
+tasks.named('compileJava') {
+    dependsOn redirectShattered
+    def ours = sourceSets.main.java.srcDirs.findAll { it != shattered }
+    source = files(redirected).asFileTree.matching { include '**/*.java' } +
+            files(ours).asFileTree.matching { include '**/*.java' }
+}

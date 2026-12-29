@@ -492,7 +492,7 @@ public class Hero extends Char {
 			Buff.affect( this, Combo.class ).hit( enemy );
 		}
 
-		if (hit && heroClass.is(HeroClass.DUELIST) && wasEnemy){
+		if (hit && heroClass == HeroClass.DUELIST && wasEnemy){
 			Buff.affect( this, Sai.ComboStrikeTracker.class).addHit( attackTarget );
 		}
 
@@ -529,7 +529,7 @@ public class Hero extends Char {
 					&& belongings.abilityWeapon != wep && buff(MonkEnergy.MonkAbility.UnarmedAbilityTracker.class) == null){
 
 				//non-duelist benefit for precise assault, can stack with liquid agility
-				if (!heroClass.is(HeroClass.DUELIST)) {
+				if (heroClass != HeroClass.DUELIST) {
 					//persistent +10%/20%/30% ACC for other heroes
 					accuracy *= 1f + 0.1f * pointsInTalent(Talent.PRECISE_ASSAULT);
 				}
@@ -705,7 +705,7 @@ public class Hero extends Char {
 			Sample.INSTANCE.play(Assets.Sounds.HIT_STRONG, 0.75f, 1.2f);
 		}
 
-		if (!heroClass.is(HeroClass.DUELIST)
+		if (heroClass != HeroClass.DUELIST
 				&& hasTalent(Talent.WEAPON_RECHARGING)
 				&& (buff(Recharging.class) != null || buff(ArtifactRecharge.class) != null)){
 			dmg = Math.round(dmg * (1.025f + .025f*pointsInTalent(Talent.WEAPON_RECHARGING)));
@@ -1223,9 +1223,9 @@ public class Hero extends Char {
 
 				boolean noKey = false;
 				if (heap.type == Type.LOCKED_CHEST){
-					noKey = ForkHooks.keysStop() /*fork*/ || Notes.keyCount(new GoldenKey(Dungeon.depth)) < 1;
+					noKey = Dungeon.branch != 0 || Notes.keyCount(new GoldenKey(Dungeon.depth)) < 1;
 				} else if (heap.type == Type.CRYSTAL_CHEST){
-					noKey = ForkHooks.keysStop() /*fork*/ || Notes.keyCount(new CrystalKey(Dungeon.depth)) < 1;
+					noKey = Dungeon.branch != 0 || Notes.keyCount(new CrystalKey(Dungeon.depth)) < 1;
 				}
 
 				if (noKey){
@@ -1274,7 +1274,7 @@ public class Hero extends Char {
 			boolean hasKey = false;
 			int door = Dungeon.level.map[doorCell];
 			
-			if (ForkHooks.keysStop()) { //fork: was Dungeon.branch != 0
+			if (Dungeon.branch != 0) {
 
 				//keys currently do not apply to sub-floors
 				hasKey = false;
@@ -1495,7 +1495,7 @@ public class Hero extends Char {
 
 		if (attackTarget.isAlive() && canAttack(attackTarget) && attackTarget.invisible == 0) {
 
-			if (!heroClass.is(HeroClass.DUELIST)
+			if (heroClass != HeroClass.DUELIST
 					&& hasTalent(Talent.AGGRESSIVE_BARRIER)
 					&& buff(Talent.AggressiveBarrierCooldown.class) == null
 					&& (HP / (float)HT) <= 0.5f){
@@ -1534,7 +1534,7 @@ public class Hero extends Char {
 		spendAndNextConstant( TIME_TO_REST );
 		ForkHooks.heroRested(this); //fork: patience perk
 		if (hasTalent(Talent.HOLD_FAST)){
-			if (!heroClass.is(HeroClass.WARRIOR) || buff(BrokenSeal.WarriorShield.class) != null) {
+			if (heroClass != HeroClass.WARRIOR || buff(BrokenSeal.WarriorShield.class) != null) {
 				Buff.affect(this, HoldFast.class).pos = pos;
 			}
 		}
@@ -1898,7 +1898,7 @@ public class Hero extends Char {
 					passable[i] = p[i] && (v[i] || m[i]);
 				}
 
-				PathFinder.Path newpath = ForkHooks.heroPath(this, target, passable, fieldOfView); //fork: path through allies, and lava if immune
+				PathFinder.Path newpath = Dungeon.findPath(this, target, passable, fieldOfView, true);
 				if (newpath != null && path != null && newpath.size() > 2*path.size()){
 					path = null;
 				} else {
@@ -2422,7 +2422,7 @@ public class Hero extends Char {
 			Buff.affect( this, Combo.class ).hit(attackTarget);
 		}
 
-		if (hit && heroClass.is(HeroClass.DUELIST) && wasEnemy){
+		if (hit && heroClass == HeroClass.DUELIST && wasEnemy){
 			Buff.affect( this, Sai.ComboStrikeTracker.class).addHit( attackTarget );
 		}
 
@@ -2454,7 +2454,7 @@ public class Hero extends Char {
 				Buff.affect(this, Hunger.class).affectHunger(-4);
 			} else if (Dungeon.level.distance(pos, doorCell) <= 1) {
 				boolean hasKey = true;
-				if (ForkHooks.keysStop()){ //fork: was Dungeon.branch != 0
+				if (Dungeon.branch != 0){
 					hasKey = false; //keys currently do not work in sub-floors
 				} else if (door == Terrain.LOCKED_DOOR) {
 					hasKey = Notes.remove(new IronKey(Dungeon.depth));
@@ -2510,13 +2510,13 @@ public class Hero extends Char {
 					Sample.INSTANCE.play( Assets.Sounds.BONES );
 				} else if (heap.type == Type.LOCKED_CHEST){
 					//keys currently do not work in sub-floors
-					hasKey = !ForkHooks.keysStop() /*fork*/ && Notes.remove(new GoldenKey(Dungeon.depth));
+					hasKey = Dungeon.branch == 0 && Notes.remove(new GoldenKey(Dungeon.depth));
 					if (hasKey && keyUseTrack != null){
 						keyUseTrack.processGoldLockOpened();
 					}
 				} else if (heap.type == Type.CRYSTAL_CHEST){
 					//keys currently do not work in sub-floors
-					hasKey = !ForkHooks.keysStop() /*fork*/ && Notes.remove(new CrystalKey(Dungeon.depth));
+					hasKey = Dungeon.branch == 0 && Notes.remove(new CrystalKey(Dungeon.depth));
 					if (hasKey && keyUseTrack != null){
 						keyUseTrack.processCrystalLockOpened();
 					}
@@ -2544,7 +2544,7 @@ public class Hero extends Char {
 		boolean smthFound = false;
 
 		boolean circular = pointsInTalent(Talent.WIDE_SEARCH) == 1;
-		int distance = heroClass.is(HeroClass.ROGUE) ? 2 : 1;
+		int distance = heroClass == HeroClass.ROGUE ? 2 : 1;
 		if (hasTalent(Talent.WIDE_SEARCH)) distance++;
 		
 		boolean foresight = buff(Foresight.class) != null;

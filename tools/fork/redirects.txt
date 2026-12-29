@@ -1,0 +1,111 @@
+# Shattered's calls that the build sends to ours, wherever Shattered writes them: our layer's "!important".
+# Jose (Dec 29 2026): "If they're using a function we have modified so much it's not the same any more, we need to make sure our
+# layer takes those function calls and redirects them the right way, kind of what !important does in css."
+#
+# Shattered's files keep Shattered's words. crossroads/redirects.gradle applies this list to them as the game is compiled (the result
+# is in core/build/redirected/java), and tools/fork/redirects.py reads it the same way for the checks and the release report.
+# See docs/fork/UPDATING.md ("Redirects").
+#
+#   everywhere: PATTERN  =>  OURS        in every Shattered file, also in lines a new release brings. PATTERN is a regular expression,
+#                                        OURS may use its groups ($1). {trinket} stands for any trinket of Shattered's items/trinkets/
+#     except FILE: TEXT                  but not on the lines of FILE that hold TEXT, where Shattered's own call is right
+#   in FILE: SHATTERED'S LINE  =>  OURS  that one line of FILE, as Shattered wrote it (without spaces around it). If Shattered changes
+#                                        it, the build stops and says so, rather than running their line
+#
+# FILE is under core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/. OURS stays on one line, so the line numbers of crash
+# reports are those of Shattered's file. Comments are never changed. A line above a rule says why it exists.
+# The classes OURS names (an import line each): the build adds the import, on the line of the package, to the files that need it.
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi
+import com.shatteredpixel.shatteredpixeldungeon.fork.hero.ForkStatsTab
+import com.shatteredpixel.shatteredpixeldungeon.fork.ui.HoldSelector
+import com.shatteredpixel.shatteredpixeldungeon.fork.journal.NotesView
+
+# The Rat King counts as each of Shattered's six heroes (HeroClass.is). A record of a past run is not the hero playing
+everywhere: heroClass == HeroClass\.(WARRIOR|MAGE|ROGUE|HUNTRESS|DUELIST|CLERIC)\b  =>  heroClass.is(HeroClass.$1)
+  except scenes/RankingsScene.java: rec.heroClass == HeroClass.ROGUE
+everywhere: ((?:\(\(Hero\) ?\w+\)|\b[\w.]+)\.|\b)heroClass != HeroClass\.(WARRIOR|MAGE|ROGUE|HUNTRESS|DUELIST|CLERIC)\b  =>  !$1heroClass.is(HeroClass.$2)
+
+# A trinket can also be held as an ability, or in a slot of ours (ForkHooks.trinket)
+everywhere: \bDungeon\.hero\.belongings\.getItem\(({trinket})\.class\)  =>  ForkHooks.trinket($1.class)
+
+# Keys work in our own regions and alternate paths, where Shattered's floor branches say they don't (ForkHooks.keysStop)
+everywhere: \bDungeon\.branch != 0 \|\| Notes\.  =>  ForkHooks.keysStop() || Notes.
+everywhere: \bDungeon\.branch == 0 && Notes\.  =>  !ForkHooks.keysStop() && Notes.
+
+# The floor number a player reads, counted with the new regions (ForkHooks.displayDepth)
+in GamesInProgress.java: info.depth = Dungeon.depth;  =>  info.depth = ForkHooks.displayDepth();
+in actors/hero/abilities/mage/WarpBeacon.java: Messages.get(WarpBeacon.class, "window_desc", tracker.depth),  =>  Messages.get(WarpBeacon.class, "window_desc", ForkHooks.displayDepth(tracker.depth, tracker.branch)),
+in items/spells/BeaconOfReturning.java: desc += "\n\n" + Messages.get(this, "desc_set", tracker.returnDepth);  =>  desc += "\n\n" + Messages.get(this, "desc_set", ForkHooks.displayDepth(tracker.returnDepth, tracker.returnBranch));
+in items/spells/BeaconOfReturning.java: desc += "\n\n" + Messages.get(this, "desc_set", returnDepth);  =>  desc += "\n\n" + Messages.get(this, "desc_set", ForkHooks.displayDepth(returnDepth, returnBranch));
+in scenes/GameScene.java: GLog.h(Messages.get(this, "descend"), Dungeon.depth);  =>  GLog.h(Messages.get(this, "descend"), ForkHooks.displayDepth());
+in scenes/GameScene.java: GLog.h(Messages.get(this, "resurrect"), Dungeon.depth);  =>  GLog.h(Messages.get(this, "resurrect"), ForkHooks.displayDepth());
+in scenes/GameScene.java: GLog.h(Messages.get(this, "return"), Dungeon.depth);  =>  GLog.h(Messages.get(this, "return"), ForkHooks.displayDepth());
+in ui/MenuPane.java: depthText = new BitmapText( Integer.toString( Dungeon.depth ), PixelScene.pixelFont);  =>  depthText = new BitmapText( Integer.toString( ForkHooks.displayDepth() ), PixelScene.pixelFont);
+
+# The deepest floor a player reads, counted with the new regions (ForkHooks.deepestShown)
+in GamesInProgress.java: info.maxDepth = Statistics.deepestFloor;  =>  info.maxDepth = ForkHooks.deepestShown();
+in Rankings.java: rec.depth = Statistics.deepestFloor;  =>  rec.depth = ForkHooks.deepestShown();
+in ui/CustomNoteButton.java: for (int i = Statistics.deepestFloor; i > 0; i --){  =>  for (int i = ForkHooks.deepestShown(); i > 0; i --){
+
+# The ferret tuft's evasion is the defender's, so enemies don't get it once it is reforged
+in actors/Char.java: defRoll *= FerretTuft.evasionMultiplier();  =>  defRoll *= FerretTuft.evasionMultiplier(defender);
+in effects/FloatingText.java: if (FerretTuft.evasionMultiplier() > 1)                 missReasons.put(MISS_TUFT, FerretTuft.evasionMultiplier());  =>  if (FerretTuft.evasionMultiplier(defender) > 1)                 missReasons.put(MISS_TUFT, FerretTuft.evasionMultiplier(defender));
+in items/armor/glyphs/Stone.java: evasion *= FerretTuft.evasionMultiplier();  =>  evasion *= FerretTuft.evasionMultiplier(defender);
+
+# A copy of the creatures, as some call others when they notice (only where that happens)
+in actors/buffs/AscensionChallenge.java: for (Mob m : Dungeon.level.mobs){  =>  for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])){
+in actors/mobs/Mob.java: for (Mob mob : Dungeon.level.mobs) {  =>  for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
+in items/wands/CursedWand.java: for (Mob mob : Dungeon.level.mobs) {  =>  for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
+in levels/traps/AlarmTrap.java: for (Mob mob : Dungeon.level.mobs) {  =>  for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
+in levels/traps/GuardianTrap.java: for (Mob mob : Dungeon.level.mobs) {  =>  for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
+
+# Keys work in our own regions and alternate paths (ForkHooks.keysStop)
+in actors/hero/Hero.java: if (Dungeon.branch != 0) {  =>  if (ForkHooks.keysStop()) {
+in actors/hero/Hero.java: if (Dungeon.branch != 0){  =>  if (ForkHooks.keysStop()){
+
+# The hero walks through allies, and through lava when immune (ForkHooks.heroPath)
+in actors/hero/Hero.java: PathFinder.Path newpath = Dungeon.findPath(this, target, passable, fieldOfView, true);  =>  PathFinder.Path newpath = ForkHooks.heroPath(this, target, passable, fieldOfView);
+
+# The looks of a floor: our regions use those of one of Shattered's (ForkHooks.visualDepth)
+in effects/particles/SpectralWallParticle.java: int type = 1 + (Dungeon.depth-1)/5;  =>  int type = 1 + (ForkHooks.visualDepth()-1)/5;
+in effects/particles/SpectralWallParticle.java: type = 1 + (Dungeon.depth-1)/5;  =>  type = 1 + (ForkHooks.visualDepth()-1)/5;
+in levels/RegularLevel.java: int secrets = SecretRoom.secretsForFloor(Dungeon.depth);  =>  int secrets = SecretRoom.secretsForFloor(ForkHooks.visualDepth());
+in levels/rooms/connection/ConnectionRoom.java: return Reflection.newInstance(rooms.get(Random.chances(chances[Dungeon.depth])));  =>  return Reflection.newInstance(rooms.get(Random.chances(chances[ForkHooks.visualDepth()])));
+in levels/rooms/special/TrapsRoom.java: trapClass = Random.oneOf(levelTraps[Dungeon.depth/5]);  =>  trapClass = Random.oneOf(levelTraps[Math.min(levelTraps.length-1, ForkHooks.visualDepth()/5)]);
+in levels/rooms/special/WeakFloorRoom.java: v.map( new int[]{Dungeon.depth/5}, 1);  =>  v.map( new int[]{ForkHooks.visualDepth()/5}, 1);
+in levels/rooms/standard/entrance/EntranceRoom.java: return Reflection.newInstance(rooms.get(Random.chances(chances[Dungeon.depth])));  =>  return Reflection.newInstance(rooms.get(Random.chances(chances[ForkHooks.visualDepth()])));
+in levels/rooms/standard/exit/ExitRoom.java: return Reflection.newInstance(rooms.get(Random.chances(chances[Dungeon.depth])));  =>  return Reflection.newInstance(rooms.get(Random.chances(chances[ForkHooks.visualDepth()])));
+in tiles/RaisedTerrainTilemap.java: int region = (Dungeon.depth-1)/5;  =>  int region = (ForkHooks.visualDepth()-1)/5;
+in tiles/TerrainFeaturesTilemap.java: int stage = (Dungeon.depth-1)/5;  =>  int stage = (ForkHooks.visualDepth()-1)/5;
+in tiles/WallOcclusionTilemap.java: int region = (Dungeon.depth-1) % 5;  =>  int region = (ForkHooks.visualDepth()-1) % 5;
+in tiles/custom/Carpet.java: int regionOfs = 16 * (int)((Dungeon.depth-1)/5);  =>  int regionOfs = 16 * (int)((ForkHooks.visualDepth()-1)/5);
+
+# A trinket can also be held as an ability (ForkHooks.trinket)
+in items/trinkets/Trinket.java: Trinket trinket = Dungeon.hero.belongings.getItem(trinketType);  =>  Trinket trinket = ForkHooks.trinket(trinketType);
+
+# Notes of a floor: the new regions share depths with Shattered's floors (ForkHooks.noteDepth)
+in journal/Notes.java: return add( landmark, Dungeon.depth );  =>  return add( landmark, ForkHooks.noteDepth() );
+in journal/Notes.java: return contains( landmark, Dungeon.depth );  =>  return contains( landmark, ForkHooks.noteDepth() );
+in journal/Notes.java: return remove( landmark, Dungeon.depth );  =>  return remove( landmark, ForkHooks.noteDepth() );
+
+# Press and hold on the map (fork/ui/HoldSelector replaces CellSelector)
+in scenes/GameScene.java: add( cellSelector = new CellSelector( tiles ) );  =>  add( cellSelector = new HoldSelector( tiles ) );
+
+# The hero's stats with icons, bars and explanations (fork/hero/ForkStatsTab replaces WndHero.StatsTab)
+in windows/WndHero.java: private static final int HEIGHT		= 120;  =>  private final int HEIGHT = ForkStatsTab.windowHeight();
+in windows/WndHero.java: private StatsTab stats;  =>  private ForkStatsTab stats;
+in windows/WndHero.java: stats = new StatsTab();  =>  stats = new ForkStatsTab(WIDTH, HEIGHT);
+
+# Quests, floors and own notes in lists of their own (fork/journal/NotesView replaces WndJournal.NotesTab)
+in windows/WndJournal.java: private NotesTab notesTab;  =>  private NotesView notesTab;
+in windows/WndJournal.java: notesTab = new NotesTab();  =>  notesTab = new NotesView(Messages.get(NotesTab.class, "title"));
+
+# Recipe pages of ours count as found too (ForkUi.recipePageFound)
+in windows/WndJournal.java: if (Document.ALCHEMY_GUIDE.isPageFound(i)) {  =>  if (ForkUi.recipePageFound(i)) {
+
+# Badges joined in constellations (ForkUi.badgeSky replaces BadgesGrid)
+in windows/WndJournal.java: badgesGlobal = new BadgesGrid(true);  =>  badgesGlobal = ForkUi.badgeSky();
+
+# The trinket of a ranked run may be an ability
+in windows/WndRanking.java: Trinket trinket = stuff.getItem(Trinket.class);  =>  Trinket trinket = ForkHooks.rankedTrinket(Dungeon.hero);

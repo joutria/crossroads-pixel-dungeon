@@ -644,7 +644,7 @@ public class CursedWand {
 
 		@Override
 		public boolean effect(Item origin, Char user, Ballistica bolt, boolean positiveOnly) {
-			for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) { //fork: a copy, as some call others when they notice
+			for (Mob mob : Dungeon.level.mobs) {
 				mob.beckon( user.pos );
 			}
 			user.sprite.centerEmitter().start( Speck.factory( Speck.SCREAM ), 0.3f, 3 );

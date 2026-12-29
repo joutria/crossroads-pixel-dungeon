@@ -15,6 +15,7 @@ import re
 import subprocess
 import sys
 
+import redirects
 import spd_footprint
 from resolve_merge import read_wordings
 
@@ -187,6 +188,15 @@ def report(ref, base):
     add(decide, 'New lines that need our wording. git may merge them as they are: check with `--after`',
         [f'{short(p)}: `{l.strip()}`' for p, l in lines if p.startswith(SPD) and needs_wording(l, rules)])
 
+    # what our layer sends to ours by itself (tools/fork/redirects.txt), and what it can't any more
+    redirected, broken = redirects.release(ref, base)
+    add(decide, 'Lines we send to ours that Shattered changes or removes. The build stops until each rule of tools/fork/redirects.txt '
+                'is written again for the new line (or removed, if the call is gone)',
+        [f'{r.where}: `{r.old}` -> `{r.new}` (redirects.txt line {r.line})' for r in broken])
+    add(know, "New lines of Shattered that the build sends to ours (tools/fork/redirects.txt). Read each once: where Shattered's own "
+              "call is the right one, add an exception under its rule",
+        [f'{f}:{n}: `{a}` -> `{b}`' for f, n, a, b, r in redirected])
+
     # what is new
     old, new = (loot_lists(show(r, SPD + 'items/Generator.java')) for r in (base, ref))
     add(know, 'New loot. Saved games are safe (NewReleaseTest); look at its chance beside ours',
@@ -230,6 +240,10 @@ def after():
             left.append(f'  {short(p)}: {l.strip()}\n    ours: {needs_wording(l, rules)}')
     print('\n'.join(['Lines still in Shattered\'s words. Change them, or leave them if that is right there:'] + left)
           if left else 'Every new line has our wording.')
+    layer, _ = redirects.run_tree()
+    problems = layer.problems()
+    print(f'The build sends {len(layer.lines)} lines of Shattered\'s code to ours (tools/fork/redirects.txt).'
+          + ('' if not problems else ' These rules need a look first:\n' + '\n'.join(problems)))
 
 
 def main():

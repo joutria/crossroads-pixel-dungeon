@@ -570,7 +570,7 @@ public class Notes {
 	}
 
 	public static boolean add( Landmark landmark ) {
-		return add( landmark, ForkHooks.noteDepth() ); //fork: the new regions share depths with SPD's floors
+		return add( landmark, Dungeon.depth );
 	}
 	
 	public static boolean add( Landmark landmark, int depth ) {
@@ -584,7 +584,7 @@ public class Notes {
 	}
 
 	public static boolean contains( Landmark landmark ){
-		return contains( landmark, ForkHooks.noteDepth() ); //fork: the new regions share depths with SPD's floors
+		return contains( landmark, Dungeon.depth );
 	}
 
 	public static boolean contains( Landmark landmark, int depth ){
@@ -592,7 +592,7 @@ public class Notes {
 	}
 
 	public static boolean remove( Landmark landmark ) {
-		return remove( landmark, ForkHooks.noteDepth() ); //fork: the new regions share depths with SPD's floors
+		return remove( landmark, Dungeon.depth );
 	}
 
 	public static boolean remove( Landmark landmark, int depth ) {

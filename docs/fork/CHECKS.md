@@ -11,6 +11,10 @@ Before them, the workflow runs `tools/fork/spd_footprint.py`: our code stays in 
 lines of code in Shattered's files, except where `tools/fork/spd-footprint.txt` says why (see [UPDATING.md](UPDATING.md)).
 It needs Python and git only: `python3 tools/fork/spd_footprint.py --list`.
 
+It runs `tools/fork/redirects.py` and `tools/fork/test_redirects.py`: every rule of `tools/fork/redirects.txt` still finds the line
+of Shattered it sends to ours, and a pretend Shattered line that calls what we changed goes to ours. After the tests,
+`redirects.py --same-as core/build/redirected/java` checks that the build read the list the same way.
+
 It also runs `tools/fork/layers.py`: Shattered, the addons and our own code stay apart (see [LAYERS.md](LAYERS.md)),
 `tools/fork/test_resolve_merge.py`: what the merge script settles by itself and what it leaves for a person,
 and `tools/fork/test_release_report.py`: what the report of a new Shattered release finds.
@@ -28,6 +32,9 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
   front of any door (locked, crystal and secret ones and barricades too) or where it cuts off part of the floor.
   It also puts each of them in front of a door, as older versions did, and checks that it makes way when the hero comes in.
   More floors: `--tests '*PlacementTest*' -Pruns=40 -Pseed=7000`.
+- **RedirectsTest** reads the game as it was compiled: no class of Shattered's compares the hero's class in a way that leaves
+  the Rat King out, looks up a trinket without `ForkHooks.trinket`, or makes a piece of Shattered's that one of ours replaces
+  (`tools/fork/redirects.txt`, Dec 29 2026).
 - **SaveFolderTest**: the PC version keeps using the save folder of its old name.
 - **NewRunTest** checks that nothing of one run reaches the next. It finds every static field of `fork/` that the game
   writes while playing, gives it a value no run would leave, then starts a new run and continues a saved one: a field

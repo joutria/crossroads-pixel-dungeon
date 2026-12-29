@@ -6,3 +6,5 @@ def root = file('..')
 def addons = (new File(root, 'addons').listFiles() ?: []).findAll { new File(it, 'java').directory }.sort { it.name }
 sourceSets.main.java.srcDirs += addons.collect { new File(it, 'java') }
 sourceSets.main.java.srcDirs += new File(root, 'crossroads/java')
+// Shattered's calls to what we changed go to our version (tools/fork/redirects.txt): compileJava reads Shattered's code from there
+apply from: new File(root, 'crossroads/redirects.gradle')

@@ -45,7 +45,7 @@ public class GuardianTrap extends Trap {
 	@Override
 	public void activate() {
 
-		for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) { //fork: a copy, as some call others when they notice
+		for (Mob mob : Dungeon.level.mobs) {
 			mob.beckon( pos );
 		}
 

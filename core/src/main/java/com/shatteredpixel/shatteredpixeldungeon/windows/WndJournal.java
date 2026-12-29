@@ -38,7 +38,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Pylon;
 import com.shatteredpixel.shatteredpixeldungeon.items.EnergyCrystal;
 import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
-import com.shatteredpixel.shatteredpixeldungeon.fork.journal.NotesView;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.ClassArmor;
@@ -103,7 +102,7 @@ public class WndJournal extends WndTabbed {
 	
 	private GuideTab guideTab;
 	private AlchemyTab alchemyTab;
-	private NotesView notesTab; //fork: quests, floors and own notes in lists of their own, was NotesTab
+	private NotesTab notesTab;
 	private CatalogTab catalogTab;
 	private BadgesTab badgesTab;
 	
@@ -131,7 +130,7 @@ public class WndJournal extends WndTabbed {
 		add(alchemyTab);
 		alchemyTab.setRect(0, 0, width, height);
 		
-		notesTab = new NotesView(Messages.get(NotesTab.class, "title")); //fork
+		notesTab = new NotesTab();
 		add(notesTab);
 		notesTab.setRect(0, 0, width, height);
 		notesTab.updateList();
@@ -335,7 +334,7 @@ public class WndJournal extends WndTabbed {
 						updateList();
 					}
 				};
-				if (ForkUi.recipePageFound(i)) {
+				if (Document.ALCHEMY_GUIDE.isPageFound(i)) {
 					pageButtons[i].icon(new ItemSprite(sprites[i], null));
 				} else {
 					pageButtons[i].icon(new ItemSprite(ItemSpriteSheet.SOMETHING, null));
@@ -1153,7 +1152,7 @@ public class WndJournal extends WndTabbed {
 				add(title);
 			}
 
-			badgesGlobal = ForkUi.badgeSky(); //fork: joined in constellations
+			badgesGlobal = new BadgesGrid(true);
 			add( badgesGlobal );
 		}
 

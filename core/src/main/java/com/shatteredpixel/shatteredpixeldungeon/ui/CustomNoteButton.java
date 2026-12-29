@@ -132,7 +132,7 @@ public class CustomNoteButton extends IconButton {
 			int top = height+2;
 			int left = 0;
 
-			for (int i = ForkHooks.deepestShown(); i > 0; i --){ //fork: floors counted with the new regions
+			for (int i = Statistics.deepestFloor; i > 0; i --){
 				if (i % 5 == 0 && left > 0){
 					left = 0;
 					top += 17;

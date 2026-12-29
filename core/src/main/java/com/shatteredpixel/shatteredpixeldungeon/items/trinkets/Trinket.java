@@ -53,7 +53,7 @@ public abstract class Trinket extends Item {
 			return -1;
 		}
 
-		Trinket trinket = ForkHooks.trinket(trinketType); //fork: also as an ability
+		Trinket trinket = Dungeon.hero.belongings.getItem(trinketType);
 
 		if (trinket != null){
 			return trinket.buffedLvl();

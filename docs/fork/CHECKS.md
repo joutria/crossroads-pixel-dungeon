@@ -45,7 +45,8 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
   starts the run there and not at the farewell (Dec 28 2026).
 - **WorkshopStartTest** builds the real hero screen and taps its workshop and boss rush buttons the way a finger does: choosing to go
   starts the run at once, and with no hero picked it says what to do (Dec 28 2026: "Go to the workshop does nothing").
-  It also goes through every order of choices (one waiting for a hero, then another): the last one is what the new run is.
+  It also goes through every order of choices (one waiting for a hero, then another): the last one is what the new run is, Lantern Night's
+  window included (Dec 29 2026).
   It also taps Lantern Night's button during the festival: Go starts the run, with no hero it says what to do, and the
   shut Nian Night option says why it is shut.
 - **MinuteHandTierTest**: the Minute Hand's tier doesn't grow with the hero's level; it costs +2, +3, +4 and +5 upgrades for tiers

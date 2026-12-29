@@ -180,6 +180,7 @@ public class WorkshopStartTest extends Check {
 			GameSettings.put("workshop_wins", wins);
 			GameSettings.put("lantern_wins", lanternWins);
 			Rush.picked = false;
+			LanternNight.picked = LanternNight.NOT;
 			Dungeon.hero = null;
 		}
 	}

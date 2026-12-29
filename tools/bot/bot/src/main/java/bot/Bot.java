@@ -73,7 +73,7 @@ import java.util.Set;
  * java bot.Bot key=value ...   out=DIR mode=play|continue|ui|tutorial lang=en|es w=405 h=720 scale=3 seed=1 hero=0
  *                              scenario=mine (the blacksmith's gnoll quest: dig to the geomancer and kill it)
  *                              minutes=10 floors=99 items=all|none saveAt=FLOOR (save and quit there)
- *                              run=dungeon|workshop|krampus|rush (which run the hero screen picks)
+ *                              run=dungeon|lantern|nian|workshop|krampus|rush (which run the hero screen picks)
  */
 public class Bot extends CrossroadsGame { //the game as the launchers start it, with the fork's watch over frames and errors
 
@@ -311,18 +311,22 @@ public class Bot extends CrossroadsGame { //the game as the launchers start it, 
 		} catch (Throwable t){ error("features", t); }
 	}
 
-	//run=workshop|krampus|rush: the run the hero screen's buttons would pick (dungeon when not given),
+	//run=lantern|nian|workshop|krampus|rush: the run the hero screen's buttons would pick (dungeon when not given),
 	//so that the bot plays the separate runs too and not only the dungeon (Dec 29 2026)
 	void pickRun(){
 		String run = arg.getOrDefault("run", "dungeon");
 		com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush.picked = run.equals("rush");
 		com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.picked = run.equals("workshop") ? com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.EXPEDITION
 				: run.equals("krampus") ? com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.KRAMPUS_NIGHT : com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.NOT;
+		com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.picked = run.equals("lantern") ? com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.EXPEDITION
+				: run.equals("nian") ? com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.NIAN_NIGHT : com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.NOT;
 		if (!run.equals("dungeon")) say("run: " + run);
 	}
 
-	//the last floor of Santa's workshop (five floors, two depths apart)
+	//the last floor of Lantern Night or Santa's workshop (five floors, two depths apart)
 	static boolean lastOwnFloor(){
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.in())
+			return com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.floor() >= com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.FLOORS;
 		if (com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.in())
 			return com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.floor(Dungeon.depth) >= com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.FLOORS;
 		return false;

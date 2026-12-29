@@ -118,11 +118,9 @@ public class TimekeepersHourglass extends Artifact {
 								ForkHooks.hourglassOptions(charge >= chargeCap, Messages.get(this, "stasis"), Messages.get(this, "freeze"))) { //fork: choosing the hour
 							@Override
 							protected void onSelect(int index) {
-								if (index == 2) { //fork: dawn or dusk, for all the charge
-									charge = 0;
-									updateQuickslot();
-									ForkHooks.hourglassTurnsSky(Dungeon.hero);
-								} else if (index == 0) {
+								if (index == 2) charge = 0;
+								if (index == 2) ForkHooks.hourglassTurnsSky(Dungeon.hero); //fork: dawn or dusk, for all the charge
+								if (index == 0) {
 									GLog.i( Messages.get(TimekeepersHourglass.class, "onstasis") );
 									GameScene.flash(0x80FFFFFF);
 									Sample.INSTANCE.play(Assets.Sounds.TELEPORT);

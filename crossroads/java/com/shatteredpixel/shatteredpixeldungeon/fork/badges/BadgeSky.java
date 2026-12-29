@@ -457,7 +457,7 @@ public class BadgeSky extends Component {
 		if (best == null) return;
 		Sample.INSTANCE.play(Assets.Sounds.CLICK, 0.7f, 0.7f, 1.2f);
 		if (best.revealed()) Game.scene().addToFront(new WndBadge(best.badge, Badges.isUnlocked(best.badge)));
-		else                 Game.scene().addToFront(new WndBadge(best.badge, hint(best)));
+		else                 Game.scene().addToFront(new WndSecretBadge(best.badge, hint(best)));
 	}
 
 	private static String hint( Star star ){

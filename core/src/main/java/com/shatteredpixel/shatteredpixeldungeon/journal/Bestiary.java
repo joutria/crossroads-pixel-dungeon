@@ -260,11 +260,7 @@ public enum Bestiary {
 				GeyserTrap.class, ExplosiveTrap.class, RockfallTrap.class, PitfallTrap.class,
 				DistortionTrap.class, DisarmingTrap.class, GrimTrap.class);
 
-		REGIONAL.addEntities(ForkHooks.regionalCreatures()); //fork: fork creatures
-		RARE.addEntities(ForkHooks.rareCreatures()); //fork:
-		QUEST.addEntities(ForkHooks.questCreatures()); //fork:
-		BOSSES.addEntities(ForkHooks.bossCreatures()); //fork:
-		NEUTRAL.addEntities(ForkHooks.neutralCreatures()); //fork:
+		for (Bestiary part : values()) part.addEntities(ForkHooks.creaturesOf(part)); //fork: fork creatures
 
 		PLANT.addEntities(Rotberry.class, Sungrass.class, Fadeleaf.class, Icecap.class,
 				Firebloom.class, Sorrowmoss.class, Swiftthistle.class, Blindweed.class,

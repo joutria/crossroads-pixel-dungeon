@@ -539,12 +539,12 @@ public class Dungeon {
 	}
 
 	public static boolean posNeeded() {
-		//fork: every region, old or new, is a floor set of its own (ForkRegions.dropDepth)
+		int depth = ForkHooks.dropDepth(); //fork: every region, old or new, is a floor set of its own (ForkRegions.dropDepth)
 		//2 POS each floor set
-		int posLeftThisSet = 2 - (LimitedDrops.STRENGTH_POTIONS.count - (ForkHooks.dropDepth() / 5) * 2);
+		int posLeftThisSet = 2 - (LimitedDrops.STRENGTH_POTIONS.count - (depth / 5) * 2);
 		if (posLeftThisSet <= 0) return false;
 
-		int floorThisSet = (ForkHooks.dropDepth() % 5);
+		int floorThisSet = (depth % 5);
 
 		//pos drops every two floors, (numbers 1-2, and 3-4) with a 50% chance for the earlier one each time.
 		int targetPOSLeft = 2 - floorThisSet/2;
@@ -556,22 +556,24 @@ public class Dungeon {
 	}
 	
 	public static boolean souNeeded() {
+		int depth = ForkHooks.dropDepth(); //fork
 		int souLeftThisSet;
 		//3 SOU each floor set
-		souLeftThisSet = 3 - (LimitedDrops.UPGRADE_SCROLLS.count - (ForkHooks.dropDepth() / 5) * 3);
+		souLeftThisSet = 3 - (LimitedDrops.UPGRADE_SCROLLS.count - (depth / 5) * 3);
 		if (souLeftThisSet <= 0) return false;
 
-		int floorThisSet = (ForkHooks.dropDepth() % 5);
+		int floorThisSet = (depth % 5);
 		//chance is floors left / scrolls left
 		return Random.Int(5 - floorThisSet) < souLeftThisSet;
 	}
 	
 	public static boolean asNeeded() {
+		int depth = ForkHooks.dropDepth(); //fork
 		//1 AS each floor set
-		int asLeftThisSet = 1 - (LimitedDrops.ARCANE_STYLI.count - (ForkHooks.dropDepth() / 5));
+		int asLeftThisSet = 1 - (LimitedDrops.ARCANE_STYLI.count - (depth / 5));
 		if (asLeftThisSet <= 0) return false;
 
-		int floorThisSet = (ForkHooks.dropDepth() % 5);
+		int floorThisSet = (depth % 5);
 		//chance is floors left / scrolls left
 		return Random.Int(5 - floorThisSet) < asLeftThisSet;
 	}

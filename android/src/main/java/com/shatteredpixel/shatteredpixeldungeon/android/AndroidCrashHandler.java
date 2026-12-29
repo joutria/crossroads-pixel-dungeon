@@ -23,7 +23,6 @@ package com.shatteredpixel.shatteredpixeldungeon.android;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.content.ActivityNotFoundException;
 import android.content.ClipboardManager;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -39,8 +38,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.shatteredpixel.shatteredpixeldungeon.fork.report.BugReport;
-
 import java.io.PrintWriter;
 import java.io.StringWriter;
 
@@ -54,11 +51,6 @@ public class AndroidCrashHandler extends Activity {
 	public static final String TYPE = "type";
 	public static final int TYPE_CRASH = 0;
 	public static final int TYPE_NATIVES = 1;
-
-	//fork: report prepared by the launcher, missing if the game couldn't even start
-	public static final String REPORT = "report";
-	public static final String REPORT_URL = "report_url";
-	public static final String REPORT_LABEL = "report_label";
 
 	@SuppressLint("SetTextI18n")
 	@Override
@@ -94,6 +86,7 @@ public class AndroidCrashHandler extends Activity {
 		}
 
 		String appName = this.getApplicationInfo().nonLocalizedLabel.toString();
+		String devMailAddress = com.shatteredpixel.shatteredpixeldungeon.android.BuildConfig.EMAIL;
 
 		Throwable error = (Throwable) getIntent().getSerializableExtra(EXCEPTION);
 
@@ -104,11 +97,11 @@ public class AndroidCrashHandler extends Activity {
 		String fullMessage;
 		if (type == TYPE_CRASH) {
 			fullMessage = appName + " has run into an error it cannot recover from and has crashed, sorry about that!\n\n" +
-					"If you could, please send this error message to whoever gave you the game:";
+					"If you could, please email this error message to the developer (" + devMailAddress + "):";
 		} else { //type == TYPE_NATIVES
 			fullMessage = appName + " failed to access some of its internal code and cannot start!\n\n" +
 					"Try downloading the game from an official source if you haven't already.\n" +
-					"If you're sure you have, you can send this error message to whoever gave you the game:";
+					"If you're sure you have, you can email this error message to the developer (" + devMailAddress + "):";
 		}
 
 		String gameProperties = "Package: " + getPackageName();
@@ -161,7 +154,7 @@ public class AndroidCrashHandler extends Activity {
 
 		int totalLines = (int)((displayMetrics.heightPixels/displayMetrics.density)/20);
 
-		int lines = landScape ? 5 : 13; //start with some just in case. fork: was 10, leaves room for the GitHub button
+		int lines = landScape ? 5 : 10; //start with some just in case
 		//trim message to fit, this does not trim the version sent in crash reports
 		for (int i = 0; i < fullMessage.length(); i++){
 			if (fullMessage.charAt(i) == '\n'){
@@ -185,49 +178,24 @@ public class AndroidCrashHandler extends Activity {
 		text.setGravity(Gravity.CENTER_VERTICAL);
 		text.setPadding(20, 20, 20, 20);
 
-		String report = getIntent().getStringExtra(REPORT);
-		String emailInfo = report != null ? report //fork: also says where in the run it happened
-				: gameProperties + "\n---------------------\n" + exceptionMsg;
-
-		//fork: opens a new issue already filled in, in the browser. Nothing is sent until the player publishes it
-		String reportUrl = getIntent().getStringExtra(REPORT_URL);
-		String reportLabel = getIntent().getStringExtra(REPORT_LABEL);
-		Button github = new Button(this);
-		github.setOnClickListener(new View.OnClickListener() {
-			@Override
-			public void onClick(View v) {
-				try {
-					startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(
-							reportUrl != null ? reportUrl : BugReport.crashUrl(emailInfo))));
-					//already reported, so the game doesn't offer it again
-					BugReport.forgetCrash(getFilesDir());
-				} catch (ActivityNotFoundException e) {
-					Toast.makeText(AndroidCrashHandler.this, "No browser found!", Toast.LENGTH_SHORT).show();
-				}
-			}
-		});
-		github.setText(reportLabel != null ? reportLabel : "Report on GitHub");
-		github.setTextSize(20);
-		github.setTypeface(font);
-		github.setGravity(Gravity.CENTER);
-		github.setPadding(25, 25, 25, 25);
+		String emailInfo = gameProperties + "\n---------------------\n" + exceptionMsg;
 
 		Button email = new Button(this);
 		email.setOnClickListener(new View.OnClickListener() {
 			@Override
 			public void onClick(View v) {
-				//fork: any app can take the report (chat, mail...), it no longer goes to SPD's developer
-				Intent intent = new Intent(Intent.ACTION_SEND);
-				intent.setType("text/plain");
+				Intent intent = new Intent(Intent.ACTION_SENDTO);
+				intent.setData(Uri.parse("mailto:"));
+				intent.putExtra(Intent.EXTRA_EMAIL, devMailAddress);
 				String subject = "Error report for " + appName;
 				intent.putExtra(Intent.EXTRA_TITLE, subject);
 				intent.putExtra(Intent.EXTRA_SUBJECT, subject);
 				intent.putExtra(Intent.EXTRA_TEXT, "<Add a message describing the error here>\n\nError Info:\n" + emailInfo);
-				startActivity(Intent.createChooser(intent, "Send error report with..."));
+				startActivity(Intent.createChooser(intent, "Send log to developers with..."));
 				finish();
 			}
 		});
-		email.setText("Send Report");
+		email.setText("Start Email");
 		email.setTextSize(20);
 		email.setTypeface(font);
 		email.setGravity(Gravity.CENTER);
@@ -270,15 +238,11 @@ public class AndroidCrashHandler extends Activity {
 		primaryLayout.setGravity(Gravity.CENTER);
 		primaryLayout.addView(text);
 
-		//in portrait it gets a row of its own, in landscape it goes on top of the other buttons
-		if (!landScape) primaryLayout.addView(github);
-
 		LinearLayout buttonLayout = new LinearLayout(this);
 		buttonLayout.setOrientation(landScape ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
 		buttonLayout.setGravity(Gravity.CENTER);
 		primaryLayout.addView(buttonLayout);
 
-		if (landScape) buttonLayout.addView(github);
 		buttonLayout.addView(email);
 		buttonLayout.addView(copy);
 		buttonLayout.addView(close);

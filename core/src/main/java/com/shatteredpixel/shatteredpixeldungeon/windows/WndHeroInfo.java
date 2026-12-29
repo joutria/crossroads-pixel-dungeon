@@ -27,6 +27,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.ArmorAbility;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
@@ -77,11 +78,8 @@ public class WndHeroInfo extends WndTabbed {
 			case CLERIC:
 				tabIcon = new ItemSprite(ItemSpriteSheet.ARTIFACT_TOME, null);
 				break;
-			case SORCERESS: case EXILE: case NECROMANCER: case ELF:
-			case GNOLL: case DOCTOR: case HIGH_PRIEST: case CONJURER: case RAT_KING: case TIME_SHIFTER:
-				tabIcon = new ItemSprite(ForkUi.classIcon(cl), null);
-				break;
 		}
+		if (ForkHooks.isForkClass(cl)) tabIcon = new ItemSprite(ForkUi.classIcon(cl), null); //fork classes
 
 		int finalHeight = MIN_HEIGHT;
 
@@ -212,12 +210,8 @@ public class WndHeroInfo extends WndTabbed {
 							new ItemSprite(ItemSpriteSheet.CUDGEL),
 							new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
 					break;
-				case SORCERESS: case EXILE: case NECROMANCER: case ELF: //fork classes
-				case GNOLL: case DOCTOR: case HIGH_PRIEST: case CONJURER: case RAT_KING: case TIME_SHIFTER:
-					icons = ForkUi.classInfoIcons(cls);
-					break;
 			}
-			icons = ForkUi.withStyleIcon(cls, icons); //fork: combat styles
+			icons = ForkUi.withStyleIcon(cls, icons); //fork: fork classes, and combat styles
 			for (Image im : icons) {
 				add(im);
 			}

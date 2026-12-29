@@ -6,9 +6,9 @@
 
 # the Shattered release last merged (tools/sync-upstream.sh updates it)
 base v4.0.4
-# all our lines of code inside Shattered's files, added or changed: 1,684 on Dec 28 2026, with room for about 50
+# all our lines of code inside Shattered's files, added or changed: 1,521 on Dec 29 2026, with room for about 50
 # more one-line hooks. Lower it when code moves out
-total 1734
+total 1571
 
 # Values of Java enums can only be written inside the enum itself
 actors/hero/Talent.java 164 the fork's talents are values of SPD's Talent enum
@@ -31,27 +31,8 @@ ui/Button.java 6 a locked button still says why it is locked (fork/ui/Locks)
 ui/GameLog.java 6 the messages on screen, for bug reports
 items/Ankh.java 5 blessed and unblessed ankhs are separate stacks
 actors/mobs/npcs/Wandmaker.java 4 the wand maker's quest, for the journal
-items/weapon/melee/MeleeWeapon.java 4 which weapons have an ability, for the classes that can carry any weapon
-windows/WndBadge.java 4 the window of a badge that is still a secret
 ui/changelist/ChangeInfo.java 5 the date under a version's title, in the changes screen
-# Android only: this machine has no Android SDK to build them after a move
-android/src/main/java/com/shatteredpixel/shatteredpixeldungeon/android/AndroidCrashHandler.java 18 the crash screen's GitHub button and report
-android/src/main/java/com/shatteredpixel/shatteredpixeldungeon/android/AndroidLauncher.java 4 the crash report is written before the crash screen starts
 # Still to move into fork classes (blocks inside SPD's methods that use their local variables)
-windows/WndHero.java 9 to move: the hero window's details tab (WndTabbed.IconTab is protected)
-items/scrolls/ScrollOfTransmutation.java 7 to move: gems and sockets follow a transmuted weapon
-ui/BuffIndicator.java 7 to move: the small buff icons that show their number beside them
 windows/WndJournal.java 7 to move: the hint that recipes can be tapped at a pot
-scenes/AmuletScene.java 6 to move: the wish comes true before the run ends
-scenes/InterlevelScene.java 6 to move: the new regions' own intros and loading pictures
-windows/WndGame.java 6 to move: the dev menu, bug report and run notes buttons
-windows/WndSettings.java 6 to move: the interface style button's place
-items/artifacts/TimekeepersHourglass.java 5 to move: dawn or dusk for all the charge
-journal/Bestiary.java 5 to move: the fork's creatures in each part of the bestiary
-ui/InventoryPane.java 5 to move: the pane grows upward and pushes the toolbar
-windows/WndInfoItem.java 5 to move: experience and comparison panel of an item
-ui/ItemSlot.java 4 to move: gem sockets on an item's slot
-ui/OptionSlider.java 4 to move: a slider's title gets smaller when it doesn't fit
+scenes/InterlevelScene.java 4 to move: the new regions' own intros and loading pictures
 ui/Window.java 4 to move: windows that scroll
-windows/WndHeroInfo.java 4 to move: the fork classes' cases
-windows/WndRanking.java 4 to move: helmet and shield in the rankings

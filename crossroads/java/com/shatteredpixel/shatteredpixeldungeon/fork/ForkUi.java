@@ -24,6 +24,8 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork;
 
+import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
+import com.watabou.noosa.BitmapText;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks;
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -191,6 +193,25 @@ public class ForkUi {
 		return Hours.smallIconText(buff);
 	}
 
+	//BuffIndicator: writes that number, in the colours of the health bar's
+	public static void showSmallIconText( Buff buff, BitmapText text ){
+		String small = smallIconText(buff);
+		if (small.isEmpty()) return;
+		text.visible = true;
+		text.hardlight(1f, 1f, 1f);
+		text.alpha(hudTextAlpha());
+		text.text(small);
+		text.measure();
+	}
+
+	//BuffIndicator: beside the icon, as big as the health bar's
+	public static void placeSmallIconText( BitmapText text, Image icon ){
+		text.scale.set(PixelScene.align(hudTextScale()));
+		text.x = icon.x + icon.width() + 1;
+		text.y = icon.y + (icon.height() - text.baseLine()) / 2f;
+		PixelScene.align(text);
+	}
+
 	//Window: only when taller than the screen
 	public static WindowScroll fitScroll( WindowScroll current, Window window, float top, float fullHeight ){
 		return WindowScroll.fit(current, window, top, fullHeight);
@@ -233,6 +254,14 @@ public class ForkUi {
 		return ItemPanel.of(item, width);
 	}
 
+	//WndInfoItem: puts the panel under the title and says where it ends
+	public static float addItemPanel( Window window, Item item, int width, float top ){
+		ItemPanel panel = itemPanel(item, width);
+		panel.moveTo(top);
+		window.add( panel );
+		return panel.bottom();
+	}
+
 	//WndInfoItem: heirlooms tell who carried them
 	public static String itemStory( Item item ){
 		return Heirloom.story(item);
@@ -260,7 +289,7 @@ public class ForkUi {
 	}
 
 	public static Image[] withStyleIcon( HeroClass cls, Image[] icons ){
-		return CombatStyle.withIcon(cls, icons);
+		return CombatStyle.withIcon(cls, ForkClasses.isForkClass(cls) ? classInfoIcons(cls) : icons);
 	}
 
 	// *** Cells ***
@@ -328,6 +357,16 @@ public class ForkUi {
 	//AmuletScene: the wish comes true before the run ends
 	public static void amuletUsed( PixelScene scene, Callback after ){
 		AmuletVoice.showUsed(scene, after);
+	}
+
+	//AmuletScene: a tap on the exit button. The first time it closes both buttons, shows the wish and then calls the
+	//button again; that second time (the button is closed) it lets SPD end the run
+	public static boolean wishFirst( PixelScene scene, StyledButton exit, StyledButton stay, Runnable again ){
+		if (!exit.active) return false;
+		exit.enable(false); //not a lock: already tapped
+		stay.enable(false); //not a lock: the other one was tapped
+		amuletUsed(scene, again::run);
+		return true;
 	}
 
 	//SurfaceScene: the dream ends
@@ -529,6 +568,46 @@ public class ForkUi {
 		return buttons;
 	}
 
+	//WndGame: a button beside one that was given the whole row, as WndGame.addButtons lays them out
+	public static void shareRow( Window menu, RedButton first, RedButton second, int gap ){
+		int width = (int) first.width();
+		first.setSize( (width - gap) / 2, first.height() );
+		menu.add( second );
+		second.setRect( first.right() + gap, first.top(), width - first.right() - gap, first.height() );
+	}
+
+	//WndGame: dev menu and bug report in one row, and the notes of this run
+	public static ArrayList<RedButton[]> menuToolRows( Window menu ){
+		ArrayList<RedButton[]> rows = new ArrayList<>();
+		RedButton dev = devButton(menu);
+		RedButton report = reportButton(menu, dev != null);
+		rows.add(dev != null ? new RedButton[]{ dev, report } : new RedButton[]{ report });
+		RedButton runLog = runLogButton(menu);
+		if (runLog != null) rows.add(new RedButton[]{ runLog });
+		return rows;
+	}
+
+	//WndSettings: beside the last button, or under it on narrow screens. Returns where the buttons end
+	public static float placeStyleButton( RedButton style, StyledButton last, float width, float height, float gap ){
+		float size = last.height();
+		if (width > 200) {
+			last.setSize(width/2-1, size);
+			style.setRect(width/2+1, height - size, width/2-1, size);
+			return height;
+		}
+		style.setRect(0, height + gap, width, size);
+		return style.bottom();
+	}
+
+	//OptionSlider: a title that doesn't fit gets smaller
+	public static RenderedTextBlock fitTitle( Group slider, RenderedTextBlock title, String text, float room ){
+		if (title.width() <= room) return title;
+		slider.remove(title);
+		RenderedTextBlock small = PixelScene.renderTextBlock(text, 5);
+		slider.add(small);
+		return small;
+	}
+
 	//WndGame: dev menu, null when it is off
 	public static RedButton devButton( Window menu ){
 		return DevMenu.enabled() ? DevMenu.button(menu) : null;
@@ -647,6 +726,17 @@ public class ForkUi {
 
 	public static String pickaxeLocked( int cost ){
 		return Blacksmith.Quest.pickaxe == null ? Messages.get(Locks.class, "pickaxe_gone") : favor(cost);
+	}
+
+	//WndBlacksmith: why each button is closed
+	public static void smithLocks( RedButton pickaxe, int pickaxeCost, RedButton reforge, int reforgeCost, RedButton harden, int hardenCost,
+	                               RedButton upgrade, int upgradeCost, RedButton smith, int smithCost, RedButton cashOut, int cashOutCost ){
+		Locks.why(pickaxe, pickaxeLocked(pickaxeCost));
+		Locks.why(reforge, favor(reforgeCost));
+		Locks.why(harden, favor(hardenCost));
+		Locks.why(upgrade, favor(upgradeCost));
+		Locks.why(smith, favor(smithCost));
+		Locks.why(cashOut, favor(cashOutCost));
 	}
 
 	//WndCombo

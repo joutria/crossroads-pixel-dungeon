@@ -231,9 +231,7 @@ public class ShopRoom extends SpecialRoom {
 
 		MeleeWeapon w;
 		MissileWeapon m;
-		//fork: the region after Yog (depth 26) stocks like the last SPD shop
-		int shopDepth = Math.min(Dungeon.depth, 21);
-		switch (shopDepth) {
+		switch (Math.min(Dungeon.depth, 21)) { //fork: the region after Yog (depth 26) stocks like the last SPD shop
 		case 6: default:
 			w = (MeleeWeapon) Generator.random(Generator.wepTiers[1]);
 			m = (MissileWeapon) Generator.random(Generator.misTiers[1]);

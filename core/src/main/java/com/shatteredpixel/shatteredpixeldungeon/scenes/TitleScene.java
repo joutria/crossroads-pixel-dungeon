@@ -80,8 +80,7 @@ public class TitleScene extends PixelScene {
 	private StyledButton btnChanges;
 	private StyledButton btnSettings;
 	private StyledButton btnAbout;
-	private StyledButton btnReport; //fork
-	private StyledButton btnUpdate; //fork
+	private TitleButtons forkButtons; //fork: bug report, and new version
 
 	private BitmapText version;
 	private IconButton btnFade;
@@ -255,8 +254,7 @@ public class TitleScene extends PixelScene {
 		version.y = insets.top + h - version.height() - (DeviceCompat.isDesktop() ? 2 : 4);
 		add( version );
 
-		btnReport = TitleButtons.report(this, GREY_TR, insets.left + 2, insets.top + h - 16); //fork: bug report, in the free corner opposite the version
-		btnUpdate = TitleButtons.update(this, GREY_TR, insets.left + (w - 110) / 2f, btnPlay.top() - 18); //fork: new version, only seen while there is one
+		forkButtons = new TitleButtons(this, GREY_TR, insets.left, insets.top + h, w, btnPlay.top()); //fork
 
 		btnFade = new IconButton(Icons.CHEVRON.get()){
 			@Override
@@ -333,8 +331,6 @@ public class TitleScene extends PixelScene {
 		btnChanges.enable(alpha != 0);
 		btnSettings.enable(alpha != 0);
 		btnAbout.enable(alpha != 0);
-		btnReport.enable(alpha != 0); //fork
-		btnUpdate.enable(alpha != 0); //fork
 
 		btnPlay.alpha(alpha);
 		btnSupport.alpha(alpha);
@@ -344,8 +340,7 @@ public class TitleScene extends PixelScene {
 		btnChanges.alpha(alpha);
 		btnSettings.alpha(alpha);
 		btnAbout.alpha(alpha);
-		btnReport.alpha(alpha); //fork
-		btnUpdate.alpha(alpha); //fork
+		forkButtons.fade(alpha); //fork
 
 		version.alpha(alpha);
 		btnFade.icon().alpha(alpha);

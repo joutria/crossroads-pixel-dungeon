@@ -11,7 +11,8 @@ Before them, the workflow runs `tools/fork/spd_footprint.py`: our code stays in 
 lines of code in Shattered's files, except where `tools/fork/spd-footprint.txt` says why (see [UPDATING.md](UPDATING.md)).
 It needs Python and git only: `python3 tools/fork/spd_footprint.py --list`.
 
-It also runs `tools/fork/layers.py`: Shattered, the addons and our own code stay apart (see [LAYERS.md](LAYERS.md)).
+It also runs `tools/fork/layers.py`: Shattered, the addons and our own code stay apart (see [LAYERS.md](LAYERS.md)),
+and `tools/fork/test_resolve_merge.py`: what the merge script settles by itself and what it leaves for a person.
 
 Every check extends `Check`: **anything the game catches and reports while a check runs fails it**. On a phone those
 errors become a crash report, a window that does nothing or a broken text, and the game keeps going, so a check
@@ -26,6 +27,7 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
   front of any door (locked, crystal and secret ones and barricades too) or where it cuts off part of the floor.
   It also puts each of them in front of a door, as older versions did, and checks that it makes way when the hero comes in.
   More floors: `--tests '*PlacementTest*' -Pruns=40 -Pseed=7000`.
+- **SaveFolderTest**: the PC version keeps using the save folder of its old name.
 - **NewRunTest** checks that nothing of one run reaches the next. It finds every static field of `fork/` that the game
   writes while playing, gives it a value no run would leave, then starts a new run and continues a saved one: a field
   that still holds that value was not put back (the New Stem's counter and the unique weapons' power once carried

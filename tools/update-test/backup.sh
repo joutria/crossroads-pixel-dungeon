@@ -59,7 +59,7 @@ choose_folder(){
   button last 5; shot picker
   { press Documents || { press "Show roots" && press "$(adb shell getprop ro.product.model | tr -d '\r')" && press Documents; }; } && press "$folder"
   press "Use this folder|Select" && press "Allow" && say "ok   folder chosen" || fail "could not choose the folder"; shot folder; }
-closed(){ if adb logcat -d | grep -q "AndroidCrashHandler\|Process: com\.\(shattered\|joutria\)"; then fail "$1 closed"; fi; }
+closed(){ if adb logcat -d | grep -q "ForkCrashHandler\|Process: com\.\(shattered\|joutria\)"; then fail "$1 closed"; fi; }
 
 api=$(adb shell getprop ro.build.version.sdk | tr -d '\r'); adb root > /dev/null; sleep 3; adb wait-for-device
 adb shell settings put secure immersive_mode_confirmations confirmed

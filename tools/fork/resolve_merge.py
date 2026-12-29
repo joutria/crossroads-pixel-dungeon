@@ -5,6 +5,9 @@ Git stops when both sides touched the same or neighbouring lines, even if the ch
 other. This looks at each conflict again, word by word:
  - files that are ours alone (OURS below) keep our version;
  - a conflict where each side changed different words gets both changes;
+ - where ours only says something our own way (tools/fork/wordings.txt), Shattered's new lines get that wording too, and
+   lines it took out go;
+ - lines of ours beside something Shattered changed, and lines both added at the same place, are all kept;
  - the same words changed by both sides, or a file deleted by one side, is left for a person.
 Everything settled here is written to build/merge-report.txt, to be read before committing: both changes are kept,
 but whether they still make sense together is for a person to say.
@@ -24,6 +27,7 @@ OURS = re.compile(r"^(README\.md|docs/PULL_REQUEST_TEMPLATE\.md|docs/FUNDING\.ym
                   r"|core/src/main/assets/custom/.*|core/src/main/assets/messages/custom/.*)$")
 TOKEN = re.compile(r"\w+|[^\S\n]+|\n|[^\w\s]")
 REPORT = "build/merge-report.txt"
+WORDINGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "wordings.txt")
 
 
 def git(*args, check=True, data=None):
@@ -31,6 +35,67 @@ def git(*args, check=True, data=None):
     if check and p.returncode:
         sys.exit("git %s: %s" % (" ".join(args), p.stderr.decode()))
     return p.stdout
+
+
+def read_wordings():
+    """(pattern, replacement) of each line of tools/fork/wordings.txt"""
+    rules = []
+    with open(WORDINGS, encoding="utf-8") as f:
+        for n, line in enumerate(f, 1):
+            line = line.rstrip("\n")
+            if not line or line.startswith("#"):
+                continue
+            shattered, arrow, ours = line.partition("  =>  ")
+            if not arrow:
+                sys.exit("%s:%d: write PATTERN  =>  OURS" % (WORDINGS, n))
+            rules.append((re.compile(shattered), ours))
+    return rules
+
+
+def reworded(ours, base, theirs):
+    """base and theirs in our wording, with only the wordings that ours really uses there"""
+    for pattern, wording in read_wordings():
+        new = pattern.sub(wording, base)
+        if new != base and new.count("\n") == base.count("\n") and closer(ours, base, new):
+            base, theirs = new, pattern.sub(wording, theirs)
+    return base, theirs
+
+
+def closer(ours, before, after):
+    """does the wording make every line it changes one that ours has?"""
+    have = {plain(l) for l in ours.split("\n")}
+    changed = [plain(a) for b, a in zip(before.split("\n"), after.split("\n")) if a != b]
+    return all(any(a and a in h for h in have) for a in changed)
+
+
+def plain(line):
+    """a line without its notes or the space around it"""
+    return re.sub(r"/\*.*?\*/|//.*", "", line).replace(" ", "").strip()
+
+
+def same(a, b):
+    return [plain(l) for l in a.split("\n") if plain(l)] == [plain(l) for l in b.split("\n") if plain(l)]
+
+
+def balanced(text):
+    """whole statements or members: every brace it opens it closes, in order"""
+    depth = 0
+    for c in "\n".join(re.sub(r"//.*|\"(\\\\.|[^\"\\\\])*\"", "", l) for l in text.split("\n")):
+        depth += (c == "{") - (c == "}")
+        if depth < 0:
+            return False
+    return depth == 0
+
+
+def keep_beside(ours, base, theirs):
+    """ours is base with whole lines added before or after it: they stay on that side of what Shattered has now"""
+    if not theirs.strip() and base.strip():
+        return None  # Shattered took out what they stood beside: whether they are still wanted is for a person
+    if ours.endswith(base) and balanced(ours[:len(ours) - len(base)]):
+        return ours[:len(ours) - len(base)] + theirs
+    if base and ours.startswith(base) and balanced(ours[len(base):]):
+        return theirs + ours[len(base):]
+    return None
 
 
 def merge_file(ours, base, theirs, *options):
@@ -85,9 +150,7 @@ def settle(path, ours, base, theirs, report):
 
     def one(match):
         nonlocal settled, left
-        both = settle_imports(*match.groups())
-        if both is None:
-            both = merge_words(*match.groups())
+        both = settle_text(path, *match.groups())
         if both is None:
             left += 1
             return match.group(0)
@@ -96,6 +159,22 @@ def settle(path, ours, base, theirs, report):
         return both
 
     return CONFLICT.sub(one, merged.decode()).encode(), settled, left
+
+
+def settle_text(path, ours, base, theirs):
+    """one conflict: what the file should say, or None if a person has to decide"""
+    both = settle_imports(ours, base, theirs)
+    if both is not None:
+        return both
+    if path.endswith(".java"):
+        # before comparing word by word, which would put Shattered's new words inside our wording
+        base, theirs = reworded(ours, base, theirs)
+        if base.strip() and same(ours, base):
+            return theirs  # nothing of ours but the wording, which Shattered's lines now have too
+    both = merge_words(ours, base, theirs)
+    if both is None and path.endswith(".java"):
+        both = keep_beside(ours, base, theirs)
+    return both
 
 
 def conflicted(listing):

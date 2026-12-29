@@ -198,8 +198,7 @@ public class Belongings implements Iterable<Item> {
 		bundle.put( MISC, misc );
 		bundle.put( RING, ring );
 		bundle.put( SECOND_WEP, secondWep );
-		bundle.put( "fork_helmet", helmet ); //fork
-		bundle.put( "fork_shield", shield ); //fork
+		ForkHooks.storeGear( this, bundle ); //fork: helmet and shield
 	}
 
 	public static boolean bundleRestoring = false;
@@ -227,11 +226,7 @@ public class Belongings implements Iterable<Item> {
 		secondWep = (KindOfWeapon) bundle.get(SECOND_WEP);
 		if (secondWep() != null)    secondWep().activate(owner);
 
-		//fork: saves from before these slots simply have them empty
-		helmet = (com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Helmet) bundle.get("fork_helmet");
-		if (helmet() != null)       helmet().activate(owner);
-		shield = (com.shatteredpixel.shatteredpixeldungeon.fork.items.gear.Shield) bundle.get("fork_shield");
-		if (shield() != null)       shield().activate(owner);
+		ForkHooks.restoreGear( this, owner, bundle ); //fork: helmet and shield
 
 		bundleRestoring = false;
 	}
@@ -239,8 +234,7 @@ public class Belongings implements Iterable<Item> {
 	public void clear(){
 		backpack.clear();
 		weapon = secondWep = null;
-		helmet = null; //fork
-		shield = null; //fork
+		ForkHooks.clearGear( this ); //fork: helmet and shield
 		armor = null;
 		artifact = null;
 		misc = null;
@@ -408,8 +402,7 @@ public class Belongings implements Iterable<Item> {
 				Badges.validateItemLevelAquired(ring());
 			}
 		}
-		if (helmet() != null) helmet().identify(); //fork
-		if (shield() != null) shield().identify(); //fork
+		ForkHooks.identifyGear( this ); //fork: helmet and shield
 		if (ShardOfOblivion.passiveIDDisabled()){
 			GLog.p(Messages.get(ShardOfOblivion.class, "identify_ready_worn"));
 		}

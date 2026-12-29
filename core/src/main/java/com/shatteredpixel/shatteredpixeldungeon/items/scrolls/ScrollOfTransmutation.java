@@ -164,17 +164,13 @@ public class ScrollOfTransmutation extends InventoryScroll {
 		return new ScrollOfTransmutation().usableOnItem(item);
 	}
 
+	//fork: gems and sockets follow the weapon into its new form; gems can be transmuted too
 	public static Item changeItem( Item item ){
-		//fork: gems and sockets follow the weapon into its new form; gems can be transmuted too
-		Item result = changeItemBase(item);
-		ForkHooks.transmuted(item, result);
-		return result;
+		return ForkHooks.changeItem(item, ScrollOfTransmutation::changeItemBase);
 	}
 
 	private static Item changeItemBase( Item item ){
-		if (ForkHooks.transmutesItself(item)) { //fork
-			return ForkHooks.transmute(item);
-		} else if (item instanceof MagesStaff) {
+		if (item instanceof MagesStaff) {
 			return changeStaff((MagesStaff) item);
 		}else if (item instanceof TippedDart){
 			return changeTippedDart( (TippedDart)item );

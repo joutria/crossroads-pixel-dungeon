@@ -199,8 +199,8 @@ public class Trinity extends ArmorAbility {
 				add(btnBody);
 				top = (int)btnBody.bottom();
 
-				com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.set(btnBody, Dungeon.hero.buff(MagicImmune.class) == null && armor.charge >= trinityChargeUsePerEffect(bodyForm.getClass()),
-						com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi.trinityLocked(Dungeon.hero.buff(MagicImmune.class) != null, armor.charge, trinityChargeUsePerEffect(bodyForm.getClass()))); //fork: says why
+				btnBody.enable(Dungeon.hero.buff(MagicImmune.class) == null && armor.charge >= trinityChargeUsePerEffect(bodyForm.getClass()));
+				com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.why(btnBody, com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi.trinityLocked(Dungeon.hero.buff(MagicImmune.class) != null, armor.charge, trinityChargeUsePerEffect(bodyForm.getClass()))); //fork
 			}
 
 			if (mindForm != null){
@@ -229,9 +229,11 @@ public class Trinity extends ArmorAbility {
 				add(btnMind);
 				top = (int)btnMind.bottom();
 
-				boolean mindImmune = mindForm instanceof Wand && Dungeon.hero.buff(MagicImmune.class) != null; //fork
-				com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.set(btnMind, !mindImmune && armor.charge >= trinityChargeUsePerEffect(mindForm.getClass()),
-						com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi.trinityLocked(mindImmune, armor.charge, trinityChargeUsePerEffect(mindForm.getClass()))); //fork: says why
+				btnMind.enable(armor.charge >= trinityChargeUsePerEffect(mindForm.getClass()));
+				if (mindForm instanceof Wand && Dungeon.hero.buff(MagicImmune.class) != null){
+					btnMind.enable(false);
+				}
+				com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.why(btnMind, com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi.trinityLocked(mindForm instanceof Wand && Dungeon.hero.buff(MagicImmune.class) != null, armor.charge, trinityChargeUsePerEffect(mindForm.getClass()))); //fork
 			}
 
 			if (spiritForm != null){
@@ -275,8 +277,8 @@ public class Trinity extends ArmorAbility {
 				add(btnSpirit);
 				top = (int)btnSpirit.bottom();
 
-				com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.set(btnSpirit, Dungeon.hero.buff(MagicImmune.class) == null && armor.charge >= trinityChargeUsePerEffect(spiritForm.getClass()),
-						com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi.trinityLocked(Dungeon.hero.buff(MagicImmune.class) != null, armor.charge, trinityChargeUsePerEffect(spiritForm.getClass()))); //fork: says why
+				btnSpirit.enable(Dungeon.hero.buff(MagicImmune.class) == null && armor.charge >= trinityChargeUsePerEffect(spiritForm.getClass()));
+				com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.why(btnSpirit, com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi.trinityLocked(Dungeon.hero.buff(MagicImmune.class) != null, armor.charge, trinityChargeUsePerEffect(spiritForm.getClass()))); //fork
 			}
 
 			resize(width, top);

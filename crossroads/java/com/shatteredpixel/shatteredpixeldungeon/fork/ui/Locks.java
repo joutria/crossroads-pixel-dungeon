@@ -27,6 +27,7 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.ui;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.ui.Button;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ItemSlot;
 import com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndMessage;
@@ -64,6 +65,11 @@ public class Locks {
 	public static void set( ItemSlot b, boolean open, String why ){
 		b.enable(open);
 		if (!open) b.lock(why == null ? unavailable() : why);
+	}
+
+	//for a button that SPD's line before this one has just opened or closed: says why if it closed it
+	public static void why( Button b, String why ){
+		if (!b.active) b.lock(why == null ? unavailable() : why);
 	}
 
 	//null when the choice can be made, else why not: the first reason that holds

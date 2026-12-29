@@ -154,7 +154,8 @@ public class WndTradeItem extends WndInfoItem {
 		};
 		btnBuy.setRect( 0, pos + GAP, width, BTN_HEIGHT );
 		btnBuy.icon(new ItemSprite(ItemSpriteSheet.GOLD));
-		com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.set(btnBuy, price <= Dungeon.gold, com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.gold(price)); //fork: says why
+		btnBuy.enable(price <= Dungeon.gold);
+		com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.why(btnBuy, com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.gold(price)); //fork
 		add( btnBuy );
 
 		pos = btnBuy.bottom();

@@ -42,6 +42,7 @@
 			</intent-filter>
 		</activity>
 		<activity android:name=".AndroidCrashHandler" />
+		<activity android:name=".ForkCrashHandler" />
 	</application>
 
 </manifest>

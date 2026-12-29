@@ -71,7 +71,8 @@ public class WndMonkAbilities extends Window {
 			moveBtn.multiline = true;
 			moveBtn.setSize(width, moveBtn.reqHeight());
 			moveBtn.setRect(0, pos, width, moveBtn.reqHeight());
-			com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.set(moveBtn, abil.usable(energyBuff), com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi.monkLocked(energyBuff, abil)); //fork: says why
+			moveBtn.enable(abil.usable(energyBuff));
+			com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks.why(moveBtn, com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi.monkLocked(energyBuff, abil)); //fork
 			add(moveBtn);
 			pos = moveBtn.bottom() + MARGIN;
 		}

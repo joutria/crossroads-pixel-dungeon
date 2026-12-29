@@ -390,9 +390,7 @@ public class WndRanking extends WndTabbed {
 			}
 
 			//fork: helmet and shield share the last row
-			java.util.ArrayList<Item> gear = new java.util.ArrayList<>();
-			if (stuff.helmet != null) gear.add(stuff.helmet);
-			if (stuff.shield != null) gear.add(stuff.shield);
+			java.util.ArrayList<Item> gear = ForkHooks.wornGear(stuff);
 			slotsActive += gear.size();
 
 			float slotWidth = Math.min(28, ((WIDTH - slotsActive + 1) / (float)slotsActive));

@@ -357,7 +357,7 @@ below says that a system has a hook in an SPD file, that hook goes through one o
 - `fork/report/WndBugReport`: shows the report before opening it, or copies it. Opened from the in-game menu (`WndGame`)
   and the title screen (`TitleScene`, bottom left).
 - Crashes: `AndroidLauncher` and the desktop's `ForkCrashHandler` call `BugReport.crashed` while the run is still in memory; it is
-  kept in `fork_last_crash.txt` until reported. `AndroidCrashHandler` has a "Report on GitHub" button, and the PC crash
+  kept in `fork_last_crash.txt` until reported. Android's `ForkCrashHandler` (SPD's `AndroidCrashHandler` stays unused) has a "Report on GitHub" button, and the PC crash
   dialog opens the issue instead of an email.
 - `fork/dev/DevTag`: purple tag under the enemy counter that opens the dev menu; hook in `MenuPane`. Only while the dev
   menu switch is on.

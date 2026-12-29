@@ -29,6 +29,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.ForkStatsTab;
+import com.shatteredpixel.shatteredpixeldungeon.fork.spd.HeroWindowFork;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
@@ -55,7 +56,7 @@ import com.watabou.noosa.ui.Component;
 import java.util.ArrayList;
 import java.util.Locale;
 
-public class WndHero extends WndTabbed {
+public class WndHero extends HeroWindowFork { //fork: a details tab, was WndTabbed
 	
 	private static final int WIDTH		= 120;
 	private final int HEIGHT = ForkStatsTab.windowHeight(); //fork: was always 120
@@ -63,7 +64,6 @@ public class WndHero extends WndTabbed {
 	private ForkStatsTab stats; //fork: was StatsTab
 	private TalentsTab talents;
 	private BuffsTab buffs;
-	private com.shatteredpixel.shatteredpixeldungeon.fork.hero.HeroDetails details; //fork
 
 	public static int lastIdx = 0;
 
@@ -114,17 +114,7 @@ public class WndHero extends WndTabbed {
 			}
 		} );
 
-		//fork: a details tab with combat numbers, hunger and resistances
-		details = new com.shatteredpixel.shatteredpixeldungeon.fork.hero.HeroDetails();
-		add( details );
-		details.setRect(0, 0, WIDTH, HEIGHT);
-		add( new IconTab( new com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite(com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet.ROUND_SHIELD) ) {
-			protected void select( boolean value ) {
-				super.select( value );
-				if (selected) { lastIdx = 3; details.refresh(); }
-				details.visible = details.active = selected;
-			}
-		} );
+		addDetailsTab(WIDTH, HEIGHT); //fork
 
 		layoutTabs();
 
@@ -151,7 +141,6 @@ public class WndHero extends WndTabbed {
 		talents.layout();
 		buffs.layout();
 		stats.layoutList(); //fork
-		details.setPos(0, 0);
 	}
 
 	private class StatsTab extends Group {

@@ -36,6 +36,9 @@ jobs:
       - name: What the merge script settles by itself
         run: python3 tools/fork/test_resolve_merge.py
 
+      - name: What the report of a new Shattered release finds
+        run: python3 tools/fork/test_release_report.py
+
       - uses: actions/setup-java@v6
         with:
           distribution: temurin

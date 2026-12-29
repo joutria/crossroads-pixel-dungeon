@@ -12,7 +12,8 @@ lines of code in Shattered's files, except where `tools/fork/spd-footprint.txt` 
 It needs Python and git only: `python3 tools/fork/spd_footprint.py --list`.
 
 It also runs `tools/fork/layers.py`: Shattered, the addons and our own code stay apart (see [LAYERS.md](LAYERS.md)),
-and `tools/fork/test_resolve_merge.py`: what the merge script settles by itself and what it leaves for a person.
+`tools/fork/test_resolve_merge.py`: what the merge script settles by itself and what it leaves for a person,
+and `tools/fork/test_release_report.py`: what the report of a new Shattered release finds.
 
 Every check extends `Check`: **anything the game catches and reports while a check runs fails it**. On a phone those
 errors become a crash report, a window that does nothing or a broken text, and the game keeps going, so a check
@@ -33,6 +34,8 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
   that still holds that value was not put back (the New Stem's counter and the unique weapons' power once carried
   over). A new static field fails it until it is put back in `ForkHooks.resetRun`/`resetQuests`, kept in the save, or
   named in `OUTLIVE` with the reason it belongs to the app and not to a run.
+- **NewReleaseTest** loads runs saved before a thing existed, with each item of the loot in turn as the new one, as on the day a Shattered
+  release that adds it is merged: everything else keeps the chance it had, so an artifact already found doesn't come out again.
 - **StraysTest** checks who comes down the stairs with the hero, and that the rivals piled up in older saves go away.
 - **SeasonsTest** checks the dates of the holidays of `fork/seasons`, and that each leaves its things on new floors, within reach.
 - **WorkshopTest** checks that every run of Santa's workshop has its six elves, Grumblers, letters, belts and upgrades within reach,

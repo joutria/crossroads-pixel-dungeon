@@ -31,7 +31,8 @@ addons/remixed/java/...     its code: classes of the package ...shatteredpixeldu
 
 ## The assembly
 
-- `fork/Assembly` lists the pieces, in order. **New loot goes at the end of the list**: saves keep the chances of the loot by place.
+- `fork/Assembly` lists the pieces, in order. **New loot goes at the end of the list**: runs saved up to v2.7.41 keep the
+  chances of the artifacts by place (newer builds name each thing, `ForkLoot.store`).
 - `fork/ForkHooks` and `fork/ForkUi` are what Shattered's files call. Each method is a moment of the game (a hit, a new floor, a
   turn), and the order of its lines is the order in which the systems act.
 - `fork/ForkSettings` has the switch that turns each piece off.

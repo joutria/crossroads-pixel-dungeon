@@ -30,14 +30,39 @@ cd crossroads-pixel-dungeon
 git remote add upstream https://github.com/00-Evan/shattered-pixel-dungeon.git
 ```
 
-Each new release:
+Every release goes through the same steps, in this order. Nothing is skipped because a release looks small.
 
-```
-git checkout master
-git pull
-tools/sync-upstream.sh          # newest release tag, or: tools/sync-upstream.sh v4.1.0
-git push
-```
+1. **Report.** `tools/fork/release_report.py v4.1.0` changes nothing. It lists what git would merge without a word and break
+   later, as boxes to tick, and what is new. Paste its "To settle before merging" part in the pull request.
+2. **Merge**, on a branch from an up to date `master`: `tools/sync-upstream.sh` (newest release tag, or `tools/sync-upstream.sh
+   v4.1.0`). It prints the report again, merges, settles the harmless conflicts and leaves the rest listed (below).
+3. **Settle the boxes** of the report:
+
+   | The report says | What to do |
+   |---|---|
+   | A class with the name of one of ours | If it is the same thing, keep Shattered's, and `Bundle.addAlias` ours to it so that saves find it. If not, ours keeps its name (saves) and gets another text |
+   | A new value under a name we use | Rename nothing that is saved: ask Jose before merging |
+   | A new hero | Look at every `ordinal()` of `HeroClass`, `HeroClass.is` and `wordings.txt` |
+   | Texts that both have | Remove ours, unless the change is on purpose |
+   | Classes removed or moved | `Bundle.addAlias` for those a save can hold; ConsistencyTest names them too |
+   | A floor branch from 2 up | Ours are saved in runs and can't move: give Shattered's new area a free number, 30 or more |
+   | Lines that need our wording | `tools/fork/release_report.py --after` lists the ones still left once merged |
+
+4. **Adapt what is new**: items, enemies and talents in our regions, heroes, allies, gems and alchemy. What Shattered now has and we
+   had borrowed stays only once.
+5. **Check**: `./gradlew -p tools/checks test`. ConsistencyTest turns red if the release changes how the game plays: read each changed
+   line, it is exactly what changes for the player, and record it again (`-Precord`) once each has a reason. A line gone from
+   `saved-classes` is always a mistake.
+6. **An old run**: load a run saved with the published version (`tools/update-test`), as well as a new one.
+7. **Publish it alone**, as its own version with its patch note ([RELEASES.md](RELEASES.md)), with a merge commit, never a squash.
+
+### Why saved games are safe
+
+Shattered keeps the chances of the loot by place, so a new item of its own would move all of ours. Since Dec 28 2026 each
+save also says whose chance is whose (`ForkLoot.store` and `restore`), and NewReleaseTest loads runs saved before each thing existed.
+**Rule: what we save names things, it never counts places in a list of Shattered's.**
+
+### Conflicts
 
 When git finds conflicts, the script runs `tools/fork/resolve_merge.py`, which settles the harmless ones: files where
 only our version counts (README, icons, `custom/` assets and texts), and lines where SPD and we changed different

@@ -38,7 +38,7 @@ addons/remixed/java/...     its code: classes of the package ...shatteredpixeldu
 - `fork/ForkSettings` has the switch that turns each piece off.
 - `tools/fork/redirects.txt` lists Shattered's calls that go to ours wherever Shattered writes them (our layer's "!important"):
   the build applies it to Shattered's code as it compiles it, and Shattered's files keep their own words. See
-  [UPDATING.md](UPDATING.md#redirects-our-layers-important).
+  [REDIRECTS.md](REDIRECTS.md).
 
 ## Never change the package or the name of a class
 

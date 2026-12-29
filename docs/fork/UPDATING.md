@@ -58,31 +58,12 @@ Every release goes through the same steps, in this order. Nothing is skipped bec
 
 ### Redirects: our layer's "!important"
 
-Jose, Dec 29 2026: "If they're using a function we have modified so much it's not the same any more, we need to make sure our
-layer takes those function calls and redirects them the right way, kind of what !important does in css."
-
-Some of Shattered's calls must reach our version wherever Shattered writes them: a check of the hero's class has to count the
-Rat King (`heroClass.is`), a trinket can be held as an ability (`ForkHooks.trinket`), keys work in our regions, a floor number a
-player reads is counted with the new regions, and some windows and pieces of Shattered are replaced by ours (the stats tab, the
-notes, press and hold on the map). These are listed in `tools/fork/redirects.txt`, and **Shattered's files keep Shattered's words**:
-`crossroads/redirects.gradle` applies the list to a copy of Shattered's code as the game is compiled (`core/build/redirected/java`,
-with a list of every line it changed in `core/build/redirected/report.txt`). Lines keep their numbers, so crash reports point at
-the right line of Shattered's file.
-
-- **A new release** that writes `heroClass == HeroClass.MAGE`, or looks up a new trinket in the belongings, runs ours without anyone
-  touching its lines, and a line of theirs that we redirect can't conflict, as we don't change it. The report of the release
-  (step 1) lists each such new line once, to read: where Shattered's own call is the right one, add `except FILE: TEXT` under the rule.
-- **A line we redirect that the release changes** (an `in FILE:` rule) stops the build, with the rule's line in `redirects.txt` and
-  what to do: read what Shattered did with the line, write the rule again for the new line, or remove it if the call is gone. It
-  never runs their line in silence. The report lists these too, before merging.
-- **A new redirect** of ours: put Shattered's line back as Shattered wrote it and add the rule, rather than editing its line.
-  `everywhere:` for what is true wherever Shattered writes it, `in FILE:` for one line. `tools/fork/redirects.py --show FILE`
-  prints a file as it is compiled, `--list` every redirected line.
-- **A method whose body we changed** is redirected from inside: Shattered's method keeps its name and calls ours in one line, and
-  its own body moves to a private method beside it (`ScrollOfTransmutation.changeItem` -> `ForkHooks.changeItem(item,
-  ScrollOfTransmutation::changeItemBase)`, `AscensionChallenge.statModifier`). Every caller, old or new, gets ours.
-- `tools/fork/rehearse_redirects.sh` merges a pretend release (a changed line of ours and a new trinket, then a changed line we
-  replace) and checks what the compiled game calls. Run it after changing the redirects or the merge scripts.
+Some of Shattered's calls must reach our version wherever Shattered writes them (hero class checks that count the Rat King,
+trinkets held as abilities, keys in our regions, floor numbers, windows of ours that replace Shattered's). They are listed in
+`tools/fork/redirects.txt`, Shattered's files keep Shattered's words, and the build sends those calls to ours as it compiles the
+game. In each release: the report lists the new lines that will be redirected (read them once) and the lines we redirect that the
+release changes (write those rules again); a rule that no longer fits stops the build and says what to do.
+How it works, why, and how to add a redirect: [REDIRECTS.md](REDIRECTS.md).
 
 ### Why saved games are safe
 
@@ -139,7 +120,7 @@ shattered while keeping our changes in the future. This should be the approach f
   `WndBag`). When we replace a whole piece, keep theirs untouched even if unused, write ours beside it and change
   only the line that creates it (`WndHero.ForkStatsTab`, `NotesView`, `ForkCrashHandler` on PC and Android).
 - **A call of Shattered's that must reach ours** wherever it is written (a class check, a replaced window) goes in
-  `tools/fork/redirects.txt`, and Shattered's line stays as Shattered wrote it (see "Redirects" above).
+  `tools/fork/redirects.txt`, and Shattered's line stays as Shattered wrote it ([REDIRECTS.md](REDIRECTS.md)).
 - **The same small change in many SPD lines** that only matters for merging goes in `tools/fork/wordings.txt`, so that a merge
   repeats it by itself.
 - **Use what SPD already has** for our content before writing our own: `TargetActTriggerBuff` for effects that last

@@ -1526,6 +1526,8 @@ apagado: se activa en "Contenido nuevo", en el menú principal.
 - **Organización del código:** en capas. `core/` es Shattered, `addons/` lo que viene de cada una de las otras versiones y
   `crossroads/` lo nuestro, que decide qué piezas entran y en qué orden ([docs/fork/LAYERS.md](docs/fork/LAYERS.md)). Los archivos de SPD solo llevan
   enganches de una línea marcados con `//fork:`, para que las actualizaciones de SPD den pocos conflictos.
+  Las llamadas de SPD a lo que cambiamos (el Rey Rata, los ornamentos, los pisos de nuestras regiones) van a lo nuestro al
+  compilar, aunque SPD las escriba de nuevo: es nuestro `!important` ([docs/fork/REDIRECTS.md](docs/fork/REDIRECTS.md)).
   Los interruptores de cada función están en `fork/ForkSettings.java`, los textos en
   `core/src/main/assets/messages/custom/` y los sprites en `core/src/main/assets/custom/`.
 - **Firma del APK:** la versión de GitHub y la de Google Play, y la clave de cada una, en [docs/fork/SIGNING.md](docs/fork/SIGNING.md).

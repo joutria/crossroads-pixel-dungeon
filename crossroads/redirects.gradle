@@ -3,7 +3,7 @@
 // tools/fork/redirects.txt to a copy of them in core/build/redirected/java, and that copy is what gets compiled, together with the
 // addons and our own code. Every line stays where it was, so crash reports point at the right line of Shattered's file.
 // tools/fork/redirects.py reads the list the same way (the checks compare both). What to do when this stops the build:
-// docs/fork/UPDATING.md, "Redirects".
+// docs/fork/REDIRECTS.md.
 import java.util.regex.Matcher
 import java.util.regex.Pattern
 
@@ -133,7 +133,7 @@ def redirectShattered = tasks.register('redirectShattered') {
             if (rule.kind == 'in' && rule.found == 0)
                 problems << "redirects.txt:${rule.line}: Shattered no longer has the line `${rule.old}` in ${rule.where}, which we send to `${rule.ours}`.\n" +
                         "    Read what Shattered did with it, then write this rule for its new line, or remove it if the call is gone.\n" +
-                        "    Until then the game would run Shattered's line there. docs/fork/UPDATING.md, \"Redirects\", says how."
+                        "    Until then the game would run Shattered's line there. docs/fork/REDIRECTS.md says how."
             rule.excepts.each { ex ->
                 if (ex.used == 0) problems << "redirects.txt:${ex.line}: nothing in ${ex.where} holds `${ex.text}` any more. Remove this exception."
             }

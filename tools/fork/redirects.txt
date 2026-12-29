@@ -4,7 +4,7 @@
 #
 # Shattered's files keep Shattered's words. crossroads/redirects.gradle applies this list to them as the game is compiled (the result
 # is in core/build/redirected/java), and tools/fork/redirects.py reads it the same way for the checks and the release report.
-# See docs/fork/UPDATING.md ("Redirects").
+# How it works, why, and how to add a redirect: docs/fork/REDIRECTS.md.
 #
 #   everywhere: PATTERN  =>  OURS        in every Shattered file, also in lines a new release brings. PATTERN is a regular expression,
 #                                        OURS may use its groups ($1). {trinket} stands for any trinket of Shattered's items/trinkets/

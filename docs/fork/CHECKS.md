@@ -13,7 +13,7 @@ It needs Python and git only: `python3 tools/fork/spd_footprint.py --list`.
 
 It runs `tools/fork/redirects.py` and `tools/fork/test_redirects.py`: every rule of `tools/fork/redirects.txt` still finds the line
 of Shattered it sends to ours, and a pretend Shattered line that calls what we changed goes to ours. After the tests,
-`redirects.py --same-as core/build/redirected/java` checks that the build read the list the same way.
+`redirects.py --same-as core/build/redirected/java` checks that the build read the list the same way. See [REDIRECTS.md](REDIRECTS.md).
 
 It also runs `tools/fork/layers.py`: Shattered, the addons and our own code stay apart (see [LAYERS.md](LAYERS.md)),
 `tools/fork/test_resolve_merge.py`: what the merge script settles by itself and what it leaves for a person,

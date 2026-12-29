@@ -18,7 +18,7 @@ This file reads the same list the same way, for what Python looks at:
   tools/fork/redirects.py --release REF [BASE]   what a Shattered release brings that the list redirects, or breaks
   tools/fork/redirects.py --history TAG...  the same for each of Shattered's older releases, in a table
 
-What to do when a check fails is in docs/fork/UPDATING.md ("Redirects").
+How it works and what to do when a check fails: docs/fork/REDIRECTS.md.
 """
 import os
 import re

@@ -7,6 +7,7 @@
 ## Cómo se ha probado
 
 - [ ] Si arregla un error: una prueba en `tools/checks` que falla sin el arreglo y pasa con él, o por qué no se puede probar sin pantalla ([cómo](https://github.com/joutria/crossroads-pixel-dungeon/blob/master/docs/fork/CHECKS.md#every-fix-comes-with-its-check))
+- [ ] Si cambia cómo se juega (`ConsistencyTest` en rojo a propósito): registro nuevo en este mismo PR ([cómo](https://github.com/joutria/crossroads-pixel-dungeon/blob/master/docs/fork/CHECKS.md#the-game-plays-as-it-was-recorded))
 - [ ] Si añade un sistema: una prueba de que se guarda, se carga y funciona en partidas empezadas antes
 - [ ] Probado en un teléfono, o dicho aquí que no
 

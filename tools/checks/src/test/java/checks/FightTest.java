@@ -86,6 +86,9 @@ public class FightTest extends Check {
 	private static final int CROWDS = number("checks.runs", 60);
 	private static final int FIRST = number("checks.seed", 0);
 
+	/** How each fight ended, for RecordedFightsTest. */
+	static final List<String> played = new ArrayList<>();
+
 	@BeforeClass
 	public static void start() throws Exception {
 		Arena.start();
@@ -101,6 +104,7 @@ public class FightTest extends Check {
 			String who = cls.getName().replaceAll(".*[.]", "");
 			try {
 				fight(cls, heroes[n % heroes.length], n);
+				played.add(who + " against " + heroes[n % heroes.length] + " = " + Integer.toHexString(Arena.sum()));
 			} catch (Throwable t){
 				faults.add(fault(who + " against " + heroes[n % heroes.length], t));
 			}
@@ -181,6 +185,7 @@ public class FightTest extends Check {
 						else hero.rest(false);
 					}
 					Assert.assertTrue("the special attack was hardly used: " + used, used >= 2);
+					played.add(who + " = " + Integer.toHexString(Arena.sum()));
 				} catch (Throwable t){
 					faults.add(fault(who, t));
 				}
@@ -317,6 +322,7 @@ public class FightTest extends Check {
 			try {
 				crowd(seed, all, who);
 				total = 31 * total + Arena.sum();
+				played.add("crowd " + seed + " = " + Integer.toHexString(Arena.sum()));
 			} catch (Throwable t){
 				faults.add(fault(who.toString(), t));
 			}

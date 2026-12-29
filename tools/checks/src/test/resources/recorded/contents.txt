@@ -1,0 +1,292 @@
+kinds of loot, as shipped = [TRINKET, WEAPON, WEP_T1, WEP_T2, WEP_T3, WEP_T4, WEP_T5, ARMOR, MISSILE, MIS_T1, MIS_T2, MIS_T3, MIS_T4, MIS_T5, WAND, RING, ARTIFACT, FOOD, POTION, SEED, SCROLL, STONE, GOLD]
+loot TRINKET, as shipped = RatSkull ParchmentScrap PetrifiedSeed ExoticCrystals MossyClump DimensionalSundial ThirteenLeafClover TrapMechanism MimicTooth WondrousResin EyeOfNewt SaltCube VialOfBlood ShardOfOblivion ChaoticCenser FerretTuft CrackedSpyglass ForkTrinkets$MagicalCompass ForkTrinkets$CrystalBall ForkTrinkets$BrokenGlass ForkTrinkets$SuspiciousKey ForkTrinkets$PinkGem ForkTrinkets$GemNecklace ForkTrinkets$Grindstone ForkTrinkets$LuckyGlove ForkTrinkets$KillerEye ForkTrinkets$NewStem ForkTrinkets$Monocular ForkTrinkets$SharedSorrow ForkTrinkets$FateDie ForkTrinkets$FineRecipe ForkTrinkets$StabbingSword chances [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] null
+loot WEAPON, as shipped =  chances [] null null
+loot WEP_T1, as shipped = WornShortsword MagesStaff Dagger Gloves Rapier Cudgel chances [2.0, 0.0, 2.0, 2.0, 2.0, 2.0] [2.0, 0.0, 2.0, 2.0, 2.0, 2.0] null
+loot WEP_T2, as shipped = Shortsword HandAxe Spear Quarterstaff Dirk Sickle Pickaxe SpikedKnuckles Cutlass Brandistock Staffs$Crab Staffs$Rat Staffs$Slime Staffs$Sheep Buckler Chain chances [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 0.0, 1.0, 1.0, 1.0, 0.5, 0.5, 0.5, 0.5, 2.0, 2.0] [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 0.0, 1.0, 1.0, 1.0, 0.5, 0.5, 0.5, 0.5, 2.0, 2.0] null
+loot WEP_T3, as shipped = Sword Mace Scimitar RoundShield Sai Whip Club Staffs$Skeleton Staffs$Gnoll Staffs$Chicken Staffs$Sentry Stiletto BeardedAxe Pike HandCrossbow chances [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 1.0, 0.5, 0.5, 0.5, 0.5, 2.0, 2.0, 2.0, 2.0] [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 1.0, 0.5, 0.5, 0.5, 0.5, 2.0, 2.0, 2.0, 2.0] null
+loot WEP_T4, as shipped = Longsword BattleAxe Flail RunicBlade AssassinsBlade Crossbow Katana DwarvenAxe Falx Staffs$Wizard Staffs$Rose Staffs$Robot Staffs$Frost KiteShield Halberd Claws chances [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 1.0, 1.0, 0.5, 0.5, 0.5, 0.5, 2.0, 2.0, 2.0] [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 1.0, 1.0, 0.5, 0.5, 0.5, 0.5, 2.0, 2.0, 2.0] null
+loot WEP_T5, as shipped = Greatsword WarHammer Glaive Greataxe Greatshield Gauntlet WarScythe Guandao Staffs$Goo Staffs$Imp Staffs$Storm RitualDagger BarbedWhip Arbalest chances [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 1.0, 0.5, 0.5, 0.5, 2.0, 2.0, 2.0] [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 1.0, 0.5, 0.5, 0.5, 2.0, 2.0, 2.0] null
+loot ARMOR, as shipped = ClothArmor LeatherArmor MailArmor ScaleArmor PlateArmor WarriorArmor MageArmor RogueArmor HuntressArmor DuelistArmor ClericArmor chances [1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] null null
+loot MISSILE, as shipped =  chances [] null null
+loot MIS_T1, as shipped = ThrowingStone ThrowingKnife ThrowingSpike Dart chances [3.0, 3.0, 3.0, 0.0] [3.0, 3.0, 3.0, 0.0] null
+loot MIS_T2, as shipped = FishingSpear ThrowingClub Shuriken chances [3.0, 3.0, 3.0] [3.0, 3.0, 3.0] null
+loot MIS_T3, as shipped = ThrowingSpear Kunai Bolas chances [3.0, 3.0, 3.0] [3.0, 3.0, 3.0] null
+loot MIS_T4, as shipped = Javelin Tomahawk HeavyBoomerang chances [3.0, 3.0, 3.0] [3.0, 3.0, 3.0] null
+loot MIS_T5, as shipped = Trident ThrowingHammer ForceCube chances [3.0, 3.0, 3.0] [3.0, 3.0, 3.0] null
+loot WAND, as shipped = WandOfMagicMissile WandOfLightning WandOfDisintegration WandOfFireblast WandOfCorrosion WandOfBlastWave WandOfLivingEarth WandOfFrost WandOfPrismaticLight WandOfWarding WandOfTransfusion WandOfCorruption WandOfRegrowth WandOfBlink WandOfFlock WandOfTeleportation WandOfAvalanche WandOfStars WandOfConjuration WandOfReflection WandOfCrystal WandOfStench CursedWands$WandOfAcid CursedWands$WandOfLifeDrain CursedWands$WandOfBonds CursedWands$WandOfVoltage CursedWands$WandOfThornvine CursedWands$WandOfChaos chances [3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0] [3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0] null
+loot RING, as shipped = RingOfAccuracy RingOfArcana RingOfElements RingOfEnergy RingOfEvasion RingOfForce RingOfFuror RingOfHaste RingOfMight RingOfSharpshooting RingOfTenacity RingOfWealth chances [3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 2.0, 3.0, 3.0, 3.0, 3.0, 3.0] [3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0] null
+loot ARTIFACT, as shipped = AlchemistsToolkit ChaliceOfBlood CloakOfShadows DriedRose EtherealChains HolyTome HornOfPlenty MasterThievesArmband SandalsOfNature SkeletonKey TalismanOfForesight TimekeepersHourglass UnstableSpellbook CupOfSuffering GarbOfRetribution TomeOfGreed FloorBeacon CapeOfThorns CloakOfSheep CrackedCoin EyeOfElderLeft EyeOfElderRight GoldPlatedStatue HandOfElder HandleOfAbyss HeartOfSatan ManifoldShield HandOfMidas chances [1.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5, 0.5, 0.5, 1.0, 1.0, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5] [1.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5, 0.5, 0.5, 1.0, 1.0, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5] null
+loot FOOD, as shipped = Food Pasty MysteryMeat chances [3.0, 1.0, 0.0] [4.0, 1.0, 0.0] null
+loot POTION, as shipped = PotionOfStrength PotionOfHealing PotionOfMindVision PotionOfFrost PotionOfLiquidFlame PotionOfToxicGas PotionOfHaste PotionOfInvisibility PotionOfLevitation PotionOfParalyticGas PotionOfPurity PotionOfExperience chances [0.0, 2.0, 2.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0] [0.0, 3.0, 2.0, 1.0, 2.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] [0.0, 3.0, 2.0, 2.0, 1.0, 2.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0]
+loot SEED, as shipped = Rotberry$Seed Sungrass$Seed Fadeleaf$Seed Icecap$Seed Firebloom$Seed Sorrowmoss$Seed Swiftthistle$Seed Blindweed$Seed Stormvine$Seed Earthroot$Seed Mageroyal$Seed Starflower$Seed chances [0.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 1.0] [0.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 1.0] null
+loot SCROLL, as shipped = ScrollOfUpgrade ScrollOfIdentify ScrollOfRemoveCurse ScrollOfMirrorImage ScrollOfRecharging ScrollOfTeleportation ScrollOfLullaby ScrollOfMagicMapping ScrollOfRage ScrollOfRetribution ScrollOfTerror ScrollOfTransmutation chances [0.0, 3.0, 2.0, 2.0, 1.0, 2.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0] [0.0, 3.0, 2.0, 1.0, 2.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] [0.0, 3.0, 2.0, 2.0, 1.0, 2.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0]
+loot STONE, as shipped = StoneOfEnchantment StoneOfIntuition StoneOfDetectMagic StoneOfFlock StoneOfShock StoneOfBlink StoneOfDeepSleep StoneOfClairvoyance StoneOfAggression StoneOfBlast StoneOfFear StoneOfAugmentation chances [0.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 0.0] [0.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 0.0] null
+loot GOLD, as shipped = Gold chances [1.0] null null
+kinds of loot, all off = [TRINKET, WEAPON, WEP_T1, WEP_T2, WEP_T3, WEP_T4, WEP_T5, ARMOR, MISSILE, MIS_T1, MIS_T2, MIS_T3, MIS_T4, MIS_T5, WAND, RING, ARTIFACT, FOOD, POTION, SEED, SCROLL, STONE, GOLD]
+loot TRINKET, all off = RatSkull ParchmentScrap PetrifiedSeed ExoticCrystals MossyClump DimensionalSundial ThirteenLeafClover TrapMechanism MimicTooth WondrousResin EyeOfNewt SaltCube VialOfBlood ShardOfOblivion ChaoticCenser FerretTuft CrackedSpyglass ForkTrinkets$MagicalCompass ForkTrinkets$CrystalBall ForkTrinkets$BrokenGlass ForkTrinkets$SuspiciousKey ForkTrinkets$PinkGem ForkTrinkets$GemNecklace ForkTrinkets$Grindstone ForkTrinkets$LuckyGlove ForkTrinkets$KillerEye ForkTrinkets$NewStem ForkTrinkets$Monocular ForkTrinkets$SharedSorrow ForkTrinkets$FateDie ForkTrinkets$FineRecipe ForkTrinkets$StabbingSword chances [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] null
+loot WEAPON, all off =  chances [] null null
+loot WEP_T1, all off = WornShortsword MagesStaff Dagger Gloves Rapier Cudgel chances [2.0, 0.0, 2.0, 2.0, 2.0, 2.0] [2.0, 0.0, 2.0, 2.0, 2.0, 2.0] null
+loot WEP_T2, all off = Shortsword HandAxe Spear Quarterstaff Dirk Sickle Pickaxe SpikedKnuckles Cutlass Brandistock Staffs$Crab Staffs$Rat Staffs$Slime Staffs$Sheep Buckler Chain chances [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] null
+loot WEP_T3, all off = Sword Mace Scimitar RoundShield Sai Whip Club Staffs$Skeleton Staffs$Gnoll Staffs$Chicken Staffs$Sentry Stiletto BeardedAxe Pike HandCrossbow chances [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] null
+loot WEP_T4, all off = Longsword BattleAxe Flail RunicBlade AssassinsBlade Crossbow Katana DwarvenAxe Falx Staffs$Wizard Staffs$Rose Staffs$Robot Staffs$Frost KiteShield Halberd Claws chances [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] null
+loot WEP_T5, all off = Greatsword WarHammer Glaive Greataxe Greatshield Gauntlet WarScythe Guandao Staffs$Goo Staffs$Imp Staffs$Storm RitualDagger BarbedWhip Arbalest chances [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] null
+loot ARMOR, all off = ClothArmor LeatherArmor MailArmor ScaleArmor PlateArmor WarriorArmor MageArmor RogueArmor HuntressArmor DuelistArmor ClericArmor chances [1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] null null
+loot MISSILE, all off =  chances [] null null
+loot MIS_T1, all off = ThrowingStone ThrowingKnife ThrowingSpike Dart chances [3.0, 3.0, 3.0, 0.0] [3.0, 3.0, 3.0, 0.0] null
+loot MIS_T2, all off = FishingSpear ThrowingClub Shuriken chances [3.0, 3.0, 3.0] [3.0, 3.0, 3.0] null
+loot MIS_T3, all off = ThrowingSpear Kunai Bolas chances [3.0, 3.0, 3.0] [3.0, 3.0, 3.0] null
+loot MIS_T4, all off = Javelin Tomahawk HeavyBoomerang chances [3.0, 3.0, 3.0] [3.0, 3.0, 3.0] null
+loot MIS_T5, all off = Trident ThrowingHammer ForceCube chances [3.0, 3.0, 3.0] [3.0, 3.0, 3.0] null
+loot WAND, all off = WandOfMagicMissile WandOfLightning WandOfDisintegration WandOfFireblast WandOfCorrosion WandOfBlastWave WandOfLivingEarth WandOfFrost WandOfPrismaticLight WandOfWarding WandOfTransfusion WandOfCorruption WandOfRegrowth WandOfBlink WandOfFlock WandOfTeleportation WandOfAvalanche WandOfStars WandOfConjuration WandOfReflection WandOfCrystal WandOfStench CursedWands$WandOfAcid CursedWands$WandOfLifeDrain CursedWands$WandOfBonds CursedWands$WandOfVoltage CursedWands$WandOfThornvine CursedWands$WandOfChaos chances [3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] [3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] null
+loot RING, all off = RingOfAccuracy RingOfArcana RingOfElements RingOfEnergy RingOfEvasion RingOfForce RingOfFuror RingOfHaste RingOfMight RingOfSharpshooting RingOfTenacity RingOfWealth chances [3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0] [3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0] null
+loot ARTIFACT, all off = AlchemistsToolkit ChaliceOfBlood CloakOfShadows DriedRose EtherealChains HolyTome HornOfPlenty MasterThievesArmband SandalsOfNature SkeletonKey TalismanOfForesight TimekeepersHourglass UnstableSpellbook CupOfSuffering GarbOfRetribution TomeOfGreed FloorBeacon CapeOfThorns CloakOfSheep CrackedCoin EyeOfElderLeft EyeOfElderRight GoldPlatedStatue HandOfElder HandleOfAbyss HeartOfSatan ManifoldShield HandOfMidas chances [1.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] [1.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] null
+loot FOOD, all off = Food Pasty MysteryMeat chances [4.0, 1.0, 0.0] [4.0, 1.0, 0.0] null
+loot POTION, all off = PotionOfStrength PotionOfHealing PotionOfMindVision PotionOfFrost PotionOfLiquidFlame PotionOfToxicGas PotionOfHaste PotionOfInvisibility PotionOfLevitation PotionOfParalyticGas PotionOfPurity PotionOfExperience chances [0.0, 3.0, 2.0, 1.0, 2.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] [0.0, 3.0, 2.0, 1.0, 2.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] [0.0, 3.0, 2.0, 2.0, 1.0, 2.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0]
+loot SEED, all off = Rotberry$Seed Sungrass$Seed Fadeleaf$Seed Icecap$Seed Firebloom$Seed Sorrowmoss$Seed Swiftthistle$Seed Blindweed$Seed Stormvine$Seed Earthroot$Seed Mageroyal$Seed Starflower$Seed chances [0.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 1.0] [0.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 1.0] null
+loot SCROLL, all off = ScrollOfUpgrade ScrollOfIdentify ScrollOfRemoveCurse ScrollOfMirrorImage ScrollOfRecharging ScrollOfTeleportation ScrollOfLullaby ScrollOfMagicMapping ScrollOfRage ScrollOfRetribution ScrollOfTerror ScrollOfTransmutation chances [0.0, 3.0, 2.0, 2.0, 1.0, 2.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0] [0.0, 3.0, 2.0, 1.0, 2.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] [0.0, 3.0, 2.0, 2.0, 1.0, 2.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0]
+loot STONE, all off = StoneOfEnchantment StoneOfIntuition StoneOfDetectMagic StoneOfFlock StoneOfShock StoneOfBlink StoneOfDeepSleep StoneOfClairvoyance StoneOfAggression StoneOfBlast StoneOfFear StoneOfAugmentation chances [0.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 0.0] [0.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 0.0] null
+loot GOLD, all off = Gold chances [1.0] null null
+common Enchantment = Blazing Chilling Kinetic Shocking Venomous
+uncommon Enchantment = Blocking Blooming Eldritch Elastic Lucky Projecting Unstable Vorpal Stunning Blinding Culling Initializing Binding
+rare Enchantment = Corrupting Crystal Grim Vampiric
+curses Enchantment = Annoying Displacing Dazzling Explosive Friendly Polarized Pressurized Sacrificial Wayward Wondrous
+common Glyph = Obfuscation Swiftness Viscosity Potential
+uncommon Glyph = Brimstone Stone Entanglement Repulsion Camouflage Flow Melding Charging
+rare Glyph = Affection AntiMagic Thorns
+curses Glyph = AntiEntropy Corrosion Displacement Metabolism Multiplicity Stench Overgrowth Bulk
+variableRecipes = 
+oneIngredientRecipes = Scroll$ScrollToStone ExoticPotion$PotionToExotic ExoticScroll$ScrollToExotic ArcaneResin$Recipe LiquidMetal$Recipe BlizzardBrew$Recipe InfernalBrew$Recipe AquaBrew$Recipe ShockingBrew$Recipe ElixirOfDragonsBlood$Recipe ElixirOfIcyTouch$Recipe ElixirOfToxicEssence$Recipe ElixirOfMight$Recipe ElixirOfFeatherFall$Recipe MagicalInfusion$Recipe BeaconOfReturning$Recipe PhaseShift$Recipe Recycle$Recipe TelekineticGrab$Recipe SummonElemental$Recipe StewedMeat$oneMeat TrinketCatalyst$Recipe Trinket$UpgradeTrinket
+twoIngredientRecipes = Blandfruit$CookFruit Bomb$EnhanceBomb UnstableBrew$Recipe CausticBrew$Recipe ElixirOfArcaneArmor$Recipe ElixirOfAquaticRejuvenation$Recipe ElixirOfHoneyedHealing$Recipe UnstableSpell$Recipe Alchemize$Recipe CurseInfusion$Recipe ReclaimTrap$Recipe WildEnergy$Recipe StewedMeat$twoMeat
+threeIngredientRecipes = Potion$SeedToPotion StewedMeat$threeMeat MeatPie$Recipe
+bombs validIngredients = {GooBlob=ArcaneBomb, MetalShard=ShrapnelBomb, PotionOfFrost=FrostBomb, PotionOfHealing=RegrowthBomb, PotionOfInvisibility=SmokeBomb, PotionOfLevitation=DizzyBomb, PotionOfLiquidFlame=Firebomb, PotionOfParalyticGas=ShockBomb, ScrollOfMirrorImage=WoollyBomb, ScrollOfRage=Noisemaker, ScrollOfRecharging=FlashBangBomb, ScrollOfRemoveCurse=HolyBomb, ScrollOfRetribution=DemolitionBomb, ScrollOfTerror=WebBomb}
+bombs bombCosts = {ArcaneBomb=6, DemolitionBomb=4, DizzyBomb=1, Firebomb=1, FlashBangBomb=2, FrostBomb=0, HolyBomb=3, Noisemaker=1, RegrowthBomb=3, ShockBomb=2, ShrapnelBomb=6, SmokeBomb=2, WebBomb=1, WoollyBomb=0}
+catalog MELEE_WEAPONS = WornShortsword MagesStaff Dagger Gloves Rapier Cudgel Shortsword HandAxe Spear Quarterstaff Dirk Sickle Pickaxe SpikedKnuckles Cutlass Brandistock Staffs$Crab Staffs$Rat Staffs$Slime Staffs$Sheep Buckler Chain Sword Mace Scimitar RoundShield Sai Whip Club Staffs$Skeleton Staffs$Gnoll Staffs$Chicken Staffs$Sentry Stiletto BeardedAxe Pike HandCrossbow Longsword BattleAxe Flail RunicBlade AssassinsBlade Crossbow Katana DwarvenAxe Falx Staffs$Wizard Staffs$Rose Staffs$Robot Staffs$Frost KiteShield Halberd Claws Greatsword WarHammer Glaive Greataxe Greatshield Gauntlet WarScythe Guandao Staffs$Goo Staffs$Imp Staffs$Storm RitualDagger BarbedWhip Arbalest
+catalog ARMOR = ClothArmor LeatherArmor MailArmor ScaleArmor PlateArmor WarriorArmor MageArmor RogueArmor HuntressArmor DuelistArmor ClericArmor GuardHelm HornedHelm HolyCoif HunterHood SageHat FeatherHeaddress EmeraldCirclet DwarvenCrown Buckler BracedShield RoyalShield RuneShield ChaosShield ThornShield MidasShield MirrorShield PlagueShield SorcererShield PanicShield TitanShield ParryingDagger
+catalog ENCHANTMENTS = Blazing Chilling Kinetic Shocking Venomous Blocking Blooming Eldritch Elastic Lucky Projecting Unstable Vorpal Corrupting Crystal Grim Vampiric Annoying Displacing Dazzling Explosive Friendly Polarized Pressurized Sacrificial Wayward Wondrous
+catalog GLYPHS = Obfuscation Swiftness Viscosity Potential Brimstone Stone Entanglement Repulsion Camouflage Flow Affection AntiMagic Thorns AntiEntropy Corrosion Displacement Metabolism Multiplicity Stench Overgrowth Bulk
+catalog THROWN_WEAPONS = ThrowingStone ThrowingKnife ThrowingSpike Dart FishingSpear ThrowingClub Shuriken ThrowingSpear Kunai Bolas Javelin Tomahawk HeavyBoomerang Trident ThrowingHammer ForceCube
+catalog WANDS = WandOfMagicMissile WandOfLightning WandOfDisintegration WandOfFireblast WandOfCorrosion WandOfBlastWave WandOfLivingEarth WandOfFrost WandOfPrismaticLight WandOfWarding WandOfTransfusion WandOfCorruption WandOfRegrowth WandOfBlink WandOfFlock WandOfTeleportation WandOfAvalanche WandOfStars WandOfConjuration WandOfReflection WandOfCrystal WandOfStench CursedWands$WandOfAcid CursedWands$WandOfLifeDrain CursedWands$WandOfBonds CursedWands$WandOfVoltage CursedWands$WandOfThornvine CursedWands$WandOfChaos
+catalog RINGS = RingOfAccuracy RingOfArcana RingOfElements RingOfEnergy RingOfEvasion RingOfForce RingOfFuror RingOfHaste RingOfMight RingOfSharpshooting RingOfTenacity RingOfWealth
+catalog ARTIFACTS = AlchemistsToolkit ChaliceOfBlood CloakOfShadows DriedRose EtherealChains HolyTome HornOfPlenty MasterThievesArmband SandalsOfNature SkeletonKey TalismanOfForesight TimekeepersHourglass UnstableSpellbook CupOfSuffering GarbOfRetribution TomeOfGreed FloorBeacon CapeOfThorns CloakOfSheep CrackedCoin EyeOfElderLeft EyeOfElderRight GoldPlatedStatue HandOfElder HandleOfAbyss HeartOfSatan ManifoldShield HandOfMidas
+catalog TRINKETS = RatSkull ParchmentScrap PetrifiedSeed ExoticCrystals MossyClump DimensionalSundial ThirteenLeafClover TrapMechanism MimicTooth WondrousResin EyeOfNewt SaltCube VialOfBlood ShardOfOblivion ChaoticCenser FerretTuft CrackedSpyglass ForkTrinkets$MagicalCompass ForkTrinkets$CrystalBall ForkTrinkets$BrokenGlass ForkTrinkets$SuspiciousKey ForkTrinkets$PinkGem ForkTrinkets$GemNecklace ForkTrinkets$Grindstone ForkTrinkets$LuckyGlove ForkTrinkets$KillerEye ForkTrinkets$NewStem ForkTrinkets$Monocular ForkTrinkets$SharedSorrow ForkTrinkets$FateDie ForkTrinkets$FineRecipe ForkTrinkets$StabbingSword
+catalog MISC_EQUIPMENT = BrokenSeal SpiritBow Waterskin VelvetPouch PotionBandolier ScrollHolder MagicalHolster Amulet
+catalog POTIONS = PotionOfStrength PotionOfHealing PotionOfMindVision PotionOfFrost PotionOfLiquidFlame PotionOfToxicGas PotionOfHaste PotionOfInvisibility PotionOfLevitation PotionOfParalyticGas PotionOfPurity PotionOfExperience
+catalog SEEDS = Rotberry$Seed Sungrass$Seed Fadeleaf$Seed Icecap$Seed Firebloom$Seed Sorrowmoss$Seed Swiftthistle$Seed Blindweed$Seed Stormvine$Seed Earthroot$Seed Mageroyal$Seed Starflower$Seed
+catalog SCROLLS = ScrollOfUpgrade ScrollOfIdentify ScrollOfRemoveCurse ScrollOfMirrorImage ScrollOfRecharging ScrollOfTeleportation ScrollOfLullaby ScrollOfMagicMapping ScrollOfRage ScrollOfRetribution ScrollOfTerror ScrollOfTransmutation
+catalog STONES = StoneOfEnchantment StoneOfIntuition StoneOfDetectMagic StoneOfFlock StoneOfShock StoneOfBlink StoneOfDeepSleep StoneOfClairvoyance StoneOfAggression StoneOfBlast StoneOfFear StoneOfAugmentation
+catalog FOOD = Food Pasty MysteryMeat ChargrilledMeat StewedMeat FrozenCarpaccio SmallRation Berry SupplyRation Blandfruit PhantomMeat MeatPie
+catalog EXOTIC_POTIONS = PotionOfMastery PotionOfShielding PotionOfMagicalSight PotionOfSnapFreeze PotionOfDragonsBreath PotionOfCorrosiveGas PotionOfStamina PotionOfShroudingFog PotionOfStormClouds PotionOfEarthenArmor PotionOfCleansing PotionOfDivineInspiration
+catalog EXOTIC_SCROLLS = ScrollOfEnchantment ScrollOfDivination ScrollOfAntiMagic ScrollOfPrismaticImage ScrollOfMysticalEnergy ScrollOfPassage ScrollOfSirensSong ScrollOfForesight ScrollOfChallenge ScrollOfPsionicBlast ScrollOfDread ScrollOfMetamorphosis
+catalog BOMBS = Bomb FrostBomb Firebomb SmokeBomb RegrowthBomb WoollyBomb Noisemaker FlashBangBomb HolyBomb ArcaneBomb ShrapnelBomb WebBomb DizzyBomb ShockBomb DemolitionBomb
+catalog TIPPED_DARTS = RotDart HealingDart DisplacingDart ChillingDart IncendiaryDart PoisonDart AdrenalineDart BlindingDart ShockingDart ParalyticDart CleansingDart HolyDart
+catalog BREWS_ELIXIRS = UnstableBrew InfernalBrew BlizzardBrew ShockingBrew CausticBrew AquaBrew ElixirOfHoneyedHealing ElixirOfAquaticRejuvenation ElixirOfArcaneArmor ElixirOfDragonsBlood ElixirOfIcyTouch ElixirOfToxicEssence ElixirOfMight ElixirOfFeatherFall
+catalog SPELLS = UnstableSpell WildEnergy TelekineticGrab PhaseShift Alchemize CurseInfusion MagicalInfusion Recycle ReclaimTrap SummonElemental BeaconOfReturning
+catalog MISC_CONSUMABLES = Gold EnergyCrystal Dewdrop IronKey GoldenKey CrystalKey WornKey TrinketCatalyst Stylus Torch Honeypot Ankh CorpseDust Embers CeremonialCandle DarkGold EscapeCrystal VaultBeacon DwarfToken ImpStatue GooBlob TengusMask MetalShard KingsCrown LiquidMetal ArcaneResin SealShard BrokenStaff CloakScrap BowFragment BrokenHilt TornPage
+bestiary REGIONAL = Rat Snake Gnoll Swarm Crab Slime Skeleton Thief DM100 Guard Necromancer Bat Brute Shaman$RedShaman Shaman$BlueShaman Shaman$PurpleShaman Spinner DM200 Ghoul Elemental$FireElemental Elemental$FrostElemental Elemental$ShockElemental Warlock Monk Golem RipperDemon DemonSpawner Succubus Eye Scorpio Salamander GnollSlinger SkeletonArcher BruteThrower MonkShuriken MudSlug Leech MadAlchemist GuardDog MinerMole Gargoyle CourtMage Shade SoulEater
+bestiary BOSSES = Goo Tengu Pylon DM300 DwarfKing YogDzewa$Larva YogFist$BurningFist YogFist$SoiledFist YogFist$RottingFist YogFist$RustedFist YogFist$BrightFist YogFist$DarkFist YogDzewa EchoGoo EchoTengu EchoDM300 EchoKing EchoYog CrivusFruit DiamondKnight DwarfGeneral Cerberus Krampus
+bestiary UNIVERSAL = Wraith Piranha Mimic GoldenMimic EbonyMimic Statue GuardianTrap$Guardian SentryRoom$Sentry
+bestiary RARE = Albino GnollExile HermitCrab CausticSlime Bandit SpectralNecromancer ArmoredBrute DM201 Elemental$ChaosElemental Senior Acidic TormentedSpirit PhantomPiranha CrystalMimic ArmoredStatue WandGuard GlowWorm
+bestiary QUEST = FetidRat GnollTrickster GreatCrab Elemental$NewbornFireElemental RotLasher RotHeart CrystalWisp CrystalGuardian CrystalSpire GnollGuard GnollSapper GnollGeomancer VaultSkeleton VaultDM100 VaultShaman VaultDM200 VaultSentry VaultLaser VaultBossElemental AshBat MagmaColossus ElectricEel EelMother InfectedPatient PlagueDoctor GasKeeper FrostWraith FrostGuardian VeilStalker ShadowLord NodMobs$HollowKnight NodMobs$Sleeper NodMobs$Vampire NodMobs$HatMage NodMobs$DragonPig NodMobs$ExSoldier NodMobs$StoneGuard NodMobs$Impostor NodMobs$Watchman NodMobs$LabBeast NodMobs$Fizzler NodMobs$MazeGhost NodMobs$SmallBat WorkshopMobs$Snowman WorkshopMobs$Snowling WorkshopMobs$Wolf WorkshopMobs$Biter WorkshopMobs$PaperBird WorkshopMobs$TinSoldier WorkshopMobs$WindUp WorkshopMobs$CoalImp WorkshopMobs$Helper WorkshopMobs$Bell WorkshopMobs$Grumbler
+bestiary NEUTRAL = Ghost RatKing Shopkeeper Wandmaker Blacksmith Imp Sheep Bee SisterAsh Hunter Prisoner LostAdventurer WanderingAlchemist Chronicler Gambler Cartographer Tamer Bard RelicTrader Pet NodProps$RetiredGuard NodProps$GoatLady NodProps$Suspect WorkshopProps$CagedElf WorkshopProps$Santa
+bestiary ALLY = MirrorImage PrismaticImage DriedRose$GhostHero WandOfWarding$Ward WandOfWarding$Ward$WardSentry WandOfLivingEarth$EarthGuardian ShadowClone$ShadowAlly SmokeBomb$NinjaLog SpiritHawk$HawkAlly PowerOfMany$LightAlly
+bestiary TRAP = WornDartTrap PoisonDartTrap DisintegrationTrap GatewayTrap ChillingTrap BurningTrap ShockingTrap AlarmTrap GrippingTrap TeleportationTrap OozeTrap FrostTrap BlazingTrap StormTrap GuardianTrap FlashingTrap WarpingTrap ConfusionTrap ToxicTrap CorrosionTrap FlockTrap SummoningTrap WeakeningTrap CursingTrap GeyserTrap ExplosiveTrap RockfallTrap PitfallTrap DistortionTrap DisarmingTrap GrimTrap
+bestiary PLANT = Rotberry Sungrass Fadeleaf Icecap Firebloom Sorrowmoss Swiftthistle Blindweed Stormvine Earthroot Mageroyal Starflower BlandfruitBush WandOfRegrowth$Dewcatcher WandOfRegrowth$Seedpod WandOfRegrowth$Lotus
+badges = [MASTERY_WARRIOR, MASTERY_MAGE, MASTERY_ROGUE, MASTERY_HUNTRESS, MASTERY_DUELIST, MASTERY_CLERIC, FOUND_RATMOGRIFY, UNLOCK_MAGE, UNLOCK_ROGUE, UNLOCK_HUNTRESS, UNLOCK_DUELIST, UNLOCK_CLERIC, MONSTERS_SLAIN_1, MONSTERS_SLAIN_2, GOLD_COLLECTED_1, GOLD_COLLECTED_2, ITEM_LEVEL_1, LEVEL_REACHED_1, STRENGTH_ATTAINED_1, FOOD_EATEN_1, ITEMS_CRAFTED_1, BOSS_SLAIN_1, CATALOG_ONE_EQUIPMENT, DEATH_FROM_FIRE, DEATH_FROM_POISON, DEATH_FROM_GAS, DEATH_FROM_HUNGER, DEATH_FROM_FALLING, RESEARCHER_1, GAMES_PLAYED_1, HIGH_SCORE_1, ZONE_FOUND, GAS_SHUT, REGION_FOUND, ALLY_1, CAPTIVE_FREED, GEM_SOCKETED, PEOPLE_1, ERRAND_DONE, NO_MONSTERS_SLAIN, BOSS_SLAIN_REMAINS, MONSTERS_SLAIN_3, MONSTERS_SLAIN_4, GOLD_COLLECTED_3, GOLD_COLLECTED_4, ITEM_LEVEL_2, ITEM_LEVEL_3, LEVEL_REACHED_2, LEVEL_REACHED_3, STRENGTH_ATTAINED_2, STRENGTH_ATTAINED_3, FOOD_EATEN_2, FOOD_EATEN_3, ITEMS_CRAFTED_2, ITEMS_CRAFTED_3, BOSS_SLAIN_2, BOSS_SLAIN_3, CATALOG_POTIONS_SCROLLS, DEATH_FROM_ENEMY_MAGIC, DEATH_FROM_FRIENDLY_MAGIC, DEATH_FROM_SACRIFICE, BOSS_SLAIN_1_WARRIOR, BOSS_SLAIN_1_MAGE, BOSS_SLAIN_1_ROGUE, BOSS_SLAIN_1_HUNTRESS, BOSS_SLAIN_1_DUELIST, BOSS_SLAIN_1_CLERIC, BOSS_SLAIN_1_ALL_CLASSES, RESEARCHER_2, GAMES_PLAYED_2, HIGH_SCORE_2, ZONE_BOSS, REGION_BOSS, TEMPLE_CLEARED, ABYSS_1, ALLY_2, ALLY_GEARED, ALLY_PACK, MERCENARY_HIRED, GEM_RESONANCE, UNIQUE_FOUND, PEOPLE_2, OATH_KEPT, ENEMY_HAZARDS, PIRANHAS, GRIM_WEAPON, BAG_BOUGHT_VELVET_POUCH, BAG_BOUGHT_SCROLL_HOLDER, BAG_BOUGHT_POTION_BANDOLIER, BAG_BOUGHT_MAGICAL_HOLSTER, ALL_BAGS_BOUGHT, MASTERY_COMBO, MONSTERS_SLAIN_5, GOLD_COLLECTED_5, ITEM_LEVEL_4, LEVEL_REACHED_4, STRENGTH_ATTAINED_4, STRENGTH_ATTAINED_5, FOOD_EATEN_4, FOOD_EATEN_5, ITEMS_CRAFTED_4, ITEMS_CRAFTED_5, BOSS_SLAIN_4, ALL_RARE_ENEMIES, DEATH_FROM_GRIM_TRAP, VICTORY, BOSS_CHALLENGE_1, BOSS_CHALLENGE_2, RESEARCHER_3, GAMES_PLAYED_3, HIGH_SCORE_3, ZONE_FOUND_CISTERNS, ZONE_FOUND_QUARANTINE, ZONE_FOUND_VOLCANIC, ZONE_FOUND_COLD, ZONE_FOUND_VEIL, ALL_ZONES, REGION_FOUND_SPIDERS, REGION_FOUND_EARTH, REGION_FOUND_ICE, REGION_FOUND_NECRO, REGION_FOUND_GUTS, ALL_REGIONS, RIVAL_BOSS_SLAIN, ECHO_BOSS_SLAIN, ABYSS_2, ALLY_3, DRAGON_ALLY, GAUNTLET_FORGED, UNIQUE_GROWN, TRINKET_REFORGED, MISSION_DONE, MANY_BUFFS, ITEM_LEVEL_5, LEVEL_REACHED_5, HAPPY_END, VICTORY_RANDOM, HAPPY_END_REMAINS, TUTORIAL, RODNEY, VICTORY_WARRIOR, VICTORY_MAGE, VICTORY_ROGUE, VICTORY_HUNTRESS, VICTORY_DUELIST, VICTORY_CLERIC, VICTORY_ALL_CLASSES, DEATH_FROM_ALL, BOSS_SLAIN_3_GLADIATOR, BOSS_SLAIN_3_BERSERKER, BOSS_SLAIN_3_WARLOCK, BOSS_SLAIN_3_BATTLEMAGE, BOSS_SLAIN_3_FREERUNNER, BOSS_SLAIN_3_ASSASSIN, BOSS_SLAIN_3_SNIPER, BOSS_SLAIN_3_WARDEN, BOSS_SLAIN_3_CHAMPION, BOSS_SLAIN_3_MONK, BOSS_SLAIN_3_PRIEST, BOSS_SLAIN_3_PALADIN, BOSS_SLAIN_3_ALL_SUBCLASSES, BOSS_CHALLENGE_3, BOSS_CHALLENGE_4, RESEARCHER_4, GAMES_PLAYED_4, HIGH_SCORE_4, CHAMPION_1, ABYSS_3, GAUNTLET_SNAP, ENDING_USED, ENDING_SURFACE, SAVED_ALL_RUN, PACIFIST_ASCENT, TAKING_THE_MICK, BOSS_CHALLENGE_5, RESEARCHER_5, GAMES_PLAYED_5, HIGH_SCORE_5, CHAMPION_2, CHAMPION_3, SAVED_EVERYONE, ALL_HEROES_HOME]
+switch HAZARD_AI = hazard_ai true ENEMIES
+switch SMART_FLEEING = smart_fleeing true ENEMIES
+switch ELEMENT_COMBOS = element_combos true SURVIVAL
+switch ELEMENT_WEAKNESS = element_weakness true ENEMIES
+switch TERRAIN_TACTICS = terrain_tactics true ENEMIES
+switch WATER_SHOCK = water_shock true ENEMIES
+switch BEAST_CALL = beast_call true ENEMIES
+switch WATER_POTIONS = water_potions true SURVIVAL
+switch GLYPH_TERRAIN = glyph_terrain true SURVIVAL
+switch RESTORED_WANDS = restored_wands true MAGIC
+switch RESTORED_ARTIFACTS = restored_artifacts true MAGIC
+switch RESTORED_CONSUMABLES = restored_consumables true ITEMS
+switch OLD_ENCHANTMENTS = old_enchantments true GEAR
+switch RELICS_BLESSING = relics_blessing true GEAR
+switch DARKEST_ARTIFACTS = darkest_artifacts true MAGIC
+switch PRESSURE = pressure true SURVIVAL
+switch DAY_NIGHT = day_night true SURVIVAL
+switch DARKEST_MOBS = darkest_mobs true ENEMIES
+switch LEVEL_FEELINGS = level_feelings true FLOORS
+switch STEALTH_LANTERN = stealth_lantern true SURVIVAL
+switch TRANSMUTATION_WELL = transmutation_well true FLOORS
+switch QUESTS = quests true NPCS
+switch NPC_ASH = npc_ash true NPCS
+switch NPC_HUNTER = npc_hunter true NPCS
+switch NPC_PRISONER = npc_prisoner true NPCS
+switch NPC_ADVENTURER = npc_adventurer true NPCS
+switch NPC_ALCHEMIST = npc_alchemist true NPCS
+switch NPC_FALLEN_ECHO = npc_fallen_echo true NPCS
+switch NPC_CHRONICLER = npc_chronicler true NPCS
+switch BESTIARY_KNOWLEDGE = bestiary_knowledge true ENEMIES
+switch OATHS = oaths true NPCS
+switch NPC_GAMBLER = npc_gambler false NPCS
+switch NPC_CARTOGRAPHER = npc_cartographer true NPCS
+switch NPC_TAMER = npc_tamer true ALLIES
+switch NPC_BARD = npc_bard true NPCS
+switch NPC_RELIC_TRADER = npc_relic_trader true NPCS
+switch ZONE_VOLCANIC = zone_volcanic true PATHS
+switch ZONE_CISTERNS = zone_cisterns true PATHS
+switch ZONE_QUARANTINE = zone_quarantine true PATHS
+switch GAS_CONTROL = gas_control true FLOORS
+switch ZONE_COLD = zone_cold true PATHS
+switch ZONE_VEIL = zone_veil true PATHS
+switch ZONE_ENEMIES = zone_enemies true ENEMIES
+switch ENEMY_VARIANTS = enemy_variants true ENEMIES
+switch PET_FISH = pet_fish true ALLIES
+switch FISHING = fishing true ITEMS
+switch GEMS = gems true GEAR
+switch HEIRLOOM = heirloom true HEROES
+switch UNIQUES = uniques true GEAR
+switch FORK_CLASSES = fork_classes true HEROES
+switch BIG_BACKPACK = big_backpack true ITEMS
+switch TOKEN_POUCH = token_pouch true ITEMS
+switch ALLY_ORDERS = ally_orders true ALLIES
+switch ALLY_CARE = ally_care true ALLIES
+switch CAPTIVES = captives true ALLIES
+switch ALLY_SWAP = ally_swap true ALLIES
+switch ALLY_PROGRESS = ally_progress true ALLIES
+switch OVERLEVEL_MOBS = overlevel_mobs true ENEMIES
+switch REGION_STRENGTH = region_strength true ENEMIES
+switch RUN_LOG = run_log true INTERFACE
+switch RENEWED_WEAPONS = renewed_weapons true GEAR
+switch RENEWED_ENCHANTS = renewed_enchants true GEAR
+switch THROWN_MELEE = thrown_melee true GEAR
+switch SUMMONING_WANDS = summoning_wands true MAGIC
+switch ALCHEMY = alchemy true ITEMS
+switch MOD_BOMBS = mod_bombs true ITEMS
+switch SUMMON_STAFFS = summon_staffs true MAGIC
+switch MOD_CLASSES = mod_classes true HEROES
+switch THIRD_SUBCLASSES = third_subclasses true HEROES
+switch GEAR_SLOTS = gear_slots true GEAR
+switch COMBAT_STYLES = combat_styles true HEROES
+switch GEAR_SETS = gear_sets true GEAR
+switch START_GIFT = start_gift true HEROES
+switch ABYSS = abyss true PATHS
+switch FAME = fame true HEROES
+switch SPELL_BOOKS = spell_books true MAGIC
+switch VINE_ROPE = vine_rope true ITEMS
+switch MOD_TRINKETS = mod_trinkets true MAGIC
+switch MOD_SPELLS = mod_spells true MAGIC
+switch PARRY = parry true GEAR
+switch CURSED_WANDS = cursed_wands true MAGIC
+switch CURSED_ARTIFACTS = cursed_artifacts true MAGIC
+switch DRAGONS = dragons true ALLIES
+switch TEMPLE = temple true PATHS
+switch RIVAL_BOSSES = rival_bosses true PATHS
+switch NODS = nods true ITEMS
+switch SEASONS = seasons true ITEMS
+switch WORKSHOP = workshop true HEROES
+switch MERCENARIES = mercenaries true ALLIES
+switch BEAST_BAIT = beast_bait true ENEMIES
+switch FRIENDLY_FIRE = friendly_fire true ENEMIES
+switch FLOOR_WEATHER = floor_weather true SURVIVAL
+switch UNDERGROUND = underground true FLOORS
+switch FLOOR_EVENTS = floor_events true FLOORS
+switch TWIN_ALTARS = twin_altars true FLOORS
+switch TRINKET_FORGE = trinket_forge true FLOORS
+switch BOSS_LEGACY = boss_legacy true FLOORS
+switch LOOT_BEARERS = loot_bearers true ENEMIES
+switch LIGHT_SHADOW = light_shadow true SURVIVAL
+switch MASTERIES = masteries true HEROES
+switch FORK_WEAPONS = fork_weapons true GEAR
+switch BIG_FLOORS = big_floors true FLOORS
+switch SLOW_HUNGER = slow_hunger true SURVIVAL
+switch FAREWELL = farewell true NPCS
+switch EXPEDITION_PAGES = expedition_pages true NPCS
+switch RIVAL = rival true NPCS
+switch CUTSCENES = cutscenes true INTERFACE
+switch PERSONAL_MISSIONS = personal_missions true HEROES
+switch FACTIONS = factions true ENEMIES
+switch ALLY_MARKS = ally_marks true INTERFACE
+switch NPC_MARKS = npc_marks true INTERFACE
+switch ROUTE_MAP = route_map true INTERFACE
+switch ITEM_GROWTH = item_growth true INTERFACE
+switch ITEM_COMPARE = item_compare true INTERFACE
+switch BIG_NUMBERS = big_numbers false INTERFACE
+hero WARRIOR = 20 health, 10 strength, [WornShortsword, ClothArmor, ThrowingStone x3, Food, Waterskin, RewardParcel, VelvetPouch, TokenPouch], [BrokenSeal$WarriorShield, Burden, DayNight, Extras$Ticker, Hunger, Pressure, Regeneration, Skills]
+talents WARRIOR = [{HEARTY_MEAL=0, VETERANS_INTUITION=0, PROVOKED_ANGER=0, IRON_WILL=0}, {IRON_STOMACH=0, LIQUID_WILLPOWER=0, RUNIC_TRANSFERENCE=0, LETHAL_MOMENTUM=0, IMPROVISED_PROJECTILES=0}, {HOLD_FAST=0, STRONGMAN=0}, {}]
+abilities WARRIOR = HeroicLeap Shockwave Endure
+talents WARRIOR BERSERKER = [{}, {}, {ENDLESS_RAGE=0, DEATHLESS_FURY=0, ENRAGED_CATALYST=0}, {}]
+talents WARRIOR GLADIATOR = [{}, {}, {CLEAVE=0, LETHAL_DEFENSE=0, ENHANCED_COMBO=0}, {}]
+talents WARRIOR KNIGHT = [{}, {}, {KNIGHT_DUEL=0, KNIGHT_BULWARK=0, KNIGHT_RIPOSTE=0}, {}]
+hero MAGE = 20 health, 10 strength, [MagesStaff, ClothArmor, Food, Waterskin, RewardParcel, VelvetPouch, TokenPouch], [Burden, DayNight, Extras$Ticker, Hunger, Pressure, Regeneration, Skills, Wand$Charger]
+talents MAGE = [{EMPOWERING_MEAL=0, SCHOLARS_INTUITION=0, LINGERING_MAGIC=0, BACKUP_BARRIER=0}, {ENERGIZING_MEAL=0, INSCRIBED_POWER=0, WAND_PRESERVATION=0, ARCANE_VISION=0, SHIELD_BATTERY=0}, {DESPERATE_POWER=0, ALLY_WARP=0}, {}]
+abilities MAGE = ElementalBlast WildMagic WarpBeacon
+talents MAGE BATTLEMAGE = [{}, {}, {EMPOWERED_STRIKE=0, MYSTICAL_CHARGE=0, EXCESS_CHARGE=0}, {}]
+talents MAGE WARLOCK = [{}, {}, {SOUL_EATER=0, SOUL_SIPHON=0, NECROMANCERS_MINIONS=0}, {}]
+talents MAGE SCRIBE = [{}, {}, {SCRIBE_RUNES=0, SCRIBE_WARD=0, SCRIBE_INK=0}, {}]
+hero ROGUE = 20 health, 10 strength, [Dagger, ClothArmor, CloakOfShadows, ThrowingKnife x3, Food, Waterskin, RewardParcel, VelvetPouch, TokenPouch], [Burden, CloakOfShadows$cloakRecharge, DayNight, Extras$Ticker, Hunger, Pressure, Regeneration, Skills]
+talents ROGUE = [{CACHED_RATIONS=0, THIEFS_INTUITION=0, SUCKER_PUNCH=0, PROTECTIVE_SHADOWS=0}, {MYSTICAL_MEAL=0, INSCRIBED_STEALTH=0, WIDE_SEARCH=0, SILENT_STEPS=0, ROGUES_FORESIGHT=0}, {ENHANCED_RINGS=0, LIGHT_CLOAK=0}, {}]
+abilities ROGUE = SmokeBomb DeathMark ShadowClone
+talents ROGUE ASSASSIN = [{}, {}, {ENHANCED_LETHALITY=0, ASSASSINS_REACH=0, BOUNTY_HUNTER=0}, {}]
+talents ROGUE FREERUNNER = [{}, {}, {EVASIVE_ARMOR=0, PROJECTILE_MOMENTUM=0, SPEEDY_STEALTH=0}, {}]
+talents ROGUE CRAWLER = [{}, {}, {CRAWLER_LONG=0, CRAWLER_AMBUSH=0, CRAWLER_SLIP=0}, {}]
+hero HUNTRESS = 20 health, 10 strength, [Gloves, ClothArmor, Food, Waterskin, RewardParcel, SpiritBow, VelvetPouch, TokenPouch], [Burden, DayNight, Extras$Ticker, Hunger, Pressure, Regeneration, Skills]
+talents HUNTRESS = [{NATURES_BOUNTY=0, SURVIVALISTS_INTUITION=0, FOLLOWUP_STRIKE=0, NATURES_AID=0}, {INVIGORATING_MEAL=0, LIQUID_NATURE=0, REJUVENATING_STEPS=0, HEIGHTENED_SENSES=0, DURABLE_PROJECTILES=0}, {POINT_BLANK=0, SEER_SHOT=0}, {}]
+abilities HUNTRESS = SpectralBlades NaturesPower SpiritHawk
+talents HUNTRESS SNIPER = [{}, {}, {FARSIGHT=0, SHARED_ENCHANTMENT=0, SHARED_UPGRADES=0}, {}]
+talents HUNTRESS WARDEN = [{}, {}, {DURABLE_TIPS=0, BARKSKIN=0, SHIELDING_DEW=0}, {}]
+talents HUNTRESS CHASER = [{}, {}, {CHASER_SCENT=0, CHASER_SECOND_WIND=0, CHASER_TROPHY=0}, {}]
+hero DUELIST = 20 health, 10 strength, [Rapier, ClothArmor, ThrowingSpike x2, Food, Waterskin, RewardParcel, VelvetPouch, TokenPouch], [Burden, DayNight, Extras$Ticker, Hunger, MeleeWeapon$Charger, Pressure, Regeneration, Skills]
+talents DUELIST = [{STRENGTHENING_MEAL=0, ADVENTURERS_INTUITION=0, PATIENT_STRIKE=0, AGGRESSIVE_BARRIER=0}, {FOCUSED_MEAL=0, LIQUID_AGILITY=0, WEAPON_RECHARGING=0, LETHAL_HASTE=0, SWIFT_EQUIP=0}, {PRECISE_ASSAULT=0, DEADLY_FOLLOWUP=0}, {}]
+abilities DUELIST = Challenge ElementalStrike Feint
+talents DUELIST CHAMPION = [{}, {}, {VARIED_CHARGE=0, TWIN_UPGRADES=0, COMBINED_LETHALITY=0}, {}]
+talents DUELIST MONK = [{}, {}, {UNENCUMBERED_SPIRIT=0, MONASTIC_VIGOR=0, COMBINED_ENERGY=0}, {}]
+hero CLERIC = 20 health, 10 strength, [Cudgel, ClothArmor, HolyTome, Food, Waterskin, RewardParcel, VelvetPouch, TokenPouch], [Burden, DayNight, Extras$Ticker, HolyTome$TomeRecharge, Hunger, Pressure, Regeneration, Skills]
+talents CLERIC = [{SATIATED_SPELLS=0, HOLY_INTUITION=0, SEARING_LIGHT=0, SHIELD_OF_LIGHT=0}, {ENLIGHTENING_MEAL=0, RECALL_INSCRIPTION=0, SUNRAY=0, DIVINE_SENSE=0, BLESS=0}, {CLEANSE=0, LIGHT_READING=0}, {}]
+abilities CLERIC = AscendedForm Trinity PowerOfMany
+talents CLERIC PRIEST = [{}, {}, {HOLY_LANCE=0, HALLOWED_GROUND=0, MNEMONIC_PRAYER=0}, {}]
+talents CLERIC PALADIN = [{}, {}, {LAY_ON_HANDS=0, AURA_OF_PROTECTION=0, WALL_OF_LIGHT=0}, {}]
+hero SORCERESS = 20 health, 10 strength, [SorceressStaff, ClothArmor, ExtractionFlask, Salt x6, Food, Waterskin, RewardParcel, VelvetPouch, TokenPouch], [Burden, ClassArtifact$Recharge, ClassTrait, DayNight, Extras$Ticker, Hunger, Pressure, Regeneration, Skills]
+talents SORCERESS = [{SORC_HERBAL_MEAL=0, SORC_ALCHEMIST_EYE=0, SORC_SEED_HARVEST=0, SORC_QUICK_BREW=0}, {SORC_TONIC_MEAL=0, SORC_VENOM_RESIDUE=0, SORC_MIASMA_WALKER=0, SORC_ACRID_STRIKE=0, SORC_FUME_BURST=0}, {SORC_TOXIC_TOUCH=0, SORC_NOXIOUS_AURA=0}, {}]
+abilities SORCERESS = Starfall Malediction ArcaneWard
+talents SORCERESS ASTROLOGER = [{}, {}, {ASTRO_STARLIGHT=0, ASTRO_OMEN=0, ASTRO_CONSTELLATION=0}, {}]
+talents SORCERESS WITCH = [{}, {}, {WITCH_HEX_BREW=0, WITCH_DOUBLE_DISTILL=0, WITCH_CURSED_BLOOD=0}, {}]
+hero EXILE = 20 health, 10 strength, [ShortSpear, ClothArmor, Gourd, FlyCutter x3, Food, Waterskin, RewardParcel, VelvetPouch, TokenPouch], [Burden, ClassArtifact$Recharge, ClassTrait, DayNight, Extras$Ticker, Hunger, Pressure, Regeneration, Skills]
+talents EXILE = [{EXILE_HARD_DRINKER=0, EXILE_POLEARM_GRIP=0, EXILE_SALTED_MEAL=0, EXILE_MAGIC_SCORN=0}, {EXILE_CAMP_MEAL=0, EXILE_KEEP_BACK=0, EXILE_SCAVENGER=0, EXILE_SURVIVOR=0, EXILE_GRIT=0}, {EXILE_LONG_REACH=0, EXILE_SUNDER=0}, {}]
+abilities EXILE = LanceCharge ExileCry LastDrink
+talents EXILE LANCER = [{}, {}, {LANCER_PIERCE=0, LANCER_BRACE=0, LANCER_IMPALE=0}, {}]
+talents EXILE DRUNKARD = [{}, {}, {DRUNK_BRAWLER=0, DRUNK_DEEP_GOURD=0, DRUNK_STAGGER=0}, {}]
+hero NECROMANCER = 20 health, 10 strength, [Dagger, ClothArmor, Grimoire, Food, Waterskin, RewardParcel, VelvetPouch, TokenPouch], [Burden, ClassArtifact$Recharge, ClassTrait, DayNight, Extras$Ticker, Hunger, Pressure, Regeneration, Skills]
+talents NECROMANCER = [{NECRO_SOUL_HARVEST=0, NECRO_BONE_ARMOR=0, NECRO_GRAVE_MEAL=0, NECRO_DEATH_SENSE=0}, {NECRO_MARROW_MEAL=0, NECRO_BONE_SPIKES=0, NECRO_GRAVE_SILENCE=0, NECRO_COMMANDER=0, NECRO_DARK_PACT=0}, {NECRO_HARDY_MINIONS=0, NECRO_CORPSE_BLIGHT=0}, {}]
+abilities NECROMANCER = RaiseHorde SoulDrain DeathTouch
+talents NECROMANCER LICH = [{}, {}, {LICH_LIFE_DRAIN=0, LICH_COLD_TOUCH=0, LICH_GRAVE_WARD=0}, {}]
+talents NECROMANCER BONELORD = [{}, {}, {BONELORD_LEGION=0, BONELORD_BONE_BURST=0, BONELORD_CRIPPLING_BONES=0}, {}]
+hero ELF = 20 health, 10 strength, [ElvenDagger, ClothArmor, Food, Waterskin, RewardParcel, VelvetPouch, ElvenBow, TokenPouch], [Burden, ClassTrait, DayNight, Extras$Ticker, Hunger, Pressure, Regeneration, Skills]
+talents ELF = [{ELF_FOREST_GRACE=0, ELF_KEEN_EYES=0, ELF_LIGHT_MEAL=0, ELF_FIRST_SHOT=0}, {ELF_MOON_MEAL=0, ELF_NATURE_TOUCH=0, ELF_FOOTWORK=0, ELF_THROWER=0, ELF_THORN_ARROW=0}, {ELF_TRUE_SHOT=0, ELF_SYLVAN_VEIL=0}, {}]
+abilities ELF = ArrowStorm ForestCall WindStep
+talents ELF SCOUT = [{}, {}, {SCOUT_SWIFT=0, SCOUT_TRAILBLAZER=0, SCOUT_HIT_AND_RUN=0}, {}]
+talents ELF SHAMAN = [{}, {}, {SHAMAN_STORM=0, SHAMAN_SPIRIT_MEND=0, SHAMAN_CHAIN=0}, {}]
+hero GNOLL = 20 health, 11 strength, [Tomahawk, WarHorn, Dart x8, Food, Waterskin, RewardParcel, VelvetPouch, TokenPouch], [Burden, ClassArtifact$Recharge, ClassTrait, DayNight, Extras$Ticker, Hunger, Pressure, Regeneration, Skills]
+talents GNOLL = [{GNOLL_RAW_MEAL=0, GNOLL_NOSE=0, GNOLL_PACK_HUNTER=0, GNOLL_THICK_HIDE=0}, {GNOLL_FEAST=0, GNOLL_THROWER=0, GNOLL_BLOODLUST=0, GNOLL_RUNNER=0, GNOLL_LOOTER=0}, {GNOLL_ECHO=0, GNOLL_SKULLCRACKER=0}, {}]
+abilities GNOLL = GnollAbilities$PackHowl GnollAbilities$AxeStorm GnollAbilities$BloodRite
+talents GNOLL GUARDIAN = [{}, {}, {GUARD_WALL=0, GUARD_RETALIATE=0, GUARD_BROTHERS=0}, {}]
+talents GNOLL WITCHDOCTOR = [{}, {}, {WD_CURSE=0, WD_SPIRITS=0, WD_TOTEM=0}, {}]
+hero DOCTOR = 20 health, 10 strength, [BoneSaw, ClothArmor, DoctorKit, Food, Waterskin, RewardParcel, VelvetPouch, TokenPouch], [Burden, ClassArtifact$Recharge, ClassTrait, DayNight, Extras$Ticker, Hunger, Pressure, Regeneration, Skills]
+talents DOCTOR = [{DOC_BROTH=0, DOC_DIAGNOSIS=0, DOC_STEADY_HANDS=0, DOC_BANDAGE=0}, {DOC_TONIC=0, DOC_VACCINE=0, DOC_ANATOMY=0, DOC_DISTILL=0, DOC_AUTOPSY=0}, {DOC_LONG_SLEEP=0, DOC_TRANSFUSION=0}, {}]
+abilities DOCTOR = DoctorAbilities$Operation DoctorAbilities$PlagueCloud DoctorAbilities$Elixir
+talents DOCTOR SURGEON = [{}, {}, {SURG_PRECISION=0, SURG_ARTERY=0, SURG_FIELD=0}, {}]
+talents DOCTOR PLAGUE_DOCTOR = [{}, {}, {PLAGUE_SPREAD=0, PLAGUE_WEAKEN=0, PLAGUE_HARVEST=0}, {}]
+hero HIGH_PRIEST = 20 health, 10 strength, [PilgrimStaff, ClothArmor, Reliquary, Food, Waterskin, RewardParcel, VelvetPouch, TokenPouch], [Burden, ClassArtifact$Recharge, ClassTrait, DayNight, Extras$Ticker, Hunger, Pressure, Regeneration, Skills]
+talents HIGH_PRIEST = [{HP_FAST_MEAL=0, HP_DISCERN=0, HP_ZEAL=0, HP_FAITH=0}, {HP_COMMUNION=0, HP_SCRIPTURE=0, HP_GUIDANCE=0, HP_ASYLUM=0, HP_PILGRIM=0}, {HP_LONG_BLESSING=0, HP_HOLY_FIRE=0}, {}]
+abilities HIGH_PRIEST = PriestAbilities$HolyNova PriestAbilities$Sanctuary PriestAbilities$Verdict
+talents HIGH_PRIEST EXORCIST = [{}, {}, {EXO_BANISH=0, EXO_BRAND=0, EXO_WRATH=0}, {}]
+talents HIGH_PRIEST ORACLE = [{}, {}, {ORA_MENDING=0, ORA_GUARD=0, ORA_FORESIGHT=0}, {}]
+hero CONJURER = 20 health, 10 strength, [Staffs$Rat, ClothArmor, ConjurerBook, Food, Waterskin, RewardParcel, VelvetPouch, TokenPouch], [Burden, ClassArtifact$Recharge, ClassTrait, DayNight, Extras$Ticker, Hunger, Pressure, Regeneration, Skills]
+talents CONJURER = [{CONJ_MEAL=0, CONJ_SCHOLAR=0, CONJ_BOND=0, CONJ_SHIELD=0}, {CONJ_STUDY_MEAL=0, CONJ_HASTE=0, CONJ_VIGOR=0, CONJ_ECHO=0, CONJ_LINK=0}, {CONJ_LEGION=0, CONJ_RECHARGE=0}, {}]
+abilities CONJURER = ConjurerAbilities$GreatCall ConjurerAbilities$SoulSwap ConjurerAbilities$Sacrifice
+talents CONJURER REAVER = [{}, {}, {REAV_FRENZY=0, REAV_BLOOD=0, REAV_STEP=0}, {}]
+talents CONJURER OCCULTIST = [{}, {}, {OCC_BLAST=0, OCC_SOULS=0, OCC_HEX=0}, {}]
+hero RAT_KING = 20 health, 10 strength, [MagesStaff, ClothArmor, CloakOfShadows, HolyTome, Food, Waterskin, RewardParcel, SpiritBow, VelvetPouch, TokenPouch], [BrokenSeal$WarriorShield, Burden, ClassTrait, CloakOfShadows$cloakRecharge, DayNight, Extras$Ticker, HolyTome$TomeRecharge, Hunger, MeleeWeapon$Charger, Pressure, Regeneration, Skills, Wand$Charger]
+talents RAT_KING = [{ROYAL_MEAL=0, ROYAL_INTUITION=0, ROYAL_TEMPER=0, ROYAL_BARRIER=0}, {ROYAL_BANQUET=0, ROYAL_BREW=0, ROYAL_TREASURE=0, ROYAL_SENSES=0, ROYAL_ARMS=0}, {ROYAL_MIGHT=0, ROYAL_REACH=0}, {}]
+abilities RAT_KING = RatKingAbilities$RoyalWhim RatKingAbilities$RoyalGuard Ratmogrify
+talents RAT_KING KING = [{}, {}, {CROWN_FIRST=0, CROWN_SECOND=0, CROWN_THIRD=0}, {}]
+hero TIME_SHIFTER = 20 health, 10 strength, [MinuteHand, ClothArmor, WornShortsword, Food, Waterskin, RewardParcel, VelvetPouch, TokenPouch], [Burden, ClassTrait, DayNight, Extras$Ticker, Hunger, Pressure, Regeneration, Skills]
+talents TIME_SHIFTER = [{TIME_BITE=0, TIME_APPRAISER=0, TIME_SHRAPNEL=0, TIME_HEAD_START=0}, {TIME_LONG_LUNCH=0, TIME_GOOD_STEEL=0, TIME_SECOND_WIND=0, TIME_BACKSTEP=0, TIME_LOUD_TOCK=0}, {TIME_THIRTEENTH=0, TIME_HEIRLOOM=0}, {}]
+abilities TIME_SHIFTER = TimeAbilities$StoppedHour TimeAbilities$Echo TimeAbilities$ThousandYears
+talents TIME_SHIFTER TIMEBINDER = [{}, {}, {TIME_HEAVY=0, TIME_BORROWED=0, TIME_FROZEN=0}, {}]
+talents TIME_SHIFTER SWIFTHAND = [{}, {}, {TIME_OVERWOUND=0, TIME_JUGGLER=0, TIME_DOUBLE_TOCK=0}, {}]

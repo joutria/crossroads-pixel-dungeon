@@ -1,0 +1,8 @@
+// Puts the game together from its layers (docs/fork/LAYERS.md). Everything is compiled as one, on top of Shattered's code in core/:
+//   addons/<version>/java   what comes from each other version of Pixel Dungeon
+//   crossroads/java         ours: our own content, and what decides which pieces go in and in which order (fork/Assembly, fork/ForkHooks)
+// A new folder in addons/ is taken in by itself. tools/fork/layers.py checks that no layer uses one it shouldn't.
+def root = file('..')
+def addons = (new File(root, 'addons').listFiles() ?: []).findAll { new File(it, 'java').directory }.sort { it.name }
+sourceSets.main.java.srcDirs += addons.collect { new File(it, 'java') }
+sourceSets.main.java.srcDirs += new File(root, 'crossroads/java')

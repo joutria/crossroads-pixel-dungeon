@@ -1,0 +1,10 @@
+# What this folder is: docs/fork/LAYERS.md
+name      Yet Another Pixel Dungeon
+by        ConsideredHamster
+source    https://github.com/ConsideredHamster/YetAnotherPixelDungeon
+license   GPL-3.0
+# the last commit of theirs we looked at: tools/fork/addon_news.py lists what came after
+reviewed  8cfaed92ec3133513acf03b1cb5a13017c3c52c5 2026-12-22
+# other addons whose code this one may use
+needs     darkest
+brings    the lantern and potions that mind the water

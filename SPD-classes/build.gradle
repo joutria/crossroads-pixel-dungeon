@@ -14,3 +14,5 @@ dependencies {
     // the PC version, which does run it, takes the current one (pcJsonVersion).
     implementation "org.json:json:20170516"
 }
+
+sourceSets.main.java.srcDirs += '../crossroads/engine' //fork: ours, but used by the engine

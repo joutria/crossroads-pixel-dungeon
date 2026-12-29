@@ -6,6 +6,8 @@ on:
   pull_request:
     paths:
       - 'core/**'
+      - 'addons/**'
+      - 'crossroads/**'
       - 'SPD-classes/**'
       - 'desktop/**'
       - 'tools/bot/**'

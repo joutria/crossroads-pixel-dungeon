@@ -1,0 +1,8 @@
+# What this folder is: docs/fork/LAYERS.md
+name      Older versions of Shattered Pixel Dungeon
+by        Evan Debenham
+source    https://github.com/00-Evan/shattered-pixel-dungeon
+license   GPL-3.0
+# nothing new can appear in old versions: the new ones are merged whole into the base (tools/sync-upstream.sh)
+reviewed  -
+brings    things Shattered took out: four wands, Lloyd's Beacon, Might and Magical Infusion, old enchantments, the well of transmutation and the old bosses

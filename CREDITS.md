@@ -80,6 +80,6 @@ The texts of the GPL, Apache and LWJGL licenses are in
 
 ## Adding something from someone else
 
-Check the license at the source, not in a copy. Then add it here, to `fork/ForkCredits.java` (the game's About screen) and,
+Check the license at the source, not in a copy. Then add it here, to its folder's `addon.txt` in `addons/`, to `fork/ForkCredits.java` (the game's About screen) and,
 if it is a new version of Pixel Dungeon, to the README. Nothing with a "non-commercial" license can go in: it does not fit
 the GPL.

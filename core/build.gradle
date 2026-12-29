@@ -7,3 +7,5 @@ dependencies {
     api project(':SPD-classes')
     implementation project(':services')
 }
+
+apply from: '../crossroads/layers.gradle' //fork: the addons and our own code, compiled on top of this

@@ -1,0 +1,8 @@
+# What this folder is: docs/fork/LAYERS.md
+name      Cursed Pixel Dungeon
+by        Samuel Braithwaite (Smujb)
+source    https://github.com/Smujb/cursed-pixel-dungeon
+license   GPL-3.0
+# the last commit of theirs we looked at: tools/fork/addon_news.py lists what came after
+reviewed  b60c32ced7956f1c6e5f1828ba60ebaecb113f82 2026-12-22
+brings    parrying, nine shields, six wands, three artifacts and the dragons

@@ -1,0 +1,8 @@
+# What this folder is: docs/fork/LAYERS.md
+name      Darkest Pixel Dungeon
+by        Egoal and Dasffafa
+source    https://github.com/egoal/darkest-pixel-dungeon
+license   GPL-3.0
+# the last commit of theirs we looked at: tools/fork/addon_news.py lists what came after
+reviewed  d2bc8071f213b26ce1cee648177f0eab37b674e1 2026-12-22
+brings    the Sorceress and the Exile, their artifacts, pressure, day and night, Wand Guards and Glow Worms

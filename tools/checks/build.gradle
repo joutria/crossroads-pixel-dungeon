@@ -52,6 +52,9 @@ test {
     systemProperty 'checks.engine', files(project(':SPD-classes').layout.buildDirectory.dir('classes/java/main')).asPath
     doFirst { systemProperty 'checks.androidJson', configurations.androidJson.asPath }
     inputs.dir('../../core/src/main/assets')
+    // how the game played when it was last recorded (Recorded.java); -Precord writes it again
+    systemProperty 'checks.recorded', file('src/test/resources/recorded').path
+    systemProperty 'checks.record', project.hasProperty('record') ? 'yes' : ''
     testLogging {
         events 'failed'
         exceptionFormat = 'full'

@@ -418,6 +418,14 @@ public class Bot extends CrossroadsGame { //the game as the launchers start it, 
 				newGame();
 				return;
 			}
+			//a run of its own (the workshop) that was left by its stairs up ends here. Going on pressing buttons from here
+			//reached the title and closed the game, which looked like a crash (Dec 29 2026)
+			if (s instanceof com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene){
+				say("the run was left after " + lastAction);
+				notReady = 0;
+				newGame();
+				return;
+			}
 			notReady++;
 			if (notReady % 300 == 0 && s != null){
 				//a scene waiting for a tap, like the first visit to a region

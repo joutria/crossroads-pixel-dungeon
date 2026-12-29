@@ -1768,9 +1768,18 @@ public class ForkHooks {
 		ForkLoot.applySettings();
 	}
 
-	//Generator.restoreFromBundle: artifacts added since that save
-	public static boolean olderArtifacts( float[] saved, float[] now ){
-		return ForkLoot.olderArtifacts(saved, now);
+	//Generator.restoreFromBundle: artifacts added since that save, put in order by restoreLoot
+	public static boolean olderArtifacts( float[] saved ){
+		return ForkLoot.olderArtifacts(saved);
+	}
+
+	//Generator: whose chance is whose, so that a new item of SPD's or ours moves nobody else's in a saved game
+	public static void storeLoot( Bundle bundle ){
+		ForkLoot.store(bundle);
+	}
+
+	public static void restoreLoot( Bundle bundle ){
+		ForkLoot.restore(bundle);
 	}
 
 	//Bomb.explode: cracked walls

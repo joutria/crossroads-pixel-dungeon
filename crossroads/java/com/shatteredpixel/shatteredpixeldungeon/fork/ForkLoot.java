@@ -28,9 +28,12 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.bombs.Bomb;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.AntiMagic;
+import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact;
+import com.watabou.utils.Bundle;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -43,6 +46,7 @@ public class ForkLoot {
 
 	private static class Entry {
 		Generator.Category cat;
+		Class<?> cls;
 		int index;
 		float prob;
 		ForkSettings.Feature feature;
@@ -72,16 +76,71 @@ public class ForkLoot {
 		resisted.addAll(Arrays.asList(sources));
 	}
 
+	//Shattered v4.0.4's artifacts in its order, for saves from before we wrote down whose chance is whose. Never changes
+	private static final String[] ARTIFACTS_404 = { "AlchemistsToolkit", "ChaliceOfBlood", "CloakOfShadows", "DriedRose",
+			"EtherealChains", "HolyTome", "HornOfPlenty", "MasterThievesArmband", "SandalsOfNature", "SkeletonKey",
+			"TalismanOfForesight", "TimekeepersHourglass", "UnstableSpellbook" };
+
+	private static final String LOOT = "fork_loot_";
+
 	/**
-	 * Generator.restoreFromBundle: a save from before the last artifacts were added keeps what it had already dropped.
-	 * False for saves older than the fork's artifacts, which SPD converts by itself.
+	 * Generator.restoreFromBundle: is this save's list of artifacts one of ours, that restore puts in order?
+	 * False for saves older than that, which SPD converts by itself.
 	 */
-	public static boolean olderArtifacts( float[] saved, float[] now ){
-		int own = now.length;
-		for (Entry e : entries) if (e.cat == Generator.Category.ARTIFACT) own = Math.min(own, e.index);
-		if (saved.length < own || saved.length > now.length) return false;
-		System.arraycopy(saved, 0, now, 0, saved.length);
-		return true;
+	public static boolean olderArtifacts( float[] saved ){
+		return saved.length >= ARTIFACTS_404.length;
+	}
+
+	/** End of Generator.storeInBundle: SPD saves the chances of the loot by place, this says whose place each one is. */
+	public static void store( Bundle bundle ){
+		for (Generator.Category cat : Generator.Category.values()){
+			if (cat.defaultProbs != null) bundle.put(LOOT + cat.name(), names(cat.classes));
+		}
+	}
+
+	/**
+	 * End of Generator.restoreFromBundle: gives each thing the chance it had in the save, wherever it is now. An SPD
+	 * release that adds a thing moves all of ours, and by place an artifact already found could come out again.
+	 */
+	public static void restore( Bundle bundle ){
+		for (Generator.Category cat : Generator.Category.values()){
+			String key = cat.name().toLowerCase() + "_probs"; //SPD's own, see Generator.CATEGORY_PROBS
+			if (cat.defaultProbs == null || !bundle.contains(key)) continue;
+			float[] saved = bundle.getFloatArray(key);
+			String[] whose = null;
+			if (bundle.contains(LOOT + cat.name())) whose = bundle.getStringArray(LOOT + cat.name());
+			else if (cat == Generator.Category.ARTIFACT && olderArtifacts(saved)) whose = artifactsBefore(saved.length);
+			if (whose == null || whose.length != saved.length) continue;
+			cat.probs = inOrder(whose, saved, names(cat.classes),
+					cat.using2ndProbs && cat.defaultProbs2 != null ? cat.defaultProbs2 : cat.defaultProbs);
+		}
+	}
+
+	/** The saved chances in today's order. What the save doesn't know yet starts with its normal chance. */
+	private static float[] inOrder( String[] whose, float[] saved, String[] now, float[] normal ){
+		Map<String, Float> had = new HashMap<>();
+		for (int i = 0; i < whose.length; i++) had.put(whose[i], saved[i]);
+		float[] out = new float[now.length];
+		for (int i = 0; i < now.length; i++){
+			Float chance = had.get(now[i]);
+			out[i] = chance != null ? chance : normal[i];
+		}
+		return out;
+	}
+
+	/** Whose chances a save without names holds: v4.0.4's artifacts, then ours in the order they were added. */
+	private static String[] artifactsBefore( int length ){
+		String[] whose = new String[length];
+		int own = ARTIFACTS_404.length;
+		for (int i = 0; i < own; i++) whose[i] = Artifact.class.getPackage().getName() + "." + ARTIFACTS_404[i];
+		for (Entry e : entries) if (e.cat == Generator.Category.ARTIFACT && own < length) whose[own++] = e.cls.getName();
+		return whose;
+	}
+
+	private static String[] names( Class<?>[] classes ){
+		String[] names = new String[classes.length];
+		for (int i = 0; i < names.length; i++) names[i] = classes[i].getName();
+		return names;
 	}
 
 	/** What the pieces with bombs call: the thing mixed with a bomb, the bomb it makes and its cost in energy. */
@@ -132,6 +191,7 @@ public class ForkLoot {
 
 		Entry e = new Entry();
 		e.cat = cat;
+		e.cls = cls;
 		e.index = idx;
 		e.prob = prob;
 		e.feature = feature;

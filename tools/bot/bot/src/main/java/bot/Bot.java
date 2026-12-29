@@ -73,6 +73,7 @@ import java.util.Set;
  * java bot.Bot key=value ...   out=DIR mode=play|continue|ui|tutorial lang=en|es w=405 h=720 scale=3 seed=1 hero=0
  *                              scenario=mine (the blacksmith's gnoll quest: dig to the geomancer and kill it)
  *                              minutes=10 floors=99 items=all|none saveAt=FLOOR (save and quit there)
+ *                              run=dungeon|workshop|krampus|rush (which run the hero screen picks)
  */
 public class Bot extends CrossroadsGame { //the game as the launchers start it, with the fork's watch over frames and errors
 
@@ -310,6 +311,23 @@ public class Bot extends CrossroadsGame { //the game as the launchers start it, 
 		} catch (Throwable t){ error("features", t); }
 	}
 
+	//run=workshop|krampus|rush: the run the hero screen's buttons would pick (dungeon when not given),
+	//so that the bot plays the separate runs too and not only the dungeon (Dec 29 2026)
+	void pickRun(){
+		String run = arg.getOrDefault("run", "dungeon");
+		com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush.picked = run.equals("rush");
+		com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.picked = run.equals("workshop") ? com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.EXPEDITION
+				: run.equals("krampus") ? com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.KRAMPUS_NIGHT : com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.NOT;
+		if (!run.equals("dungeon")) say("run: " + run);
+	}
+
+	//the last floor of Santa's workshop (five floors, two depths apart)
+	static boolean lastOwnFloor(){
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.in())
+			return com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.floor(Dungeon.depth) >= com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.FLOORS;
+		return false;
+	}
+
 	void newGame(){
 		games++;
 		HeroClass[] classes = HeroClass.values();
@@ -319,6 +337,7 @@ public class Bot extends CrossroadsGame { //the game as the launchers start it, 
 		GamesInProgress.selectedClass = c;
 		Dungeon.daily = Dungeon.dailyReplay = false;
 		Dungeon.initSeed();
+		pickRun();
 		InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
 		Game.switchScene(InterlevelScene.class, new Game.SceneChangeCallback() {
 			@Override
@@ -547,6 +566,10 @@ public class Bot extends CrossroadsGame { //the game as the launchers start it, 
 			if (t != null && samePos < 20 && actionsOnFloor < limit + 60){
 				lastAction = "tap stairs " + t.type + " at " + t.cell();
 				GameScene.handleCell(t.cell());
+			} else if (lastOwnFloor()){
+				//a run of its own ends on its last floor: there is no floor below it to fall to, so start again
+				say("last floor of the run, starting again");
+				newGame();
 			} else {
 				lastAction = "straight down from " + Dungeon.depth;
 				samePos = 0;

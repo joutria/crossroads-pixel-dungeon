@@ -30,6 +30,7 @@ phone. The bot plays the real desktop game on a virtual phone screen, like a car
 - **run=workshop|krampus|rush**: plays Santa's workshop, Krampus Night or the boss rush instead of the dungeon, as the hero screen's
   buttons pick them. On the last floor of a run of its own it starts again instead of going straight down, which those runs don't have.
 - **run=lantern|nian**: plays Lantern Night or Nian Night instead of the dungeon, as the hero screen's button picks them.
+- **challenges=all** or some by name (`challenges=HORDE,HYDRA`): new runs have the challenges beyond Shattered's nine.
 - **continue**: continues a run saved by an older version (`saveAt=FLOOR` saves one). To make one: `git worktree add DIR COMMIT`,
   copy this folder into its `tools/`, build and play there, then copy the `data` folder of its output into the output
   folder of the new run. Tried with saves of v2.0, v2.5 and v2.7.

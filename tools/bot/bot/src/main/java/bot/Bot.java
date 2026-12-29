@@ -74,6 +74,7 @@ import java.util.Set;
  *                              scenario=mine (the blacksmith's gnoll quest: dig to the geomancer and kill it)
  *                              minutes=10 floors=99 items=all|none saveAt=FLOOR (save and quit there)
  *                              run=dungeon|lantern|nian|workshop|krampus|rush (which run the hero screen picks)
+ *                              challenges=all|NAME,NAME (the challenges beyond Shattered's nine, for new runs)
  */
 public class Bot extends CrossroadsGame { //the game as the launchers start it, with the fork's watch over frames and errors
 
@@ -321,6 +322,11 @@ public class Bot extends CrossroadsGame { //the game as the launchers start it, 
 		com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.picked = run.equals("lantern") ? com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.EXPEDITION
 				: run.equals("nian") ? com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.NIAN_NIGHT : com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.NOT;
 		if (!run.equals("dungeon")) say("run: " + run);
+		//challenges=all: every challenge beyond Shattered's nine at once, or some by name (HORDE,HYDRA)
+		String chals = arg.getOrDefault("challenges", "");
+		com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.clearChosen();
+		for (com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.Chal c : com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.Chal.values())
+			if (chals.equals("all") || java.util.Arrays.asList(chals.split(",")).contains(c.name())) com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.choose(c, true);
 	}
 
 	//the last floor of Lantern Night or Santa's workshop (five floors, two depths apart)

@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="docs/guia/portada.png" alt="Crossroads Pixel Dungeon: el título del juego sobre unas ruinas, con sus dieciséis héroes delante" width="100%">
+  <img src="docs/guia/portada.png" alt="Crossroads Pixel Dungeon: el título del juego sobre unas ruinas, con sus diecisiete héroes delante" width="100%">
 </p>
 
 <p align="center">
   Un roguelike de mazmorras basado en <a href="https://shatteredpixel.com/shatteredpd/">Shattered Pixel Dungeon</a>:<br>
-  <b>16 héroes, 11 regiones, 5 caminos alternos y un Abismo sin fondo.</b>
+  <b>17 héroes, 11 regiones, 5 caminos alternos y un Abismo sin fondo.</b>
 </p>
 
 <p align="center">
@@ -46,7 +46,7 @@ a SPD). Sirven también en una partida empezada, y después puedes cambiar cualq
 | Sección | Qué cuenta |
 |---|---|
 | [Primeros pasos](#primeros-pasos) | Controles y consejos para no morir en el piso 3 |
-| [Héroes](#héroes) | Los 16 héroes y sus subclases |
+| [Héroes](#héroes) | Los 17 héroes y sus subclases |
 | [El descenso](#el-descenso) | Las 11 regiones, sus enemigos y sus jefes |
 | [Caminos alternos](#caminos-alternos) | Cinco zonas opcionales y cómo abrirlas, el templo de acertijos, los rivales, el reto de jefes y el taller de Papá Noel |
 | [El Abismo](#el-abismo) | Lo que hay detrás del Amuleto |
@@ -140,7 +140,29 @@ talentos y tres habilidades de armadura. La subclase se elige tras vencer al jef
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/heroes/rat_king.gif" alt="Rey Rata" width="80"><b>Rey Rata</b><br>El modo fácil: juega con las seis clases originales a la vez. <i>RKPD2.</i><br><img src="docs/guia/objetos/SUB_KING.png" alt="" width="18"> Corona</td>
 <td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/heroes/time_shifter.gif" alt="Cronomante" width="80"><b>Cronomante</b><br>Un relojero que frena y rebobina el tiempo. Las armas se deshacen en sus manos y le dejan arena. <i>Inspirado en Wakfu.</i><br><img src="docs/guia/objetos/SUB_TIMEBINDER.png" alt="" width="18"> Atatiempos &nbsp;<img src="docs/guia/objetos/SUB_SWIFTHAND.png" alt="" width="18"> Segundero</td>
 </tr>
+<tr>
+<td width="50%" valign="top"><img align="left" hspace="8" src="docs/guia/heroes/devourer.gif" alt="Devorador" width="80"><b>Devorador</b><br>Se come a los enemigos que derrota, gana salud y domina sus poderes. Empieza débil y crece sin límite.<br><img src="docs/guia/objetos/SUB_CHIMERA.png" alt="" width="18"> Quimera &nbsp;<img src="docs/guia/objetos/SUB_GLUTTON.png" alt="" width="18"> Glotón</td>
+<td width="50%"></td>
+</tr>
 </table>
+
+**Cómo jugar con el Devorador**
+
+- Los enemigos dejan <img src="docs/guia/objetos/Remains.png" alt="" width="18"> **restos** durante 10 turnos. Písalos para comer: tarda 2 turnos.
+  Los invocados y los que caen al vacío no dejan nada, y los restos de los jefes no se pudren.
+- Cada **especie nueva** da 2 de salud máxima, y repetirla da cada vez menos (1/2, 1/3, 1/4...). Un jefe da 5. A cambio empieza con 15
+  de salud y gana 4 por nivel en vez de 5.
+- Cada familia de enemigos tiene un **rasgo**, y una sola comida no basta: despierta con **2 comidas**, crece con **4** y se domina con
+  **7**. Las de minijefes cuentan doble. El cangrejo bloquea daño, el murciélago cura al golpear, el ladrón roba, los elementales de fuego te
+  hacen inmune a las llamas... Son 28.
+- Solo funcionan **4 rasgos** a la vez. Cuando uno despierta o crece y no cabe, eliges cuál le deja el sitio. Las comidas nunca se olvidan. Toca
+  tu **estómago** para ver cuántas le faltan a cada uno.
+- Cada **jefe** que te comes te enseña un poder para siempre, con su descanso: la descarga del DM-300, los esqueletos del Rey Enano, el rayo
+  de Yog... Son 14.
+- Los restos verdes <img src="docs/guia/objetos/RemainsBad.png" alt="" width="18"> están **malos** y te envenenan, pero también cuentan.
+- Le da hambre un 50 % más rápido y la comida normal le llena la mitad: necesita cazar.
+- La **Quimera** tiene 6 rasgos a la vez y diez parejas se mezclan: murciélago y fuego, por ejemplo, curan un 75 % más al golpear a enemigos en llamas.
+  El **Glotón** solo tiene 3, pero se traga vivos a los enemigos con un 25 % de salud o menos y crece con cada comida: hasta un 30 % más de daño.
 
 **Cómo jugar con el Cronomante**
 
@@ -183,6 +205,7 @@ cumple lo que pide, no se gasta. Mantén pulsado el botón para ver el tuyo o pa
 | Sacerdote | Golpe deslumbrante | Golpea al 75 % y aturde al enemigo y a los que tenga al lado | 15 |
 | Conjurador | Golpe de mando | Golpea al 75 % y dos aliados junto al enemigo lo golpean también | 15 |
 | Cronomante | Segundo robado | Un golpe normal que no gasta tiempo | 10 |
+| Devorador | Gran mordisco | 25 % menos de daño, te cura un poco y te quita algo de hambre | 12 |
 | Rey Rata | El que elija | Uno de los seis primeros; se cambia manteniendo pulsado el botón | |
 
 Al empezar, un paquete en la mochila te deja elegir uno de tres objetos pensados para tu héroe.
@@ -1372,7 +1395,7 @@ encuentras: hablan de ello, y lo que dicen cambia en cada visita, según a quié
   héroe. Toca a cada uno para escucharlo, o baja directamente por la escalera.
 - **El encargo:** uno de ellos te pide algo, salvo al Conjurador. Si aceptas y lo cumples, abres el paquete que te dio y
   te quedas con una de tres cosas.
-- **La misión personal:** cada uno de los 15 héroes tiene la suya, en tres etapas que empiezan a partir de los pisos 2, 11 y
+- **La misión personal:** cada uno de los 17 héroes tiene la suya, en tres etapas que empiezan a partir de los pisos 2, 11 y
   22. No va de matar: hay que encontrar cosas, compartir comida, aguantar, llegar a tiempo o responder a preguntas.
   Lo que averiguas queda escrito en el diario.
 - **El recuerdo de casa:** un objeto que ayuda más con cada etapa. Es una habilidad: funciona sola y no ocupa hueco.

@@ -292,3 +292,8 @@ talents TIME_SHIFTER = [{TIME_BITE=0, TIME_APPRAISER=0, TIME_SHRAPNEL=0, TIME_HE
 abilities TIME_SHIFTER = TimeAbilities$StoppedHour TimeAbilities$Echo TimeAbilities$ThousandYears
 talents TIME_SHIFTER TIMEBINDER = [{}, {}, {TIME_HEAVY=0, TIME_BORROWED=0, TIME_FROZEN=0}, {}]
 talents TIME_SHIFTER SWIFTHAND = [{}, {}, {TIME_OVERWOUND=0, TIME_JUGGLER=0, TIME_DOUBLE_TOCK=0}, {}]
+hero DEVOURER = 15 health, 10 strength, [Gloves, ClothArmor, Food, Waterskin, RewardParcel, VelvetPouch, TokenPouch], [Belly, Burden, ClassTrait, DayNight, Extras$Ticker, Hunger, Pressure, Regeneration, Skills]
+talents DEVOURER = [{DEV_IRON_GUT=0, DEV_NOSE=0, DEV_SNACK=0, DEV_EMPTY=0}, {DEV_LEFTOVERS=0, DEV_GULP=0, DEV_TASTER=0, DEV_JAWS=0, DEV_PREDATOR=0}, {DEV_LEGACY=0, DEV_PALATE=0}, {}]
+abilities DEVOURER = DevourAbilities$FeedingFrenzy DevourAbilities$Spew DevourAbilities$LongTongue
+talents DEVOURER CHIMERA = [{}, {}, {CHIM_BLEND=0, CHIM_INSTINCT=0, CHIM_ADAPT=0}, {}]
+talents DEVOURER GLUTTON = [{}, {}, {GLUT_MAW=0, GLUT_BULK=0, GLUT_ACID=0}, {}]

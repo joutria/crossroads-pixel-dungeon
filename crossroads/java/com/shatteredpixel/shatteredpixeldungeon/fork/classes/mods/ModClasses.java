@@ -25,11 +25,14 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods;
 
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
+import com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.Belly;
+import com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.Traits;
 import com.shatteredpixel.shatteredpixeldungeon.fork.classes.time.Hours;
 import com.shatteredpixel.shatteredpixeldungeon.fork.classes.time.MinuteHand;
 import com.shatteredpixel.shatteredpixeldungeon.fork.classes.time.TimeSkills;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfHaste;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Gloves;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.WornShortsword;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -59,6 +62,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.Summon;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.SummonStaff;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.staffs.SummonedMinion;
 import com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestNPC;
+import com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skills;
 import com.shatteredpixel.shatteredpixeldungeon.items.EquipableItem;
 import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
@@ -67,6 +71,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.KindOfWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.ClassArmor;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CloakOfShadows;
+import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.HornOfPlenty;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfHealing;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfMindVision;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfParalyticGas;
@@ -75,6 +80,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfStrength;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfToxicGas;
 import com.shatteredpixel.shatteredpixeldungeon.items.remains.RemainsItem;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfMirrorImage;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRage;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRemoveCurse;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTerror;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
@@ -176,6 +182,16 @@ public class ModClasses {
 				new ScrollOfTeleportation().identify();
 				break;
 			}
+			case DEVOURER: {
+				(hero.belongings.weapon = new Gloves()).identify();
+				Buff.affect(hero, Belly.class);
+				Skills.learn(hero, new Belly.Look());
+				hero.updateHT(true); //less than others: updateHT ran before there was a class
+				hero.HP = hero.HT;
+				new PotionOfHealing().identify();
+				new ScrollOfRage().identify();
+				break;
+			}
 			default:
 		}
 	}
@@ -188,6 +204,7 @@ public class ModClasses {
 			case CONJURER:       return ForkItemSprites.FORK_CONJURER_BOOK;
 			case RAT_KING:       return ForkItemSprites.FORK_ROYAL_CROWN;
 			case TIME_SHIFTER:   return ForkItemSprites.FORK_REWIND;
+			case DEVOURER:       return ForkItemSprites.FORK_BELLY;
 		}
 	}
 
@@ -199,6 +216,7 @@ public class ModClasses {
 			case CONJURER:       return ForkItemSprites.FORK_STAFF_RAT;
 			case RAT_KING:       return ItemSpriteSheet.SEAL;
 			case TIME_SHIFTER:   return ForkItemSprites.FORK_MINUTE_HAND;
+			case DEVOURER:       return ForkItemSprites.FORK_REMAINS_FOOD;
 		}
 	}
 
@@ -207,6 +225,10 @@ public class ModClasses {
 		if (cls == HeroClass.TIME_SHIFTER){
 			return new Image[]{ new ItemSprite(classIcon(cls)), new ItemSprite(weaponIcon(cls)), Icons.TALENT.get(),
 					new ItemSprite(ForkItemSprites.FORK_REMAINS_WATCH), new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ) };
+		}
+		if (cls == HeroClass.DEVOURER){
+			return new Image[]{ new ItemSprite(classIcon(cls)), new ItemSprite(weaponIcon(cls)), Icons.TALENT.get(),
+					new ItemSprite(ForkItemSprites.FORK_BOSS_POWERS), new ItemSprite(ItemSpriteSheet.RATION), new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ) };
 		}
 		return new Image[]{ new ItemSprite(classIcon(cls)), new ItemSprite(weaponIcon(cls)), Icons.TALENT.get(), new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ) };
 	}
@@ -219,6 +241,7 @@ public class ModClasses {
 			case CONJURER:       return new ModArmors.ConjurerArmor();
 			case RAT_KING:       return new ModArmors.RatKingArmor();
 			case TIME_SHIFTER:   return new ModArmors.TimeShifterArmor();
+			case DEVOURER:       return new ModArmors.DevourerArmor();
 		}
 	}
 
@@ -230,6 +253,7 @@ public class ModClasses {
 			case CONJURER:       return new ModRemains.TornPages();
 			case RAT_KING:       return new ModRemains.ChippedCrown();
 			case TIME_SHIFTER:   return new ModRemains.StoppedWatch();
+			case DEVOURER:       return new ModRemains.GnawedBone();
 		}
 	}
 
@@ -243,6 +267,7 @@ public class ModClasses {
 			case CONJURER:       a = new ConjurerBook(); break;
 			case RAT_KING:       return new CloakOfShadows().upgrade(8).identify(false);
 			case TIME_SHIFTER:   return new MinuteHand().upgrade(8).identify(false);
+			case DEVOURER:       return new HornOfPlenty().upgrade(8).identify(false);
 		}
 		a.upgrade(8);
 		a.identify(false);
@@ -379,12 +404,16 @@ public class ModClasses {
 				for (Char ch : alliesNear(hero.pos, 4)) heal(ch, Math.max(1, Math.round(damage * 0.1f*hero.pointsInTalent(Talent.REAV_BLOOD))));
 			}
 		}
-		return Hours.attackProc(hero, enemy, Math.round(damage * multi));
+		damage = Hours.attackProc(hero, enemy, Math.round(damage * multi));
+		Belly belly = Belly.of(hero);
+		return belly == null ? damage : Traits.attack(belly, hero, enemy, damage);
 	}
 
 	public static int incomingDamage( Hero hero, int dmg, Object src ){
 		boolean fromChar = src instanceof Char;
 		dmg = Hours.incomingDamage(hero, dmg, src);
+		Belly belly = Belly.of(hero);
+		if (belly != null) dmg = Traits.hurt(belly, hero, dmg, src);
 		if (fromChar){
 			//the gnoll's hide
 			int hide = hideMax(hero);
@@ -451,6 +480,11 @@ public class ModClasses {
 		}
 		if (mob.alignment != Char.Alignment.ENEMY) return;
 		Hours.mobDied(hero, mob);
+		Belly belly = Belly.of(hero);
+		if (belly != null){
+			Traits.killed(belly, hero, mob);
+			Belly.mobDied(mob, cause);
+		}
 
 		if (hero.subClass == HeroSubClass.PLAGUE_DOCTOR && mob.buff(Poison.class) != null) charge(hero, 0.1f*hero.pointsInTalent(Talent.PLAGUE_HARVEST));
 		if (cause instanceof SummonedMinion && hero.subClass == HeroSubClass.OCCULTIST && hero.hasTalent(Talent.OCC_SOULS)){
@@ -574,7 +608,12 @@ public class ModClasses {
 		return hero.buff(Bless.class) != null ? 1f + 0.1f*hero.pointsInTalent(Talent.HP_GUIDANCE) : 1f;
 	}
 
+	public static float stealthBonus( Hero hero ){
+		return Belly.is(hero) ? Traits.stealth(hero) : 0;
+	}
+
 	public static float evasionMulti( Hero hero ){
+		if (Belly.is(hero)) return Traits.evasion(hero);
 		return hero.subClass == HeroSubClass.REAVER && summonsAround(hero) > 0 ? 1f + 0.08f*hero.pointsInTalent(Talent.REAV_STEP) : 1f;
 	}
 
@@ -585,6 +624,7 @@ public class ModClasses {
 	//ClassTrait.act, once per turn
 	public static void everyTurn( Hero hero ){
 		Hours.of(hero); //starts counting
+		Belly.of(hero);
 		if (hero.hasTalent(Talent.DOC_BANDAGE) && hero.HP < hero.HT/2 && hero.visibleEnemies() == 0
 				&& Random.Int(4) < hero.pointsInTalent(Talent.DOC_BANDAGE)){
 			heal(hero, 1 + hero.lvl/20);

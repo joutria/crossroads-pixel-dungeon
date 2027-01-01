@@ -202,6 +202,7 @@ public class DreamScene {
 			case HIGH_PRIEST: return "high_priest_mother";
 			case CONJURER:    return "s3";
 			case TIME_SHIFTER: return "s0";
+			case DEVOURER:    return "devourer_grandmother";
 			case RAT_KING: default: return "hero";
 		}
 	}

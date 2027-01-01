@@ -97,4 +97,14 @@ public class ModRemains {
 			Sample.INSTANCE.play(Assets.Sounds.DEGRADE, 1f, 0.7f);
 		}
 	}
+
+	public static class GnawedBone extends RemainsItem {
+		{ image = ForkItemSprites.FORK_REMAINS_BONE; }
+		@Override
+		protected void doEffect( Hero hero ){
+			ModClasses.heal(hero, Math.round(hero.HT * 0.15f));
+			Buff.affect(hero, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hunger.class).affectHunger(60f);
+			Sample.INSTANCE.play(Assets.Sounds.EAT);
+		}
+	}
 }

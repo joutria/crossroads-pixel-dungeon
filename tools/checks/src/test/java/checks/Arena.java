@@ -128,6 +128,10 @@ class Arena {
 		});
 	}
 
+	static String said(){
+		return said.toString();
+	}
+
 	static int at( int dx, int dy ){
 		return middle + dx + dy * level.width();
 	}

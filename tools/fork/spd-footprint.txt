@@ -11,9 +11,9 @@ base v4.0.4
 total 1465
 
 # Values of Java enums can only be written inside the enum itself
-actors/hero/Talent.java 164 the fork's talents are values of SPD's Talent enum
-actors/hero/HeroSubClass.java 24 the fork's subclasses are values of SPD's HeroSubClass enum
-actors/hero/HeroClass.java 11 the fork's classes are values of SPD's HeroClass enum, with their subclasses
+actors/hero/Talent.java 167 the fork's talents are values of SPD's Talent enum
+actors/hero/HeroSubClass.java 25 the fork's subclasses are values of SPD's HeroSubClass enum
+actors/hero/HeroClass.java 12 the fork's classes are values of SPD's HeroClass enum, with their subclasses
 Badges.java 21 the fork's badges are values of SPD's Badge enum
 # Fixes to SPD's own code, which can only be made where that code is
 actors/Actor.java 7 locks of SPD's actor list, so that adding or removing a creature never freezes the game (LocksTest)

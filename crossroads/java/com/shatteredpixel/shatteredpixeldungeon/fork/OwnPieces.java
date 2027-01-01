@@ -27,6 +27,7 @@ package com.shatteredpixel.shatteredpixeldungeon.fork;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.ArmorAbility;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings.Feature;
+import com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.DevourAbilities;
 import com.shatteredpixel.shatteredpixeldungeon.fork.classes.time.TimeAbilities;
 import com.shatteredpixel.shatteredpixeldungeon.fork.items.trinkets.ForkTrinkets;
 import com.shatteredpixel.shatteredpixeldungeon.fork.living.weapons.Arbalest;
@@ -60,6 +61,7 @@ class OwnPieces {
 	}
 
 	static ArmorAbility[] abilities( HeroClass cls ){
+		if (cls == HeroClass.DEVOURER) return new ArmorAbility[]{ new DevourAbilities.FeedingFrenzy(), new DevourAbilities.Spew(), new DevourAbilities.LongTongue() };
 		if (cls != HeroClass.TIME_SHIFTER) return null;
 		return new ArmorAbility[]{ new TimeAbilities.StoppedHour(), new TimeAbilities.Echo(), new TimeAbilities.ThousandYears() };
 	}

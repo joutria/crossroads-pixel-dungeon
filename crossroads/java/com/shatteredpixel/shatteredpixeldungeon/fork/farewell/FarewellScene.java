@@ -201,6 +201,22 @@ public enum FarewellScene {
 			Guest.child("time_shifter_niece", "custom/dpd_sorceress.png", 3).asks(),
 			Guest.human("time_shifter_brother", "custom/rmx_necromancer.png", 6)),
 
+	DEVOURER ( HeroClass.DEVOURER, Assets.Environment.TILES_CAVES, Assets.Environment.WATER_CAVES, '.',
+			new String[]{
+					"###########",
+					"####.>.####",
+					"##.......##",
+					"#.==...==.#",
+					"#.=1...==.#",
+					"#....*....#",
+					"#.......3.#",
+					"#.2.......#",
+					"##...@...##",
+					"###########" },
+			Guest.human("devourer_grandmother", "sprites/huntress.png", 2),
+			Guest.child("devourer_sister", "custom/dpd_sorceress.png", 1).asks(),
+			Guest.human("devourer_hunter", "custom/dpd_exile.png", 2)),
+
 	ELF ( HeroClass.ELF, Assets.Environment.TILES_SEWERS, Assets.Environment.WATER_SEWERS, ',',
 			new String[]{
 					"###########",

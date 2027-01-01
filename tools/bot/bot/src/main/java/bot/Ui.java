@@ -26,7 +26,8 @@ class Ui {
 	static final String[] WINDOWS = {"windows.WndHero", "windows.WndJournal", "windows.WndSettings", "windows.WndGame",
 			"fork.skills.WndSkills", "fork.route.WndRouteMap", "fork.WndForkSettings", "fork.WndForkProfiles",
 			"fork.WndCombatStyle", "fork.report.WndBugReport", "fork.report.WndRunLog", "fork.journal.WndMessageHistory", "history:full", "ally:orders", "ally:info", "ally:skills", "talents:replace", "spells:all",
-			"chals:shattered", "chals:groups", "chals:ENEMIES", "chals:COMBAT", "chals:ITEMS", "chals:FLOORS", "times:none", "times:full", "item:big"};
+			"chals:shattered", "chals:groups", "chals:ENEMIES", "chals:COMBAT", "chals:ITEMS", "chals:FLOORS", "times:none", "times:full", "item:big",
+			"belly:empty", "belly:full", "belly:replace", "skills:powers"};
 
 	static int step = 0, wait = 0, sceneIdx = 0, wndIdx = 0, itemIdx = 0, tab = 0;
 	static List<Item> items;
@@ -41,6 +42,28 @@ class Ui {
 		}
 		f.setAccessible(true);
 		f.set(null, value);
+	}
+
+	private static Window devourer(String n) throws Exception {
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero hero = Dungeon.hero;
+		hero.heroClass = com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass.DEVOURER;
+		com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.Belly belly = com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.Belly.of(hero);
+		if (!n.equals("belly:empty")){
+			hero.subClass = com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass.CHIMERA;
+			@SuppressWarnings("unchecked") java.util.Map<com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.Trait, Integer> meals =
+					(java.util.Map<com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.Trait, Integer>) Bot.get(belly, "meals");
+			for (com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.Trait t : com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.Trait.values()){
+				meals.put(t, 1 + t.ordinal() * 5 % 9);
+				belly.take(t);
+			}
+		}
+		if (n.equals("skills:powers")){
+			for (com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.BossPower.Boss b : com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.BossPower.Boss.values())
+				com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skills.learn(hero, com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.BossPower.of(b));
+			return new com.shatteredpixel.shatteredpixeldungeon.fork.skills.WndSkills();
+		}
+		if (n.equals("belly:replace")) return com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.WndBelly.choice(hero, com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.Trait.SPIDER);
+		return new com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.WndBelly(hero);
 	}
 
 	static Window special(String n) throws Exception {
@@ -88,6 +111,8 @@ class Ui {
 				}
 				com.watabou.utils.FileUtils.bundleToFile("speedrun_times.dat", board);
 				return new com.shatteredpixel.shatteredpixeldungeon.fork.speedrun.WndSpeedrunTimes();
+			//the Devourer: nothing eaten, everything eaten as a Chimera, no room for a trait, and the power of every boss
+			case "belly:empty": case "belly:full": case "belly:replace": case "skills:powers": return devourer(n);
 			case "history:full": //a long run's messages: pages, floors, colours, repeats and long lines
 				for (int i = 0; i < 150; i++){
 					if (i % 40 == 0) Dungeon.depth++;

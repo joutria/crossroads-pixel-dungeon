@@ -365,6 +365,17 @@ public class ForkItemSprites {
 	public static final int WORKSHOP_BELL       = FORK_WORKSHOP+1;
 
 	//Lantern Night (fork/lantern), row 29 of custom/items_custom.png
+	//the Devourer: fork/classes/devour. The powers go in the order of BossPower.Boss
+	private static final int FORK_DEVOUR = CUSTOM_THRESHOLD+463;
+	public static final int FORK_BELLY          = FORK_DEVOUR;
+	public static final int FORK_REMAINS_FOOD   = FORK_DEVOUR+1;
+	public static final int FORK_REMAINS_BAD    = FORK_DEVOUR+2;
+	public static final int FORK_REMAINS_BOSS   = FORK_DEVOUR+3;
+	public static final int FORK_SWALLOW        = FORK_DEVOUR+4;
+	public static final int FORK_ARMOR_DEVOURER = FORK_DEVOUR+5;
+	public static final int FORK_REMAINS_BONE   = FORK_DEVOUR+6;
+	public static final int FORK_BOSS_POWERS    = FORK_DEVOUR+7;
+
 	private static final int FORK_LANTERN = CUSTOM_THRESHOLD+448;
 	public static final int LANTERN_RED              = FORK_LANTERN+0;
 	public static final int LANTERN_PAPER            = FORK_LANTERN+1;
@@ -663,6 +674,7 @@ public class ForkItemSprites {
 		}
 		{
 			for (int i = 0; i < 15; i++) r.assign(FORK_LANTERN+i, 16, 16);
+			for (int i = 0; i < 21; i++) r.assign(FORK_DEVOUR+i, 16, 16);
 		}
 	}
 }

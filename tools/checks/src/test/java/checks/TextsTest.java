@@ -111,7 +111,7 @@ public class TextsTest extends Check {
 	private static final Set<String> NEED_OWNER = new HashSet<>(Arrays.asList(
 			"actors.buffs.Berserk", "actors.buffs.PrismaticGuard", "actors.hero.Talent$SeerShotCooldown",
 			"actors.hero.abilities.Ratmogrify$TransmogRat", "actors.hero.spells.RecallInscription$UsedItemTracker",
-			"actors.hero.spells.Stasis$StasisBuff", "actors.mobs.CrystalMimic", "fork.classes.time.Hours",
+			"actors.hero.spells.Stasis$StasisBuff", "actors.mobs.CrystalMimic", "fork.classes.time.Hours", "fork.classes.devour.Belly",
 			"items.potions.elixirs.ElixirOfMight$HTBoost", "items.potions.exotic.ExoticPotion",
 			"actors.hero.spells.BodyForm$BodyFormBuff", "actors.hero.spells.SpiritForm$SpiritFormBuff")); //SPD's: no effect, no args
 

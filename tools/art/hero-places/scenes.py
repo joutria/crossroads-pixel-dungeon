@@ -487,9 +487,55 @@ def time_tower(out, hero='time_shifter'):
     cv.save(out)
 
 
+def devourer_winter(out, hero='devourer'):
+    """A famine winter: the starving village behind, a cooking fire with nothing on it, and the great beast that fed them."""
+    cv = Canvas()
+    FIRE = '#ff8a3a'
+    cv.vgrad(Y0, 46, ['#10141f', '#1a2130', '#2b3244', '#4a4450', '#6a4a48'])
+    stars(cv, 9, 16, n=40)
+    ridge(cv, 30, 7, '#262c3d', 12, rough=0.6)
+    ridge(cv, 42, 4, '#1c2130', 5)
+    # dark houses under the snow, no smoke and one lit window
+    for (x, w, lit) in ((-30, 24, 0), (4, 22, 0), (34, 20, 0), (118, 24, 1), (150, 20, 0), (180, 26, 0)):
+        cv.rect(x, 38, x + w, 52, '#2a2126'); cv.rect(x + 2, 40, x + w - 2, 52, '#33282c')
+        for k in range(8):
+            cv.rect(x - 2 + k * 2, 37 - k, x + w + 2 - k * 2, 37 - k, '#c4cde0' if k > 1 else '#8f9ab4')
+        cv.rect(x + w // 2 - 2, 44, x + w // 2 + 1, 48, '#ffb84a' if lit else '#15121a')
+    # snow
+    for y in range(50, Y1):
+        for x in range(X0, X1):
+            cv.set(x, y, cv.dither2(x, y, hx('#8c98b4'), hx('#b9c4da'), (y - 50) / (Y1 - 50)))
+    # ribs of the beast, curving up on both sides of the hero
+    for side in (-1, 1):
+        for i in range(4):
+            bx = 82 + side * (13 + i * 7)
+            top = 24 + i * 5
+            for y in range(top, 62):
+                t = (y - top) / (62 - top)
+                x = int(bx + side * (5 * math.sin(t * math.pi)) - side * 7 * (1 - t) ** 2)
+                cv.rect(x, y, x + 1, y, '#d8cfb4' if t < 0.7 else '#a89c80')
+                cv.set(x + (1 if side > 0 else 0), y, '#8e8268')
+    # red snow where it was opened
+    rnd = random.Random(21)
+    for _ in range(150):
+        cv.set(int(rnd.gauss(84, 15)), int(rnd.gauss(66, 4)), rnd.choice(['#7a1a26', '#9a2a34', '#5a1420']))
+    # an empty pot over a low fire, beside them
+    cv.light(104, 58, 34, FIRE, strength=0.5, squash=0.8, steps=4)
+    cv.line(98, 62, 104, 44, '#3b2a24'); cv.line(110, 62, 104, 44, '#3b2a24')
+    cv.rect(100, 50, 108, 50, '#55565e'); cv.rect(100, 51, 108, 54, '#3a3b42'); cv.rect(101, 55, 107, 55, '#2c2d33')
+    fire(cv, 104, 62, 4)
+    # a little girl's footprints, and snow falling
+    for k in range(7):
+        cv.rect(66 - k * 4, 64 + k % 2 * 2, 67 - k * 4, 64 + k % 2 * 2, '#76829e')
+    for _ in range(260):
+        cv.set(rnd.randrange(X0, X1), rnd.randrange(Y0, Y1), rnd.choice(['#d6deef', '#aeb9d2']))
+    place_hero(cv, hero, 80, 61, FIRE, 1, t=0.3)
+    cv.save(out)
+
+
 SCENES = {'sorceress': sorceress_tower, 'exile': exile_pass, 'necromancer': necromancer_tombs, 'elf': elf_forest,
           'gnoll': gnoll_cave, 'doctor': doctor_infirmary, 'high_priest': priest_chapel, 'conjurer': conjurer_circle,
-          'rat_king': ratking_sewer, 'time_shifter': time_tower}
+          'rat_king': ratking_sewer, 'time_shifter': time_tower, 'devourer': devourer_winter}
 
 if __name__ == '__main__':
     outdir = sys.argv[1]

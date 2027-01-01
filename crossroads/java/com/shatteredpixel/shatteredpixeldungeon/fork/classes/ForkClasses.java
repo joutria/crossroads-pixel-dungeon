@@ -612,6 +612,7 @@ public class ForkClasses {
 	public static float stealthBonus( Hero hero ){
 		float bonus = hero.pointsInTalent(Talent.NECRO_GRAVE_SILENCE);
 		bonus += ThirdSubs.stealthBonus(hero);
+		bonus += ModClasses.stealthBonus(hero);
 		if (onGrass(hero.pos)) bonus += hero.pointsInTalent(Talent.ELF_SYLVAN_VEIL);
 		return bonus;
 	}
@@ -696,9 +697,10 @@ public class ForkClasses {
 	}
 
 	//ScrollOfMetamorphosis: borrowed classes only offer talents while the switch is on, and never
-	//talents that only work with their own class item. All of the Time Shifter's need his hours or his aging weapons
+	//talents that only work with their own class item. All of the Time Shifter's need his hours or his aging weapons, and the
+	//Devourer's need a belly
 	public static boolean metamorphClass( HeroClass cls ){
-		return cls != HeroClass.RAT_KING && cls != HeroClass.TIME_SHIFTER && (!isForkClass(cls) || on(cls));
+		return cls != HeroClass.RAT_KING && cls != HeroClass.TIME_SHIFTER && cls != HeroClass.DEVOURER && (!isForkClass(cls) || on(cls));
 	}
 
 	public static boolean metamorphTalent( Hero hero, Talent talent ){

@@ -27,7 +27,7 @@ package com.shatteredpixel.shatteredpixeldungeon.fork;
 //The fork's own pictures and files, named like SPD's Assets. They used to be written inside SPD's Assets.java.
 public class ForkAssets {
 
-	//the borrowed classes' splashes: painted from Jose's concepts (Dec 27, see tools/art/concepts) or from their games
+	//the borrowed classes' splashes: painted from Jose's concepts (Dec 27, Devourer Jan 1, see tools/art/concepts) or from their games
 	public static class Splashes {
 		public static final String FORK_SORCERESS = "splashes/painted_sorceress.jpg";
 		public static final String FORK_EXILE = "splashes/painted_exile.jpg";
@@ -39,6 +39,7 @@ public class ForkAssets {
 		public static final String FORK_CONJURER = "splashes/fork_conjurer.png";
 		public static final String FORK_RAT_KING = "splashes/fork_rat_king.png";
 		public static final String FORK_TIME_SHIFTER = "splashes/fork_time_shifter.png";
+		public static final String FORK_DEVOURER = "splashes/painted_devourer.jpg";
 	}
 
 	//the borrowed classes' sprites: Darkest PD, Remixed, Summoning and Rat King PD art, and the Time Shifter
@@ -53,6 +54,7 @@ public class ForkAssets {
 		public static final String FORK_CONJURER = "custom/mods/cls_conjurer.png";
 		public static final String FORK_RAT_KING = "custom/mods/cls_rat_king.png";
 		public static final String FORK_TIME_SHIFTER = "custom/time_shifter.png";
+		public static final String FORK_DEVOURER = "custom/devourer.png";
 	}
 
 	public static class Custom {

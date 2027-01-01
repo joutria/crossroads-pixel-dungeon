@@ -191,6 +191,12 @@ public class Keepsake extends PassiveSkill {
 		return l == 0 ? 1f : 1f + by(l, 10, 20, 30) / 100f;
 	}
 
+	//Belly.eat: the Devourer's remains fill more
+	public static float remainsFill(){
+		int l = level(HeroClass.DEVOURER);
+		return l == 0 ? 0 : by(l, 10, 20, 30) / 100f;
+	}
+
 	//the first time on a floor
 	public static void floorEntered(){
 		Hero hero = Dungeon.hero;
@@ -236,7 +242,7 @@ public class Keepsake extends PassiveSkill {
 			case SORCERESS:   return "" + by(l, 3, 5, 8);
 			case NECROMANCER: return "" + by(l, 10, 8, 6);
 			case ELF:         return "" + (l * 0.5f);
-			case CONJURER: case TIME_SHIFTER: return "" + by(l, 10, 20, 30);
+			case CONJURER: case TIME_SHIFTER: case DEVOURER: return "" + by(l, 10, 20, 30);
 			case RAT_KING:    return "" + by(l, 10, 15, 20);
 			default:          return "" + by(l, 4, 7, 10);
 		}

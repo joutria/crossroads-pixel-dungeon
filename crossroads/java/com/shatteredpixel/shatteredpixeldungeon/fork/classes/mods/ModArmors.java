@@ -48,4 +48,7 @@ public class ModArmors {
 	public static class TimeShifterArmor extends ClassArmor {
 		{ image = ForkItemSprites.FORK_ARMOR_TIME_SHIFTER; }
 	}
+	public static class DevourerArmor extends ClassArmor {
+		{ image = ForkItemSprites.FORK_ARMOR_DEVOURER; }
+	}
 }

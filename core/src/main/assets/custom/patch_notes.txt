@@ -3,6 +3,15 @@
 # == new, == changes, == fixes or == v1.8.1   starts a section of that version, small updates (v1.8.1) go first
 # ICON or ITEM name | título | texto | title | text      is one change
 
+= v2.9 | 2027-01-01 | El Devorador | The Devourer
+== new
+ITEM FORK_BELLY | Nueva clase: el Devorador | Se come a los enemigos que derrota. Cada _especie nueva_ le da salud máxima, y no hay límite. Empieza débil, le da hambre antes y la comida normal le llena la mitad. Tiene su propia historia, su misión y su recuerdo. Está con las demás clases extra, en la pantalla de héroes. | New class: the Devourer | Eats the enemies they defeat. Each _new species_ gives max health, with no limit. They start weak, get hungry sooner and ordinary food fills half as much. With a story, a mission and a keepsake of their own. You will find them with the other extra classes, on the hero screen.
+ITEM FORK_REMAINS_FOOD | 28 rasgos que dominar | Cada familia de enemigos enseña un rasgo, pero una comida no basta: despierta con _2_, crece con _4_ y se domina con _7_. Solo funcionan 4 a la vez, y tú eliges cuáles. La mala comida envenena. | 28 traits to master | Each family of enemies teaches a trait, but one meal is not enough: it wakes up after _2_, grows after _4_ and is mastered after _7_. Only 4 work at once, and you choose which. Bad meals poison.
+ITEM FORK_REMAINS_BOSS | 14 poderes de jefes | Cada jefe que se come le enseña un poder propio, que puede usar una y otra vez tras un descanso. | 14 boss powers | Each boss they eat teaches them a power of its own, to use again and again after a rest.
+ITEM FORK_SWALLOW | Quimera y Glotón | La _Quimera_ tiene 6 rasgos a la vez, y diez parejas se mezclan en algo nuevo. El _Glotón_ se traga vivos a los enemigos debilitados y crece con cada comida. | Chimera and Glutton | The _Chimera_ holds 6 traits at once, and ten pairs blend into something new. The _Glutton_ swallows weakened enemies alive and grows with every meal.
+== changes
+ICON STATS | Lista de habilidades larga | Si conoces tantas habilidades que no caben en la pantalla, la ventana de _habilidades_ ahora se desplaza. También en partidas empezadas. | Long list of abilities | If you know more abilities than fit on the screen, the _abilities_ window now scrolls. In runs already started too.
+
 = v2.8 | 2027-01-01 | Faroles y desafíos | Lanterns and challenges
 == v2.8.1
 ICON WARNING | Apuntar a los personajes de tu misión | Si usabas la _habilidad de un arma_ sobre un personaje de tu _misión personal_, el botón de ataque fallaba y tu turno se quedaba _atascado unos 15 segundos_. Ahora la habilidad _funciona sin parar la partida_. | Aiming at your mission's characters | If you used a _weapon ability_ on a character of your _personal mission_, the attack button failed and your turn was _stuck for about 15 seconds_. Now the ability _works without stopping the game_.

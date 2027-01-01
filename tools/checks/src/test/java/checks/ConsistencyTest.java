@@ -278,7 +278,7 @@ public class ConsistencyTest extends Check {
 		return f.get(from);
 	}
 
-	private static List<Class<?>> all( Class<?>... kinds ) throws Exception {
+	static List<Class<?>> all( Class<?>... kinds ) throws Exception {
 		Path root = Paths.get(System.getProperty("checks.classes"));
 		List<Class<?>> found = new ArrayList<>();
 		try (Stream<Path> files = Files.walk(root)){

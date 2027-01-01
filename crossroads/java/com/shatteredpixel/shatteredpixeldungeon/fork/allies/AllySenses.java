@@ -5,6 +5,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.Remains;
 import com.shatteredpixel.shatteredpixeldungeon.fork.temple.TempleLevel;
 import com.shatteredpixel.shatteredpixeldungeon.items.Amulet;
 import com.shatteredpixel.shatteredpixeldungeon.items.Dewdrop;
@@ -93,7 +94,7 @@ public class AllySenses {
 
 	//plain loot only: anything that does something of its own when picked up is for the hero
 	private static boolean fetchable( Item it ){
-		if (it instanceof Key || it instanceof Dewdrop || it instanceof Amulet) return false;
+		if (it instanceof Key || it instanceof Dewdrop || it instanceof Amulet || it instanceof Remains) return false;
 		if (it.getClass().getName().contains(".items.quest.")) return false;
 		if (it instanceof Bomb && ((Bomb) it).fuse != null) return false;
 		if (it instanceof MissileWeapon && !MissileWeapon.UpgradedSetTracker.pickupValid(Dungeon.hero, (MissileWeapon) it)) return false;

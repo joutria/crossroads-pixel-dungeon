@@ -20,7 +20,7 @@ in its old meaning, the game quietly does the wrong thing:
 - **Pieces of ours replace Shattered's**: the hero's stats tab (`ForkStatsTab` for `WndHero.StatsTab`), the journal's notes
   (`NotesView` for `NotesTab`), press and hold on the map (`HoldSelector` for `CellSelector`), the badge constellations.
 
-Until Dec 29 2026 we fixed this by hand: we edited each of Shattered's lines to call ours. That had three problems.
+Until Jan 1 2027 we fixed this by hand: we edited each of Shattered's lines to call ours. That had three problems.
 
 1. **Nothing caught a new line.** A Shattered release that adds `heroClass == HeroClass.MAGE` merges without a word, and the Rat King
    is left out until someone notices. `tools/fork/wordings.txt` only stepped in where git reported a conflict.
@@ -147,7 +147,7 @@ Every caller, old or new, gets ours, and Shattered's edits to its body still mer
 | A factory or a table of ours that Shattered's code asks at run time | Java can't catch `heroClass == MAGE`, a field read or a `new` at run time, and every Shattered class would need a hook of ours. |
 | Rewrite the lines when merging a release | The code would read as it runs, but every redirect would stay a changed line in Shattered's files, where its next edit conflicts. |
 
-Our code inside Shattered's files went from 1,521 lines to 1,391 with this change.
+Our code inside Shattered's files went from 1,547 lines to 1,415 with this change.
 
 **The trade.** A Shattered file in `core/` now reads as Shattered wrote it, and not as it runs. To see it as it runs:
 
@@ -198,8 +198,8 @@ When a new system of ours changes what one of Shattered's things means:
   `tools/sync-upstream.sh` (no conflict), compiles it, and checks that the new code calls `HeroClass.is` and `ForkHooks.trinket`.
   A second pretend release rewrites WndHero's stats line, and the build must stop with the rule to write again.
 
-When the layer was added (Dec 29 2026), the compiled game was checked against the one before, class by class (`javap` of all 4,460
-classes): the same instructions, so the game plays exactly as it did. 266 checks and the ten games of the play bot passed.
+When the layer was added (on top of v2.8, Jan 1 2027), the compiled game was checked against the one before, class by class (`javap`
+of all 4,537 classes): the same instructions, so the game plays exactly as it did. All 330 checks and the play bot's games passed.
 
 ## The files
 

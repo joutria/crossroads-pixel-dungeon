@@ -6,9 +6,9 @@
 
 # the Shattered release last merged (tools/sync-upstream.sh updates it)
 base v4.0.4
-# all our lines of code inside Shattered's files, added or changed: 1,521 on Dec 29 2026, 1,391 once the calls we redirect went back
-# to Shattered's words (tools/fork/redirects.txt), with room for about 50 more one-line hooks. Lower it when code moves out
-total 1441
+# all our lines of code inside Shattered's files, added or changed: 1,547 with v2.8 (Jan 1 2027), 1,415 once the calls we redirect went
+# back to Shattered's words (tools/fork/redirects.txt), with room for about 50 more one-line hooks. Lower it when code moves out
+total 1465
 
 # Values of Java enums can only be written inside the enum itself
 actors/hero/Talent.java 164 the fork's talents are values of SPD's Talent enum

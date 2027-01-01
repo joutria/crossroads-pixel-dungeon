@@ -364,6 +364,24 @@ public class ForkItemSprites {
 	public static final int WORKSHOP_CANE       = FORK_WORKSHOP+0;
 	public static final int WORKSHOP_BELL       = FORK_WORKSHOP+1;
 
+	//Lantern Night (fork/lantern), row 29 of custom/items_custom.png
+	private static final int FORK_LANTERN = CUSTOM_THRESHOLD+448;
+	public static final int LANTERN_RED              = FORK_LANTERN+0;
+	public static final int LANTERN_PAPER            = FORK_LANTERN+1;
+	public static final int LANTERN_OIL              = FORK_LANTERN+2;
+	public static final int LANTERN_ENVELOPE         = FORK_LANTERN+3;
+	public static final int LANTERN_FLOUR            = FORK_LANTERN+4;
+	public static final int LANTERN_PORK             = FORK_LANTERN+5;
+	public static final int LANTERN_GREENS           = FORK_LANTERN+6;
+	public static final int LANTERN_FISH             = FORK_LANTERN+7;
+	public static final int LANTERN_SHRIMP           = FORK_LANTERN+8;
+	public static final int LANTERN_SESAME           = FORK_LANTERN+9;
+	public static final int LANTERN_DUMPLINGS        = FORK_LANTERN+10;
+	public static final int LANTERN_GREEN_DUMPLINGS  = FORK_LANTERN+11;
+	public static final int LANTERN_STEAMED_FISH     = FORK_LANTERN+12;
+	public static final int LANTERN_SHRIMP_DUMPLINGS = FORK_LANTERN+13;
+	public static final int LANTERN_RICE_BALLS       = FORK_LANTERN+14;
+
 	//called once, by ItemSpriteSheet's static block, with its own assignItemRect
 	public static void assign( Rect r ){
 		if (com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet.CUSTOM_THRESHOLD != CUSTOM_THRESHOLD){
@@ -642,6 +660,9 @@ public class ForkItemSprites {
 		}
 		{
 			for (int i = 0; i < 2; i++) r.assign(FORK_WORKSHOP+i, 16, 16);
+		}
+		{
+			for (int i = 0; i < 15; i++) r.assign(FORK_LANTERN+i, 16, 16);
 		}
 	}
 }

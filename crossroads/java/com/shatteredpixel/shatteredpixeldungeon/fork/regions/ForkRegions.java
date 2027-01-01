@@ -116,6 +116,7 @@ public class ForkRegions {
 	//first floor of the SPD region after it (the branch is switched to 0 there too)
 	public static int fallTarget( int depth, int branch ){
 		if (branch == com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.BRANCH) return depth + 2;
+		if (branch == com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.BRANCH) return depth + 2;
 		if (isRegionBranch(branch) && floorOf(depth) == 5) return depth - 4;
 		return depth + 1;
 	}
@@ -136,6 +137,7 @@ public class ForkRegions {
 	public static int displayDepth( int depth, int branch ){
 		if (branch == com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush.BRANCH) return com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush.stage(depth); //the boss rush counts bosses
 		if (branch == com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.BRANCH) return com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.floor(depth); //its floors go two by two
+		if (branch == com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.BRANCH) return com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.floor(depth);
 		if (branch == com.shatteredpixel.shatteredpixeldungeon.fork.farewell.Farewell.BRANCH) return 0; //still outside
 		return shown(on(), depth, branch);
 	}

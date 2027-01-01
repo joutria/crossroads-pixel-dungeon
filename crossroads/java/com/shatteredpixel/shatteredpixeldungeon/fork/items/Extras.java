@@ -88,6 +88,7 @@ public class Extras {
 		Temple.announce();
 		Rush.floorEntered();
 		com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.floorEntered();
+		com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.floorEntered();
 		Nods.floorEntered();
 		Seasons.floorEntered();
 	}

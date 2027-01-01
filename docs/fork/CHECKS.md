@@ -45,7 +45,10 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
   starts the run there and not at the farewell (Dec 28 2026).
 - **WorkshopStartTest** builds the real hero screen and taps its workshop and boss rush buttons the way a finger does: choosing to go
   starts the run at once, and with no hero picked it says what to do (Dec 28 2026: "Go to the workshop does nothing").
-  It also goes through every order of choices (one waiting for a hero, then another): the last one is what the new run is.
+  It also goes through every order of choices (one waiting for a hero, then another): the last one is what the new run is, Lantern Night's
+  window included (Dec 29 2026).
+  It also taps Lantern Night's button during the festival: Go starts the run, with no hero it says what to do, and the
+  shut Nian Night option says why it is shut.
 - **MinuteHandTierTest**: the Minute Hand's tier doesn't grow with the hero's level; it costs +2, +3, +4 and +5 upgrades for tiers
   2 to 5 (a tier bought at v2.7.42's lower prices stays), keeps its enchantment, says why when it can't move on, and survives a save. A Minute Hand saved before (no tier saved)
   keeps the tier its hero's level gave it, waits until it reaches its hero to decide, and pays from the next step on (Dec 29 2026).
@@ -57,6 +60,13 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
   (`WndOptions.enabled`) gives a `lockedReason`, every button that fork code switches off goes through `Locks.set` or is marked
   `//not a lock: why`, and NPCs lock their options only with `lockIf` and a reason. It also checks what the stairs say when the floor is
   sealed by its boss or the hero is rooted, and the Imp's vault.
+- **MoreChallengesTest** turns on each of the 23 challenges beyond Shattered's nine (Dec 29 2026) and looks for its effect on
+  real floors or in a room: twice the enemies, every enemy one champion, deeper enemies, rare kinds, two more per kill, nobody
+  asleep, enemies at the stairs, faster refills, no surprise attacks, rage, lower rolls, bleeding instead of damage, arrowhead
+  stacks, damage only in straight lines, the +3 ceiling, cursed gear, mimics for chests, less water and grass, more traps,
+  traps that stay armed, traps and lit bombs where enemies die. With none chosen nothing changes, and they are saved with the run.
+- **SpeedrunTest**: the speedrun timer starts off, counts only runs started with it on, not the time in the background, is
+  saved with the run, stops at the end, and puts wins (not losses) on its own board of the 20 fastest (Dec 29 2026).
 - **IceTest** checks that the hero can pick up an item on ice from anywhere around it, stops on items and stairs, and still slides otherwise.
 - **UndergroundTest** checks that the underground look never closes a way, and that its switch turns it off.
 - **TutorialTest** checks that no enemy of the tutorial is cunning or calls for help (and that one still does in a real run),

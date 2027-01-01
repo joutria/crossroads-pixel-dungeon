@@ -285,6 +285,7 @@ public class Rival extends DirectableAlly {
 		ForkQuests.log("rival", Dungeon.depth);
 		String text = Messages.get(Rival.class, ForkQuests.get(STATE) == FRIEND ? "hello_friend" : "hello");
 		if (taken != null) text += "\n\n" + Messages.get(Rival.class, "boast", taken.name());
+		text = com.shatteredpixel.shatteredpixeldungeon.fork.story.AmuletTalk.after(this, text);
 		final boolean sells = sale != null;
 		String hire = Messages.get(Rival.class, "opt_hire", hirePrice());
 		String fight = Messages.get(Rival.class, "opt_fight"), bye = Messages.get(Rival.class, "opt_bye");

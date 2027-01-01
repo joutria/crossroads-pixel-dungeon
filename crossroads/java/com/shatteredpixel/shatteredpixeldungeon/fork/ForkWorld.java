@@ -64,6 +64,7 @@ public class ForkWorld {
 		if (branch == TempleLevel.BRANCH) return depth % 5 == 0 ? new RivalArena() : new TempleLevel();
 		if (branch == Rush.BRANCH) return new RushLevel();
 		if (branch == Workshop.BRANCH) return Workshop.newLevel(depth);
+		if (branch == com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.BRANCH) return com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.newLevel(depth);
 		if (branch == Tutorial.BRANCH) return new TutorialLevel();
 		if (branch == Farewell.BRANCH) return new FarewellLevel();
 		if (Abyss.is(branch)) return new AbyssLevel(); //no bottom
@@ -77,7 +78,7 @@ public class ForkWorld {
 	//Hero.actTransition: tinted stairs back up to an alternate path only work once you've been in it.
 	//The hero must get the turn back, so this can't be part of activate, where true means "on the way"
 	public static boolean closed( LevelTransition transition ){
-		if (Rush.shut(transition) || Workshop.stairs(transition) || Tutorial.stairs(transition) || Farewell.shut(transition)) return true;
+		if (Rush.shut(transition) || Workshop.stairs(transition) || com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.stairs(transition) || Tutorial.stairs(transition) || Farewell.shut(transition)) return true;
 		if (Dungeon.branch != 0 || transition.destBranch < 2 || transition.type != LevelTransition.Type.BRANCH_ENTRANCE) return false;
 		if (ForkRegions.isRegionBranch(transition.destBranch) || Abyss.is(transition.destBranch)) return false;
 		Zone z = ForkZones.ofBranch(transition.destBranch);

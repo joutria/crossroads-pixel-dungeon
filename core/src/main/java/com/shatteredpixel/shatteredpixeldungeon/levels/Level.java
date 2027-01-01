@@ -546,6 +546,7 @@ public abstract class Level implements Bundlable {
 
 	public void rollForChampion(Mob m){
 		ChampionEnemy.rollForChampion(m);
+		ForkHooks.mobSpawned(m); //fork: more challenges
 	}
 
 	abstract protected void createMobs();
@@ -773,7 +774,7 @@ public abstract class Level implements Bundlable {
 		} else {
 			cooldown = TIME_TO_RESPAWN;
 		}
-		return cooldown / DimensionalSundial.spawnMultiplierAtCurrentTime();
+		return ForkHooks.respawnCooldown(this, cooldown / DimensionalSundial.spawnMultiplierAtCurrentTime()); //fork: more challenges
 	}
 
 	public boolean spawnMob(int disLimit){

@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.windows;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
@@ -93,6 +94,7 @@ public class WndChallenges extends Window {
 			pos = cb.bottom();
 		}
 
+		pos = ForkUi.moreChallenges(this, editable, pos); //fork: more challenges
 		resize( WIDTH, (int)pos );
 	}
 

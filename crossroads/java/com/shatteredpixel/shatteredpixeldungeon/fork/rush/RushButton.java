@@ -72,6 +72,7 @@ public class RushButton extends StyledButton {
 				Rush.picked = index == 0;
 				//whatever was chosen here, an expedition chosen before and still waiting for a hero is off
 				com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.picked = com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.NOT;
+				com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.picked = com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.NOT;
 				show();
 				//going is going: the run starts now, or the player is told to pick a hero first
 				if (Rush.picked) com.shatteredpixel.shatteredpixeldungeon.fork.ui.NewRun.start();

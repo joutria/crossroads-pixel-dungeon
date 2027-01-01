@@ -167,6 +167,32 @@ public class FloorsTest extends Check {
 		finish();
 	}
 
+	@Test
+	public void lanternNight() throws Exception {
+		features(true);
+		for (int i = 0; i < 2; i++){
+			com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.picked = i == 0
+					? com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.EXPEDITION
+					: com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.NIAN_NIGHT;
+			newRun(i == 0 ? "Lantern Night" : "Lantern Night, Nian Night", i);
+			Assert.assertEquals("the expedition did not start", com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.BRANCH, Dungeon.branch);
+			int depth = Dungeon.depth, floors = 0;
+			Type arrive = null;
+			while (depth > 0){
+				floors++;
+				Map<String, LevelTransition> stairs = make(depth, com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.BRANCH, arrive);
+				depth = 0;
+				if (stairs != null) for (LevelTransition t : stairs.values()){
+					if (t.type != Type.REGULAR_EXIT) continue;
+					depth = t.destDepth;
+					arrive = t.destType;
+				}
+			}
+			Assert.assertEquals("floors of Lantern Night", com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.FLOORS, floors);
+		}
+		finish();
+	}
+
 	private static void features( Boolean on ){
 		for (Feature f : Feature.values()) ForkSettings.set(f, on == null ? f.defaultOn : on);
 	}

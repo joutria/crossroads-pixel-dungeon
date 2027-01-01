@@ -9,6 +9,8 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.seasons.Season;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ui.NewRun;
 import com.shatteredpixel.shatteredpixeldungeon.fork.rush.RushButton;
+import com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight;
+import com.shatteredpixel.shatteredpixeldungeon.fork.lantern.WndLanternNight;
 import com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop;
 import com.shatteredpixel.shatteredpixeldungeon.fork.workshop.WndWorkshop;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -97,6 +99,7 @@ public class WorkshopStartTest extends Check {
 	@After
 	public void forget(){
 		Workshop.picked = Workshop.NOT;
+		LanternNight.picked = LanternNight.NOT;
 		GamesInProgress.selectedClass = null;
 		if (before != null) Season.today = before;
 	}
@@ -140,14 +143,17 @@ public class WorkshopStartTest extends Check {
 	//in every order, and "play the dungeon" in either window takes back what was chosen in the other
 	@Test
 	public void theLastChoiceCounts() throws Exception {
-		String[] choices = { "go", "go_night", "rush", "workshop: normal", "rush: normal" };
-		int wins = GameSettings.getInt("workshop_wins", 0);
+		String[] choices = { "go", "go_night", "rush", "workshop: normal", "rush: normal",
+				"lantern: go", "lantern: go_night", "lantern: normal" };
+		int wins = GameSettings.getInt("workshop_wins", 0), lanternWins = GameSettings.getInt("lantern_wins", 0);
+		GameSettings.put("lantern_wins", 1); //opens Nian Night
 		GameSettings.put("workshop_wins", 1); //opens Krampus Night
 		try {
 			for (String first : choices) for (String last : choices){
 				String order = first + ", then " + last;
 				Workshop.picked = Workshop.NOT;
 				Rush.picked = false;
+				LanternNight.picked = LanternNight.NOT;
 				GamesInProgress.selectedClass = null; //the first choice waits for a hero
 				choose(first);
 				GamesInProgress.selectedClass = HeroClass.WARRIOR;
@@ -156,6 +162,8 @@ public class WorkshopStartTest extends Check {
 				Assert.assertEquals(order + ": boss rush", last.equals("rush"), Rush.picked);
 				Assert.assertEquals(order + ": workshop", last.equals("go") ? Workshop.EXPEDITION
 						: last.equals("go_night") ? Workshop.KRAMPUS_NIGHT : Workshop.NOT, Workshop.picked);
+				Assert.assertEquals(order + ": Lantern Night", last.equals("lantern: go") ? LanternNight.EXPEDITION
+						: last.equals("lantern: go_night") ? LanternNight.NIAN_NIGHT : LanternNight.NOT, LanternNight.picked);
 
 				//and that is the run that is made
 				Dungeon.hero = null;
@@ -165,16 +173,21 @@ public class WorkshopStartTest extends Check {
 				Assert.assertEquals(order + ": in the boss rush", last.equals("rush"), Rush.in());
 				Assert.assertEquals(order + ": in the workshop", last.equals("go") || last.equals("go_night"), Workshop.in());
 				Assert.assertEquals(order + ": Krampus Night", last.equals("go_night"), Workshop.night());
+				Assert.assertEquals(order + ": on Lantern Night", last.startsWith("lantern: go"), LanternNight.in());
+				Assert.assertEquals(order + ": Nian Night", last.equals("lantern: go_night"), LanternNight.night());
 			}
 		} finally {
 			GameSettings.put("workshop_wins", wins);
+			GameSettings.put("lantern_wins", lanternWins);
 			Rush.picked = false;
+			LanternNight.picked = LanternNight.NOT;
 			Dungeon.hero = null;
 		}
 	}
 
 	private static void choose( String choice ) throws Exception {
 		if (choice.startsWith("rush")) tap(rushOption(choice.equals("rush") ? "rush" : "normal"));
+		else if (choice.startsWith("lantern")) tap(lanternOption(openLantern(), choice.substring("lantern: ".length())));
 		else tap(option(openWindow(), choice.startsWith("workshop") ? "normal" : choice));
 	}
 
@@ -193,6 +206,63 @@ public class WorkshopStartTest extends Check {
 		Assert.fail("the boss rush window has no option " + key);
 		return null;
 	}
+
+	//Lantern Night's window on the hero screen works the same way (open to everybody during the festival)
+	private static WndLanternNight openLantern() throws Exception {
+		Season.today = new GregorianCalendar(2027, 1, 7, 12, 0);
+		HeroSelectScene screen = heroScreen();
+		WndLanternNight.Button button = null;
+		for (Gizmo g : everything(screen)) if (g instanceof WndLanternNight.Button) button = (WndLanternNight.Button) g;
+		Assert.assertNotNull("the hero screen has the Lantern Night button", button);
+		tap(button);
+		WndLanternNight wnd = null;
+		for (Gizmo g : everything(screen)) if (g instanceof WndLanternNight) wnd = (WndLanternNight) g;
+		Assert.assertNotNull("the Lantern Night button opens its window", wnd);
+		return wnd;
+	}
+
+	private static RedButton lanternOption( Group wnd, String key ) throws Exception {
+		String label = Messages.get(LanternNight.class, key);
+		for (RedButton b : all(wnd)) if (b.text().equals(label)) return b;
+		Assert.fail("no button \"" + label + "\"");
+		return null;
+	}
+
+	@Test
+	public void lanternNightGoStartsTheRun() throws Exception {
+		GamesInProgress.selectedClass = HeroClass.MAGE;
+		tap(lanternOption(openLantern(), "go"));
+		Assert.assertEquals("the run is Lantern Night's", LanternNight.EXPEDITION, LanternNight.picked);
+		Assert.assertEquals("tapping Go starts the run", InterlevelScene.class, requested());
+	}
+
+	@Test
+	public void lanternNightWithNoHeroSaysWhatToDo() throws Exception {
+		GamesInProgress.selectedClass = null;
+		Locks.lastShown = null;
+		tap(lanternOption(openLantern(), "go"));
+		Assert.assertEquals("nothing starts without a hero", Scene.class, requested());
+		Assert.assertEquals(Messages.get(NewRun.class, "pick_hero"), Locks.lastShown);
+		Assert.assertEquals("the choice is kept for the Start button", LanternNight.EXPEDITION, LanternNight.picked);
+	}
+
+	@Test
+	public void nianNightShutSaysWhy() throws Exception {
+		GamesInProgress.selectedClass = HeroClass.MAGE;
+		Locks.lastShown = null;
+		int wins = GameSettings.getInt("lantern_wins", 0);
+		GameSettings.put("lantern_wins", 0); //Nian not yet driven off (another check may have)
+		try {
+			tap(lanternOption(openLantern(), "night_shut"));
+			Assert.assertEquals(Messages.get(LanternNight.class, "night_locked"), Locks.lastShown);
+			Assert.assertEquals("a locked option starts nothing", Scene.class, requested());
+			Assert.assertEquals(LanternNight.NOT, LanternNight.picked);
+		} finally {
+			GameSettings.put("lantern_wins", wins);
+		}
+	}
+
+	//----
 
 	private static RedButton option( Group wnd, String key ) throws Exception {
 		String label = Messages.get(Workshop.class, key);

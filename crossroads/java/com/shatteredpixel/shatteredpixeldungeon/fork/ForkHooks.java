@@ -344,6 +344,7 @@ public class ForkHooks {
 	public static void sceneUpdated(){
 		TurnQueue.frame();
 		FxQueue.frame(Game.elapsed);
+		com.shatteredpixel.shatteredpixeldungeon.fork.speedrun.Speedrun.frame(Game.elapsed);
 	}
 
 	//Dungeon.saveAll, after the run and its floor are written
@@ -472,6 +473,7 @@ public class ForkHooks {
 	//Mob.die, before anything else
 	public static void mobDied( Mob mob, Object cause ){
 		RunLog.mobDied(mob, cause);
+		com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.mobDied(mob, cause);
 		AllyProgress.mobDied(mob, cause);
 		ForkClasses.mobDied(mob, cause);
 		ThirdSubs.mobDied(mob, cause);
@@ -577,7 +579,8 @@ public class ForkHooks {
 		dmg = Uniques.incomingDamage(hero, dmg, src);
 		dmg = Extras.incomingDamage(hero, dmg, src);
 		dmg = Keepsake.incomingDamage(hero, dmg, src);
-		return Gem.incomingDamage(hero, dmg, src);
+		dmg = Gem.incomingDamage(hero, dmg, src);
+		return com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.heroDamaged(hero, dmg, src);
 	}
 
 	//Hero.rest
@@ -688,6 +691,8 @@ public class ForkHooks {
 		FxQueue.reset();
 		ForkQuests.reset();
 		ForkRegions.newRun();
+		com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.reset();
+		com.shatteredpixel.shatteredpixeldungeon.fork.speedrun.Speedrun.reset();
 	}
 
 	//Dungeon.init, once there is a hero: the runs that start on floors of their own
@@ -696,7 +701,10 @@ public class ForkHooks {
 		Tutorial.newRun();
 		Rush.newRun();
 		Workshop.newRun();
+		com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.newRun();
 		Farewell.newRun();
+		com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.newRun();
+		com.shatteredpixel.shatteredpixeldungeon.fork.speedrun.Speedrun.newRun();
 	}
 
 	//Hero.actTransition: stairs that were reached but don't take the hero anywhere say why (fork/ui/Locks)
@@ -723,12 +731,14 @@ public class ForkHooks {
 
 	//InterlevelScene: are we in one of those runs, or before the dungeon?
 	public static boolean ownStart(){
-		return Rush.in() || Workshop.in() || Tutorial.in() || Farewell.in();
+		return Rush.in() || Workshop.in() || com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.in() || Tutorial.in() || Farewell.in();
 	}
 
 	//Dungeon.saveGame and loadGame: fork quests
 	public static void storeQuests( Bundle quests ){
 		ForkQuests.store(quests);
+		com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.store(quests);
+		com.shatteredpixel.shatteredpixeldungeon.fork.speedrun.Speedrun.store(quests);
 	}
 
 	//Potion.setKnown, the moment a potion is identified: fire potions owed to a run from before the water fix
@@ -738,11 +748,15 @@ public class ForkHooks {
 
 	public static void restoreQuests( Bundle quests ){
 		ForkQuests.restore(quests);
+		com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.restore(quests);
+		com.shatteredpixel.shatteredpixeldungeon.fork.speedrun.Speedrun.restore(quests);
 	}
 
 	public static void resetQuests(){
 		TurnQueue.reset();
 		ForkQuests.reset();
+		com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.reset();
+		com.shatteredpixel.shatteredpixeldungeon.fork.speedrun.Speedrun.reset();
 	}
 
 	//Belongings.contains: learned abilities count as the hero's, though they are in no bag
@@ -937,6 +951,7 @@ public class ForkHooks {
 		dmg = LootBearer.damage(attacker, dmg);
 		dmg *= Living.damageMulti(attacker, enemy);
 		dmg = Hours.attackDamage(attacker, dmg);
+		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.attackDamage(attacker, dmg);
 		return dmg;
 	}
 
@@ -945,6 +960,7 @@ public class ForkHooks {
 		dmg = AllyProgress.incomingDamage(ch, dmg, src);
 		dmg = Gear.allyIncoming(ch, dmg);
 		dmg = LootBearer.armor(ch, dmg, src);
+		dmg = com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.charDamaged(ch, dmg);
 		Hours.Stopped.struck(ch, dmg);
 		return dmg;
 	}
@@ -953,13 +969,14 @@ public class ForkHooks {
 	public static float resistedDamage( Char ch, Object src, float damage ){
 		damage *= ElementWeakness.multiplier(ch, src);
 		damage *= Living.takenMulti(ch, src);
+		damage *= com.shatteredpixel.shatteredpixeldungeon.fork.lantern.Blessings.damageMulti(ch, src);
 		return damage;
 	}
 
 	//AscensionChallenge.statModifier: enemies you have outgrown get tougher, and so do those of deeper regions,
 	//the Abyss and the boss rush
 	public static float statMulti( Char ch ){
-		return ForkOverlevel.withRegion(ch) * Abyss.mult(ch) * Rush.mult(ch) * Workshop.mult(ch);
+		return ForkOverlevel.withRegion(ch) * Abyss.mult(ch) * Rush.mult(ch) * Workshop.mult(ch) * com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.mult(ch);
 	}
 
 	//Mob.act: special enemies step out of hazards or run for water when burning, and allies leave the lava. -1 for no step
@@ -1095,6 +1112,7 @@ public class ForkHooks {
 	//Dungeon.newLevel: barrels, oil, floor feelings, creatures and loot of the fork
 	public static void decorate( Level level ){
 		ForkFloor.decorate(level);
+		com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.floorMade(level);
 	}
 
 	//StandardRoom.createRoom: the fork's own rooms for SPD's regions, null for SPD's choice
@@ -1139,7 +1157,7 @@ public class ForkHooks {
 
 	//InterlevelScene: places where SPD's texts about its regions make no sense
 	public static boolean noIntro( int branch ){
-		return regionBranch(branch) || branch == Workshop.BRANCH;
+		return regionBranch(branch) || branch == Workshop.BRANCH || branch == com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.BRANCH;
 	}
 
 	//Dungeon.bossLevel: is that branch one of the new regions?
@@ -1185,12 +1203,14 @@ public class ForkHooks {
 	//InterlevelScene: the new regions have texts of their own, null for the rest
 	public static String regionIntro( LevelTransition t ){
 		if (Workshop.starting()) return Messages.get(Workshop.class, "intro");
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.starting()) return Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.class, "intro");
 		return ForkRegions.intro(t);
 	}
 
 	//InterlevelScene: the picture behind the text, null for that of the region
 	public static String loadingArt(){
-		return Workshop.starting() || Dungeon.hero != null && Workshop.in() ? "splashes/workshop.jpg" : null;
+		if (Workshop.starting() || Dungeon.hero != null && Workshop.in()) return "splashes/workshop.jpg";
+		return com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.loadingArt();
 	}
 
 	//InterlevelScene: SPD's first text waits until the hero goes into the dungeon
@@ -1217,6 +1237,7 @@ public class ForkHooks {
 	//Dungeon.fail and Dungeon.win: run log
 	public static void runFinished( boolean win, Object cause ){
 		RunLog.finished(win, cause);
+		com.shatteredpixel.shatteredpixeldungeon.fork.speedrun.Speedrun.runFinished(win);
 	}
 
 	//whatever heals the hero: run log
@@ -1255,7 +1276,7 @@ public class ForkHooks {
 	}
 
 	public static int bigFloorMobs( int limit ){
-		return BigFloors.mobs(limit);
+		return com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.mobLimit(BigFloors.mobs(limit));
 	}
 
 	public static int bigFloorItems( int items ){
@@ -1521,6 +1542,7 @@ public class ForkHooks {
 	//MobSpawner.getMobRotation: enemy variants and new regional enemies
 	public static void mobRotation( ArrayList<Class<? extends Mob>> rotation, int depth ){
 		ForkVariants.swap(rotation, depth);
+		com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.rotation(rotation, depth);
 	}
 
 	//Mob.storeInBundle and restoreFromBundle: stronger regions
@@ -1874,5 +1896,63 @@ public class ForkHooks {
 
 	public static String skinSplash( HeroClass cls ){
 		return Skins.splash(cls);
+	}
+
+	//Hero.actInteract: the hero is about to talk to someone. Shattered's own people (the ghost, the wand maker, the troll
+	//blacksmith) say what they think of the Amulet in a window of their own, since their talk is Shattered's code
+	public static void talkingTo( Char ch ){
+		com.shatteredpixel.shatteredpixeldungeon.fork.story.AmuletTalk.spdTalk( ch );
+	}
+
+	//---- challenges beyond Shattered's nine (fork/challenges) ----
+
+	//Level.rollForChampion: every enemy a floor makes
+	public static void mobSpawned( Mob m ){
+		com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.mobSpawned(m);
+	}
+
+	//Level.respawnCooldown
+	public static float respawnCooldown( Level level, float cooldown ){
+		return com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.respawnCooldown(level, cooldown);
+	}
+
+	//Mob.surprisedBy
+	public static boolean surpriseAllowed(){
+		return com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.surpriseAllowed();
+	}
+
+	//Hero.damageRoll, right after the weapon's roll
+	public static int weaponRolled( Hero hero, KindOfWeapon wep, int dmg ){
+		return com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.weaponRolled(hero, wep, dmg);
+	}
+
+	//ScrollOfUpgrade and MagicalInfusion: what they can be used on
+	public static boolean canUpgrade( Item item ){
+		return com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.canUpgrade(item);
+	}
+
+	//RegularPainter.setWater and setGrass
+	public static float waterOrGrass( float fill ){
+		return com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.fill(fill);
+	}
+
+	//RegularLevel.nTraps
+	public static int traps( int n ){
+		return com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.traps(n);
+	}
+
+	//Trap.trigger: false keeps the trap armed
+	public static boolean trapDisarms(){
+		return !com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.trapsRepeat();
+	}
+
+	//MenuPane and WndGame: how many challenges the run has, Shattered's and ours
+	public static int challengeCount(){
+		return com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.totalCount();
+	}
+
+	//Rankings.calculateScore: ours raise the score less than Shattered's
+	public static float challengeScore(){
+		return com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.scoreMulti();
 	}
 }

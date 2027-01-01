@@ -31,7 +31,7 @@ public class Script {
 		this.texts = texts;
 	}
 
-	private String txt( String key, Object... args ){
+	String txt( String key, Object... args ){
 		return Messages.get( texts, key, args );
 	}
 

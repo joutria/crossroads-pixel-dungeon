@@ -681,7 +681,7 @@ public class Hero extends Char {
 		int dmg;
 
 		if (!RingOfForce.fightingUnarmed(this)) {
-			dmg = wep.damageRoll( this );
+			dmg = ForkHooks.weaponRolled(this, wep, wep.damageRoll( this )); //fork: more challenges
 
 			int forceDmg = RingOfForce.armedDamageBonus(this, wep);
 			if (wep instanceof MeleeWeapon && ((MeleeWeapon) wep).augment != null){
@@ -1058,6 +1058,7 @@ public class Hero extends Char {
 			
 			ready();
 			sprite.turnTo( pos, ch.pos );
+			com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks.talkingTo( ch ); //fork: Shattered's people notice the Amulet (fork/story/AmuletTalk)
 			return ch.interact(this);
 			
 		} else {

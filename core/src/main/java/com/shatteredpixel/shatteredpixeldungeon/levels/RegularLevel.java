@@ -197,7 +197,7 @@ public abstract class RegularLevel extends Level {
 	protected abstract Painter painter();
 	
 	protected int nTraps() {
-		return Random.NormalIntRange( 2, 3 + (Dungeon.depth/5) );
+		return ForkHooks.traps(Random.NormalIntRange( 2, 3 + (Dungeon.depth/5) )); //fork: more challenges
 	}
 	
 	protected Class<?>[] trapClasses(){

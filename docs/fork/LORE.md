@@ -70,8 +70,20 @@ Status means what is true at the start of a run. A person's arc may change it du
 | Rodney | (SPD) | Everything, and got it | The dwarf King the hero defeats; the example of a granted wish | |
 | Hollow soul | `hollowrose$hollowsoul` (v2.2.2) | Nothing it can name | The dried rose's ghost (the sad ghost, whose love stayed on the surface) and the abyss warrior, forced into one by the hero with the hollow rose. Keeps scraps: a flower, the cold below, someone waiting above. Fights out of habit, forgets one order in three | Says a whole sentence, remembers a name, is split apart again |
 
-Names already used: Aldo, Varo, Sela, Rodney, Bram Ren, Ilsa Marn, Nell. Check `git grep -w <Name> -- core/src/main/assets/messages`
+Names already used: Aldo, Varo, Sela, Rodney, Bram Ren, Ilsa Marn, Nell, Lin. Check `git grep -w <Name> -- core/src/main/assets/messages`
 before naming anyone new, in both languages.
+
+### Apart from the descent
+
+Santa's workshop and Lantern Night (`docs/fork/LANTERN.md`) are runs of their own, not part of the way down: nothing in
+them touches the Amulet's story, and none of the dungeon's people appear in them. Lantern Night happens in the city's
+old quarter on the last night of the year (the city is still never named).
+
+| Who | Key | Wants | Secret or arc | Never |
+|---|---|---|---|---|
+| Lin | `lantern.lanternprops$lin` | The street lit before midnight | The last lantern maker of the street; her family's table is laid and every chair is empty | Leaves the street |
+| Nian | `lantern.nian` | The last night to go on for ever | The beast of the old story: fears noise, fire and red | Dies (it runs back into the old year) |
+| The twelve animals | `lantern.lanternprops$cagedspirit` | To hand the year on | The old year's animal can't leave until it hands its lantern to the new one | Walk with anyone after another takes its place |
 
 ## Rules of the world
 
@@ -81,6 +93,13 @@ before naming anyone new, in both languages.
 - The city is never named, and nobody from the surface has seen the bottom and returned.
 - Souls forced together lose themselves. A fusion of souls (the hollow rose) is a cost, never a gift: stronger, and no one.
 - Rewards follow the story, never the other way round: the Cartographer maps the floor because the page matters to her.
+- Everyone knows the Amulet when they see it in the hero's pack, and nobody wants it: each person says so in their own
+  voice (`fork.story.amulettalk.<id>`, `fork/story/AmuletTalk`). A new person who can be met on the way up gets a line
+  there too.
+- Shattered's own people (the ghost, the wand maker, the troll blacksmith...) can get new lines, but never by editing
+  Shattered's files: the text goes in `messages/custom/` (which Shattered never changes) and the code in `fork/`, reached
+  from at most one hook line. Their own talk stays Shattered's, so new Shattered versions merge cleanly. Jose, Dec 28:
+  "This should be the approach for shattered related content."
 
 ## Items that join
 

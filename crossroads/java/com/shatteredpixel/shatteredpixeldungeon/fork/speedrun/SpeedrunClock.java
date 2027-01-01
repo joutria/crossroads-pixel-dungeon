@@ -25,6 +25,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork.speedrun;
 
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
+import com.shatteredpixel.shatteredpixeldungeon.ui.MenuPane;
 import com.watabou.noosa.BitmapText;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.Group;
@@ -32,6 +33,11 @@ import com.watabou.noosa.ui.Component;
 
 /** The run's time, under the menu at the top right, only while the run is timed. */
 public class SpeedrunClock extends Component {
+
+	//the picture behind the menu, with the floor number beside it
+	private static final float MENU_HEIGHT = 24;
+	//ui/DangerIndicator, which keeps its width to itself
+	private static final float DANGER_WIDTH = 24;
 
 	private final Component below;
 	private BitmapText text;
@@ -66,8 +72,10 @@ public class SpeedrunClock extends Component {
 			text.text(Speedrun.clock(secs));
 			text.measure();
 		}
-		text.x = below.right() - text.width() - 3;
-		text.y = below.bottom() + 1;
+		//the menu never says how big it is (its width and height stay 0): measured from its corner. The corner right under it
+		//belongs to the sign of the enemies in sight, so the clock goes to the left of that one
+		text.x = below.left() + MenuPane.WIDTH - DANGER_WIDTH - 2 - text.width();
+		text.y = below.top() + MENU_HEIGHT + 2;
 		PixelScene.align(text);
 		visible = Speedrun.timed();
 	}

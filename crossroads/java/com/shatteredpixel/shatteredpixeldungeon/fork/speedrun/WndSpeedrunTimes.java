@@ -42,7 +42,7 @@ import java.util.Locale;
 /** The fastest won runs, apart from the rankings: here only the time counts. */
 public class WndSpeedrunTimes extends Window {
 
-	private static final int WIDTH = 130;
+	private static final int WIDTH = 120; //fits the smallest phones (135 wide with the frame)
 
 	//RankingsScene, beside the dailies button: the board, once the timer is on or there are times on it
 	public static float addButton( Group scene, float left, float top ){

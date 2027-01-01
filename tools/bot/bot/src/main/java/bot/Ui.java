@@ -25,7 +25,8 @@ class Ui {
 			"fork.workshop.SkinsScene"};
 	static final String[] WINDOWS = {"windows.WndHero", "windows.WndJournal", "windows.WndSettings", "windows.WndGame",
 			"fork.skills.WndSkills", "fork.route.WndRouteMap", "fork.WndForkSettings", "fork.WndForkProfiles",
-			"fork.WndCombatStyle", "fork.report.WndBugReport", "fork.report.WndRunLog", "fork.journal.WndMessageHistory", "history:full", "ally:orders", "ally:info", "ally:skills", "talents:replace", "spells:all", "item:big"};
+			"fork.WndCombatStyle", "fork.report.WndBugReport", "fork.report.WndRunLog", "fork.journal.WndMessageHistory", "history:full", "ally:orders", "ally:info", "ally:skills", "talents:replace", "spells:all",
+			"chals:shattered", "chals:groups", "chals:ENEMIES", "chals:COMBAT", "chals:ITEMS", "chals:FLOORS", "times:none", "times:full", "item:big"};
 
 	static int step = 0, wait = 0, sceneIdx = 0, wndIdx = 0, itemIdx = 0, tab = 0;
 	static List<Item> items;
@@ -65,6 +66,28 @@ class Ui {
 				for (java.util.LinkedHashMap<com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent, Integer> tier : Dungeon.hero.talents)
 					for (com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent t : new ArrayList<>(tier.keySet())) tier.put(t, t.maxPoints());
 				return new com.shatteredpixel.shatteredpixeldungeon.windows.WndClericSpells(new com.shatteredpixel.shatteredpixeldungeon.items.artifacts.HolyTome(), Dungeon.hero, false);
+			//the challenges beyond Shattered's nine, all chosen, and the board of the fastest wins
+			case "chals:shattered":
+				for (com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.Chal c : com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.Chal.values())
+					com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.choose(c, true);
+				return new com.shatteredpixel.shatteredpixeldungeon.windows.WndChallenges(0, true);
+			case "chals:groups": return new com.shatteredpixel.shatteredpixeldungeon.fork.challenges.WndMoreChallenges(true);
+			case "chals:ENEMIES": case "chals:COMBAT": case "chals:ITEMS": case "chals:FLOORS":
+				return new com.shatteredpixel.shatteredpixeldungeon.fork.challenges.WndMoreChallenges(true, com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.Group.valueOf(n.substring(6)));
+			case "times:none":
+				setStatic(com.shatteredpixel.shatteredpixeldungeon.fork.speedrun.Speedrun.class, "seconds", 37000f); //ten hours: the widest clock
+				return new com.shatteredpixel.shatteredpixeldungeon.fork.speedrun.WndSpeedrunTimes();
+			case "times:full":
+				com.watabou.utils.Bundle board = new com.watabou.utils.Bundle();
+				board.put("count", 20);
+				for (int i = 0; i < 20; i++){
+					com.watabou.utils.Bundle t = new com.watabou.utils.Bundle();
+					t.put("seconds", 3000f + 700*i); t.put("hero", "TIME_SHIFTER"); t.put("date", 1800000000000L);
+					t.put("challenges", 23); t.put("seeded", true); t.put("daily", false); t.put("mode", "dungeon");
+					board.put("time" + i, t);
+				}
+				com.watabou.utils.FileUtils.bundleToFile("speedrun_times.dat", board);
+				return new com.shatteredpixel.shatteredpixeldungeon.fork.speedrun.WndSpeedrunTimes();
 			case "history:full": //a long run's messages: pages, floors, colours, repeats and long lines
 				for (int i = 0; i < 150; i++){
 					if (i % 40 == 0) Dungeon.depth++;

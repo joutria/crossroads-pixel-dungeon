@@ -49,6 +49,9 @@ almost all with a one-line hook. Among them, **121 lines in 52 files** where we 
 lines that also hold other code of ours, and `new DeadEndLevel()` in Dungeon.java, whose same words stay Shattered's elsewhere in
 that file.
 
+Since then, a fix can be a rule too: in v2.8.1 the attack button (`AttackIndicator`) asks the characters of a personal mission for
+their own drawing, without touching Shattered's file.
+
 **How often Shattered brings such lines.** Each of Shattered's releases since 2.0, read with today's rules
 (`tools/fork/redirects.py --history`):
 

@@ -100,6 +100,8 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
 - **BagsTest** hands out random items and bags with a full backpack: nothing is lost or doubled, and it always ends.
 - **RushTest** checks that what the boss rush's bosses put on the floor (banner, crystals, portal, jar) is in the arena
   and not in the camp, also in fights already saved, and that a run lost to that bug goes back to its fight.
+- **AttackButtonTest** checks that the attack button can show every character of the personal missions, whose look has no class of
+  its own (v2.8.1: aiming a weapon ability at one stalled the hero's turn; found by the play bot).
 - **EelMotherTest** checks that the Eel Mother is always put in water (cisterns, saved floors, boss rush), never leaves it
   on her own, dies when dragged onto dry ground or levitating, and swims back if an older save left her on land.
 - **BarricadeFireTest** checks that a fire potion opens a wooden barricade next to water from every tile it can land on, drunk or

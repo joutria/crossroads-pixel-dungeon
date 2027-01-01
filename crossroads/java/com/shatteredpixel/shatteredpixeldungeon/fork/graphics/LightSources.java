@@ -176,9 +176,11 @@ public class LightSources {
 			if (sun.cur[i] > 0) mark(add(level, out, i, 1.6f, SUN, 0.5f, false, time, false), 3f, -1);
 		}
 
+		n = out.size();
 		//sunlight in the gardens, and at night the moon's (SunBeams)
 		boolean night = DayNight.isNight();
 		blob(level, out, Foliage.class, 1.6f, night ? MOON : SUN, night ? 0.15f : 0.3f, false, false, time, false);
+		mark(out, n, 3f, -1);
 
 		//creatures that glow or burn
 		for (Mob m : level.mobs.toArray(new Mob[0])){

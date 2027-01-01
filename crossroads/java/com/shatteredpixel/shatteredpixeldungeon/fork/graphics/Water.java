@@ -26,6 +26,7 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.graphics;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mimic;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Splash;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
@@ -63,7 +64,7 @@ import java.util.List;
  */
 public class Water extends Group {
 
-	private static final float REFLECT = 0.32f;
+	private static final float REFLECT = 0.32f, ITEM = 0.8f;
 
 	private final Level level;
 	private final SkinnedBlock waves;
@@ -132,13 +133,18 @@ public class Water extends Group {
 		if (c == null || c.sprite == null || !c.sprite.visible || c.sprite.parent == null) return used;
 		if (c.pos < 0 || c.pos >= level.length() || !level.heroFOV[c.pos] || !wetBelow(c.pos)) return used;
 		CharSprite s = c.sprite;
-		return mirror(used, s, s.flipHorizontal, s.alpha(), s.x, s.y + s.height(), s.width, s.height, s.scale.x, c.pos);
+		return mirror(used, s, s.flipHorizontal, s.alpha() * faint(c), s.x, s.y + s.height(), s.width, s.height, s.scale.x, c.pos);
+	}
+
+	//a mimic that still hides shows in the water as faintly as the chest it pretends to be
+	public static float faint( Char c ){
+		return c instanceof Mimic && c.alignment == Char.Alignment.NEUTRAL ? ITEM : 1f;
 	}
 
 	private int reflect( Heap h, int used ){
 		if (h.sprite == null || !h.sprite.visible || h.pos < 0 || h.pos >= level.length()) return used;
 		if (!level.heroFOV[h.pos] || !wetBelow(h.pos)) return used;
-		return mirror(used, h.sprite, false, 0.8f, h.sprite.x, h.sprite.y + h.sprite.height(), h.sprite.width, h.sprite.height, 1f, h.pos);
+		return mirror(used, h.sprite, false, ITEM, h.sprite.x, h.sprite.y + h.sprite.height(), h.sprite.width, h.sprite.height, 1f, h.pos);
 	}
 
 	private int mirror( int used, Image src, boolean flip, float alpha, float x, float feet, float w, float h, float scale, int cell ){
@@ -187,7 +193,8 @@ public class Water extends Group {
 		if (c == null) return;
 		Integer before = lastPos.put(c, c.pos);
 		if (before == null || before == c.pos || c.pos < 0 || c.pos >= level.length()) return;
-		if (level.water[c.pos] && level.heroFOV[c.pos] && c.sprite != null && c.sprite.visible){
+		//what flies over it doesn't touch it
+		if (!c.flying && level.water[c.pos] && level.heroFOV[c.pos] && c.sprite != null && c.sprite.visible){
 			Splash.at(c.pos, color(), fire ? 3 : 5);
 		}
 	}
@@ -219,7 +226,8 @@ public class Water extends Group {
 			float reach = 0;
 			for (LightField.Light l : lights){
 				float r = l.reach(px, py);
-				if (r > reach){ reach = r; best = l; }
+				//past the walls only, as the light itself
+				if (r > reach && LightMap.current.field().clear(l.baseX, l.baseY, px, py)){ reach = r; best = l; }
 			}
 			if (best == null || Random.Float() > glintChance(reach, e, wet.length, tries)) continue;
 			Glint g = (Glint) glints.recycle(Glint.class);

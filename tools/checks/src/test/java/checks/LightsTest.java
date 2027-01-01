@@ -323,6 +323,7 @@ public class LightsTest extends Check {
 		Assert.assertEquals(chest.radius, hiding.radius, 0f);
 		Assert.assertEquals(chest.strength, hiding.strength, 0f);
 		Assert.assertEquals(chest.height, hiding.height, 0f);
+		Assert.assertTrue("and a chest's faint reflection", Water.faint(mimic) < Water.faint(new Rat()));
 	}
 
 	private static LightField.Occluder shadowAt( Level level, int cell ){
@@ -418,7 +419,6 @@ public class LightsTest extends Check {
 		}
 	}
 
-	//Shattered's GameScene calls it in one place, under the flames and the fog
 	//round 3 (Jose, Jan 1: "Both" and "Not only the reflection but movement and effects"): things have a height, so a
 	//chest's shadow is short and a statue's long, and a light as high as a thing throws its shadow to the light's reach
 	@Test
@@ -505,6 +505,7 @@ public class LightsTest extends Check {
 		Assert.assertTrue("brighter light, more glints", Water.glintChance(0.8f, 0.1f, 20, 12) > Water.glintChance(0.2f, 0.1f, 20, 12));
 	}
 
+	//Shattered's GameScene calls it in one place, under the flames and the fog
 	@Test
 	public void hookedInOnePlace() throws Exception {
 		String scene = new String(Files.readAllBytes(new File("../java/com/shatteredpixel/shatteredpixeldungeon/scenes/GameScene.java").toPath()), "UTF-8");

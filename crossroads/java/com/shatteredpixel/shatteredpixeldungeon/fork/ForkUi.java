@@ -30,6 +30,8 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks;
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.LightMap;
+import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.TorchProps;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.WellWater;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -131,6 +133,17 @@ public class ForkUi {
 		marks.add(new com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RiftMarks());
 		return marks;
 	}
+
+	//GameScene.create: the fork's torches, and light over the floor, creatures and walls, under flames and the fog (fork/graphics)
+	public static Group lights(){
+		Group g = new Group();
+		TorchProps torches = new TorchProps(Dungeon.level);
+		g.add(torches);
+		g.add(new LightMap(Dungeon.level));
+		g.add(torches.flames);
+		return g;
+	}
+
 
 	//GameScene: the tutorial
 	public static void addTutorialBanner( GameScene scene, float midX, float y0 ){

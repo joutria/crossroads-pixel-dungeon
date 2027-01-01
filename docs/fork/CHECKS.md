@@ -74,6 +74,13 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
   traps that stay armed, traps and lit bombs where enemies die. With none chosen nothing changes, and they are saved with the run.
 - **SpeedrunTest**: the speedrun timer starts off, counts only runs started with it on, not the time in the background, is
   saved with the run, stops at the end, and puts wins (not losses) on its own board of the 20 fastest (Dec 29 2026).
+- **LightsTest** checks light and shadow (GRAPHICS.md): which devices start with it off, that automatic comes down when
+  the game draws slowly and a quality picked by hand never does, that rays stop at walls, never slip through a corner
+  and pass an opened door, that a thing casts its shadow away from the light and up the wall behind it while other
+  lights still reach into it, that a flickering flame moves its shadows, that the fork's torches hang on walls, that
+  everything drawn burning gives light and nothing out of the hero's sight does, that the picture is only made again
+  when something changed, what the busiest halls floor costs, and that GameScene adds it once, over the walls and under
+  the flames and the fog (Jan 1 2027).
 - **IceTest** checks that the hero can pick up an item on ice from anywhere around it, stops on items and stairs, and still slides otherwise.
 - **UndergroundTest** checks that the underground look never closes a way, and that its switch turns it off.
 - **TutorialTest** checks that no enemy of the tutorial is cunning or calls for help (and that one still does in a real run),

@@ -31,6 +31,9 @@ phone. The bot plays the real desktop game on a virtual phone screen, like a car
   buttons pick them. On the last floor of a run of its own it starts again instead of going straight down, which those runs don't have.
 - **run=lantern|nian**: plays Lantern Night or Nian Night instead of the dungeon, as the hero screen's button picks them.
 - **challenges=all** or some by name (`challenges=HORDE,HYDRA`): new runs have the challenges beyond Shattered's nine.
+- **lights**: no play: stands the hero near each region's lights (`floors=3,7,12,17,22`) and takes the same picture with the
+  graphics setting Off and High, for before-and-after pictures of graphics work (docs/fork/GRAPHICS.md). `zoom=4` comes closer,
+  `props=1` puts a chest and a sleeping rat beside the hero to show shadows, `again=1` takes a second picture with it off.
 - **continue**: continues a run saved by an older version (`saveAt=FLOOR` saves one). To make one: `git worktree add DIR COMMIT`,
   copy this folder into its `tools/`, build and play there, then copy the `data` folder of its output into the output
   folder of the new run. Tried with saves of v2.0, v2.5 and v2.7.

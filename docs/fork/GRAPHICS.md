@@ -1,0 +1,81 @@
+# Graphics
+
+Jose, Jan 1 2027: "We need to make the jump in graphics": light from torches and lamps, dynamic shadows, water reflections,
+highlights, mud and water marks from the hero's steps, grass that moves when someone walks through it.
+
+Everything here changes only what is drawn, never the game: the same run plays the same with it on or off
+(ConsistencyTest and RecordedFightsTest don't see it). It runs on OpenGL ES 2, like the rest of the game, so on every phone
+Shattered runs on.
+
+## The setting
+
+Settings of the fork > Interface > **Graphics**: Automatic, High, Low or Off (`fork/graphics/GraphicsSettings`).
+It is not one of the feature switches: profiles don't touch it, and it is kept for the device, not for the run.
+
+- **Automatic** (until the player picks one) is what the device can take: computers High, phones and tablets Low, and
+  Off on phones from before Android 8 or that give the game less than 192 MB, the ones that already struggle with
+  Shattered alone. If the game then draws under 28 frames a second for 5 seconds in a row with it on, automatic comes one
+  step down and remembers it on that device. A quality picked by hand never changes by itself.
+- **Low**: light, shadows of walls and things, flames that flicker; 2 light pixels a cell.
+- **High**: the same at 4 light pixels a cell (sharper shadows), and tall grass casts shadows too.
+- **Off**: the game as Shattered draws it. The fork's torches are still drawn on their walls: they are part of the game.
+
+## Light and shadow (`fork/graphics`)
+
+Jose reviewed the first version the same day: "Torches should be torches on the wall not just glowing spots on the
+floor, fix all those inconsistencies in the game. Some light sources should flicker and that will impact shadows. If the
+character emits light, then shadows should be casted away from the objects to the walls. This includes tall grass,
+obstacles, chests, enemies, etc", and "You may need to implement ray casting tech". So:
+
+- **The picture** (`LightMap`): one small picture over the whole floor, 2 or 4 pixels a cell, stretched smoothly by the
+  graphics card and *multiplied* with what is under it (`glBlendFunc(DST_COLOR, SRC_COLOR)`): 128 leaves a pixel as it
+  was, less darkens it, more brightens it up to twice. No shader of its own. `GameScene` adds it, with the fork's torches,
+  right after the walls' own visuals (`ForkUi.lights()`, one line): it lights the floor, items, creatures and walls, and
+  stays under flames, sparks, gases and the fog of war, which keep their own glow.
+- **Ray casting** (`LightField`): for every light pixel within a light's reach, a ray walks the grid from the light to it,
+  cell by cell (a DDA walk, as in Wolfenstein-style ray casting), and stops at the first cell that blocks sight; the
+  pixel's own cell may block, which is a wall's face being lit. A ray that passes exactly through a corner checks both
+  cells beside it, so no light slips between two walls. What each light reaches past the walls is kept until a door opens
+  or a wall falls.
+- **Shadows of things**: creatures and the hero (where their picture is, so shadows follow them as they walk), items,
+  statues, barricades, alchemy pots, pedestals and, on High, tall grass are small discs. A light pixel behind a disc,
+  inside the cone the disc makes from the light, gets less of that light: each thing casts a shadow away from each light
+  that reaches it, as long as the light's reach, across the floor and up the walls behind it, soft at the edges. Other
+  lights still reach into it, so a torch's shadow is lit by the hero's light. A light never shades what carries it (the
+  hero's own light, a burning creature).
+- **Flicker**: flames change strength and move a little several times a second (`LightSources.flame`), and the rays and
+  cones are cast again from where they are, so their shadows sway with them.
+- **Every light has a source, every flame gives light** (`LightSources`): the prison's wall torches, the city's green
+  flames, the halls' streams of fire, the glints in the caves' walls, fire and inferno in sight, sacrificial fire, the
+  Veil's lit braziers, the rifts' lava, fire elementals, glow worms and anything burning, the fork's torches and
+  sunbeams, and the hero, whose light is larger and warmer with a lantern or a Light buff.
+- **The fork's torches** (`fork/living/LightSpots`, `TorchProps`): they hang on the wall over the nearest floor cell
+  under a wall, within 6 steps of where the floor picked them (the same every time), drawn as iron and wood
+  (`custom/fork_torches.png`, `tools/art/torches/make_torches.py`) with Shattered's flames, or smoke once cold. Only in a
+  room with no such wall does one stand on a pole. Torches of older saves stay where they were, on their wall if there is
+  one above them, on a pole if not. Their gameplay is the same: what they light for stealth is around their cell.
+- **Highlights**: light above 1 is tone mapped (`LightField.toneMap`): it keeps rising, more and more slowly, up to 1.6,
+  so two torches side by side warm a wall without burning it white. This is what HDR lighting does in 3D games; a 2D
+  game has no scene to capture an HDR image from, so bright light with tone mapping is the way to the same look.
+- **Cost** (LightsTest, CI machine, the busiest halls floor: 104 lights, 30 things): a new floor 1.4 ms at 2 pixels a
+  cell, 2.8 ms at 4; each change (a flicker, a creature moving) 0.35 ms and 0.6 ms. A mid-range phone is about ten
+  times slower, so about 4 ms a change on Low, at most ten times a second. The picture sent to the graphics card is at
+  most 256x256 on High.
+
+## Next
+
+In the order proposed to Jose (Jan 1 2027):
+
+1. **Water reflections**: each creature's sprite drawn again upside down, faded and rippling, between the water and the
+   floor tiles. Shattered's floor tiles are see-through where the water is, so the reflection only shows on water.
+2. **Footprints**: wet or muddy prints after walking out of water or mud, fading after a few steps (`Decals` group on the
+   floor layer).
+3. **Grass that moves**: tall grass cells drawn as their own sprites that bend away from whoever walks in, and spring back.
+4. **Bloom on flames**: a soft glow picture around bright lights, added on High only.
+5. **Lights on spells**: magic bolts and explosions carry light for a moment.
+
+## Pictures
+
+`tools/bot/play.sh OUT mode=lights w=1280 h=720 scale=4 zoom=4` stands the hero near each region's lights (floors
+`floors=3,7,12,17,22`) and takes the same picture with the setting Off and High (`shots/NNN-FLOOR-off.png`, `-on.png`). `props=1` puts a chest and a
+sleeping rat beside the hero, to show their shadows.

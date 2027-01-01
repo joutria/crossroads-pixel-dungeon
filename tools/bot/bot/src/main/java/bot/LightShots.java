@@ -1,0 +1,167 @@
+package bot;
+
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.GraphicsSettings;
+import com.shatteredpixel.shatteredpixeldungeon.fork.living.LightSpots;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
+import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene;
+import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
+import com.watabou.noosa.Camera;
+import com.watabou.noosa.Game;
+import com.watabou.noosa.Scene;
+
+/**
+ * mode=lights: the same place of each region with the graphics setting off and on (fork/graphics, docs/fork/GRAPHICS.md).
+ * floors=3,7,12,17,22 picks them, again=1 adds a second picture with it off (to tell an animation from the light). It stands the hero near the region's lights and takes shots/NNN-FLOOR-off and -on.
+ */
+class LightShots {
+
+	static String st = "start";
+	static int wait = 0, at = 0;
+	static int[] floors;
+
+	static void tick(Bot bot, Scene s) throws Exception {
+		if (floors == null){
+			String[] f = Bot.arg.getOrDefault("floors", "3,7,12,17,22").split(",");
+			floors = new int[f.length];
+			for (int i = 0; i < f.length; i++) floors[i] = Integer.parseInt(f[i].trim());
+		}
+		if (wait > 0){ wait--; return; }
+		Window w = bot.topWindow(s);
+		if (w != null){ w.hide(); wait = 5; return; }
+		switch (st){
+			case "start":
+				bot.newGame();
+				st = "go";
+				return;
+			case "go":
+				if (!(s instanceof GameScene) || Dungeon.hero == null || !Dungeon.hero.ready) return;
+				if (at >= floors.length){ bot.finish("lights: done"); return; }
+				Dungeon.hero.HT = Dungeon.hero.HP = 999; //a fall must not end the pictures
+				Dungeon.depth = floors[at] - 1;
+				Dungeon.branch = 0;
+				//falls to the floor picked: going down by the stairs needs the stairs' transition
+				InterlevelScene.mode = InterlevelScene.Mode.FALL;
+				Game.switchScene(InterlevelScene.class);
+				st = "arrive";
+				wait = 20;
+				return;
+			case "arrive":
+				if (!(s instanceof GameScene) || Dungeon.hero == null || !Dungeon.hero.ready) return;
+				place();
+				st = "off";
+				wait = 40;
+				return;
+			case "off":
+				hideLog(s); //the same pictures with either setting, and no messages over the floor
+				Camera.main.snapTo(Dungeon.hero.sprite.center());
+				GraphicsSettings.quality(GraphicsSettings.Quality.OFF);
+				st = "shootOff";
+				wait = 6;
+				return;
+			case "shootOff":
+				Bot.shot(Dungeon.depth + "-off");
+				GraphicsSettings.quality(GraphicsSettings.Quality.HIGH);
+				st = "shootOn";
+				wait = 12;
+				return;
+			case "shootOn":
+				Bot.shot(Dungeon.depth + "-on");
+				if (Bot.arg.containsKey("again")){
+					//off once more: what changes between the two pictures by itself (an animation) and not by the light
+					GraphicsSettings.quality(GraphicsSettings.Quality.OFF);
+					st = "shootAgain";
+					wait = 12;
+					return;
+				}
+				at++;
+				st = "go";
+				return;
+			case "shootAgain":
+				Bot.shot(Dungeon.depth + "-off-again");
+				at++;
+				st = "go";
+				return;
+		}
+	}
+
+	static void hideLog( Scene s ){
+		try {
+			java.lang.reflect.Field f = GameScene.class.getDeclaredField("log");
+			f.setAccessible(true);
+			((com.watabou.noosa.Gizmo) f.get(s)).visible = false;
+		} catch (Exception e){ Bot.say("lights: log stays: " + e); }
+	}
+
+	static boolean light( int t ){
+		String tiles = Dungeon.level.tilesTex();
+		if (tiles.contains("prison") || tiles.contains("caves")) return t == Terrain.WALL_DECO;
+		if (tiles.contains("city")) return t == Terrain.REGION_DECO || t == Terrain.REGION_DECO_ALT;
+		if (tiles.contains("halls")) return t == Terrain.WATER;
+		return false;
+	}
+
+	//the hero where the most of the region's lights are close; enemies sent to sleep so the pictures are the same place
+	static void place(){
+		int w = Dungeon.level.width();
+		int best = -1, most = 0;
+		for (int c = 0; c < Dungeon.level.length(); c++){
+			if (!Dungeon.level.passable[c] || Dungeon.level.map[c] == Terrain.WATER || Dungeon.level.findMob(c) != null) continue;
+			int n = 0;
+			for (int y = -3; y <= 3; y++) for (int x = -3; x <= 3; x++){
+				int c2 = c + x + y * w;
+				if (c2 >= 0 && c2 < Dungeon.level.length() && Math.abs(c2 % w - c % w) <= 3 && light(Dungeon.level.map[c2])) n++;
+			}
+			if (n > most){ most = n; best = c; }
+		}
+		boolean ownLight = best < 0;
+		if (ownLight) best = Dungeon.hero.pos;
+		for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])) if (m.alignment == com.shatteredpixel.shatteredpixeldungeon.actors.Char.Alignment.ENEMY) m.state = m.SLEEPING;
+		ScrollOfTeleportation.appear(Dungeon.hero, best);
+		if (ownLight){
+			//sewers and floors without lights of their own: one of the fork's torches, on the nearest wall, as the floor places them
+			for (int n : new int[]{2, -2, 2 * w, -2 * w, 1, -1}){
+				int c = best + n;
+				if (c > 0 && c < Dungeon.level.length() && Dungeon.level.passable[c]){
+					GameScene.add(Blob.seed(LightSpots.onWall(Dungeon.level, c), 1, LightSpots.Torch.class));
+					break;
+				}
+			}
+		}
+		if (Bot.arg.containsKey("props")) props(best);
+		Dungeon.observe();
+		GameScene.updateFog();
+		float zoom = Float.parseFloat(Bot.arg.getOrDefault("zoom", "0"));
+		if (zoom > 0) Camera.main.zoom(zoom);
+		Camera.main.snapTo(Dungeon.hero.sprite.center());
+		Bot.say("lights: floor " + Dungeon.depth + " hero at " + best + " " + Dungeon.level.getClass().getSimpleName());
+	}
+
+	//props=1: things that cast shadows around the hero, to show them: a chest and a sleeping rat
+	static void props( int hero ){
+		int w = Dungeon.level.width();
+		int[] around = {2, -2, 2 * w, 2 * w + 2, 2 * w - 2, w + 2, w - 2};
+		boolean chest = false, rat = false;
+		for (int n : around){
+			int c = hero + n;
+			if (c < 0 || c >= Dungeon.level.length() || !Dungeon.level.passable[c] || Dungeon.level.findMob(c) != null
+					|| Dungeon.level.heaps.get(c) != null) continue;
+			if (!chest){
+				Dungeon.level.drop(new com.shatteredpixel.shatteredpixeldungeon.items.Gold(20), c).type
+						= com.shatteredpixel.shatteredpixeldungeon.items.Heap.Type.CHEST;
+				chest = true;
+			} else if (!rat){
+				com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat r = new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat();
+				r.pos = c;
+				r.state = r.SLEEPING;
+				GameScene.add(r);
+				rat = true;
+			}
+		}
+		for (com.shatteredpixel.shatteredpixeldungeon.items.Heap h : Dungeon.level.heaps.valueList()) if (h.sprite != null) h.sprite.view(h);
+	}
+}

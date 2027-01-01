@@ -1,0 +1,353 @@
+package checks;
+
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
+import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Fire;
+import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Inferno;
+import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.SacrificialFire;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
+import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.GraphicsSettings;
+import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.GraphicsSettings.Quality;
+import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.LightField;
+import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.LightMap;
+import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.LightSources;
+import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.TorchProps;
+import com.shatteredpixel.shatteredpixeldungeon.fork.living.LightSpots;
+import com.shatteredpixel.shatteredpixeldungeon.fork.zones.Brazier;
+import com.shatteredpixel.shatteredpixeldungeon.fork.zones.Lava;
+import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
+import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Languages;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import org.junit.Assert;
+import org.junit.BeforeClass;
+import org.junit.Test;
+
+import java.io.File;
+import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * Light and shadow (fork/graphics, docs/fork/GRAPHICS.md, Jan 1 2027): which devices start with it, that walls cast
+ * their shadows, that the floors' own torches, flames and fire light the cells around them and nothing out of the
+ * hero's sight, that the picture is only made again when something changed, and what it costs. After Jose's review the
+ * same day: torches hang on walls, everything drawn burning gives light, and rays from each light make things cast
+ * shadows away from it, up the walls, moving with flames that flicker.
+ */
+public class LightsTest extends Check {
+
+	@BeforeClass
+	public static void start() throws Exception {
+		Headless.start();
+		Messages.setup(Languages.ENGLISH);
+	}
+
+	private static Level floor( int depth, long seed ) throws Exception {
+		for (ForkSettings.Feature f : ForkSettings.Feature.values()) ForkSettings.set(f, f.defaultOn);
+		GamesInProgress.curSlot = 1;
+		GamesInProgress.selectedClass = HeroClass.WARRIOR;
+		Dungeon.hero = null;
+		Dungeon.level = null;
+		Dungeon.seed = seed;
+		Dungeon.customSeedText = "";
+		Mob.clearHeldAllies();
+		Headless.seedRandom(seed);
+		Dungeon.init();
+		Dungeon.depth = depth;
+		Dungeon.branch = 0;
+		Level level = Dungeon.newLevel();
+		Dungeon.switchLevel(level, level.entrance());
+		return level;
+	}
+
+	@Test
+	public void phonesThatStruggleStartWithItOff(){
+		long mb = 1024L * 1024;
+		Assert.assertEquals("Android 7 phone", Quality.OFF, GraphicsSettings.deviceDefault(true, false, 24, 512 * mb));
+		Assert.assertEquals("phone that gives the game 128 MB", Quality.OFF, GraphicsSettings.deviceDefault(true, false, 30, 128 * mb));
+		Assert.assertEquals("mid-range phone", Quality.LOW, GraphicsSettings.deviceDefault(true, false, 30, 256 * mb));
+		Assert.assertEquals("iPhone", Quality.LOW, GraphicsSettings.deviceDefault(false, false, 0, 256 * mb));
+		Assert.assertEquals("computer", Quality.HIGH, GraphicsSettings.deviceDefault(false, true, 0, 256 * mb));
+	}
+
+	@Test
+	public void automaticComesDownWhenTheGameIsSlow() throws Exception {
+		GraphicsSettings.quality(Quality.HIGH);
+		slow();
+		Assert.assertEquals("a quality the player chose is never changed", Quality.HIGH, GraphicsSettings.quality());
+
+		GraphicsSettings.quality(null);
+		Quality before = GraphicsSettings.quality();
+		slow();
+		Quality after = GraphicsSettings.quality();
+		if (before != Quality.OFF) Assert.assertEquals("one step down", before.ordinal() - 1, after.ordinal());
+		while (GraphicsSettings.quality() != Quality.OFF) slow();
+		slow();
+		Assert.assertEquals(Quality.OFF, GraphicsSettings.quality());
+		Assert.assertTrue(GraphicsSettings.automaticMode());
+		GraphicsSettings.forget();
+		Assert.assertEquals("remembered on this device", Quality.OFF, GraphicsSettings.quality());
+		//choosing again lifts it
+		GraphicsSettings.quality(Quality.LOW);
+		Assert.assertEquals(Quality.LOW, GraphicsSettings.quality());
+	}
+
+	private static void slow() throws Exception {
+		java.lang.reflect.Method m = GraphicsSettings.class.getDeclaredMethod("slow");
+		m.setAccessible(true);
+		m.invoke(null);
+	}
+
+	@Test
+	public void wallsCastShadows(){
+		//7x5, a wall down the middle, a light on the left
+		int w = 7, h = 5;
+		boolean[] blocking = new boolean[w * h];
+		for (int y = 0; y < h; y++) blocking[y * w + 3] = true;
+		LightField field = new LightField(w, h);
+		List<LightField.Light> lights = new ArrayList<>();
+		lights.add(new LightField.Light(2 * w + 1, 1.5f, 2.5f, 6f, 0xFFFFFF, 1f, false));
+		field.compute(blocking, 0xFFFFFF, 0.5f, lights);
+
+		Assert.assertTrue("the light's own cell is lit", field.level(2 * w + 1) > 1.2f);
+		Assert.assertTrue("the wall facing it is lit", field.level(2 * w + 3) > 0.6f);
+		Assert.assertEquals("behind the wall it is only the ambient light", 0.5f, field.level(2 * w + 5), 0.0001f);
+		Assert.assertTrue("light fades with distance", field.level(2 * w + 1) > field.level(2 * w + 2));
+
+		//a door opens: the light goes through
+		blocking[2 * w + 3] = false;
+		field.compute(blocking, 0xFFFFFF, 0.5f, lights);
+		Assert.assertTrue("through the open door", field.level(2 * w + 5) > 0.5f);
+	}
+
+	//a light near the edge of a map with no wall around it: the edge closes it, nothing reads past the map
+	@Test
+	public void theEdgeOfTheMapStopsLight(){
+		LightField field = new LightField(4, 4);
+		List<LightField.Light> lights = new ArrayList<>();
+		lights.add(new LightField.Light(5, 1.5f, 1.5f, 8f, 0xFFFFFF, 1f, false));
+		field.compute(new boolean[16], 0xFFFFFF, 0.5f, lights);
+		Assert.assertTrue(field.level(5) > 1f);
+	}
+
+	@Test
+	public void brightLightIsToneMapped(){
+		Assert.assertEquals("as Shattered draws it", 128, LightField.toByte(1f));
+		Assert.assertTrue(LightField.toByte(0.5f) == 64);
+		Assert.assertTrue("brighter than Shattered", LightField.toByte(1.3f) > 128);
+		Assert.assertTrue("never burns white", LightField.toByte(10f) < 255);
+		Assert.assertTrue("keeps rising", LightField.toByte(2f) > LightField.toByte(1.5f));
+	}
+
+	@Test
+	public void theFloorsOwnLightsShine() throws Exception {
+		//the prison's wall torches
+		Level level = null;
+		for (long seed = 1; seed < 20 && level == null; seed++){
+			Level l = floor(7, 7000 + seed);
+			for (int i = 0; i < l.length(); i++) if (l.map[i] == Terrain.WALL_DECO && i + l.width() < l.length() && !l.losBlocking[i + l.width()]){
+				level = l;
+				break;
+			}
+		}
+		Assert.assertNotNull("no prison floor with a wall torch", level);
+		GraphicsSettings.quality(Quality.LOW);
+		LightMap map = new LightMap(level);
+		Assert.assertTrue("made the first time", map.refresh());
+		Assert.assertFalse("not again while nothing changes", map.refresh());
+
+		List<LightField.Light> lights = new ArrayList<>();
+		LightSources.collect(level, Dungeon.hero, lights, false, 0);
+		float ambient = LightSources.ambientLevel(level);
+		int torches = 0;
+		for (LightField.Light l : lights){
+			if (l.from == Dungeon.hero.pos) continue;
+			torches++;
+			Assert.assertFalse("a torch shines from the floor in front of its wall", level.losBlocking[l.from]);
+			Assert.assertTrue("the floor under a torch is lit", map.field().level(l.from) > ambient + 0.2f);
+		}
+		Assert.assertTrue(torches > 0);
+
+		//the picture: 128 is as Shattered draws it
+		LightField.Light t = lights.get(0);
+		int px = map.field().px;
+		int x = (t.from % level.width()) * px + px / 2, y = (t.from / level.width()) * px + px / 2;
+		Assert.assertTrue("brighter than Shattered next to a torch", map.red(x, y) > 128);
+
+		//fire out of the hero's sight gives no light; in sight it does
+		int far = -1;
+		for (int i = 0; i < level.length(); i++) if (!level.heroFOV[i] && !level.losBlocking[i] && level.passable[i]){ far = i; break; }
+		Assert.assertTrue(far >= 0);
+		Blob fire = Blob.seed(far, 5, Fire.class, level);
+		level.blobs.put(Fire.class, fire);
+		int before = count(level);
+		level.heroFOV[far] = true;
+		Assert.assertEquals("fire in sight lights", before + 1, count(level));
+		level.heroFOV[far] = false;
+		level.blobs.remove(Fire.class);
+		map.destroy();
+	}
+
+	private static int count( Level level ){
+		List<LightField.Light> lights = new ArrayList<>();
+		LightSources.collect(level, Dungeon.hero, lights, false, 0);
+		return lights.size();
+	}
+
+	//a halls floor has the most lights (every stream of fire): making its picture must stay far below a frame
+	@Test
+	public void itCostsLittle() throws Exception {
+		Level level = floor(22, 2200);
+		List<LightField.Light> lights = new ArrayList<>();
+		LightSources.collect(level, Dungeon.hero, lights, true, 0);
+		for (LightField.Light l : lights) l.casting();
+		//30 things that cast shadows, around the hero
+		List<LightField.Occluder> things = new ArrayList<>();
+		for (int i = 0; i < level.length() && things.size() < 30; i++){
+			if (level.passable[i] && level.distance(i, Dungeon.hero.pos) < 8) things.add(new LightField.Occluder(i % level.width() + 0.5f, i / level.width() + 0.6f, 0.3f, 0.75f));
+		}
+		for (int px : new int[]{2, 4}){
+			List<Long> times = new ArrayList<>();
+			for (int i = 0; i < 15; i++){
+				LightField field = new LightField(level.width(), level.height(), px); //nothing kept: a new floor
+				long t0 = System.nanoTime();
+				field.compute(level.losBlocking, LightSources.ambientColor(level), LightSources.ambientLevel(level), lights, things);
+				times.add(System.nanoTime() - t0);
+			}
+			LightField kept = new LightField(level.width(), level.height(), px);
+			kept.compute(level.losBlocking, 0xFFFFFF, 0.6f, lights, things);
+			long t0 = System.nanoTime();
+			for (int i = 0; i < 30; i++) kept.compute(level.losBlocking, 0xFFFFFF, 0.6f, lights, things);
+			double flicker = (System.nanoTime() - t0) / 30 / 1e6;
+			Collections.sort(times);
+			double median = times.get(times.size() / 2) / 1e6;
+			System.out.printf("halls floor %dx%d, %d lights, %d things, %d texels a cell: new floor %.2f ms, each change %.2f ms%n",
+					level.width(), level.height(), lights.size(), things.size(), px, median, flicker);
+			//a mid-range phone is about 10 times slower than a CI machine; each change comes at most 10 times a second
+			Assert.assertTrue("a new floor's light takes " + median + " ms", median < (px == 2 ? 8 : 25));
+			Assert.assertTrue("each change takes " + flicker + " ms", flicker < (px == 2 ? 2 : 6));
+		}
+	}
+
+	//Jose, Jan 1 2027: "torches should be torches on the wall, not just glowing spots on the floor"
+	@Test
+	public void torchesHangOnWalls() throws Exception {
+		int onWalls = 0, standing = 0;
+		for (int depth = 2; depth <= 14; depth += 3) for (long seed = 1; seed <= 4; seed++){
+			Level level = floor(depth, 3000 + depth * 10 + seed);
+			Blob torches = level.blobs.get(LightSpots.Torch.class);
+			if (torches == null || torches.cur == null) continue;
+			for (int i = 0; i < torches.cur.length; i++){
+				if (torches.cur[i] <= 0) continue;
+				Assert.assertEquals("a torch is where a wall torch goes, or where none can", i, LightSpots.onWall(level, i));
+				if (LightSources.onWall(level, i)) onWalls++; else standing++;
+			}
+		}
+		System.out.println("torches on walls " + onWalls + ", standing " + standing);
+		Assert.assertTrue("torches were placed", onWalls + standing > 5);
+		Assert.assertTrue("most hang on walls", onWalls > 3 * standing);
+		Assert.assertTrue("their picture is there", new File(TorchProps.SHEET).exists());
+	}
+
+	//everything drawn burning gives light, and only where the hero sees it
+	@Test
+	public void everyFlameGivesLight() throws Exception {
+		Level level = floor(3, 4242);
+		int cell = -1;
+		for (int i = 0; i < level.length(); i++) if (level.heroFOV[i] && level.passable[i] && !level.losBlocking[i] && i != Dungeon.hero.pos){ cell = i; break; }
+		Assert.assertTrue(cell >= 0);
+		int before = count(level);
+		for (Class<? extends Blob> type : new Class[]{Fire.class, Inferno.class, SacrificialFire.class, Lava.class, Brazier.Lit.class}){
+			level.blobs.put(type, Blob.seed(cell, 5, type, level));
+			Assert.assertEquals(type.getSimpleName() + " gives light", before + 1, count(level));
+			level.blobs.remove(type);
+		}
+		Rat rat = new Rat();
+		rat.pos = cell;
+		level.mobs.add(rat);
+		Assert.assertEquals("a rat gives no light", before, count(level));
+		Buff.affect(rat, Burning.class);
+		Assert.assertEquals("a burning rat does", before + 1, count(level));
+		level.heroFOV[cell] = false;
+		Assert.assertEquals("not out of sight", before, count(level));
+		level.heroFOV[cell] = true;
+		level.mobs.remove(rat);
+	}
+
+	//Jose: "shadows should be casted away from the objects to the walls", "You may need to implement ray casting tech"
+	@Test
+	public void thingsCastShadowsAwayFromTheLight(){
+		int w = 16, h = 9;
+		boolean[] blocking = new boolean[w * h];
+		for (int y = 0; y < h; y++) blocking[y * w + 12] = true; //a wall down the east side
+		List<LightField.Light> lights = new ArrayList<>();
+		lights.add(new LightField.Light(4 * w + 3, 3.5f, 4.5f, 11f, 0xFFFFFF, 1f, false).casting());
+		List<LightField.Occluder> thing = new ArrayList<>();
+		thing.add(new LightField.Occluder(6.5f, 4.5f, 0.3f, 0.75f));
+
+		LightField open = new LightField(w, h, 4), shaded = new LightField(w, h, 4);
+		open.compute(blocking, 0xFFFFFF, 0.5f, lights);
+		shaded.compute(blocking, 0xFFFFFF, 0.5f, lights, thing);
+
+		Assert.assertTrue("behind it, away from the light: darker", shaded.at(9.5f, 4.5f) < open.at(9.5f, 4.5f) - 0.03f);
+		Assert.assertTrue("up the wall behind it", shaded.at(12.2f, 4.5f) < open.at(12.2f, 4.5f) - 0.01f);
+		Assert.assertEquals("between it and the light: as lit", open.at(5f, 4.5f), shaded.at(5f, 4.5f), 0.0001f);
+		Assert.assertEquals("beside it: as lit", open.at(9.5f, 1.5f), shaded.at(9.5f, 1.5f), 0.0001f);
+		Assert.assertEquals("on the light's far side: as lit", open.at(1.5f, 4.5f), shaded.at(1.5f, 4.5f), 0.0001f);
+
+		//another light still reaches into the shadow
+		List<LightField.Light> two = new ArrayList<>(lights);
+		two.add(new LightField.Light(1 * w + 9, 9.5f, 1.5f, 6f, 0xFFFFFF, 1f, false));
+		LightField both = new LightField(w, h, 4);
+		both.compute(blocking, 0xFFFFFF, 0.5f, two, thing);
+		Assert.assertTrue("lit by the other light", both.at(9.5f, 4.5f) > shaded.at(9.5f, 4.5f));
+
+		//a flame that flickers moves: so does the shadow
+		float sum1 = 0, sum2 = 0;
+		LightField.Light moving = new LightField.Light(4 * w + 3, 3.5f, 4.5f, 11f, 0xFFFFFF, 1f, true).casting();
+		List<LightField.Light> one = new ArrayList<>();
+		one.add(moving);
+		LightField f = new LightField(w, h, 4);
+		f.compute(blocking, 0xFFFFFF, 0.5f, one, thing);
+		for (int i = 0; i < f.r.length; i++) sum1 += f.r[i] * (i % 7);
+		moving.y = 4.56f;
+		f.compute(blocking, 0xFFFFFF, 0.5f, one, thing);
+		for (int i = 0; i < f.r.length; i++) sum2 += f.r[i] * (i % 7);
+		Assert.assertNotEquals("the shadow moved", sum1, sum2, 0.01f);
+	}
+
+	//rays never slip between two walls that meet at a corner
+	@Test
+	public void noLightThroughCorners(){
+		int w = 6, h = 6;
+		boolean[] blocking = new boolean[w * h];
+		blocking[1 * w + 2] = true;
+		blocking[2 * w + 1] = true;
+		List<LightField.Light> lights = new ArrayList<>();
+		lights.add(new LightField.Light(1 * w + 1, 1.5f, 1.5f, 6f, 0xFFFFFF, 1f, false));
+		LightField field = new LightField(w, h, 2);
+		field.compute(blocking, 0xFFFFFF, 0.5f, lights);
+		Assert.assertEquals("the cell past the corner stays dark", 0.5f, field.level(2 * w + 2), 0.0001f);
+	}
+
+	//Shattered's GameScene calls it in one place, under the flames and the fog
+	@Test
+	public void hookedInOnePlace() throws Exception {
+		String scene = new String(Files.readAllBytes(new File("../java/com/shatteredpixel/shatteredpixeldungeon/scenes/GameScene.java").toPath()), "UTF-8");
+		int at = scene.indexOf("ForkUi.lights()");
+		Assert.assertTrue(at > 0);
+		Assert.assertEquals("once", at, scene.lastIndexOf("ForkUi.lights()"));
+		Assert.assertTrue("over the walls", at > scene.indexOf("add( levelWallVisuals );"));
+		Assert.assertTrue("under the flames and sparks", at < scene.indexOf("add( emitters );"));
+		Assert.assertTrue("under the fog", at < scene.indexOf("add( fog );"));
+
+	}
+}

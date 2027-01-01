@@ -325,6 +325,7 @@ public class GameScene extends PixelScene {
 
 		levelWallVisuals = Dungeon.level.addWallVisuals();
 		add( levelWallVisuals );
+		add( ForkUi.lights() ); //fork: light and shadow (fork/graphics)
 
 		wallBlocking = new WallBlockingTilemap();
 		add (wallBlocking);

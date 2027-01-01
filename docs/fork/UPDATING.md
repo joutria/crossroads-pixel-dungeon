@@ -56,6 +56,15 @@ Every release goes through the same steps, in this order. Nothing is skipped bec
 6. **An old run**: load a run saved with the published version (`tools/update-test`), as well as a new one.
 7. **Publish it alone**, as its own version with its patch note ([RELEASES.md](RELEASES.md)), with a merge commit, never a squash.
 
+### Redirects: our layer's "!important"
+
+Some of Shattered's calls must reach our version wherever Shattered writes them (hero class checks that count the Rat King,
+trinkets held as abilities, keys in our regions, floor numbers, windows of ours that replace Shattered's). They are listed in
+`tools/fork/redirects.txt`, Shattered's files keep Shattered's words, and the build sends those calls to ours as it compiles the
+game. In each release: the report lists the new lines that will be redirected (read them once) and the lines we redirect that the
+release changes (write those rules again); a rule that no longer fits stops the build and says what to do.
+How it works, why, and how to add a redirect: [REDIRECTS.md](REDIRECTS.md).
+
 ### Why saved games are safe
 
 Shattered keeps the chances of the loot by place, so a new item of its own would move all of ours. Since Dec 28 2026 each
@@ -110,7 +119,10 @@ shattered while keeping our changes in the future. This should be the approach f
   run and add one line after it that moves, resizes or replaces what it made (`HeroSelectScene`, `AlchemyScene`,
   `WndBag`). When we replace a whole piece, keep theirs untouched even if unused, write ours beside it and change
   only the line that creates it (`WndHero.ForkStatsTab`, `NotesView`, `ForkCrashHandler` on PC and Android).
-- **The same small change in many SPD lines** goes in `tools/fork/wordings.txt`, so that a merge repeats it by itself.
+- **A call of Shattered's that must reach ours** wherever it is written (a class check, a replaced window) goes in
+  `tools/fork/redirects.txt`, and Shattered's line stays as Shattered wrote it ([REDIRECTS.md](REDIRECTS.md)).
+- **The same small change in many SPD lines** that only matters for merging goes in `tools/fork/wordings.txt`, so that a merge
+  repeats it by itself.
 - **Use what SPD already has** for our content before writing our own: `TargetActTriggerBuff` for effects that last
   until the next action, `GameScene.targetedCell` to warn of an attack, `Blob.onUpdateCellFlags` and
   `onBuildFlagMaps` for blobs that close or open cells.

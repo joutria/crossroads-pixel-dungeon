@@ -142,7 +142,7 @@ public class GamesInProgress {
 
 		info.lastPlayed = Dungeon.lastPlayed;
 		
-		info.depth = ForkHooks.displayDepth(); //fork: floors counted with the new regions
+		info.depth = Dungeon.depth;
 		info.challenges = Dungeon.challenges;
 
 		info.seed = Dungeon.seed;
@@ -162,7 +162,7 @@ public class GamesInProgress {
 		info.armorTier = Dungeon.hero.tier();
 		
 		info.goldCollected = Statistics.goldCollected;
-		info.maxDepth = ForkHooks.deepestShown(); //fork
+		info.maxDepth = Statistics.deepestFloor;
 
 		slotStates.put( slot, info );
 	}

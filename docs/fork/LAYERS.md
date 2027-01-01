@@ -36,6 +36,9 @@ addons/remixed/java/...     its code: classes of the package ...shatteredpixeldu
 - `fork/ForkHooks` and `fork/ForkUi` are what Shattered's files call. Each method is a moment of the game (a hit, a new floor, a
   turn), and the order of its lines is the order in which the systems act.
 - `fork/ForkSettings` has the switch that turns each piece off.
+- `tools/fork/redirects.txt` lists Shattered's calls that go to ours wherever Shattered writes them (our layer's "!important"):
+  the build applies it to Shattered's code as it compiles it, and Shattered's files keep their own words. See
+  [REDIRECTS.md](REDIRECTS.md).
 
 ## Never change the package or the name of a class
 

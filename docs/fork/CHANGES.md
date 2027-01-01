@@ -16,6 +16,9 @@ Base: SPD v4.0.4
   be written inside an SPD file sits beside our system or in `fork/spd/<SpdFile>Fork.java`.
   `tools/fork/spd_footprint.py` (checks workflow) fails on a block of more than 3 lines of ours in an SPD file, except
   those `tools/fork/spd-footprint.txt` explains (enum values, fixes to SPD's code, fields SPD's objects must keep).
+- Shattered's calls that must reach ours (the Rat King's class checks, trinkets held as abilities, keys in our regions, floor
+  numbers a player reads, windows of ours that replace SPD's) are redirected as the game is compiled (Dec 29 2026,
+  `tools/fork/redirects.txt`, `crossroads/redirects.gradle`): SPD's files keep SPD's words, and new SPD code calls ours by itself.
 
 ## Name, logo and main menu
 - The game is "Crossroads Pixel Dungeon" (`appName` in `build.gradle`). What must **not** change: the Android

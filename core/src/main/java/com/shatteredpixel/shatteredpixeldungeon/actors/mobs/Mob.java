@@ -333,7 +333,7 @@ public abstract class Mob extends Char {
 			}
 
 			int range = swarmAlertRange();
-			for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) { //fork: a copy, as some call others when they notice
+			for (Mob mob : Dungeon.level.mobs) {
 				if (mob.alignment == Alignment.ENEMY
 						&& mob.paralysed <= 0
 						&& Dungeon.level.distance(pos, mob.pos) <= range
@@ -837,7 +837,7 @@ public abstract class Mob extends Char {
 	
 	@Override
 	public int defenseSkill( Char enemy ) {
-		if (buff(GuidingLight.Illuminated.class) != null && Dungeon.hero.heroClass.is(HeroClass.CLERIC)){
+		if (buff(GuidingLight.Illuminated.class) != null && Dungeon.hero.heroClass == HeroClass.CLERIC){
 			//if the attacker is the cleric, they must be using a weapon they have the str for
 			if (enemy instanceof Hero){
 				Hero h = (Hero) enemy;
@@ -1064,7 +1064,7 @@ public abstract class Mob extends Char {
 						&& Random.Float() < 0.34f + 0.33f* Dungeon.hero.pointsInTalent(Talent.LETHAL_MOMENTUM)){
 					Buff.affect(Dungeon.hero, Talent.LethalMomentumTracker.class, 0f);
 				}
-				if (!Dungeon.hero.heroClass.is(HeroClass.DUELIST)
+				if (Dungeon.hero.heroClass != HeroClass.DUELIST
 						&& Dungeon.hero.hasTalent(Talent.LETHAL_HASTE)
 						&& Dungeon.hero.buff(Talent.LethalHasteCooldown.class) == null){
 					Buff.affect(Dungeon.hero, Talent.LethalHasteCooldown.class, 100f);

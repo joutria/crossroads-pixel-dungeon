@@ -28,7 +28,6 @@ import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
-import com.shatteredpixel.shatteredpixeldungeon.fork.hero.ForkStatsTab;
 import com.shatteredpixel.shatteredpixeldungeon.fork.spd.HeroWindowFork;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -59,9 +58,9 @@ import java.util.Locale;
 public class WndHero extends HeroWindowFork { //fork: a details tab, was WndTabbed
 	
 	private static final int WIDTH		= 120;
-	private final int HEIGHT = ForkStatsTab.windowHeight(); //fork: was always 120
+	private static final int HEIGHT		= 120;
 	
-	private ForkStatsTab stats; //fork: was StatsTab
+	private StatsTab stats;
 	private TalentsTab talents;
 	private BuffsTab buffs;
 
@@ -73,7 +72,7 @@ public class WndHero extends HeroWindowFork { //fork: a details tab, was WndTabb
 		
 		resize( WIDTH, HEIGHT );
 		
-		stats = new ForkStatsTab(WIDTH, HEIGHT); //fork: icons, bars and explanations, fork/hero/ForkStatsTab
+		stats = new StatsTab();
 		add( stats );
 		stats.initialize(); //fork: it needs to know its window first
 

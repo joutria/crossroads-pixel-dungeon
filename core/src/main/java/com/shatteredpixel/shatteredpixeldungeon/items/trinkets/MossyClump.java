@@ -70,7 +70,7 @@ public class MossyClump extends Trinket {
 	private int shuffles = 0;
 
 	public static Level.Feeling getNextFeeling(){
-		MossyClump clump = ForkHooks.trinket(MossyClump.class); //fork
+		MossyClump clump = Dungeon.hero.belongings.getItem(MossyClump.class);
 		if (clump == null) {
 			return Level.Feeling.NONE;
 		}

@@ -83,7 +83,7 @@ public class TrapMechanism extends Trinket {
 	private int shuffles = 0;
 
 	public static Level.Feeling getNextFeeling(){
-		TrapMechanism mech = ForkHooks.trinket(TrapMechanism.class); //fork
+		TrapMechanism mech = Dungeon.hero.belongings.getItem(TrapMechanism.class);
 		if (mech == null) {
 			return Level.Feeling.NONE;
 		}

@@ -161,7 +161,7 @@ public abstract class RegularLevel extends Level {
 			ForkHooks.specialRoomAdded(s, initRooms); //fork: the controls of a toxic gas room
 		}
 		
-		int secrets = SecretRoom.secretsForFloor(ForkHooks.visualDepth()); //fork: new regions
+		int secrets = SecretRoom.secretsForFloor(Dungeon.depth);
 		//one additional secret for secret levels
 		if (feeling == Feeling.SECRETS) secrets++;
 		for (int i = 0; i < secrets; i++) {

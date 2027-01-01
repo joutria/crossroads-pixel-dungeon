@@ -20,7 +20,6 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.scenes;
-import com.shatteredpixel.shatteredpixeldungeon.fork.ui.HoldSelector;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
@@ -382,7 +381,7 @@ public class GameScene extends PixelScene {
 		
 		add( emoicons );
 		
-		add( cellSelector = new HoldSelector( tiles ) ); //fork: press and hold on the map, fork/ui/HoldSelector
+		add( cellSelector = new CellSelector( tiles ) );
 
 		int uiSize = SPDSettings.interfaceSize();
 
@@ -627,7 +626,7 @@ public class GameScene extends PixelScene {
 		if (InterlevelScene.mode != InterlevelScene.Mode.NONE) {
 			if (Dungeon.depth == Statistics.deepestFloor
 					&& (InterlevelScene.mode == InterlevelScene.Mode.DESCEND || InterlevelScene.mode == InterlevelScene.Mode.FALL)) {
-				GLog.h(Messages.get(this, "descend"), ForkHooks.displayDepth());
+				GLog.h(Messages.get(this, "descend"), Dungeon.depth);
 				Sample.INSTANCE.play(Assets.Sounds.DESCEND);
 				
 				for (Char ch : Actor.chars()){
@@ -657,9 +656,9 @@ public class GameScene extends PixelScene {
 			} else if (InterlevelScene.mode == InterlevelScene.Mode.RESET) {
 				GLog.h(Messages.get(this, "warp"));
 			} else if (InterlevelScene.mode == InterlevelScene.Mode.RESURRECT) {
-				GLog.h(Messages.get(this, "resurrect"), ForkHooks.displayDepth());
+				GLog.h(Messages.get(this, "resurrect"), Dungeon.depth);
 			} else if (!ForkUi.beforeDungeon()) { //fork: not in the dungeon yet
-				GLog.h(Messages.get(this, "return"), ForkHooks.displayDepth());
+				GLog.h(Messages.get(this, "return"), Dungeon.depth);
 			}
 
 			if (Dungeon.hero.hasTalent(Talent.ROGUES_FORESIGHT)

@@ -384,7 +384,7 @@ public class WndRanking extends WndTabbed {
 				}
 			}
 
-			Trinket trinket = ForkHooks.rankedTrinket(Dungeon.hero); //fork: it may be an ability
+			Trinket trinket = stuff.getItem(Trinket.class);
 			if (trinket != null){
 				slotsActive++;
 			}

@@ -28,9 +28,11 @@ class Found(unittest.TestCase):
 
     def test_lines_without_our_wording(self):
         rules = wordings()
-        self.assertEqual(needs_wording('if (hero.heroClass == HeroClass.MAGE){', rules), 'if (hero.heroClass.is(HeroClass.MAGE)){')
-        self.assertIsNone(needs_wording('if (hero.heroClass.is(HeroClass.MAGE)){', rules))
-        self.assertIsNone(needs_wording('x(); //hero.heroClass == HeroClass.MAGE', rules))
+        self.assertEqual(needs_wording('protected synchronized void onRemove() {', rules), 'protected void onRemove() {')
+        self.assertIsNone(needs_wording('protected void onRemove() {', rules))
+        self.assertIsNone(needs_wording('x(); //protected synchronized void onRemove()', rules))
+        # the build redirects these, Shattered's files keep its words (tools/fork/redirects.txt)
+        self.assertIsNone(needs_wording('if (hero.heroClass == HeroClass.MAGE){', rules))
 
     def test_older_saves(self):
         self.assertTrue(CONVERSION.search('if (version < ShatteredPixelDungeon.v4_1_0){'))

@@ -13,13 +13,13 @@ class Settled(unittest.TestCase):
 
     def test_our_wording_goes_on_shattereds_new_line(self):
         self.assertEqual(
-            java("if (hero.heroClass.is(HeroClass.MAGE)){\n", "if (hero.heroClass == HeroClass.MAGE){\n",
-                 "if (hero.heroClass == HeroClass.MAGE && level > 3){\n"),
-            "if (hero.heroClass.is(HeroClass.MAGE) && level > 3){\n")
+            java("protected void onRemove() {\n", "protected synchronized void onRemove() {\n",
+                 "protected synchronized void onRemove() { //cleared\n"),
+            "protected void onRemove() { //cleared\n")
 
     def test_shattered_removes_a_line_where_only_the_wording_was_ours(self):
         self.assertEqual(
-            java("if (hero.heroClass.is(HeroClass.MAGE)) charge();\n", "if (hero.heroClass == HeroClass.MAGE) charge();\n",
+            java("protected void onRemove() {}\n", "protected synchronized void onRemove() {}\n",
                  ""), "")
 
     def test_a_line_of_ours_stays_beside_a_changed_one(self):

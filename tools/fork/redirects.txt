@@ -115,3 +115,6 @@ in ui/AttackIndicator.java: sprite = Reflection.newInstance(lastTarget.spriteCla
 
 # A Devourer gains less health per level than the message says (ForkHooks.levelUp)
 in actors/hero/Hero.java: GLog.p( Messages.get(this, "new_level") );  =>  GLog.p( ForkHooks.levelUp(this) );
+
+# Saving happens on the screen's thread while the turns may still begin or end an effect: save a copy of the list (SaveWhileTurnsRunTest)
+in actors/Char.java: bundle.put( BUFFS, buffs );  =>  bundle.put( BUFFS, buffs() );

@@ -56,6 +56,12 @@ obstacles, chests, enemies, etc", and "You may need to implement ray casting tec
   (`custom/fork_torches.png`, `tools/art/torches/make_torches.py`) with Shattered's flames, or smoke once cold. Only in a
   room with no such wall does one stand on a pole. Torches of older saves stay where they were, on their wall if there is
   one above them, on a pole if not. Their gameplay is the same: what they light for stealth is around their cell.
+- **Sunlight** (`SunBeams`, `custom/fork_sunbeams.png`, `tools/art/sunbeams/make_sunbeams.py`): the fork's sunbeams and Shattered's
+  gardens get slanted shafts that end in a pool of light, with dust drifting down them, in place of Shattered's upright lines
+  (Jose: "look for hdri light and get ideas from it. Diagonal is the way"). From HDRI light: one sun, so every shaft leans the
+  same way; warm and much stronger than what is around it, with a soft edge. At night gardens get the moon's light. It is drawn
+  whatever the setting; Shattered's line for the gardens is redirected (`tools/fork/redirects.txt`). Healing and ghosts keep the
+  upright lines: those are magic, not sun.
 - **Highlights**: light above 1 is tone mapped (`LightField.toneMap`): it keeps rising, more and more slowly, up to 1.6,
   so two torches side by side warm a wall without burning it white. This is what HDR lighting does in 3D games; a 2D
   game has no scene to capture an HDR image from, so bright light with tone mapping is the way to the same look.

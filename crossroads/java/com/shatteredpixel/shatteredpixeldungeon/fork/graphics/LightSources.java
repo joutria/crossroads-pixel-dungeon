@@ -27,6 +27,7 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.graphics;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Fire;
+import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Foliage;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Inferno;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.SacrificialFire;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
@@ -105,7 +106,7 @@ public class LightSources {
 	}
 
 	public static final int TORCH = 0xFFA458, GREEN_FLAME = 0x70FF78, HALLS_FIRE = 0xFF5A28, VEIN = 0x88B8FF,
-			FIRE = 0xFF8434, SUN = 0xFFF2CC, HERO = 0xFFEEDD, SACRIFICE = 0xC070FF, GLOW = 0xC8FF70, RED_PAPER = 0xFF4A38;
+			FIRE = 0xFF8434, SUN = 0xFFF2CC, HERO = 0xFFEEDD, SACRIFICE = 0xC070FF, GLOW = 0xC8FF70, RED_PAPER = 0xFF4A38, MOON = 0xA8C4FF;
 
 	//the floor's own lights; time moves the flames of those that flicker
 	public static void collect( Level level, Hero hero, List<LightField.Light> out, boolean flicker, float time ){
@@ -148,6 +149,10 @@ public class LightSources {
 		if (live(sun) && !DayNight.isNight()) for (int i = 0; i < sun.cur.length && i < level.length(); i++){
 			if (sun.cur[i] > 0) add(level, out, i, 1.6f, SUN, 0.5f, false, time, false);
 		}
+
+		//sunlight in the gardens, and at night the moon's (SunBeams)
+		boolean night = DayNight.isNight();
+		blob(level, out, Foliage.class, 1.6f, night ? MOON : SUN, night ? 0.15f : 0.3f, false, false, time, false);
 
 		//creatures that glow or burn
 		for (Mob m : level.mobs.toArray(new Mob[0])){

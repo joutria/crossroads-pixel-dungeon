@@ -9,7 +9,6 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.BlobEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.FlameParticle;
-import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShaftParticle;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
 import com.shatteredpixel.shatteredpixeldungeon.fork.elements.ForkBlobs;
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.DayNight;
@@ -22,6 +21,7 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.audio.Sample;
 import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.LightSources;
+import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.SunBeams;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
@@ -200,6 +200,7 @@ public class LightSpots {
 		//drawn by fork/graphics/TorchProps as a cold torch on its wall, smoking
 	}
 
+	//its slanted shafts are drawn by fork/graphics/SunBeams; here, the dust in them
 	public static class Sunbeam extends Still {
 
 		private BlobEmitter beam;
@@ -215,7 +216,7 @@ public class LightSpots {
 		public void use( BlobEmitter emitter ) {
 			super.use(emitter);
 			beam = emitter;
-			emitter.pour(ShaftParticle.FACTORY, 0.9f);
+			emitter.pour(SunBeams.Dust.FACTORY, 0.9f);
 			emitter.on = daylight();
 		}
 

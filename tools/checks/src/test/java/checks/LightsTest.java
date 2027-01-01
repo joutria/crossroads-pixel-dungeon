@@ -4,6 +4,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Fire;
+import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Foliage;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Inferno;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.SacrificialFire;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -20,6 +21,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.GraphicsSettings.Q
 import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.LightField;
 import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.LightMap;
 import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.LightSources;
+import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.SunBeams;
 import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.TorchProps;
 import com.shatteredpixel.shatteredpixeldungeon.fork.lantern.RedLanterns;
 import com.shatteredpixel.shatteredpixeldungeon.fork.living.LightSpots;
@@ -380,6 +382,35 @@ public class LightsTest extends Check {
 		LightField field = new LightField(w, h, 2);
 		field.compute(blocking, 0xFFFFFF, 0.5f, lights);
 		Assert.assertEquals("the cell past the corner stays dark", 0.5f, field.level(2 * w + 2), 0.0001f);
+	}
+
+	//Jose: "sunshine still looks weird as vertical lines. Diagonal is the way"
+	@Test
+	public void sunlightComesDownSlanted() throws Exception {
+		Assert.assertTrue("their picture is there", new File(SunBeams.SHEET).exists());
+		Level level = floor(3, 4242);
+		int w = level.width(), middle = w * (level.height() / 2) + w / 2;
+		//a sunbeam is 3x3: one group of shafts, in its middle
+		Blob sun = new LightSpots.Sunbeam();
+		for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) sun.seed(level, middle + x + y * w, 1);
+		Assert.assertEquals(Collections.singletonList(middle), SunBeams.spots(level, sun));
+		//a garden gets several, apart, all on its own cells
+		Blob garden = new Foliage();
+		for (int y = -3; y <= 3; y++) for (int x = -5; x <= 5; x++) garden.seed(level, middle + x + y * w, 1);
+		List<Integer> spots = SunBeams.spots(level, garden);
+		Assert.assertTrue("more than one in a garden: " + spots, spots.size() > 2);
+		for (int a : spots){
+			Assert.assertTrue(garden.cur[a] > 0);
+			for (int b : spots) Assert.assertTrue(a == b || level.distance(a, b) >= 3);
+		}
+		Assert.assertTrue(SunBeams.spots(level, null).isEmpty());
+		//the upright lines are gone from both, in the game as it runs
+		for (String f : new String[]{"../../../build/redirected/java/com/shatteredpixel/shatteredpixeldungeon/actors/blobs/Foliage.java",
+				"../../../../crossroads/java/com/shatteredpixel/shatteredpixeldungeon/fork/living/LightSpots.java"}){
+			String code = new String(Files.readAllBytes(new File(f).toPath()), "UTF-8");
+			Assert.assertFalse(f, code.contains("ShaftParticle.FACTORY"));
+			Assert.assertTrue(f, code.contains("SunBeams.Dust.FACTORY"));
+		}
 	}
 
 	//Shattered's GameScene calls it in one place, under the flames and the fog

@@ -132,6 +132,7 @@ class LightShots {
 				}
 			}
 		}
+		if (Bot.arg.containsKey("sun")) sun(best);
 		if (Bot.arg.containsKey("props")) props(best);
 		Dungeon.observe();
 		GameScene.updateFog();
@@ -139,6 +140,17 @@ class LightShots {
 		if (zoom > 0) Camera.main.zoom(zoom);
 		Camera.main.snapTo(Dungeon.hero.sprite.center());
 		Bot.say("lights: floor " + Dungeon.depth + " hero at " + best + " " + Dungeon.level.getClass().getSimpleName());
+	}
+
+	//sun=1: a sunbeam on the hero's right and a garden on the left, to show the sunlight
+	static void sun( int hero ){
+		int w = Dungeon.level.width();
+		for (int y = -3; y <= 3; y++) for (int x = -7; x <= 7; x++){
+			int c = hero + x + y * w;
+			if (c < 0 || c >= Dungeon.level.length() || Math.abs(c % w - hero % w) != Math.abs(x) || !Dungeon.level.passable[c]) continue;
+			if (x >= 2 && x <= 4 && Math.abs(y) <= 1) GameScene.add(Blob.seed(c, 1, LightSpots.Sunbeam.class));
+			else if (x <= -1) GameScene.add(Blob.seed(c, 1, com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Foliage.class));
+		}
 	}
 
 	//props=1: things that cast shadows around the hero, to show them: a chest and a sleeping rat

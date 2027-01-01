@@ -83,7 +83,7 @@ public class TorchProps extends Group {
 		add(cold, false);
 	}
 
-	private static long signature( Blob b ){
+	static long signature( Blob b ){
 		if (b == null || b.cur == null) return 0;
 		long s = 1;
 		for (int i = 0; i < b.cur.length; i++) if (b.cur[i] > 0) s = s * 131 + i;

@@ -31,6 +31,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.LightMap;
+import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.SunBeams;
 import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.TorchProps;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.WellWater;
@@ -134,13 +135,14 @@ public class ForkUi {
 		return marks;
 	}
 
-	//GameScene.create: the fork's torches, and light over the floor, creatures and walls, under flames and the fog (fork/graphics)
+	//GameScene.create: the fork's torches, sunlight, and light over the floor, creatures and walls, under flames and the fog (fork/graphics)
 	public static Group lights(){
 		Group g = new Group();
 		TorchProps torches = new TorchProps(Dungeon.level);
 		g.add(torches);
 		g.add(new LightMap(Dungeon.level));
 		g.add(torches.flames);
+		g.add(new SunBeams(Dungeon.level));
 		return g;
 	}
 

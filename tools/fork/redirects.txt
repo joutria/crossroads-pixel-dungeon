@@ -17,6 +17,7 @@
 # The classes OURS names (an import line each): the build adds the import, on the line of the package, to the files that need it.
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi
+import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.SunBeams
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.ForkStatsTab
 import com.shatteredpixel.shatteredpixeldungeon.fork.ui.HoldSelector
 import com.shatteredpixel.shatteredpixeldungeon.fork.journal.NotesView
@@ -118,3 +119,6 @@ in actors/hero/Hero.java: GLog.p( Messages.get(this, "new_level") );  =>  GLog.p
 
 # Saving happens on the screen's thread while the turns may still begin or end an effect: save a copy of the list (SaveWhileTurnsRunTest)
 in actors/Char.java: bundle.put( BUFFS, buffs );  =>  bundle.put( BUFFS, buffs() );
+
+# Sunlight in the gardens comes down slanted (fork/graphics/SunBeams draws its shafts): Shattered's upright lines become the dust in them
+in actors/blobs/Foliage.java: emitter.start( ShaftParticle.FACTORY, 0.9f, 0 );  =>  emitter.start( SunBeams.Dust.FACTORY, 0.9f, 0 );

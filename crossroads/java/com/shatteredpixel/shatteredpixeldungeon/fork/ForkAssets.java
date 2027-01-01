@@ -34,7 +34,7 @@ public class ForkAssets {
 		public static final String FORK_NECROMANCER = "splashes/painted_necromancer.jpg";
 		public static final String FORK_ELF = "splashes/painted_elf.jpg";
 		public static final String FORK_GNOLL = "splashes/painted_gnoll.jpg";
-		public static final String FORK_DOCTOR = "splashes/fork_doctor.png";
+		public static final String FORK_DOCTOR = "splashes/painted_doctor.jpg";
 		public static final String FORK_HIGH_PRIEST = "splashes/fork_high_priest.png";
 		public static final String FORK_CONJURER = "splashes/fork_conjurer.png";
 		public static final String FORK_RAT_KING = "splashes/fork_rat_king.png";

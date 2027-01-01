@@ -12,6 +12,7 @@ Regenerate (Python 3 + Pillow), from the repository root:
 
 Since v2.7.25 (Dec 27) the Sorceress, Exile, Necromancer, Elf and Gnoll use painted pictures from Jose's concepts instead
 (splashes/painted_*.jpg, made by tools/art/concepts/concepts.py); their scenes here are kept but no longer shown.
+The Doctor does too since v2.9.1 (Jan 1).
 
 Rules the scenes follow, so phones held upright still show the hero:
 - A portrait phone shows only the middle of the picture (about x 50-111) and the buttons cover

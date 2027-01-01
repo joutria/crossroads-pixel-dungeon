@@ -345,6 +345,9 @@ public class Bot extends CrossroadsGame { //the game as the launchers start it, 
 	}
 
 	void newGame(){
+		//held there: automatic comes down on a machine without a graphics card, and the run would stop trying it
+		if (arg.containsKey("graphics")) com.shatteredpixel.shatteredpixeldungeon.fork.graphics.GraphicsSettings.quality(
+				com.shatteredpixel.shatteredpixeldungeon.fork.graphics.GraphicsSettings.Quality.valueOf(arg.get("graphics")));
 		games++;
 		HeroClass[] classes = HeroClass.values();
 		int hc = Integer.parseInt(arg.getOrDefault("hero", "-1"));

@@ -55,6 +55,7 @@ tools/bot/play.sh /tmp/bot mode=play lang=es w=720 h=1280 scale=5 minutes=10 see
 
 `w`, `h` and `scale` set the screen: 720x1280 at scale 5 is 144x256 game pixels, a common 16:9 phone; 675x1200 at
 scale 5 is 135x240, a small one. `features=all|default|none` sets the switches, `hero=N` the class.
+`graphics=HIGH|LOW|OFF` holds the graphics setting: automatic comes down by itself on a machine without a graphics card.
 The output folder has `errors.txt`, `layout.txt`, `summary.txt`, `log.txt` and pictures of each new window in `shots/`.
 
 `locks=1` also watches the order in which the game's threads take locks (`locks/`). The enemies and the screen run in two

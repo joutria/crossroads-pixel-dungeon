@@ -201,26 +201,109 @@ public class DevourerTest extends Check {
 		Assert.assertEquals("a glutton holds fewer", 3, belly.active().size());
 	}
 
+	//by itself, when a blow leaves it weak enough; then the stomach rests
 	@Test
-	public void gluttonSwallows() throws Exception {
+	public void gluttonSwallowsByItself() throws Exception {
 		hero.subClass = HeroSubClass.GLUTTON;
 		hero.rest(false);
 		Arena.untilHero(null);
 		Swallow s = Skills.get(hero, Swallow.class);
 		Assert.assertNotNull("the glutton can't swallow", s);
+		Assert.assertEquals("it has a button", Skill.Kind.PASSIVE, s.kind());
 		Brute brute = Arena.put(new Brute(), Arena.at(1, 0));
-		Assert.assertFalse("a healthy brute went down", s.swallow(hero, brute.pos));
+		blow(brute);
+		Assert.assertTrue("a healthy brute went down", brute.isAlive());
 		Assert.assertEquals("it was spent for nothing", 0, s.rest());
 		brute.HP = brute.HT / 5;
-		Assert.assertTrue(s.swallow(hero, brute.pos));
+		blow(brute);
 		Assert.assertFalse(Dungeon.level.mobs.contains(brute));
 		Assert.assertEquals("it wasn't eaten", 1, belly.meals(Trait.BRUTE));
 		Assert.assertEquals(2, hero.buff(Belly.Bulk.class).size());
-		Assert.assertTrue(s.rest() > 0);
+		Assert.assertTrue("no rest", s.rest() > 0);
+		Brute second = Arena.put(new Brute(), Arena.at(0, 1));
+		second.HP = second.HT / 5;
+		blow(second);
+		Assert.assertTrue("it swallowed while resting", second.isAlive());
+
+		newRun();
+		hero.subClass = HeroSubClass.GLUTTON;
+		hero.rest(false);
 		Arena.untilHero(null);
-		Goo goo = Arena.put(new Goo(), Arena.at(1, 0));
-		goo.HP = 1;
-		Assert.assertFalse("a boss fits", new Swallow().swallow(hero, goo.pos));
+		for (Mob m : new Mob[]{ new Goo(), new Spinner() }){
+			Arena.put(m, Arena.at(1, 0));
+			m.HP = Math.max(1, m.HT / 6);
+			blow(m);
+			Assert.assertTrue(m + " was swallowed", m.isAlive());
+			Dungeon.level.mobs.remove(m);
+			com.shatteredpixel.shatteredpixeldungeon.actors.Actor.remove(m);
+		}
+	}
+
+	//what a landed blow sets off, without its damage, and the turn after it
+	private void blow( Mob mob ) throws Exception {
+		com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.Traits.attack(belly, hero, mob, 0);
+		hero.rest(false);
+		Arena.untilHero(null);
+	}
+
+	@Test
+	public void onlyBossesGiveAbilitiesToPress() throws Exception {
+		for (HeroSubClass sub : new HeroSubClass[]{ HeroSubClass.CHIMERA, HeroSubClass.GLUTTON }){
+			newRun();
+			hero.subClass = sub;
+			for (Trait t : Trait.values()) for (int i = 0; i < 7; i++) learn(t);
+			hero.rest(false);
+			Arena.untilHero(null);
+			for (Skill s : Skills.of(hero)){
+				if (s instanceof Belly.Look || s instanceof BossPower) continue; //the list of traits, and the bosses'
+				Assert.assertEquals(sub + ": " + s.getClass(), Skill.Kind.PASSIVE, s.kind());
+			}
+		}
+	}
+
+	private void learn( Trait t ) throws Exception {
+		java.lang.reflect.Field f = Belly.class.getDeclaredField("meals");
+		f.setAccessible(true);
+		@SuppressWarnings("unchecked") java.util.Map<Trait, Integer> meals = (java.util.Map<Trait, Integer>) f.get(belly);
+		meals.merge(t, 1, Integer::sum);
+		if (!belly.active().contains(t)) belly.take(t);
+	}
+
+	//farther with each rank; only steps, only out of sight
+	@Test
+	public void gnollHearing() throws Exception {
+		int[] ranges = { 0, 5, 8, 12 };
+		int meals = 0;
+		for (int rank = 0; rank <= 3; rank++){
+			while (rank > 0 && meals < Trait.MEALS[rank - 1]){ learn(Trait.GNOLL); meals++; }
+			Assert.assertEquals(ranges[rank], belly.value(Trait.GNOLL));
+		}
+		belly.letGo(Trait.GNOLL);
+		Assert.assertEquals("no trait, no hearing", 0, steps(new Rat(), 4, true));
+		belly.take(Trait.GNOLL);
+		Assert.assertEquals("steps close by", 1, steps(new Rat(), 4, true));
+		Assert.assertEquals("one in sight", 0, steps(new Rat(), 4, false));
+		Assert.assertEquals("a bat makes no steps", 0, steps(new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Bat(), 4, true));
+	}
+
+	//it walks one cell, in the dark or in view
+	private int steps( Mob mob, int far, boolean dark ) throws Exception {
+		Arena.put(mob, Arena.at(far, 0));
+		mob.state = mob.PASSIVE;
+		belly.act();
+		mob.pos = Arena.at(far, 1);
+		java.util.Arrays.fill(Dungeon.level.heroFOV, !dark);
+		belly.act();
+		int heard = belly.hearing.steps().size();
+		Dungeon.level.mobs.remove(mob);
+		com.shatteredpixel.shatteredpixeldungeon.actors.Actor.remove(mob);
+		return heard;
+	}
+
+	@Test
+	public void theTextAtARankHasOneNumber(){
+		for (Trait t : Trait.values()) for (int r = 1; r <= 3; r++) Assert.assertFalse(t + ": " + t.desc(r), t.desc(r).matches("(?s).*\\d%?/\\d.*"));
+		assertTrue(Trait.SPIDER.desc(2).contains("25%") && !Trait.SPIDER.desc(2).contains("15%"));
 	}
 
 	@Test

@@ -30,6 +30,8 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 
 import java.util.HashMap;
 import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * What the Devourer takes from each family of creatures. Related species feed the same trait, each species gives its
@@ -39,7 +41,7 @@ public enum Trait {
 
 	RAT      ( 4, 7, 10,   "Rat" ),
 	SNAKE    ( 8, 14, 20,  "Snake" ),
-	GNOLL    ( 6, 12, 18,  "Gnoll GnollGuard GnollSapper GnollGeomancer FrostKobold" ),
+	GNOLL    ( 5, 8, 12,   "Gnoll GnollGuard GnollSapper GnollGeomancer FrostKobold" ),
 	CRAB     ( 1, 2, 3,    "Crab HermitCrab" ),
 	SWARM    ( 10, 18, 26, "Swarm Bee" ),
 	SLIME    ( 30, 25, 20, "Slime MudSlug RockSnail DeepSnail BurrowWorm GlowWorm" ),
@@ -124,6 +126,16 @@ public enum Trait {
 	public String desc(){
 		return Messages.get(Belly.class, key() + "_desc");
 	}
+
+	/** What it does at one rank only: of "_15%/25%/35%_", the number that counts. */
+	public String desc( int rank ){
+		Matcher m = THREE.matcher(desc());
+		StringBuffer txt = new StringBuffer();
+		while (m.find()) m.appendReplacement(txt, Matcher.quoteReplacement("_" + m.group(Math.max(1, rank)) + m.group(4) + "_"));
+		return m.appendTail(txt).toString();
+	}
+
+	private static final Pattern THREE = Pattern.compile("_(\\d+%?)/(\\d+%?)/(\\d+%?)([^_]*)_");
 
 	/** Pairs that make something new inside a Chimera. */
 	public enum Blend {

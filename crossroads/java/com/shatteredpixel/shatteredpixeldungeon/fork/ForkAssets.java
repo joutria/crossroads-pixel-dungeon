@@ -39,6 +39,7 @@ public class ForkAssets {
 		public static final String FORK_CONJURER = "splashes/fork_conjurer.png";
 		public static final String FORK_RAT_KING = "splashes/fork_rat_king.png";
 		public static final String FORK_TIME_SHIFTER = "splashes/fork_time_shifter.png";
+		public static final String FORK_DEVOURER = "splashes/fork_devourer.png";
 	}
 
 	//the borrowed classes' sprites: Darkest PD, Remixed, Summoning and Rat King PD art, and the Time Shifter
@@ -53,6 +54,7 @@ public class ForkAssets {
 		public static final String FORK_CONJURER = "custom/mods/cls_conjurer.png";
 		public static final String FORK_RAT_KING = "custom/mods/cls_rat_king.png";
 		public static final String FORK_TIME_SHIFTER = "custom/time_shifter.png";
+		public static final String FORK_DEVOURER = "custom/devourer.png";
 	}
 
 	public static class Custom {

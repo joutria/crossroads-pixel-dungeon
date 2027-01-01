@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.skills;
 
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -32,10 +33,13 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ItemButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
+import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollPane;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.shatteredpixel.shatteredpixeldungeon.windows.IconTitle;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndUseItem;
 import com.watabou.noosa.ColorBlock;
+import com.watabou.noosa.audio.Sample;
+import com.watabou.noosa.ui.Component;
 
 import java.util.ArrayList;
 
@@ -51,6 +55,8 @@ public class WndSkills extends Window {
 
 	private final int width = PixelScene.landscape() ? WIDTH_L : WIDTH_P;
 
+	private Component content = new Component();
+
 	public WndSkills(){
 		super();
 
@@ -58,7 +64,50 @@ public class WndSkills extends Window {
 		title.setRect(0, 0, width, 0);
 		add(title);
 
-		float y = title.bottom() + GAP;
+		float top = title.bottom() + GAP, tallest = PixelScene.uiCamera.height * 0.85f;
+		float end = fill(top);
+		if (end <= tallest){
+			add(content);
+			resize(width, (int) Math.ceil(end));
+			return;
+		}
+
+		//somebody who knows that many needs to scroll. The pane takes every touch, so it presses the buttons itself
+		content.destroy();
+		content = new Component();
+		taps.clear();
+		content.setSize(width, fill(0));
+		resize(width, (int) tallest);
+		ScrollPane pane = new ScrollPane(content){
+			@Override
+			public void onClick( float x, float y ){
+				for (Tap t : taps){
+					if (t.button.inside(x, y)){
+						Sample.INSTANCE.play(Assets.Sounds.CLICK);
+						t.press.run();
+						return;
+					}
+				}
+			}
+		};
+		add(pane);
+		pane.setRect(0, top, width, (int) tallest - top);
+	}
+
+	private static class Tap {
+		final Component button;
+		final Runnable press;
+
+		Tap( Component button, Runnable press ){
+			this.button = button;
+			this.press = press;
+		}
+	}
+
+	private final ArrayList<Tap> taps = new ArrayList<>();
+
+	//returns where it ends
+	private float fill( float y ){
 		for (Skill.Kind kind : Skill.Kind.values()){
 			ArrayList<Skill> some = new ArrayList<>();
 			for (Skill s : Skills.of(Dungeon.hero)) if (s.kind() == kind) some.add(s);
@@ -66,8 +115,7 @@ public class WndSkills extends Window {
 			y = header(kind, y + GAP);
 			for (Skill s : some) y = row(s, y) + GAP;
 		}
-
-		resize(width, (int) Math.ceil(y - GAP));
+		return y - GAP;
 	}
 
 	private float header( Skill.Kind kind, float y ){
@@ -76,10 +124,10 @@ public class WndSkills extends Window {
 		text.maxWidth(width);
 		text.setPos(0, y);
 		PixelScene.align(text);
-		add(text);
+		content.add(text);
 		ColorBlock line = new ColorBlock(width, 1, 0xFF222222);
 		line.y = text.bottom() + 1;
-		add(line);
+		content.add(line);
 		return line.y + 1 + GAP;
 	}
 
@@ -89,7 +137,7 @@ public class WndSkills extends Window {
 
 		RenderedTextBlock name = PixelScene.renderTextBlock(Messages.titleCase(skill.name()), 7);
 		name.maxWidth((int) room);
-		add(name);
+		content.add(name);
 
 		String how = skill.state();
 		int slot = Dungeon.quickslot.getSlot(skill);
@@ -97,7 +145,7 @@ public class WndSkills extends Window {
 		RenderedTextBlock state = PixelScene.renderTextBlock(how, 6);
 		state.maxWidth((int) room);
 		state.hardlight(skill.kind() == Skill.Kind.TOGGLE && skill.isOn() ? 0x44FF44 : !button || skill.ready() ? 0xCCCCCC : 0x999999);
-		add(state);
+		content.add(state);
 
 		float text = name.height() + GAP + state.height();
 		float height = Math.max(ROW, text);
@@ -109,27 +157,37 @@ public class WndSkills extends Window {
 		ItemButton icon = new ItemButton(){
 			@Override
 			protected void onClick(){
-				if (alive()) GameScene.show(new WndUseItem(WndSkills.this, skill));
+				look(skill);
 			}
 		};
 		icon.item(skill);
 		icon.setRect(0, y + (height - ROW) / 2f, ROW, ROW);
-		add(icon);
+		content.add(icon);
+		taps.add(new Tap(icon, () -> look(skill)));
 
 		if (button){
 			RedButton use = new RedButton(Messages.get(WndSkills.class, skill.kind() == Skill.Kind.ACTIVE ? "use" : skill.isOn() ? "off" : "on"), 7){
 				@Override
 				protected void onClick(){
-					hide();
-					if (alive()) skill.execute(Dungeon.hero, Skill.AC_USE);
+					press(skill);
 				}
 			};
 			//it is only dimmed: pressing it says what is missing
 			if (!skill.ready()) use.textColor(0x888888);
 			use.setRect(width - BTN, icon.top(), BTN, ROW);
-			add(use);
+			content.add(use);
+			taps.add(new Tap(use, () -> press(skill)));
 		}
 		return y + height;
+	}
+
+	private void look( Skill skill ){
+		if (alive()) GameScene.show(new WndUseItem(this, skill));
+	}
+
+	private void press( Skill skill ){
+		hide();
+		if (alive()) skill.execute(Dungeon.hero, Skill.AC_USE);
 	}
 
 	private static boolean alive(){

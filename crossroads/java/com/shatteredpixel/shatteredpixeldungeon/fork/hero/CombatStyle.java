@@ -93,7 +93,8 @@ public class CombatStyle extends Buff {
 		SURGICAL  ( HeroClass.DOCTOR,      12, HeroIcon.CUST + 36 ),
 		DAZZLE    ( HeroClass.HIGH_PRIEST, 15, HeroIcon.CUST + 39 ),
 		COMMAND   ( HeroClass.CONJURER,    15, HeroIcon.CUST + 43 ),
-		SECOND    ( HeroClass.TIME_SHIFTER, 10, HeroIcon.CUST + 48 );
+		SECOND    ( HeroClass.TIME_SHIFTER, 10, HeroIcon.CUST + 48 ),
+		BITE      ( HeroClass.DEVOURER,    12, HeroIcon.CUST + 54 );
 
 		public final HeroClass cls;
 		public final int recharge; //in turns
@@ -450,6 +451,16 @@ public class CombatStyle extends Buff {
 				if (hit){
 					state.used();
 					Hours.of(hero).stealSecond();
+				}
+				return hit;
+
+			case BITE:
+				hit = hero.attack(enemy, LIGHT_POWER, 0, 1f);
+				if (hit){
+					state.used();
+					heal(hero, 2 + hero.lvl/3);
+					Buff.affect(hero, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hunger.class).affectHunger(8f);
+					Sample.INSTANCE.play(Assets.Sounds.EAT);
 				}
 				return hit;
 

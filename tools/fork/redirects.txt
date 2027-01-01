@@ -112,3 +112,6 @@ in windows/WndRanking.java: Trinket trinket = stuff.getItem(Trinket.class);  => 
 
 # Mission characters have no spriteClass, as their look changes with the mission: the attack button asks them for their own drawing
 in ui/AttackIndicator.java: sprite = Reflection.newInstance(lastTarget.spriteClass);  =>  sprite = lastTarget.spriteClass == null ? lastTarget.sprite() : Reflection.newInstance(lastTarget.spriteClass);
+
+# A Devourer gains less health per level than the message says (ForkHooks.levelUp)
+in actors/hero/Hero.java: GLog.p( Messages.get(this, "new_level") );  =>  GLog.p( ForkHooks.levelUp(this) );

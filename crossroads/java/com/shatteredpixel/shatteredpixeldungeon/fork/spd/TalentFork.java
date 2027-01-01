@@ -77,6 +77,9 @@ public class TalentFork {
 			case TIME_SHIFTER:
 				Collections.addAll(tierTalents, TIME_BITE, TIME_APPRAISER, TIME_SHRAPNEL, TIME_HEAD_START);
 				break;
+			case DEVOURER:
+				Collections.addAll(tierTalents, DEV_IRON_GUT, DEV_NOSE, DEV_SNACK, DEV_EMPTY);
+				break;
 			case RAT_KING:
 				Collections.addAll(tierTalents, ROYAL_MEAL, ROYAL_INTUITION, ROYAL_TEMPER, ROYAL_BARRIER);
 				break;
@@ -115,6 +118,9 @@ public class TalentFork {
 			case TIME_SHIFTER:
 				Collections.addAll(tierTalents, TIME_LONG_LUNCH, TIME_GOOD_STEEL, TIME_SECOND_WIND, TIME_BACKSTEP, TIME_LOUD_TOCK);
 				break;
+			case DEVOURER:
+				Collections.addAll(tierTalents, DEV_LEFTOVERS, DEV_GULP, DEV_TASTER, DEV_JAWS, DEV_PREDATOR);
+				break;
 			case RAT_KING:
 				Collections.addAll(tierTalents, ROYAL_BANQUET, ROYAL_BREW, ROYAL_TREASURE, ROYAL_SENSES, ROYAL_ARMS);
 				break;
@@ -152,6 +158,9 @@ public class TalentFork {
 				break;
 			case TIME_SHIFTER:
 				Collections.addAll(tierTalents, TIME_THIRTEENTH, TIME_HEIRLOOM);
+				break;
+			case DEVOURER:
+				Collections.addAll(tierTalents, DEV_LEGACY, DEV_PALATE);
 				break;
 			case RAT_KING:
 				Collections.addAll(tierTalents, ROYAL_MIGHT, ROYAL_REACH);
@@ -229,6 +238,12 @@ public class TalentFork {
 				break;
 			case SWIFTHAND:
 				Collections.addAll(tierTalents, TIME_OVERWOUND, TIME_JUGGLER, TIME_DOUBLE_TOCK);
+				break;
+			case CHIMERA:
+				Collections.addAll(tierTalents, CHIM_BLEND, CHIM_INSTINCT, CHIM_ADAPT);
+				break;
+			case GLUTTON:
+				Collections.addAll(tierTalents, GLUT_MAW, GLUT_BULK, GLUT_ACID);
 				break;
 			case KING:
 				Collections.addAll(tierTalents, CROWN_FIRST, CROWN_SECOND, CROWN_THIRD);

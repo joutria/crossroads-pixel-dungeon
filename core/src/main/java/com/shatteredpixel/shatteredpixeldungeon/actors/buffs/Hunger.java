@@ -128,7 +128,7 @@ public class Hunger extends Buff implements Hero.Doom {
 	}
 
 	public void satisfy( float energy ) {
-		ForkHooks.ateFood( target, energy ); //fork: eating lowers pressure
+		energy = ForkHooks.ateFood( target, energy ); //fork: eating lowers pressure, the Devourer gets less
 		affectHunger( energy, false );
 	}
 

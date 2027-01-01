@@ -105,7 +105,8 @@ public enum HeroClass {
 	HIGH_PRIEST( HeroSubClass.EXORCIST, HeroSubClass.ORACLE ),
 	CONJURER( HeroSubClass.REAVER, HeroSubClass.OCCULTIST ),
 	RAT_KING( HeroSubClass.KING ),
-	TIME_SHIFTER( HeroSubClass.TIMEBINDER, HeroSubClass.SWIFTHAND ); //fork/classes/time
+	TIME_SHIFTER( HeroSubClass.TIMEBINDER, HeroSubClass.SWIFTHAND ), //fork/classes/time
+	DEVOURER( HeroSubClass.CHIMERA, HeroSubClass.GLUTTON ); //fork/classes/devour
 
 	private HeroSubClass[] subClasses;
 

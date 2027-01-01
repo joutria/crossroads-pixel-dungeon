@@ -57,6 +57,8 @@ public class HeroClassFork {
 				return ForkAssets.Sprites.FORK_RAT_KING;
 			case TIME_SHIFTER:
 				return ForkAssets.Sprites.FORK_TIME_SHIFTER;
+			case DEVOURER:
+				return ForkAssets.Sprites.FORK_DEVOURER;
 			default:
 				return null;
 		}
@@ -86,6 +88,8 @@ public class HeroClassFork {
 				return ForkAssets.Splashes.FORK_RAT_KING;
 			case TIME_SHIFTER:
 				return ForkAssets.Splashes.FORK_TIME_SHIFTER;
+			case DEVOURER:
+				return ForkAssets.Splashes.FORK_DEVOURER;
 			default:
 				return null;
 		}

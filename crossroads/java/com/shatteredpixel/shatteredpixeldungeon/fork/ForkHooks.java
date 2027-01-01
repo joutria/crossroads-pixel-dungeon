@@ -65,6 +65,8 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.allies.PetFlight;
 import com.shatteredpixel.shatteredpixeldungeon.fork.badges.BadgeSky;
 import com.shatteredpixel.shatteredpixeldungeon.fork.badges.ForkBadges;
 import com.shatteredpixel.shatteredpixeldungeon.fork.classes.ForkClasses;
+import com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.Belly;
+import com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.Remains;
 import com.shatteredpixel.shatteredpixeldungeon.fork.classes.ThirdSubs;
 import com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModClasses;
 import com.shatteredpixel.shatteredpixeldungeon.fork.classes.time.Decay;
@@ -271,6 +273,7 @@ public class ForkHooks {
 
 	//Hero.actPickUp, before the item is picked up: returns what is picked up instead (the Midas set turns food to gold)
 	public static Item pickingUp( Hero hero, Heap heap, Item item ){
+		if (item instanceof Remains) return ((Remains) item).bite(hero);
 		return MidasSet.pickingUp(hero, heap, item);
 	}
 
@@ -462,12 +465,14 @@ public class ForkHooks {
 	}
 
 	//Hunger.satisfy: eating calms you down
-	public static void ateFood( Char ch, float energy ){
+	//returns what the food fills: half for the Devourer, who needs fresher things
+	public static float ateFood( Char ch, float energy ){
 		if (ch instanceof Hero && energy > 0) ForkClasses.ate((Hero) ch);
 		if (ch instanceof Hero && energy > 0) Keepsake.ate();
 		Pressure p = ch.buff(Pressure.class);
 		if (p != null && energy > 0) p.add(-Math.min(20f, energy / 15f));
 		if (ch instanceof Hero && energy > 0) Oaths.ate();
+		return Belly.is(ch) && energy > 0 ? energy * Belly.PLAIN_FOOD : energy;
 	}
 
 	//Mob.die, before anything else
@@ -864,11 +869,18 @@ public class ForkHooks {
 		return Messages.get(WaterOfTransmutation.class, "desc");
 	}
 
+	//Hero.earnExp, through tools/fork/redirects.txt: the message of a new level, with the health this hero gains
+	public static String levelUp( Hero hero ){
+		String text = Messages.get(Hero.class, "new_level");
+		return Belly.is(hero) ? text.replace("5", Integer.toString(5 - Belly.LOST_PER_LEVEL)) : text;
+	}
+
 	//Hero.updateHT: fame, the emerald Dongfus and health given to the trinket forge
 	public static float healthMulti( Hero hero, float multi ){
 		multi *= Fame.healthMulti(hero);
 		multi *= Nods.healthMulti(hero);
 		multi *= TrinketForge.healthMulti(hero);
+		multi *= Belly.healthMulti(hero);
 		return multi;
 	}
 
@@ -904,6 +916,7 @@ public class ForkHooks {
 	public static float hungerDelay( Hero hero, float delay ){
 		delay /= Living.hungerMulti();
 		delay /= Burden.hungerMulti(hero);
+		if (Belly.is(hero)) delay /= Belly.HUNGER_SPEED;
 		return delay;
 	}
 

@@ -484,6 +484,20 @@ com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.Starfall
 com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.WindStep$ChainTracker
 com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.WindStep$Tailwind
 com.shatteredpixel.shatteredpixeldungeon.fork.classes.abilities.WindStep
+com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.Belly$Adapted
+com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.Belly$Bulk
+com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.Belly$Look
+com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.Belly
+com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.BossPower
+com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.DevourAbilities$DevourAbility
+com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.DevourAbilities$FeedingFrenzy
+com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.DevourAbilities$Frenzy
+com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.DevourAbilities$LongTongue
+com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.DevourAbilities$Spew
+com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.Remains$Bite
+com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.Remains
+com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.Swallow
+com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour.Traits$Robbed
 com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.BoneSaw
 com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ConjurerAbilities$GreatCall
 com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ConjurerAbilities$Sacrifice
@@ -498,6 +512,7 @@ com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.GnollAbilities$BloodR
 com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.GnollAbilities$PackHowl
 com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.GnollAbilities$Rite
 com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModArmors$ConjurerArmor
+com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModArmors$DevourerArmor
 com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModArmors$DoctorArmor
 com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModArmors$GnollArmor
 com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModArmors$HighPriestArmor
@@ -509,6 +524,7 @@ com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModRemains$BrokenHorn
 com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModRemains$ChippedCrown
 com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModRemains$DimRelic
 com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModRemains$EmptyVial
+com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModRemains$GnawedBone
 com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModRemains$StoppedWatch
 com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModRemains$TornPages
 com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.PilgrimStaff

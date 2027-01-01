@@ -137,10 +137,11 @@ class Canvas:
 def avatar(name):
     order = {'warrior': (0, 0), 'mage': (0, 1), 'rogue': (0, 2), 'huntress': (0, 3), 'duelist': (0, 4), 'cleric': (0, 5),
              'sorceress': (1, 0), 'exile': (1, 1), 'necromancer': (1, 2), 'elf': (1, 3), 'gnoll': (1, 4),
-             'doctor': (1, 5), 'high_priest': (1, 6), 'conjurer': (1, 7), 'rat_king': (1, 8), 'time_shifter': (1, 9)}
+             'doctor': (1, 5), 'high_priest': (1, 6), 'conjurer': (1, 7), 'rat_king': (1, 8), 'time_shifter': (1, 9), 'devourer': (1, 10)}
     row, i = order[name]
     sheet = Image.open(AV + ('sprites/avatars.png' if row == 0 else 'custom/avatars_fork.png')).convert('RGBA')
-    return sheet.crop((i * 24, 0, i * 24 + 24, 32))
+    x, y = i % 10 * 24, i // 10 * 32
+    return sheet.crop((x, y, x + 24, y + 32))
 
 
 def stars(cv, y1, seed, n=46, cols=('#cfd6ff', '#8f98c9', '#ffffff')):

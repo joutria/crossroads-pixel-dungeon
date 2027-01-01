@@ -3,7 +3,7 @@
 # == new, == changes, == fixes or == v1.8.1   starts a section of that version, small updates (v1.8.1) go first
 # ICON or ITEM name | título | texto | title | text      is one change
 
-= v2.8 | 2026-12-29 | Faroles y desafíos | Lanterns and challenges
+= v2.8 | 2027-01-01 | Faroles y desafíos | Lanterns and challenges
 == new
 ITEM LANTERN_RED | La Noche de los Faroles | Una expedición de Año Nuevo Lunar con partida propia: Nian ha apagado la calle de los faroles y ha encerrado a los doce animales del calendario. Elígela en el engranaje de la pantalla de héroes. Abierta para todos del 2 al 20 de febrero de 2027, y el resto del año desde que vences al jefe de las alcantarillas. | Lantern Night | A Lunar New Year expedition with a run of its own: Nian has blown out the lantern street and shut the twelve animals of the calendar away. Choose it from the gear on the hero screen. Open to everybody from February 2 to 20, 2027, and the rest of the year once you have beaten the sewers' boss.
 ITEM LANTERN_PAPER | Mecánicas nuevas | Solo en este evento: la oscuridad y el farol de papel, sobres rojos con bendiciones, un animal que camina contigo, la cocina y una regla distinta cada año. | New mechanics | Only in this event: the dark and the paper lantern, red envelopes with blessings, an animal that walks with you, cooking, and a rule that changes every year.

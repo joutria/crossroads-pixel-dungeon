@@ -1,0 +1,8 @@
+// Checks and play bot on GitHub: the libraries of Maven Central are downloaded from Google's mirror of it.
+// Central answers "too many requests" (HTTP 429) to GitHub's shared machines: on Dec 29 2026 it refused the bot's build
+// three tries in a row (PR 165). Same files, same versions. Only for checks: the APK's builds go on using Central itself.
+// Used with (the path must be absolute): ./gradlew -I "$PWD/tools/ci/maven-mirror.gradle" ...
+def m='https://maven-central.storage-download.googleapis.com/maven2/'
+def fix={ r -> r.all{ if(it instanceof MavenArtifactRepository && it.url.toString().contains('repo.maven.apache.org')) it.setUrl(m) } }
+settingsEvaluated{ s-> fix(s.pluginManagement.repositories); fix(s.dependencyResolutionManagement.repositories) }
+allprojects{ fix(buildscript.repositories); fix(repositories) }

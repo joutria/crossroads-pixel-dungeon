@@ -931,7 +931,7 @@ public abstract class Mob extends Char {
 	public boolean surprisedBy( Char enemy, boolean attacking ){
 		return enemy == Dungeon.hero
 				&& (enemy.invisible > 0 || ForkHooks.surprise() /*fork: killer eye*/ || !enemySeen || (fieldOfView != null && fieldOfView.length == Dungeon.level.length() && !fieldOfView[enemy.pos]))
-				&& (!attacking || enemy.canSurpriseAttack());
+				&& (!attacking || enemy.canSurpriseAttack()) && ForkHooks.surpriseAllowed(); //fork: more challenges
 	}
 
 	//whether the hero should interact with the mob (true) or attack it (false)

@@ -72,6 +72,7 @@ public class WndWorkshop extends WndOptions {
 	protected void onSelect( int index ){
 		Workshop.picked = index == 0 ? Workshop.EXPEDITION : index == 1 ? Workshop.KRAMPUS_NIGHT : Workshop.NOT;
 		Rush.picked = false; //whatever was chosen here, a boss rush chosen before and still waiting for a hero is off
+		com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.picked = com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.NOT; //and so is Lantern Night
 		after.run();
 		//going is going: the run starts now, or the player is told to pick a hero first
 		if (Workshop.picked != Workshop.NOT) com.shatteredpixel.shatteredpixeldungeon.fork.ui.NewRun.start();

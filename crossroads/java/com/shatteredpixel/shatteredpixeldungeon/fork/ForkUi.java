@@ -144,7 +144,7 @@ public class ForkUi {
 
 	//GameScene: not in the dungeon yet
 	public static boolean beforeDungeon(){
-		return Farewell.in() || Workshop.in();
+		return Farewell.in() || Workshop.in() || com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.in();
 	}
 
 	//GameScene.examineObject: ally orders
@@ -448,6 +448,10 @@ public class ForkUi {
 			Workshop.showGoals();
 			return true;
 		}
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.in()){
+			com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.showGoals();
+			return true;
+		}
 		if (!RouteMap.on() || ForkHooks.ownStart()) return false;
 		GameScene.show(new WndRouteMap());
 		return true;
@@ -674,6 +678,14 @@ public class ForkUi {
 			StyledButton workshop = new WndWorkshop.Button();
 			options.add(workshop);
 			buttons.add(workshop);
+		}
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.on()){
+			StyledButton lantern = new com.shatteredpixel.shatteredpixeldungeon.fork.lantern.WndLanternNight.Button();
+			options.add(lantern);
+			buttons.add(lantern);
+		}
+		//the looks those two unlock
+		if (Workshop.on() || com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.on()){
 			StyledButton skins = new WndSkins.Button();
 			options.add(skins);
 			buttons.add(skins);
@@ -803,5 +815,28 @@ public class ForkUi {
 		}
 		splash.x = (camera.width - splash.width())/2f;
 		splash.y = (camera.height - splash.height())/2f;
+	}
+
+	//---- challenges beyond Shattered's nine (fork/challenges) ----
+
+	//WndChallenges, under Shattered's nine: a button to ours, the chosen ones for a new run or the run's own
+	public static float moreChallenges( com.shatteredpixel.shatteredpixeldungeon.ui.Window wnd, boolean editable, float pos ){
+		return com.shatteredpixel.shatteredpixeldungeon.fork.challenges.WndMoreChallenges.addButton(wnd, editable, pos);
+	}
+
+	//HeroSelectScene: the challenge button and the options gear light up for ours too
+	public static boolean challengesChosen(){
+		return com.shatteredpixel.shatteredpixeldungeon.SPDSettings.challenges() != 0
+				|| !com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.chosen().isEmpty();
+	}
+
+	//GameScene.create, right after the menu: the speedrun clock under it
+	public static void addRunClock( com.watabou.noosa.Group scene, com.watabou.noosa.ui.Component menu, com.watabou.noosa.Camera camera ){
+		com.shatteredpixel.shatteredpixeldungeon.fork.speedrun.SpeedrunClock.add(scene, menu, camera);
+	}
+
+	//RankingsScene, beside the dailies button: the board of the fastest wins. Returns where the next button goes
+	public static float addTimesButton( com.watabou.noosa.Group scene, float left, float top ){
+		return com.shatteredpixel.shatteredpixeldungeon.fork.speedrun.WndSpeedrunTimes.addButton(scene, left, top);
 	}
 }

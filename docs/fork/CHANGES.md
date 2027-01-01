@@ -92,6 +92,11 @@ below says that a system has a hook in an SPD file, that hook goes through one o
   second shrine) and `QuestPiece.scatter` (three things to find on the floor; the Ward, the Veil, and the Hunter's 2nd and 4th bounties,
   whose beast appears at the last one). `QuestLog.target` words the journal's step. `fork/story/Rumors.java` adds one line to a greeting:
   the last boss beaten, or a friend of the speaker you helped. Store keys: `<quest>_left`, `<quest>_group`, `rumor_*`.
+- **People recognize the Amulet** (`fork/story/AmuletTalk.java`, v2.8): with the Amulet in the pack, the first window of each
+  talk gets that person's line (`QuestNPC.opening`, used by `ask` and `say`; Recruiter and ZoneQuestGiver pass their own windows
+  through it), and no rumor on top. Also the rival's greeting. Shattered's ghost, wand maker and troll blacksmith keep their own
+  talk untouched: one hook in `Hero.actInteract` (`ForkHooks.talkingTo`) opens their line once per run in a window of its own,
+  over their usual one. SPD's imp and shopkeepers keep their own lines. Texts `fork.story.amulettalk.<id>`; `AmuletTalkTest`.
 - **Pieces always within reach** (v2.1.3): `QuestPiece.pieceCell` picks among every cell walkable from the stairs
   (`Placement.reachable`), away from the giver if it can, never behind a locked or hidden door. The Veil's shards of light
   glow and are revealed on the map. Talking to the Ward's or the Veil's giver while the errand is open calls
@@ -590,8 +595,9 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
 - `Leap`: throwing (`EquipableItem.cast`) pierces and carries the hero along. Never onto a trap, fire or a chasm. "Just throw" skips it.
 - `MinuteHand`: unique, can't be transmuted (`ForkHooks.keepsShape`). Its icon is dark before a tick and
   blue before a tock: `image()` asks `Hours.showsTock`, so anything that changes `nextIsTock()` must call `refresh()`.
-  Its tier (1 to 5) is bought by giving up upgrades (`advance`, `TIER_COST` 1, 2, 3, 4; Jose 2026-12-29: "not increasing the
-  tier with levels but sacrificing upgrades"); strength stays 10 and the enchantment stays. The tier is saved
+  Its tier (1 to 5) is bought by giving up upgrades (`advance`, `TIER_COST` 2, 3, 4, 5; Jose 2026-12-29: "not increasing the
+  tier with levels but sacrificing upgrades"; v2.7.42 had 1, 2, 3, 4 and he asked for "an additional upgrade" the same day,
+  tiers already bought stay); strength stays 10 and the enchantment stays. The tier is saved
   (`minute_tier`). Up to v2.7.41 it was tier 2 at hero level 6 and 3 at 12, for free: a saved Minute Hand without the
   field settles once on that tier (`settle`, when the hero carrying it exists) and pays from the next step on.
   Check: `MinuteHandTierTest`.
@@ -607,7 +613,8 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
 - Floor loot leaves about 19 sand every 5 floors. With the same upgrades the Minute Hand hits like the Warrior's found weapons.
   Measured Dec 29 2026 (30 runs, 60% of upgrade scrolls on the hand, plus windings): the free tiers made it 13-15% stronger than a
   found weapon on floors 6 to 12 (38 vs 33 average per blow on floor 12). Buying tiers at 1, 2, 3, 4 upgrades: 29 on floor 12,
-  44 on floor 18, 59 on floor 25 (found weapons: 33, 64, 80; the Time Shifter's own found weapons hit 25% harder).
+  44 on floor 18, 59 on floor 25; at 2, 3, 4, 5 (now): 25, 39, 52, and most runs stay at tier 3 (found weapons: 33, 64, 80;
+  the Time Shifter's own found weapons hit 25% harder).
 
 ## Interface styles and menu backgrounds (asked by Jose 2026-12-26: "more interface designs so players can choose", "kind of what Terraria does")
 - **Styles** (`fork/ui/InterfaceStyle`, 9 with SPD's): only pictures and slot colours change, every piece stays where it was. SPD keeps asking
@@ -896,4 +903,39 @@ A melee class of our own, inspired by Wakfu's Xelor. Everything is in `fork/clas
 - v2.7.41: every choice in the workshop's or the boss rush's window, "play the dungeon" included, clears the other one's pick. The
   workshop's button used to clear its own on the next frame, too late since v2.7.40 starts the run at once: workshop with no hero,
   then the boss rush, started the workshop. A new run of its own has to clear the others' picks, and they its.
+
+## Lantern Night (the Lunar New Year expedition, asked by Jose 2026-12-28)
+
+- `fork/lantern`, switch `LANTERN_NIGHT` (Heroes). A run of its own in branch **24**, on depths 2, 4, 6, 8 and 10 (floors 1 to 5),
+  started from the options of the hero screen (`WndLanternNight.Button`, `LanternNight.picked`), next to the workshop: picking one
+  puts the other back. Open to everybody from four days before Lunar New Year to the Lantern Festival (dates from SPD's
+  `Holiday.isLunarNewYear`), the rest of the year to whoever has beaten a first boss, drove Nian off, or keeps Lunar New Year on.
+- Jose asked to use it to try new mechanics, kept inside the event: the dark (`DayNight.heroSight` asks `LanternNight.sight`),
+  red envelope blessings (`Blessings`, also in `ForkHooks.resistedDamage`), an animal companion (`Spirit`), cooking (`Hearth`,
+  `LanternItems`) and one rule a year (`Animal`, `LanternNight.year()`). The story and the rules: `docs/fork/LANTERN.md`.
+- Hooks next to the workshop's: `ForkHooks` (runStarted, ownStart, statMulti, noIntro, regionIntro), `ForkWorld` (branchLevel, closed),
+  `ForkRegions` (fallTarget, displayDepth), `RegionStrength`, `RouteLog`, `RunLog`, `WndRouteMap`, `Extras.floorEntered`, `ForkUi`
+  (beforeDungeon, openRouteMap, hero screen), `Comeback`, `Tutorial`, `Farewell`, `ForkBestiary`, `WndDevMobs`; the firecrackers of
+  `SeasonItems` call `LanternNight.bang`.
+- Two hero looks in `Skins` (lion dancer for the Warrior, new year robe for the Mage) and four `StoryScene`s.
+- Art polished from Jose's Gemini pictures (`tools/art/lantern/gemini.py`): every creature, Nian, the twelve animals, the items,
+  the looks' portraits and hero-select pictures, and the floors' colours. The hero sheets keep their recoloured frames.
+
+## More challenges and a speedrun timer (Jose, 2026-12-29)
+- Jose: "For the run mutators, make sure to compare them to the existent challenges, and the ones that differ add them along
+  as additional challenges." Too Cruel Pixel Dungeon Trials has about 100 run modifiers. Ten are what we already had
+  (Shattered's nine challenges and the boss rush), many make the game easier, and some need whole systems of their own.
+  `fork/challenges/MoreChallenges` adds the 23 harder ones that differ, written for this game: horde, colosseum, invasion,
+  great migration, mutagen, hydra, insomnia, in your face, repopulation, prepared enemies, revenge, rotten luck, bloodbag,
+  arrowhead, straight lines, low ceiling (+3), cursed loot, mimic chests, drought, minefield, repeater, parting gifts and
+  bombers. Button "More challenges" under Shattered's nine (`WndMoreChallenges`, four groups). Kept for new runs like
+  Shattered's (setting `fork_more_challenges`), saved with the run (quests bundle), +10% score each (Shattered's +25%), not
+  counted for Shattered's challenge badges. Hooks: one line each in `Level`, `RegularLevel`, `RegularPainter`, `Trap`, `Mob`,
+  `Hero`, `ScrollOfUpgrade`, `MagicalInfusion`, `Rankings`, `MenuPane`, `WndGame`, `WndChallenges`, `HeroSelectScene`.
+  Checks: `MoreChallengesTest` (26).
+- Jose: "The speed run timer as an optional feature you can enable from settings. It starts off and has a separate
+  leaderboard where points doesn't matter but time does." Switch `SPEEDRUN_TIMER` (Interface, off). `fork/speedrun`:
+  real time with the run on screen (menus included, background not), only for runs started with it on, kept in the save;
+  won runs go on `speedrun_times.dat`, the 20 fastest. Clock under the menu (`SpeedrunClock`), board from a button on the
+  rankings screen (`WndSpeedrunTimes`). Checks: `SpeedrunTest` (9).
 

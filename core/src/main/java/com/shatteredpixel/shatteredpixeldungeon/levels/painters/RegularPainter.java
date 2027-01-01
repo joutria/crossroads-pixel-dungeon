@@ -52,7 +52,7 @@ public abstract class RegularPainter extends Painter {
 	private int waterSmoothness;
 	
 	public RegularPainter setWater(float fill, int smoothness){
-		waterFill = fill;
+		waterFill = ForkHooks.waterOrGrass(fill); //fork: more challenges
 		waterSmoothness = smoothness;
 		return this;
 	}
@@ -61,7 +61,7 @@ public abstract class RegularPainter extends Painter {
 	private int grassSmoothness;
 	
 	public RegularPainter setGrass(float fill, int smoothness){
-		grassFill = fill;
+		grassFill = ForkHooks.waterOrGrass(fill); //fork: more challenges
 		grassSmoothness = smoothness;
 		return this;
 	}

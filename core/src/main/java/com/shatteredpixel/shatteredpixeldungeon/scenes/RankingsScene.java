@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.scenes;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -168,6 +169,7 @@ public class RankingsScene extends PixelScene {
 			left += 16;
 			add(btnDailies);
 		}
+		left = ForkUi.addTimesButton(this, left, insets.top); //fork: speedrun times
 
 		if (Dungeon.daily){
 			addToFront(new WndDailies());

@@ -19,7 +19,8 @@ import org.junit.Test;
 
 /**
  * Jose, 2026-12-29: the Minute Hand's tier doesn't grow with the hero's level any more; the player gives up upgrades
- * for it: +1 for tier 2, +2 for tier 3, +3 for tier 4 and +4 for tier 5. Up to v2.7.41 it was tier 2 at level 6 and
+ * for it: +2 for tier 2, +3 for tier 3, +4 for tier 4 and +5 for tier 5 (v2.7.42 asked one
+ * less for each; Jose asked for one more the same day). Up to v2.7.41 it was tier 2 at level 6 and
  * tier 3 at level 12 for free. A Minute Hand saved before that keeps the tier it had, and pays from the next step on.
  */
 public class MinuteHandTierTest extends Check {
@@ -64,13 +65,13 @@ public class MinuteHandTierTest extends Check {
 		}
 	}
 
-	//+10 pays for every tier: 1, 2, 3 and 4, and nothing is left
+	//+14 pays for every tier: 2, 3, 4 and 5, and nothing is left
 	@Test
 	public void eachTierCostsMoreThanTheLast(){
 		MinuteHand hand = hand();
-		hand.level(10);
-		int[] costs = {1, 2, 3, 4};
-		int left = 10;
+		hand.level(14);
+		int[] costs = {2, 3, 4, 5};
+		int left = 14;
 		for (int i = 0; i < costs.length; i++){
 			Assert.assertEquals("tier " + (i + 2) + " has the wrong price", costs[i], hand.advanceCost());
 			Assert.assertNull("it can't move on with " + left + " upgrades", hand.whyNotAdvance());
@@ -95,15 +96,18 @@ public class MinuteHandTierTest extends Check {
 	public void tooFewUpgradesSaysWhy(){
 		MinuteHand hand = hand();
 		hand.level(1);
+		Assert.assertFalse("tier 2 was bought with +1", hand.advance());
+		Assert.assertEquals(1, hand.tier());
+		hand.level(2);
 		Assert.assertTrue(hand.advance());
 		Assert.assertEquals(0, hand.level());
-		hand.level(1);
-		Assert.assertFalse("tier 3 was bought with +1", hand.advance());
+		hand.level(2);
+		Assert.assertFalse("tier 3 was bought with +2", hand.advance());
 		Assert.assertEquals(2, hand.tier());
-		Assert.assertEquals("a refused step took upgrades", 1, hand.level());
+		Assert.assertEquals("a refused step took upgrades", 2, hand.level());
 		String why = hand.whyNotAdvance();
 		Assert.assertNotNull("it can't move on and doesn't say why", why);
-		Assert.assertTrue("the reason doesn't name the price: " + why, why.contains("2"));
+		Assert.assertTrue("the reason doesn't name the price: " + why, why.contains("3"));
 		Assert.assertTrue("the action is gone before the top tier",
 				hand.actions(Dungeon.hero).contains(MinuteHand.AC_ADVANCE));
 	}
@@ -112,7 +116,7 @@ public class MinuteHandTierTest extends Check {
 	@Test
 	public void keepsItsEnchantment(){
 		MinuteHand hand = hand();
-		hand.level(3);
+		hand.level(5);
 		hand.enchant(new Blazing());
 		hand.advance();
 		hand.advance();
@@ -127,7 +131,7 @@ public class MinuteHandTierTest extends Check {
 	//the tier it bought survives a save
 	@Test
 	public void theTierSurvivesASave() throws Exception {
-		hand().level(3);
+		hand().level(5);
 		hand().advance();
 		hand().advance();
 		Mob.holdAllies(Dungeon.level);
@@ -136,7 +140,7 @@ public class MinuteHandTierTest extends Check {
 		Dungeon.switchLevel(Dungeon.loadLevel(GamesInProgress.curSlot), Dungeon.hero.pos);
 		Assert.assertEquals("the tier was lost on loading", 3, hand().tier());
 		Assert.assertEquals(0, hand().level());
-		Assert.assertEquals("the next price went back down", 3, hand().advanceCost());
+		Assert.assertEquals("the next price went back down", 4, hand().advanceCost());
 	}
 
 	//a Minute Hand saved before this keeps the tier its hero's level gave it, and pays from the next step on
@@ -165,6 +169,22 @@ public class MinuteHandTierTest extends Check {
 			old.detachAll(hero.belongings.backpack);
 			hero.lvl = 1;
 		}
+	}
+
+	//a tier bought at v2.7.42's lower prices (1, 2, 3, 4) stays: only the next step costs the new price
+	@Test
+	public void tiersBoughtAtOldPricesStay(){
+		MinuteHand made = new MinuteHand();
+		made.level(1);
+		made.identify(false);
+		Bundle b = new Bundle();
+		made.storeInBundle(b);
+		b.put("minute_tier", 3); //+1 then +2, as v2.7.42 charged
+		MinuteHand loaded = new MinuteHand();
+		loaded.restoreFromBundle(b);
+		Assert.assertEquals("a tier bought at the old prices was taken away", 3, loaded.tier());
+		Assert.assertEquals("its upgrades changed on loading", 1, loaded.level());
+		Assert.assertEquals("the next step doesn't cost the new price", 4, loaded.advanceCost());
 	}
 
 	//what a save from v2.7.41 or before has: no tier

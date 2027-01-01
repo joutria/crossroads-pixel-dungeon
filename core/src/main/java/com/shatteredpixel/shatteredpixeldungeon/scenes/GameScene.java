@@ -457,6 +457,7 @@ public class GameScene extends PixelScene {
 		menu.camera = uiCamera;
 		menu.setPos( menuBarMaxLeft, screentop);
 		add(menu);
+		ForkUi.addRunClock(this, menu, uiCamera); //fork: speedrun timer
 
 		float extraRight = uiCamera.width - (menuBarMaxLeft + MenuPane.WIDTH);
 		if (extraRight > 0){

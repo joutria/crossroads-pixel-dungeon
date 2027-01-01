@@ -51,7 +51,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
 
       - name: Floors and texts
-        run: ./gradlew --no-daemon -p tools/checks test
+        run: ./gradlew --no-daemon -I "$PWD/tools/ci/maven-mirror.gradle" -p tools/checks test
 
       - name: The build redirected Shattered's calls as the checks above read them
         run: python3 tools/fork/redirects.py --same-as core/build/redirected/java

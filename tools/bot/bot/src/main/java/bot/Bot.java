@@ -73,6 +73,8 @@ import java.util.Set;
  * java bot.Bot key=value ...   out=DIR mode=play|continue|ui|tutorial lang=en|es w=405 h=720 scale=3 seed=1 hero=0
  *                              scenario=mine (the blacksmith's gnoll quest: dig to the geomancer and kill it)
  *                              minutes=10 floors=99 items=all|none saveAt=FLOOR (save and quit there)
+ *                              run=dungeon|lantern|nian|workshop|krampus|rush (which run the hero screen picks)
+ *                              challenges=all|NAME,NAME (the challenges beyond Shattered's nine, for new runs)
  */
 public class Bot extends CrossroadsGame { //the game as the launchers start it, with the fork's watch over frames and errors
 
@@ -310,6 +312,32 @@ public class Bot extends CrossroadsGame { //the game as the launchers start it, 
 		} catch (Throwable t){ error("features", t); }
 	}
 
+	//run=lantern|nian|workshop|krampus|rush: the run the hero screen's buttons would pick (dungeon when not given),
+	//so that the bot plays the separate runs too and not only the dungeon (Dec 29 2026)
+	void pickRun(){
+		String run = arg.getOrDefault("run", "dungeon");
+		com.shatteredpixel.shatteredpixeldungeon.fork.rush.Rush.picked = run.equals("rush");
+		com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.picked = run.equals("workshop") ? com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.EXPEDITION
+				: run.equals("krampus") ? com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.KRAMPUS_NIGHT : com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.NOT;
+		com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.picked = run.equals("lantern") ? com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.EXPEDITION
+				: run.equals("nian") ? com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.NIAN_NIGHT : com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.NOT;
+		if (!run.equals("dungeon")) say("run: " + run);
+		//challenges=all: every challenge beyond Shattered's nine at once, or some by name (HORDE,HYDRA)
+		String chals = arg.getOrDefault("challenges", "");
+		com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.clearChosen();
+		for (com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.Chal c : com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.Chal.values())
+			if (chals.equals("all") || java.util.Arrays.asList(chals.split(",")).contains(c.name())) com.shatteredpixel.shatteredpixeldungeon.fork.challenges.MoreChallenges.choose(c, true);
+	}
+
+	//the last floor of Lantern Night or Santa's workshop (five floors, two depths apart)
+	static boolean lastOwnFloor(){
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.in())
+			return com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.floor() >= com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.FLOORS;
+		if (com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.in())
+			return com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.floor(Dungeon.depth) >= com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Workshop.FLOORS;
+		return false;
+	}
+
 	void newGame(){
 		games++;
 		HeroClass[] classes = HeroClass.values();
@@ -319,6 +347,7 @@ public class Bot extends CrossroadsGame { //the game as the launchers start it, 
 		GamesInProgress.selectedClass = c;
 		Dungeon.daily = Dungeon.dailyReplay = false;
 		Dungeon.initSeed();
+		pickRun();
 		InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
 		Game.switchScene(InterlevelScene.class, new Game.SceneChangeCallback() {
 			@Override
@@ -395,6 +424,14 @@ public class Bot extends CrossroadsGame { //the game as the launchers start it, 
 			//the bot took the Amulet and chose to end the run there: that is a win, not a game it can't get back to
 			if (s instanceof com.shatteredpixel.shatteredpixeldungeon.scenes.RankingsScene){
 				say("the run was won after " + lastAction);
+				notReady = 0;
+				newGame();
+				return;
+			}
+			//a run of its own (the workshop) that was left by its stairs up ends here. Going on pressing buttons from here
+			//reached the title and closed the game, which looked like a crash (Dec 29 2026)
+			if (s instanceof com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene){
+				say("the run was left after " + lastAction);
 				notReady = 0;
 				newGame();
 				return;
@@ -547,6 +584,10 @@ public class Bot extends CrossroadsGame { //the game as the launchers start it, 
 			if (t != null && samePos < 20 && actionsOnFloor < limit + 60){
 				lastAction = "tap stairs " + t.type + " at " + t.cell();
 				GameScene.handleCell(t.cell());
+			} else if (lastOwnFloor()){
+				//a run of its own ends on its last floor: there is no floor below it to fall to, so start again
+				say("last floor of the run, starting again");
+				newGame();
 			} else {
 				lastAction = "straight down from " + Dungeon.depth;
 				samePos = 0;

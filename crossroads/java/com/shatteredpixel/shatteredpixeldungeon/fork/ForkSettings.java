@@ -242,6 +242,8 @@ public class ForkSettings extends GameSettings {
 		SEASONS         ( "seasons",        true, Group.ITEMS ),
 		//the Christmas expedition, a run of its own, and the looks it unlocks
 		WORKSHOP        ( "workshop",       true, Group.HEROES ),
+		//the Lunar New Year expedition, a run of its own where new mechanics are tried, and the looks it unlocks
+		LANTERN_NIGHT   ( "lantern_night",  true, Group.HEROES ),
 		//hired fighters
 		MERCENARIES     ( "mercenaries",    true, Group.ALLIES ),
 
@@ -297,7 +299,9 @@ public class ForkSettings extends GameSettings {
 		//weapons and armor are compared with the ones you wear
 		ITEM_COMPARE    ( "item_compare",   true, Group.INTERFACE ),
 		//larger numbers on the health, pressure and experience bars
-		BIG_NUMBERS     ( "big_numbers",    false, Group.INTERFACE );
+		BIG_NUMBERS     ( "big_numbers",    false, Group.INTERFACE ),
+		//a speedrun clock on screen, and a board of the fastest wins (Jose, Dec 29 2026: it starts off)
+		SPEEDRUN_TIMER  ( "speedrun_timer", false, Group.INTERFACE );
 
 		public final String key;
 		public final boolean defaultOn;

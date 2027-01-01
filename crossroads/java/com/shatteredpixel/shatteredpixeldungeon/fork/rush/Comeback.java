@@ -136,6 +136,7 @@ public class Comeback {
 		chosen = this;
 		Rush.picked = true;
 		Workshop.picked = Workshop.NOT;
+		com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.picked = com.shatteredpixel.shatteredpixeldungeon.fork.lantern.LanternNight.NOT;
 		GamesInProgress.selectedClass = record.heroClass;
 		GamesInProgress.randomizedClass = false;
 		Dungeon.hero = null;

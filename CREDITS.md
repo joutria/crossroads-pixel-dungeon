@@ -36,7 +36,7 @@ together into new ones; their mechanics were written again for this base.
 | [Renewed Pixel Dungeon](https://github.com/RetroDevXP/renewed-pixel-dungeon) | RetroDevXP | Seven weapons, enchantments, bombs |
 | [Yet Another Pixel Dungeon](https://github.com/ConsideredHamster/YetAnotherPixelDungeon) | ConsideredHamster; sprites also by Bgnu-Thun, PavelProvotorov, JleHuBbluKoT and RavenWolf | The lantern and water-aware potions; sprites that reached us through Cursed and Summoning |
 
-Ideas only, no code or pictures: Experienced Pixel Dungeon and Skillful Pixel Dungeon.
+Ideas only, no code or pictures: Experienced Pixel Dungeon, Skillful Pixel Dungeon, [Too Cruel Pixel Dungeon Trials](https://github.com/juh9870/TooCruelPixelDungeonTrials) (juh9870; the extra challenges) and [Speedrun Pixel Dungeon](https://github.com/QuasiStellar/Speedrun-Pixel-Dungeon) (QuasiStellar; the speedrun timer).
 
 Pictures that are not in this table were made for this game, or are recolors of Shattered's.
 

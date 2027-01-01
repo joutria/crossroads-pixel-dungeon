@@ -70,7 +70,7 @@ public class Recruiter extends QuestNPC {
 			can[i] = (!Fame.on() || kinds[i].rank <= Fame.rank()) && Mercenary.count() < Mercenary.limit() && Dungeon.gold >= Mercenary.price(kinds[i]);
 		}
 		GameScene.show(new WndOptions(sprite(), Messages.titleCase(name()),
-				txt("intro") + "\n\n" + txt("terms", Mercenary.count(), Mercenary.limit(), Dungeon.gold), opts){
+				opening(txt("intro")) + "\n\n" + txt("terms", Mercenary.count(), Mercenary.limit(), Dungeon.gold), opts){
 			//called while the window is being made: may only use captured variables
 			@Override
 			protected boolean enabled( int index ){

@@ -116,10 +116,10 @@ public class ZoneQuestGiver extends QuestNPC {
 			int back = gathers() ? com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestPiece.recover(questKey(), pos) : 0;
 			String text = reminder();
 			if (back > 0) text += "\n\n" + Messages.get(com.shatteredpixel.shatteredpixeldungeon.fork.quests.QuestPiece.class, "recovered", back);
-			GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndQuest(this, text));
+			GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndQuest(this, opening(text)));
 		} else if (q == 2){
 			if (rewards == null) rewards = makeRewards(zoneId);
-			GameScene.show(new WndChooseReward(sprite(), Messages.titleCase(name()), line("reward"), rewards,
+			GameScene.show(new WndChooseReward(sprite(), Messages.titleCase(name()), opening(line("reward")), rewards,
 					new WndChooseReward.Listener() {
 						@Override
 						public void onChosen( Item item ) {
@@ -133,7 +133,7 @@ public class ZoneQuestGiver extends QuestNPC {
 					}));
 		} else {
 			GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndQuest(this,
-					line(zoneId.equals("quarantine") && ForkQuests.get(zoneId) == 2 ? "after" : "done")));
+					opening(line(zoneId.equals("quarantine") && ForkQuests.get(zoneId) == 2 ? "after" : "done"))));
 		}
 	}
 

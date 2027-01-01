@@ -418,7 +418,7 @@ public class HeroSelectScene extends PixelScene {
 	private void updateOptionsColor(){
 		if (!SPDSettings.customSeed().isEmpty()){
 			btnOptions.icon().hardlight(1f, 1.5f, 0.67f);
-		} else if (SPDSettings.challenges() != 0){
+		} else if (ForkUi.challengesChosen()){ //fork: more challenges
 			btnOptions.icon().hardlight(2f, 1.33f, 0.5f);
 		} else {
 			btnOptions.icon().resetColor();
@@ -833,14 +833,14 @@ public class HeroSelectScene extends PixelScene {
 					ShatteredPixelDungeon.scene().addToFront(new WndChallenges(SPDSettings.challenges(), true) {
 						public void onBackPressed() {
 							super.onBackPressed();
-							icon(Icons.get(SPDSettings.challenges() > 0 ? Icons.CHALLENGE_COLOR : Icons.CHALLENGE_GREY));
+							icon(Icons.get(ForkUi.challengesChosen() ? Icons.CHALLENGE_COLOR : Icons.CHALLENGE_GREY)); //fork: more challenges
 							updateOptionsColor();
 						}
 					} );
 				}
 			};
 			challengeButton.leftJustify = true;
-			challengeButton.icon(Icons.get(SPDSettings.challenges() > 0 ? Icons.CHALLENGE_COLOR : Icons.CHALLENGE_GREY));
+			challengeButton.icon(Icons.get(ForkUi.challengesChosen() ? Icons.CHALLENGE_COLOR : Icons.CHALLENGE_GREY)); //fork: more challenges
 			add(challengeButton);
 			buttons.add(challengeButton);
 
@@ -953,7 +953,7 @@ public class HeroSelectScene extends PixelScene {
 								mask += chalMasks.remove(0);
 							}
 							SPDSettings.challenges(mask);
-							challengeButton.icon(Icons.get(SPDSettings.challenges() > 0 ? Icons.CHALLENGE_COLOR : Icons.CHALLENGE_GREY));
+							challengeButton.icon(Icons.get(ForkUi.challengesChosen() ? Icons.CHALLENGE_COLOR : Icons.CHALLENGE_GREY)); //fork: more challenges
 							ShatteredPixelDungeon.scene().addToFront(new WndChallenges(mask, false));
 						}
 

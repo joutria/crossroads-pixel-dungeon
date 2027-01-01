@@ -124,11 +124,11 @@ public class MenuPane extends Component {
 		};
 		add(depthButton);
 
-		if (Challenges.activeChallenges() > 0){
+		if (ForkHooks.challengeCount() > 0){ //fork: more challenges
 			challengeIcon = Icons.get(Icons.CHAL_COUNT);
 			add(challengeIcon);
 
-			challengeText = new BitmapText( Integer.toString( Challenges.activeChallenges() ), PixelScene.pixelFont);
+			challengeText = new BitmapText( Integer.toString( ForkHooks.challengeCount() ), PixelScene.pixelFont); //fork: more challenges
 			challengeText.hardlight( 0xCACFC2 );
 			challengeText.measure();
 			add( challengeText );

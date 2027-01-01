@@ -68,7 +68,8 @@ public class ForkGuide {
 		RIVALS   ( Section.WORLD, ForkSettings.Feature.RIVAL_BOSSES ),
 		ABYSS    ( Section.WORLD, ForkSettings.Feature.ABYSS ),
 		SEASONS  ( Section.WORLD, ForkSettings.Feature.SEASONS ),
-		WORKSHOP ( Section.WORLD, ForkSettings.Feature.WORKSHOP );
+		WORKSHOP ( Section.WORLD, ForkSettings.Feature.WORKSHOP ),
+		LANTERN  ( Section.WORLD, ForkSettings.Feature.LANTERN_NIGHT );
 
 		final Section section;
 		final ForkSettings.Feature feature;

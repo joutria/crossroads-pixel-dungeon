@@ -20,6 +20,7 @@
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.windows;
+import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -67,7 +68,7 @@ public class WndGame extends Window {
 		ForkUi.shareRow( this, curBtn, ForkUi.settingsButton(this), GAP ); //fork: feature switches
 
 		// Challenges window
-		if (Dungeon.challenges > 0) {
+		if (ForkHooks.challengeCount() > 0) { //fork: more challenges
 			addButton( curBtn = new RedButton( Messages.get(this, "challenges") ) {
 				@Override
 				protected void onClick() {

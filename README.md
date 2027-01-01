@@ -146,8 +146,8 @@ talentos y tres habilidades de armadura. La subclase se elige tras vencer al jef
 
 - Su **Minutero** no se gasta nunca y alterna un golpe flojo (tic, 75 %) y uno fuerte (tac, 150 %). Si el próximo es un tac, el
   acero oscuro del Minutero se enciende en azul y el reloj de tus efectos se pone dorado.
-- El Minutero **no sube de grado con tu nivel**: con «Adelantar» renuncias a mejoras para subirlo (+1 para el grado 2, +2 para el 3, +3 para
-  el 4 y +4 para el 5). Conserva su encantamiento, y la ventana te enseña el daño antes y después.
+- El Minutero **no sube de grado con tu nivel**: con «Adelantar» renuncias a mejoras para subirlo (+2 para el grado 2, +3 para el 3, +4 para
+  el 4 y +5 para el 5). Conserva su encantamiento, y la ventana te enseña el daño antes y después.
 - El número junto al reloj azul de tus efectos son las **horas** que te quedan. También sale en Lentitud, en los accesos rápidos.
 - Cualquier otra arma pega un 25 % más fuerte, pero dura unos 40 golpes y no se repara. Al deshacerse deja **arena**, y mucha más si
   tenía mejoras. Romperla antes de tiempo da la mitad.
@@ -621,6 +621,21 @@ En la pantalla de héroes, toca el engranaje y luego la calavera para empezar un
 de cada combate hay un campamento con un pozo que cura, una olla y botín, y al ganar eliges una recompensa. Después del
 último vuelven más fuertes, hasta que caigas.
 
+### Más desafíos
+
+Desde que ganas una vez, la ventana de desafíos de la pantalla de héroes tiene, bajo los nueve de Shattered, el botón
+**Más desafíos**: 23 reglas más, en cuatro grupos (enemigos, combate, objetos, pisos y trampas). Algunos ejemplos: _Horda_
+(el doble de enemigos), _Coliseo_ (todos son campeones), _Hidra_ (cada muerte trae dos más), _Techo bajo_ (nada pasa de +3)
+o _Regalos de despedida_ (cada enemigo deja una trampa donde muere). Cada uno suma un 10 % a la puntuación y no cuentan para
+las medallas de ganar con desafíos. Son ideas de Too Cruel Pixel Dungeon Trials, escritas de nuevo para este juego.
+
+### Cronómetro de speedrun
+
+En _Contenido nuevo_, _Interfaz_, enciende el **cronómetro de speedrun** antes de empezar una partida (viene apagado). Bajo
+el menú verás el tiempo real de la partida, con los menús incluidos y sin contar el tiempo con el juego en segundo plano.
+Las partidas que ganas así van a su propia tabla, **Victorias más rápidas**, que se abre con el botón amarillo de la pantalla de
+clasificación: ahí solo cuenta el tiempo, no los puntos.
+
 ### El taller de Papá Noel
 
 Krampus ha encerrado a Papá Noel en su taller y quiere juzgar él a todo el mundo. Es una expedición de _cinco pisos_ con
@@ -675,6 +690,32 @@ rompas. Al final te mete en su cesto y camina hacia el fuego: tres golpes abren 
 
 Los aspectos se eligen junto al dibujo del Pícaro o del Elfo en la pantalla de héroes, o en la pantalla _Aspectos de héroe_, que se abre desde el engranaje: una barra dice cuánto te falta para cada uno. Solo cambian el dibujo, y valen para partidas ya empezadas.
 Papá Noel y Krampus serán héroes en otra actualización, y si ya has cumplido su objetivo te contará.
+
+### La Noche de los Faroles
+
+En la última noche del año, Nian, la bestia que viene a por el final del año, ha apagado la calle de los faroles y ha
+encerrado a los doce animales del calendario en faroles de papel. Es una partida aparte de cinco pisos, desde el nivel 1
+y con el héroe que quieras: en la pantalla de héroes, toca el engranaje y luego el farol rojo. Está abierta para todos
+desde cuatro días antes del Año Nuevo Lunar hasta la Fiesta de los Faroles (en 2027, del 2 al 20 de febrero), y el resto
+del año desde que vences una vez al jefe de las alcantarillas. Aquí se prueban mecánicas que no hay en la mazmorra:
+
+- **La oscuridad.** Ves 2 casillas, y 4 mientras arde el farol de papel de Lin, que gasta aceite (puedes apagarlo para
+  ahorrar). Acércate a un farol rojo con él encendido para encenderlo: su luz te deja ver, y Nian no la pisa.
+- **Sobres rojos.** Cada uno muestra tres bendiciones; la que elijas dura toda la partida.
+- **Tu animal.** Cada animal que liberas camina contigo, de uno en uno, y cada uno tiene su poder: la Rata encuentra
+  puertas ocultas, el Conejo te cura, el Dragón echa fuego, el Caballo te muestra las escaleras...
+- **Cocina.** Con harina y un relleno, en un fogón, haces empanadillas, pescado al vapor o bolitas dulces de arroz.
+- **El animal del año.** Una regla para todo el evento, distinta cada año. En 2027, el año de la Cabra, los platos hacen el doble.
+
+1. **La calle de los faroles.** Cabezas de león sin bailarines y fuegos fríos que se beben tu aceite.
+2. **La cocina del reencuentro.** Espíritus de vapor y empanadillas fugitivas, de tres en tres.
+3. **El patio de los fuegos.** Diablillos de chispas, y petardos por todas partes.
+4. **Las doce puertas.** Guardianes de piedra que duermen hasta que te acercas.
+5. **La guarida de Nian.** Su piel aguanta la mitad de cada golpe hasta que lo asustas: con un petardo cerca, con
+   fuego o con luz roja. Marca la línea por la que saltará: apártate. Al rugir apaga los faroles y llama a sus cachorros.
+
+**Lo que se desbloquea** se guarda aunque mueras: el aspecto de **bailarín del león** para el Guerrero (libera a los doce
+animales) y la **túnica de año nuevo** para la Maga (echa a Nian), además de la **Noche de Nian**, el mismo evento más difícil.
 
 ### Mapa de rutas
 
@@ -1347,6 +1388,8 @@ encuentras: hablan de ello, y lo que dicen cambia en cada visita, según a quié
   nuevas quedan 15 páginas de su bitácora: las de Bram Ren, que se volvió en el hielo, y las de Ilsa, la dibujante, que siguió
   bajando sola. Encuentras una por región y partida, y se quedan en el diario, en la pestaña "Historia", para siempre.
   Llévaselas a la Cartógrafa, su bisnieta: las lee y te dibuja el piso gratis.
+
+Si subes con el Amuleto en la mochila, cada personaje que encuentres te dice algo de él.
 
 Si pasas de largo de algo de tu misión, vuelve a aparecer unos pisos más abajo. La despedida, las misiones y la bitácora se
 apagan por separado en "Contenido nuevo", en "NPC y misiones".

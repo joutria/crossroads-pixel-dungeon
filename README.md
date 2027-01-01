@@ -154,7 +154,10 @@ talentos y tres habilidades de armadura. La subclase se elige tras vencer al jef
   de salud y gana 4 por nivel en vez de 5.
 - Cada familia de enemigos tiene un **rasgo**, y una sola comida no basta: despierta con **2 comidas**, crece con **4** y se domina con
   **7**. Las de minijefes cuentan doble. El cangrejo bloquea daño, el murciélago cura al golpear, el ladrón roba, los elementales de fuego te
-  hacen inmune a las llamas... Son 28.
+  hacen inmune a las llamas... Son 28. Todos funcionan **solos**, sin botones: solo los jefes enseñan
+  poderes que se usan.
+- El rasgo del **gnoll** es el oído: un anillo marca los pasos de los enemigos que no ves, a 5, 8 y 12 casillas según su nivel. No dice quién
+  es, y los que vuelan o están quietos no hacen ruido.
 - Solo funcionan **4 rasgos** a la vez. Cuando uno despierta o crece y no cabe, eliges cuál le deja el sitio. Las comidas nunca se olvidan. Toca
   tu **estómago** para ver cuántas le faltan a cada uno.
 - Cada **jefe** que te comes te enseña un poder para siempre, con su descanso: la descarga del DM-300, los esqueletos del Rey Enano, el rayo
@@ -162,7 +165,8 @@ talentos y tres habilidades de armadura. La subclase se elige tras vencer al jef
 - Los restos verdes <img src="docs/guia/objetos/RemainsBad.png" alt="" width="18"> están **malos** y te envenenan, pero también cuentan.
 - Le da hambre un 50 % más rápido y la comida normal le llena la mitad: necesita cazar.
 - La **Quimera** tiene 6 rasgos a la vez y diez parejas se mezclan: murciélago y fuego, por ejemplo, curan un 75 % más al golpear a enemigos en llamas.
-  El **Glotón** solo tiene 3, pero se traga vivos a los enemigos con un 25 % de salud o menos y crece con cada comida: hasta un 30 % más de daño.
+  El **Glotón** solo tiene 3, pero cuando un golpe deja a un enemigo con un 25 % de salud o menos se lo traga vivo él solo, una vez cada 30 turnos,
+  y crece con cada comida: hasta un 30 % más de daño.
 
 **Cómo jugar con el Cronomante**
 

@@ -31,6 +31,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollPane;
@@ -42,7 +43,6 @@ import com.watabou.noosa.audio.Sample;
 import com.watabou.noosa.ui.Component;
 
 import java.util.ArrayList;
-import java.util.List;
 
 /** What the Devourer has eaten: the traits at work first, then the ones known, and how many meals each still needs. */
 public class WndBelly extends Window {
@@ -139,11 +139,19 @@ public class WndBelly extends Window {
 		r.trait = t;
 		r.top = y - GAP;
 
+		CharSprite icon = TraitIcon.of(t);
+		icon.x = (TraitIcon.SIZE - icon.width())/2f;
+		icon.y = y + TraitIcon.SIZE - icon.height() - 2;
+		PixelScene.align(icon);
+		if (rank == 0) icon.brightness(0.5f);
+		content.add(icon);
+
+		int left = TraitIcon.SIZE + GAP;
 		RenderedTextBlock name = PixelScene.renderTextBlock(t.title() + (rank == 0 ? "" : " " + Belly.roman(rank)), 7);
-		name.maxWidth(width - 50);
+		name.maxWidth(width - 50 - left);
 		if (rank == 0) name.hardlight(0x999999);
 		else if (rank == Trait.MEALS.length) name.hardlight(0x44FF44);
-		name.setPos(0, y);
+		name.setPos(left, y);
 		PixelScene.align(name);
 		content.add(name);
 
@@ -154,14 +162,16 @@ public class WndBelly extends Window {
 		PixelScene.align(count);
 		content.add(count);
 
-		ColorBlock back = new ColorBlock(width - GAP, BAR, 0xFF333333);
+		ColorBlock back = new ColorBlock(width - GAP - left, BAR, 0xFF333333);
+		back.x = left;
 		back.y = name.bottom() + 1;
 		content.add(back);
-		ColorBlock bar = new ColorBlock((width - GAP) * Math.min(1f, meals/(float) next), BAR, rank == Trait.MEALS.length ? 0xFF44CC44 : 0xFFCC4444);
+		ColorBlock bar = new ColorBlock((width - GAP - left) * Math.min(1f, meals/(float) next), BAR, rank == Trait.MEALS.length ? 0xFF44CC44 : 0xFFCC4444);
+		bar.x = left;
 		bar.y = back.y;
 		content.add(bar);
 
-		r.bottom = back.y + BAR + 2*GAP;
+		r.bottom = Math.max(back.y + BAR, y + TraitIcon.SIZE - 2) + GAP;
 		rows.add(r);
 		return r.bottom + GAP;
 	}
@@ -176,15 +186,22 @@ public class WndBelly extends Window {
 			if (hero.subClass == HeroSubClass.CHIMERA && (b.one == t || b.two == t)) txt += "\n\n_" + b.title() + ":_ " + b.desc();
 		}
 		if (rank < Trait.MEALS.length) txt += "\n\n" + Messages.get(this, "next", Trait.MEALS[rank] - belly.meals(t));
-		if (!works && rank > 0 && !free) txt += "\n\n" + Messages.get(this, "full");
+		final boolean swap = !works && rank > 0 && !free;
+		if (swap) txt += "\n\n" + Messages.get(this, "full");
 		ArrayList<String> options = new ArrayList<>();
 		if (works) options.add(Messages.get(this, "let_go"));
 		if (free) options.add(Messages.get(this, "take"));
+		if (swap) options.add(Messages.get(this, "swap"));
 		options.add(Messages.get(this, "back"));
-		GameScene.show(new WndOptions(new ItemSprite(ForkItemSprites.FORK_BELLY), t.title() + (rank == 0 ? "" : " " + Belly.roman(rank)), txt, options.toArray(new String[0])){
+		GameScene.show(new WndOptions(TraitIcon.of(t), t.title() + (rank == 0 ? "" : " " + Belly.roman(rank)), txt, options.toArray(new String[0])){
 			@Override
 			protected void onSelect( int index ){
-				if (index != 0 || !works && !free) return;
+				if (index != 0 || !works && !free && !swap) return;
+				if (swap){
+					WndBelly.this.hide();
+					GameScene.show(choice(hero, t));
+					return;
+				}
 				if (works) belly.letGo(t);
 				else belly.take(t);
 				WndBelly.this.hide();
@@ -201,17 +218,6 @@ public class WndBelly extends Window {
 	}
 
 	public static Window choice( Hero hero, Trait in ){
-		final Belly b = Belly.of(hero);
-		final List<Trait> old = new ArrayList<>(b.active());
-		String[] options = new String[old.size() + 1];
-		for (int i = 0; i < old.size(); i++) options[i] = Messages.get(WndBelly.class, "instead_of", old.get(i).title(), Belly.roman(b.learnt(old.get(i))));
-		options[old.size()] = Messages.get(WndBelly.class, "leave_it");
-		return new WndOptions(new ItemSprite(ForkItemSprites.FORK_BELLY), in.title() + " " + Belly.roman(b.learnt(in)),
-				in.desc() + "\n\n" + Messages.get(WndBelly.class, "no_room"), options){
-			@Override
-			protected void onSelect( int index ){
-				if (index < old.size()) b.replace(old.get(index), in);
-			}
-		};
+		return new WndSwap(hero, in);
 	}
 }

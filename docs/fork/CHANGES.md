@@ -629,7 +629,11 @@ multiple of the same enemies to master their skill". Everything is in `fork/clas
 - Slots: 4, 6 for a Chimera, 3 for a Glutton. A trait that reaches a rank with no room asks (`WndBelly.choice`); until answered nothing changes.
   Meals are never forgotten, and a trait let go comes back with the next meal of its kind or from the belly's window.
 - `BossPower`: one `Skill` class for the 14 bosses (`Boss`, whose order is that of the icons); echoes teach the same as the originals.
-- Glutton: `Swallow` and `Belly.Bulk`. Armor abilities in `DevourAbilities`.
+- Traits are passive; **only bosses give abilities to press** (Jose, 2027-01-01). `DevourerTest.onlyBossesGiveAbilitiesToPress` watches it.
+- The gnoll's trait is `Hearing`: each turn it compares where enemies are with the turn before, and rings the steps out of sight over the fog.
+  An enemy's first step on a floor stops the hero's walk or rest. Nothing is saved.
+- `WndSwap`: which trait makes way, one card each. `TraitIcon` has the creature of each family; **a new family needs one there**.
+- Glutton: `Swallow`, passive (`Traits.attack`, after the blow; 30 turns of rest; never a bad meal), and `Belly.Bulk`. Armor abilities in `DevourAbilities`.
 - Hunger runs 1.5 times as fast (`ForkHooks.hungerDelay`), and `ForkHooks.ateFood` returns half for ordinary food. Remains don't count as
   eating food, for no other effect.
 - Art: the rogue's sheet recoloured (`custom/devourer.png`); icons of the boss powers are cut from the bosses' own sprites.

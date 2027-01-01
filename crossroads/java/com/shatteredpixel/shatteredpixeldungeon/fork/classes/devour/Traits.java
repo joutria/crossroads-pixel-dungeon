@@ -43,6 +43,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SparkParticle;
 import com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModClasses;
+import com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skills;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
@@ -85,7 +86,6 @@ public class Traits {
 
 		if (!melee) return Math.round(damage * multi);
 
-		multi += b.value(Trait.GNOLL) / 100f;
 		if (hero.HP < hero.HT * (b.blends(Trait.Blend.WAR_BLOOD) ? 0.6f : 0.4f)) multi += b.value(Trait.BRUTE) / 100f;
 		if (inWater(hero)) multi += b.value(Trait.PIRANHA) / 100f;
 		if (enemy instanceof Mob && ((Mob) enemy).surprisedBy(hero)) multi += b.value(Trait.SHADE) / 100f;
@@ -117,6 +117,8 @@ public class Traits {
 				for (Char ch : ModClasses.enemiesNear(hero.pos, 1)) if (ch != enemy) shock(hero, ch);
 			}
 		}
+		Swallow swallow = Skills.get(hero, Swallow.class);
+		if (swallow != null) swallow.afterBlow(hero, enemy);
 		return damage;
 	}
 

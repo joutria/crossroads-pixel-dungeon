@@ -27,28 +27,25 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.classes.devour;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkItemSprites;
 import com.shatteredpixel.shatteredpixeldungeon.fork.classes.mods.ModClasses;
+import com.shatteredpixel.shatteredpixeldungeon.fork.skills.PassiveSkill;
 import com.shatteredpixel.shatteredpixeldungeon.fork.skills.Skill;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
-import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
-import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 
-/** Glutton: an enemy next to them that is nearly beaten goes down whole. */
-public class Swallow extends Skill {
+/** Glutton: an enemy that their blow leaves nearly beaten goes down whole, by itself (Jose, Jan 1 2027: only bosses give
+ *  abilities to press). In v2.9 it had a button; saves keep it and lose the button (Skills.adopt). */
+public class Swallow extends PassiveSkill {
 
 	public static final int REST = 30;
 	public static final int WEAK = 25; //percent of its health
 
 	{
 		image = ForkItemSprites.FORK_SWALLOW;
-		usesTargeting = true;
 	}
 
 	@Override
@@ -65,43 +62,37 @@ public class Swallow extends Skill {
 				&& Belly.edible((Mob) ch) && ch.HP * 100 <= ch.HT * weak(hero);
 	}
 
-	@Override
-	protected void use( Hero hero ){
-		if (hero.subClass == HeroSubClass.GLUTTON) GameScene.selectCell(aim);
+	/** Traits.attack: a melee blow landed. Its damage isn't taken yet, so the enemy goes down right after it. */
+	void afterBlow( final Hero hero, final Char enemy ){
+		if (rest() > 0 || hero.subClass != HeroSubClass.GLUTTON || !(enemy instanceof Mob)) return;
+		Actor.add(new Actor(){
+			{
+				actPriority = VFX_PRIO;
+			}
+
+			@Override
+			protected boolean act(){
+				Actor.remove(this);
+				gulp(hero, enemy);
+				return true;
+			}
+		});
 	}
 
-	/** Whether it happened. */
-	public boolean swallow( Hero hero, int cell ){
-		Char ch = Actor.findChar(cell);
-		if (ch == null || ch.alignment != Char.Alignment.ENEMY || !Dungeon.level.adjacent(hero.pos, cell)){
-			GLog.w(Messages.get(this, "no_target"));
-			return false;
-		}
-		if (!fits(hero, ch)){
-			GLog.w(Messages.get(this, ModClasses.big(ch) ? "too_big" : "too_strong", weak(hero)));
-			return false;
-		}
+	//never one that would poison them: nobody asked
+	private void gulp( Hero hero, Char enemy ){
+		if (rest() > 0 || !hero.isAlive() || !fits(hero, enemy) || Belly.bad((Mob) enemy) || !Dungeon.level.adjacent(hero.pos, enemy.pos)) return;
 		rested();
-		Invisibility.dispel(hero);
-		Belly.of(hero).swallow((Mob) ch);
-		hero.spendAndNext(Actor.TICK);
-		return true;
+		Belly.of(hero).swallow((Mob) enemy);
 	}
 
-	private final CellSelector.Listener aim = new CellSelector.Listener(){
-		@Override
-		public void onSelect( Integer cell ){
-			if (cell != null) swallow(Dungeon.hero, cell);
-		}
-
-		@Override
-		public String prompt(){
-			return Messages.get(Swallow.class, "prompt");
-		}
-	};
+	@Override
+	public String state(){
+		return rest() > 0 ? Messages.get(Skill.class, "state_rest", rest()) : Messages.get(this, "ready");
+	}
 
 	@Override
 	public String desc(){
-		return Messages.get(this, "desc", Dungeon.hero == null ? WEAK : weak(Dungeon.hero));
+		return Messages.get(this, "desc", Dungeon.hero == null ? WEAK : weak(Dungeon.hero), REST);
 	}
 }

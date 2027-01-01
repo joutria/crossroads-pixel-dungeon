@@ -111,6 +111,7 @@ public class Belly extends Buff {
 	int focus = 0;            //turns until the monk's trait dodges again
 	int blows = 0;            //towards the eye's
 	private boolean swallowing = false;
+	public final Hearing hearing = new Hearing(); //the gnoll's, not saved
 
 	public static boolean is( Char ch ){
 		return ch instanceof Hero && ((Hero) ch).heroClass == HeroClass.DEVOURER;
@@ -147,7 +148,7 @@ public class Belly extends Buff {
 	}
 
 	//its number now, 0 if it isn't at work
-	int value( Trait t ){
+	public int value( Trait t ){
 		return t.value(rank(t));
 	}
 
@@ -376,6 +377,7 @@ public class Belly extends Buff {
 					hero.HP = Math.min(hero.HT, hero.HP + 1 + hero.HT/100);
 				}
 			}
+			hearing.listen(hero, value(Trait.GNOLL));
 			for (Heap h : Dungeon.level.heaps.valueList()){
 				for (Item i : h.items.toArray(new Item[0])){
 					if (i instanceof Remains && ((Remains) i).rot()) h.remove(i);

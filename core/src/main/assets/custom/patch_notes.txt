@@ -4,6 +4,8 @@
 # ICON or ITEM name | título | texto | title | text      is one change
 
 = v2.7 | 2026-12-26 | Fiestas y el taller | Holidays and the workshop
+== v2.7.43
+ITEM FORK_MINUTE_HAND | Cada grado del Minutero cuesta una mejora más | Subir de grado el arma del _Cronomante_ ahora cuesta _+2_ para el grado 2, _+3_ para el 3, _+4_ para el 4 y _+5_ para el 5. Los grados que ya subiste _se quedan_: solo el siguiente cuesta el precio nuevo. | Each Minute Hand tier costs one more upgrade | Raising the _Time Shifter_'s weapon a tier now costs _+2_ for tier 2, _+3_ for tier 3, _+4_ for tier 4 and _+5_ for tier 5. Tiers you already raised _stay_: only the next one costs the new price.
 == v2.7.42
 ITEM FORK_MINUTE_HAND | El Minutero sube de grado con mejoras | El arma del _Cronomante_ ya no sube de grado sola en los niveles 6 y 12, que la dejaban más fuerte que las armas encontradas. Ahora tú decides cuándo _renunciar a mejoras_ para subirla: _+1_ para el grado 2, _+2_ para el 3, _+3_ para el 4 y _+4_ para el 5, el más alto. Conserva su encantamiento, y la ventana te enseña el daño antes y después. Las partidas empezadas _conservan el grado que tenían_. | The Minute Hand rises in tier with upgrades | The _Time Shifter_'s weapon no longer rises in tier on its own at levels 6 and 12, which made it stronger than found weapons. Now you decide when to _give up upgrades_ to raise it: _+1_ for tier 2, _+2_ for tier 3, _+3_ for tier 4 and _+4_ for tier 5, the highest. It keeps its enchantment, and the window shows its damage before and after. Runs already in progress _keep the tier they had_.
 == v2.7.41

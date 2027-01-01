@@ -52,8 +52,9 @@ public class MinuteHand extends MeleeWeapon {
 
 	public static final int STRENGTH = 10;
 
-	//upgrades given up to reach tier 2, 3, 4 and 5 (Jose's pick, 2026-12-29)
-	public static final int[] TIER_COST = {1, 2, 3, 4};
+	//upgrades given up to reach tier 2, 3, 4 and 5. Jose's pick on 2026-12-29 was 1, 2, 3, 4 (v2.7.42); the same day he
+	//asked for one more each ("the weapon needs an additional upgrade to increase tier"). A tier already bought stays
+	public static final int[] TIER_COST = {2, 3, 4, 5};
 	public static final int MAX_TIER = 1 + TIER_COST.length;
 
 	//up to v2.7.41 the tier came from the hero's level: a Minute Hand saved then keeps the tier it had

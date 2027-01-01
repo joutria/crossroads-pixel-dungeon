@@ -3,12 +3,12 @@ own splash art: the figure fills the height in the middle (all a phone held upri
 scene's edges, blurred and darkened, as a wide screen shows them; then a little softer, a dark frame and a faint grain.
 Run: python3 tools/art/concepts/concepts.py CONCEPT_DIR core/src/main/assets/splashes [hero ...]
 It writes painted_<hero>.jpg, which the game scales smoothly like Shattered's own pictures (not as whole pixels).
-CONCEPT_DIR holds exile.jpg, sorceress.jpg, elf.jpg, gnoll.jpg, necromancer.jpg, devourer.jpg (Jan 1 2027)."""
+CONCEPT_DIR holds exile.jpg, sorceress.jpg, elf.jpg, gnoll.jpg, necromancer.jpg, devourer.jpg and doctor.jpg (Jan 1 2027)."""
 import sys, os, random
 from PIL import Image, ImageFilter, ImageEnhance, ImageOps, ImageChops
 
 W, H = 800, 450          # Shattered's own splash size
-HEROES = ['exile', 'sorceress', 'elf', 'gnoll', 'necromancer', 'devourer']
+HEROES = ['exile', 'sorceress', 'elf', 'gnoll', 'necromancer', 'devourer', 'doctor']
 
 
 def side(strip, width, flip):

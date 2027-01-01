@@ -16,8 +16,10 @@ It is not one of the feature switches: profiles don't touch it, and it is kept f
   Off on phones from before Android 8 or that give the game less than 192 MB, the ones that already struggle with
   Shattered alone. If the game then draws under 28 frames a second for 5 seconds in a row with it on, automatic comes one
   step down and remembers it on that device. A quality picked by hand never changes by itself.
-- **Low**: light, shadows of walls and things, flames that flicker; 2 light pixels a cell.
-- **High**: the same at 4 light pixels a cell (sharper shadows), and tall grass casts shadows too.
+- **Low**: light, shadows of walls and things, flames that flicker, water that moves, reflects and splashes; 2 light
+  pixels a cell, the light made again at most 10 times a second.
+- **High**: the same at 4 light pixels a cell (sharper shadows), made again up to 30 times a second (smooth shadows
+  behind walking creatures), tall grass casts shadows too, flames glow and torchlight glints on water.
 - **Off**: the game as Shattered draws it. The fork's torches are still drawn on their walls: they are part of the game.
 
 ## Light and shadow (`fork/graphics`)
@@ -65,25 +67,48 @@ obstacles, chests, enemies, etc", and "You may need to implement ray casting tec
 - **Highlights**: light above 1 is tone mapped (`LightField.toneMap`): it keeps rising, more and more slowly, up to 1.6,
   so two torches side by side warm a wall without burning it white. This is what HDR lighting does in 3D games; a 2D
   game has no scene to capture an HDR image from, so bright light with tone mapping is the way to the same look.
+- **Height** (round 3, Jan 1 2027, after Jose's "Both"): lights and things have a height, in cells. A thing's shadow
+  reaches `height x distance / (light's height - height)` past it and fades out over half a cell, so a chest's shadow is
+  short and a statue's long, and a thing as tall as the light casts its shadow to the light's reach. Wall torches hang at
+  1.35, the hero's light at 0.9, fire at 0.5, lava and the halls' fire at 0.1; a creature is as tall as its picture.
+- **Glow** (`Glows`, High only): a soft halo in the light's colour around flames, fire, lava, braziers and whatever
+  burns, over the light map, as bloom does in 3D games; it flickers with the light. One for each 3x3 block, so a field of
+  fire gets a few and not a sheet of them. Wall torches already carry Shattered's halo and get none more.
+- **Big pools of fire**: the halls' burning water gives one light for each 3x3 block of it (`LightSources.poolCenter`),
+  so a large pool keeps its look instead of adding up to a flat red.
 - **Cost** (LightsTest, CI machine, the busiest halls floor: 104 lights, 30 things): a new floor 1.4 ms at 2 pixels a
   cell, 2.8 ms at 4; each change (a flicker, a creature moving) 0.35 ms and 0.6 ms. A mid-range phone is about ten
   times slower, so about 4 ms a change on Low, at most ten times a second. The picture sent to the graphics card is at
   most 256x256 on High.
 
+## Water (`fork/graphics/Water`)
+
+Jose, Jan 1 2027: "Not only the reflection but movement and effects". `GameScene` adds it in the terrain, over
+Shattered's water and under its ripples (`ForkUi.water()`, one line). Shattered's floor tiles are see-through where the
+water is, so all of it only shows on water. Off with the graphics setting.
+
+- **Movement**: a second, faint layer of the floor's water drifts the other way from Shattered's, so the surface seems to
+  move in two directions, as waves do.
+- **Reflections**: the hero, creatures and items standing in water, or at its edge with water right below, are drawn
+  again upside down under their feet, faded, tinted like the water and swaying (`Water.reflects`).
+- **Splashes**: a creature stepping into water in sight, or an item falling in, throws up drops (Shattered already draws
+  the ring of ripples).
+- **Torchlight on the water**: where a light reaches the water, short streaks of its colour come and go on the surface,
+  about four a second on a brightly lit cell, fewer where the light is dim (`Water.glintChance`), High only.
+- The halls' "water" is fire: it gets the moving layer but no reflections or glints.
+
 ## Next
 
 In the order proposed to Jose (Jan 1 2027):
 
-1. **Water reflections**: each creature's sprite drawn again upside down, faded and rippling, between the water and the
-   floor tiles. Shattered's floor tiles are see-through where the water is, so the reflection only shows on water.
-2. **Footprints**: wet or muddy prints after walking out of water or mud, fading after a few steps (`Decals` group on the
+1. **Footprints**: wet or muddy prints after walking out of water or mud, fading after a few steps (`Decals` group on the
    floor layer).
-3. **Grass that moves**: tall grass cells drawn as their own sprites that bend away from whoever walks in, and spring back.
-4. **Bloom on flames**: a soft glow picture around bright lights, added on High only.
-5. **Lights on spells**: magic bolts and explosions carry light for a moment.
+2. **Grass that moves**: tall grass cells drawn as their own sprites that bend away from whoever walks in, and spring back.
+3. **Lights on spells**: magic bolts and explosions carry light for a moment.
 
 ## Pictures
 
 `tools/bot/play.sh OUT mode=lights w=1280 h=720 scale=4 zoom=4` stands the hero near each region's lights (floors
 `floors=3,7,12,17,22`) and takes the same picture with the setting Off and High (`shots/NNN-FLOOR-off.png`, `-on.png`). `props=1` puts a chest and a
-sleeping rat beside the hero, to show their shadows.
+sleeping rat beside the hero, to show their shadows; `fire=1` adds a fire two cells away; `water=1` stands the hero at
+the edge of water, to show reflections and glints.

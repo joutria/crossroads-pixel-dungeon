@@ -80,7 +80,10 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
   lights still reach into it, that a flickering flame moves its shadows, that the fork's torches hang on walls, that
   everything drawn burning gives light and nothing out of the hero's sight does, that the picture is only made again
   when something changed, what the busiest halls floor costs, and that GameScene adds it once, over the walls and under
-  the flames and the fog (Jan 1 2027).
+  the flames and the fog (Jan 1 2027). Round 3 adds: a tall thing's shadow reaches further than a low one's, flames
+  glow and wall torches don't get a second halo, a big pool of the halls' fire gives one light per 3x3 block, what
+  stands in or at the edge of water is reflected and dry floor isn't, glints come about four a second on lit water, and
+  the water is hooked in once, over Shattered's water and under its ripples.
 - **IceTest** checks that the hero can pick up an item on ice from anywhere around it, stops on items and stairs, and still slides otherwise.
 - **UndergroundTest** checks that the underground look never closes a way, and that its switch turns it off.
 - **TutorialTest** checks that no enemy of the tutorial is cunning or calls for help (and that one still does in a real run),

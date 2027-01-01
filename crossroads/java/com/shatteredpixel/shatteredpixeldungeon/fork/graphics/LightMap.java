@@ -46,12 +46,16 @@ import java.util.ArrayList;
  *
  * It goes over the floor, the creatures and the walls (they are all lit, and all in each other's shadows), and under
  * flames, sparks, gases and the fog of war, which keep their own glow. The picture is only made again when something
- * changed (a light, a flame's flicker, a creature moving, a door), at most ten times a second. It works with OpenGL
+ * changed (a light, a flame's flicker, a creature moving, a door), at most ten times a second on Low and thirty on High. It works with OpenGL
  * ES 2, like all of the game: no shader of its own, only a blending mode.
  */
 public class LightMap extends Image {
 
-	private static final float STEP = 0.1f;
+	//ten pictures a second on Low; on High thirty, so shadows glide after creatures that walk
+	private static final float STEP_LOW = 0.1f, STEP_HIGH = 1f / 30f;
+
+	//the light map of the floor on the screen, for the water's glints and the glows
+	public static LightMap current;
 
 	private final String key = "fork_LightMap@" + System.identityHashCode(this);
 	private final Level level;
@@ -68,6 +72,7 @@ public class LightMap extends Image {
 		this.level = level;
 		visible = GraphicsSettings.on();
 		make(texelsPerCell());
+		current = this;
 	}
 
 	static int texelsPerCell(){
@@ -102,7 +107,7 @@ public class LightMap extends Image {
 		watchFrames();
 		time += Game.elapsed;
 		if ((wait -= Game.elapsed) > 0) return;
-		wait = STEP;
+		wait = GraphicsSettings.quality() == GraphicsSettings.Quality.HIGH ? STEP_HIGH : STEP_LOW;
 		refresh();
 	}
 
@@ -125,6 +130,7 @@ public class LightMap extends Image {
 		}
 		for (LightField.Occluder o : things) sig = sig * 131 + Math.round(o.x * 8) * 977 + Math.round(o.y * 8);
 		sig = sig * 131 + checksum(level.losBlocking);
+		shadowLights = new ArrayList<>(lights);
 		if (sig == shown) return false;
 		shown = sig;
 
@@ -165,6 +171,13 @@ public class LightMap extends Image {
 		return field;
 	}
 
+	private java.util.List<LightField.Light> shadowLights = new ArrayList<>();
+
+	//the lights as they were last worked out, with their flicker
+	public java.util.List<LightField.Light> lights(){
+		return shadowLights;
+	}
+
 	// *** the game drawing slowly ***
 
 	private float watched = 0, slowFor = 0;
@@ -195,5 +208,6 @@ public class LightMap extends Image {
 	public void destroy() {
 		super.destroy();
 		TextureCache.remove(key);
+		if (current == this) current = null;
 	}
 }

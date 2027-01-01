@@ -16,6 +16,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
+import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.Glows;
 import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.GraphicsSettings;
 import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.GraphicsSettings.Quality;
 import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.LightField;
@@ -23,6 +24,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.LightMap;
 import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.LightSources;
 import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.SunBeams;
 import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.TorchProps;
+import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.Water;
 import com.shatteredpixel.shatteredpixeldungeon.fork.lantern.RedLanterns;
 import com.shatteredpixel.shatteredpixeldungeon.fork.living.LightSpots;
 import com.shatteredpixel.shatteredpixeldungeon.fork.seasons.SeasonProps;
@@ -180,6 +182,8 @@ public class LightsTest extends Check {
 			if (l.from == Dungeon.hero.pos) continue;
 			torches++;
 			Assert.assertFalse("a torch shines from the floor in front of its wall", level.losBlocking[l.from]);
+			Assert.assertFalse("a prison torch already has Shattered's halo: no glow of ours on top", l.glow);
+			Assert.assertTrue("a wall torch hangs above a person's head", l.height > 1.2f);
 			Assert.assertTrue("the floor under a torch is lit", map.field().level(l.from) > ambient + 0.2f);
 		}
 		Assert.assertTrue(torches > 0);
@@ -318,6 +322,7 @@ public class LightsTest extends Check {
 		Assert.assertEquals(chest.y, hiding.y, 0f);
 		Assert.assertEquals(chest.radius, hiding.radius, 0f);
 		Assert.assertEquals(chest.strength, hiding.strength, 0f);
+		Assert.assertEquals(chest.height, hiding.height, 0f);
 	}
 
 	private static LightField.Occluder shadowAt( Level level, int cell ){
@@ -414,6 +419,92 @@ public class LightsTest extends Check {
 	}
 
 	//Shattered's GameScene calls it in one place, under the flames and the fog
+	//round 3 (Jose, Jan 1: "Both" and "Not only the reflection but movement and effects"): things have a height, so a
+	//chest's shadow is short and a statue's long, and a light as high as a thing throws its shadow to the light's reach
+	@Test
+	public void tallThingsCastLongerShadows(){
+		int w = 20, h = 9;
+		boolean[] blocking = new boolean[w * h];
+		List<LightField.Light> lights = new ArrayList<>();
+		lights.add(new LightField.Light(4 * w + 3, 3.5f, 4.5f, 14f, 0xFFFFFF, 1f, false).casting().high(1.35f));
+		List<LightField.Occluder> low = new ArrayList<>(), tall = new ArrayList<>();
+		low.add(new LightField.Occluder(6.5f, 4.5f, 0.3f, 0.9f, 0.3f));
+		tall.add(new LightField.Occluder(6.5f, 4.5f, 0.3f, 0.9f, 1.2f));
+
+		LightField open = new LightField(w, h, 4), a = new LightField(w, h, 4), b = new LightField(w, h, 4);
+		open.compute(blocking, 0xFFFFFF, 0.5f, lights);
+		a.compute(blocking, 0xFFFFFF, 0.5f, lights, low);
+		b.compute(blocking, 0xFFFFFF, 0.5f, lights, tall);
+
+		Assert.assertTrue("right behind a low thing: shade", a.at(7.2f, 4.5f) < open.at(7.2f, 4.5f) - 0.02f);
+		Assert.assertEquals("three cells behind a low thing: lit again", open.at(9.5f, 4.5f), a.at(9.5f, 4.5f), 0.0001f);
+		Assert.assertTrue("three cells behind a tall thing: still shade", b.at(9.5f, 4.5f) < open.at(9.5f, 4.5f) - 0.02f);
+	}
+
+	//flames, fire, lava and whatever burns get a soft glow on High; wall torches already have Shattered's halo
+	@Test
+	public void flamesGlow() throws Exception {
+		Level level = floor(3, 4242);
+		int cell = -1;
+		for (int i = 0; i < level.length(); i++) if (level.heroFOV[i] && level.passable[i] && !level.losBlocking[i] && i != Dungeon.hero.pos){ cell = i; break; }
+		Assert.assertTrue(cell >= 0);
+		for (Class<? extends Blob> type : new Class[]{Fire.class, Inferno.class, Lava.class, Brazier.Lit.class, SeasonProps.CandleLight.class, Stove.class, RedLanterns.class}){
+			level.blobs.put(type, Blob.seed(cell, 5, type, level));
+			List<LightField.Light> lights = new ArrayList<>();
+			LightSources.collect(level, Dungeon.hero, lights, false, 0);
+			boolean glows = false;
+			for (LightField.Light l : lights) if (l.from == cell) glows = l.glow;
+			Assert.assertTrue(type.getSimpleName() + " glows", glows);
+			level.blobs.remove(type);
+		}
+		//a field of fire gets a few glows, not a sheet of them: one for each 3x3 block
+		Assert.assertEquals(Glows.block(0, 0), Glows.block(2, 2));
+		Assert.assertNotEquals(Glows.block(2, 2), Glows.block(3, 2));
+		Assert.assertNotEquals(Glows.block(2, 2), Glows.block(2, 3));
+	}
+
+	//the halls' burning water: one light for each 3x3 block of it, so a big pool keeps its look instead of a flat red
+	@Test
+	public void aPoolOfFireIsNotAFlatSheet() throws Exception {
+		Level level = floor(22, 2222);
+		int wide = 0;
+		java.util.HashMap<Integer, Integer> centers = new java.util.HashMap<>();
+		java.util.HashSet<Integer> wet = new java.util.HashSet<>();
+		for (int i = 0; i < level.length(); i++){
+			if (level.map[i] != Terrain.WATER) continue;
+			int x = i % level.width(), y = i / level.width();
+			int block = (y / 3) * 4096 + x / 3;
+			wet.add(block);
+			wide++;
+			if (LightSources.poolCenter(level, i)) centers.merge(block, 1, Integer::sum);
+		}
+		Assert.assertTrue("a halls floor with burning water", wide > 9);
+		Assert.assertEquals("every block of it gives light", wet.size(), centers.size());
+		for (int n : centers.values()) Assert.assertEquals("once", 1, n);
+	}
+
+	//what stands in water, or at its edge, shows in it; glints come about four a second on a brightly lit cell
+	@Test
+	public void waterReflectsAndShimmers() throws Exception {
+		Level level = floor(3, 3131);
+		int wet = -1, edge = -1, dry = -1, w = level.width();
+		for (int i = w; i < level.length() - w; i++){
+			if (level.water[i] && wet < 0) wet = i;
+			if (!level.water[i] && level.water[i + w] && edge < 0) edge = i;
+			if (!level.water[i] && !level.water[i + w] && dry < 0) dry = i;
+		}
+		Assert.assertTrue("a sewer floor with water", wet >= 0 && edge >= 0 && dry >= 0);
+		Assert.assertTrue("standing in water", Water.reflects(level, wet));
+		Assert.assertTrue("at its edge, water below", Water.reflects(level, edge));
+		Assert.assertFalse("on dry floor", Water.reflects(level, dry));
+
+		Assert.assertEquals("no light, no glint", 0f, Water.glintChance(0f, 1f, 50, 12), 0.0001f);
+		//looking at 12 of 50 wet cells each frame, for one second, on fully lit water: about 4 glints on each cell
+		float perCell = Water.glintChance(1f, 1f / 60, 50, 12) * 12 * 60 / 50;
+		Assert.assertEquals(4f, perCell, 0.01f);
+		Assert.assertTrue("brighter light, more glints", Water.glintChance(0.8f, 0.1f, 20, 12) > Water.glintChance(0.2f, 0.1f, 20, 12));
+	}
+
 	@Test
 	public void hookedInOnePlace() throws Exception {
 		String scene = new String(Files.readAllBytes(new File("../java/com/shatteredpixel/shatteredpixeldungeon/scenes/GameScene.java").toPath()), "UTF-8");
@@ -423,6 +514,13 @@ public class LightsTest extends Check {
 		Assert.assertTrue("over the walls", at > scene.indexOf("add( levelWallVisuals );"));
 		Assert.assertTrue("under the flames and sparks", at < scene.indexOf("add( emitters );"));
 		Assert.assertTrue("under the fog", at < scene.indexOf("add( fog );"));
+
+		//round 3: the water's waves, reflections and glints, in the terrain over Shattered's water, under its ripples
+		int water = scene.indexOf("terrain.add( ForkUi.water() );");
+		Assert.assertTrue(water > 0);
+		Assert.assertEquals("once", scene.indexOf("ForkUi.water()"), scene.lastIndexOf("ForkUi.water()"));
+		Assert.assertTrue("over Shattered's water", water > scene.indexOf("terrain.add( water );"));
+		Assert.assertTrue("under the ripples", water < scene.indexOf("terrain.add( ripples );"));
 
 	}
 }

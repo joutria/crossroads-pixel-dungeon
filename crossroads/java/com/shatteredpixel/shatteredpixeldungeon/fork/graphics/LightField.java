@@ -62,6 +62,12 @@ public class LightField {
 		public final boolean flickers;
 		//creatures, items, tall grass and obstacles cast shadows away from it (Occluder)
 		public boolean shadows;
+		//how high above the floor it is, in cells: a thing taller than the light casts its shadow to the end of the
+		//light's reach, a shorter one a shadow as long as its height and the light's make it
+		public float height = 1f;
+		//a soft glow around it on High (Glows); how far above (x, y) the flame is, in cells
+		public boolean glow;
+		public float glowUp;
 
 		public Light( int from, float x, float y, float radius, int rgb, float power, boolean flickers ){
 			this.from = from;
@@ -77,6 +83,17 @@ public class LightField {
 
 		public Light casting(){
 			shadows = true;
+			return this;
+		}
+
+		public Light high( float height ){
+			this.height = height;
+			return this;
+		}
+
+		public Light glowing( float up ){
+			glow = true;
+			glowUp = up;
 			return this;
 		}
 
@@ -96,12 +113,19 @@ public class LightField {
 	//something that casts a shadow: a disc on the floor, in cells
 	public static class Occluder {
 		public final float x, y, radius, strength;
+		//how tall it is, in cells: a rat's shadow is short, a statue's runs to the wall
+		public final float height;
 
 		public Occluder( float x, float y, float radius, float strength ){
+			this(x, y, radius, strength, 1f);
+		}
+
+		public Occluder( float x, float y, float radius, float strength, float height ){
 			this.x = x;
 			this.y = y;
 			this.radius = radius;
 			this.strength = strength;
+			this.height = height;
 		}
 	}
 
@@ -151,7 +175,7 @@ public class LightField {
 		java.util.Arrays.fill(g, ag);
 		java.util.Arrays.fill(b, ab);
 
-		float[] cone = new float[things.size() * 6];
+		float[] cone = new float[things.size() * CONE];
 		for (Light l : lights){
 			if (l.power <= 0 || l.from < 0 || l.from >= width * height) continue;
 			int[] texels = reached.get(l.key());
@@ -234,6 +258,8 @@ public class LightField {
 
 	// *** things' shadows ***
 
+	private static final int CONE = 7;
+
 	//for each thing the light reaches: where it is from the light, and how wide its cone is. Returns how many
 	private int cones( Light l, List<Occluder> things, float[] cone ){
 		int n = 0;
@@ -242,12 +268,15 @@ public class LightField {
 			float d = (float) Math.sqrt(dx * dx + dy * dy);
 			if (d < 0.25f || d > l.radius) continue; //the light itself (the hero's own, a burning creature's), or out of its reach
 			if (!clear(l.baseX, l.baseY, o.x, o.y)) continue;   //behind a wall already
-			cone[n * 6] = dx / d;
-			cone[n * 6 + 1] = dy / d;
-			cone[n * 6 + 2] = d;
-			cone[n * 6 + 3] = Math.min(1.2f, o.radius / d);   //half width of the cone, per cell along it
-			cone[n * 6 + 4] = o.strength;
-			cone[n * 6 + 5] = o.radius;
+			int c = n * CONE;
+			cone[c] = dx / d;
+			cone[c + 1] = dy / d;
+			cone[c + 2] = d;
+			cone[c + 3] = Math.min(1.2f, o.radius / d);   //half width of the cone, per cell along it
+			cone[c + 4] = o.strength;
+			cone[c + 5] = o.radius;
+			//how far past the thing its shadow reaches: by similar triangles, height * distance / (light's height - height)
+			cone[c + 6] = o.height >= l.height - 0.05f ? Float.MAX_VALUE : o.height * d / (l.height - o.height);
 			n++;
 		}
 		return n;
@@ -255,12 +284,13 @@ public class LightField {
 
 	//how much of the light gets past one thing to a point (dx, dy) from the light: 1 all of it
 	private static float shade( float[] cone, int i, float dx, float dy ){
-		float ux = cone[i * 6], uy = cone[i * 6 + 1], d = cone[i * 6 + 2];
+		int c = i * CONE;
+		float ux = cone[c], uy = cone[c + 1], d = cone[c + 2];
 		float along = dx * ux + dy * uy;
-		float start = d - cone[i * 6 + 5] * 0.5f;
+		float start = d - cone[c + 5] * 0.5f;
 		if (along <= start) return 1f;
 		float across = Math.abs(dx * uy - dy * ux);
-		float half = cone[i * 6 + 3] * along;
+		float half = cone[c + 3] * along;
 		//soft edges: full shadow in the middle of the cone, none past 1.25 times its half width
 		float edge = across <= half * 0.8f ? 1f : across >= half * 1.25f ? 0f : (half * 1.25f - across) / (half * 0.45f);
 		if (edge <= 0f) return 1f;
@@ -268,7 +298,12 @@ public class LightField {
 		float behind = along - start;
 		float grow = Math.min(1f, behind * 3f);
 		float thin = 1f / (1f + 0.12f * behind);
-		return 1f - cone[i * 6 + 4] * edge * grow * thin;
+		//and ends where the thing's height no longer hides the light, softly over half a cell
+		float length = cone[c + 6];
+		float past = behind - length;
+		float end = past <= 0f ? 1f : past >= 0.5f ? 0f : 1f - past * 2f;
+		if (end <= 0f) return 1f;
+		return 1f - cone[c + 4] * edge * grow * thin * end;
 	}
 
 	private static long checksum( boolean[] blocking ){

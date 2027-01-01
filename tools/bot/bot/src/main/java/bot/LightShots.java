@@ -16,7 +16,8 @@ import com.watabou.noosa.Scene;
 
 /**
  * mode=lights: the same place of each region with the graphics setting off and on (fork/graphics, docs/fork/GRAPHICS.md).
- * floors=3,7,12,17,22 picks them, again=1 adds a second picture with it off (to tell an animation from the light). It stands the hero near the region's lights and takes shots/NNN-FLOOR-off and -on.
+ * floors=3,7,12,17,22 picks them, again=1 adds a second picture with it off (to tell an animation from the light),
+ * props=1 puts a chest and a sleeping rat beside the hero (fire=1 adds a fire), water=1 stands the hero at the edge of water. It stands the hero near the region's lights and takes shots/NNN-FLOOR-off and -on.
  */
 class LightShots {
 
@@ -107,6 +108,7 @@ class LightShots {
 
 	//the hero where the most of the region's lights are close; enemies sent to sleep so the pictures are the same place
 	static void place(){
+		boolean water = Bot.arg.containsKey("water");
 		int w = Dungeon.level.width();
 		int best = -1, most = 0;
 		for (int c = 0; c < Dungeon.level.length(); c++){
@@ -114,7 +116,11 @@ class LightShots {
 			int n = 0;
 			for (int y = -3; y <= 3; y++) for (int x = -3; x <= 3; x++){
 				int c2 = c + x + y * w;
-				if (c2 >= 0 && c2 < Dungeon.level.length() && Math.abs(c2 % w - c % w) <= 3 && light(Dungeon.level.map[c2])) n++;
+				if (c2 >= 0 && c2 < Dungeon.level.length() && Math.abs(c2 % w - c % w) <= 3){
+					if (light(Dungeon.level.map[c2])) n += 2;
+					//water=1: water close by, under the hero, for its reflection
+					if (water && Dungeon.level.water[c2] && Math.abs(y) <= 2) n += (c2 == c + w ? 6 : 1);
+				}
 			}
 			if (n > most){ most = n; best = c; }
 		}
@@ -175,5 +181,13 @@ class LightShots {
 			}
 		}
 		for (com.shatteredpixel.shatteredpixeldungeon.items.Heap h : Dungeon.level.heaps.valueList()) if (h.sprite != null) h.sprite.view(h);
+		//fire=1: a fire two cells away, for its light, glow and shadows
+		if (Bot.arg.containsKey("fire")) for (int n : new int[]{-2, 2, -2 * w, 2 * w}){
+			int c = hero + n;
+			if (c > 0 && c < Dungeon.level.length() && Dungeon.level.passable[c] && !Dungeon.level.water[c]){
+				GameScene.add(Blob.seed(c, 8, com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Fire.class));
+				break;
+			}
+		}
 	}
 }

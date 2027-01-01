@@ -108,6 +108,19 @@ public class LightSources {
 	public static final int TORCH = 0xFFA458, GREEN_FLAME = 0x70FF78, HALLS_FIRE = 0xFF5A28, VEIN = 0x88B8FF,
 			FIRE = 0xFF8434, SUN = 0xFFF2CC, HERO = 0xFFEEDD, SACRIFICE = 0xC070FF, GLOW = 0xC8FF70, RED_PAPER = 0xFF4A38, MOON = 0xA8C4FF;
 
+	//whether this water cell gives the light of its 3x3 block: the block's middle cell, or, when that is dry, the
+	//block's first wet cell
+	public static boolean poolCenter( Level level, int cell ){
+		int w = level.width(), x = cell % w, y = cell / w;
+		int bx = x - x % 3, by = y - y % 3;
+		int mid = (bx + 1) + (by + 1) * w;
+		if (bx + 1 < w && (by + 1) * w < level.length() && level.map[mid] == Terrain.WATER) return cell == mid;
+		for (int yy = by; yy < by + 3 && yy < level.height(); yy++)
+			for (int xx = bx; xx < bx + 3 && xx < w; xx++)
+				if (level.map[xx + yy * w] == Terrain.WATER) return xx + yy * w == cell;
+		return false;
+	}
+
 	//the floor's own lights; time moves the flames of those that flicker
 	public static void collect( Level level, Hero hero, List<LightField.Light> out, boolean flicker, float time ){
 		Region region = region(level);
@@ -115,39 +128,52 @@ public class LightSources {
 			int t = level.map[i];
 			switch (region){
 				case PRISON:
-					if (t == Terrain.WALL_DECO) add(level, out, i, 5.5f, TORCH, 0.7f, flicker, time, true);
+					if (t == Terrain.WALL_DECO) mark(add(level, out, i, 5.5f, TORCH, 0.7f, flicker, time, true), WALL_HIGH, -1);
 					break;
 				case CITY:
-					if (t == Terrain.REGION_DECO || t == Terrain.REGION_DECO_ALT) add(level, out, i, 3.5f, GREEN_FLAME, 0.5f, flicker, time, true);
+					if (t == Terrain.REGION_DECO || t == Terrain.REGION_DECO_ALT) mark(add(level, out, i, 3.5f, GREEN_FLAME, 0.5f, flicker, time, true), WALL_HIGH, -1);
 					break;
 				case HALLS:
-					if (t == Terrain.WATER) add(level, out, i, 2.5f, HALLS_FIRE, 0.45f, flicker, time, false);
+					//the burning water: one light for each 3x3 block of it, so a big pool glows as a small one does
+					//instead of adding up to a flat sheet (and no halo: it already glows on its own)
+					if (t == Terrain.WATER && poolCenter(level, i)) mark(add(level, out, i, 3f, HALLS_FIRE, 0.45f, flicker, time, false), 0.1f, -1);
 					break;
 				case CAVES:
-					if (t == Terrain.WALL_DECO) add(level, out, i, 2f, VEIN, 0.3f, false, time, false);
+					if (t == Terrain.WALL_DECO) mark(add(level, out, i, 2f, VEIN, 0.3f, false, time, false), 1f, -1);
 					break;
 				default:
 			}
 		}
 
 		//what burns only where the hero sees it: light must not tell what is out of sight
+		int n = out.size();
 		blob(level, out, Fire.class, 4f, FIRE, 0.9f, true, flicker, time, true);
+		n = mark(out, n, 0.5f, 0.2f);
 		blob(level, out, Inferno.class, 4.5f, FIRE, 1f, true, flicker, time, true);
+		n = mark(out, n, 0.7f, 0.25f);
 		blob(level, out, SacrificialFire.class, 3f, SACRIFICE, 0.6f, true, flicker, time, false);
+		n = mark(out, n, 0.5f, 0.2f);
 		blob(level, out, Lava.class, 2.5f, HALLS_FIRE, 0.5f, true, flicker, time, false);
+		n = mark(out, n, 0.1f, 0.1f);
 		//a floor's own torches and braziers are known once seen, like the prison's
 		blob(level, out, Brazier.Lit.class, 4f, TORCH, 0.8f, false, flicker, time, true);
+		n = mark(out, n, 0.9f, 0.45f);
+		//the holidays' candles, on tables; the workshop's stoves, fire low in their mouth; Lantern Night's red paper
+		//lanterns, hung overhead, which glow all over
 		blob(level, out, SeasonProps.CandleLight.class, 2.5f, TORCH, 0.6f, false, flicker, time, true);
+		n = mark(out, n, 0.5f, 0.15f);
 		//these two keep their cold ones in the same blob
 		blob(level, out, Stove.class, Stove.LIT, 4.5f, TORCH, 0.8f, false, flicker, time, true);
+		n = mark(out, n, 0.6f, 0.25f);
 		blob(level, out, RedLanterns.class, RedLanterns.LIT, 4f, RED_PAPER, 0.8f, false, flicker, time, true);
+		mark(out, n, 1.4f, 0.6f);
 		Blob torches = level.blobs.get(LightSpots.Torch.class);
 		if (live(torches)) for (int i = 0; i < torches.cur.length && i < level.length(); i++){
 			if (torches.cur[i] > 0) torch(level, out, i, flicker, time);
 		}
 		Blob sun = level.blobs.get(LightSpots.Sunbeam.class);
 		if (live(sun) && !DayNight.isNight()) for (int i = 0; i < sun.cur.length && i < level.length(); i++){
-			if (sun.cur[i] > 0) add(level, out, i, 1.6f, SUN, 0.5f, false, time, false);
+			if (sun.cur[i] > 0) mark(add(level, out, i, 1.6f, SUN, 0.5f, false, time, false), 3f, -1);
 		}
 
 		//sunlight in the gardens, and at night the moon's (SunBeams)
@@ -157,9 +183,9 @@ public class LightSources {
 		//creatures that glow or burn
 		for (Mob m : level.mobs.toArray(new Mob[0])){
 			if (m.pos < 0 || m.pos >= level.length() || !level.heroFOV[m.pos]) continue;
-			if (m.buff(Burning.class) != null || m instanceof SeasonProps.BurningDoll) add(level, out, m.pos, 3.5f, FIRE, 0.8f, flicker, time, true);
-			else if (m instanceof Elemental.FireElemental) add(level, out, m.pos, 3f, FIRE, 0.6f, flicker, time, true);
-			else if (m instanceof GlowWorm) add(level, out, m.pos, 2.5f, GLOW, 0.45f, false, time, false);
+			if (m.buff(Burning.class) != null || m instanceof SeasonProps.BurningDoll) mark(add(level, out, m.pos, 3.5f, FIRE, 0.8f, flicker, time, true), 0.6f, 0.35f);
+			else if (m instanceof Elemental.FireElemental) mark(add(level, out, m.pos, 3f, FIRE, 0.6f, flicker, time, true), 0.6f, 0.35f);
+			else if (m instanceof GlowWorm) mark(add(level, out, m.pos, 2.5f, GLOW, 0.45f, false, time, false), 0.3f, 0.15f);
 		}
 
 		if (hero != null && hero.pos >= 0 && hero.pos < level.length()){
@@ -171,7 +197,8 @@ public class LightSources {
 			LightField.Light l = new LightField.Light(hero.pos, hero.pos % w + 0.5f, hero.pos / w + 0.5f,
 					carries ? 7f : 6f, burning ? FIRE : carries ? TORCH : HERO, power, carries || burning);
 			if (l.flickers && flicker) flame(l, hero.pos, time);
-			out.add(l.casting());
+			//carried at the chest; burning, all over
+			out.add(l.casting().high(burning ? 0.6f : 0.9f));
 		}
 	}
 
@@ -204,7 +231,7 @@ public class LightSources {
 		float y = onWall(level, cell) ? cell / w + 0.05f : cell / w + 0.35f;
 		LightField.Light l = new LightField.Light(cell, cell % w + 0.5f, y, 5.5f, TORCH, 0.7f, true);
 		if (flicker) flame(l, cell, time);
-		out.add(l.casting());
+		out.add(l.casting().high(onWall(level, cell) ? WALL_HIGH : 1.2f));
 	}
 
 	//a torch on this floor cell hangs on the wall right above it
@@ -216,8 +243,24 @@ public class LightSources {
 				&& t != Terrain.CRYSTAL_DOOR && t != Terrain.BARRICADE && t != Terrain.BOOKSHELF;
 	}
 
+	//torches and flames on walls hang above a standing hero
+	static final float WALL_HIGH = 1.35f;
+
+	//sets the height, and a glow (up >= 0, on High, drawn by Glows) of a light just added
+	static void mark( LightField.Light l, float height, float up ){
+		if (l == null) return;
+		l.high(height);
+		if (up >= 0) l.glowing(up);
+	}
+
+	//the same for every light added since start; returns where the list ends now
+	static int mark( List<LightField.Light> out, int start, float height, float up ){
+		for (int i = start; i < out.size(); i++) mark(out.get(i), height, up);
+		return out.size();
+	}
+
 	//a light in a wall shines on the floor in front of it
-	static void add( Level level, List<LightField.Light> out, int cell, float radius, int rgb, float power,
+	static LightField.Light add( Level level, List<LightField.Light> out, int cell, float radius, int rgb, float power,
 					 boolean flicker, float time, boolean shadows ){
 		int w = level.width();
 		int x = cell % w, y = cell / w;
@@ -225,7 +268,7 @@ public class LightSources {
 		float cy = y + 0.5f;
 		if (level.losBlocking[cell]){
 			int below = cell + w;
-			if (below >= level.length() || level.losBlocking[below]) return; //faces no floor: nothing to light
+			if (below >= level.length() || level.losBlocking[below]) return null; //faces no floor: nothing to light
 			from = below;
 			cy = y + 1.05f;
 		}
@@ -233,6 +276,7 @@ public class LightSources {
 		if (flicker) flame(l, cell, time);
 		if (shadows) l.casting();
 		out.add(l);
+		return l;
 	}
 
 	//a flame's strength and place move a few times a second, different for every cell
@@ -258,16 +302,19 @@ public class LightSources {
 		for (Mob m : level.mobs.toArray(new Mob[0])) character(level, m, out);
 		character(level, hero, out);
 		for (com.shatteredpixel.shatteredpixeldungeon.items.Heap h : level.heaps.valueList()){
-			if (h.pos >= 0 && h.pos < level.length() && level.heroFOV[h.pos]) cell(level, h.pos, 0.3f, 0.75f, out);
+			if (h.pos < 0 || h.pos >= level.length() || !level.heroFOV[h.pos]) continue;
+			//a chest, a tomb or remains stand up; a loose item lies flat
+			if (h.type == com.shatteredpixel.shatteredpixeldungeon.items.Heap.Type.HEAP) cell(level, h.pos, 0.22f, 0.6f, 0.25f, out);
+			else chest(level, h.pos, out);
 		}
 		for (int i = 0; i < level.length(); i++){
 			if (!level.heroFOV[i]) continue;
 			switch (level.map[i]){
-				case Terrain.STATUE: case Terrain.STATUE_SP: cell(level, i, 0.4f, 0.9f, out); break;
-				case Terrain.BARRICADE: cell(level, i, 0.45f, 0.8f, out); break;
-				case Terrain.ALCHEMY: cell(level, i, 0.35f, 0.7f, out); break;
-				case Terrain.PEDESTAL: cell(level, i, 0.3f, 0.5f, out); break;
-				case Terrain.HIGH_GRASS: case Terrain.FURROWED_GRASS: if (grass) cell(level, i, 0.42f, 0.6f, out); break;
+				case Terrain.STATUE: case Terrain.STATUE_SP: cell(level, i, 0.4f, 0.9f, 1.5f, out); break;
+				case Terrain.BARRICADE: cell(level, i, 0.45f, 0.8f, 1f, out); break;
+				case Terrain.ALCHEMY: cell(level, i, 0.35f, 0.7f, 0.6f, out); break;
+				case Terrain.PEDESTAL: cell(level, i, 0.3f, 0.5f, 0.6f, out); break;
+				case Terrain.HIGH_GRASS: case Terrain.FURROWED_GRASS: if (grass) cell(level, i, 0.42f, 0.6f, 0.6f, out); break;
 				default:
 			}
 		}
@@ -277,24 +324,32 @@ public class LightSources {
 		if (c == null || c.pos < 0 || c.pos >= level.length() || !level.heroFOV[c.pos]) return;
 		//a mimic that still hides casts a chest's shadow: its own would give it away
 		if (c instanceof Mimic && c.alignment == com.shatteredpixel.shatteredpixeldungeon.actors.Char.Alignment.NEUTRAL){
-			cell(level, c.pos, 0.3f, 0.75f, out);
+			chest(level, c.pos, out);
 			return;
 		}
 		com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite s = c.sprite;
 		if (s != null && (!s.visible || s.alpha() < 0.2f)) return;
 		float size = com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap.SIZE;
-		float x, y;
+		float x, y, wide = 0.32f, tall = 0.9f;
 		if (s != null && s.parent != null){
 			x = (s.x + s.width() / 2f) / size;
 			y = (s.y + s.height()) / size - 0.3f;
+			//as wide and as tall as its picture: a rat is low, a golem tall
+			wide = Math.max(0.2f, Math.min(0.6f, s.width() / size * 0.33f));
+			tall = Math.max(0.3f, Math.min(2.5f, s.height() / size * 0.9f));
 		} else {
 			x = c.pos % level.width() + 0.5f;
 			y = c.pos / level.width() + 0.6f;
 		}
-		out.add(new LightField.Occluder(x, y, 0.32f, 0.9f));
+		out.add(new LightField.Occluder(x, y, wide, 0.9f, tall));
 	}
 
-	private static void cell( Level level, int i, float radius, float strength, List<LightField.Occluder> out ){
-		out.add(new LightField.Occluder(i % level.width() + 0.5f, i / level.width() + 0.55f, radius, strength));
+	//a chest, a box or a hiding mimic: one shape for all, so the light never tells them apart
+	private static void chest( Level level, int i, List<LightField.Occluder> out ){
+		cell(level, i, 0.32f, 0.8f, 0.55f, out);
+	}
+
+	private static void cell( Level level, int i, float radius, float strength, float height, List<LightField.Occluder> out ){
+		out.add(new LightField.Occluder(i % level.width() + 0.5f, i / level.width() + 0.55f, radius, strength, height));
 	}
 }

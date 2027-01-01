@@ -30,8 +30,10 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks;
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.Glows;
 import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.LightMap;
 import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.SunBeams;
+import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.Water;
 import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.TorchProps;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.WellWater;
@@ -140,10 +142,17 @@ public class ForkUi {
 		Group g = new Group();
 		TorchProps torches = new TorchProps(Dungeon.level);
 		g.add(torches);
-		g.add(new LightMap(Dungeon.level));
+		LightMap map = new LightMap(Dungeon.level);
+		g.add(map);
 		g.add(torches.flames);
 		g.add(new SunBeams(Dungeon.level));
+		g.add(new Glows(map));
 		return g;
+	}
+
+	//GameScene.create: water that moves, reflects and shimmers, right over Shattered's water (fork/graphics)
+	public static Water water(){
+		return new Water(Dungeon.level);
 	}
 
 

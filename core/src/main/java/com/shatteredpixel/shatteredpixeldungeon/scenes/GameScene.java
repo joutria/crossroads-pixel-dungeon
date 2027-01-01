@@ -258,6 +258,7 @@ public class GameScene extends PixelScene {
 		water.autoAdjust = true;
 		terrain.add( water );
 
+		terrain.add( ForkUi.water() ); //fork: water that moves, reflects and shimmers (fork/graphics)
 		ripples = new Group();
 		terrain.add( ripples );
 

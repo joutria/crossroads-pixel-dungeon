@@ -42,13 +42,15 @@ obstacles, chests, enemies, etc", and "You may need to implement ray casting tec
   inside the cone the disc makes from the light, gets less of that light: each thing casts a shadow away from each light
   that reaches it, as long as the light's reach, across the floor and up the walls behind it, soft at the edges. Other
   lights still reach into it, so a torch's shadow is lit by the hero's light. A light never shades what carries it (the
-  hero's own light, a burning creature).
+  hero's own light, a burning creature). A mimic that still hides casts a chest's shadow, so light never gives it away.
 - **Flicker**: flames change strength and move a little several times a second (`LightSources.flame`), and the rays and
   cones are cast again from where they are, so their shadows sway with them.
 - **Every light has a source, every flame gives light** (`LightSources`): the prison's wall torches, the city's green
   flames, the halls' streams of fire, the glints in the caves' walls, fire and inferno in sight, sacrificial fire, the
   Veil's lit braziers, the rifts' lava, fire elementals, glow worms and anything burning, the fork's torches and
-  sunbeams, and the hero, whose light is larger and warmer with a lantern or a Light buff.
+  sunbeams, the holidays' candles and burning doll, the workshop's lit stoves, Lantern Night's lit red lanterns, and the hero,
+  whose light is larger and warmer with a lantern (the paper one too) or a Light buff. **A new thing that burns or glows needs
+  its line in `LightSources.collect`.**
 - **The fork's torches** (`fork/living/LightSpots`, `TorchProps`): they hang on the wall over the nearest floor cell
   under a wall, within 6 steps of where the floor picked them (the same every time), drawn as iron and wood
   (`custom/fork_torches.png`, `tools/art/torches/make_torches.py`) with Shattered's flames, or smoke once cold. Only in a

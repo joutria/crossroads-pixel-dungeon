@@ -35,9 +35,14 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.DayNight;
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.Lantern;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Elemental;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mimic;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.fork.lantern.PaperLantern;
+import com.shatteredpixel.shatteredpixeldungeon.fork.lantern.RedLanterns;
 import com.shatteredpixel.shatteredpixeldungeon.fork.living.LightSpots;
 import com.shatteredpixel.shatteredpixeldungeon.fork.mobs.GlowWorm;
+import com.shatteredpixel.shatteredpixeldungeon.fork.seasons.SeasonProps;
+import com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Stove;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.Brazier;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.Lava;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
@@ -52,7 +57,8 @@ import java.util.List;
  * (docs/fork/GRAPHICS.md, Jose Jan 1 2027: "fix all those inconsistencies"): the prison's wall torches, the city's green
  * flames, the halls' streams of fire, the glints in the caves' walls, fire and inferno, sacrificial fire, the fork's
  * torches on their walls (TorchProps) and sunbeams (fork/living), the Veil's lit braziers, the rifts' lava, fire
- * elementals, glow worms and anything burning. The hero carries a soft light, larger with a lantern or a Light buff.
+ * elementals, glow worms and anything burning, the holidays' candles and burning doll, the workshop's lit stoves and
+ * Lantern Night's lit red lanterns. The hero carries a soft light, larger with a lantern or a Light buff.
  * Flames flicker, and their light moves a little with them, and so do the shadows it casts. What casts shadows
  * is in {@link #occluders}.
  */
@@ -99,7 +105,7 @@ public class LightSources {
 	}
 
 	public static final int TORCH = 0xFFA458, GREEN_FLAME = 0x70FF78, HALLS_FIRE = 0xFF5A28, VEIN = 0x88B8FF,
-			FIRE = 0xFF8434, SUN = 0xFFF2CC, HERO = 0xFFEEDD, SACRIFICE = 0xC070FF, GLOW = 0xC8FF70;
+			FIRE = 0xFF8434, SUN = 0xFFF2CC, HERO = 0xFFEEDD, SACRIFICE = 0xC070FF, GLOW = 0xC8FF70, RED_PAPER = 0xFF4A38;
 
 	//the floor's own lights; time moves the flames of those that flicker
 	public static void collect( Level level, Hero hero, List<LightField.Light> out, boolean flicker, float time ){
@@ -130,6 +136,10 @@ public class LightSources {
 		blob(level, out, Lava.class, 2.5f, HALLS_FIRE, 0.5f, true, flicker, time, false);
 		//a floor's own torches and braziers are known once seen, like the prison's
 		blob(level, out, Brazier.Lit.class, 4f, TORCH, 0.8f, false, flicker, time, true);
+		blob(level, out, SeasonProps.CandleLight.class, 2.5f, TORCH, 0.6f, false, flicker, time, true);
+		//these two keep their cold ones in the same blob
+		blob(level, out, Stove.class, Stove.LIT, 4.5f, TORCH, 0.8f, false, flicker, time, true);
+		blob(level, out, RedLanterns.class, RedLanterns.LIT, 4f, RED_PAPER, 0.8f, false, flicker, time, true);
 		Blob torches = level.blobs.get(LightSpots.Torch.class);
 		if (live(torches)) for (int i = 0; i < torches.cur.length && i < level.length(); i++){
 			if (torches.cur[i] > 0) torch(level, out, i, flicker, time);
@@ -142,14 +152,14 @@ public class LightSources {
 		//creatures that glow or burn
 		for (Mob m : level.mobs.toArray(new Mob[0])){
 			if (m.pos < 0 || m.pos >= level.length() || !level.heroFOV[m.pos]) continue;
-			if (m.buff(Burning.class) != null) add(level, out, m.pos, 3.5f, FIRE, 0.8f, flicker, time, true);
+			if (m.buff(Burning.class) != null || m instanceof SeasonProps.BurningDoll) add(level, out, m.pos, 3.5f, FIRE, 0.8f, flicker, time, true);
 			else if (m instanceof Elemental.FireElemental) add(level, out, m.pos, 3f, FIRE, 0.6f, flicker, time, true);
 			else if (m instanceof GlowWorm) add(level, out, m.pos, 2.5f, GLOW, 0.45f, false, time, false);
 		}
 
 		if (hero != null && hero.pos >= 0 && hero.pos < level.length()){
 			int w = level.width();
-			boolean carries = Lantern.lit(hero) || hero.buff(Light.class) != null;
+			boolean carries = Lantern.lit(hero) || PaperLantern.burning(hero) || hero.buff(Light.class) != null;
 			boolean burning = hero.buff(Burning.class) != null;
 			float ambient = ambientLevel(level);
 			float power = burning ? 0.8f : carries ? 0.6f : Math.max(0.15f, 1.02f - ambient);
@@ -166,10 +176,16 @@ public class LightSources {
 
 	private static void blob( Level level, List<LightField.Light> out, Class<? extends Blob> type, float radius, int rgb,
 							  float power, boolean inSight, boolean flicker, float time, boolean shadows ){
+		blob(level, out, type, 1, radius, rgb, power, inSight, flicker, time, shadows);
+	}
+
+	//only the cells where the blob has at least this much
+	private static void blob( Level level, List<LightField.Light> out, Class<? extends Blob> type, int least, float radius, int rgb,
+							  float power, boolean inSight, boolean flicker, float time, boolean shadows ){
 		Blob b = level.blobs.get(type);
 		if (!live(b)) return;
 		for (int i = 0; i < b.cur.length && i < level.length(); i++){
-			if (b.cur[i] > 0 && (!inSight || level.heroFOV[i])) add(level, out, i, radius, rgb, power, flicker, time, shadows);
+			if (b.cur[i] >= least && (!inSight || level.heroFOV[i])) add(level, out, i, radius, rgb, power, flicker, time, shadows);
 		}
 	}
 
@@ -254,6 +270,11 @@ public class LightSources {
 
 	private static void character( Level level, com.shatteredpixel.shatteredpixeldungeon.actors.Char c, List<LightField.Occluder> out ){
 		if (c == null || c.pos < 0 || c.pos >= level.length() || !level.heroFOV[c.pos]) return;
+		//a mimic that still hides casts a chest's shadow: its own would give it away
+		if (c instanceof Mimic && c.alignment == com.shatteredpixel.shatteredpixeldungeon.actors.Char.Alignment.NEUTRAL){
+			cell(level, c.pos, 0.3f, 0.75f, out);
+			return;
+		}
 		com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite s = c.sprite;
 		if (s != null && (!s.visible || s.alpha() < 0.2f)) return;
 		float size = com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap.SIZE;

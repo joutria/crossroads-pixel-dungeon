@@ -1493,7 +1493,8 @@ Cada pozo se reconoce por lo que lo rodea, y al examinarlo te dice cómo se usa:
 - **Día y noche:** de noche ves menos. La linterna, una habilidad que se activa y se apaga, ayuda, pero te delata. Con el reloj de arena del tiempo lleno puedes gastar
   toda su carga en traer el amanecer, que quema a los no muertos a la vista y despierta a todos, o el anochecer. Da hambre.
 - **Sucesos:** una manada de paso, un nido de plaga o un asalto a la tienda.
-- **Luz:** las antorchas y los rayos de sol te delatan y debilitan a los muertos vivientes.
+- **Luz:** las antorchas y los rayos de sol te delatan y debilitan a los muertos vivientes. Las llamas iluminan la sala y todo proyecta
+  sombra; en Contenido nuevo > Interfaz > Gráficos eliges cuánta (alto, bajo, apagado o automático).
 - **Jefes:** cuando muere uno, eliges cómo cambia la región siguiente: invierno, ríos de sangre o sol muerto.
 - **Facciones:** gnolls, enanos y muertos vivientes recuerdan a quién matas, y pueden ofrecerte una tregua.
 - **Cebo:** lanza carne o pescado, y las bestias dejan de perseguirte para comer.

@@ -27,7 +27,7 @@ class Ui {
 			"fork.skills.WndSkills", "fork.route.WndRouteMap", "fork.WndForkSettings", "fork.WndForkProfiles",
 			"fork.WndCombatStyle", "fork.report.WndBugReport", "fork.report.WndRunLog", "fork.journal.WndMessageHistory", "history:full", "ally:orders", "ally:info", "ally:skills", "talents:replace", "spells:all",
 			"chals:shattered", "chals:groups", "chals:ENEMIES", "chals:COMBAT", "chals:ITEMS", "chals:FLOORS", "times:none", "times:full", "item:big",
-			"belly:empty", "belly:full", "belly:replace", "skills:powers"};
+			"belly:empty", "belly:full", "belly:replace", "skills:powers", "graphics:page", "graphics:choices"};
 
 	static int step = 0, wait = 0, sceneIdx = 0, wndIdx = 0, itemIdx = 0, tab = 0;
 	static List<Item> items;
@@ -113,6 +113,8 @@ class Ui {
 				return new com.shatteredpixel.shatteredpixeldungeon.fork.speedrun.WndSpeedrunTimes();
 			//the Devourer: nothing eaten, everything eaten as a Chimera, no room for a trait, and the power of every boss
 			case "belly:empty": case "belly:full": case "belly:replace": case "skills:powers": return devourer(n);
+			case "graphics:page": return new com.shatteredpixel.shatteredpixeldungeon.fork.WndForkSettings(com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings.Group.INTERFACE);
+			case "graphics:choices": return com.shatteredpixel.shatteredpixeldungeon.fork.graphics.GraphicsSettings.window(com.shatteredpixel.shatteredpixeldungeon.fork.graphics.GraphicsSettings.button());
 			case "history:full": //a long run's messages: pages, floors, colours, repeats and long lines
 				for (int i = 0; i < 150; i++){
 					if (i % 40 == 0) Dungeon.depth++;

@@ -8,7 +8,10 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Inferno;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.SacrificialFire;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mimic;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat;
+import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
+import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkSettings;
@@ -18,7 +21,10 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.LightField;
 import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.LightMap;
 import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.LightSources;
 import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.TorchProps;
+import com.shatteredpixel.shatteredpixeldungeon.fork.lantern.RedLanterns;
 import com.shatteredpixel.shatteredpixeldungeon.fork.living.LightSpots;
+import com.shatteredpixel.shatteredpixeldungeon.fork.seasons.SeasonProps;
+import com.shatteredpixel.shatteredpixeldungeon.fork.workshop.Stove;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.Brazier;
 import com.shatteredpixel.shatteredpixeldungeon.fork.zones.Lava;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
@@ -265,11 +271,21 @@ public class LightsTest extends Check {
 		for (int i = 0; i < level.length(); i++) if (level.heroFOV[i] && level.passable[i] && !level.losBlocking[i] && i != Dungeon.hero.pos){ cell = i; break; }
 		Assert.assertTrue(cell >= 0);
 		int before = count(level);
-		for (Class<? extends Blob> type : new Class[]{Fire.class, Inferno.class, SacrificialFire.class, Lava.class, Brazier.Lit.class}){
+		for (Class<? extends Blob> type : new Class[]{Fire.class, Inferno.class, SacrificialFire.class, Lava.class, Brazier.Lit.class, SeasonProps.CandleLight.class, Stove.class, RedLanterns.class}){
 			level.blobs.put(type, Blob.seed(cell, 5, type, level));
 			Assert.assertEquals(type.getSimpleName() + " gives light", before + 1, count(level));
 			level.blobs.remove(type);
 		}
+		for (Class<? extends Blob> type : new Class[]{Stove.class, RedLanterns.class}){
+			level.blobs.put(type, Blob.seed(cell, 1, type, level));
+			Assert.assertEquals("a cold " + type.getSimpleName() + " gives none", before, count(level));
+			level.blobs.remove(type);
+		}
+		SeasonProps.BurningDoll doll = new SeasonProps.BurningDoll();
+		doll.pos = cell;
+		level.mobs.add(doll);
+		Assert.assertEquals("the burning doll gives light", before + 1, count(level));
+		level.mobs.remove(doll);
 		Rat rat = new Rat();
 		rat.pos = cell;
 		level.mobs.add(rat);
@@ -280,6 +296,34 @@ public class LightsTest extends Check {
 		Assert.assertEquals("not out of sight", before, count(level));
 		level.heroFOV[cell] = true;
 		level.mobs.remove(rat);
+	}
+
+	//the light must not tell a mimic from a chest
+	@Test
+	public void aHidingMimicCastsAChestsShadow() throws Exception {
+		Level level = floor(3, 4242);
+		int cell = -1;
+		for (int i = 0; i < level.length(); i++) if (level.heroFOV[i] && level.passable[i] && level.heaps.get(i) == null && level.findMob(i) == null && i != Dungeon.hero.pos){ cell = i; break; }
+		Assert.assertTrue(cell >= 0);
+		level.drop(new Gold(1), cell).type = Heap.Type.CHEST;
+		LightField.Occluder chest = shadowAt(level, cell);
+		level.heaps.remove(cell);
+		Mimic mimic = new Mimic();
+		mimic.pos = cell;
+		level.mobs.add(mimic);
+		LightField.Occluder hiding = shadowAt(level, cell);
+		Assert.assertEquals(chest.x, hiding.x, 0f);
+		Assert.assertEquals(chest.y, hiding.y, 0f);
+		Assert.assertEquals(chest.radius, hiding.radius, 0f);
+		Assert.assertEquals(chest.strength, hiding.strength, 0f);
+	}
+
+	private static LightField.Occluder shadowAt( Level level, int cell ){
+		List<LightField.Occluder> things = new ArrayList<>();
+		LightSources.occluders(level, Dungeon.hero, things, false);
+		int w = level.width();
+		for (LightField.Occluder o : things) if ((int) o.x == cell % w && (int) o.y == cell / w) return o;
+		throw new AssertionError("nothing casts a shadow there");
 	}
 
 	//Jose: "shadows should be casted away from the objects to the walls", "You may need to implement ray casting tech"

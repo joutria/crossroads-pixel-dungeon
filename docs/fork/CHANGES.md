@@ -452,7 +452,7 @@ Ideas only: no art, text or code comes from those games. Code in `fork/living/`,
 - `Masteries`: nine weapon families, ranks at 8/25/50 kills. A new weapon needs its line in the names map.
 - `weapons/`: twelve weapons (tiers 2 to 5) so that every family has several. Recolored sprites, row 14 of
   `items_custom.png`; they enter the loot through `ForkLoot`.
-- `FloorWeather`, `LightSpots` (torches and sunbeams), `FloorEvents` (herd, plague nest, shop raid; at most one per
+- `FloorWeather`, `LightSpots` (torches, on walls since v2.10, and sunbeams; drawn light and shadow: [GRAPHICS.md](GRAPHICS.md)), `FloorEvents` (herd, plague nest, shop raid; at most one per
   region), `TwinAltar` (once per run), `BossLegacy` (choice after each boss, for the next region).
 - `LootBearer` (enemies using floor loot), `BeastBait`, `FriendlyFire` (cunning enemies spare their own side),
   `Factions` (reputation and truces), `Rival` (trade, hire or fight; stays on its floor unless

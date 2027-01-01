@@ -44,9 +44,9 @@ public class GraphicsSettings extends GameSettings {
 	public enum Quality {
 		//only Shattered's pictures
 		OFF,
-		//light and shadow, flames that flicker, and shadows from the hero's own light
+		//light and shadow, and flames that flicker, at 2 light pixels a cell
 		LOW,
-		//and shadows from every flame, tall grass too
+		//the same at 4 light pixels a cell, and tall grass casts shadows too
 		HIGH
 	}
 
@@ -115,17 +115,22 @@ public class GraphicsSettings extends GameSettings {
 			@Override
 			protected void onClick() {
 				super.onClick();
-				String auto = Messages.get(GraphicsSettings.class, "auto", name(automatic()));
-				ShatteredPixelDungeon.scene().addToFront(new WndOptions(
-						Messages.get(GraphicsSettings.class, "title"),
-						Messages.get(GraphicsSettings.class, "body"),
-						auto, name(Quality.HIGH), name(Quality.LOW), name(Quality.OFF)){
-					@Override
-					protected void onSelect( int index ) {
-						quality(index == 0 ? null : Quality.values()[Quality.values().length - index]);
-						text(Messages.get(GraphicsSettings.class, "button", name(quality())));
-					}
-				});
+				ShatteredPixelDungeon.scene().addToFront(window(this));
+			}
+		};
+	}
+
+	//the four choices; the button that opened it says the new one
+	public static WndOptions window( RedButton from ){
+		return new WndOptions(
+				Messages.get(GraphicsSettings.class, "title"),
+				Messages.get(GraphicsSettings.class, "body"),
+				Messages.get(GraphicsSettings.class, "auto", name(automatic())),
+				name(Quality.HIGH), name(Quality.LOW), name(Quality.OFF)){
+			@Override
+			protected void onSelect( int index ) {
+				quality(index == 0 ? null : Quality.values()[Quality.values().length - index]);
+				from.text(Messages.get(GraphicsSettings.class, "button", name(quality())));
 			}
 		};
 	}

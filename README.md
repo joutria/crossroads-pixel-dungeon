@@ -245,7 +245,8 @@ antes de que existieran las regiones nuevas siguen con los 26 pisos de SPD.
 
 ### Excavados en la roca
 
-Los pisos parecen estar bajo tierra. Aquí y allá una pared tiene un hueco con una roca musgosa, una estatua o un pozo por el
+Los pisos parecen estar bajo tierra, y cada región tiene sus propias paredes: ladrillo gastado en las alcantarillas, raíces y
+capullos en el Nido de arañas, roca apuntalada con tablones en las cuevas, vigas y yeso en la ciudad enana. Aquí y allá una pared tiene un hueco con una roca musgosa, una estatua o un pozo por el
 que puedes saltar al piso siguiente, una cascada fina cae a un charco y el musgo crece al pie de los muros. Nada de esto
 cierra el paso. Se apaga en "Contenido nuevo", en Pisos.
 
@@ -759,7 +760,7 @@ pergamino de pasaje o una baliza de retorno.
 
 ## El Abismo
 
-<img src="docs/guia/regiones/abyss.gif" alt="Un piso del Abismo, con sus sombras" width="100%">
+<img src="docs/guia/regiones/abyss.gif" alt="Un piso del Abismo, sin paredes, sobre el vacío" width="100%">
 
 Detrás del Amuleto hay unas escaleras que bajan sin fin. Cada piso hace a los enemigos un 4 % más fuertes, y cada cinco
 pisos una pesadilla vigila la bajada. Si la vences, eliges uno de tres premios y el piso siguiente tiene tienda. Puedes

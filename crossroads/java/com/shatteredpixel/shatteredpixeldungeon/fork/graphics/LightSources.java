@@ -33,6 +33,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.SacrificialFire;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Light;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.fork.borders.Borders;
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.DayNight;
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.Lantern;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Elemental;
@@ -139,7 +140,7 @@ public class LightSources {
 					if (t == Terrain.WATER && poolCenter(level, i)) mark(add(level, out, i, 3f, HALLS_FIRE, 0.45f, flicker, time, false), 0.1f, -1);
 					break;
 				case CAVES:
-					if (t == Terrain.WALL_DECO) mark(add(level, out, i, 2f, VEIN, 0.3f, false, time, false), 1f, -1);
+					if (t == Terrain.WALL_DECO) mark(add(level, out, i, 2f, Borders.of(level) == Borders.Look.VOLCANIC ? FIRE : VEIN, 0.3f, false, time, false), 1f, -1);
 					break;
 				default:
 			}

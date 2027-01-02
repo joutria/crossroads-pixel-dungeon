@@ -74,6 +74,9 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
   traps that stay armed, traps and lit bombs where enemies die. With none chosen nothing changes, and they are saved with the run.
 - **SpeedrunTest**: the speedrun timer starts off, counts only runs started with it on, not the time in the background, is
   saved with the run, stops at the end, and puts wins (not losses) on its own board of the 20 fastest (Dec 29 2026).
+- **BordersTest** checks what holds each floor in (BORDERS.md): which floors get a look of their own and which stay Shattered's, that
+  every look has all its pictures, that the guts' walls don't repeat a body close to itself, that a hidden door is called and drawn
+  as the wall round it, and that the Abyss's void looks the same over an unknown room as over a wall.
 - **LightsTest** checks light and shadow (GRAPHICS.md): which devices start with it off, that automatic comes down when
   the game draws slowly and a quality picked by hand never does, that rays stop at walls, never slip through a corner
   and pass an opened door, that a thing casts its shadow away from the light and up the wall behind it while other

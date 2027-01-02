@@ -964,3 +964,9 @@ multiple of the same enemies to master their skill". Everything is in `fork/clas
   won runs go on `speedrun_times.dat`, the 20 fastest. Clock under the menu (`SpeedrunClock`), board from a button on the
   rankings screen (`WndSpeedrunTimes`). Checks: `SpeedrunTest` (9).
 
+
+## What holds each floor in (Jose, 2027-01-01 and 02)
+- `fork/borders`: eleven looks for walls, floors, water, plants and things, and the Abyss's void. Only drawn, nothing saved: BORDERS.md.
+- Hooks: rules at the end of `tools/fork/redirects.txt`; `Water` and `LightSources` ask `Borders` (the volcanic zone's ore glows red).
+- Spider nest (Jose: "change the cages in spider nest for cocoons, review the decorations"): cocoons in three shapes for the prison's cages, one
+  hung over chasms, webs over statues, niches and bookshelves. Check: `BordersTest`.

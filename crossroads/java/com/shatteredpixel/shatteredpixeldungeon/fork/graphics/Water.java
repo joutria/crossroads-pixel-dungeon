@@ -24,6 +24,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.fork.graphics;
 
+import com.shatteredpixel.shatteredpixeldungeon.fork.borders.Borders;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mimic;
@@ -81,7 +82,7 @@ public class Water extends Group {
 	public Water( Level level ){
 		this.level = level;
 		fire = LightSources.region(level) == LightSources.Region.HALLS;
-		waves = new SkinnedBlock(level.width() * DungeonTilemap.SIZE, level.height() * DungeonTilemap.SIZE, level.waterTex());
+		waves = new SkinnedBlock(level.width() * DungeonTilemap.SIZE, level.height() * DungeonTilemap.SIZE, Borders.water(level));
 		waves.autoAdjust = true;
 		waves.alpha(0.3f);
 		add(waves);

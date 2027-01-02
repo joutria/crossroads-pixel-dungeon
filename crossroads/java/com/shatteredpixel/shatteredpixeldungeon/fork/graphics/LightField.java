@@ -133,9 +133,13 @@ public class LightField {
 	public final float[] r, g, b;
 
 	private final HashMap<Long, int[]> reached = new HashMap<>();
+	//only lights that reach this rectangle, in cells, are worked out: the screen and a margin (phone tuning)
+	private boolean viewed = false;
+	private float vx0, vy0, vx1, vy1;
 	private long blockingSum = Long.MIN_VALUE;
 	private boolean[] walls;
 	private int[] scratch;
+	private float[] cone = new float[0];
 
 	public LightField( int width, int height ){
 		this(width, height, PX);
@@ -175,9 +179,11 @@ public class LightField {
 		java.util.Arrays.fill(g, ag);
 		java.util.Arrays.fill(b, ab);
 
-		float[] cone = new float[things.size() * CONE];
+		//kept from one picture to the next: no garbage 30 times a second
+		if (cone.length < things.size() * CONE) cone = new float[things.size() * CONE];
 		for (Light l : lights){
 			if (l.power <= 0 || l.from < 0 || l.from >= width * height) continue;
+			if (!seen(l)) continue;
 			int[] texels = reached.get(l.key());
 			if (texels == null){
 				texels = cast(l);
@@ -197,6 +203,32 @@ public class LightField {
 				b[t] += l.b * f;
 			}
 		}
+	}
+
+	//lights only for this rectangle, in cells (what the screen shows and a margin); the rest of the floor keeps its
+	//ambient light until the screen comes to it
+	public void view( float x0, float y0, float x1, float y1 ){
+		viewed = true;
+		vx0 = x0; vy0 = y0; vx1 = x1; vy1 = y1;
+	}
+
+	public void viewAll(){
+		viewed = false;
+	}
+
+	//the rows of texels the rectangle covers, from and to (both in): what the light map sends to the graphics card
+	public int rowFrom(){
+		return viewed ? Math.max(0, Math.min(texH - 1, (int) Math.floor(vy0) * px)) : 0;
+	}
+
+	public int rowTo(){
+		return viewed ? Math.max(0, Math.min(texH - 1, ((int) Math.ceil(vy1) + 1) * px - 1)) : texH - 1;
+	}
+
+	//whether a light reaches the rectangle being worked out
+	boolean seen( Light l ){
+		if (!viewed) return true;
+		return l.x + l.radius >= vx0 && l.x - l.radius <= vx1 && l.y + l.radius >= vy0 && l.y - l.radius <= vy1;
 	}
 
 	// *** rays against the walls ***
@@ -317,6 +349,12 @@ public class LightField {
 	public static float toneMap( float v ){
 		if (v <= 1f) return v;
 		return 1f + 0.6f * (1f - (float) Math.exp(-(v - 1f) * 1.6f));
+	}
+
+	//the same as toByte, without its exponential for the light up to 1 that most of a floor has (phone tuning)
+	public static int fastByte( float v ){
+		if (v <= 1f) return v <= 0f ? 0 : Math.round(v * 128f);
+		return toByte(v);
 	}
 
 	//0 to 255 for the texture, where 128 leaves the picture as it is

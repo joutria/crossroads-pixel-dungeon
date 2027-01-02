@@ -51,7 +51,7 @@ public class GraphicsSettings extends GameSettings {
 	}
 
 	private static final String KEY = "fork_gfx_quality";       //-1 automatic, or a Quality
-	private static final String AUTO_CAP = "fork_gfx_auto_cap";  //how far automatic has come down on this device
+	static final String AUTO_CAP = "fork_gfx_auto_cap";  //how far automatic has come down on this device
 
 	private static Quality cached;
 
@@ -84,8 +84,10 @@ public class GraphicsSettings extends GameSettings {
 	}
 
 	public static Quality deviceDefault(){
-		return deviceDefault(DeviceCompat.isAndroid(), DeviceCompat.isDesktop(),
+		Quality q = deviceDefault(DeviceCompat.isAndroid(), DeviceCompat.isDesktop(),
 				DeviceCompat.getPlatformVersion(), Runtime.getRuntime().maxMemory());
+		//a phone that can take it: how much, it measures itself (PhoneBudget)
+		return q == Quality.LOW ? PhoneBudget.measured() : q;
 	}
 
 	/**

@@ -32,6 +32,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
 import com.watabou.gltextures.TextureCache;
 import com.watabou.glwrap.Blending;
+import com.watabou.noosa.Camera;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Image;
 
@@ -48,6 +49,9 @@ import java.util.ArrayList;
  * flames, sparks, gases and the fog of war, which keep their own glow. The picture is only made again when something
  * changed (a light, a flame's flicker, a creature moving, a door), at most ten times a second on Low and thirty on High. It works with OpenGL
  * ES 2, like all of the game: no shader of its own, only a blending mode.
+ *
+ * On phones (PhoneBudget, Jan 1 2027): only the screen's lights are worked out, only the rows that changed go to the
+ * graphics card, and a phone slower than the budget gets fewer pictures a second instead of less light.
  */
 public class LightMap extends Image {
 
@@ -66,6 +70,13 @@ public class LightMap extends Image {
 
 	private float wait = 0, time = 0;
 	private long shown = Long.MIN_VALUE;
+	//phone tuning: what each picture costs on average, in seconds (PhoneBudget), the bytes last sent to the graphics card,
+	//and whether the next picture must be sent whole
+	private float cost = 0;
+	private byte[] sent = new byte[0], fresh = new byte[0];
+	private boolean whole = true;
+	//cells around the screen that are still worked out, so a light just past its edge is ready when the screen moves
+	static final int MARGIN = 3;
 
 	public LightMap( Level level ){
 		super();
@@ -97,6 +108,9 @@ public class LightMap extends Image {
 		float size = DungeonTilemap.SIZE / (float) px;
 		scale.set(size, size);
 		shown = Long.MIN_VALUE;
+		sent = new byte[field.texW * field.texH * 4];
+		fresh = new byte[sent.length];
+		whole = true;
 	}
 
 	@Override
@@ -107,8 +121,16 @@ public class LightMap extends Image {
 		watchFrames();
 		time += Game.elapsed;
 		if ((wait -= Game.elapsed) > 0) return;
-		wait = GraphicsSettings.quality() == GraphicsSettings.Quality.HIGH ? STEP_HIGH : STEP_LOW;
+		long t0 = System.nanoTime();
 		refresh();
+		cost = PhoneBudget.average(cost, (System.nanoTime() - t0) / 1e9f);
+		//a phone that takes longer than the budget gets fewer pictures a second, not less light
+		wait = PhoneBudget.step(GraphicsSettings.quality() == GraphicsSettings.Quality.HIGH ? STEP_HIGH : STEP_LOW, cost);
+	}
+
+	//what a picture costs on average here, in seconds
+	public float cost(){
+		return cost;
 	}
 
 	//makes the picture again if something changed; true if it did
@@ -129,6 +151,7 @@ public class LightMap extends Image {
 			sig = sig * 131 + Math.round(l.x * 16) * 977 + Math.round(l.y * 16);
 		}
 		for (LightField.Occluder o : things) sig = sig * 131 + Math.round(o.x * 8) * 977 + Math.round(o.y * 8);
+		sig = sig * 131 + view();
 		sig = sig * 131 + checksum(level.losBlocking);
 		shadowLights = new ArrayList<>(lights);
 		if (sig == shown) return false;
@@ -139,27 +162,87 @@ public class LightMap extends Image {
 		return true;
 	}
 
+	//only what the screen shows, and MARGIN cells around it, gets its lights (a whole floor is 2 to 4 screens);
+	//returns where that is, for the signature
+	private long view(){
+		Camera c = Camera.main;
+		if (c == null || c.scroll == null || c.width <= 0 || c.height <= 0){
+			field.viewAll();
+			return 0;
+		}
+		int x0 = (int) Math.floor(c.scroll.x / DungeonTilemap.SIZE) - MARGIN;
+		int y0 = (int) Math.floor(c.scroll.y / DungeonTilemap.SIZE) - MARGIN;
+		int x1 = (int) Math.ceil((c.scroll.x + c.width) / DungeonTilemap.SIZE) + MARGIN;
+		int y1 = (int) Math.ceil((c.scroll.y + c.height) / DungeonTilemap.SIZE) + MARGIN;
+		field.view(x0, y0, x1, y1);
+		return ((x0 * 4099L + y0) * 4099L + x1) * 4099L + y1;
+	}
+
 	private static long checksum( boolean[] blocking ){
 		long h = 7;
 		for (int i = 0; i < blocking.length; i++) if (blocking[i]) h = h * 31 + i;
 		return h;
 	}
 
+	//the field as bytes for the texture, a row of field.texW texels after another, red, green, blue and 255
+	public static void bytes( LightField field, byte[] out ){
+		bytes(field, out, 0, field.texH - 1);
+	}
+
+	//only rows from to to (both in)
+	static void bytes( LightField field, byte[] out, int from, int to ){
+		int n = (to + 1) * field.texW, o = from * field.texW * 4;
+		float[] r = field.r, g = field.g, b = field.b;
+		for (int t = from * field.texW; t < n; t++){
+			out[o++] = (byte) LightField.fastByte(r[t]);
+			out[o++] = (byte) LightField.fastByte(g[t]);
+			out[o++] = (byte) LightField.fastByte(b[t]);
+			out[o++] = (byte) 0xFF;
+		}
+	}
+
+	//sends the graphics card only the rows that changed since the last picture, into the texture it already has: a
+	//flame flickering in a corner is a few rows, not the whole floor again (phone tuning)
 	private void write(){
+		//only the rows of the screen and its margin: the rest keeps what it had, and is made again when the screen comes
+		int from = whole ? 0 : field.rowFrom(), to = whole ? field.texH - 1 : field.rowTo();
+		bytes(field, fresh, from, to);
+		int row = field.texW * 4, first = -1, last = -1;
+		for (int y = from; y <= to; y++){
+			int o = y * row;
+			boolean same = !whole;
+			for (int i = o; same && i < o + row; i++) if (fresh[i] != sent[i]) same = false;
+			if (same) continue;
+			if (first < 0) first = y;
+			last = y;
+		}
+		rows = first < 0 ? 0 : last - first + 1;
+		if (first < 0) return;
+		System.arraycopy(fresh, first * row, sent, first * row, (last - first + 1) * row);
+
 		Pixmap p = texture.bitmap;
 		ByteBuffer px = p.getPixels();
-		for (int y = 0; y < field.texH; y++){
-			int row = y * field.texW;
+		for (int y = first; y <= last; y++){
 			px.position(y * texW * 4);
-			for (int x = 0; x < field.texW; x++){
-				px.put((byte) LightField.toByte(field.r[row + x]));
-				px.put((byte) LightField.toByte(field.g[row + x]));
-				px.put((byte) LightField.toByte(field.b[row + x]));
-				px.put((byte) 0xFF);
-			}
+			px.put(sent, y * row, row);
 		}
 		px.position(0);
-		texture.bitmap(p);
+		if (whole || texture.id == -1){
+			whole = false;
+			texture.bitmap(p);
+			return;
+		}
+		texture.bind();
+		px.position(first * texW * 4);
+		Gdx.gl.glTexSubImage2D(GL20.GL_TEXTURE_2D, 0, 0, first, texW, last - first + 1, GL20.GL_RGBA, GL20.GL_UNSIGNED_BYTE, px);
+		px.position(0);
+	}
+
+	private int rows = 0;
+
+	//for checks: how many rows of the texture the last picture sent
+	public int rowsSent(){
+		return rows;
 	}
 
 	//for checks: the value of the picture at a texel, 128 being as Shattered draws it

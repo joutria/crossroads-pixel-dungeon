@@ -76,7 +76,7 @@ public class Water extends Group {
 	private final boolean fire;
 
 	private float time, listAge = 99;
-	private int[] wet = new int[0];
+	private int[] wet = new int[0], found = new int[0];
 
 	public Water( Level level ){
 		this.level = level;
@@ -209,8 +209,9 @@ public class Water extends Group {
 	private void glints( float e ){
 		if ((listAge += e) > 0.5f){
 			listAge = 0;
+			//kept from one look to the next: no garbage twice a second (phone tuning)
+			if (found.length < level.length()) found = new int[level.length()];
 			int n = 0;
-			int[] found = new int[level.length()];
 			for (int i = 0; i < level.length(); i++) if (level.water[i] && level.heroFOV[i]) found[n++] = i;
 			wet = java.util.Arrays.copyOf(found, n);
 		}

@@ -137,7 +137,7 @@ public class ForkUi {
 		return marks;
 	}
 
-	//GameScene.create: the fork's torches, sunlight, and light over the floor, creatures and walls, under flames and the fog (fork/graphics)
+	//GameScene.create: the fork's torches, and light over the floor, creatures and walls, under flames and the fog (fork/graphics)
 	public static Group lights(){
 		Group g = new Group();
 		TorchProps torches = new TorchProps(Dungeon.level);
@@ -145,9 +145,18 @@ public class ForkUi {
 		LightMap map = new LightMap(Dungeon.level);
 		g.add(map);
 		g.add(torches.flames);
-		g.add(new SunBeams(Dungeon.level));
 		g.add(new Glows(map));
 		return g;
+	}
+
+	//GameScene.create: sunlight, under items, creatures and walls, so that whoever stands in front of it hides it (fork/graphics)
+	public static Group sunlight(){
+		return new SunBeams(Dungeon.level);
+	}
+
+	//GameScene.create: the sunlight on those who stand in it or behind it, right over them
+	public static Group sunlit(){
+		return SunBeams.current.lit;
 	}
 
 	//GameScene.create: water that moves, reflects and shimmers, right over Shattered's water (fork/graphics)

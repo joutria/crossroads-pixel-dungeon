@@ -288,6 +288,7 @@ public class GameScene extends PixelScene {
 		floorEmitters = new Group();
 		add(floorEmitters);
 
+		add( ForkUi.sunlight() ); //fork: slanted sunlight (fork/graphics)
 		heaps = new Group();
 		add( heaps );
 		
@@ -315,6 +316,7 @@ public class GameScene extends PixelScene {
 			addMobSprite( mob );
 		}
 		
+		add( ForkUi.sunlit() ); //fork: and on those who stand in it
 		raisedTerrain = new RaisedTerrainTilemap();
 		add( raisedTerrain );
 

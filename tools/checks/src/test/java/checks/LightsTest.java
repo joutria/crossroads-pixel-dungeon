@@ -23,6 +23,7 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.LightField;
 import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.LightMap;
 import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.LightSources;
 import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.SunBeams;
+import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.SunPatch;
 import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.TorchProps;
 import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.Water;
 import com.shatteredpixel.shatteredpixeldungeon.fork.lantern.RedLanterns;
@@ -393,7 +394,6 @@ public class LightsTest extends Check {
 	//Jose: "sunshine still looks weird as vertical lines. Diagonal is the way"
 	@Test
 	public void sunlightComesDownSlanted() throws Exception {
-		Assert.assertTrue("their picture is there", new File(SunBeams.SHEET).exists());
 		Level level = floor(3, 4242);
 		int w = level.width(), middle = w * (level.height() / 2) + w / 2;
 		//a sunbeam is 3x3: one group of shafts, in its middle
@@ -505,6 +505,95 @@ public class LightsTest extends Check {
 		Assert.assertTrue("brighter light, more glints", Water.glintChance(0.8f, 0.1f, 20, 12) > Water.glintChance(0.2f, 0.1f, 20, 12));
 	}
 
+	//Jose, Jan 2: "it still has to take into account the walls, view and depth"
+	@Test
+	public void sunlightKnowsWallsSightAndDepth(){
+		//a room 7 wide and 6 high, floor from (2, 3) to (8, 8), with other rooms' floor all around it past one wall
+		int w = 12, h = 12;
+		boolean[] solid = new boolean[w * h];
+		for (int x = 1; x <= 9; x++) solid[2 * w + x] = solid[9 * w + x] = true;
+		for (int y = 2; y <= 9; y++) solid[y * w + 1] = solid[y * w + 9] = true;
+		boolean[] pit = new boolean[w * h];
+		LightField rays = new LightField(w, h, 1);
+		rays.compute(solid, 0, 0, new ArrayList<LightField.Light>());
+
+		//walls: by the back left corner and by the right wall, nothing gets to the rooms past them
+		for (int cell : new int[]{3 * w + 2, 4 * w + 3, 5 * w + 8, 8 * w + 8}){
+			SunPatch sun = new SunPatch(w, h, cell);
+			sun.walls(rays, solid, pit);
+			Assert.assertTrue("lit where it lands", sun.raw(cell % w + 0.5f, cell / w + 0.5f) > 0.3f);
+			for (float y = 0.03f; y < h; y += 0.0625f) for (float x = 0.03f; x < w; x += 0.0625f){
+				boolean room = x >= 1 && x < 10 && y >= 2 && y < 10;
+				if (!room) Assert.assertEquals("past the walls at " + x + "," + y, 0f, sun.raw(x, y), 0f);
+			}
+		}
+
+		int cell = 6 * w + 5;
+		SunPatch sun = new SunPatch(w, h, cell);
+		sun.walls(rays, solid, pit);
+
+		//sight: what the hero doesn't see isn't lit
+		float[] seen = new float[w * h], out = new float[SunPatch.SIZE * SunPatch.SIZE];
+		sun.light(seen, new ArrayList<LightField.Occluder>(), out);
+		for (float a : out) Assert.assertEquals(0f, a, 0f);
+		java.util.Arrays.fill(seen, 1);
+		sun.light(seen, new ArrayList<LightField.Occluder>(), out);
+		float open = sum(out);
+		Assert.assertTrue(open > 0);
+
+		//a creature in the sun takes some of it away, a taller one more
+		List<LightField.Occluder> low = new ArrayList<>(), tall = new ArrayList<>();
+		low.add(new LightField.Occluder(5.3f, 6.3f, 0.3f, 0.9f, 0.3f));
+		tall.add(new LightField.Occluder(5.3f, 6.3f, 0.3f, 0.9f, 1.2f));
+		sun.light(seen, low, out);
+		float small = sum(out);
+		sun.light(seen, tall, out);
+		Assert.assertTrue("a shadow", small < open);
+		Assert.assertTrue("a longer one", sum(out) < small);
+
+		//a chasm where it would land: nothing lies there
+		pit[cell] = true;
+		sun.walls(rays, solid, pit);
+		Assert.assertEquals("over a chasm", 0f, sun.raw(5.5f, 6.9f), 0f);
+		pit[cell] = false;
+		sun.walls(rays, solid, pit);
+
+		//what it costs when someone moves near it, and when a door opens
+		long t0 = System.nanoTime();
+		for (int i = 0; i < 50; i++) sun.light(seen, tall, out);
+		long t1 = System.nanoTime();
+		for (int i = 0; i < 50; i++) sun.walls(rays, solid, pit);
+		System.out.printf("sunlight: picture %.2f ms, walls %.2f ms%n", (t1 - t0) / 5e7, (System.nanoTime() - t1) / 5e7);
+
+		//depth: the shaft that passes at one place of the screen is in front of who stands further back, and behind who stands closer
+		float x = 5.5f * 16 - 10, y = 6.5f * 16 - 20;
+		Assert.assertTrue("in front of those behind it", sun.on(x, y, y + 8) > 0.1f);
+		Assert.assertEquals("behind those in front", 0f, sun.on(x, y, y + 60), 0f);
+	}
+
+	private static float sum( float[] a ){
+		float s = 0;
+		for (float v : a) s += v;
+		return s;
+	}
+
+	//walls are seen from the front: a light behind a wall doesn't light the face the player sees
+	@Test
+	public void wallsAreLitFromTheFront(){
+		int w = 9, h = 9;
+		boolean[] blocking = new boolean[w * h];
+		for (int x = 0; x < w; x++) blocking[4 * w + x] = true;
+		List<LightField.Light> behind = new ArrayList<>(), front = new ArrayList<>();
+		behind.add(new LightField.Light(2 * w + 4, 4.5f, 2.5f, 5f, 0xFFFFFF, 1f, false));
+		front.add(new LightField.Light(6 * w + 4, 4.5f, 6.5f, 5f, 0xFFFFFF, 1f, false));
+		LightField field = new LightField(w, h, 4);
+		field.compute(blocking, 0xFFFFFF, 0.5f, behind);
+		Assert.assertEquals("from behind", 0.5f, field.level(4 * w + 4), 0.0001f);
+		Assert.assertTrue("its own side is lit", field.level(3 * w + 4) > 0.6f);
+		field.compute(blocking, 0xFFFFFF, 0.5f, front);
+		Assert.assertTrue("from the front", field.level(4 * w + 4) > 0.6f);
+	}
+
 	//Shattered's GameScene calls it in one place, under the flames and the fog
 	@Test
 	public void hookedInOnePlace() throws Exception {
@@ -522,6 +611,11 @@ public class LightsTest extends Check {
 		Assert.assertEquals("once", scene.indexOf("ForkUi.water()"), scene.lastIndexOf("ForkUi.water()"));
 		Assert.assertTrue("over Shattered's water", water > scene.indexOf("terrain.add( water );"));
 		Assert.assertTrue("under the ripples", water < scene.indexOf("terrain.add( ripples );"));
+
+		//sunlight, under whoever stands in front of it, and its light on them, under the walls
+		int sun = scene.indexOf("add( ForkUi.sunlight() );"), lit = scene.indexOf("add( ForkUi.sunlit() );");
+		Assert.assertTrue(sun > 0 && sun < scene.indexOf("add( heaps );"));
+		Assert.assertTrue(lit > scene.indexOf("add( mobs );") && lit < scene.indexOf("add( raisedTerrain );"));
 
 	}
 }

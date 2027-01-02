@@ -162,15 +162,7 @@ public class LightField {
 	}
 
 	public void compute( boolean[] blocking, int ambient, float ambientLevel, List<Light> lights, List<Occluder> things ){
-		long sum = checksum(blocking);
-		if (sum != blockingSum){
-			reached.clear();
-			blockingSum = sum;
-			//the edge of the map is closed, so no ray ever walks off it
-			System.arraycopy(blocking, 0, walls, 0, walls.length);
-			for (int x = 0; x < width; x++) walls[x] = walls[(height - 1) * width + x] = true;
-			for (int y = 0; y < height; y++) walls[y * width] = walls[y * width + width - 1] = true;
-		}
+		walls(blocking);
 
 		float ar = ((ambient >> 16) & 0xFF) / 255f * ambientLevel;
 		float ag = ((ambient >> 8) & 0xFF) / 255f * ambientLevel;
@@ -203,6 +195,32 @@ public class LightField {
 				b[t] += l.b * f;
 			}
 		}
+	}
+
+	//what stops the rays; what each light reaches is forgotten when it changes
+	void walls( boolean[] blocking ){
+		long sum = checksum(blocking);
+		if (sum != blockingSum){
+			reached.clear();
+			blockingSum = sum;
+			//the edge of the map is closed, so no ray ever walks off it
+			System.arraycopy(blocking, 0, walls, 0, walls.length);
+			for (int x = 0; x < width; x++) walls[x] = walls[(height - 1) * width + x] = true;
+			for (int y = 0; y < height; y++) walls[y * width] = walls[y * width + width - 1] = true;
+		}
+	}
+
+	/**
+	 * Whether light from a height on the map (in cells) falls on the face of a wall in a row. Walls are seen from the front:
+	 * the picture of a wall with floor below it is its front, so light from behind it, or from beside it, doesn't reach it.
+	 * Any other wall is seen from above, and face is false.
+	 */
+	static boolean facing( float y, int row, boolean face ){
+		return !face || y >= row + 1;
+	}
+
+	private boolean face( int x, int y ){
+		return walls[y * width + x] && y + 1 < height && !walls[(y + 1) * width + x];
 	}
 
 	//lights only for this rectangle, in cells (what the screen shows and a margin); the rest of the floor keeps its
@@ -249,6 +267,7 @@ public class LightField {
 				float qx = (tx + 0.5f) / px;
 				float dx = qx - l.baseX, dy = py - l.baseY;
 				if (dx * dx + dy * dy >= r2) continue;
+				if (!facing(l.baseY, ty / px, face(tx / px, ty / px))) continue;
 				if (clear(l.baseX, l.baseY, qx, py)) scratch[n++] = ty * texW + tx;
 			}
 		}

@@ -261,6 +261,11 @@ public class LightMap extends Image {
 		return shadowLights;
 	}
 
+	//what casts shadows, as it was last worked out
+	public java.util.List<LightField.Occluder> things(){
+		return things;
+	}
+
 	// *** the game drawing slowly ***
 
 	private float watched = 0, slowFor = 0;

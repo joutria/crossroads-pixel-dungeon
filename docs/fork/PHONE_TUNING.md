@@ -36,7 +36,8 @@ up to 30 times a second. A mid-range phone is roughly 3 to 6 times slower than t
 - **A speed test picks the quality** (`PhoneBudget.measured`): phones that Shattered alone doesn't already strain
   (Android 8 and up, 192 MB for the game) used to start at Low. Now, once per version of the game, automatic times a
   busy floor (32 flickering lights that cast shadows, 12 things, 4 texels a cell): 2.5 ms or less is High, 8 ms or
-  less Low, slower is Off. It takes a few milliseconds once. A new version measures again and forgets what automatic
+  less Low, slower is Off. The best run counts, and it goes on for up to a quarter of a second once, because Android
+  interprets a game that was just installed or updated, many times slower than it will run. A new version measures again and forgets what automatic
   learned from slow frames with the old one. A quality the player picked is never changed. On the CI machine the
   test takes about 0.8 ms.
 - **Water**: the list of wet cells the hero sees reuses its array instead of making a new one twice a second.

@@ -90,6 +90,25 @@ public class PhoneTuningTest extends Check {
 		Assert.assertTrue("speed test " + t.get(2) + " ms", t.get(2) < PhoneBudget.LOW_MS);
 	}
 
+	//a game just installed runs its first moments interpreted, many times slower: that must not turn a good phone's graphics off
+	@Test
+	public void theSpeedTestWaitsForTheGameToWarmUp() throws Exception {
+		final long start = System.nanoTime();
+		java.lang.reflect.Method best = PhoneBudget.class.getDeclaredMethod("best", Runnable.class);
+		best.setAccessible(true);
+		float ms = (Float) best.invoke(null, (Runnable) () -> {
+			if (System.nanoTime() - start < 100_000_000L) try { Thread.sleep(20); } catch (InterruptedException e) { throw new RuntimeException(e); }
+		});
+		Assert.assertEquals(Quality.HIGH, PhoneBudget.tier(ms));
+		//and a slow one is still told apart, without going on for long
+		long t0 = System.nanoTime();
+		ms = (Float) best.invoke(null, (Runnable) () -> {
+			try { Thread.sleep(20); } catch (InterruptedException e) { throw new RuntimeException(e); }
+		});
+		Assert.assertEquals(Quality.OFF, PhoneBudget.tier(ms));
+		Assert.assertTrue("ends", (System.nanoTime() - t0) / 1e9 < 2);
+	}
+
 	@Test
 	public void oncePerVersion(){
 		int was = Game.versionCode;

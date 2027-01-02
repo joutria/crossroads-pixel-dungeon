@@ -28,7 +28,6 @@ import com.watabou.noosa.Game;
 import com.watabou.utils.GameSettings;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -85,22 +84,30 @@ public class PhoneBudget {
 		return q;
 	}
 
-	//the median of three, after one to warm up, in milliseconds
+	//how long the speed test may go on, in milliseconds
+	private static final float WARM_UP = 250f;
+
+	//the best of its runs, in milliseconds. A game just installed or updated starts out interpreted on Android, many times slower
+	//than it will run, so it goes on until a run is fast enough for High or WARM_UP has passed: whatever else the phone is doing
+	//can only make a run slower, never faster
 	public static float probeMs(){
 		Probe p = new Probe();
-		p.run();
-		float[] t = new float[3];
-		for (int i = 0; i < t.length; i++){
+		return best(p);
+	}
+
+	static float best( Runnable p ){
+		float best = Float.MAX_VALUE;
+		long start = System.nanoTime();
+		for (int i = 0; i < 4 || (best > HIGH_MS && (System.nanoTime() - start) / 1e6f < WARM_UP); i++){
 			long t0 = System.nanoTime();
 			p.run();
-			t[i] = (System.nanoTime() - t0) / 1e6f;
+			best = Math.min(best, (System.nanoTime() - t0) / 1e6f);
 		}
-		Arrays.sort(t);
-		return t[1];
+		return best;
 	}
 
 	//a 48x48 floor of rooms and corridors with 32 flickering lights that cast shadows and 12 things, at 4 texels a cell
-	static class Probe {
+	static class Probe implements Runnable {
 		static final int W = 48;
 		final boolean[] walls = new boolean[W * W];
 		final List<LightField.Light> lights = new ArrayList<>();
@@ -127,7 +134,8 @@ public class PhoneBudget {
 			}
 		}
 
-		void run(){
+		@Override
+		public void run(){
 			//every flame flickers, so every light is worked out again, as on a busy floor
 			time += 0.033f;
 			for (int i = 0; i < lights.size(); i++){

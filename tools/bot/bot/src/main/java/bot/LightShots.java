@@ -6,6 +6,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.GraphicsSettings;
 import com.shatteredpixel.shatteredpixeldungeon.fork.living.LightSpots;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
+import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene;
@@ -142,6 +143,7 @@ class LightShots {
 		if (Bot.arg.containsKey("props")) props(best);
 		Dungeon.observe();
 		GameScene.updateFog();
+		if (Bot.arg.containsKey("prints")) prints(best);
 		float zoom = Float.parseFloat(Bot.arg.getOrDefault("zoom", "0"));
 		if (zoom > 0) Camera.main.zoom(zoom);
 		Camera.main.snapTo(Dungeon.hero.sprite.center());
@@ -189,5 +191,34 @@ class LightShots {
 				break;
 			}
 		}
+	}
+
+	//prints=1 (with water=1): wet footprints out of the nearest water that has 3 dry cells in a row beside it, in sight,
+	//as if the hero had just walked out that way
+	static void prints( int hero ){
+		com.shatteredpixel.shatteredpixeldungeon.fork.graphics.Footprints f = com.shatteredpixel.shatteredpixeldungeon.fork.graphics.Footprints.current;
+		if (f == null) return;
+		Level l = Dungeon.level;
+		int w = l.width(), steps = com.shatteredpixel.shatteredpixeldungeon.fork.graphics.Footprints.STEPS;
+		int best = -1, dir = 0, near = 99;
+		for (int c = 0; c < l.length(); c++){
+			if (!l.water[c] || l.distance(c, hero) >= near) continue;
+			for (int d : new int[]{1, -1, w, -w}){
+				boolean ok = true;
+				for (int k = 1; k <= 3 && ok; k++){
+					int q = c + d * k;
+					ok = q >= 0 && q < l.length() && Math.abs(q % w - c % w) <= 3 && !l.water[q] && l.passable[q] && l.heroFOV[q] && q != hero;
+				}
+				if (ok){ best = c; dir = d; near = l.distance(c, hero); break; }
+			}
+		}
+		if (best < 0){ Bot.say("lights: no water with dry floor beside it for prints"); return; }
+		f.moved(Dungeon.hero, best + dir, best);
+		for (int k = 1; k <= steps; k++){
+			int c = best + dir * k;
+			if (c < 0 || c >= l.length() || !l.passable[c] || l.water[c]) break;
+			f.moved(Dungeon.hero, c - dir, c);
+		}
+		Bot.say("lights: prints from water at " + best + " going " + dir);
 	}
 }

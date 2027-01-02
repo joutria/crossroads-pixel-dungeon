@@ -132,6 +132,7 @@ public class ForkUi {
 	//GameScene: the ways into the old bosses, and into the rivals' dens
 	public static Group mirrors(){
 		Group marks = new Group();
+		marks.add(new com.shatteredpixel.shatteredpixeldungeon.fork.graphics.Footprints(Dungeon.level)); //wet steps out of water (fork/graphics)
 		marks.add(new EchoMirrors());
 		marks.add(new com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RiftMarks());
 		return marks;

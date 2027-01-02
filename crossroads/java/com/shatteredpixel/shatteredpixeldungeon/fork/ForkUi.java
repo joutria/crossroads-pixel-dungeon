@@ -30,6 +30,11 @@ import com.shatteredpixel.shatteredpixeldungeon.fork.ui.Locks;
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.Glows;
+import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.LightMap;
+import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.SunBeams;
+import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.Water;
+import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.TorchProps;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.WellWater;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -131,6 +136,43 @@ public class ForkUi {
 		marks.add(new com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RiftMarks());
 		return marks;
 	}
+
+	//GameScene.create: the fork's torches, and light over the floor, creatures and walls, under flames and the fog (fork/graphics)
+	public static Group lights(){
+		Group g = new Group();
+		TorchProps torches = new TorchProps(Dungeon.level);
+		g.add(torches);
+		LightMap map = new LightMap(Dungeon.level);
+		g.add(map);
+		g.add(torches.flames);
+		g.add(new Glows(map));
+		return g;
+	}
+
+	//GameScene.create: wet footprints, and sunlight, under items, creatures and walls, so that whoever stands in front of it hides it (fork/graphics)
+	public static Group sunlight(){
+		Group floor = new Group();
+		floor.add(new com.shatteredpixel.shatteredpixeldungeon.fork.graphics.Footprints(Dungeon.level));
+		floor.add(new com.shatteredpixel.shatteredpixeldungeon.fork.graphics.Grass(Dungeon.level).low); //short grass that sways
+		floor.add(new SunBeams(Dungeon.level));
+		return floor;
+	}
+
+	//GameScene.create: tall grass that sways, over Shattered's own tall grass and under the walls and the light
+	public static Group grass(){
+		return com.shatteredpixel.shatteredpixeldungeon.fork.graphics.Grass.current;
+	}
+
+	//GameScene.create: the sunlight on those who stand in it or behind it, right over them
+	public static Group sunlit(){
+		return SunBeams.current.lit;
+	}
+
+	//GameScene.create: water that moves, reflects and shimmers, right over Shattered's water (fork/graphics)
+	public static Water water(){
+		return new Water(Dungeon.level);
+	}
+
 
 	//GameScene: the tutorial
 	public static void addTutorialBanner( GameScene scene, float midX, float y0 ){

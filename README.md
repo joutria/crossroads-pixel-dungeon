@@ -245,7 +245,8 @@ antes de que existieran las regiones nuevas siguen con los 26 pisos de SPD.
 
 ### Excavados en la roca
 
-Los pisos parecen estar bajo tierra. Aquí y allá una pared tiene un hueco con una roca musgosa, una estatua o un pozo por el
+Los pisos parecen estar bajo tierra, y cada región tiene sus propias paredes: ladrillo gastado en las alcantarillas, raíces y
+capullos en el Nido de arañas, roca apuntalada con tablones en las cuevas, vigas y yeso en la ciudad enana. Aquí y allá una pared tiene un hueco con una roca musgosa, una estatua o un pozo por el
 que puedes saltar al piso siguiente, una cascada fina cae a un charco y el musgo crece al pie de los muros. Nada de esto
 cierra el paso. Se apaga en "Contenido nuevo", en Pisos.
 
@@ -759,7 +760,7 @@ pergamino de pasaje o una baliza de retorno.
 
 ## El Abismo
 
-<img src="docs/guia/regiones/abyss.gif" alt="Un piso del Abismo, con sus sombras" width="100%">
+<img src="docs/guia/regiones/abyss.gif" alt="Un piso del Abismo, sin paredes, sobre el vacío" width="100%">
 
 Detrás del Amuleto hay unas escaleras que bajan sin fin. Cada piso hace a los enemigos un 4 % más fuertes, y cada cinco
 pisos una pesadilla vigila la bajada. Si la vences, eliges uno de tres premios y el piso siguiente tiene tienda. Puedes
@@ -1493,7 +1494,8 @@ Cada pozo se reconoce por lo que lo rodea, y al examinarlo te dice cómo se usa:
 - **Día y noche:** de noche ves menos. La linterna, una habilidad que se activa y se apaga, ayuda, pero te delata. Con el reloj de arena del tiempo lleno puedes gastar
   toda su carga en traer el amanecer, que quema a los no muertos a la vista y despierta a todos, o el anochecer. Da hambre.
 - **Sucesos:** una manada de paso, un nido de plaga o un asalto a la tienda.
-- **Luz:** las antorchas y los rayos de sol te delatan y debilitan a los muertos vivientes.
+- **Luz:** las antorchas y los rayos de sol te delatan y debilitan a los muertos vivientes. Las llamas iluminan la sala y todo proyecta
+  sombra, y quien sale del agua deja huellas que se secan y la hierba se dobla al pasar; en Contenido nuevo > Interfaz > Gráficos eliges cuánta (alto, bajo, apagado o automático).
 - **Jefes:** cuando muere uno, eliges cómo cambia la región siguiente: invierno, ríos de sangre o sol muerto.
 - **Facciones:** gnolls, enanos y muertos vivientes recuerdan a quién matas, y pueden ofrecerte una tregua.
 - **Cebo:** lanza carne o pescado, y las bestias dejan de perseguirte para comer.

@@ -17,6 +17,9 @@
 # The classes OURS names (an import line each): the build adds the import, on the line of the package, to the files that need it.
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkHooks
 import com.shatteredpixel.shatteredpixeldungeon.fork.ForkUi
+import com.shatteredpixel.shatteredpixeldungeon.fork.borders.AbyssVoid
+import com.shatteredpixel.shatteredpixeldungeon.fork.borders.Borders
+import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.SunBeams
 import com.shatteredpixel.shatteredpixeldungeon.fork.hero.ForkStatsTab
 import com.shatteredpixel.shatteredpixeldungeon.fork.ui.HoldSelector
 import com.shatteredpixel.shatteredpixeldungeon.fork.journal.NotesView
@@ -118,3 +121,23 @@ in actors/hero/Hero.java: GLog.p( Messages.get(this, "new_level") );  =>  GLog.p
 
 # Saving happens on the screen's thread while the turns may still begin or end an effect: save a copy of the list (SaveWhileTurnsRunTest)
 in actors/Char.java: bundle.put( BUFFS, buffs );  =>  bundle.put( BUFFS, buffs() );
+
+# Sunlight in the gardens comes down slanted (fork/graphics/SunBeams draws its shafts): Shattered's upright lines become the dust in them
+in actors/blobs/Foliage.java: emitter.start( ShaftParticle.FACTORY, 0.9f, 0 );  =>  emitter.start( SunBeams.Dust.FACTORY, 0.9f, 0 );
+
+# What holds each floor in: brick, timber, rock, flesh or the void (fork/borders, docs/fork/BORDERS.md). Shattered's tilesTex() still says
+# which region a floor is; these are the places that draw it
+everywhere: \bDungeon\.level\.tilesTex\(\)  =>  Borders.tiles()
+everywhere: \bDungeon\.level\.waterTex\(\)  =>  Borders.water()
+in tiles/TerrainFeaturesTilemap.java: super(Assets.Environment.TERRAIN_FEATURES);  =>  super(Borders.features());
+in tiles/RaisedTerrainTilemap.java: super(Assets.Environment.RAISED_TERRAIN);  =>  super(Borders.tallPlants());
+in tiles/DungeonTerrainTilemap.java: return DungeonTileSheet.getRaisedWallTile(  =>  return Borders.face(
+in tiles/custom/Carpet.java: Tilemap v = super.create();  =>  texture = Borders.carpet(); Tilemap v = super.create();
+in scenes/GameScene.java: terrain.add(customTiles);  =>  terrain.add(AbyssVoid.edge(customTiles));
+in scenes/GameScene.java: add( fog );  =>  add( fog ); add( AbyssVoid.smoke() );
+in levels/CityLevel.java: group.add( new Smoke( i ) );  =>  if (Borders.smokes(level)) group.add( new Smoke( i ) );
+in windows/WndInfoCell.java: return Dungeon.level.tileName(Dungeon.level.map[cell]);  =>  return Borders.name(cell);
+in windows/WndInfoCell.java: desc += Dungeon.level.tileDesc(Dungeon.level.map[cell]);  =>  desc += Borders.desc(cell);
+in tiles/DungeonTerrainTilemap.java: return DungeonTileSheet.RAISED_REGION_DECO;  =>  return Borders.cocoon(DungeonTileSheet.RAISED_REGION_DECO, pos, 2);
+in tiles/DungeonWallsTilemap.java: return DungeonTileSheet.REGION_DECO_OVERHANG;  =>  return Borders.cocoon(DungeonTileSheet.REGION_DECO_OVERHANG, pos + mapWidth, 2);
+in tiles/TerrainFeaturesTilemap.java: return 137 + 16 * stage;  =>  return Borders.cocoon(137 + 16 * stage, pos, 5);

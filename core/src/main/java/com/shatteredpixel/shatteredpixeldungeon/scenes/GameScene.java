@@ -258,6 +258,7 @@ public class GameScene extends PixelScene {
 		water.autoAdjust = true;
 		terrain.add( water );
 
+		terrain.add( ForkUi.water() ); //fork: water that moves, reflects and shimmers (fork/graphics)
 		ripples = new Group();
 		terrain.add( ripples );
 
@@ -287,6 +288,7 @@ public class GameScene extends PixelScene {
 		floorEmitters = new Group();
 		add(floorEmitters);
 
+		add( ForkUi.sunlight() ); //fork: slanted sunlight (fork/graphics)
 		heaps = new Group();
 		add( heaps );
 		
@@ -314,8 +316,10 @@ public class GameScene extends PixelScene {
 			addMobSprite( mob );
 		}
 		
+		add( ForkUi.sunlit() ); //fork: and on those who stand in it
 		raisedTerrain = new RaisedTerrainTilemap();
 		add( raisedTerrain );
+		add( ForkUi.grass() ); //fork: and it sways (fork/graphics)
 
 		walls = new DungeonWallsTilemap();
 		add(walls);
@@ -325,6 +329,7 @@ public class GameScene extends PixelScene {
 
 		levelWallVisuals = Dungeon.level.addWallVisuals();
 		add( levelWallVisuals );
+		add( ForkUi.lights() ); //fork: light and shadow (fork/graphics)
 
 		wallBlocking = new WallBlockingTilemap();
 		add (wallBlocking);

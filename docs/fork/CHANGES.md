@@ -452,7 +452,7 @@ Ideas only: no art, text or code comes from those games. Code in `fork/living/`,
 - `Masteries`: nine weapon families, ranks at 8/25/50 kills. A new weapon needs its line in the names map.
 - `weapons/`: twelve weapons (tiers 2 to 5) so that every family has several. Recolored sprites, row 14 of
   `items_custom.png`; they enter the loot through `ForkLoot`.
-- `FloorWeather`, `LightSpots` (torches and sunbeams), `FloorEvents` (herd, plague nest, shop raid; at most one per
+- `FloorWeather`, `LightSpots` (torches, on walls since v2.10, and sunbeams; drawn light and shadow: [GRAPHICS.md](GRAPHICS.md)), `FloorEvents` (herd, plague nest, shop raid; at most one per
   region), `TwinAltar` (once per run), `BossLegacy` (choice after each boss, for the next region).
 - `LootBearer` (enemies using floor loot), `BeastBait`, `FriendlyFire` (cunning enemies spare their own side),
   `Factions` (reputation and truces), `Rival` (trade, hire or fight; stays on its floor unless
@@ -964,3 +964,9 @@ multiple of the same enemies to master their skill". Everything is in `fork/clas
   won runs go on `speedrun_times.dat`, the 20 fastest. Clock under the menu (`SpeedrunClock`), board from a button on the
   rankings screen (`WndSpeedrunTimes`). Checks: `SpeedrunTest` (9).
 
+
+## What holds each floor in (Jose, 2027-01-01 and 02)
+- `fork/borders`: eleven looks for walls, floors, water, plants and things, and the Abyss's void. Only drawn, nothing saved: BORDERS.md.
+- Hooks: rules at the end of `tools/fork/redirects.txt`; `Water` and `LightSources` ask `Borders` (the volcanic zone's ore glows red).
+- Spider nest (Jose: "change the cages in spider nest for cocoons, review the decorations"): cocoons in three shapes for the prison's cages, one
+  hung over chasms, webs over statues, niches and bookshelves. Check: `BordersTest`.

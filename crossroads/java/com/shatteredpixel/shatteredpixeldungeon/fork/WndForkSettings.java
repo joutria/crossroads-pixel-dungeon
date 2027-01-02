@@ -25,6 +25,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.fork;
 
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.fork.graphics.GraphicsSettings;
 import com.shatteredpixel.shatteredpixeldungeon.fork.seasons.WndSeasons;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -159,7 +160,11 @@ public class WndForkSettings extends Window {
 				RedButton style = ForkUi.styleButton();
 				style.setRect(0, pos, WIDTH, BTN_HEIGHT);
 				add(style);
-				pos = style.bottom() + 2*GAP;
+				pos = style.bottom() + GAP;
+				RedButton graphics = GraphicsSettings.button();
+				graphics.setRect(0, pos, WIDTH, BTN_HEIGHT);
+				add(graphics);
+				pos = graphics.bottom() + 2*GAP;
 			}
 
 			if (group == ForkSettings.Group.ITEMS){

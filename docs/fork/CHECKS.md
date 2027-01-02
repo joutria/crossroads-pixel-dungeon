@@ -74,6 +74,25 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
   traps that stay armed, traps and lit bombs where enemies die. With none chosen nothing changes, and they are saved with the run.
 - **SpeedrunTest**: the speedrun timer starts off, counts only runs started with it on, not the time in the background, is
   saved with the run, stops at the end, and puts wins (not losses) on its own board of the 20 fastest (Dec 29 2026).
+- **BordersTest** checks what holds each floor in (BORDERS.md): which floors get a look of their own and which stay Shattered's, that
+  every look has all its pictures, that the guts' walls don't repeat a body close to itself, that a hidden door is called and drawn
+  as the wall round it, and that the Abyss's void looks the same over an unknown room as over a wall.
+- **LightsTest** checks light and shadow (GRAPHICS.md): which devices start with it off, that automatic comes down when
+  the game draws slowly and a quality picked by hand never does, that rays stop at walls, never slip through a corner
+  and pass an opened door, that a thing casts its shadow away from the light and up the wall behind it while other
+  lights still reach into it, that a flickering flame moves its shadows, that the fork's torches hang on walls, that
+  everything drawn burning gives light and nothing out of the hero's sight does, that the picture is only made again
+  when something changed, what the busiest halls floor costs, and that GameScene adds it once, over the walls and under
+  the flames and the fog (Jan 1 2027). Round 3 adds: a tall thing's shadow reaches further than a low one's, flames
+  glow and wall torches don't get a second halo, a big pool of the halls' fire gives one light per 3x3 block, what
+  stands in or at the edge of water is reflected and dry floor isn't, glints come about four a second on lit water, and
+  the water is hooked in once, over Shattered's water and under its ripples.
+  Sunlight never gets past a wall or shows where the hero doesn't see, a thing in it casts a shadow as long as it is tall, it
+  falls on who stands behind it and not on who stands in front, and a light behind a wall doesn't light its face.
+- **FootprintsTest** checks wet footprints (FOOTPRINTS.md): fainter each step and dry after a while, none from what flies, is
+  invisible or out of sight, none in the halls, each floor's porosity, and that the shine dries first.
+- **GrassTest** checks grass that sways (GRASS.md): a step bends it and it settles, not by what flies or is invisible, none out of
+  sight, Low draws it only while it moves, each region's own colours, its layer, and what it costs.
 - **IceTest** checks that the hero can pick up an item on ice from anywhere around it, stops on items and stairs, and still slides otherwise.
 - **UndergroundTest** checks that the underground look never closes a way, and that its switch turns it off.
 - **TutorialTest** checks that no enemy of the tutorial is cunning or calls for help (and that one still does in a real run),

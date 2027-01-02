@@ -31,6 +31,11 @@ phone. The bot plays the real desktop game on a virtual phone screen, like a car
   buttons pick them. On the last floor of a run of its own it starts again instead of going straight down, which those runs don't have.
 - **run=lantern|nian**: plays Lantern Night or Nian Night instead of the dungeon, as the hero screen's button picks them.
 - **challenges=all** or some by name (`challenges=HORDE,HYDRA`): new runs have the challenges beyond Shattered's nine.
+- **lights**: no play: stands the hero near each region's lights (`floors=3,7,12,17,22`) and takes the same picture with the
+  graphics setting Off and High, for before-and-after pictures of graphics work (docs/fork/GRAPHICS.md). `zoom=4` comes closer,
+  `props=1` puts a chest and a sleeping rat beside the hero to show shadows (`fire=1` adds a fire two cells away),
+  `sun=1` adds a sunbeam and a garden,
+  `water=1` stands the hero at the edge of water for reflections, `prints=1` with it leaves wet footprints, `grass=1` stands the hero by tall grass and bends it, `again=1` takes a second picture with it off.
 - **continue**: continues a run saved by an older version (`saveAt=FLOOR` saves one). To make one: `git worktree add DIR COMMIT`,
   copy this folder into its `tools/`, build and play there, then copy the `data` folder of its output into the output
   folder of the new run. Tried with saves of v2.0, v2.5 and v2.7.
@@ -50,6 +55,7 @@ tools/bot/play.sh /tmp/bot mode=play lang=es w=720 h=1280 scale=5 minutes=10 see
 
 `w`, `h` and `scale` set the screen: 720x1280 at scale 5 is 144x256 game pixels, a common 16:9 phone; 675x1200 at
 scale 5 is 135x240, a small one. `features=all|default|none` sets the switches, `hero=N` the class.
+`graphics=HIGH|LOW|OFF` holds the graphics setting: automatic comes down by itself on a machine without a graphics card.
 The output folder has `errors.txt`, `layout.txt`, `summary.txt`, `log.txt` and pictures of each new window in `shots/`.
 
 `locks=1` also watches the order in which the game's threads take locks (`locks/`). The enemies and the screen run in two

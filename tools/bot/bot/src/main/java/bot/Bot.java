@@ -70,7 +70,7 @@ import java.util.Set;
  * Plays the real desktop game on its own: random but plausible moves, every item's actions, every window's
  * buttons. Records what the game reports as a crash, what freezes, and pictures of every new window.
  *
- * java bot.Bot key=value ...   out=DIR mode=play|continue|ui|tutorial lang=en|es w=405 h=720 scale=3 seed=1 hero=0
+ * java bot.Bot key=value ...   out=DIR mode=play|continue|ui|tutorial|lights lang=en|es w=405 h=720 scale=3 seed=1 hero=0
  *                              scenario=mine (the blacksmith's gnoll quest: dig to the geomancer and kill it)
  *                              minutes=10 floors=99 items=all|none saveAt=FLOOR (save and quit there)
  *                              run=dungeon|lantern|nian|workshop|krampus|rush (which run the hero screen picks)
@@ -277,6 +277,9 @@ public class Bot extends CrossroadsGame { //the game as the launchers start it, 
 				} else if (mode.equals("tutorial")){
 					state = "tutorial";
 					return;
+				} else if (mode.equals("lights")){
+					state = "lights";
+					return;
 				} else {
 					newGame();
 				}
@@ -290,6 +293,9 @@ public class Bot extends CrossroadsGame { //the game as the launchers start it, 
 				return;
 			case "tutorial":
 				TutorialRun.tick(this, s);
+				return;
+			case "lights":
+				LightShots.tick(this, s);
 				return;
 		}
 	}
@@ -339,6 +345,9 @@ public class Bot extends CrossroadsGame { //the game as the launchers start it, 
 	}
 
 	void newGame(){
+		//held there: automatic comes down on a machine without a graphics card, and the run would stop trying it
+		if (arg.containsKey("graphics")) com.shatteredpixel.shatteredpixeldungeon.fork.graphics.GraphicsSettings.quality(
+				com.shatteredpixel.shatteredpixeldungeon.fork.graphics.GraphicsSettings.Quality.valueOf(arg.get("graphics")));
 		games++;
 		HeroClass[] classes = HeroClass.values();
 		int hc = Integer.parseInt(arg.getOrDefault("hero", "-1"));

@@ -118,6 +118,13 @@ public class FootprintsTest extends Check {
 		f.moved(bat, p[0][0], p[0][1]);
 		Assert.assertEquals("what flies never touches the water", 0, f.count());
 
+		//an invisible enemy's prints would tell where it is
+		Mob rat = new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat();
+		rat.invisible = 1;
+		f.moved(rat, p[0][1], p[0][0]);
+		f.moved(rat, p[0][0], p[0][1]);
+		Assert.assertEquals("what can't be seen leaves none", 0, f.count());
+
 		f.moved(Dungeon.hero, p[0][1], p[0][0]);
 		level.heroFOV[p[0][1]] = false;
 		f.moved(Dungeon.hero, p[0][0], p[0][1]);
@@ -187,10 +194,11 @@ public class FootprintsTest extends Check {
 		GraphicsSettings.quality(null);
 	}
 
-	//no Shattered file changes: it hangs on the fork's own floor marks
+	//no Shattered file changes: it goes with the sunlight, which GameScene draws under items (LightsTest)
 	@Test
 	public void hookedInTheForksOwnFile() throws Exception {
 		String ui = new String(Files.readAllBytes(new File("../../../../crossroads/java/com/shatteredpixel/shatteredpixeldungeon/fork/ForkUi.java").toPath()), "UTF-8");
-		Assert.assertTrue(ui.contains("new com.shatteredpixel.shatteredpixeldungeon.fork.graphics.Footprints(Dungeon.level)"));
+		String floor = ui.substring(ui.indexOf("Group sunlight()"), ui.indexOf("Group sunlit()"));
+		Assert.assertTrue(floor.contains("new com.shatteredpixel.shatteredpixeldungeon.fork.graphics.Footprints(Dungeon.level)"));
 	}
 }

@@ -132,7 +132,6 @@ public class ForkUi {
 	//GameScene: the ways into the old bosses, and into the rivals' dens
 	public static Group mirrors(){
 		Group marks = new Group();
-		marks.add(new com.shatteredpixel.shatteredpixeldungeon.fork.graphics.Footprints(Dungeon.level)); //wet steps out of water (fork/graphics)
 		marks.add(new EchoMirrors());
 		marks.add(new com.shatteredpixel.shatteredpixeldungeon.fork.rivals.RiftMarks());
 		return marks;
@@ -150,9 +149,12 @@ public class ForkUi {
 		return g;
 	}
 
-	//GameScene.create: sunlight, under items, creatures and walls, so that whoever stands in front of it hides it (fork/graphics)
+	//GameScene.create: wet footprints, and sunlight, under items, creatures and walls, so that whoever stands in front of it hides it (fork/graphics)
 	public static Group sunlight(){
-		return new SunBeams(Dungeon.level);
+		Group floor = new Group();
+		floor.add(new com.shatteredpixel.shatteredpixeldungeon.fork.graphics.Footprints(Dungeon.level));
+		floor.add(new SunBeams(Dungeon.level));
+		return floor;
 	}
 
 	//GameScene.create: the sunlight on those who stand in it or behind it, right over them

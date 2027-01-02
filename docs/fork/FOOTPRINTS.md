@@ -14,7 +14,8 @@ puddles". Jan 2: "One thing you could look at is how hyper realistic Minecraft m
 - On High, a fresh wet print has a **sheen**: one bright pixel in the colour of the light that reaches it (a torch, the
   hero's own light), past walls only. Like real stone, the shine goes first (in the first 40% of its life) and the dark
   mark after.
-- It hangs on the fork's own floor marks (`ForkUi.mirrors`): no Shattered file changes. Off with the graphics setting.
+- It is drawn with the sunlight (`ForkUi.sunlight`), under items and creatures: no Shattered file changes. An enemy that is
+  invisible leaves none, or they would tell where it is. Off with the graphics setting.
   At most 96 prints on a floor; the oldest goes first.
 - Checks: `FootprintsTest`. Pictures: `tools/bot/play.sh OUT mode=lights water=1 prints=1 floors=2,12`.
 

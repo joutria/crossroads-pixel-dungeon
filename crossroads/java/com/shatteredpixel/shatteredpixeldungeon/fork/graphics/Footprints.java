@@ -45,7 +45,7 @@ import java.util.HashMap;
  *
  * Two small prints a step, one for each foot, side by side across the way the walker went. A creature as small as a
  * rat leaves smaller ones. What flies leaves none. Only the look: it reads where things walk and changes nothing. Off
- * with the graphics setting. Drawn over the floor, under items and creatures (ForkUi.mirrors).
+ * with the graphics setting. Drawn over the floor, under items and creatures (ForkUi.sunlight).
  *
  * Wet, as realistic Minecraft shader packs do it (Jose, Jan 2 2027: "look at how hyper realistic Minecraft mods are
  * developed"): their materials (LabPBR) carry a porosity, how much water a surface drinks. A porous floor goes darker
@@ -61,7 +61,7 @@ public class Footprints extends Group {
 	public static final float LIFE = 12f, FADE = 5f;
 	//the most prints on a floor at once: the oldest goes first
 	public static final int MOST = 96;
-	private static final float ALPHA = 0.75f;
+	private static final float ALPHA = 0.9f;
 
 	public static final int MUD = 0x5A3C20, WET = 0x0C121C;
 
@@ -69,6 +69,7 @@ public class Footprints extends Group {
 	private final boolean fire, muddy;
 	//how much water the floor drinks, 0 to 1 (LabPBR's porosity): darker and duller prints, that last longer
 	private final float porosity;
+	private final Group marks = new Group();
 	private final Group sheens = new Group(){
 		@Override
 		public void draw() {
@@ -91,6 +92,8 @@ public class Footprints extends Group {
 		fire = r == LightSources.Region.HALLS;
 		muddy = r == LightSources.Region.SEWERS || r == LightSources.Region.CAVES;
 		porosity = porosity(r);
+		add(marks);
+		add(sheens); //over every print
 	}
 
 	//sewers' slimy stone and mud; prison's rough stone; caves' earth; city's polished tiles
@@ -111,7 +114,7 @@ public class Footprints extends Group {
 
 	//how dark a fresh print of full strength is
 	public static float darkness( float porosity ){
-		return ALPHA * (0.6f + 0.6f * porosity);
+		return ALPHA * (0.75f + 0.35f * porosity);
 	}
 
 	//how long a print stays, in seconds: longer on a floor that drank more
@@ -156,6 +159,7 @@ public class Footprints extends Group {
 		Integer left = wet.get(c);
 		if (left == null || left <= 0) return;
 		wet.put(c, left - 1);
+		if (c != Dungeon.hero && c.invisible > 0) return; //they would tell where it is
 		if (level.solid[to] || !level.heroFOV[to]) return; //a door's frame keeps none; nor what the hero doesn't see
 		boolean small = c.sprite != null && c.sprite.width() < 12;
 		step(from, to, left / (float) STEPS, small);
@@ -211,8 +215,7 @@ public class Footprints extends Group {
 		if (p == null){
 			p = new Print(muddy ? MUD : WET, porosity);
 			prints.add(p);
-			super.add(p);
-			if (sheens.parent == null) super.add(sheens); //over the prints
+			marks.add(p);
 			sheens.add(p.sheen);
 		}
 		p.reset(cell, x, y, strength, small, shine(cell));

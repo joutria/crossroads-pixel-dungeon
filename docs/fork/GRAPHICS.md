@@ -66,7 +66,8 @@ obstacles, chests, enemies, etc", and "You may need to implement ray casting tec
   upright lines: those are magic, not sun.
 - **Sunlight in the room** (Jose, Jan 2: "it still has to take into account the walls, view and depth"): `SunPatch` works out
   one 96x96 picture per group of shafts. *Walls*: a pixel is lit only if a straight line from the shaft's foot gets there, and
-  light dies out going up the wall it reaches, so none gets to the next room; no light lands on a chasm. *View*: only cells the hero sees, coming and
+  light dies out going up the wall it reaches, so none gets to the next room; no light lands on a chasm. Close
+  to a wall it is weaker (Jose, Jan 2): 35% in the cell beside one, all of it from 2.5 cells away, light map included. *View*: only cells the hero sees, coming and
   going softly. *Depth*: a pixel `u` above the foot is light `u/2` up over the floor `u/2` further back. The light is drawn
   under items, creatures and the tops of walls, so whoever stands in front hides it, and who stands in it or behind it gets
   it on them (`SunBeams.lit`, a second copy of their picture in the light's colour). Things cast a shadow in the sun, away

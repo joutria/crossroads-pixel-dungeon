@@ -171,6 +171,7 @@ public class LightSources {
 		if (live(torches)) for (int i = 0; i < torches.cur.length && i < level.length(); i++){
 			if (torches.cur[i] > 0) torch(level, out, i, flicker, time);
 		}
+		int suns = out.size();
 		Blob sun = level.blobs.get(LightSpots.Sunbeam.class);
 		if (live(sun) && !DayNight.isNight()) for (int i = 0; i < sun.cur.length && i < level.length(); i++){
 			if (sun.cur[i] > 0) mark(add(level, out, i, 1.6f, SUN, 0.5f, false, time, false), 3f, -1);
@@ -181,6 +182,11 @@ public class LightSources {
 		boolean night = DayNight.isNight();
 		blob(level, out, Foliage.class, 1.6f, night ? MOON : SUN, night ? 0.15f : 0.3f, false, false, time, false);
 		mark(out, n, 3f, -1);
+		//weaker close to a wall, as its shafts are
+		for (int i = suns; i < out.size(); i++){
+			LightField.Light l = out.get(i);
+			l.power *= SunPatch.nearWall(level.solid, level.losBlocking, level.width(), l.from % level.width(), l.from / level.width(), l.x, l.y);
+		}
 
 		//creatures that glow or burn
 		for (Mob m : level.mobs.toArray(new Mob[0])){

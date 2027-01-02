@@ -181,6 +181,7 @@ public class LightsTest extends Check {
 		int torches = 0;
 		for (LightField.Light l : lights){
 			if (l.from == Dungeon.hero.pos) continue;
+			if (l.height >= 3f) continue; //sunlight in a garden, from above: weaker beside a wall on purpose
 			torches++;
 			Assert.assertFalse("a torch shines from the floor in front of its wall", level.losBlocking[l.from]);
 			Assert.assertFalse("a prison torch already has Shattered's halo: no glow of ours on top", l.glow);
@@ -521,7 +522,7 @@ public class LightsTest extends Check {
 		for (int cell : new int[]{3 * w + 2, 4 * w + 3, 5 * w + 8, 8 * w + 8}){
 			SunPatch sun = new SunPatch(w, h, cell);
 			sun.walls(rays, solid, pit);
-			Assert.assertTrue("lit where it lands", sun.raw(cell % w + 0.5f, cell / w + 0.5f) > 0.3f);
+			Assert.assertTrue("lit where it lands", sun.raw(cell % w + 0.5f, cell / w + 0.5f) > 0.1f);
 			for (float y = 0.03f; y < h; y += 0.0625f) for (float x = 0.03f; x < w; x += 0.0625f){
 				boolean room = x >= 1 && x < 10 && y >= 2 && y < 10;
 				if (!room) Assert.assertEquals("past the walls at " + x + "," + y, 0f, sun.raw(x, y), 0f);
@@ -531,6 +532,16 @@ public class LightsTest extends Check {
 		int cell = 6 * w + 5;
 		SunPatch sun = new SunPatch(w, h, cell);
 		sun.walls(rays, solid, pit);
+
+		//weaker the closer it is to a wall: beside it, one cell off, two cells off
+		float[] near = new float[3];
+		for (int i = 0; i < 3; i++){
+			SunPatch s = new SunPatch(w, h, 6 * w + 2 + i);
+			s.walls(rays, solid, pit);
+			near[i] = s.raw(2.5f + i, 6.5f);
+		}
+		Assert.assertTrue("beside a wall " + near[0] + " < " + near[1], near[0] < near[1] * 0.75f);
+		Assert.assertTrue("one cell off " + near[1] + " < " + near[2], near[1] < near[2]);
 
 		//sight: what the hero doesn't see isn't lit
 		float[] seen = new float[w * h], out = new float[SunPatch.SIZE * SunPatch.SIZE];

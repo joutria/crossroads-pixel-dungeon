@@ -37,6 +37,7 @@ import java.util.List;
  *   left: a pixel {@code u} above the shaft's foot is light {@code u/2} up in the air over the floor {@code u/2} further back.
  *   That tells what stands in front of the light and what behind it ({@link #on}).
  * - Walls: light only goes as far as a straight line from the foot gets, and dies out going up the wall it reaches.
+ * - Close to a wall it is weaker, each shaft by where it lands ({@link #nearWall}).
  * - Chasms: a shaft doesn't land on one, and no light lies over it; the shafts that pass over it are still seen in the air.
  * - View: only the cells the hero sees are lit.
  * - Things in the sun cast their shadow away from it, to the front right, as long as they are tall.
@@ -82,19 +83,41 @@ public class SunPatch {
 			float fx = (left + footX) / CELL, fy = (top + footY) / CELL;
 			//a shaft that would land in a wall or past it isn't there
 			if (blocked(solid, fx, fy) || pit[(int) fy * width + (int) fx] || !rays.clear(cx, cy, fx, fy)) continue;
+			float strength = s[3] * nearWall(solid, fx, fy);
 			for (int y = 0; y < SIZE; y++) for (int x = 0; x < SIZE; x++){
 				float a = shaftAt(x + 0.5f, y + 0.5f, footX, footY, s[2]);
-				if (a > 0) shaft[y * SIZE + x] += s[3] * a * through(rays, solid, fx, fy, x, y);
+				if (a > 0) shaft[y * SIZE + x] += strength * a * through(rays, solid, fx, fy, x, y);
 			}
 		}
+		float strength = POOL * nearWall(solid, cx, cy);
 		for (int y = 0; y < SIZE; y++) for (int x = 0; x < SIZE; x++){
 			float dy = (y + 0.5f - MY) / 13f, dx = (x + 0.5f - MX - (y - MY) * SLANT) / 19f;
 			float d = (float) Math.sqrt(dx * dx + dy * dy);
 			if (d >= 1) continue;
 			int c = ((top + y) >> 4) * width + ((left + x) >> 4);
 			if (c >= 0 && c < pit.length && pit[c]) continue;
-			pool[y * SIZE + x] = POOL * (float) Math.pow(1 - d, 0.8) * through(rays, solid, cx, cy, x, y);
+			pool[y * SIZE + x] = strength * (float) Math.pow(1 - d, 0.8) * through(rays, solid, cx, cy, x, y);
 		}
+	}
+
+	//sunlight is weaker close to a wall (Jose, Jan 2 2027: "make the Sunbeam weaker if it's close to a wall"): NEAR_WALL of it
+	//in a cell beside one, all of it from OPEN cells away. What stops it is what is in both lists
+	static final float NEAR_WALL = 0.35f, OPEN = 2.5f;
+
+	static float nearWall( boolean[] solid, boolean[] tall, int width, int x0, int y0, float x, float y ){
+		float closest = OPEN * OPEN;
+		int height = solid.length / width;
+		for (int cy = y0 - 2; cy <= y0 + 2; cy++) for (int cx = x0 - 2; cx <= x0 + 2; cx++){
+			if (cx >= 0 && cy >= 0 && cx < width && cy < height && !(solid[cy * width + cx] && tall[cy * width + cx])) continue;
+			float dx = Math.max(0, Math.max(cx - x, x - cx - 1)), dy = Math.max(0, Math.max(cy - y, y - cy - 1));
+			closest = Math.min(closest, dx * dx + dy * dy);
+		}
+		float open = Math.max(0, Math.min(1, ((float) Math.sqrt(closest) - 0.5f) / (OPEN - 0.5f)));
+		return NEAR_WALL + (1 - NEAR_WALL) * open;
+	}
+
+	private float nearWall( boolean[] solid, float x, float y ){
+		return nearWall(solid, solid, width, (int) x, (int) y, x, y);
 	}
 
 	//thin where it comes in, a little wider at the floor; it fades in from above and ends round at the floor

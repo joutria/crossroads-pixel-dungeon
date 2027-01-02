@@ -186,12 +186,56 @@ public class GrassTest extends Check {
 		GraphicsSettings.quality(null);
 	}
 
+	//the blades take each floor's own plants' colours, and what is mushrooms, polyps or embers grows none
 	@Test
-	public void hookedInTheForksOwnFile() throws Exception {
+	public void eachRegionItsOwnPlants() throws Exception {
+		java.lang.reflect.Method colors = Grass.class.getDeclaredMethod("colors", com.watabou.gltextures.SmartTexture.class, int.class);
+		java.lang.reflect.Method blades = Grass.class.getDeclaredMethod("hasBlades", String.class);
+		colors.setAccessible(true);
+		blades.setAccessible(true);
+		int seen = 0;
+		for (String dir : new String[]{"environment", "custom", "custom/borders", "custom/lantern", "custom/workshop", "custom/mods"}){
+			for (File f : new File(dir).listFiles()){
+				String name = f.getName();
+				if (!name.endsWith(".png") || !(name.startsWith("tiles_") || dir.endsWith("borders") && !name.contains("_"))) continue;
+				com.watabou.gltextures.SmartTexture sheet = com.watabou.gltextures.TextureCache.get(dir + "/" + name);
+				if (sheet.width != 256 || sheet.height < 256) continue;
+				seen++;
+				int[] c = (int[]) colors.invoke(null, sheet, com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.RAISED_HIGH_GRASS);
+				Assert.assertNotNull(name + " has plants", c);
+				int r = c[1] >> 16 & 0xFF, g = c[1] >> 8 & 0xFF, b = c[1] & 0xFF;
+				if (name.equals("tiles_sewers.png")) Assert.assertTrue("green in the sewers", g > r && g > b);
+				if (name.equals("ice.png")) Assert.assertTrue("not the sewers' green in the ice", b * 10 > g * 8);
+				if (name.equals("guts.png")) Assert.assertTrue("red in the guts", r > g && r > b);
+			}
+		}
+		Assert.assertTrue("every region's sheet: " + seen, seen > 25);
+		for (String s : new String[]{"environment/tiles_halls.png", "custom/borders/guts.png", "custom/borders/abyss.png"}) Assert.assertEquals(s, false, blades.invoke(null, s));
+		for (String s : new String[]{"environment/tiles_sewers.png", "custom/borders/ice.png", "custom/borders/spiders.png"}) Assert.assertEquals(s, true, blades.invoke(null, s));
+	}
+
+	//an invisible enemy's steps would tell where it is
+	@Test
+	public void whatIsInvisibleDoesNotGiveItselfAway() throws Exception {
+		int cell = grassy()[0];
+		Grass g = new Grass(Dungeon.level);
+		Rat rat = new Rat();
+		rat.invisible = 1;
+		g.moved(rat, cell - 1, cell);
+		g.step(0.1f);
+		Assert.assertEquals(0f, g.bend(cell), 0f);
+		g.destroy();
+	}
+
+	//tall: over Shattered's tall grass, under the walls and the light; short: on the floor, under items and creatures
+	@Test
+	public void eachInItsLayer() throws Exception {
+		String scene = new String(Files.readAllBytes(new File("../java/com/shatteredpixel/shatteredpixeldungeon/scenes/GameScene.java").toPath()), "UTF-8");
+		int tall = scene.indexOf("add( ForkUi.grass() );");
+		Assert.assertTrue(tall > scene.indexOf("add( raisedTerrain );") && tall < scene.indexOf("walls = new DungeonWallsTilemap();"));
+		Assert.assertTrue(tall < scene.indexOf("ForkUi.lights()"));
 		String ui = new String(Files.readAllBytes(new File("../../../../crossroads/java/com/shatteredpixel/shatteredpixeldungeon/fork/ForkUi.java").toPath()), "UTF-8");
-		int grass = ui.indexOf("new com.shatteredpixel.shatteredpixeldungeon.fork.graphics.Grass(Dungeon.level)");
-		int light = ui.indexOf("new LightMap(Dungeon.level)");
-		Assert.assertTrue("added", grass > 0);
-		Assert.assertTrue("under the light map, so it is lit as the floor is", grass < light);
+		String floor = ui.substring(ui.indexOf("Group sunlight()"), ui.indexOf("Group grass()"));
+		Assert.assertTrue(floor.contains("graphics.Grass(Dungeon.level).low"));
 	}
 }

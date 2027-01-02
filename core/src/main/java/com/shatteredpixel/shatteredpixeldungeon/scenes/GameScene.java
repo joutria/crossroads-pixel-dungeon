@@ -319,6 +319,7 @@ public class GameScene extends PixelScene {
 		add( ForkUi.sunlit() ); //fork: and on those who stand in it
 		raisedTerrain = new RaisedTerrainTilemap();
 		add( raisedTerrain );
+		add( ForkUi.grass() ); //fork: and it sways (fork/graphics)
 
 		walls = new DungeonWallsTilemap();
 		add(walls);

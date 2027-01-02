@@ -91,6 +91,8 @@ that ignored them would pass while the game breaks (`Headless.reported` holds th
   falls on who stands behind it and not on who stands in front, and a light behind a wall doesn't light its face.
 - **FootprintsTest** checks wet footprints (FOOTPRINTS.md): fainter each step and dry after a while, none from what flies, is
   invisible or out of sight, none in the halls, each floor's porosity, and that the shine dries first.
+- **GrassTest** checks grass that sways (GRASS.md): a step bends it and it settles, not by what flies or is invisible, none out of
+  sight, Low draws it only while it moves, each region's own colours, its layer, and what it costs.
 - **IceTest** checks that the hero can pick up an item on ice from anywhere around it, stops on items and stairs, and still slides otherwise.
 - **UndergroundTest** checks that the underground look never closes a way, and that its switch turns it off.
 - **TutorialTest** checks that no enemy of the tutorial is cunning or calls for help (and that one still does in a real run),

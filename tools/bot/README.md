@@ -35,7 +35,7 @@ phone. The bot plays the real desktop game on a virtual phone screen, like a car
   graphics setting Off and High, for before-and-after pictures of graphics work (docs/fork/GRAPHICS.md). `zoom=4` comes closer,
   `props=1` puts a chest and a sleeping rat beside the hero to show shadows (`fire=1` adds a fire two cells away),
   `sun=1` adds a sunbeam and a garden,
-  `water=1` stands the hero at the edge of water for reflections, `prints=1` with it leaves wet footprints, `again=1` takes a second picture with it off.
+  `water=1` stands the hero at the edge of water for reflections, `prints=1` with it leaves wet footprints, `grass=1` stands the hero by tall grass and bends it, `again=1` takes a second picture with it off.
 - **continue**: continues a run saved by an older version (`saveAt=FLOOR` saves one). To make one: `git worktree add DIR COMMIT`,
   copy this folder into its `tools/`, build and play there, then copy the `data` folder of its output into the output
   folder of the new run. Tried with saves of v2.0, v2.5 and v2.7.

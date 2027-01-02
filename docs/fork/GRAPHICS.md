@@ -76,6 +76,7 @@ obstacles, chests, enemies, etc", and "You may need to implement ray casting tec
 - **Walls are lit from the front** (`LightField.facing`): the picture of a wall with floor below it is its front, so a light
   behind that wall, in the next room, doesn't light it.
 - **Footprints** (`Footprints`): wet or muddy prints out of water, see [FOOTPRINTS.md](FOOTPRINTS.md).
+- **Grass** (`Grass`): sways in the breeze and bends at each step, see [GRASS.md](GRASS.md).
 - **Highlights**: light above 1 is tone mapped (`LightField.toneMap`): it keeps rising, more and more slowly, up to 1.6,
   so two torches side by side warm a wall without burning it white. This is what HDR lighting does in 3D games; a 2D
   game has no scene to capture an HDR image from, so bright light with tone mapping is the way to the same look.

@@ -27,20 +27,28 @@ package com.shatteredpixel.shatteredpixeldungeon.fork.graphics;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.fork.borders.Borders;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
+import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
+import com.watabou.gltextures.SmartTexture;
+import com.watabou.gltextures.TextureCache;
 import com.watabou.noosa.ColorBlock;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Group;
 import com.watabou.noosa.particles.PixelParticle;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
 
 /**
  * Grass that moves (Jose, Jan 1 2027: "Grass that moves as characters or enemies walk through"). Over the floor's own
- * grass, near the hero and in sight, stand thin blades of its colour:
+ * grass, near the hero and in sight, stand thin blades in the colours of that floor's own plants (none where the "grass" is
+ * mushrooms, polyps or embers):
  *
  * - On High a light breeze sways them, each tuft a little after its neighbour, as a wave passing through a field.
  * - Whoever walks into or out of grass (the hero, creatures; not what flies) pushes its blades away from the step, and
@@ -49,7 +57,7 @@ import java.util.HashMap;
  * - Trampled tall grass (Shattered makes it short when walked on) throws a few cut leaves.
  *
  * From Core Keeper (Jose, Jan 2: "Some graphics and mechanics you could look at are the ones from corekeeper"): the
- * plants answer the player's step, and everything sits in the light, so the blades are drawn under the light map and
+ * plants answer the player's step, and everything sits in the light, so the blades are drawn under the walls and the light map and
  * go dark with the floor. Only the look: it reads the floor and where things walk, and changes nothing. Off with the
  * graphics setting. Shattered's grass tiles stay as they are under the blades.
  */
@@ -67,11 +75,15 @@ public class Grass extends Group {
 	static final float LOOK = 0.25f;
 
 	private final Level level;
-	private final int tall, tip;
+	//body and tip of short grass, tall grass and trampled tall grass
+	private final int[] shortColors, tallColors, trodColors;
+	private final boolean bladed;
+	//short grass's blades: on the floor, under items and creatures (ForkUi.sunlight); the tall ones are in this group, over them
+	public final Group low = new Group();
 	//each grass cell that moves: its bend and how fast it changes, in degrees
 	private final HashMap<Integer, float[]> springs = new HashMap<>();
 	private final HashMap<Char, Integer> lastPos = new HashMap<>();
-	private final ArrayList<Blade> blades = new ArrayList<>();
+	private final ArrayList<Blade> blades = new ArrayList<>(), lowBlades = new ArrayList<>();
 	private final Group leaves = new Group();
 	private int[] lastMap;
 	private float time, look;
@@ -83,22 +95,51 @@ public class Grass extends Group {
 	public Grass( Level level ){
 		this.level = level;
 		current = this;
-		int[] c = colors(LightSources.region(level));
-		tall = c[0];
-		tip = c[1];
+		String file = Borders.tiles();
+		SmartTexture sheet = TextureCache.get(file);
+		shortColors = colors(sheet, DungeonTileSheet.GRASS);
+		tallColors = colors(sheet, DungeonTileSheet.RAISED_HIGH_GRASS);
+		trodColors = colors(sheet, DungeonTileSheet.RAISED_FURROWED_GRASS);
+		bladed = hasBlades(file);
 		add(leaves);
 	}
 
-	//the grass's body and tip colours in each region, from Shattered's own grass tiles
-	static int[] colors( LightSources.Region r ){
-		switch (r){
-			case SEWERS: return new int[]{0x4C7A2C, 0x78A83E};
-			case PRISON: return new int[]{0x586F30, 0x86A048};
-			case CAVES: return new int[]{0x6E7A30, 0xA2AE4C};
-			case CITY: return new int[]{0x3C6838, 0x68984C};
-			case HALLS: return new int[]{0x7A3028, 0xA85438};
-			default: return new int[]{0x4C7A2C, 0x78A83E};
+	//the sheets whose "grass" is mushrooms, polyps or embers: no blades grow there, only bits fly when trampled
+	static boolean hasBlades( String sheet ){
+		for (String s : new String[]{"halls", "guts", "abyss", "tiles_den"}) if (sheet.contains(s)) return false;
+		return true;
+	}
+
+	//a plant's body and tip colours, from the picture the floor is drawn with: what its tile has and the bare floor doesn't.
+	//So each region's blades match its plants, and a new region needs nothing here
+	static int[] colors( SmartTexture sheet, int tile ){
+		HashSet<Integer> bare = new HashSet<>();
+		for (int f : new int[]{DungeonTileSheet.FLOOR, DungeonTileSheet.FLOOR_ALT_1, DungeonTileSheet.FLOOR_ALT_2}){
+			for (int i = 0; i < 256; i++) bare.add(pixel(sheet, f, i));
 		}
+		ArrayList<Integer> plant = new ArrayList<>();
+		for (int i = 0; i < 256; i++){
+			int p = pixel(sheet, tile, i);
+			if ((p >>> 24) > 128 && !bare.contains(p)) plant.add(p & 0xFFFFFF);
+		}
+		if (plant.isEmpty()) return null;
+		Collections.sort(plant, (a, b) -> bright(a) - bright(b));
+		int n = plant.size();
+		return new int[]{mean(plant.subList(n / 3, Math.max(n / 3 + 1, n * 2 / 3))), mean(plant.subList(n * 2 / 3, n))};
+	}
+
+	private static int pixel( SmartTexture sheet, int tile, int i ){
+		return sheet.getPixel(tile % 16 * 16 + i % 16, tile / 16 * 16 + i / 16);
+	}
+
+	private static int bright( int c ){
+		return (c >> 16 & 0xFF) * 3 + (c >> 8 & 0xFF) * 6 + (c & 0xFF);
+	}
+
+	private static int mean( List<Integer> colors ){
+		int r = 0, g = 0, b = 0, n = colors.size();
+		for (int c : colors){ r += c >> 16 & 0xFF; g += c >> 8 & 0xFF; b += c & 0xFF; }
+		return r / n << 16 | g / n << 8 | b / n;
 	}
 
 	static boolean tallGrass( int t ){
@@ -112,12 +153,14 @@ public class Grass extends Group {
 	@Override
 	public void update() {
 		boolean on = GraphicsSettings.on() && Dungeon.level == level;
-		visible = on;
+		visible = low.visible = on;
 		if (!on) return;
 		super.update();
 		float e = Game.elapsed;
 		watch(Dungeon.hero);
 		for (Mob m : level.mobs.toArray(new Mob[0])) watch(m);
+		//creatures gone from the floor are forgotten
+		if (lastPos.size() > level.mobs.size() + 1) lastPos.keySet().removeIf(c -> c != Dungeon.hero && !level.mobs.contains(c));
 		trampled();
 		step(e);
 		if ((look -= e) <= 0 || (Dungeon.hero != null && Dungeon.hero.pos != heroAt)){
@@ -136,6 +179,7 @@ public class Grass extends Group {
 	//someone stepped from one cell to another: the grass they leave and the grass they enter is pushed away from the step
 	public void moved( Char c, int from, int to ){
 		if (c == null || c.flying) return;
+		if (c != Dungeon.hero && c.invisible > 0) return; //it would tell where it is
 		int w = level.width();
 		float dx = Math.signum(to % w - from % w);
 		if (dx == 0) dx = (to / w > from / w) ? 0.5f : -0.5f; //straight up or down: a little to one side
@@ -191,11 +235,12 @@ public class Grass extends Group {
 
 	//a few leaves fall from a trampled tuft
 	public void cut( int cell ){
+		if (tallColors == null) return;
 		int w = level.width();
 		float x = (cell % w + 0.5f) * DungeonTilemap.SIZE, y = (cell / w + 0.7f) * DungeonTilemap.SIZE;
 		for (int i = 0; i < 5; i++){
 			Leaf l = (Leaf) leaves.recycle(Leaf.class);
-			l.reset(x, y, i % 2 == 0 ? tall : tip);
+			l.reset(x, y, tallColors[i % 2]);
 		}
 	}
 
@@ -212,7 +257,7 @@ public class Grass extends Group {
 	public void rebuild(){
 		cells.clear();
 		Char hero = Dungeon.hero;
-		if (hero == null) return;
+		if (hero == null || !bladed) return;
 		heroAt = hero.pos;
 		boolean high = GraphicsSettings.quality() == GraphicsSettings.Quality.HIGH;
 		int near = high ? NEAR_HIGH : NEAR_LOW, most = high ? MOST_HIGH : MOST_LOW;
@@ -237,28 +282,30 @@ public class Grass extends Group {
 	//blades on the cells found, each at its bend and in the breeze
 	private void place(){
 		boolean high = GraphicsSettings.quality() == GraphicsSettings.Quality.HIGH;
-		int used = 0, w = level.width();
+		int usedTall = 0, usedLow = 0, w = level.width();
 		float size = DungeonTilemap.SIZE;
 		for (int c : cells){
 			boolean isTall = tallGrass(level.map[c]);
+			int[] color = level.map[c] == Terrain.HIGH_GRASS ? tallColors : isTall ? trodColors : shortColors;
+			if (color == null || !grass(level.map[c])) continue;
 			float bend = bend(c);
 			//on Low the blades show only while a step moves them
 			if (!high && Math.abs(bend) < STILL) continue;
 			int k = isTall ? 4 : 2;
 			float cx = (c % w) * size, base = (c / w + 1) * size - 1;
 			for (int i = 0; i < k; i++){
-				Blade b = used < blades.size() ? blades.get(used) : make();
-				used++;
+				Blade b = isTall ? blade(blades, usedTall++, this) : blade(lowBlades, usedLow++, low);
 				//spread across the cell; each blade a little different, and the same every frame
 				int seed = c * 7 + i * 13;
 				float bx = cx + 2.5f + i * (size - 5f) / Math.max(1, k - 1) + ((seed % 3) - 1) * 0.6f;
 				float len = isTall ? 5 + (seed % 3) : 2 + (seed % 2);
 				float wind = high ? WIND * (float) Math.sin(time * 1.7f + (c % w) * 0.55f + (c / w) * 0.3f + i * 0.4f) : 0;
-				b.set(bx, base, len, i % 2 == 0 ? tall : tip, wind + bend * (0.8f + 0.1f * i));
+				b.set(bx, base, len, color[i % 2], wind + bend * (0.8f + 0.1f * i));
 			}
 		}
-		for (int i = used; i < blades.size(); i++) blades.get(i).visible = false;
-		shown = used;
+		for (int i = usedTall; i < blades.size(); i++) blades.get(i).visible = false;
+		for (int i = usedLow; i < lowBlades.size(); i++) lowBlades.get(i).visible = false;
+		shown = usedTall + usedLow;
 	}
 
 	private int shown = 0;
@@ -273,10 +320,11 @@ public class Grass extends Group {
 		place();
 	}
 
-	private Blade make(){
+	private static Blade blade( ArrayList<Blade> made, int i, Group in ){
+		if (i < made.size()) return made.get(i);
 		Blade b = new Blade();
-		blades.add(b);
-		addToBack(b);
+		made.add(b);
+		in.addToBack(b);
 		return b;
 	}
 
@@ -325,5 +373,6 @@ public class Grass extends Group {
 		springs.clear();
 		lastPos.clear();
 		blades.clear();
+		lowBlades.clear();
 	}
 }

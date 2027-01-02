@@ -142,7 +142,6 @@ public class ForkUi {
 		Group g = new Group();
 		TorchProps torches = new TorchProps(Dungeon.level);
 		g.add(torches);
-		g.add(new com.shatteredpixel.shatteredpixeldungeon.fork.graphics.Grass(Dungeon.level)); //grass that sways, under the light (fork/graphics)
 		LightMap map = new LightMap(Dungeon.level);
 		g.add(map);
 		g.add(torches.flames);
@@ -154,8 +153,14 @@ public class ForkUi {
 	public static Group sunlight(){
 		Group floor = new Group();
 		floor.add(new com.shatteredpixel.shatteredpixeldungeon.fork.graphics.Footprints(Dungeon.level));
+		floor.add(new com.shatteredpixel.shatteredpixeldungeon.fork.graphics.Grass(Dungeon.level).low); //short grass that sways
 		floor.add(new SunBeams(Dungeon.level));
 		return floor;
+	}
+
+	//GameScene.create: tall grass that sways, over Shattered's own tall grass and under the walls and the light
+	public static Group grass(){
+		return com.shatteredpixel.shatteredpixeldungeon.fork.graphics.Grass.current;
 	}
 
 	//GameScene.create: the sunlight on those who stand in it or behind it, right over them

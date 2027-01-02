@@ -5,9 +5,12 @@ graphics and mechanics you could look at are the ones from corekeeper".
 
 ## Swaying grass (`fork/graphics/Grass.java`)
 
-- Over Shattered's own grass tiles, near the hero and in sight, stand thin blades in the region's grass colours: four
-  on tall grass, two on short grass.
-- **A step pushes them**: whoever walks into or out of grass (not what flies) kicks its blades away from the step;
+- Over Shattered's own grass tiles, near the hero and in sight, stand thin blades: four on tall grass, two on
+  short grass. Their colours are read from the picture each floor is drawn with (`Grass.colors`), so every region's blades match
+  its plants, and a new region needs nothing here. Where the "grass" is mushrooms, polyps or embers (halls, guts, Abyss, Nian's
+  den: `Grass.hasBlades`) there are none, only bits that fly when it is trampled.
+- **A step pushes them**: whoever walks into or out of grass (not what flies, nor an invisible enemy, which it would
+  give away) kicks its blades away from the step;
   a damped spring swings them past upright and settles them in about a second.
 - **A breeze on High**: a slow wave passes through the field, each tuft a little after its neighbour.
 - **Low draws blades only while a step moves them**, so still grass costs a phone nothing more.
@@ -16,7 +19,8 @@ graphics and mechanics you could look at are the ones from corekeeper".
   rule: everything lives in the light).
 - Caps: 6 cells around the hero and 180 blades on High, 4 cells and 60 blades on Low. 180 blades cost 0.02 ms a frame
   on the CI machine; the graphics card's side can only be seen on a phone.
-- Hooked in `ForkUi.lights()` (1 line), no Shattered file changes. Checks: `GrassTest`. Pictures:
+- Tall blades go over Shattered's tall grass and under the walls (`ForkUi.grass`, one line in GameScene); short ones lie on
+  the floor under items and creatures (`ForkUi.sunlight`). Checks: `GrassTest`. Pictures:
   `tools/bot/play.sh OUT mode=lights grass=1 floors=2,12`.
 
 ## From Core Keeper

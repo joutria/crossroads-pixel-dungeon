@@ -3,7 +3,7 @@
 # == new, == changes, == fixes or == v1.8.1   starts a section of that version, small updates (v1.8.1) go first
 # ICON or ITEM name | título | texto | title | text      is one change
 
-= v2.10 | 2027-01-01 | Luz y sombras | Light and shadow
+= v2.10 | 2027-01-02 | Luz y sombras | Light and shadow
 == new
 ITEM TORCH | Luz y sombras | Antorchas, llamas, lava y fuego ahora _iluminan de verdad_: las paredes tapan la luz, y criaturas, objetos y estatuas proyectan _sombras_ que se mueven cuando la llama titila. Solo cambia el aspecto. Se elige en _Contenido nuevo_, _Interfaz_, _Gráficos_: automático, alto, bajo o apagado. En móviles antiguos empieza apagado. También en partidas empezadas. | Light and shadow | Torches, flames, lava and fire now _really give light_: walls block it, and creatures, items and statues cast _shadows_ that sway when the flame flickers. Only the look changes. Choose it in _New content_, _Interface_, _Graphics_: automatic, high, low or off. On old phones it starts off. In runs already started too.
 ITEM WATERSKIN | Agua viva | El agua ahora _se mueve, refleja y salpica_: tu héroe, las criaturas y los objetos se ven en ella, y en gráficos altos brilla con la luz de las llamas. Las cosas altas proyectan _sombras largas_ y las bajas, cortas. También en partidas empezadas. | Living water | Water now _moves, reflects and splashes_: your hero, creatures and items show in it, and on high graphics it glints with the light of flames. Tall things cast _long shadows_ and low ones short shadows. In runs already started too.

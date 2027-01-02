@@ -121,6 +121,8 @@ class LightShots {
 					if (light(Dungeon.level.map[c2])) n += 2;
 					//water=1: water close by, under the hero, for its reflection
 					if (water && Dungeon.level.water[c2] && Math.abs(y) <= 2) n += (c2 == c + w ? 6 : 1);
+					//grass=1: tall grass around the hero, to show it sway
+					if (Bot.arg.containsKey("grass") && Dungeon.level.map[c2] == Terrain.HIGH_GRASS) n += 2;
 				}
 			}
 			if (n > most){ most = n; best = c; }
@@ -144,6 +146,7 @@ class LightShots {
 		Dungeon.observe();
 		GameScene.updateFog();
 		if (Bot.arg.containsKey("prints")) prints(best);
+		if (Bot.arg.containsKey("grass")) grass(best);
 		float zoom = Float.parseFloat(Bot.arg.getOrDefault("zoom", "0"));
 		if (zoom > 0) Camera.main.zoom(zoom);
 		Camera.main.snapTo(Dungeon.hero.sprite.center());
@@ -220,5 +223,18 @@ class LightShots {
 			f.moved(Dungeon.hero, c - dir, c);
 		}
 		Bot.say("lights: prints from water at " + best + " going " + dir);
+	}
+
+	//grass=1: the tall grass beside the hero pushed as by a step just now, so the picture shows it bent
+	static void grass( int hero ){
+		com.shatteredpixel.shatteredpixeldungeon.fork.graphics.Grass g = com.shatteredpixel.shatteredpixeldungeon.fork.graphics.Grass.current;
+		if (g == null) return;
+		int w = Dungeon.level.width(), pushed = 0;
+		for (int c = 0; c < Dungeon.level.length(); c++){
+			if (Dungeon.level.map[c] != Terrain.HIGH_GRASS || Dungeon.level.distance(c, hero) > 2) continue;
+			g.moved(Dungeon.hero, c - 1, c);
+			pushed++;
+		}
+		Bot.say("lights: grass pushed on " + pushed + " cells");
 	}
 }

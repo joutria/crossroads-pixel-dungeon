@@ -142,6 +142,7 @@ public class ForkUi {
 		Group g = new Group();
 		TorchProps torches = new TorchProps(Dungeon.level);
 		g.add(torches);
+		g.add(new com.shatteredpixel.shatteredpixeldungeon.fork.graphics.Grass(Dungeon.level)); //grass that sways, under the light (fork/graphics)
 		LightMap map = new LightMap(Dungeon.level);
 		g.add(map);
 		g.add(torches.flames);
